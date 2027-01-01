@@ -3886,7 +3886,7 @@ namespace ns_BGSScene_RevertStaticData {
 extern uint8_t bRandomscenerunning;
 extern float fAnotherRandomSceneTimer;
 
-void BGSScene_RevertStaticData()
+void BGSScene_RevertStaticData(BGSLoadGameBuffer*)
 {
     bRandomscenerunning = 0;
     fAnotherRandomSceneTimer = 0.0f;

@@ -187361,12 +187361,12 @@
 },
 {
 "address":"0x14065d7e0",
-"symbol":"?AiFormulas_AVDeriveVoiceRate@@YAMXZ",
+"symbol":"?AiFormulas_AVDeriveVoiceRate@@YAMPEBVActorValueOwner@@AEBVActorValueInfo@@@Z",
 "size":9
 },
 {
 "address":"0x14065d7f0",
-"symbol":"?AiFormulas_AVDeriveBowSpeedBonus@@YAMXZ",
+"symbol":"?AiFormulas_AVDeriveBowSpeedBonus@@YAMPEBVActorValueOwner@@AEBVActorValueInfo@@@Z",
 "size":9
 },
 {
@@ -219739,7 +219739,7 @@
 },
 {
 "address":"0x140660ba0",
-"symbol":"?CombatFormulas_GetGrenadeBounceTime@@YAMXZ",
+"symbol":"?CombatFormulas_GetGrenadeBounceTime@@YAMPEAVActorValueOwner@@@Z",
 "size":33
 },
 {
@@ -232182,7 +232182,7 @@
 },
 {
 "address":"0x140665e10",
-"symbol":"?MagicFormulas_CheckExplosionStrength@@YAMHHMH@Z",
+"symbol":"?MagicFormulas_CheckExplosionStrength@@YAMHHMHH@Z",
 "size":83
 },
 {
@@ -271778,7 +271778,7 @@
 },
 {
 "address":"0x14007bd40",
-"symbol":"?MagicSystem_MagicSkillToSchool@@YAHXZ",
+"symbol":"?MagicSystem_MagicSkillToSchool@@YAHPEBVActorValueInfo@@@Z",
 "size":6
 },
 {
@@ -271793,7 +271793,7 @@
 },
 {
 "address":"0x14007bdc0",
-"symbol":"?MagicSystem_CheckEffectTriggersFlare@@YAIXZ",
+"symbol":"?MagicSystem_CheckEffectTriggersFlare@@YAIPEBVEffectSetting@@@Z",
 "size":3
 },
 {

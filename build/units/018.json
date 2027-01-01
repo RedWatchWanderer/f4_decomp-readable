@@ -33217,7 +33217,7 @@
 },
 {
 "address":"0x1404e7cb0",
-"symbol":"?ScriptCompiler_CompilePartialScript@ns_ScriptCompiler_CompilePartialScript@@YAEPEAX0_KH@Z",
+"symbol":"?ScriptCompiler_CompilePartialScript@ns_ScriptCompiler_CompilePartialScript@@YAEPEAX0_KH_N@Z",
 "size":190
 },
 {
@@ -98304,7 +98304,7 @@
 },
 {
 "address":"0x14031eb20",
-"symbol":"?TESLevSpell_GetLeveledSpells_Actor@ns_TESLevSpell_GetLeveledSpells_Actor@@YA_J_J@Z",
+"symbol":"?TESLevSpell_GetLeveledSpells_Actor@ns_TESLevSpell_GetLeveledSpells_Actor@@YA_J_JPEAVActor@@@Z",
 "size":506
 },
 {
@@ -101200,7 +101200,7 @@
 },
 {
 "address":"0x140325830",
-"symbol":"?TESBoundObject_GetLODObjectExists@ns_TESBoundObject_GetLODObjectExists@@YAPEAUMesh@1@PEAVTESForm@1@@Z",
+"symbol":"?TESBoundObject_GetLODObjectExists@ns_TESBoundObject_GetLODObjectExists@@YAPEAUMesh@1@PEAVTESForm@1@_N@Z",
 "size":131
 },
 {
@@ -152698,7 +152698,7 @@
 },
 {
 "address":"0x1403d35c0",
-"symbol":"?BSTScrapSet_unsigned_int_ctor_TESObjectCELL@ns_BSTScrapSet_unsigned_int_ctor_TESObjectCELL@@YAPEAUObject@1@PEAU21@@Z",
+"symbol":"?BSTScrapSet_unsigned_int_ctor_TESObjectCELL@ns_BSTScrapSet_unsigned_int_ctor_TESObjectCELL@@YAPEAUObject@1@PEAU21@I@Z",
 "size":76
 },
 {

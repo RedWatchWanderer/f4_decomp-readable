@@ -4795,7 +4795,7 @@ struct Object
 void BSTObjectArenaScrapAllocBase_ctor(Object* object);
 Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
 
-Object* BSTScrapSet_unsigned_int_ctor_TESObjectCELL(Object* object)
+Object* BSTScrapSet_unsigned_int_ctor_TESObjectCELL(Object* object, unsigned int aBaseSize)
 {
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;

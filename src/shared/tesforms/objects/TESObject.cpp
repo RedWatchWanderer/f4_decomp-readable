@@ -1872,7 +1872,7 @@ struct Mesh;
 const char* TESModel_GetModel_TESForm(TESForm* form);
 Mesh* TESModelDB_ExistsIn(const char* path);
 
-Mesh* TESBoundObject_GetLODObjectExists(TESForm* form)
+Mesh* TESBoundObject_GetLODObjectExists(TESForm* form, bool abWarn)
 {
     const char* pworldFilename = TESModel_GetModel_TESForm(form);
     char pnewFileName[260];

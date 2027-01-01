@@ -1309,13 +1309,13 @@ void* NiFormArray_GetFormAt(TESIdleForm_GetChildByIndex_Object* object);
 // Reasoned: NiFormArray_GetFormAt of the object at 0x30, or 0.
 struct TESIdleForm
 {
-    void* TESIdleForm_GetChildByIndex() const;
+    void* TESIdleForm_GetChildByIndex(unsigned int auiIndex) const;
 
     uint8_t         unk00[0x30];
     TESIdleForm_GetChildByIndex_Object* pChildIdles; // 0x30
 };
 
-void* TESIdleForm::TESIdleForm_GetChildByIndex() const
+void* TESIdleForm::TESIdleForm_GetChildByIndex(unsigned int auiIndex) const
 {
     return pChildIdles ? NiFormArray_GetFormAt(pChildIdles) : 0;
 }

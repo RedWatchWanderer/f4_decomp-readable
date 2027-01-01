@@ -1236,7 +1236,7 @@
 },
 {
 "address":"0x1401d2500",
-"symbol":"?std_allocator_char_deallocate_GlobalFunc@ns_std_allocator_char_deallocate_GlobalFunc@@YAXPEAX0@Z",
+"symbol":"?std_allocator_char_deallocate_GlobalFunc@ns_std_allocator_char_deallocate_GlobalFunc@@YAXPEAX0_K@Z",
 "size":60
 },
 {
@@ -40745,7 +40745,7 @@
 },
 {
 "address":"0x1401f30f0",
-"symbol":"?Workshop_DumpPowerGrids@@YA_NXZ",
+"symbol":"?Workshop_DumpPowerGrids@@YA_NAEAVTESObjectREFR@@@Z",
 "size":3
 },
 {
@@ -40985,7 +40985,7 @@
 },
 {
 "address":"0x1401f8300",
-"symbol":"?Workshop_ExtraData_FinishLoadGame@ExtraData@ns_Workshop_ExtraData_FinishLoadGame@@QEAAXXZ",
+"symbol":"?Workshop_ExtraData_FinishLoadGame@ExtraData@ns_Workshop_ExtraData_FinishLoadGame@@QEAAXAEAVTESObjectREFR@@@Z",
 "size":68
 },
 {
@@ -74084,7 +74084,7 @@
 },
 {
 "address":"0x140741dc0",
-"symbol":"?ClearCoverData@NavMesh@ns_NavMesh_ClearCoverData@@QEAAXXZ",
+"symbol":"?ClearCoverData@NavMesh@ns_NavMesh_ClearCoverData@@QEAAX_N@Z",
 "size":269
 },
 {
@@ -171350,7 +171350,7 @@
 },
 {
 "address":"0x14058f8f0",
-"symbol":"?BGSScene_RevertStaticData@ns_BGSScene_RevertStaticData@@YAXXZ",
+"symbol":"?BGSScene_RevertStaticData@ns_BGSScene_RevertStaticData@@YAXPEAVBGSLoadGameBuffer@@@Z",
 "size":19
 },
 {
@@ -190746,7 +190746,7 @@
 },
 {
 "address":"0x1405a94e0",
-"symbol":"?TESIdleForm_GetChildByIndex@TESIdleForm@ns_TESIdleForm_GetChildByIndex@@QEBAPEAXXZ",
+"symbol":"?TESIdleForm_GetChildByIndex@TESIdleForm@ns_TESIdleForm_GetChildByIndex@@QEBAPEAXI@Z",
 "size":16
 },
 {

@@ -1381,7 +1381,7 @@ bool Workshop_IsSelectedWorkshopItem(void* arRefr)
 
 // @f4 0x1401f30f0  shared/misc/Workshop.cpp:15460
 // Always false (a trivial override).
-bool Workshop_DumpPowerGrids()
+bool Workshop_DumpPowerGrids(TESObjectREFR& arRefr)
 {
     return false;
 }
@@ -3560,10 +3560,10 @@ struct ExtraData
     uint8_t unk00[0x20];
     Array items; // 0x20
 
-    void Workshop_ExtraData_FinishLoadGame();
+    void Workshop_ExtraData_FinishLoadGame(TESObjectREFR&);
 };
 
-void ExtraData::Workshop_ExtraData_FinishLoadGame()
+void ExtraData::Workshop_ExtraData_FinishLoadGame(TESObjectREFR&)
 {
     for (void* item : items)
     {

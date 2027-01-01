@@ -1766,7 +1766,7 @@ public:
     char unkE0[0x10];          // E0
     E1DC0Slot* CoverMap_pTable;          // F0
 public:
-    void ClearCoverData();
+    void ClearCoverData(bool abGeneratedOnly);
 };
 
 extern uint32_t NAVMESH_COVER_HAS_COVER_MASK;  // the flag bits to clear
@@ -1774,7 +1774,7 @@ extern uint32_t NAVMESH_COVER_HAS_COVER_MASK;  // the flag bits to clear
 // src: reasoned name (clears flags and pending work; the real name is not known yet).
 // Clears the flag bits from every entry; when work is pending, frees it, empties the slots and resets the part.
 // Refreshes the owner when anything changed or was pending.
-void NavMesh::ClearCoverData()
+void NavMesh::ClearCoverData(bool abGeneratedOnly)
 {
     bool changed = false;
     uint16_t i = 0;
