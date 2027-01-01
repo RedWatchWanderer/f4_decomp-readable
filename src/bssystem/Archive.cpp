@@ -2117,11 +2117,12 @@ extern "C" {
     };
 }
 
-void ArchiveFile_RdNoSwap(void* apThis) {
+unsigned __int64 ArchiveFile_RdNoSwap(void* apThis) {
     VTable* vtable = *(VTable**)apThis;
     uint64_t result = vtable->func_0x28(apThis);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)apThis + 8);
     *field_ptr += result;
+    return result;
 }
 }   // namespace ns_ArchiveFile_RdNoSwap
 
@@ -2693,11 +2694,12 @@ extern "C" {
     };
 }
 
-void CompressedArchiveFile_RdNoSwap(void* apThis) {
+unsigned __int64 CompressedArchiveFile_RdNoSwap(void* apThis) {
     VTable* vtable = *(VTable**)apThis;
     uint64_t result = vtable->func_0x28(apThis);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)apThis + 8);
     *field_ptr += result;
+    return result;
 }
 
 // @f4 0x141b5f3f0  bssystem/Archive.cpp:3405

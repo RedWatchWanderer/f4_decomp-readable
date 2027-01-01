@@ -811,12 +811,12 @@ struct NiCollisionData
     char pad30[0x18];
     NiOBBRoot* m_pkOBBRoot;           // 0x48
 
-    void NiCollisionData_TestOBBCollisions(float scale, NiCollisionData* other, NiAVObject* p3, char* xform2, int a, int b);
+    bool NiCollisionData_TestOBBCollisions(float scale, NiCollisionData* other, NiAVObject* p3, char* xform2, int a, int b);
 };
 
 void NiOBBRoot_Transform(NiOBBRoot* shape, void* xform);
 
-void NiCollisionData::NiCollisionData_TestOBBCollisions(float fDeltaTime, NiCollisionData* pkTestData, NiAVObject* pThisObj, char* pOtherObj, int iMaxDepth, int iTestMaxDepth)
+bool NiCollisionData::NiCollisionData_TestOBBCollisions(float fDeltaTime, NiCollisionData* pkTestData, NiAVObject* pThisObj, char* pOtherObj, int iMaxDepth, int iTestMaxDepth)
 {
     NiOBBRoot* shapeA = m_pkOBBRoot;
     char* worldA = m_pkSceneObject + 0x70;
@@ -828,7 +828,7 @@ void NiCollisionData::NiCollisionData_TestOBBCollisions(float fDeltaTime, NiColl
     shapeB->m_fDeltaTime = fDeltaTime;
     shapeB->m_velocity = pkTestData->m_kWorldVelocity;
     NiOBBRoot_Transform(shapeB, worldB);
-    m_pkOBBRoot->TestCollision(pkTestData->m_pkOBBRoot, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth);
+    return m_pkOBBRoot->TestCollision(pkTestData->m_pkOBBRoot, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth);
 }
 }   // namespace ns_NiCollisionData_TestOBBCollisions
 
@@ -866,11 +866,11 @@ struct NiCollisionData {
     float z;
     uint8_t unk30[0x18];
     NiOBBRoot* m_pkOBBRoot;
-    void FindOBBCollisions(float radius, NiCollisionData* second, NiAVObject* c, NiAVObject* d, NiAVObject* e, NiAVObject* body, int g, int h, void* i);
+    int FindOBBCollisions(float radius, NiCollisionData* second, NiAVObject* c, NiAVObject* d, NiAVObject* e, NiAVObject* body, int g, int h, void* i);
 };
 
 // Prepares both shapes and runs the collector.
-void NiCollisionData::FindOBBCollisions(float fDeltaTime, NiCollisionData* pkTestData, NiAVObject* pThisRoot, NiAVObject* pOtherRoot, NiAVObject* pThisObj, NiAVObject* pOtherObj, int iMaxDepth, int iTestMaxDepth, void* bCollision) {
+int NiCollisionData::FindOBBCollisions(float fDeltaTime, NiCollisionData* pkTestData, NiAVObject* pThisRoot, NiAVObject* pOtherRoot, NiAVObject* pThisObj, NiAVObject* pOtherObj, int iMaxDepth, int iTestMaxDepth, void* bCollision) {
     NiOBBRoot* shape = m_pkOBBRoot;
     void* transform = m_pkSceneObject->transform;
     shape->m_fDeltaTime = fDeltaTime;
@@ -884,7 +884,7 @@ void NiCollisionData::FindOBBCollisions(float fDeltaTime, NiCollisionData* pkTes
     shape->y = pkTestData->y;
     shape->z = pkTestData->z;
     NiOBBRoot_Transform(shape, pOtherObj->transform);
-    reinterpret_cast<Collector*>(m_pkOBBRoot)->FindCollisions(pkTestData->m_pkOBBRoot, pThisRoot, pOtherRoot, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth, bCollision);
+    return reinterpret_cast<Collector*>(m_pkOBBRoot)->FindCollisions(pkTestData->m_pkOBBRoot, pThisRoot, pOtherRoot, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth, bCollision);
 }
 }   // namespace ns_NiCollisionData_FindOBBCollisions
 

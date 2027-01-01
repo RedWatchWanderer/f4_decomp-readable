@@ -197575,7 +197575,7 @@
 },
 {
 "address":"0x141ae4bb0",
-"symbol":"?BSISoundOutputModel_GetUseSoSDelay@@YAX_J@Z",
+"symbol":"?BSISoundOutputModel_GetUseSoSDelay@@YA_N_J@Z",
 "size":7
 },
 {
@@ -200877,7 +200877,7 @@
 },
 {
 "address":"0x141aefce0",
-"symbol":"?BSISoundOutputModel_GetAttenuatesWithDistance@ns_BSISoundOutputModel_GetAttenuatesWithDistance@@YAX_J@Z",
+"symbol":"?BSISoundOutputModel_GetAttenuatesWithDistance@ns_BSISoundOutputModel_GetAttenuatesWithDistance@@YA_N_J@Z",
 "size":7
 },
 {
@@ -200897,12 +200897,12 @@
 },
 {
 "address":"0x141aefd20",
-"symbol":"?BSISoundOutputModel_GetStaticAttenuation@ns_BSISoundOutputModel_GetStaticAttenuation@@YAX_J@Z",
+"symbol":"?BSISoundOutputModel_GetStaticAttenuation@ns_BSISoundOutputModel_GetStaticAttenuation@@YAG_J@Z",
 "size":7
 },
 {
 "address":"0x141aefd30",
-"symbol":"?BSISoundOutputModel_GetUsesHRTF@ns_BSISoundOutputModel_GetUsesHRTF@@YAX_J@Z",
+"symbol":"?BSISoundOutputModel_GetUsesHRTF@ns_BSISoundOutputModel_GetUsesHRTF@@YA_N_J@Z",
 "size":7
 },
 {

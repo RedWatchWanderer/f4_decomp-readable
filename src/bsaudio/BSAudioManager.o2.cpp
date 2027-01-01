@@ -2737,11 +2737,10 @@ struct vc0 {
 };
 
 
-void BSISoundOutputModel_GetUseSoSDelay(__int64 self)
+bool BSISoundOutputModel_GetUseSoSDelay(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoGetUseSoSDelay();
-    return;
+    return ((vc0*)((__int64)(self)))->DoGetUseSoSDelay();
 }
 
 // @f4 0x141ae4bc0  bsaudio/BSSoundMessage.h:73

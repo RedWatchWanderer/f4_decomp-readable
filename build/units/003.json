@@ -56600,7 +56600,7 @@
 },
 {
 "address":"0x141b5ea90",
-"symbol":"?ArchiveFile_RdNoSwap@ns_ArchiveFile_RdNoSwap@@YAXPEAX@Z",
+"symbol":"?ArchiveFile_RdNoSwap@ns_ArchiveFile_RdNoSwap@@YA_KPEAX@Z",
 "size":25
 },
 {
@@ -56670,7 +56670,7 @@
 },
 {
 "address":"0x141b5f1e0",
-"symbol":"?CompressedArchiveFile_RdNoSwap@@YAXPEAX@Z",
+"symbol":"?CompressedArchiveFile_RdNoSwap@@YA_KPEAX@Z",
 "size":25
 },
 {

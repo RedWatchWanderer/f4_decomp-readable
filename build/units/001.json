@@ -348,7 +348,7 @@
 },
 {
 "address":"0x141b00280",
-"symbol":"?BSISoundOutputModel_GetReverbSendLevel@ns_BSISoundOutputModel_GetReverbSendLevel@@YAX_J@Z",
+"symbol":"?BSISoundOutputModel_GetReverbSendLevel@ns_BSISoundOutputModel_GetReverbSendLevel@@YAM_J@Z",
 "size":7
 },
 {
@@ -363,7 +363,7 @@
 },
 {
 "address":"0x141b002b0",
-"symbol":"?BSISoundOutputModel_GetUseDoppler@ns_BSISoundOutputModel_GetUseDoppler@@YAX_J@Z",
+"symbol":"?BSISoundOutputModel_GetUseDoppler@ns_BSISoundOutputModel_GetUseDoppler@@YA_N_J@Z",
 "size":7
 },
 {

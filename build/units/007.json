@@ -139693,12 +139693,12 @@
 },
 {
 "address":"0x141be0b90",
-"symbol":"?NiCollisionData_TestOBBCollisions@NiCollisionData@ns_NiCollisionData_TestOBBCollisions@@QEAAXMPEAU12@PEAVNiAVObject@@PEADHH@Z",
+"symbol":"?NiCollisionData_TestOBBCollisions@NiCollisionData@ns_NiCollisionData_TestOBBCollisions@@QEAA_NMPEAU12@PEAVNiAVObject@@PEADHH@Z",
 "size":184
 },
 {
 "address":"0x141be0c50",
-"symbol":"?FindOBBCollisions@NiCollisionData@ns_NiCollisionData_FindOBBCollisions@@QEAAXMPEAU12@PEAUNiAVObject@2@111HHPEAX@Z",
+"symbol":"?FindOBBCollisions@NiCollisionData@ns_NiCollisionData_FindOBBCollisions@@QEAAHMPEAU12@PEAUNiAVObject@2@111HHPEAX@Z",
 "size":229
 },
 {
