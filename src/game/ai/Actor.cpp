@@ -11496,7 +11496,7 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
     __int64 v1160;
     unsigned int v1161;
     unsigned int v1162;
-    unsigned char v1175;
+    unsigned char result;
     objectReference = *(__int64*)((char*)(self) + 224);
     extraList = *(__int64*)((char*)(self) + 256);
     v1013 = ExtraDataList_GetLevCreaOriginalBase(extraList);
@@ -11520,7 +11520,7 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
             DeferredDeleter_Add_TESBoundObject(objectReference);
             {
             v1130 = v1022 + (__int64)104;
-            v1175 = (unsigned char)1;
+            result = (unsigned char)1;
                 Help_1(v1131, v1136, v1130, v1145, v1022, v1146, v1147, self, uistartID, v1160, v1161, v1162);
                 }
 
@@ -11528,9 +11528,9 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
         }
     }
     LocalL:;
-    v1175 = (unsigned char)0;
+    result = (unsigned char)0;
     LCopy:;
-    return v1175;
+    return result;
 }
 
 // @f4 0x140d79360  game/ai/Actor.cpp:9634

@@ -2861,7 +2861,7 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
     unsigned int v1042;
 
     unsigned char crippled;
-    __int64 v1058;
+    __int64 equipper;
 
     unsigned char inCanUseForCombatFurniture;
     unsigned int v1073;
@@ -2905,9 +2905,9 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
 
         crippled = Actor_IsCrippled((*(__int64*)((char*)(arFunctor->apEquipper))), (__int64)(conditionActorValue));
         if (crippled != (unsigned char)0) {
-            v1058 = (__int64)(arFunctor->apEquipper);
+            equipper = (__int64)(arFunctor->apEquipper);
 
-            inCanUseForCombatFurniture = (unsigned char)ActorUtils_InCanUseForCombatFurniture((*(__int64*)((char*)(v1058))));
+            inCanUseForCombatFurniture = (unsigned char)ActorUtils_InCanUseForCombatFurniture((*(__int64*)((char*)(equipper))));
             std::atomic_signal_fence(std::memory_order_seq_cst); v1073 = v1042 + (unsigned int)1;
             if (inCanUseForCombatFurniture == (unsigned char)0) goto LCopy;
         }
@@ -2943,7 +2943,7 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
     unsigned int v1042;
 
     unsigned char crippled;
-    __int64 v1058;
+    __int64 equipper;
 
     unsigned char inCanUseForCombatFurniture;
     unsigned int v1073;
@@ -2987,9 +2987,9 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
 
         crippled = Actor_IsCrippled((*(__int64*)((char*)(arFunctor->apEquipper))), (__int64)(conditionActorValue));
         if (crippled != (unsigned char)0) {
-            v1058 = (__int64)(arFunctor->apEquipper);
+            equipper = (__int64)(arFunctor->apEquipper);
 
-            inCanUseForCombatFurniture = (unsigned char)ActorUtils_InCanUseForCombatFurniture((*(__int64*)((char*)(v1058))));
+            inCanUseForCombatFurniture = (unsigned char)ActorUtils_InCanUseForCombatFurniture((*(__int64*)((char*)(equipper))));
             std::atomic_signal_fence(std::memory_order_seq_cst); v1073 = v1042 + (unsigned int)1;
             if (inCanUseForCombatFurniture == (unsigned char)0) goto LCopy;
         }

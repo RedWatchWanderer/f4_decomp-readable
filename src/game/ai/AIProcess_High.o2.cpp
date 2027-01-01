@@ -10365,14 +10365,14 @@ uint32_t RandomDialogueStoryEventProcessor_ProcessEvent(uint64_t self, uint64_t 
         uint8_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+    const uint64_t processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     localState1.value1 = *reinterpret_cast<const uint32_t*>(arEvt);
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arEvt + 0x4);
-    localState1.value2 = static_cast<uint8_t>(static_cast<uint32_t>(value4));
-    if (value2 == 0) {
+    const uint8_t startedQuest = *reinterpret_cast<const uint8_t*>(arEvt + 0x4);
+    localState1.value2 = static_cast<uint8_t>(static_cast<uint32_t>(startedQuest));
+    if (processLists == 0) {
         return Continue;
     }
-    ProcessLists_ForHighProcessArray_RandomDialogueStoryEventProcessor(value2, reinterpret_cast<uintptr_t>(&localState1));
+    ProcessLists_ForHighProcessArray_RandomDialogueStoryEventProcessor(processLists, reinterpret_cast<uintptr_t>(&localState1));
     return Continue;
 }
 

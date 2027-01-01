@@ -4049,7 +4049,7 @@ __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(layout::BSSystemFileStreame
 {
     __int64 req;
 
-    __int64 v1014;
+    __int64 result;
     unsigned int uival;
     __int64 v1024;
     auto t1 = reinterpret_cast<__int64>(self->pControlRequestQueue);
@@ -4059,11 +4059,11 @@ __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(layout::BSSystemFileStreame
     {
       __int64 v1008;
     v1008 = *(__int64*)((char*)(req) + 64);
-    v1014 = BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(t1 + (__int64)1376768, req);
+    result = BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(t1 + (__int64)1376768, req);
     if (v1007 != (__int64)0) {
         uival = (unsigned int)(*(int*)((char*)(v1007)));
         {
-              __int64& v1014_in1 = v1014;
+              __int64& v1014_in1 = result;
               unsigned int& v1023_in1 = uival;
               __int64& v1007_in1 = v1007;
               v1014_in1 = v1023_in1 + (unsigned int)1;
@@ -4072,11 +4072,11 @@ __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(layout::BSSystemFileStreame
     }
     if (v1008 != (__int64)0) {
         v1024 = *(__int64*)((char*)(v1008));
-        v1014 = ((__int64 (*)(__int64))(*(__int64*)imp_SetEvent))(v1024);
+        result = ((__int64 (*)(__int64))(*(__int64*)imp_SetEvent))(v1024);
     }
     }
     *(__int64*)((char*)(apReq)) = (__int64)0;
-    return v1014;
+    return result;
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_ReleaseRequest
 

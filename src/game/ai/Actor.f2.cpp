@@ -8019,7 +8019,7 @@ float powf_2(float, float);
 
 float CalcFallingDamage(Actor* arActor, float afFallDistance, float afMinFallHeightMult)
 {
-    float v1005;
+    float result;
     float fresult;
     TESObjectCELL* parentCell;
     __int64 v1010;
@@ -8031,13 +8031,13 @@ float CalcFallingDamage(Actor* arActor, float afFallDistance, float afMinFallHei
     float v1030;
     float powf;
     __int64 v1048;
-    v1005 = (float)0;
-    fresult = v1005;
-    if (!(afFallDistance <= v1005)) {
+    result = (float)0;
+    fresult = result;
+    if (!(afFallDistance <= result)) {
         parentCell = arActor->pParentCell;
         v1010 = (__int64)(arActor) + (__int64)208;
         v1012 = *(float*)fShouldersUnderwaterThreshold_uValue_str;
-        pointDeepUnderWater = Actor_IsPointDeepUnderWater(v1005, v1010, (__int64)(parentCell), (int)(0));
+        pointDeepUnderWater = Actor_IsPointDeepUnderWater(result, v1010, (__int64)(parentCell), (int)(0));
         if (!(pointDeepUnderWater >= v1012)) {
             if (reinterpret_cast<__int64>(arActor) == *(__int64*)TESObjectREFR_pPlayerRefr) {
                 v1027 = *(float*)fJumpFallHeightMin_uValue_str;
@@ -8057,8 +8057,8 @@ float CalcFallingDamage(Actor* arActor, float afFallDistance, float afMinFallHei
             }
         }
     }
-    v1005 = fresult;
-    return v1005;
+    result = fresult;
+    return result;
 }
 
 // @f4 0x140dcd290  game/ai/Actor.cpp:34251

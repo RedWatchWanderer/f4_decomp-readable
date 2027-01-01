@@ -1290,7 +1290,7 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
 
     __int64 v1095;
 
-    unsigned char v1126;
+    unsigned char result;
 
     uiobjTypeCount = (unsigned int)0;
 
@@ -1326,14 +1326,14 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
         if ((unsigned char)(rstringTable) != (unsigned char)0) {
             rstringTable = BSScript_Internal_ReadableTypeTable_ReadStructTable(self, aInput, v1093, arVM, (int)(uistructTypeCount));
             if ((unsigned char)(rstringTable) != (unsigned char)0) {
-                v1126 = (unsigned char)1;
+                result = (unsigned char)1;
                 goto LCopy;
             }
         }
     }
-    v1126 = (unsigned char)0;
+    result = (unsigned char)0;
     LCopy:;
-    return v1126;
+    return result;
 }
 }   // namespace ns_BSScript_Internal_ReadableTypeTable_Init
 
