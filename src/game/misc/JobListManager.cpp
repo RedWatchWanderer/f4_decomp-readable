@@ -219,7 +219,7 @@ extern uint32_t JobListManager_ActorRagdollVelocityUpdateListIndex;
 extern uint32_t JobListManager_CellAttachJobListIndex;
 extern uint32_t JobListManager_DynamicJobListIndex;
 
-uint64_t JobListManager_Reset()
+void JobListManager_Reset()
 {
     const uint32_t value1 = JobListManager_ActorProcessJobListIndex;
     const uint64_t value2 = JobListManager_pJobListA;
@@ -239,7 +239,7 @@ uint64_t JobListManager_Reset()
     BSJobs_JobList_Reset(value15);
     CELLJobs_Clear(0);
     ProcessLists_ResetJobs();
-    return ResetParticleUpdates();
+    ResetParticleUpdates();
 }
 }   // namespace ns_JobListManager_Reset
 
@@ -1075,10 +1075,10 @@ namespace ns_JobListManager_Garbage {
 void DeferredDeleter_Update();
 void* NiObjectGarbage_Update();
 
-void* JobListManager_Garbage(void*)
+void JobListManager_Garbage(void*)
 {
     DeferredDeleter_Update();
-    return NiObjectGarbage_Update();
+    NiObjectGarbage_Update();
 }
 }   // namespace ns_JobListManager_Garbage
 
@@ -1352,10 +1352,10 @@ namespace ns_JobListManager_ScriptClear {
 void Script_ClearOptimizations();
 void* ScriptLocals_ClearOptimizations();
 
-void* JobListManager_ScriptClear(void*)
+void JobListManager_ScriptClear(void*)
 {
     Script_ClearOptimizations();
-    return ScriptLocals_ClearOptimizations();
+    ScriptLocals_ClearOptimizations();
 }
 }   // namespace ns_JobListManager_ScriptClear
 
@@ -2858,7 +2858,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Job
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JobListManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JobListManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2867,7 +2867,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JobLis
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JobListManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JobListManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JobListManager
 
@@ -3313,10 +3313,9 @@ void InitINISetting_bMultiThreadMovement_General()
 extern float fHk2BSScaleSC_JobListManager;
 extern float fBS2HkScaleSC_JobListManager;
 
-float init_bhkConvert_fBS2HkScaleSC_JobListManager()
+void init_bhkConvert_fBS2HkScaleSC_JobListManager()
 {
     fBS2HkScaleSC_JobListManager = 1.0f / fHk2BSScaleSC_JobListManager;
-    return 1.0f / fHk2BSScaleSC_JobListManager;
 }
 
 // @f4 0x142a9b6c0  bspathfinding/MovementDefines.h:247

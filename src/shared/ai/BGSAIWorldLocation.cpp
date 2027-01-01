@@ -5636,19 +5636,19 @@ void BSResource_Streamer_TableRemove_BSAnimationDBData(PendingStoreSmall* store,
 // @f4 0x140007190  bscore/bsautolock.h:46
 // Publishes the null replacement across all threads: fence first, then the
 // atomic swap that hands back the previous value.
-long BSAutoLockDefaultPolicy_BSNonReentrantSpinLock_Unlock(long* target)
+void BSAutoLockDefaultPolicy_BSNonReentrantSpinLock_Unlock(long* target)
 {
     _mm_mfence();
-    return _InterlockedExchange(target, 0);
+    _InterlockedExchange(target, 0);
 }
 
 // @f4 0x1400071a0  bscore/BSNonReentrantSpinLock.h:72
 // Releases the lock: the fence publishes earlier writes, then the owner slot is cleared
 // and the previous owner is handed back.
-int BSNonReentrantSpinLock_Unlock(int *pOwner)
+void BSNonReentrantSpinLock_Unlock(int *pOwner)
 {
     _mm_mfence();
-    return (int)_InterlockedExchange((long *)pOwner, 0);
+    _InterlockedExchange((long *)pOwner, 0);
 }
 
 // @f4 0x1400071b0  bsresource/bsresourcestreamer.h:352
@@ -5695,9 +5695,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldL
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocation()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocation()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocation);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocation);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocation
 
@@ -5707,9 +5707,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAI
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocation()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocation()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocation);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocation);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocation
 
@@ -5719,9 +5719,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLo
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocation()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocation()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocation);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocation);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocation
 
@@ -5730,9 +5730,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLoca
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocation()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocation()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocation);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocation);
 }
 
 // @f4 0x14299fde0  bsanimation/BSSubGraphDataTypes.h:71

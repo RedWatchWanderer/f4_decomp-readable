@@ -1531,7 +1531,7 @@ void BGSGameScriptBroadcastEventMgr_lambda_c45d90f3_operator_call(void* owner, S
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_GetErrorMsg(MessageObject* object, void* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1541,7 +1541,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptBroadcastEventMgr_lambda_c45d90f3_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(destination, &object->name);
+    BSFixedString_operator_assign(destination, &object->name);
 }
 
 // @f4 0x1412ea200  bscore/BSTArray.inl:1478

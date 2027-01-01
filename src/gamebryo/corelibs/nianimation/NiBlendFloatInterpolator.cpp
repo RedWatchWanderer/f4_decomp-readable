@@ -21,11 +21,10 @@ struct SlotHolder {
 };
 
 // Copies the slot from the source object into the destination object.
-int NiBlendFloatInterpolator_CopyMembers(SlotHolder* source, SlotHolder* pkDest) {
+void NiBlendFloatInterpolator_CopyMembers(SlotHolder* source, SlotHolder* pkDest) {
     NiBlendInterpolator_CopyMembers(source, pkDest);
     int value = source->slot;
     pkDest->slot = value;
-    return value;
 }
 
 // @f4 0x141c251e0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:158

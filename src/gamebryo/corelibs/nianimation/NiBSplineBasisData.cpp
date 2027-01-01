@@ -464,10 +464,9 @@ void NiBSplineBasis_float_3_LoadBinary(uint32_t* value, NiStream* kStream)
 
 // @f4 0x141c35210  gamebryo/corelibs/nianimation/nibsplinebasis.inl:149
 
-uint64_t NiBSplineBasis_float_3_SaveBinary(uint64_t self, NiStream* kStream)
+void NiBSplineBasis_float_3_SaveBinary(uint64_t self, NiStream* kStream)
 {
-    const uint64_t callResult1 = kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self), 4);
-    return callResult1;
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self), 4);
 }
 
 // @f4 0x142af15d0  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:20

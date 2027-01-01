@@ -877,7 +877,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Rad
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -886,7 +886,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioM
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager
 
@@ -1425,9 +1425,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object TheInitialLoadListener is statically initialised with the `anonymous namespace'::InitialLoadListener vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::InitialLoadListener object.
-int RegisterExitDestructor_InitialLoadListener()
+void RegisterExitDestructor_InitialLoadListener()
 {
-    return atexit_atonexit(atexit_TheInitialLoadListener);
+    atexit_atonexit(atexit_TheInitialLoadListener);
 }
 }   // namespace ns_init_TheInitialLoadListener
 
@@ -1438,9 +1438,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object TheLoadGameListener is statically initialised with the `anonymous namespace'::LoadGameListener vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::LoadGameListener object.
-int RegisterExitDestructor_LoadGameListener()
+void RegisterExitDestructor_LoadGameListener()
 {
-    return atexit_atonexit(atexit_TheLoadGameListener);
+    atexit_atonexit(atexit_TheLoadGameListener);
 }
 }   // namespace ns_init_TheLoadGameListener
 
@@ -1451,9 +1451,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object ThePlayerCellListener is statically initialised with the `anonymous namespace'::PlayerCellListener vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::PlayerCellListener object.
-int RegisterExitDestructor_PlayerCellListener()
+void RegisterExitDestructor_PlayerCellListener()
 {
-    return atexit_atonexit(atexit_ThePlayerCellListener);
+    atexit_atonexit(atexit_ThePlayerCellListener);
 }
 }   // namespace ns_init_ThePlayerCellListener
 
@@ -1464,9 +1464,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object TheWorkshopListener is statically initialised with the `anonymous namespace'::WorkshopListener vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::WorkshopListener object.
-int RegisterExitDestructor_WorkshopListener()
+void RegisterExitDestructor_WorkshopListener()
 {
-    return atexit_atonexit(atexit_TheWorkshopListener);
+    atexit_atonexit(atexit_TheWorkshopListener);
 }
 }   // namespace ns_init_TheWorkshopListener
 
@@ -1578,10 +1578,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_RadioManager {
 extern float fHk2BSScaleSC_RadioManager;
 extern float fBS2HkScaleSC_RadioManager;
 
-float init_bhkConvert_fBS2HkScaleSC_RadioManager()
+void init_bhkConvert_fBS2HkScaleSC_RadioManager()
 {
     fBS2HkScaleSC_RadioManager = 1.0f / fHk2BSScaleSC_RadioManager;
-    return 1.0f / fHk2BSScaleSC_RadioManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_RadioManager
 

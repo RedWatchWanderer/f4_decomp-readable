@@ -348,7 +348,7 @@ struct NiAGDDataStream   // the members used here
 };
 
 
-uint64_t NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(NiAGDDataStream* self, NiStream* kStream)
+void NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(NiAGDDataStream* self, NiStream* kStream)
 {
     uint8_t uivalue;
     kStream->m_pkIstr->Read(&uivalue, 4);
@@ -363,8 +363,7 @@ uint64_t NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(NiAGDDataStream* se
     self->m_uiStride = static_cast<uint8_t>(static_cast<uint32_t>(value21));
     kStream->m_pkIstr->Read(&uivalue, 4);
     kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x8, 4);
-    const uint64_t callResult7 = kStream->m_pkIstr->Read(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self)), 1);
-    return callResult7;
+    kStream->m_pkIstr->Read(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self)), 1);
 }
 }   // namespace ns_NiAdditionalGeometryData_NiAGDDataStream_LoadBinary
 

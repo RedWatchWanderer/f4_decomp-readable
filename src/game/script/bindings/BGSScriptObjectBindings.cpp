@@ -6476,7 +6476,7 @@ void BGSScriptObjectBindings_lambda_9581e4b0_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg(MessageObject* object, void* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6486,7 +6486,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSScriptObjectBindings_lambda_9581e4b0_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(destination, &object->name);
+    BSFixedString_operator_assign(destination, &object->name);
 }
 
 // @f4 0x1413e3330  bsscript/BSScriptErrorLogger.h:164
@@ -6509,7 +6509,7 @@ int atexit_atonexit(void (*cleanup)());
 void BGSScriptObjectBindings_lambda_ef55d7a0_operator_call(ErrorSource* source, BSFixedString* message);
 BSFixedString* BSFixedString_operator_assign(BSFixedString* destination, const BSFixedString* source);
 
-BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_GetErrorMsg(CachedErrorMessage* error, BSFixedString* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_GetErrorMsg(CachedErrorMessage* error, BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -6520,7 +6520,7 @@ BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_GetError
 
     if (error->sCachedValue.pData == BSFixedString_QEmptyString_empty.pData)
         BGSScriptObjectBindings_lambda_ef55d7a0_operator_call(error->Functor, &error->sCachedValue);
-    return BSFixedString_operator_assign(arMessage, &error->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &error->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_GetErrorMsg
 

@@ -739,16 +739,16 @@ namespace ns_GameScript_Internal_StatsEventList_Unregister {
 struct StatsEventList {
     void* unk00;   // 00
     char Objects_pBuffer[8];  // 08
-    void* Unregister(void* item);
+    void Unregister(void* item);
 };
 
 void* BSTArray_ConditionalRemove_lambda_ef217828(void* list, void** item, bool flag);
 
 // src: reasoned; passes the address of its second argument to BSTArray_ConditionalRemove_lambda_ef217828 for the list at +8. Name unknown.
-void* StatsEventList::Unregister(void* aspObject)
+void StatsEventList::Unregister(void* aspObject)
 {
     void* local = aspObject;
-    return BSTArray_ConditionalRemove_lambda_ef217828(Objects_pBuffer, &local, true);
+    BSTArray_ConditionalRemove_lambda_ef217828(Objects_pBuffer, &local, true);
 }
 }   // namespace ns_GameScript_Internal_StatsEventList_Unregister
 
@@ -767,13 +767,13 @@ void* BSTArray_ConditionalRemove_lambda_1c5c8b85(void* list, const Item& item, b
 struct StatsEventList {
     void* unk00;   // 00
     char Objects_pBuffer[8];  // 08
-    void* DispatchEvents(void* first, int second, void* third);
+    void DispatchEvents(void* first, int second, void* third);
 };
 
 // src: reasoned; adds an item built from the three values to the +8 list. Name unknown.
-void* StatsEventList::DispatchEvents(void* aStat, int aValue, void* arVM)
+void StatsEventList::DispatchEvents(void* aStat, int aValue, void* arVM)
 {
-    return BSTArray_ConditionalRemove_lambda_1c5c8b85(Objects_pBuffer, Item(aStat, aValue, arVM), true);
+    BSTArray_ConditionalRemove_lambda_1c5c8b85(Objects_pBuffer, Item(aStat, aValue, arVM), true);
 }
 }   // namespace ns_GameScript_Internal_StatsEventList_DispatchEvents
 
@@ -3841,7 +3841,7 @@ void BGSGameScriptTrackedStatsEventHandler_lambda_cfe91902_operator_call(void* o
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_cfe91902_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_cfe91902_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -3851,7 +3851,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_cfe91902_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptTrackedStatsEventHandler_lambda_cfe91902_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cfe91902_GetErrorMsg
 

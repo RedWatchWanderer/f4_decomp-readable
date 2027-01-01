@@ -1759,7 +1759,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Tar
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TargetValueModifierEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TargetValueModifierEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1768,7 +1768,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Target
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TargetValueModifierEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TargetValueModifierEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TargetValueModifierEffect
 
@@ -1883,9 +1883,9 @@ extern "C" {
 extern unsigned char calmRegistrar[];
 
 // Dynamic initializer for the calm active-effect registrar. // src: PDB 1.10.155
-void* init_calmRegistrar()
+void init_calmRegistrar()
 {
-    return ActiveEffectFactory_AutoAERegistrar_ctor(calmRegistrar, EffectArchetypes::CALM, TargetValueModifierEffect_Instantiate, nullptr, TargetValueModifierEffect_CheckTarget);
+    ActiveEffectFactory_AutoAERegistrar_ctor(calmRegistrar, EffectArchetypes::CALM, TargetValueModifierEffect_Instantiate, nullptr, TargetValueModifierEffect_CheckTarget);
 }
 
 // @f4 0x142a99040  game/magic/TargetValueModifierEffect.cpp:40
@@ -1906,10 +1906,9 @@ void init_demoralizeRegistrar()
 extern float fHk2BSScaleSC_TargetValueModifierEffect;
 extern float fBS2HkScaleSC_TargetValueModifierEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_TargetValueModifierEffect()
+void init_bhkConvert_fBS2HkScaleSC_TargetValueModifierEffect()
 {
     fBS2HkScaleSC_TargetValueModifierEffect = 1.0f / fHk2BSScaleSC_TargetValueModifierEffect;
-    return 1.0f / fHk2BSScaleSC_TargetValueModifierEffect;
 }
 
 // @f4 0x142a99090  bspathfinding/MovementDefines.h:247

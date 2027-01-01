@@ -24,10 +24,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSCameraShot();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_BGSBGSCameraShot()
+void init_BSScript_Constants_sBaseObjectNameC_BGSBGSCameraShot()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSBGSCameraShot, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSCameraShot);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSCameraShot);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSCameraShot
 
@@ -54,10 +54,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSCameraShot();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_BGSBGSCameraShot()
+void init_BSScript_Constants_sSelfVarNameC_BGSBGSCameraShot()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSBGSCameraShot, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSBGSCameraShot);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSBGSCameraShot);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSCameraShot
 
@@ -69,10 +69,10 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSCameraShot();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_BGSBGSCameraShot()
+void init_BSScript_Constants_sStateVarNameC_BGSBGSCameraShot()
 {
     BSFixedString_ctor_char(&sStateVarNameC_BGSBGSCameraShot, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSCameraShot);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSCameraShot);
 }
 
 // @f4 0x142ad1f40  bsscript/bsscriptconstants.h:43

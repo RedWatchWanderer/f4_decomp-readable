@@ -898,7 +898,7 @@ struct BGSCellNumericIDArrayMap {
     uint64_t unk08;
 };
 
-int BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry_unsigned_int_BGSCellNumericIDArrayMap_ptr* pentry = self->pTable;
     if (pentry != nullptr)
@@ -941,7 +941,6 @@ int BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer(BSTScatte
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer
 

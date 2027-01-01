@@ -899,7 +899,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t self, uint64_t kStream)
+void NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t self, uint64_t kStream)
 {
     const uint64_t callResult241 = NiStream_ResolveLinkID(kStream);
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self);
@@ -928,7 +928,6 @@ uint64_t NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t self, uint64_t 
     const uint64_t value1661 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
     const uint64_t callResult1791 = reinterpret_cast<DispatchInterface_b3*>(value1661)->DoRead(self + 0x14, 4);
     *reinterpret_cast<uint64_t*>(value1661 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1661 + 0x8) + callResult1791);
-    return callResult1791;
 }
 }   // namespace ns_NiBlendInterpolator_InterpArrayItem_LoadBinary
 
@@ -990,7 +989,7 @@ public:
     virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t self, uint64_t kStream)
+void NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t self, uint64_t kStream)
 {
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     reinterpret_cast<NiStream*>(kStream)->SaveLinkID(value2);
@@ -1006,7 +1005,6 @@ uint64_t NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t self, uint64_t 
     const uint64_t value16 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_92*>(value16)->DoWrite(self + 0x14, 4);
     *reinterpret_cast<uint64_t*>(value16 + 0x8) = (*reinterpret_cast<const uint64_t*>(value16 + 0x8) + callResult5);
-    return callResult5;
 }
 }   // namespace ns_NiBlendInterpolator_InterpArrayItem_SaveBinary
 

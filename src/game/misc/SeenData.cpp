@@ -218,9 +218,9 @@ struct SeenData
 
 extern void* BGSLoadGameBuffer_LoadDataEndian(void* source, void* dest, unsigned int size, unsigned int count);
 
-void* SeenData_LoadGame(SeenData* self, BGSLoadFormBuffer* apLoadGameBuffer)
+void SeenData_LoadGame(SeenData* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self->pSeenBits, 32, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self->pSeenBits, 32, 4);
 }
 }   // namespace ns_SeenData_LoadGame
 

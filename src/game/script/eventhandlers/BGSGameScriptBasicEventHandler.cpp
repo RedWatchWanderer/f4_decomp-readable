@@ -13045,10 +13045,10 @@ void BSFixedString_ctor_char(void** str, const char* text);
 int atexit_atonexit(void (*func)());
 
 // src: STRING "OnPlayerEnterVertibird": static initializer for the cached event name string.
-int InitOnPlayerEnterVertibirdString()
+void InitOnPlayerEnterVertibirdString()
 {
     BSFixedString_ctor_char(&sOnPlayerEnterVertibirdEventC, "OnPlayerEnterVertibird");
-    return atexit_atonexit(atexit_sOnPlayerEnterVertibirdEventC);
+    atexit_atonexit(atexit_sOnPlayerEnterVertibirdEventC);
 }
 }   // namespace ns_init_sOnPlayerEnterVertibirdEventC
 
@@ -13111,10 +13111,10 @@ void BSFixedString_ctor_char(FixedString* eventName, const char* text);
 void atexit_sOnPlayerLoadGameEventC();
 int atexit_atonexit(void (*cleanup)());
 
-int init_sOnPlayerLoadGameEventC()
+void init_sOnPlayerLoadGameEventC()
 {
     BSFixedString_ctor_char(&sOnPlayerLoadGameEventC, "OnPlayerLoadGame");
-    return atexit_atonexit(atexit_sOnPlayerLoadGameEventC);
+    atexit_atonexit(atexit_sOnPlayerLoadGameEventC);
 }
 }   // namespace ns_init_sOnPlayerLoadGameEventC
 

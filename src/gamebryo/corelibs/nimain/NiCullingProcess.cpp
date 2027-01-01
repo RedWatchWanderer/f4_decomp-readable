@@ -425,14 +425,13 @@ uint32_t Flags::NiAVObject_QPreProcessedNode() const
 }
 
 // @f4 0x141bc4f20  gamebryo/corelibs/nimain/NiAVObject.inl:134
-uint64_t NiAVObject_SetAccumulated(layout::NiAVObject* self, uint64_t abAccumulated)
+void NiAVObject_SetAccumulated(layout::NiAVObject* self, uint64_t abAccumulated)
 {
     if (!(static_cast<uint8_t>(abAccumulated) == 0)) {
         self->m_uFlags.Flags = (self->m_uFlags.Flags | 0x40000000000ULL);
-        return 0x40000000000ULL;
+        return;
     }
     self->m_uFlags.Flags = (self->m_uFlags.Flags & 0xfffffbffffffffffULL);
-    return 0xfffffbffffffffffULL;
 }
 
 // @f4 0x141bc4f50  gamebryo/corelibs/nimain/NiCullingProcess.h:109

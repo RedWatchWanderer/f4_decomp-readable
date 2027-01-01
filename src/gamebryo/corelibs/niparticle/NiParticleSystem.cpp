@@ -616,7 +616,7 @@ struct NiParticleSystem { char pad00[0x130]; layout::NiPointer_NiProperty spProp
 uint64_t NiParticleSystem_UpdateSystemTransform(NiParticleSystem*, NiUpdateData*);
 uint64_t BSGeometry_UpdateDownwardPass(uint64_t, NiUpdateData*, uint32_t);
 
-uint64_t NiParticleSystem_UpdateDownwardPass(NiParticleSystem* self, NiUpdateData* UpdateData, uint32_t uFlags)
+void NiParticleSystem_UpdateDownwardPass(NiParticleSystem* self, NiUpdateData* UpdateData, uint32_t uFlags)
 {
     const uint32_t value181 = UpdateData->Flags;
     if (!((static_cast<uint8_t>((value181 >> 1)) & 1) == 0)) {
@@ -632,7 +632,6 @@ uint64_t NiParticleSystem_UpdateDownwardPass(NiParticleSystem* self, NiUpdateDat
             UpdateData->Flags = (UpdateData->Flags | 0x200000);
         }
     }
-    return reinterpret_cast<uint64_t>(value661);
 }
 }   // namespace ns_NiParticleSystem_UpdateDownwardPass
 
@@ -1847,7 +1846,7 @@ struct NiTPointerListBase {
     uint32_t m_kAllocator;
 };
 
-uint64_t NiTPointerListBase_AddHead_NiPSysModifier(NiTPointerListBase* typed1, uint64_t element)
+void NiTPointerListBase_AddHead_NiPSysModifier(NiTPointerListBase* typed1, uint64_t element)
 {
     const uint64_t pkNode = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
     const uint64_t value381 = *reinterpret_cast<const uint64_t*>(pkNode + 0x10);
@@ -1876,7 +1875,6 @@ uint64_t NiTPointerListBase_AddHead_NiPSysModifier(NiTPointerListBase* typed1, u
     }
     typed1->m_kAllocator = (typed1->m_kAllocator + 1);
     typed1->m_pkHead = pkNode;
-    return value941;
 }
 }   // namespace ns_NiTPointerListBase_AddHead_NiPSysModifier
 

@@ -9243,10 +9243,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem()
+void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSGameScriptFragmentSystem, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem
 
@@ -9273,10 +9273,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem()
+void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSGameScriptFragmentSystem, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem
 

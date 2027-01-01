@@ -202,12 +202,12 @@ void NiFogProperty_RegisterStreamables(void)
 uint64_t NiProperty_SaveBinary();
 uint64_t NiColor_SaveBinary(uint64_t, NiStream*);
 
-uint64_t NiFogProperty_SaveBinary(uint64_t self, NiStream* kStream)
+void NiFogProperty_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiProperty_SaveBinary();
     kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x28), 2);
     kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x2c), 4);
-    return NiColor_SaveBinary(self + 0x30, kStream);
+    NiColor_SaveBinary(self + 0x30, kStream);
 }
 
 // @f4 0x141bd2030  gamebryo/corelibs/nimain/NiFogProperty.cpp:155

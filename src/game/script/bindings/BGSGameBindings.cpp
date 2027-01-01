@@ -3638,13 +3638,12 @@ extern unsigned char BSShaderManager_St_PendingForceDisableSSR;
 extern unsigned char BSShaderManager_St_PendingForceDisableGodrays;
 extern unsigned char BSShaderManager_St_PendingForceDisableDirLights;
 
-int GameScript_BindGameToScript_st_Game_ForceDisableSSRGodraysDirLight_Game_ForceDisableSSRGodraysDirLight(void* apArg1, void* apArg2, void* apArg3, unsigned char arg1, unsigned char arg2, unsigned char arg3)
+void GameScript_BindGameToScript_st_Game_ForceDisableSSRGodraysDirLight_Game_ForceDisableSSRGodraysDirLight(void* apArg1, void* apArg2, void* apArg3, unsigned char arg1, unsigned char arg2, unsigned char arg3)
 {
     BSShaderManager_St_PendingForceDisableSSR = arg1;
     BSShaderManager_St_PendingForceDisableGodrays = arg2;
     BSShaderManager_St_PendingForceDisableDirLights = arg3;
     BSShaderManager_St_uiForceDisableFrame = BSShaderManager_St_uiFrameCount;
-    return BSShaderManager_St_uiFrameCount;
 }
 
 // @f4 0x1413c57f0  game/script/bindings/BGSGameBindings.cpp:1224
@@ -3833,7 +3832,7 @@ struct Object3
 
 extern Object* pPlayer;
 
-Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void* apArg1, void* apArg2, void* apArg3, bool arg1, bool arg2, bool arg3)
+void GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void* apArg1, void* apArg2, void* apArg3, bool arg1, bool arg2, bool arg3)
 {
     Object2* value3;
     if (arg1 != 0)
@@ -3859,10 +3858,9 @@ Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void
     if (arg3 != 0)
     {
         value3->m0 |= 4;
-        return value3;
+        return;
     }
     value3->m0 &= -5;
-    return value3;
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen
 

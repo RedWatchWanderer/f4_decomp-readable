@@ -217,7 +217,7 @@ public:
 };
 uint64_t NiPoint3_SaveBinary(uint64_t, NiStream*);
 
-uint64_t NiPSysDragModifier_SaveBinary(NiPSysDragModifier* self, NiStream* kStream)
+void NiPSysDragModifier_SaveBinary(NiPSysDragModifier* self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
     NiAVObject* value3 = self->m_pkDragObj;
@@ -225,8 +225,7 @@ uint64_t NiPSysDragModifier_SaveBinary(NiPSysDragModifier* self, NiStream* kStre
     NiPoint3_SaveBinary(reinterpret_cast<uint64_t>(&self->m_kDragAxis), kStream);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x44, 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x48, 4);
-    const uint64_t callResult6 = kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x4c, 4);
-    return callResult6;
+    kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x4c, 4);
 }
 
 // @f4 0x141c6f380  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:30

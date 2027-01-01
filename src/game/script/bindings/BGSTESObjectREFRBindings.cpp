@@ -4776,9 +4776,9 @@ namespace BGSMotorAction { bool SetOn(TESObjectREFR& arRef, bool abOn); }
 namespace GameScript {
 
 // src: STRING "FanMotorOn" (native function of the script class ObjectReference)
-bool mem_ObjectReference_FanMotorOn(BSScript::IVirtualMachine*, unsigned int, TESObjectREFR* apSelf, bool arg1)
+void mem_ObjectReference_FanMotorOn(BSScript::IVirtualMachine*, unsigned int, TESObjectREFR* apSelf, bool arg1)
 {
-    return BGSMotorAction::SetOn(*apSelf, arg1);
+    BGSMotorAction::SetOn(*apSelf, arg1);
 }
 
 }

@@ -88,10 +88,10 @@ FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings();
 int atexit_atonexit(void (*cleanup)());
 
-int init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings()
+void init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSActorValueBindings, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings
 
@@ -116,10 +116,10 @@ void BSFixedString_ctor_char(FixedString* destination, const char* text);
 void atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings();
 int atexit_atonexit(void (*cleanup)());
 
-int init_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings()
+void init_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSActorValueBindings, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings
 

@@ -3559,11 +3559,10 @@ struct Object
 };
 
 
-int GameScript_mem_Actor_SetHeadTracking(void* apVM, void* auiStackID, Object* apSelf, unsigned char arg1)
+void GameScript_mem_Actor_SetHeadTracking(void* apVM, void* auiStackID, Object* apSelf, unsigned char arg1)
 {
     apSelf->m130 &= 0x7fffffff;
     apSelf->m130 |= arg1 << 0x1f;
-    return arg1 << 0x1f;
 }
 }   // namespace ns_GameScript_mem_Actor_SetHeadTracking
 
@@ -3872,7 +3871,7 @@ char* MovementControllerNPC_SetAIDriven(char*);
 char* MovementControllerNPC_SetControlsDriven(char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-char* GameScript_mem_Actor_SetPlayerControls(char* apVM, char* auiStackID, char* apSelf, uint8_t arg1)
+void GameScript_mem_Actor_SetPlayerControls(char* apVM, char* auiStackID, char* apSelf, uint8_t arg1)
 {
     char* result1 = Actor_QMovementControllerNPC(apSelf);
     char* value2 = *reinterpret_cast<char**>(result1);
@@ -3882,12 +3881,12 @@ char* GameScript_mem_Actor_SetPlayerControls(char* apVM, char* auiStackID, char*
         char* result5 = Actor_QMovementControllerNPC(apSelf);
         char* value6 = *reinterpret_cast<char**>(result5);
         if (arg1 != 0) {
-            return MovementControllerNPC_SetControlsDriven(value6);
+            MovementControllerNPC_SetControlsDriven(value6);
+            return;
         }
-        char* result7 = MovementControllerNPC_SetAIDriven(value6);
-        return result7;
+        MovementControllerNPC_SetAIDriven(value6);
+        return;
     }
-    return result1;
 }
 }   // namespace ns_GameScript_mem_Actor_SetPlayerControls
 
@@ -3927,27 +3926,27 @@ extern uint64_t TESObjectREFR_pPlayerRefr;
 extern uint64_t tes;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
-uint64_t GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
+void GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apSelf + 0x418);
     if (arg1 == value1) {
-        return arg1;
+        return;
     }
     const uint64_t value2 = TESObjectREFR_pPlayerRefr;
-    const uint64_t callResult1 = Actor_SwitchRace(apSelf, arg1, apSelf == value2, 1);
+    Actor_SwitchRace(apSelf, arg1, apSelf == value2, 1);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apSelf + 0xb8);
     if (value4 == 0) {
-        return callResult1;
+        return;
     }
     const uint64_t value5 = tes;
     const uint64_t callResult2 = TES_IsCellLoaded(value5, value4, 0);
     if (static_cast<uint8_t>(callResult2) == 0) {
-        return callResult2;
+        return;
     }
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apSelf + 0x300);
     AIProcess_Set3DUpdateFlag(value7, RESET_MODEL | RESET_SKIN | RESET_HEAD | RESET_SCALE);
     const uint64_t value9 = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-    return ModelLoader_QueueReference(value9, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
+    ModelLoader_QueueReference(value9, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
 }
 }   // namespace ns_GameScript_mem_Actor_SetRace
 
@@ -3977,14 +3976,15 @@ uint64_t GameScript_LogFormError_TESForm(uint64_t, uint64_t, uint64_t, uint32_t,
 uint64_t AIProcess_SetAvoidPlayer(AIProcess*, uint8_t);
 
 
-uint64_t GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID, Actor* apSelf, uint64_t arg1)
+void GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID, Actor* apSelf, uint64_t arg1)
 {
     AIProcess* pproc = apSelf->pCurrentProcess;
     if (!(pproc == 0)) {
-        return AIProcess_SetAvoidPlayer(pproc, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))));
+        AIProcess_SetAvoidPlayer(pproc, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))));
+        return;
     } else {
-        const uint64_t callResult561 = GameScript_LogFormError_TESForm(reinterpret_cast<uint64_t>(apSelf), reinterpret_cast<uintptr_t>("has no AI process, so cannot SetAvoidPlayer on it."), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
-        return callResult561;
+        GameScript_LogFormError_TESForm(reinterpret_cast<uint64_t>(apSelf), reinterpret_cast<uintptr_t>("has no AI process, so cannot SetAvoidPlayer on it."), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
+        return;
     }
 }
 }   // namespace ns_GameScript_mem_Actor_SetAvoidPlayer
