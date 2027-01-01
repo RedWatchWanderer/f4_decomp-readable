@@ -299,10 +299,6 @@ bool BGSTESEffectShaderBindings_lambda_b2925ff1_helper_func_cdecl(void* aHandle)
 
 // @f4 0x1413e97f0
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader(void* apArg1, int apArg2)
@@ -310,21 +306,13 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader
 
 // @f4 0x1413e9850
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_TESEffectShader(void* apArg1, int apArg2)
@@ -332,11 +320,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESEffectShader(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <utility>
+#include "MemoryManager.h"
 
 // @f4 0x1413b6270  bsscript/bsscripttypetraitsobject.inl:44
 // src: PDB 1.10.155 name BSScript::Internal::CreateVarFromValue.
@@ -61,8 +62,6 @@ struct _1413b6270_VM {
 };
 
 extern "C" {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 _1413b6270_VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(_1413b6270_VarType* out, _1413b6270_TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(_1413b6270_VarType* vt);
 const char* BSFixedString_QString(void* p);
@@ -72,15 +71,6 @@ void BSScript_Variable_Cleanup(_1413b6270_Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(_1413b6270_Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-}
-
-static inline void* GetMemMgr_1413b6270() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
 }
 
 struct _1413b6270_ObjPtr {
@@ -90,7 +80,7 @@ struct _1413b6270_ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager_Deallocate(GetMemMgr_1413b6270(), p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

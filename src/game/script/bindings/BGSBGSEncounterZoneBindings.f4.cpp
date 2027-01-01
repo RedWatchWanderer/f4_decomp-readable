@@ -35,6 +35,7 @@
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSBaseAlias.h"
 #include "types/BGSMessage.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413a66d0  game/script/bindings/BGSBGSEncounterZoneBindings.cpp:74
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -221,10 +222,6 @@ namespace GameScript
 namespace ns_GameScript_BindBGSEncounterZoneToScript {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
 void GameScript_mem_EncounterZone_CountActors();
 void* __fastcall BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(void* obj, const char* fnName, const char* clsName, void (*cb)(), void* vmHolder);
 void GameScript_mem_EncounterZone_GetActors();
@@ -277,30 +274,21 @@ struct BSTSmartPointer_BSScript_IVirtualMachine {
 // src: PC_PDB_2019 0x1413a6a30
 void BindBGSEncounterZoneToScript(BSTSmartPointer_BSScript_IVirtualMachine* holder) {
     AutoTag guard(0x17);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (obj0) {
         obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(obj0, "CountActors", "EncounterZone", &GameScript_mem_EncounterZone_CountActors, holder));
     } else {
         obj0 = 0;
     }
     holder->pPtr->BindNativeMethod(obj0);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    NativeFn* obj1 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    NativeFn* obj1 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (obj1) {
         obj1 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_ctor_BGSEncounterZone(obj1, "GetActors", "EncounterZone", &GameScript_mem_EncounterZone_GetActors, holder));
     } else {
         obj1 = 0;
     }
     holder->pPtr->BindNativeMethod(obj1);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    NativeFn* obj2 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    NativeFn* obj2 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (obj2) {
         BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(obj2, "Reset", "EncounterZone", false, 0);
         obj2->vtbl = BSScript_NativeFunction0_BGSEncounterZone_void_vftable;
@@ -1184,8 +1172,6 @@ struct IVirtualMachine {
 };
 
 extern "C" {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
@@ -1195,15 +1181,6 @@ void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-}
-
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
 }
 
 struct ObjPtr {
@@ -1213,7 +1190,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager_Deallocate(GetMemMgr(), p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

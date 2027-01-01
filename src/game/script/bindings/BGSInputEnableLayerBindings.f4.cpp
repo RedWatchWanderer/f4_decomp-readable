@@ -4,17 +4,13 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "types/BSInputEnableLayer.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413cfe20  game/script/bindings/BGSInputEnableLayerBindings.cpp:26
 namespace BSScript { class IVirtualMachine; }
 
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern const char BSInputEnableManager_DebugNameFunctor_lambda_3f645720_vftable;
-
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-void MemoryManager_Deallocate(void* manager, void* address, bool aligned);
 
 template <class T>
 class IntrusivePointer {
@@ -24,9 +20,7 @@ public:
     ~IntrusivePointer() {
         T* current = pPtr;
         if (current && current->DecRef() == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, current, false);
+            MemoryManager::Instance().Deallocate(current, false);
         }
     }
 

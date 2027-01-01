@@ -223,11 +223,7 @@ namespace ns_GameScript_latentMem_Scroll_Cast {
 // The vtable of ScrollCastFunctor and the globals used by the latent cast function.
 extern "C" {
     extern char GameScript_ScrollCastFunctor_vftable;                 // ScrollCastFunctor vftable
-    extern char MemoryManager_Instance_cbuffer;                 // memory manager buffer
-    extern unsigned int MemoryManager_Instance_uiinitFence;         // memory manager init fence
     extern void* BSTSingletonSDMBase_pinstanceS_GameVM;                // GameVM singleton
-    void MemoryManager_UpdateInitState(char*, unsigned int*);
-    void* MemoryManager_Allocate(void*, size_t, unsigned int, bool);
     unsigned int* TESObjectREFR_GetHandle(void*, unsigned int*);
     bool GameVM_QueueRenderSafeCall(void*, void*);
 }
@@ -278,11 +274,8 @@ namespace {
 bool latentMem_Scroll_Cast(BSScript::IVirtualMachine* apVM, unsigned int auiStackID,
                            ScrollItem* apSelf, TESObjectREFR* arg1, TESObjectREFR* arg2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     ScrollCastFunctor* functor = static_cast<ScrollCastFunctor*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, false));
+        MemoryManager::Instance().Allocate(0x28, 0, false));
 
     if (functor) {
         unsigned int hArg2, hArg1;
@@ -599,11 +592,6 @@ struct ScrollCastFunctorFactory
 
 extern const void* const GameScript_ConcreteDelayFunctorFactory_vftable_ScrollCastFunctor[];  // ConcreteDelayFunctorFactory<ScrollCastFunctor, 22> vftable
 
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void GameScript_DelayFunctorFactory_UnregisterFactory(uint32_t functorType);       // DelayFunctorFactory registry: unregister type
 void GameScript_DelayFunctorFactory_dtor(ScrollCastFunctorFactory* factory);  // DelayFunctorFactory base destructor
 
@@ -614,10 +602,7 @@ ScrollCastFunctorFactory* ScrollCastFunctorFactory_ScalarDeletingDestructor(Scro
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SCROLL_CAST);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, false);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -627,12 +612,7 @@ ScrollCastFunctorFactory* ScrollCastFunctorFactory_ScalarDeletingDestructor(Scro
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_ScrollItem {
 struct ManagedObject;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSScript_NF_util_NativeFunctionBase_dtor(ManagedObject* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* buffer, bool aligned);
 
 struct ManagedObject
 {
@@ -644,9 +624,7 @@ ManagedObject* ManagedObject::BSScript_NativeFunction2_scalar_deleting_dtor_Scro
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -654,10 +632,6 @@ ManagedObject* ManagedObject::BSScript_NativeFunction2_scalar_deleting_dtor_Scro
 
 // @f4 0x1413e6700
 namespace ns_BSScript_NativeLatentFunction2_scalar_deleting_dtor_ScrollItem {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_ScrollItem(void* apArg1, int apArg2)
@@ -665,11 +639,7 @@ void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_ScrollItem(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -677,18 +647,11 @@ void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_ScrollItem(void* apArg
 
 // @f4 0x1413e6760
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void GameScript_DelayFunctor_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* GameScript_ScrollCastFunctor_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -802,20 +765,11 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_ScrollItem(LocalVariable& arS
 
 // @f4 0x1413e68c0  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_ScrollCastFunctor {
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern const void* const GameScript_ScrollCastFunctor_vftable[];
-
-extern void MemoryManager_UpdateInitState(char* buffer, uint32_t* initFence);
-extern void* MemoryManager_Allocate(char* buffer, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateMemory(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct BSTSmartPointerIntrusiveRefCount

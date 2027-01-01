@@ -15,6 +15,7 @@
 #include "BSScript_IVirtualMachine.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413bed90  game/script/bindings/BGSEffectSettingBindings.cpp:38
 // src: STRING "MagicEffect" (the script object type name it passes); reasoned name. It forwards the type id 0x15 and
@@ -222,10 +223,6 @@ EffectSettingLatentNativeFunction0::EffectSettingLatentNativeFunction0(const cha
 
 // @f4 0x1413bf1e0
 namespace ns_BSScript_NativeFunction0_EffectSetting_bool_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_EffectSetting_bool_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -233,23 +230,15 @@ void* BSScript_NativeFunction0_EffectSetting_bool_scalar_deleting_dtor(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_BSScript_NativeFunction0_EffectSetting_bool_scalar_deleting_dtor
 
 // @f4 0x1413bf240
-extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;        // MemoryManager initFence
 
 extern void BSScript_NF_util_NativeFunctionBase_dtor(void *thisPtr);                        // BSScript::NF_util::NativeFunctionBase::~NativeFunctionBase  // src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(void *cbuffer, void *initFence);       // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void *cbuffer, void *ptr, bool zero);  // MemoryManager::Deallocate  // src: PDB 1.10.155
 
 // BSScript::NativeLatentFunction0<EffectSetting, BSFixedString const &>::`scalar deleting destructor'  // src: PDB 1.10.155
 void *BSScript_NativeLatentFunction0_scalar_deleting_dtor_EffectSetting(void *thisPtr, int shouldDeallocate)
@@ -258,9 +247,7 @@ void *BSScript_NativeLatentFunction0_scalar_deleting_dtor_EffectSetting(void *th
 
     if (shouldDeallocate & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, false);
+        MemoryManager::Instance().Deallocate(thisPtr, false);
     }
 
     return thisPtr;

@@ -12,6 +12,7 @@
 #include "shared/Sink.h"
 #include "BSFixedString.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413a5640  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -263,12 +264,7 @@ struct ParameterList {
     unsigned short totalCount;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int etMemContextS;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, size_t, bool) throw();
 
 extern TESQuest* GameScript_BindBGSBaseAliasToScript_mem_Alias_GetOwningQuest_Alias_GetOwningQuest(PapyrusVM*, unsigned, BGSBaseAlias*);
 extern void GameScript_mem_Alias_StartObjectProfiling(PapyrusVM*, unsigned, BGSBaseAlias*);
@@ -311,9 +307,7 @@ struct NativeFunctionBase {
     unsigned uiUserFlags;
     const char* sDocString;
     static void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*);
     NativeFunctionBase(const char* name, const char* object, bool isStatic, unsigned arity) throw() {
@@ -460,10 +454,6 @@ void BSScript_Object_dtor(Object* object);
 
 // The pool script objects live in.
 struct ObjectPool;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
-void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
 struct BSTSmartPointer_BSScript_Object
@@ -474,9 +464,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 
@@ -711,22 +699,14 @@ NativeAliasFunction* NativeAliasFunction::BSScript_NativeFunction0_BGSBaseAlias_
 
 // @f4 0x1413a5ff0
 namespace ns_BSScript_NativeFunction0_BGSBaseAlias_TESQuest_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSScript_NF_util_NativeFunctionBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 void* BSScript_NativeFunction0_BGSBaseAlias_TESQuest_scalar_deleting_dtor(void* object, uint32_t flags)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -734,10 +714,6 @@ void* BSScript_NativeFunction0_BGSBaseAlias_TESQuest_scalar_deleting_dtor(void* 
 
 // @f4 0x1413a6050
 namespace ns_BSScript_NativeFunction0_BGSBaseAlias_void_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_BGSBaseAlias_void_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -745,11 +721,7 @@ void* BSScript_NativeFunction0_BGSBaseAlias_void_scalar_deleting_dtor(void* apAr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

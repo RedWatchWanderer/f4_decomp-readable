@@ -2063,18 +2063,6 @@ extern "C" bool GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBi
 
 // @f4 0x14143a0c0  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_AddItemFunctor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T> static void Acquire(T* apObject) { _InterlockedIncrement(&apObject->iRefCount); }
@@ -2129,8 +2117,8 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2184,18 +2172,6 @@ template class ConcreteDelayFunctorFactory<AddItemFunctor, 19>;
 
 // @f4 0x14143a170  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_ApplyHavokImpulseFunctor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T> static void Acquire(T* apObject) { _InterlockedIncrement(&apObject->iRefCount); }
@@ -2250,8 +2226,8 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2297,7 +2273,6 @@ template class ConcreteDelayFunctorFactory<ApplyHavokImpulseFunctor, 16>;
 
 // @f4 0x14143a210  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_ClearDestructionFunctor {
-struct MemoryManager;
 struct ClearDestructionFunctor;
 
 struct FunctorDispatch
@@ -2360,18 +2335,9 @@ struct BSTSmartPointer_GameScript_DelayFunctor
     }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 void GameScript_ConcreteDelayFunctorFactory_Create_ClearDestructionFunctor(const void* factory, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ClearDestructionFunctor), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(ClearDestructionFunctor), 0, false);
     BSTSmartPointer_GameScript_DelayFunctor temporary(new (storage) ClearDestructionFunctor);
     temporary.TransferTo(*apNewObj);
 }
@@ -2379,26 +2345,6 @@ void GameScript_ConcreteDelayFunctorFactory_Create_ClearDestructionFunctor(const
 
 // @f4 0x14143a2b0  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_DamageObjectFunctor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-// The engine's heap; it lives in a static buffer and is set up on first use.
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned* initFence);
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 
 // A counted pointer to an object that carries its own count.
@@ -2444,7 +2390,7 @@ public:
     DelayFunctor() : m_uiRefCount(0), m_uiStackID(0) {}
     virtual ~DelayFunctor();
 
-    void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     void IncRef() { _InterlockedIncrement(&m_uiRefCount); }
     long DecRef() { return _InterlockedDecrement(&m_uiRefCount); }
@@ -2511,7 +2457,6 @@ template void ConcreteDelayFunctorFactory<DamageObjectFunctor, 2>::Create(BSTSma
 
 // @f4 0x14143a350  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_DeleteFunctor_5_Create {
-struct MemoryManager;
 struct ClearDestructionFunctor;
 
 struct FunctorDispatch
@@ -2574,18 +2519,9 @@ struct BSTSmartPointer_GameScript_DelayFunctor
     }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 void GameScript_ConcreteDelayFunctorFactory_GameScript_DeleteFunctor_5_Create(const void* factory, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ClearDestructionFunctor), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(ClearDestructionFunctor), 0, false);
     BSTSmartPointer_GameScript_DelayFunctor temporary(new (storage) ClearDestructionFunctor);
     temporary.TransferTo(*apNewObj);
 }
@@ -2593,10 +2529,6 @@ void GameScript_ConcreteDelayFunctorFactory_GameScript_DeleteFunctor_5_Create(co
 
 // @f4 0x14143a3f0  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_DisableFunctor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
 // DisableFunctor vtable and the invalid reference handle.
 extern const void* GameScript_DisableFunctor_vftable[];
 struct ObjectRefHandle {
@@ -2669,27 +2601,13 @@ public:
 // Creates a new disable functor and stores it in the given smart pointer.
 void DisableFunctorFactory::GameScript_ConcreteDelayFunctorFactory_Create_DisableFunctor(BSTSmartPointer_GameScript_DelayFunctor& apNewObj) const
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(DisableFunctor), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(DisableFunctor), 0, false);
     apNewObj = memory ? new (memory) DisableFunctor() : 0;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_DisableFunctor
 
 // @f4 0x14143a490  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_DropObjectFunctor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T> static void Acquire(T* apObject) { _InterlockedIncrement(&apObject->iRefCount); }
@@ -2744,8 +2662,8 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2790,18 +2708,6 @@ template class ConcreteDelayFunctorFactory<DropObjectFunctor, 12>;
 
 // @f4 0x14143a530  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_DropRefFunctor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T> static void Acquire(T* apObject) { _InterlockedIncrement(&apObject->iRefCount); }
@@ -2856,8 +2762,8 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2910,28 +2816,8 @@ template class ConcreteDelayFunctorFactory<DropRefFunctor, 30>;
 
 // @f4 0x14143a5d0  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_EnableFunctor_3_Create {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern const void* const GameScript_EnableFunctor_vftable[];
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -3050,7 +2936,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 
@@ -3083,18 +2969,6 @@ void ConcreteDelayFunctorFactory<EnableFunctor, 3>::Create(
 
 // @f4 0x14143a680  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_ForceAddRemoveRagdollFunctor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T> static void Acquire(T* apObject) { _InterlockedIncrement(&apObject->iRefCount); }
@@ -3149,8 +3023,8 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3196,11 +3070,7 @@ template class ConcreteDelayFunctorFactory<ForceAddRemoveRagdollFunctor, 15>;
 // @f4 0x14143a7e0  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_MoveToNearestNavmeshLocFunctor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern const void* const GameScript_MoveToNearestNavmeshLocFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool aligned);
 }
 
 struct DelayFunctor {
@@ -3240,10 +3110,7 @@ struct FunctorObj {
 void GameScript_ConcreteDelayFunctorFactory_Create_MoveToNearestNavmeshLocFunctor(void* self, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
     (void)self;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    FunctorObj* obj = static_cast<FunctorObj*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    FunctorObj* obj = static_cast<FunctorObj*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (obj) {
         obj->f_8 = 0;
         obj->f_10 = 0;
@@ -3265,12 +3132,6 @@ void GameScript_ConcreteDelayFunctorFactory_Create_MoveToNearestNavmeshLocFuncto
 
 // @f4 0x14143a880  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_MoveToOwnEditorLocFunctor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 struct MoveToEditorLocation;
 struct FunctorDispatch
 {
@@ -3333,9 +3194,7 @@ struct FunctorFactory;
 
 void GameScript_ConcreteDelayFunctorFactory_Create_MoveToOwnEditorLocFunctor(FunctorFactory*, BSTSmartPointer_GameScript_DelayFunctor& apNewObj)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(MoveToEditorLocation), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(MoveToEditorLocation), 0, false);
     BSTSmartPointer_GameScript_DelayFunctor temporary(memory ? new (memory) MoveToEditorLocation : 0);
     apNewObj.Swap(temporary);
 }
@@ -3344,11 +3203,7 @@ void GameScript_ConcreteDelayFunctorFactory_Create_MoveToOwnEditorLocFunctor(Fun
 // @f4 0x14143a920  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_NonLatentDeleteFunctor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern const void* const GameScript_NonLatentDeleteFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool aligned);
 }
 
 struct DelayFunctor {
@@ -3386,10 +3241,7 @@ struct FunctorObj {
 void CreateFunctor(void* self, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
     (void)self;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    FunctorObj* obj = static_cast<FunctorObj*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    FunctorObj* obj = static_cast<FunctorObj*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (obj) {
         obj->f_8 = 0;
         obj->f_10 = 0;
@@ -3409,18 +3261,6 @@ void CreateFunctor(void* self, BSTSmartPointer_GameScript_DelayFunctor* apNewObj
 
 // @f4 0x14143a9c0  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_RemoveComponentFunctor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T> static void Acquire(T* apObject) { _InterlockedIncrement(&apObject->iRefCount); }
@@ -3475,8 +3315,8 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3529,20 +3369,11 @@ template class ConcreteDelayFunctorFactory<RemoveComponentFunctor, 29>;
 
 // @f4 0x14143aa60  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_RemoveItemFunctor {
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern const void* const GameScript_RemoveItemFunctor_vftable[];
-
-extern void MemoryManager_UpdateInitState(char* buffer, uint32_t* initFence);
-extern void* MemoryManager_Allocate(char* buffer, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateMemory(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -3694,26 +3525,6 @@ void ConcreteDelayFunctorFactory<RemoveItemFunctor, 23>::Create(
 
 // @f4 0x14143ab00  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_ResetFunctor_17_Create {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-// The engine's heap; it lives in a static buffer and is set up on first use.
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned* initFence);
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 
 // A counted pointer to an object that carries its own count.
@@ -3759,7 +3570,7 @@ public:
     DelayFunctor() : m_uiRefCount(0), m_uiStackID(0) {}
     virtual ~DelayFunctor();
 
-    void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     void IncRef() { _InterlockedIncrement(&m_uiRefCount); }
     long DecRef() { return _InterlockedDecrement(&m_uiRefCount); }
@@ -3826,18 +3637,6 @@ template void ConcreteDelayFunctorFactory<DamageObjectFunctor, 17>::Create(BSTSm
 
 // @f4 0x14143ac50  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_SetMotionTypeFunctor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T> static void Acquire(T* apObject) { _InterlockedIncrement(&apObject->iRefCount); }
@@ -3892,8 +3691,8 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3939,18 +3738,6 @@ template class ConcreteDelayFunctorFactory<SetMotionTypeFunctor, 8>;
 
 // @f4 0x14143adb0  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_SetScaleFunctor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T> static void Acquire(T* apObject) { _InterlockedIncrement(&apObject->iRefCount); }
@@ -4005,8 +3792,8 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -4051,25 +3838,8 @@ template class ConcreteDelayFunctorFactory<SetScaleFunctor, 11>;
 
 // @f4 0x14143ae50  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_WaitFor3DFunctor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern void* GameScript_WaitFor3DFunctor_vftable[];
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
 
 namespace GameScript {
 
@@ -4110,7 +3880,7 @@ struct WaitFor3DFunctorLayout : public DelayFunctorLayout {
     char cPad21[7];
 
     static void* operator new(size_t auiSize) {
-        return MemoryManager::GetSingleton()->Allocate(auiSize, 0, false);
+        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
     static void operator delete(void*) {}
 
@@ -4176,25 +3946,8 @@ void GameScript_ConcreteDelayFunctorFactory_Create_WaitFor3DFunctor(
 
 // @f4 0x14143aef0  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_WaitForResourceRecalcFunctor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern void* GameScript_WaitForResourceRecalcFunctor_vftable[];
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
 
 namespace GameScript {
 
@@ -4235,7 +3988,7 @@ struct WaitForResourceRecalcFunctorLayout : public DelayFunctorLayout {
     char cPad21[7];
 
     static void* operator new(size_t auiSize) {
-        return MemoryManager::GetSingleton()->Allocate(auiSize, 0, false);
+        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
     static void operator delete(void*) {}
 

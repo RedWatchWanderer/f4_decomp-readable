@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "shared/Sink.h"
+#include "MemoryManager.h"
 
 // @f4 0x14144e9b0  game/script/bindings/BGSTESTopicBindings.cpp:25
 struct Data { unsigned char unknown[0x20]; unsigned uiFlags; };
@@ -80,23 +81,15 @@ NativeFunction* BSScript_NativeFunction0_TESTopic_void_ctor(NativeFunction* apTh
 
 // @f4 0x14144eb70
 struct NativeScriptFunction;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSScript_NF_util_NativeFunctionBase_dtor(NativeScriptFunction* function);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 NativeScriptFunction* BSScript_NativeFunction0_TESTopic_void_scalar_deleting_dtor(NativeScriptFunction* function, uint32_t deleteFlags)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(function);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, function, false);
+        MemoryManager::Instance().Deallocate(function, false);
     }
     return function;
 }

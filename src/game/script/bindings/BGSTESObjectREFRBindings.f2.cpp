@@ -25,6 +25,7 @@
 #include "types/TESDescription.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "BSScript_ErrorLogger.h"
+#include "MemoryManager.h"
 
 // @f4 0x141403320  game/script/bindings/BGSTESObjectREFRBindings.cpp:3806
 namespace ns_GameScript_latentMem_ObjectReference_ApplyHavokImpulse {
@@ -288,8 +289,6 @@ extern unsigned long long BSScript_Variable_QNoneValue_noneVar;
 extern unsigned long long noneVar_uiValue;
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern void atexit_BSScript_Variable_QNoneValue_noneVar();
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char GameScript_ApplyHavokImpulseFunctor_vftable;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern NiPoint3 NiPoint3_ZERO;
@@ -299,8 +298,6 @@ void BSScript_ICachedErrorMessage_dtor(ICachedErrorMessage* message) throw();
 void BSFixedString_ctor(BSFixedString* name) throw();
 void BSFixedString_dtor(BSFixedString* name) throw();
 void BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint(IVirtualMachine* vm, const char* text, unsigned int stackId, int severity) throw();
-void MemoryManager_UpdateInitState(void* heap, void* flags) throw();
-void* MemoryManager_Allocate(void* heap, size_t size, size_t align, bool flag) throw();
 void atexit_atonexit(void (*function)()) throw();
 unsigned int* TESObjectREFR_GetHandle(TESObjectREFR* self, unsigned int* handle) throw();
 bool GameVM_QueuePostRenderCall(void* gameVM, const BSTSmartPointer_GameScript_DelayFunctor& functor) throw();
@@ -328,9 +325,7 @@ bool IVirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(uns
                 nx = 0.0f;
                 nz = 0.0f;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);
             ApplyHavokImpulseFunctor* functor;
             if (memory) {
                 functor = static_cast<ApplyHavokImpulseFunctor*>(memory);
@@ -706,26 +701,6 @@ class TESFile;
 
 
 
-// src: PC_PDB_2019 (memory manager members)
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void Deallocate(void* memory, bool aligned);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // src: PC_PDB_2019 (string types in the formatting symbols)
 class DynamicMemoryManagementPol
 {
@@ -733,7 +708,7 @@ public:
     static void Deallocate(char* string)
     {
         if (string)
-            MemoryManager::GetSingleton()->Deallocate(string, false);
+            MemoryManager::Instance().Deallocate(string, false);
     }
 };
 

@@ -4564,25 +4564,6 @@ void* BGSTESObjectREFRBindings_lambda_d82ec403_ctor(lambda_8bd6e63e* apArg1, voi
 
 // @f4 0x141403110  game/script/bindings/BGSTESObjectREFRBindings.cpp:3745
 namespace ns_BGSTESObjectREFRBindings_lambda_d82ec403_operator_call {
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state) throw();  // one-time singleton setup
-	void* Allocate(uint64_t a_size, uint32_t a_alignment, bool a_aligned) throw();
-
-	static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
-extern int32_t MemoryManager_Instance_uiinitFence;        // its init state (2 = ready)
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer;
-}
-
-
 struct BSWriteLockGuard
 {
 	explicit BSWriteLockGuard(BSReadWriteLock* a_lock) : lock(a_lock) { lock->LockForWrite(); }
@@ -4635,7 +4616,7 @@ void BGSTESObjectREFRBindings_lambda_d82ec403_operator_call(TextDisplaySource* a
 {
 	BSExtraData* data = ExtraDataList_GetTextData(arExtra);
 	if (!data) {
-		void* memory = MemoryManager::GetSingleton().Allocate(0x48, 0, false);
+		void* memory = MemoryManager::Instance().Allocate(0x48, 0, false);
 		data = memory ? static_cast<ExtraTextDisplayData*>(memory)->ExtraTextDisplayData_ctor_ExtraDataList() : 0;
 		BSWriteLockGuard guard(&arExtra->ExtraRWLock);
 		arExtra->extra.AddExtra(data);
@@ -5203,20 +5184,6 @@ void GameScript_mem_ObjectReference_CanProduceForWorkshop(void* apVM, void* auiS
 
 // @f4 0x141403fa0  game/script/bindings/BGSTESObjectREFRBindings.cpp:4213
 namespace ns_GameScript_latentMem_ObjectReference_ClearDestruction {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState) throw();
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager() throw()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 // A handle to a reference.
 struct ObjectRefHandle {
     uint32_t iBits;
@@ -5253,7 +5220,7 @@ public:
     DelayFunctor(uint32_t stackId) throw() : uiRefCount(0), uiStackID(stackId) {}
     virtual ~DelayFunctor() throw();
 
-    void* operator new(size_t size) throw() { return GetMemoryManager()->Allocate(size, 0, false); }
+    void* operator new(size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     long uiRefCount;
     uint32_t uiStackID;
@@ -6542,7 +6509,6 @@ BSScript_ArrayWrapper_TESObjectREFR_ptr* GameScript_mem_ObjectReference_GetRefsL
 namespace ns_BGSTESObjectREFRBindings_lambda_e776a429_operator_call {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* allocator;
@@ -9256,15 +9222,11 @@ struct BSStringT_char_1 {
 
 extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1*, const char*, size_t);
 extern "C" bool nsWS_Caravan_ShowMenu(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&, const BGSKeyword*, const BSStringT_char_1&, const BGSLocation*, const BGSListForm*, const BGSListForm*, bool, bool, bool, bool, bool, BSScript::IVirtualMachine*, unsigned int);
-extern "C" void MemoryManager_Deallocate(void*, void*, bool);
-extern "C" void MemoryManager_UpdateInitState(char*, unsigned int*);
 extern "C" void atexit_atonexit(void (*)());
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
 
 extern BSScript::Variable BSScript_Variable_QNoneValue_noneVar;
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 namespace GameScript {
 namespace {
@@ -9295,10 +9257,7 @@ bool latentMem_ObjectReference_OpenWorkshopSettlementMenu(BSScript::IVirtualMach
 
     char* textBuffer = text.pString;
     if (textBuffer != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, textBuffer, false);
+        MemoryManager::Instance().Deallocate(textBuffer, false);
     }
     return true;
 }
@@ -9310,15 +9269,11 @@ bool latentMem_ObjectReference_OpenWorkshopSettlementMenu(BSScript::IVirtualMach
 namespace ns_GameScript_mem_ObjectReference_RaidTargetsAvailable {
 typedef uint64_t vfunc_t(...);
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(uint8_t *, char *, uint64_t);
 void TESDescription_GetDescription(uint8_t *, uint8_t *, uint8_t *);
 struct Handle { uint32_t iBits; };
 struct Owner { Handle TESObjectREFR_GetHandle(); };
 uint32_t nsWS_Caravan_CanShowMenu(const Handle &, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, bool, bool, bool, bool, bool, uint8_t *, uint32_t);
-void MemoryManager_Deallocate(uint8_t *, uint8_t *, bool);
-void MemoryManager_UpdateInitState(char *, uint32_t *);
 
 uint32_t GameScript_mem_ObjectReference_RaidTargetsAvailable(uint8_t *apVM,uint32_t auiStackID,Owner *apSelf,uint8_t *arg1, int64_t arg2,uint8_t *arg3,uint8_t *arg4,uint8_t *arg5, bool arg6,bool arg7,bool arg8,bool arg9,bool arg10)
 {
@@ -9340,10 +9295,7 @@ uint32_t GameScript_mem_ObjectReference_RaidTargetsAvailable(uint8_t *apVM,uint3
     returnVal = nsWS_Caravan_CanShowMenu(apSelf->TESObjectREFR_GetHandle(),arg1,(uint8_t *)&text.f0, arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,apVM, auiStackID);
     v1 = text.f0;
     if (text.f0 != (uint8_t *)0x0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((char *)(&MemoryManager_Instance_cbuffer),(uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate((uint8_t *)&MemoryManager_Instance_cbuffer,v1,false);
+        MemoryManager::Instance().Deallocate(v1,false);
     }
     return returnVal;
 }
@@ -10153,15 +10105,11 @@ extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable
 extern const unsigned char GameScript_UniqueIDCompareFunctor_vftable_2[];
 extern const unsigned char GameScript_WriteStackWrapper_vftable[];
 extern const unsigned char std_Func_impl_vftable_lambda_cb557151[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 extern "C" {
 void ExtraDataList_AddKeywordOverride(void* pExtraList, const void* pKeyword, bool bFlag);
 void TESObjectREFR_PostKeywordsModified(void* pRef);
 void TESObjectREFR_FindAndWriteStackDataForInventoryItem(void* pContainer, void* pCompare, void* pWrite, bool bFlag);
-void MemoryManager_UpdateInitState(void* pBuffer, unsigned* pFence);
-void* MemoryManager_GetThreadScrapHeap(void* pBuffer);
 void* ScrapHeap_Allocate(void* pHeap, size_t nBytes, size_t nAlign);
 void BSFixedString_ctor(void* pString);
 void BSFixedString_dtor(void* pString);
@@ -10268,10 +10216,7 @@ extern "C" void GameScript_mem_ObjectReference_RemoveKeyword(
             locals.compare.uniqueID = uniqueID;
             locals.writeFunctor.vftable = (void*)GameScript_WriteStackWrapper_vftable;
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-            void* heap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+            void* heap = MemoryManager::Instance().GetThreadScrapHeap();
             FuncImpl* impl = (FuncImpl*)ScrapHeap_Allocate(heap, sizeof(FuncImpl), __alignof(FuncImpl));
             if (impl != nullptr)
             {
@@ -10620,11 +10565,6 @@ void GameScript_mem_ObjectReference_SetActivateTextOverride(void*, void*, Arg2* 
 
 // @f4 0x14140e530  game/script/bindings/BGSTESObjectREFRBindings.cpp:8196
 namespace ns_GameScript_mem_ObjectReference_SetActorCause {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 struct TESObjectREFR
 {
     virtual void Slot0();
@@ -10734,9 +10674,7 @@ struct TESObjectREFR
 void* ActorCause_ctor_Actor(void* memory, void* arg) throw();
 inline void* NewItem(void* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x18, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);
     return memory ? ActorCause_ctor_Actor(memory, source) : 0;
 }
 //(void* memory, void* arg) throw();
@@ -12696,10 +12634,6 @@ void BSScript_Object_dtor(Object* object);
 
 // The pool script objects live in.
 struct ObjectPool;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
-void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
 struct BSTSmartPointer_BSScript_Object
@@ -12710,9 +12644,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 
@@ -13036,10 +12968,6 @@ void BSScript_Object_dtor(Object* object);
 
 // The pool script objects live in.
 struct ObjectPool;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
-void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
 struct BSTSmartPointer_BSScript_Object
@@ -13050,9 +12978,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 
@@ -13324,9 +13250,6 @@ struct IVirtualMachine {
     virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 TypeDesc* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeDesc* result, ObjectTypeInfo** object, int flag);
 Info* BSScript_TypeInfo_GetObjectTypeInfo(TypeDesc* type);
 void* BSFixedString_QString(void* key);
@@ -13336,8 +13259,6 @@ void BSScript_Variable_Cleanup(BSScript_Variable* variable);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, ObjectTypeInfo** object);
 int BSScript_Object_DecRef(ObjectTypeInfo* object);
 void BSScript_Object_dtor(ObjectTypeInfo* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Drops one reference and frees the object when it was the last.
 inline void ReleaseObject(ObjectTypeInfo* object)
@@ -13345,9 +13266,7 @@ inline void ReleaseObject(ObjectTypeInfo* object)
     if (object != 0) {
         if (BSScript_Object_DecRef(object) == 0) {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 }
@@ -15822,10 +15741,6 @@ LocalWriteStackWrapper* ConstructWriteStackWrapper(LocalWriteStackWrapper* wrapp
 
 // @f4 0x14141b500  VC/functional:618
 extern "C" {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(void* a, void* b);
-extern void* MemoryManager_GetThreadScrapHeap(void* a);
 extern void* ScrapHeap_Allocate(void* a, uint32_t b, uint32_t c);
 extern char std_Func_impl_vftable_lambda_cb557151;
 }
@@ -15854,9 +15769,7 @@ extern "C" CallbackOwner* InstallExtraDataListCallback(CallbackOwner* self, void
                                         const LambdaCapture* capture)
 {
     uint32_t f = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* allocator = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* allocator = MemoryManager::Instance().GetThreadScrapHeap();
     CallbackImpl* impl = (CallbackImpl*)ScrapHeap_Allocate(allocator, sizeof(CallbackImpl),
                                                       sizeof(CallbackImpl) - 3 * sizeof(void*));
     if (impl) {
@@ -18270,7 +18183,6 @@ namespace ns_BGSListForm_ForEachInList_lambda_c7f7a956 {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 class TESFile;
 
 
@@ -18802,26 +18714,7 @@ void TESObjectREFR::LinkParents(void* apLinkKeyword, void* apExcludeKeyword, voi
 
 // @f4 0x14141e550  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_14b10196 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -21115,7 +21008,6 @@ void* BSScript_ArrayWrapper_TESObjectREFR_ctor_BGSTESObjectREFRBindings(void* ap
 // @f4 0x141421870  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BGSLocationRefType_ctor {
 class BGSLocationRefType;
-class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
