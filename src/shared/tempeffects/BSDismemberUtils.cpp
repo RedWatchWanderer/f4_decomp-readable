@@ -6880,9 +6880,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 _Callee__Object_processBone;
+	unsigned __int64 _Callee__Object_segmentid;
+	unsigned __int64 _Callee__Object_fn;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_BSFlattenedBoneTree[];
@@ -6899,9 +6899,9 @@ Object* std_Func_impl_Copy_BSFlattenedBoneTree(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSFlattenedBoneTree;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->_Callee__Object_processBone = apThis->_Callee__Object_processBone;
+	pObject->_Callee__Object_segmentid = apThis->_Callee__Object_segmentid;
+	pObject->_Callee__Object_fn = apThis->_Callee__Object_fn;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_BSFlattenedBoneTree
@@ -7043,9 +7043,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 _Callee__Object_processBone;
+	unsigned __int64 _Callee__Object_segmentid;
+	unsigned __int64 _Callee__Object_fn;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_BSFlattenedBoneTree[];
@@ -7062,9 +7062,9 @@ Object* std_Func_impl_Move_BSFlattenedBoneTree(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSFlattenedBoneTree;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->_Callee__Object_processBone = apThis->_Callee__Object_processBone;
+	pObject->_Callee__Object_segmentid = apThis->_Callee__Object_segmentid;
+	pObject->_Callee__Object_fn = apThis->_Callee__Object_fn;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_BSFlattenedBoneTree

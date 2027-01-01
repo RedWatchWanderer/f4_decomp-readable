@@ -1155,7 +1155,7 @@ struct IMEManagerBase;
 struct IMEFuncHandler
 {
     uint8_t pad0[0x10];
-    IMEManagerBase* m10; // +0x10
+    IMEManagerBase* pimeManager; // +0x10
 };
 
 struct IMEManagerBase
@@ -1169,7 +1169,7 @@ struct IMEManagerBase
 
 void Scaleform_GFx_ASIMEManager_IMEFuncHandler_Call(IMEFuncHandler* apArg1)
 {
-    apArg1->m10->vf3();
+    apArg1->pimeManager->vf3();
 }
 }   // namespace ns_Scaleform_GFx_ASIMEManager_IMEFuncHandler_Call
 

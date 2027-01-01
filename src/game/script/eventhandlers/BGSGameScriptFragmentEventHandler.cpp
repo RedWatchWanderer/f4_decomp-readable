@@ -445,10 +445,10 @@ struct BSScrapArray_BSScript_Variable {
 };
 
 struct Src {
-    const void* p0;
+    const void* _Object_spSpeaker;
     bool b8;
     uint8_t pad[7];
-    const void* p10;
+    const void* _Object_rVM;
 };
 
 // Packs native struct fields into a Papyrus variable array under script memory context.
@@ -458,7 +458,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmentEventHandler(&tmp, src.p0, src.p10);
+        BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmentEventHandler(&tmp, src._Object_spSpeaker, src._Object_rVM);
         tmp.Swap(arArgs.pBuffer[0]);
     }
     {
@@ -731,7 +731,7 @@ struct Inner0 {
     uint16_t f14;
 };
 struct Src {
-    const Inner0* p0;
+    const Inner0* aEvt;
 };
 
 // Packs a single native integer field into a Papyrus variable array.
@@ -740,7 +740,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 1);
     {
-        uint32_t f142 = src.p0->f14;
+        uint32_t f142 = src.aEvt->f14;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f142;
@@ -799,7 +799,7 @@ struct Inner0 {
     uint8_t f0e;
 };
 struct Src {
-    const Inner0* p0;
+    const Inner0* _Object_aEvt;
 };
 
 // Packs native struct fields into a Papyrus variable array under script memory context.
@@ -808,7 +808,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
-        uint32_t f0c2 = src.p0->f0c;
+        uint32_t f0c2 = src._Object_aEvt->f0c;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f0c2;
@@ -816,7 +816,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
         tmp.Swap(arArgs.pBuffer[0]);
     }
     {
-        uint32_t f0e2 = src.p0->f0e;
+        uint32_t f0e2 = src._Object_aEvt->f0e;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f0e2;
@@ -4780,7 +4780,7 @@ struct BSScrapArray_BSScript_Variable {
 };
 
 struct Src {
-    uint32_t f0;
+    uint32_t _Object_TheValue;
 };
 
 // Packs a single native integer field into a Papyrus variable array.
@@ -4789,7 +4789,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 1);
     {
-        uint32_t v0 = src.f0;
+        uint32_t v0 = src._Object_TheValue;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = v0;
@@ -5618,7 +5618,7 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* uiValue; // +0x8
 };
 
 int BSScript_TypeInfo_GetRawType(void*, int);
@@ -5629,10 +5629,10 @@ void* BSScript_TypeTraits_unsigned_int_CreateVarFromValue(Object* apArg1, int ak
     tmp = 0;
     (*(int*)&tmp) = 3;
     apArg1->m0 = tmp;
-    (&apArg1->m8)[0] = 0;
+    (&apArg1->uiValue)[0] = 0;
     if (BSScript_TypeInfo_GetRawType(apArg1, akValue) == BSScript::TypeInfo_RawType::INT)
     {
-        apArg1->m8 = (void*)(unsigned __int64)(unsigned int)akValue;
+        apArg1->uiValue = (void*)(unsigned __int64)(unsigned int)akValue;
     }
     return apArg1;
 }

@@ -2279,9 +2279,9 @@ struct Object2
 {
     uint8_t pad0[0x8];
     int m8; // +0x8
-    int mc; // +0xc
+    unsigned int uiAllocatedSize; // +0xc
     uint8_t pad10[0x8];
-    Object3* m18; // +0x18
+    Object3* pAvailNodes; // +0x18
 };
 
 struct Object3
@@ -2334,16 +2334,16 @@ int BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet(Object2* arpNode, Objec
     if (tmp2.m0 != 0)
     {
         Object4* value5;
-        if (arpNode->m18 != 0)
+        if (arpNode->pAvailNodes != 0)
         {
-            void* value3 = arpNode->m18;
-            arpNode->m18 = (Object3*)arpNode->m18->m30;
+            void* value3 = arpNode->pAvailNodes;
+            arpNode->pAvailNodes = (Object3*)arpNode->pAvailNodes->m30;
             value5 = (Object4*)value3;
         }
         else
         {
             void* result2 = BSTObjectArenaScrapAlloc_Allocate(arpNode, 0x80);
-            arpNode->mc += 6;
+            arpNode->uiAllocatedSize += 6;
             value5 = (Object4*)result2;
         }
         value5->uiUsedEntries = 1;

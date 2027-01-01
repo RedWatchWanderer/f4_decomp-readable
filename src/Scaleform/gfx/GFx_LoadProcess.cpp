@@ -552,7 +552,7 @@ struct MemoryHeap
 struct Object2
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* pImage; // +0x18
 };
 
 struct RefCountVImpl
@@ -597,11 +597,11 @@ SubImageResource::SubImageResource(Object2* pbase, Object6* baseid, Scaleform_Re
 {
     int tmp;
     tmp = 3;
-    void* result = Scaleform_Memory_pGlobalHeap->vf14(pbase->m18, 0x40, &tmp);
+    void* result = Scaleform_Memory_pGlobalHeap->vf14(pbase->pImage, 0x40, &tmp);
     RefCountVImpl* value4;
     if (result != 0)
     {
-        RefCountVImpl* result2 = (RefCountVImpl*)(Scaleform_Render_SubImage_ctor(result, pbase->m18, rect));
+        RefCountVImpl* result2 = (RefCountVImpl*)(Scaleform_Render_SubImage_ctor(result, pbase->pImage, rect));
         value4 = result2;
     }
     else

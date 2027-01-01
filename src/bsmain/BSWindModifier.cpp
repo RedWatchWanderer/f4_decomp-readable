@@ -91,7 +91,7 @@ struct BSWindModifier
 struct Arg1
 {
 	char pad00[0x30];
-	unsigned int u30;
+	unsigned int fStrength;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -100,7 +100,7 @@ void BSWindModifier::CopyMembers(Arg1* apDest)
 {
 	NiPSysModifier_CopyMembers();
 	unsigned int u302 = fStrength;
-	apDest->u30 = u302;
+	apDest->fStrength = u302;
 }
 }   // namespace ns_BSWindModifier_CopyMembers
 

@@ -940,7 +940,7 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* m_data; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
 };
@@ -948,7 +948,7 @@ struct Object
 
 Object* hkQueue_hkJobQueue_JobQueueEntry_ctor(Object* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->m_data = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;

@@ -6069,7 +6069,7 @@ struct BSQueuedResourceCollection
     uint64_t unk98;
     uint64_t unkA0;
     TextureEntryDatabase unkA8; // 0xA8
-    uint32_t unkB0;            // 0xB0
+    uint32_t BusyList;            // 0xB0
 };
 
 void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSQueuedResourceCollection* object);
@@ -6083,7 +6083,7 @@ void* BSQueuedResourceCollection_ctor_BSTextureDB(BSQueuedResourceCollection* ob
     object->unk60 = BSQueuedResourceCollection_vftable_BSTextureDB_1_IEntryDB;
     object->unk88 = 0x80000000;
     BSTArrayBase_ctor(&object->unkA8);
-    object->unkB0 = 0xffffffff;
+    object->BusyList = 0xffffffff;
 
     return object;
 }

@@ -85,7 +85,7 @@
 // @f4 0x140d72380  game/ai/Actor.cpp:4824
 namespace ns_Actor_CanRun {
 class ActorValueInfo;
-class ActorValue { public: ActorValueInfo* unk00; ActorValueInfo* unk08; };
+class ActorValue { public: ActorValueInfo* unk00; ActorValueInfo* pACTION_POINTS; };
 class BSAutoReadLock {
 public:
     explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
@@ -156,7 +156,7 @@ bool Actor::CanRun() const
 
     float foverEncumberedRunAllowed = 0.0f;
     ActorValue& actorValues = BSTSingletonImplicit<ActorValue>::QInstance();
-    if (GetActorValue(*actorValues.unk08) != 0.0f)
+    if (GetActorValue(*actorValues.pACTION_POINTS) != 0.0f)
         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_ALLOW_RUNNING_WHILE_OVER_ENCUMBERED,
                                         (Actor*)this, &foverEncumberedRunAllowed);
 

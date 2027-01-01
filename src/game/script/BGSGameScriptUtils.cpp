@@ -7337,8 +7337,8 @@ CodePair::CodePair(BGSStoryEvent* aEvent, void* arVM, const char* asArg1Name, co
 namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_15 {
 
 struct Result {
-    uint32_t unk00;
-    uint32_t unk04;
+    uint32_t Arg1Converter;
+    uint32_t Arg2Converter;
     uint32_t unk08;
     uint32_t unk0c;
     BGSStoryEvent* source;
@@ -7360,8 +7360,8 @@ static inline int Lookup(const uint8_t* pair, uint32_t index)
 // src: PC_PDB_2019 0x141366aa0
 Result* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_11(Result* result, BGSStoryEvent* aEvent, void* arVM, const uint8_t* asArg1Name, const uint8_t* asArg2Name, const uint8_t* asArg3Name)
 {
-    result->unk00 = Lookup(asArg1Name, aEvent->uiIndex);
-    result->unk04 = Lookup(asArg2Name, aEvent->uiIndex);
+    result->Arg1Converter = Lookup(asArg1Name, aEvent->uiIndex);
+    result->Arg2Converter = Lookup(asArg2Name, aEvent->uiIndex);
     (&result->unk08)[0] = Lookup(asArg3Name, aEvent->uiIndex);
     result->source = aEvent;
     result->unk18 = arVM;

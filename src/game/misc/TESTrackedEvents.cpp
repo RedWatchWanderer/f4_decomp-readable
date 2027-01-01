@@ -3410,16 +3410,16 @@ int MiscStatIncrementer_AssaultCrime_Event_ProcessEvent(Incrementer* self)
 namespace ns_MiscStatIncrementer_BobbleheadCollected_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_BobbleheadCollected_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_BobbleheadCollected_Event_ProcessEvent
@@ -3428,16 +3428,16 @@ int MiscStatIncrementer_BobbleheadCollected_Event_ProcessEvent(Object* apObject)
 namespace ns_MiscStatIncrementer_CorpseEaten_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_CorpseEaten_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_CorpseEaten_Event_ProcessEvent
@@ -3446,16 +3446,16 @@ int MiscStatIncrementer_CorpseEaten_Event_ProcessEvent(Object* apObject)
 namespace ns_MiscStatIncrementer_InvestmentMade_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_InvestmentMade_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_InvestmentMade_Event_ProcessEvent
@@ -3464,16 +3464,16 @@ int MiscStatIncrementer_InvestmentMade_Event_ProcessEvent(Object* apObject)
 namespace ns_MiscStatIncrementer_LocationCleared_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_LocationCleared_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_LocationCleared_Event_ProcessEvent
@@ -3482,16 +3482,16 @@ int MiscStatIncrementer_LocationCleared_Event_ProcessEvent(Object* apObject)
 namespace ns_MiscStatIncrementer_LocksPicked_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_LocksPicked_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_LocksPicked_Event_ProcessEvent
@@ -3500,16 +3500,16 @@ int MiscStatIncrementer_LocksPicked_Event_ProcessEvent(Object* apObject)
 namespace ns_MiscStatIncrementer_MurderCrime_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_MurderCrime_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_MurderCrime_Event_ProcessEvent
@@ -3518,16 +3518,16 @@ int MiscStatIncrementer_MurderCrime_Event_ProcessEvent(Object* apObject)
 namespace ns_MiscStatIncrementer_RicochetHit_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_RicochetHit_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_RicochetHit_Event_ProcessEvent
@@ -3536,16 +3536,16 @@ int MiscStatIncrementer_RicochetHit_Event_ProcessEvent(Object* apObject)
 namespace ns_MiscStatIncrementer_SandmanKill_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_SandmanKill_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_SandmanKill_Event_ProcessEvent

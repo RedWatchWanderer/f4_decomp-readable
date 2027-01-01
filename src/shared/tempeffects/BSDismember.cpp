@@ -11768,7 +11768,7 @@ struct BSTTuple_NiPointer_NiAVObject_bool {
 
 struct RefCounted {
     uint64_t unk00;
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
     uint32_t refCount;
 };
 
@@ -11791,7 +11791,7 @@ uint32_t BSTObjectArena_Add_NiAVObject_bool(BSTObjectArena* container, BSTTuple_
         holder->ptr = arElem->First;
         RefCounted* counted = (RefCounted*)arElem->First;
         if (counted)
-            _InterlockedIncrement((long*)&counted->unk08);
+            _InterlockedIncrement((long*)&counted->m_uiRefCount);
         holder->ptr = counted;
         holder->flag = arElem->Second;
     }
@@ -12437,7 +12437,7 @@ struct Pool {
     void* sentinel;           // 0x08
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* end;       // 0x10
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* freeList;  // 0x18
-    void* field20;            // 0x20
+    char* pCurrAddPos;            // 0x20
     uint8_t* cursor;          // 0x28
     int32_t count;            // 0x30
 };
@@ -12456,7 +12456,7 @@ void BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear(Pool* sel
         if (self->cursor >= (uint8_t*)nextp) {
             next = *nextp;
             if (node == self->end) {
-                self->field20 = 0;
+                self->pCurrAddPos = 0;
                 self->cursor = 0;
                 self->sentinel = self;
                 self->end = 0;
@@ -12477,7 +12477,7 @@ void BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear(Pool* sel
     while (self->head != 0) {
         next = self->head->pNext;
         if (self->head == self->end) {
-            self->field20 = 0;
+            self->pCurrAddPos = 0;
             self->cursor = 0;
             self->sentinel = self;
             self->end = 0;
@@ -12494,7 +12494,7 @@ void BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear(Pool* sel
     }
 
     self->end = 0;
-    self->field20 = 0;
+    self->pCurrAddPos = 0;
     self->cursor = 0;
     self->sentinel = self;
 
@@ -14343,8 +14343,8 @@ struct List {
     List* self;                // +0x08
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* end;                 // +0x10
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* spare;               // +0x18
-    BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* unk20;               // +0x20
-    BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* unk28;               // +0x28
+    BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* pCurrAddPos;               // +0x20
+    BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* pCurrHeadPos;               // +0x28
 };
 
 void BSTObjectArenaHeapAlloc_Deallocate(List* list, BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* node);
@@ -14355,11 +14355,11 @@ void BSTObjectArena_RemoveHeadPage_HavokBodySaveLoad_16(List* list, bool abFreeM
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* pnext = node->pNext;
     if (node == list->end) {
         list->self = list;
-        list->unk20 = 0;
-        list->unk28 = 0;
+        list->pCurrAddPos = 0;
+        list->pCurrHeadPos = 0;
         list->end = 0;
     } else {
-        list->unk28 = pnext;
+        list->pCurrHeadPos = pnext;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(list, node);

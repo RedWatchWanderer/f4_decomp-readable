@@ -298,7 +298,7 @@ struct Object
     void* m_pBase;
     unsigned int m_uiMaxSize;
     unsigned int m_uiSize;
-    int m18;
+    unsigned int m_uiESize;
 };
 
 void* NiMalloc_uint64(unsigned __int64, int);
@@ -323,7 +323,7 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
                 {
                     value2 = uiMaxSize->m_pBase;
                     ((void**)uiMaxSize->m_pBase)[(unsigned int)cur] = 0;
-                    --uiMaxSize->m18;
+                    --uiMaxSize->m_uiESize;
                 }
                 cur = cur + 1;
             } while (((unsigned int)(cur)) < uiMaxSize->m_uiSize);

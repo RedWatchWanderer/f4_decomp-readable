@@ -320,8 +320,8 @@ struct MovementPostUpdateArbiter
     uint8_t pad0[0x10];
     IMovementState* pMovementState; // +0x10
     uint8_t pad18[0x18];
-    __m128 m30; // +0x30
-    __m128 m40; // +0x40
+    __m128 State_LastOutputData_MovementRotation; // +0x30
+    __m128 State_LastOutputData_RotationSpeed; // +0x40
     int State_LastOutputData_fMovementSpeed; // +0x50
     uint8_t pad54[0xc];
     int State_LastOutputData_fTimeDelta; // +0x60
@@ -338,8 +338,8 @@ struct MovementPostUpdateArbiter
 struct MovementUpdateDataSmallDelta
 {
     uint8_t pad0[0xf0];
-    __m128 mf0; // +0xf0
-    __m128 m100; // +0x100
+    __m128 HandlerOutputData_MovementRotation; // +0xf0
+    __m128 HandlerOutputData_RotationSpeed; // +0x100
     int HandlerOutputData_fMovementSpeed; // +0x110
     uint8_t pad114[0xc];
     int HandlerOutputData_fTimeDelta; // +0x120
@@ -357,8 +357,8 @@ struct IMovementState
 void MovementPostUpdateArbiter_UpdateSmallDelta(MovementPostUpdateArbiter* apArg1, MovementUpdateDataSmallDelta& arUpdateData)
 {
     apArg1->bLastDeltaRequestedStored = 0;
-    _mm_store_ps((float*)&apArg1->m30, _mm_load_ps((const float*)&arUpdateData.mf0));
-    _mm_store_ps((float*)&apArg1->m40, _mm_load_ps((const float*)&arUpdateData.m100));
+    _mm_store_ps((float*)&apArg1->State_LastOutputData_MovementRotation, _mm_load_ps((const float*)&arUpdateData.HandlerOutputData_MovementRotation));
+    _mm_store_ps((float*)&apArg1->State_LastOutputData_RotationSpeed, _mm_load_ps((const float*)&arUpdateData.HandlerOutputData_RotationSpeed));
     apArg1->State_LastOutputData_fMovementSpeed = arUpdateData.HandlerOutputData_fMovementSpeed;
     apArg1->State_LastOutputData_fTimeDelta = arUpdateData.HandlerOutputData_fTimeDelta;
     apArg1->pMovementState->DoGetLocation(&apArg1->m70);

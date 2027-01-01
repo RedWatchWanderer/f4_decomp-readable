@@ -34,9 +34,9 @@ struct NiPSysBoxEmitter
 struct Arg1
 {
 	char pad00[0x78];
-	unsigned int u78;
-	unsigned int u7c;
-	unsigned int u80;
+	unsigned int m_fEmitterWidth;
+	unsigned int m_fEmitterHeight;
+	unsigned int m_fEmitterDepth;
 };
 
 void NiPSysVolumeEmitter_CopyMembers();
@@ -44,10 +44,10 @@ void NiPSysVolumeEmitter_CopyMembers();
 void NiPSysBoxEmitter::CopyMembers(Arg1* pkDest)
 {
 	NiPSysVolumeEmitter_CopyMembers();
-	pkDest->u78 = u78;
-	pkDest->u7c = u7c;
+	pkDest->m_fEmitterWidth = u78;
+	pkDest->m_fEmitterHeight = u7c;
 	unsigned int u802 = m_fEmitterDepth;
-	pkDest->u80 = u802;
+	pkDest->m_fEmitterDepth = u802;
 }
 }   // namespace ns_NiPSysBoxEmitter_CopyMembers
 

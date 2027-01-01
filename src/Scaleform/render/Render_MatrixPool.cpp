@@ -24,7 +24,7 @@ struct MatrixPool
     void* AllocatedSpace; // +0x18
     void* DataPageCount; // +0x20
     void* FreedSpace; // +0x28
-    void* m30; // +0x30
+    void* HandleTable_pHeap; // +0x30
     void* HandleTable_pPool; // +0x38
     unsigned char m40; // +0x40
     uint8_t pad41[0xf];
@@ -68,7 +68,7 @@ MatrixPool* Scaleform_Render_MatrixPoolImpl_MatrixPool_ctor(MatrixPool* apArg1, 
     (&apArg1->FreedSpace)[0] = 0;
     void* ownVtable = Scaleform_Render_MatrixPoolImpl_MatrixPool_vftable;
     apArg1->m0 = ownVtable;
-    (&apArg1->m30)[0] = heap;
+    (&apArg1->HandleTable_pHeap)[0] = heap;
     apArg1->HandleTable_pPool = apArg1;
     Object2* sub;
     sub = (Object2*)&apArg1->m40;
@@ -540,7 +540,7 @@ struct Arg1;
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 pHandle;
 };
 
 extern char Scaleform_Render_Cxform_Identity[];
@@ -549,7 +549,7 @@ unsigned __int64 Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_M
 Arg1* Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix3x4_float(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 m)
 {
 	unsigned __int64 matrix3x = Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix3x4(auiArg0, m, Scaleform_Render_Cxform_Identity);
-	apArg1->u0 = matrix3x;
+	apArg1->pHandle = matrix3x;
 	return apArg1;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix3x4_float

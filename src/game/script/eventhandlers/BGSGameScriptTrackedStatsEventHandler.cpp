@@ -708,7 +708,7 @@ struct VarArray {
 };
 
 struct Src {
-    const void* f0;
+    const void* aStat;
     uint32_t f1;
 };
 
@@ -719,7 +719,7 @@ bool PackStruct(const Src& src, VarArray& outArr) {
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&outArr, 2);
     {
         Variable tmp(TypeInfo(2));
-        BSScript_Variable_FromString(&tmp, src.f0);
+        BSScript_Variable_FromString(&tmp, src.aStat);
         tmp.Swap(outArr.pBuffer[0]);
     }
     {

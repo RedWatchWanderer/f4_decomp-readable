@@ -1038,7 +1038,7 @@ struct Value
     uint32_t unk04;
     Scaleform_GFx_AS3_WeakProxy* Bonus;
     void* unk10;
-    void* unk18;
+    void* value_VS__2;
 };
 
 struct MemoryHeap
@@ -1077,7 +1077,7 @@ void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Destruct(Value* p)
         p->Bonus = 0;
         p->Flags &= 0xfffffde0;
         p->unk10 = 0;
-        p->unk18 = 0;
+        p->value_VS__2 = 0;
     }
     else
     {
@@ -4114,8 +4114,8 @@ struct Object5;
 struct Object
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    void* m18; // +0x18
+    char* Name; // +0x10
+    char* NamespaceName; // +0x18
 };
 
 struct Object2
@@ -4169,14 +4169,14 @@ void ThunkInfo::EmptyFunc(Object* ti, Object2* vm)
 {
     void* str;
     Scaleform_String_ctor_char_SF_String_2(&str, "The method ");
-    if (ti->m18 != 0)
+    if (ti->NamespaceName != 0)
     {
-        Scaleform_String_AppendString_char(&str, ti->m18, -1);
+        Scaleform_String_AppendString_char(&str, ti->NamespaceName, -1);
         Scaleform_String_AppendString_char(&str, "::", -1);
     }
-    if (ti->m10 != 0)
+    if (ti->Name != 0)
     {
-        Scaleform_String_AppendString_char(&str, ti->m10, -1);
+        Scaleform_String_AppendString_char(&str, ti->Name, -1);
         Scaleform_String_AppendString_char(&str, "()", -1);
     }
     Scaleform_String_AppendString_char(&str, " is not implemented\012", -1);
@@ -4528,14 +4528,14 @@ struct Object
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    bool Result; // +0x0
 };
 
 
 Object2* Scaleform_GFx_AS3_XMLSupport_EqualsQName(void* __restrict apArg1, Object2* apArg2, Object* __restrict result)
 {
     result->m0 = 0;
-    apArg2->m0 = 0;
+    apArg2->Result = 0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupport_EqualsQName
@@ -4627,7 +4627,7 @@ struct Object
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    bool Result; // +0x0
 };
 
 struct Object3
@@ -4639,7 +4639,7 @@ struct Object3
 Object2* Scaleform_GFx_AS3_XMLSupport_EqualsXML_Value(void* apArg1, Object2* apArg2, Object* stop, Object3* result)
 {
     stop->m0 = 1;
-    apArg2->m0 = 0;
+    apArg2->Result = 0;
     result->m0 = 0;
     return apArg2;
 }
@@ -4781,14 +4781,14 @@ struct Object
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    bool Result; // +0x0
 };
 
 
 Object2* Scaleform_GFx_AS3_XMLSupport_EqualsXMLList(void* __restrict apArg1, Object2* apArg2, Object* __restrict result)
 {
     result->m0 = 0;
-    apArg2->m0 = 0;
+    apArg2->Result = 0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupport_EqualsXMLList

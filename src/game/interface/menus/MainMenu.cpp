@@ -2519,7 +2519,7 @@ struct SourceCallable {
 
 // The source the implementation object is built from.  src: reasoned name
 struct SourceBundle {
-    void* field00;          // 0x00
+    void* _Object_astrEmailAddress_pObjectInterface;          // 0x00
     SourceCallable callable;  // 0x08
 };
 
@@ -2553,7 +2553,7 @@ ImplObject* MakeImplObject(ImplObject* self, const SourceBundle* _Val)
     callable->field20 = _Val->callable.field18;
     uint32_t bits = _Val->callable.flags >> 6;
     if (bits & 1) {
-        void* value = _Val->field00;
+        void* value = _Val->_Object_astrEmailAddress_pObjectInterface;
         callable->slot = value;
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(value, &callable->slot, callable->field18);
     }
@@ -3852,7 +3852,7 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int _Callee;
 	char pad0c[0x4];
 };
 extern void* std_Func_impl_vftable_lambda_a83b60c3[];
@@ -3869,7 +3869,7 @@ Object* std_Func_impl_Copy_lambda_a83b60c3(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_a83b60c3;
-	pObject->u8 = apThis->u8;
+	pObject->_Callee = apThis->_Callee;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_a83b60c3
@@ -4414,7 +4414,7 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int _Callee;
 	char pad0c[0x4];
 };
 extern void* std_Func_impl_vftable_lambda_a83b60c3[];
@@ -4431,7 +4431,7 @@ Object* std_Func_impl_Move_lambda_a83b60c3(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_a83b60c3;
-	pObject->u8 = apThis->u8;
+	pObject->_Callee = apThis->_Callee;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_a83b60c3

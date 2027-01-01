@@ -6126,9 +6126,9 @@ struct AIProcess
 struct ActorProcess
 {
     char pad00[0x430];
-    void* unk430;
+    TESPackage* pCommandPackage;
     char pad438[0x595 - 0x438];
-    bool unk595;
+    bool bDoingCommand;
 };
 
 void AIProcess::SetCommandPackage(TESPackage* apPack)
@@ -6137,18 +6137,18 @@ void AIProcess::SetCommandPackage(TESPackage* apPack)
     if (process == NULL)
         return;
 
-    process->unk430 = apPack;
+    process->pCommandPackage = apPack;
 
     process = (ActorProcess*)pHigh;
     if (apPack == NULL)
     {
         if (process != NULL)
-            process->unk595 = false;
+            process->bDoingCommand = false;
     }
     else
     {
         if (process != NULL)
-            process->unk595 = true;
+            process->bDoingCommand = true;
     }
 }
 }   // namespace ns_AIProcess_SetCommandPackage

@@ -2432,7 +2432,7 @@ struct BSQueuedResourceCollection_BSFaceGenDB_TRI {
     uint8_t unk8c[0x34];
     uint32_t queueSize;
     uint32_t unkc4;
-    int32_t unkc8;
+    unsigned int BusyList;
 };
 
 // vtables of the collection and of its PostFlushNotify subobject (src: RTTI)
@@ -2451,7 +2451,7 @@ BSQueuedResourceCollection_BSFaceGenDB_TRI* ConstructBSQueuedResourceCollection_
     collection->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSFaceGenDB_TRI_IEntryDB;
     collection->unk88 = 0x80000000;
     BSTArrayBase_ctor(&collection->queueSize);
-    collection->unkc8 = -1;
+    collection->BusyList = -1;
     return collection;
 }
 }   // namespace ns_BSQueuedResourceCollection_ctor_BSFaceGenDB

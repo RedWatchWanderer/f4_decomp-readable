@@ -1169,7 +1169,7 @@ struct Store
     uint8_t unk25c[0x1c];
     uint32_t unk278;
     uint32_t unk27c;
-    uint32_t unk280;
+    uint32_t uiNumAllocatedBlocks;
     uint32_t unk284;
     uint32_t unk288;
 };
@@ -1188,7 +1188,7 @@ void CompactingStore_Store_GetMemoryStats(Store* store, MemoryStats* apStats)
 
     apStats->uiFreeSize = store->unk288;
 
-    uint32_t total = (store->unk280 << 4) + store->unk278;
+    uint32_t total = (store->uiNumAllocatedBlocks << 4) + store->unk278;
     apStats->uiUsedSize = total;
 
     apStats->uiReservedSize = store->unk28 - store->unk10;

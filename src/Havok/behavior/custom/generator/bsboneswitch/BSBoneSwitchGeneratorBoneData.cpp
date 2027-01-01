@@ -36,8 +36,8 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned __int64 u18;
-	unsigned int u20;
+	unsigned __int64 m_cachedBindables_m_data;
+	int m_cachedBindables_m_size;
 	unsigned int u24;
 };
 extern void* BSBoneSwitchGeneratorBoneData_vftable[];
@@ -45,8 +45,8 @@ extern void* BSBoneSwitchGeneratorBoneData_vftable[];
 Object* BSBoneSwitchGeneratorBoneData_ctor(Object* apThis)
 {
 	apThis->u24 = 0x80000000;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->m_cachedBindables_m_data = 0;
+	apThis->m_cachedBindables_m_size = 0;
 	apThis->pVtable = BSBoneSwitchGeneratorBoneData_vftable;
 	return apThis;
 }

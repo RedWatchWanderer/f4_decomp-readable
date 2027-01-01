@@ -161,12 +161,12 @@ struct PathingRequestFly
 struct Arg1
 {
 	char pad00[0x140];
-	unsigned int u140;
+	unsigned int hRef;
 	char pad144[0x4];
 	unsigned __int64 u148;
-	unsigned int u150;
-	unsigned int u154;
-	unsigned int u158;
+	unsigned int fIdleTargetSpeed;
+	unsigned int fHeightOffsetMin;
+	unsigned int fHeightOffsetMax;
 	unsigned char u15c;
 };
 
@@ -174,12 +174,12 @@ void BSPathingRequest_CopyTo();
 
 void PathingRequestFly_CopyTo(const PathingRequestFly* apThis, Arg1* apDest)
 {
-	apDest->u140 = apThis->hRef;
+	apDest->hRef = apThis->hRef;
 	apDest->u148 = apThis->pIdle;
-	apDest->u150 = apThis->fIdleTargetSpeed;
+	apDest->fIdleTargetSpeed = apThis->fIdleTargetSpeed;
 	apDest->u15c = (unsigned char)apThis->bUseHeightOffset;
-	apDest->u154 = apThis->fHeightOffsetMin;
-	apDest->u158 = apThis->fHeightOffsetMax;
+	apDest->fHeightOffsetMin = apThis->fHeightOffsetMin;
+	apDest->fHeightOffsetMax = apThis->fHeightOffsetMax;
 	BSPathingRequest_CopyTo();
 }
 }   // namespace ns_PathingRequestFly_CopyTo

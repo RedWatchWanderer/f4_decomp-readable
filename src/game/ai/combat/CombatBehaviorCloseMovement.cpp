@@ -235,8 +235,8 @@ namespace ns_CombatBehaviorContextCloseMovement_ctor {
 void CombatStaticBlackboard_ctor_CombatBehaviorContextCloseMovement(void* object);
 
 struct Object {
-    uint64_t field00;
-    uint64_t field08;
+    uint64_t spAimController;
+    uint64_t spTargetLocation;
     uint64_t field10;
 };
 
@@ -244,8 +244,8 @@ struct Object {
 // the two leading pointer-sized fields and returns the object.
 Object* CombatBehaviorContextCloseMovement_ctor(Object* self) {
     CombatStaticBlackboard_ctor_CombatBehaviorContextCloseMovement(self);
-    self->field00 = 0;
-    self->field08 = 0;
+    self->spAimController = 0;
+    self->spTargetLocation = 0;
     return self;
 }
 }   // namespace ns_CombatBehaviorContextCloseMovement_ctor

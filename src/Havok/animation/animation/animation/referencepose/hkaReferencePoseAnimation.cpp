@@ -191,15 +191,15 @@ struct DataChunk;
 
 struct DataChunk
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* m_data; // +0x0
+    unsigned int m_size; // +0x8
 };
 
 
 void hkaReferencePoseAnimation_getDataChunks(void* apArg1, void* frame, void* delta, DataChunk* chunks)
 {
-    chunks->m0 = apArg1;
-    chunks->m8 = 0x40;
+    chunks->m_data = apArg1;
+    chunks->m_size = 0x40;
 }
 }   // namespace ns_hkaReferencePoseAnimation_getDataChunks
 

@@ -3370,8 +3370,8 @@ class Allocator;
 struct hkRotationf
 {
     __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
+    __m128 m_col1;
+    __m128 m_col2;
 };
 
 struct hkArrayBase_hkRotationf
@@ -3391,8 +3391,8 @@ void hkArrayBase_hkRotationf_pushBack(hkArrayBase_hkRotationf* array, void* allo
 
     hkRotationf* slot = array->m_data + array->m_size;
     slot->unk00 = t->unk00;
-    slot->unk10 = t->unk10;
-    slot->unk20 = t->unk20;
+    slot->m_col1 = t->m_col1;
+    slot->m_col2 = t->m_col2;
 
     ++array->m_size;
 }

@@ -6031,15 +6031,15 @@ struct Arg1;
 struct Arg1
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 pVB;
+	unsigned __int64 pIB;
 };
 
 void BSGraphics_CreateTriShapeDataAccess(unsigned __int64, unsigned __int64);
 
 void BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(void*, Arg1* apTriShape)
 {
-	BSGraphics_CreateTriShapeDataAccess(apTriShape->u8, apTriShape->u10);
+	BSGraphics_CreateTriShapeDataAccess(apTriShape->pVB, apTriShape->pIB);
 }
 }   // namespace ns_BSGraphics_Renderer_GetTriShapeDataAccess_TriShape
 
@@ -6050,15 +6050,15 @@ struct Arg1;
 struct Arg1
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 pVB;
+	unsigned __int64 pIB;
 };
 
 void BSGraphics_CreateTriShapeDataAccess(unsigned __int64, unsigned __int64);
 
 void BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(void*, Arg1* apTriShape)
 {
-	BSGraphics_CreateTriShapeDataAccess(apTriShape->u8, apTriShape->u10);
+	BSGraphics_CreateTriShapeDataAccess(apTriShape->pVB, apTriShape->pIB);
 }
 }   // namespace ns_BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess
 
@@ -9023,14 +9023,14 @@ struct TextureHeader;
 struct TextureHeader
 {
 	char pad00[0x4];
-	unsigned char u4;
+	unsigned char uiMipCount;
 };
 
 void BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer(unsigned __int64, TextureHeader*, unsigned __int64, unsigned int);
 
 void BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer_2(unsigned __int64 auiArg0, TextureHeader* arHeader, unsigned __int64 auiSliceCount)
 {
-	BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer(auiArg0, arHeader, auiSliceCount, arHeader->u4);
+	BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer(auiArg0, arHeader, auiSliceCount, arHeader->uiMipCount);
 }
 }   // namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer_2
 

@@ -121,7 +121,7 @@ struct Value {
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t value_VS__2;
 };
 
 struct VM {
@@ -143,7 +143,7 @@ void VM::PushResult(Value* value)
     dest->Flags = value->Flags;
     dest->Bonus = value->Bonus;
     dest->unk10 = value->unk10;
-    dest->unk18 = value->unk18;
+    dest->value_VS__2 = value->value_VS__2;
 
     uint32_t flags = value->Flags;
     int32_t kind = (int32_t)(flags & 0x1f);
@@ -164,7 +164,7 @@ struct File;
 struct Object
 {
     uint8_t pad0[0x10];
-    File* m10; // +0x10
+    File* pFile; // +0x10
 };
 
 struct File
@@ -185,7 +185,7 @@ struct File
 
 void Scaleform_DelegatedFile_Read(Object* apArg1)
 {
-    apArg1->m10->vf10();
+    apArg1->pFile->vf10();
 }
 }   // namespace ns_Scaleform_DelegatedFile_Read
 
@@ -9569,7 +9569,7 @@ struct Object2;
 struct XML
 {
     uint8_t pad0[0x40];
-    Object2* m40; // +0x40
+    Object2* Text; // +0x40
 };
 
 struct Object2
@@ -9583,7 +9583,7 @@ void Scaleform_StringBuffer_AppendString_char(void*, void*, int);
 
 void Scaleform_GFx_AS3_Instances_fl_XML_ToXMLString(XML* apArg1, void* buf)
 {
-    Scaleform_StringBuffer_AppendString_char(buf, apArg1->m40->m0, apArg1->m40->m20);
+    Scaleform_StringBuffer_AppendString_char(buf, apArg1->Text->m0, apArg1->Text->m20);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_ToXMLString
 

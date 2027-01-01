@@ -2483,7 +2483,7 @@ struct Inner1 {
     const void* vm;
 };
 struct Src {
-    const Inner0* p0;
+    const Inner0* _Object_arEvt;
     const Inner1* p1;
 };
 
@@ -2494,12 +2494,12 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptBasicEventHandler(&tmp, src.p0->f0, src.p1->vm);
+        BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptBasicEventHandler(&tmp, src._Object_arEvt->f0, src.p1->vm);
         tmp.Swap(arArgs.pBuffer[0]);
     }
     {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_BGSMod_Attachment_Mod(&tmp, src.p0->f8, src.p1->vm);
+        BSScript_Internal_CreateVarFromValue_BGSMod_Attachment_Mod(&tmp, src._Object_arEvt->f8, src.p1->vm);
         tmp.Swap(arArgs.pBuffer[1]);
     }
     return true;
@@ -2685,7 +2685,7 @@ struct Inner1 {
     const void* vm;
 };
 struct Src {
-    const Inner0* p0;
+    const Inner0* _Object_arEvt;
     const Inner1* p1;
 };
 
@@ -2695,7 +2695,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
-        uint32_t f102 = src.p0->f10;
+        uint32_t f102 = src._Object_arEvt->f10;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f102;
@@ -2704,7 +2704,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     }
     {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptBasicEventHandler(&tmp, src.p0->f8, src.p1->vm);
+        BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptBasicEventHandler(&tmp, src._Object_arEvt->f8, src.p1->vm);
         tmp.Swap(arArgs.pBuffer[1]);
     }
     return true;
@@ -2764,7 +2764,7 @@ struct Inner1 {
     const void* vm;
 };
 struct Src {
-    const Inner0* p0;
+    const Inner0* _Object_arEvt;
     const Inner1* p1;
 };
 
@@ -2774,7 +2774,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
-        uint32_t f102 = src.p0->f10;
+        uint32_t f102 = src._Object_arEvt->f10;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f102;
@@ -2783,7 +2783,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     }
     {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptBasicEventHandler(&tmp, src.p0->f8, src.p1->vm);
+        BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptBasicEventHandler(&tmp, src._Object_arEvt->f8, src.p1->vm);
         tmp.Swap(arArgs.pBuffer[1]);
     }
     return true;
@@ -3060,7 +3060,7 @@ struct Inner1 {
     const void* vm;
 };
 struct Src {
-    const Inner0* p0;
+    const Inner0* _Object_arEvt;
     const Inner1* p1;
 };
 
@@ -3071,11 +3071,11 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameScriptBasicEventHandler(&tmp, src.p0->f8, src.p1->vm);
+        BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameScriptBasicEventHandler(&tmp, src._Object_arEvt->f8, src.p1->vm);
         tmp.Swap(arArgs.pBuffer[0]);
     }
     {
-        bool b1 = src.p0->f10;
+        bool b1 = src._Object_arEvt->f10;
         Variable tmp(TypeInfo(5));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::BOOL) {
             tmp.value = b1 ? 1ull : 0ull;
@@ -3572,7 +3572,7 @@ struct Inner0 {
     uint32_t f4;
 };
 struct Src {
-    const Inner0* p0;
+    const Inner0* _Object_arEvt;
 };
 
 // Packs native struct fields into a Papyrus variable array under script memory context.
@@ -3581,7 +3581,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
-        uint32_t v0 = src.p0->f0;
+        uint32_t v0 = src._Object_arEvt->f0;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = v0;
@@ -3589,7 +3589,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
         tmp.Swap(arArgs.pBuffer[0]);
     }
     {
-        uint32_t v1 = src.p0->f4;
+        uint32_t v1 = src._Object_arEvt->f4;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = v1;

@@ -13618,8 +13618,8 @@ struct TESObjectREFR {
 
 struct ObjRefArg {
     TESObjectREFR* ref0;
-    void* unk8;
-    unsigned short unk10;
+    TESObjectREFR* pContainer;
+    unsigned short usUniqueID;
 };
 
 class BSFixedString {
@@ -13708,7 +13708,7 @@ void GameScript_mem_ObjectReference_RemoveMod(BSScript::IVirtualMachine* apVM, u
                 apVM->PostErrorToLogger("no mods found on reference", auiStackID, BSScript::ErrorLogger::kError);
             }
         } else {
-            GameScript_ModifyInventoryItemMod_ushort(apSelf.unk8, apSelf.unk10, arg1, 0xff, false);
+            GameScript_ModifyInventoryItemMod_ushort(apSelf.pContainer, apSelf.usUniqueID, arg1, 0xff, false);
         }
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> msg("Cannot remove None mod");

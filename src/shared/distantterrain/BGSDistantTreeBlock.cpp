@@ -4330,10 +4330,10 @@ struct TreeType
 	unsigned int uiNumber;
 	unsigned int fWidth;
 	unsigned int fHeight;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
+	unsigned int u0;
+	unsigned int v0;
+	unsigned int u1;
+	unsigned int v1;
 	char pad1c[0x4];
 	BSTriShape* spTreeModel;
 };
@@ -4371,10 +4371,10 @@ unsigned int BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add(Obj
 	v2->u0 = aValue->uiNumber;
 	v2->u4 = aValue->fWidth;
 	v2->u8 = aValue->fHeight;
-	v2->uc = aValue->uc;
-	v2->u10 = aValue->u10;
-	v2->u14 = aValue->u14;
-	v2->u18 = aValue->u18;
+	v2->uc = aValue->u0;
+	v2->u10 = aValue->v0;
+	v2->u14 = aValue->u1;
+	v2->u18 = aValue->v1;
 	v2->p20 = aValue->spTreeModel;
 	BSTriShape* p202 = aValue->spTreeModel;
 	if (p202)
@@ -5928,7 +5928,7 @@ struct BSFixedString {
 };
 
 struct CArgs {
-    uint64_t f0;
+    uint64_t pNode;
     uint32_t f8;
     BSFixedString str;
 };
@@ -5960,7 +5960,7 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
     BSFixedString* pTmp = BSFixedString_ctor_char(&tmp, apNameText);
 
     CArgs cargs;
-    cargs.f0 = arUserArgs.f0;
+    cargs.pNode = arUserArgs.pNode;
     cargs.f8 = arUserArgs.f8;
     BSFixedString_ctor_2(&cargs.str, pTmp);
     BSFixedString_dtor(&tmp);

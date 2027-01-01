@@ -2446,7 +2446,7 @@ struct MemoryHeap
 struct HAL
 {
     uint8_t pad0[0x28];
-    void* m28;
+    void* Matrices;
     void* m30;
     void* m38;
     uint8_t pad40[0x40];
@@ -2521,9 +2521,9 @@ void Scaleform_Render_HAL_dtor(HAL* apArg1)
     Scaleform_Render_RenderQueue_dtor(&apArg1->m80);
     (&apArg1->m30)[0] = &Scaleform_Render_ProfileViews_vftable;
     (&apArg1->m38)[0] = &Scaleform_Render_ProfileModifier_vftable;
-    if (apArg1->m28 != 0)
+    if (apArg1->Matrices != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m28);
+        Scaleform_RefCountImpl_Release(apArg1->Matrices);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -11862,7 +11862,7 @@ struct MatrixState;
 struct HAL
 {
     uint8_t pad0[0x28];
-    MatrixState* m28; // +0x28
+    MatrixState* Matrices; // +0x28
 };
 
 struct MatrixState
@@ -11875,7 +11875,7 @@ struct MatrixState
 
 void Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL(HAL* apArg1)
 {
-    apArg1->m28->vf2();
+    apArg1->Matrices->vf2();
 }
 }   // namespace ns_Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL
 
@@ -11887,7 +11887,7 @@ struct MatrixState;
 struct HAL
 {
     uint8_t pad0[0x28];
-    MatrixState* m28; // +0x28
+    MatrixState* Matrices; // +0x28
 };
 
 struct MatrixState
@@ -11901,7 +11901,7 @@ struct MatrixState
 
 void Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL_2(HAL* apArg1)
 {
-    apArg1->m28->vf3();
+    apArg1->Matrices->vf3();
 }
 }   // namespace ns_Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL_2
 

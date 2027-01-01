@@ -7183,7 +7183,7 @@ struct TESObjectCELL {
     void* spExtraList;
     uint8_t unk50[0xc0 - 0x50];
     BSSpinLock kSpinLock;
-    void* unkC8;
+    void* pWorldSpace;
     LOADED_CELL_DATA* pLoadedData;
 };
 
@@ -7212,8 +7212,8 @@ void* __fastcall LocalTarget(TESObjectCELL* self) {
         p = ExtraDataList_GetLocation(self->spExtraList);
     }
     if (!p) {
-        if (!(self->flags40 & 1) && self->unkC8) {
-            p = TESWorldSpace_GetLocation(self->unkC8);
+        if (!(self->flags40 & 1) && self->pWorldSpace) {
+            p = TESWorldSpace_GetLocation(self->pWorldSpace);
         }
     }
     if (p) {
@@ -7227,8 +7227,8 @@ void* __fastcall LocalTarget(TESObjectCELL* self) {
         if (presultType) {
             return presultType;
         }
-        if (self->unkC8) {
-            presultType = TESWorldSpace_GetMusicType(self->unkC8);
+        if (self->pWorldSpace) {
+            presultType = TESWorldSpace_GetMusicType(self->pWorldSpace);
         }
     }
     return presultType;

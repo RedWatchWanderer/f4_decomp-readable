@@ -1319,11 +1319,11 @@ struct UnknownRecord
     int unk48;
     int unk4c;
     int unk50;
-    int unk54;
+    unsigned int uiCombatantCount;
 };
 void CombatManager_NotifyCombatGroupRemovedMember(UnknownRecord* record)
 {
-    --record->unk54;
+    --record->uiCombatantCount;
 }
 
 // @f4 0x141086d90  game/ai/combat/CombatManager.cpp:1421

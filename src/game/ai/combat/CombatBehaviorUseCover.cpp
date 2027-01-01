@@ -8551,7 +8551,7 @@ struct Object2
 
 struct Actor
 {
-    void** m0;
+    void** sptarget;
     int* SourceFiles_pArray;
 };
 
@@ -8600,7 +8600,7 @@ int CombatGroup_ForEachActiveMemberT_lambda_8843e561(CombatGroup* arFunctor, Act
                     unsigned char result3 = spmember->IsDead(0);
                     if (result3 == 0 && spmember != apArg1)
                     {
-                        void* hoist0 = apIgnoreMember->m0[1];
+                        void* hoist0 = apIgnoreMember->sptarget[1];
                         unsigned char result4 = Actor_IsPointInAimCone(hoist0, &spmember->md0, DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimCone_uValue_str);
                         if (result4 != 0)
                         {

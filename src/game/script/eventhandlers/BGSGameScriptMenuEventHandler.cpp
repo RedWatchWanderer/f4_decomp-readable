@@ -1300,9 +1300,9 @@ struct BSScrapArray_BSScript_Variable {
 };
 
 struct Src {
-    const void* f00;
+    const void* _Object_arMenuName;
     uint64_t f08;
-    const bool* f10;
+    const bool* _Object_abOpening;
 };
 
 // src: PC_PDB_2019 0x1413380f0
@@ -1311,11 +1311,11 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
         Variable tmp(TypeInfo(2));
-        BSScript_Variable_FromString(&tmp, src.f00);
+        BSScript_Variable_FromString(&tmp, src._Object_arMenuName);
         tmp.Swap(arArgs.pBuffer[0]);
     }
     {
-        bool b1 = *src.f10;
+        bool b1 = *src._Object_abOpening;
         Variable tmp(TypeInfo(5));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::BOOL) {
             tmp.value = b1 ? 1ull : 0ull;

@@ -4104,7 +4104,7 @@ namespace ns_CombatGroup_GetMemberCluster {
 struct UnkStruct {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spCluster;
 };
 
 extern "C" UnkStruct* CombatGroup_GetCombatMemberForActor_2();
@@ -4115,7 +4115,7 @@ extern "C" uint64_t CombatGroup_GetMemberCluster()
 
     if (ptr != nullptr)
     {
-        return ptr->unk10;
+        return ptr->spCluster;
     }
 
     return 0;

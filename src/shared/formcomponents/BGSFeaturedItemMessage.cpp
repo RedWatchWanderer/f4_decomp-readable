@@ -58,13 +58,13 @@ void BGSFeaturedItemMessage_ClearDataComponent(BGSFeaturedItemMessage* rcx)
 namespace ns_BGSFeaturedItemMessage_CopyComponent {
 struct BSTArrayBase {
     uint32_t size;
-    uint64_t unk08;
+    uint64_t pFeaturedItemMessage;
 };
 
 void BGSFeaturedItemMessage_CopyComponent(BSTArrayBase* dest, BSTArrayBase* apCopyFC)
 {
     if (apCopyFC != 0)
-        dest->unk08 = apCopyFC->unk08;
+        dest->pFeaturedItemMessage = apCopyFC->pFeaturedItemMessage;
 }
 }   // namespace ns_BGSFeaturedItemMessage_CopyComponent
 

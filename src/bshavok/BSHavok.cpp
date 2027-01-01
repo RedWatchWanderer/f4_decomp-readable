@@ -267,7 +267,7 @@ struct BSTScatterTableKernel {
 
 struct ValueSlot {
     uint64_t unk00;
-    uint32_t unk08;
+    uint32_t Second;
 };
 
 bool BSTScatterTableKernel_GetAt_BSThread(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, uint64_t* aKey, ValueSlot* aValue)
@@ -295,7 +295,7 @@ bool BSTScatterTableKernel_GetAt_BSThread(BSTScatterTableKernel* table, BSTScatt
         ValueSlot* slot = (ValueSlot*)&found->unk08;
         if (slot != (ValueSlot*)(aValue + 0)) {
             BSTSmartPointer_operator_assign_BSHavok(aValue, slot);
-            aValue->unk08 = slot->unk08;
+            aValue->Second = slot->Second;
         }
     }
 

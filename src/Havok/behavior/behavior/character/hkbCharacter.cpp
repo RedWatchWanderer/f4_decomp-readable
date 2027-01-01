@@ -46,13 +46,13 @@ struct Owner
 struct Inner
 {
     uint8_t unk00[0x40];
-    void* unk40;
+    void* m_data;
 };
 
 struct Deep
 {
     uint8_t unk00[0xb0];
-    void* unk_b0;
+    void* m_stringData;
 };
 
 void hkStringPtr_ctor_2(void* result, void* source);
@@ -70,13 +70,13 @@ void* hkbCharacter_getName(Owner* self, void* result)
     if (inner != 0)
     {
         Inner* innerObj = (Inner*)inner;
-        void* deep = innerObj->unk40;
+        void* deep = innerObj->m_data;
         if (deep != 0)
         {
             Deep* deepObj = (Deep*)deep;
-            if (deepObj->unk_b0 != 0)
+            if (deepObj->m_stringData != 0)
             {
-                hkStringPtr_ctor_2(result, (uint8_t*)deepObj->unk_b0 + 0xa0);
+                hkStringPtr_ctor_2(result, (uint8_t*)deepObj->m_stringData + 0xa0);
                 return result;
             }
         }

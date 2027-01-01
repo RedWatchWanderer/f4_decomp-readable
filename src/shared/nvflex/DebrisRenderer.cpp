@@ -796,7 +796,7 @@ struct Object
     void* m0; // +0x0
     int m8; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* pKey; // +0x10
 };
 
 struct Object2
@@ -812,7 +812,7 @@ void SettingT_INIPrefSettingCollection_InitCollection();
 
 Object* SettingT_INIPrefSettingCollection_ctor_bool(Object* apID, void* abValue, unsigned char apArg1)
 {
-    apID->m10 = abValue;
+    apID->pKey = abValue;
     apID->m8 = 0;
     (*(unsigned char*)&apID->m8) = apArg1;
     apID->m0 = SettingT_INIPrefSettingCollection_vftable;

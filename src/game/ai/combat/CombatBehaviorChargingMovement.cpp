@@ -12225,7 +12225,7 @@ struct Object5
 
 struct AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle
 {
-    void* m0;
+    void* rHeap;
     void* NodeData_pNavMesh;
 };
 
@@ -12267,7 +12267,7 @@ int AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_CopyConstructNodeHe
     }
     else
     {
-        Object7* combatBehaviorChargingMovement = BSTObjectArena_Allocate_CombatBehaviorChargingMovement(arpRetNode->m0, arpRetNode->NodeData_pNavMesh);
+        Object7* combatBehaviorChargingMovement = BSTObjectArena_Allocate_CombatBehaviorChargingMovement(arpRetNode->rHeap, arpRetNode->NodeData_pNavMesh);
         (&apArg5->m0)[0] = (Object3*)combatBehaviorChargingMovement;
         combatBehaviorChargingMovement->m48 = afCost;
         apArg5->m0->m0 = arHelper;
@@ -19517,7 +19517,7 @@ struct CombatPathT
     uint32_t fHeight;
     uint32_t unkb4;
     uint64_t spRequest;
-    uint64_t unkc0;
+    uint64_t GoalData_pSearch;
     uint64_t GoalData_Goal_pNavMesh;
     uint64_t unkd0;
     uint64_t unkd8;
@@ -19548,7 +19548,7 @@ CombatPathT* CombatPathT_ctor_CombatBehaviorChargingMovement_10(CombatPathT* sta
     CombatCoveredPath_ctor(state);
 
     state->spRequest = 0;
-    (&state->unkc0)[0] = 0;
+    (&state->GoalData_pSearch)[0] = 0;
     state->GoalData_spTargetLocationSearch = 0;
     state->GoalData_spSearchData = 0;
     state->SearchData_pSearch = 0;

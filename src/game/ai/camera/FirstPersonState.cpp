@@ -543,7 +543,7 @@ struct Object2
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 extern int UserEvents_QTogglePOV_local_static_guard;
@@ -571,7 +571,7 @@ bool FirstPersonState_ShouldHandleEvent(void* apArg1, InputEvent* apEvent)
         {
             Object3* result5 = UserEvents_QZoomOut(UserEvents_QTogglePOV_TogglePOVStr);
             Object2* result6 = apEvent->QUserEvent();
-            if (result6->m0 != result5->m0)
+            if (result6->m0 != result5->pData)
             {
                 return false;
             }

@@ -94464,7 +94464,7 @@
 },
 {
 "address":"0x141caa790",
-"symbol":"?BSMultiBound_IsEqual@ns_BSMultiBound_IsEqual@@YAEPEAUBSMultiBound@1@PEAUArg1@1@@Z",
+"symbol":"?BSMultiBound_IsEqual@ns_BSMultiBound_IsEqual@@YAEPEAUBSMultiBound@1@PEAUNiObject@1@@Z",
 "size":65
 },
 {

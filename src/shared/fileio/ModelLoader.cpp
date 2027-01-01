@@ -6890,7 +6890,7 @@ struct HashMap
     uint32_t unk00;
     uint32_t count;
     uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t uiLastFree;
     uint32_t unk10;
     uint32_t unk14;
     void* allocator;
@@ -6930,11 +6930,11 @@ void BSTScatterTableBase_dtor_QueuedReference(HashMap* map)
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
-        map->unk0c = 0;
+        map->uiLastFree = 0;
     } else {
         map->count = 0;
         map->unk08 = 0;
-        map->unk0c = 0;
+        map->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_QueuedReference

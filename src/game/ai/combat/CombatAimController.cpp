@@ -1825,7 +1825,7 @@ struct Object2
     int eCurrentPriority;
     int uiOwnerID;
     int Flags;
-    void* m38;
+    void* UpdateTimer;
     int fMaxDistance;
     uint8_t bTrackLastSeen;
     uint8_t pad45[0x3];
@@ -1855,7 +1855,7 @@ CombatMeleeAimController* CombatMeleeAimController_Clone(Object2* apArg1)
         clone->eCurrentPriority = apArg1->eCurrentPriority;
         clone->uiOwnerID = apArg1->uiOwnerID;
         clone->Flags = apArg1->Flags;
-        clone->UpdateTimer = apArg1->m38;
+        clone->UpdateTimer = apArg1->UpdateTimer;
         clone->m0 = CombatTrackTargetAimController_vftable;
         clone->fMaxDistance = apArg1->fMaxDistance;
         clone->bTrackLastSeen = apArg1->bTrackLastSeen;

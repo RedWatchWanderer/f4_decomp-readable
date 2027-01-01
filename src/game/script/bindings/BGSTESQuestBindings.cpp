@@ -1914,7 +1914,7 @@ struct ScopeObject {
     TypeInfo kRetType;
     BSTTuple_BSFixedString_BSScript_TypeInfo* kDescTable_pEntries;
     uint8_t field_38[0x18];
-    void* field_50;
+    void* pStub;
 };
 
 struct AllocationTagScope {
@@ -1933,7 +1933,7 @@ ScopeObject* BSScript_NativeFunction1_TESQuest_void_bool_ctor(ScopeObject* objec
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_TESQuest_void_bool_vftable;
-    object->field_50 = apStub;
+    object->pStub = apStub;
     AllocationTagScope scope(0x12);
     object->kRetType = TypeInfo(0);
     BSTTuple_BSFixedString_BSScript_TypeInfo* owner = object->kDescTable_pEntries;

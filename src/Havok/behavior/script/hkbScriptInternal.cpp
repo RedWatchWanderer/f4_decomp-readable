@@ -15088,14 +15088,14 @@ struct Inner
 struct lua_State
 {
     char pad00[0x10];
-    char* unk10;
+    char* m_global;
 };
 
 void hkbInternal_hks_GarbageCollector_writeBarrier(void* arg);
 
 void hkbInternal_hks_obj_gc_write_barrier(lua_State* s)
 {
-    Inner* inner = (Inner*)(s->unk10 + 0x58);
+    Inner* inner = (Inner*)(s->m_global + 0x58);
     if (inner->unk60 == 1)
         hkbInternal_hks_GarbageCollector_writeBarrier(inner);
 }

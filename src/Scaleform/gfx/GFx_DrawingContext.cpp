@@ -304,7 +304,7 @@ struct PackedShape
     uint8_t pad31[0x17];
     unsigned char m48; // +0x48
     uint8_t pad49[0x17];
-    void* m60; // +0x60
+    void* Container_Data_Data; // +0x60
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -314,7 +314,7 @@ void Scaleform_RefCountImplCore_dtor(void*);
 
 void Scaleform_GFx_DrawingContext_PackedShape_dtor(PackedShape* apArg1)
 {
-    Scaleform_Memory_pGlobalHeap->Free(apArg1->m60);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->Container_Data_Data);
     Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(&apArg1->m48);
     Scaleform_ArrayDataBase_dtor_Render_FillStyleType(&apArg1->m30);
     Scaleform_RefCountImplCore_dtor(apArg1);

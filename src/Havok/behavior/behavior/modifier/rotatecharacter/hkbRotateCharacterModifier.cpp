@@ -142,13 +142,13 @@ struct hkbRotateCharacterModifier;
 struct hkbRotateCharacterModifier
 {
     uint8_t pad0[0x70];
-    int m70; // +0x70
+    float m_angle; // +0x70
 };
 
 
 void hkbRotateCharacterModifier_activate(hkbRotateCharacterModifier* apArg1)
 {
-    apArg1->m70 = 0;
+    apArg1->m_angle = 0;
 }
 }   // namespace ns_hkbRotateCharacterModifier_activate
 

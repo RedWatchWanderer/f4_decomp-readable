@@ -65,13 +65,13 @@ struct HksGlobal
 {
     uint8_t pad0[0x1c8];
     void* m1c8; // +0x1c8
-    void* m1d0; // +0x1d0
+    void* m_registry_v; // +0x1d0
 };
 
 struct Object3
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* v; // +0x8
     unsigned char m10; // +0x10
 };
 
@@ -81,7 +81,7 @@ int hkbInternal_hks_debug_getregistry(lua_State* s)
     HksGlobal* value = s->m_global;
     Object3* value2 = s->m_apistack_top;
     s->m_apistack_top->m0 = s->m_global->m1c8;
-    value2->m8 = value->m1d0;
+    value2->v = value->m_registry_v;
     s->m_apistack_top = (Object3*)&value2->m10;
     return 1;
 }

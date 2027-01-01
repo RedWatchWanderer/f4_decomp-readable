@@ -12707,15 +12707,15 @@ struct hkDataObject_Handle;
 
 struct hkDataObject_Handle
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* p0; // +0x0
+    void* p1; // +0x8
 };
 
 
 hkDataObject_Handle* hkDataObjectDict_getHandle(void* apArg1, hkDataObject_Handle* apArg2)
 {
-    apArg2->m0 = apArg1;
-    apArg2->m8 = 0;
+    apArg2->p0 = apArg1;
+    apArg2->p1 = 0;
     return apArg2;
 }
 }   // namespace ns_hkDataObjectDict_getHandle

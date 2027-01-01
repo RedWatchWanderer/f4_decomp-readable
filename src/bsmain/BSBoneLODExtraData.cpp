@@ -883,7 +883,7 @@ struct BSBoneLODTuple
 
 struct Object3
 {
-    int m0; // +0x0
+    unsigned int uiDistance; // +0x0
     uint8_t pad4[0x4];
     unsigned char m8; // +0x8
 };
@@ -911,7 +911,7 @@ int BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_Insert(BSTArray_BSBoneLODTuple
         if (((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) << 4)) != 0)
         {
             Object3* sub = (Object3*)((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) << 4));
-            sub->m0 = aValue->uiDistance;
+            sub->uiDistance = aValue->uiDistance;
             BSFixedString_ctor_2(&sub->m8, &aValue->BoneName, sub);
         }
     }

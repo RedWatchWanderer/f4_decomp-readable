@@ -2380,8 +2380,8 @@ struct Object {
     unsigned int unk5c;
     unsigned int unk60;
     unsigned int unk64;
-    unsigned int unk68;
-    unsigned int unk6c;
+    unsigned int Second_fDuration;
+    unsigned int Second_fTime;
     void BSFixedString_ctor_2(Object*);
     Object* BSTTuple_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor_BShkbSaveLoadUtils(Object*);
 };
@@ -2411,8 +2411,8 @@ Object* Object::BSTTuple_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor_
     unk5c = arOtherPair->unk5c;
     unk60 = arOtherPair->unk60;
     unk64 = arOtherPair->unk64;
-    unk68 = arOtherPair->unk68;
-    unk6c = arOtherPair->unk6c;
+    Second_fDuration = arOtherPair->Second_fDuration;
+    Second_fTime = arOtherPair->Second_fTime;
     return this;
 }
 }   // namespace ns_BSTTuple_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor_BShkbSaveLoadUtils

@@ -27,7 +27,7 @@ struct Object3;
 struct TESAmbushPackageData
 {
     uint8_t pad0[0x8];
-    PackageLocation* m8; // +0x8
+    PackageLocation* pAmbushLocation; // +0x8
 };
 
 struct PackageLocation
@@ -57,10 +57,10 @@ void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
     void* value9 = 0;
     if (pcopy != 0)
     {
-        if (apArg1->m8 != 0)
+        if (apArg1->pAmbushLocation != 0)
         {
-            apArg1->m8->vf0(0 + 1);
-            apArg1->m8 = 0;
+            apArg1->pAmbushLocation->vf0(0 + 1);
+            apArg1->pAmbushLocation = 0;
         }
         void* value8 = 0;
         if (pcopy->m8 != 0)
@@ -76,7 +76,7 @@ void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
                 void* result5 = PackageLocation_ctor(result4);
                 value6 = result5;
             }
-            apArg1->m8 = (PackageLocation*)value6;
+            apArg1->pAmbushLocation = (PackageLocation*)value6;
             PackageLocation_Copy(value6, pcopy->m8, 0);
             value8 = value6;
         }

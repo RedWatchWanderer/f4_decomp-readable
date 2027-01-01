@@ -1498,7 +1498,7 @@ struct Stream
     uint16_t unk82;
     uint64_t unk88;
     uint64_t unk90;
-    void* unk98;
+    void* SorterShapeNode_pBundle;
     uint8_t SorterShapeNode_Removed;
 };
 
@@ -1527,7 +1527,7 @@ bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, StreamRe
 
     if (unk38 == 0 && (stream->UpdateFlags & 0x7e0000) == 0)
     {
-        void* unk98 = stream->unk98;
+        void* unk98 = stream->SorterShapeNode_pBundle;
         if (unk98 != 0)
             *(uint8_t*)((uint8_t*)unk98 + 0x30) = 1;
         stream->SorterShapeNode_pChain = 0;

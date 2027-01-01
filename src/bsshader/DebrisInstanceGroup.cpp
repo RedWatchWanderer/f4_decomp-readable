@@ -2721,9 +2721,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 _Callee__Object___this;
+	unsigned __int64 _Callee__Object_auiRenderMode;
+	unsigned __int64 _Callee__Object_apAccumulator;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_8e243b3f[];
@@ -2740,9 +2740,9 @@ Object* std_Func_impl_Copy_lambda_8e243b3f(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_8e243b3f;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->_Callee__Object___this = apThis->_Callee__Object___this;
+	pObject->_Callee__Object_auiRenderMode = apThis->_Callee__Object_auiRenderMode;
+	pObject->_Callee__Object_apAccumulator = apThis->_Callee__Object_apAccumulator;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_8e243b3f
@@ -2790,9 +2790,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 _Callee__Object___this;
+	unsigned __int64 _Callee__Object_auiRenderMode;
+	unsigned __int64 _Callee__Object_apAccumulator;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_cc5f5a55[];
@@ -2809,9 +2809,9 @@ Object* std_Func_impl_Copy_lambda_cc5f5a55(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_cc5f5a55;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->_Callee__Object___this = apThis->_Callee__Object___this;
+	pObject->_Callee__Object_auiRenderMode = apThis->_Callee__Object_auiRenderMode;
+	pObject->_Callee__Object_apAccumulator = apThis->_Callee__Object_apAccumulator;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_cc5f5a55
@@ -3826,9 +3826,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 _Callee__Object___this;
+	unsigned __int64 _Callee__Object_auiRenderMode;
+	unsigned __int64 _Callee__Object_apAccumulator;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_8e243b3f[];
@@ -3845,9 +3845,9 @@ Object* std_Func_impl_Move_lambda_8e243b3f(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_8e243b3f;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->_Callee__Object___this = apThis->_Callee__Object___this;
+	pObject->_Callee__Object_auiRenderMode = apThis->_Callee__Object_auiRenderMode;
+	pObject->_Callee__Object_apAccumulator = apThis->_Callee__Object_apAccumulator;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_8e243b3f
@@ -3895,9 +3895,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 _Callee__Object___this;
+	unsigned __int64 _Callee__Object_auiRenderMode;
+	unsigned __int64 _Callee__Object_apAccumulator;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_cc5f5a55[];
@@ -3914,9 +3914,9 @@ Object* std_Func_impl_Move_lambda_cc5f5a55(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_cc5f5a55;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->_Callee__Object___this = apThis->_Callee__Object___this;
+	pObject->_Callee__Object_auiRenderMode = apThis->_Callee__Object_auiRenderMode;
+	pObject->_Callee__Object_apAccumulator = apThis->_Callee__Object_apAccumulator;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_cc5f5a55

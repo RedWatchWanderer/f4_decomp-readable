@@ -2354,7 +2354,7 @@ struct Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_XML;
 struct Object
 {
     uint8_t pad0[0x28];
-    Scaleform_GFx_AS3_Traits* m28; // +0x28
+    Scaleform_GFx_AS3_Traits* pTraits; // +0x28
     uint8_t pad30[0x10];
     unsigned char m40; // +0x40
     uint8_t pad41[0xf];
@@ -2397,8 +2397,8 @@ void* Scaleform_GFx_AS3_Instances_fl_XMLProcInstr_ctor(void*, void*, void*, void
 
 void* Scaleform_GFx_AS3_Instances_fl_XMLProcInstr_DeepCopy(Object* apArg1, Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_XML* apArg2, void* parent)
 {
-    void* value = apArg1->m28;
-    void* result = apArg1->m28->pVM->MHeap->vf10(0 + 0x58, 0);
+    void* value = apArg1->pTraits;
+    void* result = apArg1->pTraits->pVM->MHeap->vf10(0 + 0x58, 0);
     if (result != 0)
     {
         void* result2 = Scaleform_GFx_AS3_Instances_fl_XMLProcInstr_ctor(result, value, &apArg1->m40, &apArg1->m50, parent);
@@ -12716,7 +12716,7 @@ struct Traits
 struct XML
 {
     uint8_t unk00[0x28];
-    Traits* unk28;
+    Traits* pTraits;
 };
 
 
@@ -12732,7 +12732,7 @@ static inline void releaseIfZero(VM* result)
 
 void Scaleform_GFx_AS3_Instances_fl_XML_GetNextPropertyName(XML* outer, void* name, int ind, Tag)
 {
-    VM* node = outer->unk28->unk80->unk10;
+    VM* node = outer->pTraits->unk80->unk10;
 
     if (ind)
     {
@@ -17327,7 +17327,7 @@ struct Scaleform_GFx_AS3_VM
 struct Target
 {
     uint8_t unk00[0xc8];
-    Target* unkC8;
+    Target* ITraits;
 };
 
 struct Scaleform_GFx_AS3_ClassTraits_UserDefined
@@ -17365,7 +17365,7 @@ bool* Scaleform_GFx_AS3_ClassTraits_UserDefined_Initialize(Scaleform_GFx_AS3_Cla
     Target* best = 0;
     Target* current = target;
     if (current != 0) {
-        if (current->unkC8 == best) {
+        if (current->ITraits == best) {
             void* context;
             Scaleform_GFx_AS3_ClassTraits_UserDefined_Initialize((Scaleform_GFx_AS3_ClassTraits_UserDefined*)current, (bool*)&context);
             if (self->pVM->HandleException != 0) {
@@ -17373,7 +17373,7 @@ bool* Scaleform_GFx_AS3_ClassTraits_UserDefined_Initialize(Scaleform_GFx_AS3_Cla
                 return result;
             }
         }
-        current = current->unkC8;
+        current = current->ITraits;
     } else {
         current = best;
     }
@@ -20357,13 +20357,13 @@ struct Object
 
 struct Object2
 {
-    Object3* m0;
+    Object3* pV;
 };
 
 struct Object3
 {
     uint8_t pad0[0x48];
-    Object5* m48;
+    Object5* TargetProperty;
     unsigned char m50;
 };
 
@@ -20381,7 +20381,7 @@ struct Object5
 struct Object6
 {
     uint8_t pad0[0x18];
-    int m18;
+    unsigned long RefCount;
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_XMLList_vftable[];
@@ -20409,24 +20409,24 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_Traits(void* apTh
     {
         result = 0;
     }
-    t->m0 = (Object3*)result;
+    t->pV = (Object3*)result;
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(&result->m40, target_prop);
-    Object3* value10 = t->m0;
+    Object3* value10 = t->pV;
     Object6* value9 = target_ns->m0;
-    if (value10->m48 != 0)
+    if (value10->TargetProperty != 0)
     {
-        void* value7 = value10->m48;
-        if (--value10->m48->m18 == 0)
+        void* value7 = value10->TargetProperty;
+        if (--value10->TargetProperty->m18 == 0)
         {
             Scaleform_GFx_ASStringNode_ReleaseNode(value7);
         }
     }
-    value10->m48 = (Object5*)value9;
+    value10->TargetProperty = (Object5*)value9;
     if (value9 != 0)
     {
-        ++value9->m18;
+        ++value9->RefCount;
     }
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All_2(&t->m0->m50, apArg6);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All_2(&t->pV->m50, apArg6);
     return t;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_Traits
@@ -21693,7 +21693,7 @@ struct Namespace {
     void* VMRef;
     void* Uri;
     void* pFactory;
-    uint32_t unk48;
+    uint32_t Prefix_Flags;
     uint32_t unk4c;
     void* Prefix_Bonus;
     ASStringNode* unk58;
@@ -21710,12 +21710,12 @@ void Scaleform_GFx_AS3_Instances_fl_XMLElement_MakeNsSuffix(XMLElement* object, 
         Scaleform_GFx_AS3_Instances_fl_Namespace* candidate = object->pTraits->pVM->DefXMLNamespace;
         if (candidate != 0 && candidate->Uri == ns->Uri)
         {
-            if (Scaleform_GFx_AS3_StrictEqual(&candidate->unk48, &ns->unk48))
+            if (Scaleform_GFx_AS3_StrictEqual(&candidate->unk48, &ns->Prefix_Flags))
                 return;
         }
     }
 
-    if ((ns->unk48 & 0x1f) == 0xa)
+    if ((ns->Prefix_Flags & 0x1f) == 0xa)
     {
         ASStringNode* payload = ns->unk58;
         if (payload->count != 0)

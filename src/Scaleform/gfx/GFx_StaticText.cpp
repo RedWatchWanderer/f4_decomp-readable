@@ -1510,15 +1510,15 @@ uint8_t* StaticTextCharacter::CreateTextHighlighter()
 }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_CreateTextHighlighter
 
-// @f4 0x1422ff490  Scaleform/gfx/GFx_StaticText.cpp:232
+// @y 0x1422ff490  Scaleform/gfx/GFx_StaticText.cpp:232
 namespace ns_Scaleform_GFx_StaticTextDef_DefPointTestLocal {
 struct Arg1;
 struct StaticTextDef;
 
 struct Arg1
 {
-	float f0;
-	float f4;
+	float x;
+	float y;
 };
 
 struct StaticTextDef
@@ -1532,13 +1532,13 @@ struct StaticTextDef
 
 unsigned char Scaleform_GFx_StaticTextDef_DefPointTestLocal(StaticTextDef* apThis, Arg1* pt)
 {
-	float v0 = pt->f0;
+	float v0 = pt->x;
 	if (apThis->TextRect_x2 >= v0)
 	{
 	if (v0 >= apThis->TextRect_x1)
 	{
 	float f2c2 = apThis->TextRect_y2;
-	float v2 = pt->f4;
+	float v2 = pt->y;
 	if (f2c2 >= v2)
 	{
 	if (v2 >= apThis->TextRect_y1)

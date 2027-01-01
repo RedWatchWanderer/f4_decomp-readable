@@ -331,7 +331,7 @@ struct NiStream {
 
 struct Reader {
     uint8_t unk00[8];
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 extern "C" void NiStream_LoadCString(NiStream* self, void** pcString)
@@ -339,13 +339,13 @@ extern "C" void NiStream_LoadCString(NiStream* self, void** pcString)
     Reader* reader = static_cast<Reader*>(self->m_pkIstr);
     int32_t count;
     uint64_t read = reinterpret_cast<NiBinaryStream*>(reader)->DoRead(&count, 4);
-    reader->unk08 += read;
+    reader->m_uiAbsoluteCurrentPos += read;
     if (count > 0) {
         void* buf = NiMalloc_uint64(static_cast<int64_t>(count + 1));
         *pcString = buf;
         Reader* reader2 = static_cast<Reader*>(self->m_pkIstr);
         uint64_t read2 = reinterpret_cast<NiBinaryStream*>(reader2)->DoRead(buf, static_cast<int64_t>(count));
-        reader2->unk08 += read2;
+        reader2->m_uiAbsoluteCurrentPos += read2;
         reinterpret_cast<uint8_t*>(*pcString)[static_cast<int64_t>(count)] = 0;
         return;
     }

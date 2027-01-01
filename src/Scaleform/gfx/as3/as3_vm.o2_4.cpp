@@ -3089,7 +3089,7 @@ struct Image;
 struct Object
 {
     uint8_t pad0[0x28];
-    Image* m28; // +0x28
+    Image* pImage; // +0x28
 };
 
 struct Image
@@ -3114,7 +3114,7 @@ struct Image
 
 void Scaleform_Render_ImageDelegate_GetMatrix(Object* apArg1)
 {
-    apArg1->m28->vf14();
+    apArg1->pImage->vf14();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetMatrix
 
@@ -5531,7 +5531,7 @@ namespace ns_Scaleform_GFx_AS3_InstanceTraits_CTraits_GetParentInstanceTraits {
 struct Object
 {
     uint8_t unk00[0xc8];
-    void* unkC8;
+    void* ITraits;
 };
 
 Object* Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(void* arg);
@@ -5540,7 +5540,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_CTraits_GetParentInstanceTraits(void* vm)
 {
     Object* obj = Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(vm);
     if (obj != 0)
-        return obj->unkC8;
+        return obj->ITraits;
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_CTraits_GetParentInstanceTraits
@@ -6127,7 +6127,7 @@ struct Object2;
 struct Traits
 {
     uint8_t pad0[0xc8];
-    Object2* mc8; // +0xc8
+    Object2* ITraits; // +0xc8
 };
 
 struct Object2
@@ -6143,7 +6143,7 @@ struct Object2
 
 void* Scaleform_GFx_AS3_ClassTraits_Traits_GetQualifiedName(Traits* apArg1, void* apArg2)
 {
-    apArg1->mc8->vf5(apArg2);
+    apArg1->ITraits->vf5(apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_GetQualifiedName
@@ -9451,7 +9451,7 @@ struct Image;
 struct ImageDelegate
 {
     uint8_t pad0[0x28];
-    Image* m28; // +0x28
+    Image* pImage; // +0x28
 };
 
 struct Image
@@ -9483,7 +9483,7 @@ struct Image
 
 void Scaleform_Render_ImageDelegate_GetTexture(ImageDelegate* apArg1)
 {
-    apArg1->m28->vf21();
+    apArg1->pImage->vf21();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetTexture
 
@@ -10477,7 +10477,7 @@ struct Image;
 struct Object
 {
     uint8_t pad0[0x28];
-    Image* m28; // +0x28
+    Image* pImage; // +0x28
 };
 
 struct Image
@@ -10511,7 +10511,7 @@ struct Image
 
 void Scaleform_Render_ImageDelegate_GetUVNormMatrix(Object* apArg1)
 {
-    apArg1->m28->vf23();
+    apArg1->pImage->vf23();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetUVNormMatrix
 

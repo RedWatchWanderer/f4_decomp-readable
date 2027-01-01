@@ -2582,7 +2582,7 @@ struct BSQueuedResourceCollection_BShkbHkxDB {
     uint8_t unk8c[0x34];
     uint32_t queueSize;
     uint32_t unkc4;
-    int32_t unkc8;
+    unsigned int BusyList;
 };
 
 // vtables of the collection and of its PostFlushNotify subobject (src: RTTI)
@@ -2601,7 +2601,7 @@ BSQueuedResourceCollection_BShkbHkxDB* ConstructBSQueuedResourceCollection_BShkb
     collection->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BShkbHkxDB_IEntryDB;
     collection->unk88 = 0x80000000;
     BSTArrayBase_ctor(&collection->queueSize);
-    collection->unkc8 = -1;
+    collection->BusyList = -1;
     return collection;
 }
 }   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_ctor
@@ -3034,7 +3034,7 @@ struct BSResource_Streamer
     uint8_t pad1c411[0x5fef];
     int SchedProtect;
     uint8_t pad22404[0x3c];
-    __int64 m22440;
+    unsigned __int64 RescheduleSearchRequest_KeyHigh;
     __int64 RescheduleSearchRequest_KeyLow;
     void* RescheduleSearchRequest_pLeft;
     void* RescheduleSearchRequest_pRight;
@@ -3081,7 +3081,7 @@ void* BSResource_Streamer_ctor_BSAnimationDBData(BSResource_Streamer* apArg1)
     } while (count >= 0);
 
     apArg1->SchedProtect = (int)zero;
-    (&apArg1->m22440)[0] = -1;
+    (&apArg1->RescheduleSearchRequest_KeyHigh)[0] = -1;
     (&apArg1->RescheduleSearchRequest_KeyLow)[0] = -1;
     apArg1->RescheduleSearchRequest_pLeft = (void*)zero;
     apArg1->RescheduleSearchRequest_pRight = (void*)zero;
@@ -3094,7 +3094,7 @@ void* BSResource_Streamer_ctor_BSAnimationDBData(BSResource_Streamer* apArg1)
     apArg1->pTombstone = BSResource_Streamer_deadbeef_BSAnimationDBData;
     apArg1->pLowest = (void*)zero;
     apArg1->TableActive = (int)zero;
-    (*(void**)&apArg1->m22440) = (void*)zero;
+    (*(void**)&apArg1->RescheduleSearchRequest_KeyHigh) = (void*)zero;
     (*(void**)&apArg1->RescheduleSearchRequest_KeyLow) = (void*)zero;
     memset(apArg1, 0, 0x4000);
     return apArg1;

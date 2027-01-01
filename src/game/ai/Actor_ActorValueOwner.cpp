@@ -1579,13 +1579,13 @@ struct Result0;
 struct Object
 {
 	char pad00[0x300];
-	unsigned __int64 u300;
+	unsigned __int64 pCurrentProcess;
 };
 
 struct Result0
 {
 	char pad00[0xd8];
-	unsigned __int64 ud8;
+	unsigned __int64 pHEALTH;
 };
 
 Result0* BSTSingletonImplicit_ActorValue_QInstance();
@@ -1593,12 +1593,12 @@ void AIProcess_SetRegenDelay(unsigned __int64, unsigned __int64, float);
 
 void Actor_CombatHealthRegenMultModifiedCallback(Object* apActor, void*, void*, float afDelta)
 {
-	if (apActor->u300)
+	if (apActor->pCurrentProcess)
 	{
 	if (afDelta > 0.0f)
 	{
 	Result0* instance = BSTSingletonImplicit_ActorValue_QInstance();
-	AIProcess_SetRegenDelay(apActor->u300, instance->ud8, 0.0f);
+	AIProcess_SetRegenDelay(apActor->pCurrentProcess, instance->pHEALTH, 0.0f);
 	}
 	}
 }

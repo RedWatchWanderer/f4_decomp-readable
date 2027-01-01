@@ -950,17 +950,17 @@ struct Object
 struct Arg1
 {
 	char pad00[0x168];
-	unsigned __int64 u168;
-	unsigned int u170;
-	unsigned int u174;
-	unsigned int u178;
-	unsigned int u17c;
-	unsigned int u180;
-	unsigned int u184;
-	unsigned int u188;
+	unsigned __int64 GoalData_pSearch;
+	unsigned int GoalData_StartLocation_x;
+	unsigned int GoalData_StartLocation_y;
+	unsigned int GoalData_StartLocation_z;
+	unsigned int GoalData_GoalLocation_x;
+	unsigned int GoalData_GoalLocation_y;
+	unsigned int GoalData_GoalLocation_z;
+	unsigned int GoalData_fFlankDistance;
 	char pad18c[0x4];
-	unsigned __int64 u190;
-	unsigned __int64 u198;
+	unsigned __int64 SearchData_pSearch;
+	unsigned __int64 SearchData_pRequest;
 	unsigned __int64 u1a0;
 };
 
@@ -969,16 +969,16 @@ void CombatPathingRequest_CopyTo();
 void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFlankDistant(Object* apThis, Arg1* apRequest)
 {
 	CombatPathingRequest_CopyTo();
-	apRequest->u168 = apThis->GoalData_pSearch;
-	apRequest->u170 = apThis->GoalData_StartLocation_x;
-	apRequest->u174 = apThis->GoalData_StartLocation_y;
-	apRequest->u178 = apThis->GoalData_StartLocation_z;
-	apRequest->u17c = apThis->GoalData_GoalLocation_x;
-	apRequest->u180 = apThis->GoalData_GoalLocation_y;
-	apRequest->u184 = apThis->GoalData_GoalLocation_z;
-	apRequest->u188 = apThis->GoalData_fFlankDistance;
-	apRequest->u190 = apThis->SearchData_pSearch;
-	apRequest->u198 = apThis->SearchData_pRequest;
+	apRequest->GoalData_pSearch = apThis->GoalData_pSearch;
+	apRequest->GoalData_StartLocation_x = apThis->GoalData_StartLocation_x;
+	apRequest->GoalData_StartLocation_y = apThis->GoalData_StartLocation_y;
+	apRequest->GoalData_StartLocation_z = apThis->GoalData_StartLocation_z;
+	apRequest->GoalData_GoalLocation_x = apThis->GoalData_GoalLocation_x;
+	apRequest->GoalData_GoalLocation_y = apThis->GoalData_GoalLocation_y;
+	apRequest->GoalData_GoalLocation_z = apThis->GoalData_GoalLocation_z;
+	apRequest->GoalData_fFlankDistance = apThis->GoalData_fFlankDistance;
+	apRequest->SearchData_pSearch = apThis->SearchData_pSearch;
+	apRequest->SearchData_pRequest = apThis->SearchData_pRequest;
 	unsigned __int64 u1a02 = apThis->u1a0;
 	apRequest->u1a0 = u1a02;
 }
@@ -2424,7 +2424,7 @@ struct CombatBehaviorThread
 struct CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float
 {
     uint8_t pad0[0x28];
-    float m28; // +0x28
+    float Data1; // +0x28
 };
 
 void* CombatBehaviorStack_CheckBuffer(CombatBehaviorThread*, int);
@@ -2439,7 +2439,7 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float_Enter(CombatB
     apThread->Stack_uiSize = value;
     if (((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)value3)) != 0)
     {
-        CombatBehaviorWatchTarget_ctor((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)value3), apArg1->m28, 3.402823466e+38f, 0);
+        CombatBehaviorWatchTarget_ctor((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)value3), apArg1->Data1, 3.402823466e+38f, 0);
     }
     CombatBehaviorMovementIdle_Enter((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)apThread->uiStackPosition));
 }

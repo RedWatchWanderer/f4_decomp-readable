@@ -1034,7 +1034,7 @@ struct CompilerReader
     void* m0; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
-    void* m18; // +0x18
+    void* m_bytesRemaining; // +0x18
     void* m_bufferPos; // +0x20
     int m28; // +0x28
 };
@@ -1047,7 +1047,7 @@ void* hkbInternal_hks_CompilerReader_ctor(CompilerReader* apArg1, void* s, void*
     apArg1->m8 = reader;
     apArg1->m10 = udata;
     apArg1->m28 = 0;
-    apArg1->m18 = 0;
+    apArg1->m_bytesRemaining = 0;
     apArg1->m_bufferPos = 0;
     hkbInternal_hks_CompilerReader_advance(apArg1, s, reader, udata);
     return apArg1;

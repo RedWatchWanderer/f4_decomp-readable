@@ -2859,7 +2859,7 @@ struct Object
     uint8_t pad4[0x4];
     void* m8;
     uint8_t pad10[0x8];
-    BSTArrayBase m18;
+    BSTArrayBase iSize;
 };
 
 struct Object2
@@ -2868,7 +2868,7 @@ struct Object2
     uint8_t pad4[0x4];
     void* m8;
     uint8_t pad10[0x8];
-    uint32_t m18;
+    uint32_t iSize;
 };
 
 struct FunctorStorage
@@ -2881,12 +2881,12 @@ Object* BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSyst
 {
     FunctorStorage functor;
     aCopy->m0 = 0x80000000;
-    BSTArrayBase_ctor(&aCopy->m18);
+    BSTArrayBase_ctor(&aCopy->iSize);
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
     functor.allocator = aCopy;
-    BSTArrayBase_InitialReserve(&aCopy->m18, *(BSTArrayBase::IAllocatorFunctor*)&functor, aOther->m18, 8);
+    BSTArrayBase_InitialReserve(&aCopy->iSize, *(BSTArrayBase::IAllocatorFunctor*)&functor, aOther->iSize, 8);
 
-    uint32_t count = aOther->m18;
+    uint32_t count = aOther->iSize;
     void* first;
     if (count == 0)
         first = 0;
@@ -2914,7 +2914,7 @@ Object* BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSyst
             uint32_t newCount = aCopy->m0 & 0x7fffffff;
             functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
             functor.allocator = aCopy;
-            uint32_t index = BSTArrayBase_AddUninitialized(&aCopy->m18, *(BSTArrayBase::IAllocatorFunctor*)&functor, newCount, 8);
+            uint32_t index = BSTArrayBase_AddUninitialized(&aCopy->iSize, *(BSTArrayBase::IAllocatorFunctor*)&functor, newCount, 8);
             functor.vtable = &BSTArrayBase_IAllocatorFunctor_vftable;
             if (index != 0xffffffff)
             {

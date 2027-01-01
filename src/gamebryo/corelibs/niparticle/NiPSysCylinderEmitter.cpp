@@ -9,30 +9,30 @@
 
 // @f4 0x141c62270  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:72
 struct Object;
-struct Arg1;
+struct NiPSysCylinderEmitter;
 
 struct Object
 {
 	char pad00[0x78];
-	unsigned int u78;
+	unsigned int m_fEmitterRadius;
 	unsigned int u7c;
 };
 
-struct Arg1
+struct NiPSysCylinderEmitter
 {
 	char pad00[0x78];
-	unsigned int u78;
-	unsigned int u7c;
+	unsigned int m_fEmitterRadius;
+	unsigned int m_fEmitterHeight;
 };
 
 void NiPSysVolumeEmitter_CopyMembers();
 
-void NiPSysCylinderEmitter_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiPSysCylinderEmitter_CopyMembers(Object* apThis, NiPSysCylinderEmitter* apArg1)
 {
 	NiPSysVolumeEmitter_CopyMembers();
-	apArg1->u78 = apThis->u78;
+	apArg1->m_fEmitterRadius = apThis->m_fEmitterRadius;
 	unsigned int u7c2 = apThis->u7c;
-	apArg1->u7c = u7c2;
+	apArg1->m_fEmitterHeight = u7c2;
 }
 
 // @f4 0x141c622b0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:92

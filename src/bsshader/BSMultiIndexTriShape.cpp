@@ -221,7 +221,7 @@ struct BSLightingShaderProperty
     virtual void vf40();
     virtual void vf41();
     virtual void* vf42(void*);
-    int m8; // +0x8
+    unsigned int m_uiRefCount; // +0x8
     uint8_t padc[0x4c];
     Object6* m58; // +0x58
 };
@@ -327,7 +327,7 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
             if (spAdditionalShaderProperty != (void*)pcloneprop)
             {
                 Object9* value14 = spAdditionalShaderProperty;
-                _InterlockedIncrement((long*)&pcloneprop->m8);
+                _InterlockedIncrement((long*)&pcloneprop->m_uiRefCount);
                 spAdditionalShaderProperty = (Object9*)pcloneprop;
                 if (value14 != 0)
                 {

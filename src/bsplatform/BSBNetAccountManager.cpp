@@ -12949,9 +12949,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 _Callee__Object_eresult;
+	unsigned __int64 _Callee__Object_arEmailAddressOut;
+	unsigned __int64 _Callee__Object_arCountryCodeOut;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_fb41d256[];
@@ -12968,9 +12968,9 @@ Object* std_Func_impl_Copy_lambda_fb41d256(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_fb41d256;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->_Callee__Object_eresult = apThis->_Callee__Object_eresult;
+	pObject->_Callee__Object_arEmailAddressOut = apThis->_Callee__Object_arEmailAddressOut;
+	pObject->_Callee__Object_arCountryCodeOut = apThis->_Callee__Object_arCountryCodeOut;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_fb41d256
@@ -12988,11 +12988,11 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Callee__Object__Myfun;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
 	char pad20[0x18];
-	unsigned __int64 u38;
+	unsigned __int64 _Callee__Object__Mybargs__Myfirst;
 	char pad40[0x8];
 };
 extern void* std_Func_impl_vftable_BSEntitlement[];
@@ -13009,10 +13009,10 @@ Object* std_Func_impl_Copy_BSEntitlement(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSEntitlement;
-	pObject->u8 = apThis->u8;
+	pObject->_Callee__Object__Myfun = apThis->_Callee__Object__Myfun;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
-	pObject->u38 = apThis->u38;
+	pObject->_Callee__Object__Mybargs__Myfirst = apThis->_Callee__Object__Mybargs__Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_BSEntitlement
@@ -13030,11 +13030,11 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Callee__Object__Myfun;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
 	char pad20[0x18];
-	unsigned __int64 u38;
+	unsigned __int64 _Callee__Object__Mybargs__Myfirst;
 	char pad40[0x8];
 };
 extern void* std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument[];
@@ -13051,10 +13051,10 @@ Object* std_Func_impl_Copy_BSBNetAccountManager_BSLegalDocument(Object* apThis, 
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument;
-	pObject->u8 = apThis->u8;
+	pObject->_Callee__Object__Myfun = apThis->_Callee__Object__Myfun;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
-	pObject->u38 = apThis->u38;
+	pObject->_Callee__Object__Mybargs__Myfirst = apThis->_Callee__Object__Mybargs__Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_BSBNetAccountManager_BSLegalDocument
@@ -13072,10 +13072,10 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Callee__Object__Myfun;
 	unsigned __int64 u10;
 	char pad18[0x10];
-	unsigned __int64 u28;
+	unsigned __int64 _Callee__Object__Mybargs__Myfirst;
 	char pad30[0x8];
 };
 extern void* std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager[];
@@ -13092,9 +13092,9 @@ Object* std_Func_impl_Copy_Pmf_wrap_BSBNetAccountManager(Object* apThis, void* _
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
-	pObject->u8 = apThis->u8;
+	pObject->_Callee__Object__Myfun = apThis->_Callee__Object__Myfun;
 	pObject->u10 = apThis->u10;
-	pObject->u28 = apThis->u28;
+	pObject->_Callee__Object__Mybargs__Myfirst = apThis->_Callee__Object__Mybargs__Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_Pmf_wrap_BSBNetAccountManager
@@ -13843,9 +13843,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 _Callee__Object_eresult;
+	unsigned __int64 _Callee__Object_arEmailAddressOut;
+	unsigned __int64 _Callee__Object_arCountryCodeOut;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_fb41d256[];
@@ -13862,9 +13862,9 @@ Object* std_Func_impl_Move_lambda_fb41d256(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_fb41d256;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->_Callee__Object_eresult = apThis->_Callee__Object_eresult;
+	pObject->_Callee__Object_arEmailAddressOut = apThis->_Callee__Object_arEmailAddressOut;
+	pObject->_Callee__Object_arCountryCodeOut = apThis->_Callee__Object_arCountryCodeOut;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_fb41d256
@@ -13882,11 +13882,11 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Callee__Object__Myfun;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
 	char pad20[0x18];
-	unsigned __int64 u38;
+	unsigned __int64 _Callee__Object__Mybargs__Myfirst;
 	char pad40[0x8];
 };
 extern void* std_Func_impl_vftable_BSEntitlement[];
@@ -13903,10 +13903,10 @@ Object* std_Func_impl_Move_BSEntitlement(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSEntitlement;
-	pObject->u8 = apThis->u8;
+	pObject->_Callee__Object__Myfun = apThis->_Callee__Object__Myfun;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
-	pObject->u38 = apThis->u38;
+	pObject->_Callee__Object__Mybargs__Myfirst = apThis->_Callee__Object__Mybargs__Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_BSEntitlement
@@ -13929,13 +13929,13 @@ void* MemoryManager_Allocate(void* a, uint32_t size, uint32_t b, uint32_t c);
 
 struct FuncImpl {
     void* vtable;
-    uint64_t f08;
+    uint64_t _Callee__Object__Myfun;
     uint64_t f10;
     uint64_t f18;
     uint64_t f20;
     uint64_t f28;
     uint64_t f30;
-    uint64_t f38;
+    uint64_t _Callee__Object__Mybargs__Myfirst;
     uint64_t f40;
 };
 
@@ -13948,10 +13948,10 @@ FuncImpl* std_Func_impl_Move_BSBNetAccountManager_BSLegalDocument(FuncImpl* self
         if (!_Where) std::_Xbad_alloc();
     }
     _Where->vtable = &std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument;
-    _Where->f08 = self->f08;
+    _Where->_Callee__Object__Myfun = self->_Callee__Object__Myfun;
     _Where->f10 = self->f10;
     _Where->f18 = self->f18;
-    _Where->f38 = self->f38;
+    _Where->_Callee__Object__Mybargs__Myfirst = self->_Callee__Object__Mybargs__Myfirst;
     return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_BSBNetAccountManager_BSLegalDocument
@@ -13969,10 +13969,10 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Callee__Object__Myfun;
 	unsigned __int64 u10;
 	char pad18[0x10];
-	unsigned __int64 u28;
+	unsigned __int64 _Callee__Object__Mybargs__Myfirst;
 	char pad30[0x8];
 };
 extern void* std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager[];
@@ -13989,9 +13989,9 @@ Object* std_Func_impl_Move_Pmf_wrap_BSBNetAccountManager(Object* apThis, void* _
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
-	pObject->u8 = apThis->u8;
+	pObject->_Callee__Object__Myfun = apThis->_Callee__Object__Myfun;
 	pObject->u10 = apThis->u10;
-	pObject->u28 = apThis->u28;
+	pObject->_Callee__Object__Mybargs__Myfirst = apThis->_Callee__Object__Mybargs__Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_Pmf_wrap_BSBNetAccountManager

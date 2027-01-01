@@ -1717,7 +1717,7 @@ struct TimelineDef;
 struct Sprite
 {
     uint8_t pad0[0x110];
-    TimelineDef* m110; // +0x110
+    TimelineDef* pDef; // +0x110
 };
 
 struct TimelineDef
@@ -1741,7 +1741,7 @@ struct TimelineDef
 
 void Scaleform_GFx_Sprite_GetLabeledFrame(Sprite* apArg1)
 {
-    apArg1->m110->GetLabeledFrame();
+    apArg1->pDef->GetLabeledFrame();
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetLabeledFrame
 
@@ -5951,7 +5951,7 @@ struct Sprite;
 struct Sprite
 {
     uint8_t pad0[0xf8];
-    void* mf8; // +0xf8
+    void* mDisplayList_pCachedChar; // +0xf8
 };
 
 void Scaleform_GFx_DisplayObject_SetName(void*);
@@ -5959,7 +5959,7 @@ void Scaleform_GFx_DisplayObject_SetName(void*);
 void Scaleform_GFx_Sprite_SetName(Sprite* apArg1)
 {
     Scaleform_GFx_DisplayObject_SetName(apArg1);
-    apArg1->mf8 = 0;
+    apArg1->mDisplayList_pCachedChar = 0;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_SetName
 

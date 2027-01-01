@@ -7377,8 +7377,8 @@ namespace ns_hkbLuaBase_hkQsTransform_setZero {
 
 struct Transform {
     __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
+    __m128 m_rotation;
+    __m128 m_scale;
 };
 
 void* hkbLuaBase_checkNumArgs(void* self, uint32_t type, const char* name);
@@ -7390,8 +7390,8 @@ int hkbLuaBase_hkQsTransform_setZero(void* L)
     Transform* transform = (Transform*)hkbLuaBase_hkQsTransform_check(L, 1);
     __m128 zero = _mm_setzero_ps();
     transform->unk00 = zero;
-    transform->unk10 = zero;
-    transform->unk20 = zero;
+    transform->m_rotation = zero;
+    transform->m_scale = zero;
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkQsTransform_setZero

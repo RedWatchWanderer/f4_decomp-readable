@@ -15133,7 +15133,7 @@ struct MovieImpl {
 
 struct InputEventsQueueEntry {
     uint8_t unk00[0x8];
-    uint64_t f08;
+    uint64_t u_statusEntry_Code;
     uint64_t f10;
     uint64_t f18;
     uint64_t f20;
@@ -15160,7 +15160,7 @@ extern "C" void Scaleform_GFx_MovieImpl_ProcessStatus(MovieImpl* self, InputEven
     eventId.f08 = 0;
     eventId.f0c = 0;
     eventId.f10 = 0xff00;
-    eventId.f18 = qe->f08;
+    eventId.f18 = qe->u_statusEntry_Code;
     eventId.f20 = qe->f10;
     eventId.f28 = qe->f18;
     eventId.f30 = qe->f20;

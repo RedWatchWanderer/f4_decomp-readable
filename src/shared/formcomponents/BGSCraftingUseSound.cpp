@@ -57,13 +57,13 @@ void BGSCraftingUseSound_ClearDataComponent()
 namespace ns_BGSCraftingUseSound_CopyComponent {
 struct BSTArrayBase {
     uint32_t size;
-    uint64_t unk08;
+    uint64_t pCraftingUseSound;
 };
 
 void BGSCraftingUseSound_CopyComponent(BSTArrayBase* dest, BSTArrayBase* apCopyFC)
 {
     if (apCopyFC != 0)
-        dest->unk08 = apCopyFC->unk08;
+        dest->pCraftingUseSound = apCopyFC->pCraftingUseSound;
 }
 }   // namespace ns_BGSCraftingUseSound_CopyComponent
 

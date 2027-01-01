@@ -502,7 +502,7 @@ struct State
     SourceObject* source;
     int m_recordSize;
     int m_arraySize;
-    int unk80;
+    unsigned int m_pendingArrayStores;
     uint8_t unk084[0x7c];
     int m_newtableInstruction;
 };
@@ -527,7 +527,7 @@ void hkbInternal_hks_HksDynamicVector_decrement_ConstructorState(void* subobject
 void hkbInternal_hks_CodeGenerator_onConstructorEnd(CodeGenerator* owner)
 {
     State* state = owner->m_tableConstructors_m_bufferCurrentPlace;
-    if (state->unk80 != 0)
+    if (state->m_pendingArrayStores != 0)
     {
         if (hkbInternal_hks_CodeGenerator_hasMultipleReturn(owner, state) != 0)
         {
@@ -539,7 +539,7 @@ void hkbInternal_hks_CodeGenerator_onConstructorEnd(CodeGenerator* owner)
         {
             if (state->unk00 != 0)
                 hkbInternal_hks_CodeGenerator_fixExpressionToNextRegister(owner, state);
-            hkbInternal_hks_CodeGenerator_flushList(owner, state->source->unk08, state->m_arraySize, state->unk80);
+            hkbInternal_hks_CodeGenerator_flushList(owner, state->source->unk08, state->m_arraySize, state->m_pendingArrayStores);
         }
     }
 

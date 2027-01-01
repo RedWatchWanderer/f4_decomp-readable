@@ -11531,10 +11531,10 @@ struct TextFilter
 struct Object3
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-    int m1c; // +0x1c
+    int BlurX; // +0x10
+    int BlurY; // +0x14
+    int BlurStrength; // +0x18
+    unsigned int ShadowParams_Mode; // +0x1c
     int m20; // +0x20
     int m24; // +0x24
     int m28; // +0x28
@@ -11543,9 +11543,9 @@ struct Object3
     int m34; // +0x34
     int m38; // +0x38
     int m3c; // +0x3c
-    int m40; // +0x40
-    int m44; // +0x44
-    int m48; // +0x48
+    unsigned int ShadowFlags; // +0x40
+    int ShadowAngle; // +0x44
+    int ShadowDistance; // +0x48
     unsigned char ShadowAlpha; // +0x4c
 };
 
@@ -11558,10 +11558,10 @@ bool DocView::SetFilters(TextFilter* f)
         return false;
     }
     Object3* sub = (Object3*)&me0;
-    sub->m10 = f->BlurX;
-    sub->m14 = f->BlurY;
-    sub->m18 = f->BlurStrength;
-    sub->m1c = f->ShadowParams_Mode;
+    sub->BlurX = f->BlurX;
+    sub->BlurY = f->BlurY;
+    sub->BlurStrength = f->BlurStrength;
+    sub->ShadowParams_Mode = f->ShadowParams_Mode;
     sub->m20 = f->ShadowParams_Passes;
     sub->m24 = f->ShadowParams_BlurX;
     sub->m28 = f->ShadowParams_BlurY;
@@ -11571,9 +11571,9 @@ bool DocView::SetFilters(TextFilter* f)
     sub->m34 = f->ShadowParams_Strength;
     sub->m38 = f->m38;
     sub->m3c = f->m3c;
-    sub->m40 = f->ShadowFlags;
-    sub->m44 = f->ShadowAngle;
-    sub->m48 = f->ShadowDistance;
+    sub->ShadowFlags = f->ShadowFlags;
+    sub->ShadowAngle = f->ShadowAngle;
+    sub->ShadowDistance = f->ShadowDistance;
     sub->ShadowAlpha = f->ShadowAlpha;
     return true;
 }

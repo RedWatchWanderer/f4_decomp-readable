@@ -12734,12 +12734,12 @@ struct XMLList {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    void** unk58;
-    uint64_t unk60;
+    void** List_Data_Data;
+    uint64_t List_Data_Size;
 };
 
 struct Value {
-    uint64_t unk00;
+    uint64_t pObject;
     Scaleform_GFx_ASStringNode* Bonus;
 };
 
@@ -12750,9 +12750,9 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3addNamespace(void* arg);
 
 Value* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3addNamespace_AS3_Obj_All(XMLList* owner, Value* result)
 {
-    result->unk00 = 0;
+    result->pObject = 0;
 
-    if (owner->unk60 != 1) {
+    if (owner->List_Data_Size != 1) {
         void* arg = *(void**)((uint8_t*)owner->unk28 + 0x80);
         uint8_t buffer[0x10];
         void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, arg);
@@ -12761,7 +12761,7 @@ Value* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3addNamespace_AS3_Obj_All(XMLLis
         if (--ref->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode((LocalRefCounted*)ref);
     } else {
-        Scaleform_GFx_AS3_Instances_fl_XML_AS3addNamespace(*owner->unk58);
+        Scaleform_GFx_AS3_Instances_fl_XML_AS3addNamespace(*owner->List_Data_Data);
     }
 
     return result;
@@ -15629,7 +15629,7 @@ struct Scaleform_GFx_AS3_Instances_fl_XMLList {
 };
 
 struct Result {
-    uint64_t unk00;
+    uint64_t pObject;
     Scaleform_GFx_ASStringNode* unk08;
 };
 
@@ -15640,7 +15640,7 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3inScopeNamespaces_SPtr(void* arg);
 
 Result* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3inScopeNamespaces_AS3_Obj_All(Scaleform_GFx_AS3_Instances_fl_XMLList* owner, Result* result)
 {
-    result->unk00 = 0;
+    result->pObject = 0;
 
     if (owner->List_Data_Size != 1) {
         void* arg = *(void**)((uint8_t*)owner->pTraits + 0x80);
@@ -16268,7 +16268,7 @@ struct Scaleform_GFx_AS3_Instances_fl_XMLList {
 };
 
 struct Result {
-    uint64_t unk00;
+    uint64_t pObject;
     Scaleform_GFx_ASStringNode* unk08;
 };
 
@@ -16279,7 +16279,7 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3name_SPtr(void* arg);
 
 Result* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3name_AS3_Obj_All(Scaleform_GFx_AS3_Instances_fl_XMLList* owner, Result* result)
 {
-    result->unk00 = 0;
+    result->pObject = 0;
 
     if (owner->List_Data_Size != 1) {
         void* arg = *(void**)((uint8_t*)owner->pTraits + 0x80);
@@ -16400,7 +16400,7 @@ struct Scaleform_GFx_AS3_Instances_fl_XMLList {
 };
 
 struct Result {
-    uint64_t unk00;
+    uint64_t pObject;
     Scaleform_GFx_ASStringNode* unk08;
 };
 
@@ -16411,7 +16411,7 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3namespaceDeclarations_SPtr(void* arg)
 
 Result* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3namespaceDeclarations_AS3_Obj_All(Scaleform_GFx_AS3_Instances_fl_XMLList* owner, Result* result)
 {
-    result->unk00 = 0;
+    result->pObject = 0;
 
     if (owner->List_Data_Size != 1) {
         void* arg = *(void**)((uint8_t*)owner->pTraits + 0x80);
@@ -18188,7 +18188,7 @@ struct XMLList {
 };
 
 struct Value {
-    uint64_t unk00;
+    uint64_t pObject;
     Scaleform_GFx_ASStringNode* unk08;
 };
 
@@ -18199,7 +18199,7 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3prependChild(void* arg);
 
 Value* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3prependChild_AS3_Obj_All(XMLList* owner, Value* result)
 {
-    result->unk00 = 0;
+    result->pObject = 0;
 
     if (owner->List_Data_Size != 1) {
         void* arg = *(void**)((uint8_t*)owner->pTraits + 0x80);
@@ -18792,12 +18792,12 @@ struct Owner {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    void** unk58;
+    void** List_Data_Data;
     uint64_t List_Data_Size;
 };
 
 struct Result {
-    uint64_t unk00;
+    uint64_t pObject;
     Scaleform_GFx_ASStringNode* unk08;
 };
 
@@ -18808,7 +18808,7 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3replace(void* arg);
 
 Result* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3replace_AS3_Obj_All(Owner* owner, Result* result)
 {
-    result->unk00 = 0;
+    result->pObject = 0;
 
     if (owner->List_Data_Size != 1) {
         void* arg = *(void**)((uint8_t*)owner->unk28 + 0x80);
@@ -18819,7 +18819,7 @@ Result* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3replace_AS3_Obj_All(Owner* own
         if (--ref->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)ref);
     } else {
-        Scaleform_GFx_AS3_Instances_fl_XML_AS3replace(*owner->unk58);
+        Scaleform_GFx_AS3_Instances_fl_XML_AS3replace(*owner->List_Data_Data);
     }
 
     return result;

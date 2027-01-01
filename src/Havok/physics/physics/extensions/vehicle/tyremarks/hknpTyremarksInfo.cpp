@@ -285,8 +285,8 @@ struct hkArrayUtilBase {};
 
 struct hknpTyremarkPoint
 {
-    __m128 unk00;
-    __m128 unk10;
+    __m128 m_pointLeft;
+    __m128 m_pointRight;
 };
 
 struct hkArrayBase_hknpTyremarkPoint
@@ -304,8 +304,8 @@ void hkArrayBase_hknpTyremarkPoint_pushBack(hkArrayBase_hknpTyremarkPoint* array
     hknpTyremarkPoint* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = t->unk00;
-        slot->unk10 = t->unk10;
+        slot->m_pointLeft = t->m_pointLeft;
+        slot->m_pointRight = t->m_pointRight;
     }
 
     ++array->m_size;
@@ -432,8 +432,8 @@ namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack {
 
 struct hknpTyremarkPoint
 {
-    __m128 unk00;
-    __m128 unk10;
+    __m128 m_pointLeft;
+    __m128 m_pointRight;
 };
 
 struct hkArray_hknpTyremarkPoint
@@ -454,8 +454,8 @@ void hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack(hkArray_hknpTyr
     hknpTyremarkPoint* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = e->unk00;
-        slot->unk10 = e->unk10;
+        slot->m_pointLeft = e->m_pointLeft;
+        slot->m_pointRight = e->m_pointRight;
     }
 
     ++array->m_size;

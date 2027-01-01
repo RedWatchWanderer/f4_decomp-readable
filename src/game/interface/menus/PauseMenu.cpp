@@ -1730,7 +1730,7 @@ struct BSUIMessageData
 
 struct Type1_18
 {
-	unsigned __int64 u0;
+	unsigned __int64 pString;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1746,7 +1746,7 @@ void BSUIMessageData_dtor(BSUIMessageData* apThis)
 	apThis->pVtable = BSUIMessageData_vftable;
 	if (p182)
 	{
-	unsigned __int64 v1 = p182->u0;
+	unsigned __int64 v1 = p182->pString;
 	if (v1)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -1754,7 +1754,7 @@ void BSUIMessageData_dtor(BSUIMessageData* apThis)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
-	p182->u0 = 0;
+	p182->pString = 0;
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{

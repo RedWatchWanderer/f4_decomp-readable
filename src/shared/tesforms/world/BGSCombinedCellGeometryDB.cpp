@@ -4581,7 +4581,7 @@ struct BSQueuedResourceCollection_BGSCombinedCellGeometryDB_ModelDB {
     uint8_t unk8c[0x34];
     uint32_t queueSize;
     uint32_t unkc4;
-    int32_t unkc8;
+    unsigned int BusyList;
 };
 
 // vtables of the collection and of its PostFlushNotify subobject (src: RTTI)
@@ -4600,7 +4600,7 @@ BSQueuedResourceCollection_BGSCombinedCellGeometryDB_ModelDB* ConstructBSQueuedR
     collection->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BGSCombinedCellGeometryDB_ModelDB_IEntryDB;
     collection->unk88 = 0x80000000;
     BSTArrayBase_ctor(&collection->queueSize);
-    collection->unkc8 = -1;
+    collection->BusyList = -1;
     return collection;
 }
 }   // namespace ns_BSQueuedResourceCollection_ctor_BGSCombinedCellGeometryDB
@@ -5094,20 +5094,20 @@ namespace ns_BSResource_Entry_ctor_ModelDB {
 struct Object
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned int u30;
+	unsigned __int64 pNext;
+	unsigned __int64 Data_spNode;
+	unsigned __int64 Data_spOwner;
+	unsigned int UserFlags;
 };
 void BSResource_EntryBase_ctor_BSResourceEntryDB(Object* apThis);
 
 Object* BSResource_Entry_ctor_ModelDB(Object* apThis)
 {
 	BSResource_EntryBase_ctor_BSResourceEntryDB(apThis);
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
+	apThis->pNext = 0;
+	apThis->Data_spNode = 0;
+	apThis->Data_spOwner = 0;
+	apThis->UserFlags = 0;
 	return apThis;
 }
 }   // namespace ns_BSResource_Entry_ctor_ModelDB
@@ -12503,7 +12503,7 @@ struct Member118_Object
 struct Object
 {
 	char pad00[0xc0];
-	unsigned int uc0;
+	unsigned int HandlesA_iSize;
 	char padc4[0x54];
 	Member118_Object k118;
 };
@@ -12515,7 +12515,7 @@ void BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_Cancel(unsigned __int
 
 void BGSCombinedCellGeometryDB_LoadTask_DoOnCollectionFinished(Object* apThis)
 {
-	if (apThis->uc0)
+	if (apThis->HandlesA_iSize)
 	{
 	unsigned __int64 v0 = pIOManager;
 	IOManager_AddPostProcessTask(v0, apThis);
@@ -15074,9 +15074,9 @@ struct Type4_8;
 struct Object
 {
 	unsigned __int64 u0;
-	Type4_8* p8;
+	Type4_8* pRoot;
 	char pad10[0xc];
-	unsigned int u1c;
+	unsigned int uiDepth;
 };
 
 struct Local20
@@ -15091,7 +15091,7 @@ struct Local8
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 HighBits;
 	unsigned __int64 u8;
 };
 
@@ -15119,19 +15119,19 @@ void BSBTreeFile_BPTree_NewRoot_BGSCombinedCellGeometryDB(Object* apThis, Arg1* 
 	unsigned char r0 = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &uinewPage);
 	if ((unsigned char)r0)
 	{
-	memcpy_s((void*)kLocal8.u0, 0x1000, apThis->p8, 0x1000);
-	Type4_8* v1 = apThis->p8;
+	memcpy_s((void*)kLocal8.u0, 0x1000, apThis->pRoot, 0x1000);
+	Type4_8* v1 = apThis->pRoot;
 	unsigned __int64 v2 = uinewPage.u0;
 	if (v1)
 	{
-	v1->u0 = arKey->u0;
+	v1->u0 = arKey->HighBits;
 	unsigned __int64 v3 = arKey->u8;
 	v1->u8 = v3;
 	}
 	v1->uaa0 = v2;
 	v1->uaa8 = auiRight;
 	v1->uffc = 1;
-	++apThis->u1c;
+	++apThis->uiDepth;
 	}
 }
 }   // namespace ns_BSBTreeFile_BPTree_NewRoot_BGSCombinedCellGeometryDB

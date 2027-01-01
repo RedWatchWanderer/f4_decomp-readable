@@ -6903,7 +6903,7 @@ struct Object7
     uint8_t pad0[0x20];
     int m20;
     uint8_t pad24[0x1c];
-    void* m40;
+    void* pDrawing;
     void* m48;
 };
 
@@ -6937,11 +6937,11 @@ void Sprite::graphicsGet(Scaleform_GFx_AS3_SPtr* apArg2)
             {
                 ++result2->m8;
             }
-            if (value3->m40 != 0)
+            if (value3->pDrawing != 0)
             {
-                Scaleform_RefCountNTSImpl_Release(value3->m40);
+                Scaleform_RefCountNTSImpl_Release(value3->pDrawing);
             }
-            (&value3->m40)[0] = result2;
+            (&value3->pDrawing)[0] = result2;
             (&((Object5*)&pGraphics)->m0->m48)[0] = pDispObj;
         }
     }
@@ -7569,7 +7569,7 @@ struct Stage
 struct Object2
 {
     uint8_t pad0[0x80];
-    Object3* m80; // +0x80
+    Object3* pVM; // +0x80
 };
 
 struct Object3
@@ -7587,8 +7587,8 @@ struct Object4
 
 void* Stage::invalidate(const Scaleform::GFx::AS3::Value& result)
 {
-    void* value = m28->m80->m2d0;
-    m28->m80->m2d0->m460 = 1;
+    void* value = m28->pVM->m2d0;
+    m28->pVM->m2d0->m460 = 1;
     return value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_invalidate

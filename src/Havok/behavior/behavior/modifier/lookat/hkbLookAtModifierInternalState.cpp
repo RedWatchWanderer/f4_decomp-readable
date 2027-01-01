@@ -28,7 +28,7 @@ struct hkbLookAtModifier
     uint8_t unk00[0xd6];
     uint8_t m_isTargetInsideLimitCone;
     uint8_t unkD7[0xe0 - 0xd7];
-    uint8_t unkE0[0x10];
+    uint8_t m_lookAtLastTargetWS[0x10];
     uint32_t m_lookAtWeight;
 };
 
@@ -42,7 +42,7 @@ struct Dest
 
 void hkbLookAtModifier_getInternalState(const hkbLookAtModifier* src, Dest* internalStateOut)
 {
-    __m128 v = _mm_load_ps((const float*)&src->unkE0[0]);
+    __m128 v = _mm_load_ps((const float*)&src->m_lookAtLastTargetWS[0]);
     _mm_store_ps((float*)&internalStateOut->unk10[0], v);
     internalStateOut->unk20 = src->m_lookAtWeight;
     internalStateOut->unk24 = src->m_isTargetInsideLimitCone;
@@ -64,14 +64,14 @@ struct hkbLookAtModifier
     uint8_t unk00[0xd6];
     uint8_t m_isTargetInsideLimitCone;
     uint8_t unkD7[0x09];
-    uint8_t unkE0[0x10];
+    uint8_t m_lookAtLastTargetWS[0x10];
     uint32_t m_lookAtWeight;
 };
 
 void hkbLookAtModifier_setInternalState(hkbLookAtModifier* dest, Source* internalStateIn)
 {
     __m128 v = *(__m128*)&internalStateIn->unk10[0];
-    *(__m128*)&dest->unkE0[0] = v;
+    *(__m128*)&dest->m_lookAtLastTargetWS[0] = v;
     dest->m_lookAtWeight = internalStateIn->unk20;
     dest->m_isTargetInsideLimitCone = internalStateIn->unk24;
 }

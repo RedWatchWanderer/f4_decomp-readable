@@ -19,7 +19,7 @@ struct hkStreamReader;
 struct hkBufferedStreamReader
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     void* m_stream; // +0x10
     void* m_seekStream; // +0x18
@@ -59,7 +59,7 @@ static inline void HkAddReference(void* p)
 
 hkBufferedStreamReader* hkBufferedStreamReader_ctor(hkBufferedStreamReader* apArg1, hkStreamReader* s, int bufSize)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m_stream = s;
     apArg1->m0 = hkBufferedStreamReader_vftable;
     apArg1->m_seekStream = (s->isSeekTellSupported(s, bufSize));

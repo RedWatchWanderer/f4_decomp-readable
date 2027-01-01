@@ -41,7 +41,7 @@ struct BSPathingSolution {
 };
 
 struct PathFollowerStateUpdateData {
-    __m128 unk00;
+    __m128 CurrentLocation;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t spRequest;
@@ -83,7 +83,7 @@ bool MovementMessageJump_Execute(Message* self, const PathFollowerStateUpdateDat
         if (BSPathingSolution_ComputeLocationFromParameter(arUpdateData.spPath, nextParameter, goalLoc)) {
             float radius = fDropDownLedgeMaxXYJumpDistance_uValue_str;
             Delta delta;
-            _mm_store_ps(reinterpret_cast<float*>(&delta), _mm_sub_ps(arUpdateData.unk00, goalLoc.coords));
+            _mm_store_ps(reinterpret_cast<float*>(&delta), _mm_sub_ps(arUpdateData.CurrentLocation, goalLoc.coords));
             if (radius > 0.0f) {
                 float dy = delta.y, dx = delta.x;
                 float distance = sqrtf(dx * dx + dy * dy);

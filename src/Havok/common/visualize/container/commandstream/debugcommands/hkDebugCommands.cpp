@@ -11,7 +11,7 @@
 struct LocalizationRecord
 {
     uint32_t unk00;
-    uint16_t unk04;
+    uint16_t m_secondaryType;
     uint16_t unk06;
     uint32_t unk08;
     uint32_t unk0c;
@@ -28,7 +28,7 @@ void hkDebugDisplay_displayLine(void* table, uint64_t* first, uint64_t* second,
 
 void hkDebugCommandProcessor_exec(void* unused, LocalizationRecord* record)
 {
-    if (record->unk04 == 0) {
+    if (record->m_secondaryType == 0) {
         hkDebugDisplay_displayLine(hkSingleton_hkDebugDisplay_s_instance, record->unk10, record->unk20,
                       record->unk08, 0, hkDebugDisplayProcess_m_tag);
     }

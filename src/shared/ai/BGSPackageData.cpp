@@ -5277,7 +5277,7 @@ struct BGSPackageDataPointerTemplate
 struct Object2
 {
     uint8_t pad0[0x10];
-    PackageLocation* m10; // +0x10
+    PackageLocation* NameAndFlags; // +0x10
 };
 
 struct PackageLocation
@@ -5306,10 +5306,10 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
         if (psourcePtr != 0)
         {
             void* value4 = psourcePtr;
-            if (apArg1->m10 != 0)
+            if (apArg1->NameAndFlags != 0)
             {
                 void* value2 = psourcePtr;
-                apArg1->m10->vf0(0 + 1);
+                apArg1->NameAndFlags->vf0(0 + 1);
                 value4 = value2;
             }
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -5323,7 +5323,7 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
                 void* result5 = PackageLocation_ctor(result4);
                 value8 = result5;
             }
-            apArg1->m10 = (PackageLocation*)value8;
+            apArg1->NameAndFlags = (PackageLocation*)value8;
             PackageLocation_Copy(value8, value4, 0);
             value10 = value8;
             psourcePtr = value4;

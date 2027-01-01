@@ -422,7 +422,7 @@ struct ExceptionInfo
 {
     void* m0; // +0x0
     void* m8; // +0x8
-    int m10; // +0x10
+    unsigned long var_name_ind; // +0x10
 };
 
 
@@ -430,7 +430,7 @@ ExceptionInfo* Scaleform_GFx_AS3_Abc_MethodBodyInfo_ExceptionInfo_ctor(Exception
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->var_name_ind = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_ExceptionInfo_ctor
