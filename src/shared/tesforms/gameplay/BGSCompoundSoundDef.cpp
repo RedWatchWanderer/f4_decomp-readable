@@ -2208,16 +2208,12 @@ void BSTScatterTableBase_KillTable_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(E
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -2406,16 +2402,12 @@ void BSTScatterTableBase_dtor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(BSTSca
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)

@@ -1820,7 +1820,7 @@ void ActorMagicCaster::SwitchCastingNode()
     if (self->pCasterActor != (void*)TESObjectREFR_pPlayerRefr)
         return;
 
-    unsigned char bhandleCastingArt;
+    bool bhandleCastingArt;
     if (self->CastingArtData.spRoot == nullptr || self->CastingArtData.spAttaching == nullptr)
     {
         bhandleCastingArt = false;

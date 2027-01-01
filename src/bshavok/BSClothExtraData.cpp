@@ -1008,20 +1008,15 @@ void CopyTo(const SetBase* this_, SetBase& rhs)
     unsigned int z = 0;
     if (e != (BSTScatterTableEntry*)z)
     {
-        unsigned int count = rhs.table.uiSize;
-        if (count != 0)
+        for (unsigned int count = rhs.table.uiSize; count-- != 0;)
         {
-            do
+            if (e->pNext != (BSTScatterTableEntry*)z)
             {
-                --count;
-                if (e->pNext != (BSTScatterTableEntry*)z)
-                {
-                    BSTScatterTableKernel_NoOpFunctor_hkRefPtr(&e->Item, &e->Item);
-                    e->pNext = (BSTScatterTableEntry*)z;
-                    e->Item = (HkRefObj*)z;
-                }
-                e = e + 1;
-            } while (count != 0);
+                BSTScatterTableKernel_NoOpFunctor_hkRefPtr(&e->Item, &e->Item);
+                e->pNext = (BSTScatterTableEntry*)z;
+                e->Item = (HkRefObj*)z;
+            }
+            e = e + 1;
         }
     }
     else
@@ -1506,25 +1501,20 @@ void BSTScatterTableBase_KillTable_hkRefPtr(BSTScatterTableBase* apArg1, void* a
     void* zero = nullptr;
     if (pentry != nullptr)
     {
-        uint32_t uisize = (uint32_t)apArg1->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = (uint32_t)apArg1->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->m8 != zero)
             {
-                --uisize;
-                if (pentry->m8 != zero)
+                ((void (*)(void*, void*))aFunctor)(pentry, pentry);
+                (&pentry->m8)[0] = zero;
+                void* value = pentry->m0;
+                if (value != nullptr)
                 {
-                    ((void (*)(void*, void*))aFunctor)(pentry, pentry);
-                    (&pentry->m8)[0] = zero;
-                    void* value = pentry->m0;
-                    if (value != nullptr)
-                    {
-                        HkRemoveReference(value);
-                    }
-                    pentry->m0 = zero;
+                    HkRemoveReference(value);
                 }
-                pentry = (Object2*)((uint8_t*)pentry + 0x10);
-            } while (uisize != 0);
+                pentry->m0 = zero;
+            }
+            pentry = (Object2*)((uint8_t*)pentry + 0x10);
         }
         if (abFreeMemory != 0)
         {

@@ -362,7 +362,7 @@ const char* TESBipedModelForm::GetMessageIcon(TESForm* apObj, TESObjectREFR* apR
         if (!apRef)
             return pbipedModel->icons[0].path.QString();
         TESNPC* pownerNPC = TESObjectREFR_GetOwnerAsNPC(apRef);
-        int esex = pownerNPC ? pownerNPC->GetSex() : SEX_MALE;
+        SEX esex = pownerNPC ? pownerNPC->GetSex() : SEX_MALE;
         if (!pbipedModel->icons[esex].path.QLength() && esex == SEX_FEMALE)
             esex = SEX_MALE;
         return pbipedModel->icons[esex].path.QString();

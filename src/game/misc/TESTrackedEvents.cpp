@@ -31,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140d65af0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrackedEvents_lambda_3917b636_operator_call {
@@ -3410,16 +3411,16 @@ int MiscStatIncrementer_AssaultCrime_Event_ProcessEvent(Incrementer* self)
 namespace ns_MiscStatIncrementer_BobbleheadCollected_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_BobbleheadCollected_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_BobbleheadCollected_Event_ProcessEvent
@@ -3428,16 +3429,16 @@ int MiscStatIncrementer_BobbleheadCollected_Event_ProcessEvent(Object* apObject)
 namespace ns_MiscStatIncrementer_CorpseEaten_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_CorpseEaten_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_CorpseEaten_Event_ProcessEvent
@@ -3446,16 +3447,16 @@ int MiscStatIncrementer_CorpseEaten_Event_ProcessEvent(Object* apObject)
 namespace ns_MiscStatIncrementer_InvestmentMade_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_InvestmentMade_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_InvestmentMade_Event_ProcessEvent
@@ -3464,16 +3465,16 @@ int MiscStatIncrementer_InvestmentMade_Event_ProcessEvent(Object* apObject)
 namespace ns_MiscStatIncrementer_LocationCleared_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_LocationCleared_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_LocationCleared_Event_ProcessEvent
@@ -3482,16 +3483,16 @@ int MiscStatIncrementer_LocationCleared_Event_ProcessEvent(Object* apObject)
 namespace ns_MiscStatIncrementer_LocksPicked_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_LocksPicked_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_LocksPicked_Event_ProcessEvent
@@ -3500,16 +3501,16 @@ int MiscStatIncrementer_LocksPicked_Event_ProcessEvent(Object* apObject)
 namespace ns_MiscStatIncrementer_MurderCrime_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_MurderCrime_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_MurderCrime_Event_ProcessEvent
@@ -3518,16 +3519,16 @@ int MiscStatIncrementer_MurderCrime_Event_ProcessEvent(Object* apObject)
 namespace ns_MiscStatIncrementer_RicochetHit_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_RicochetHit_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_RicochetHit_Event_ProcessEvent
@@ -3536,16 +3537,16 @@ int MiscStatIncrementer_RicochetHit_Event_ProcessEvent(Object* apObject)
 namespace ns_MiscStatIncrementer_SandmanKill_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
-    uint64_t field8;
-    uint8_t field10;
+    uint64_t rStatID;
+    bool bShouldSendUpdateEvent;
 };
 
 void MiscStatManager_Increment(uint64_t, uint32_t);
 
 int MiscStatIncrementer_SandmanKill_Event_ProcessEvent(Object* apObject)
 {
-    uint32_t value = apObject->field10;
-    MiscStatManager_Increment(apObject->field8, value);
+    uint32_t value = apObject->bShouldSendUpdateEvent;
+    MiscStatManager_Increment(apObject->rStatID, value);
     return Continue;
 }
 }   // namespace ns_MiscStatIncrementer_SandmanKill_Event_ProcessEvent
@@ -3785,6 +3786,12 @@ int ActorItemEquippedToMiscStatHandler::ActorItemEquippedToMiscStatHandler_Proce
 // @f4 0x140d689e0  game/misc/TESTrackedEvents.cpp:212
 namespace ns_ActorKillToMiscStatHandler_ProcessEvent {
 // src: PC_PDB_2019 0x140d689e0 (declaration types; members are read and written at byte offsets)
+struct Actor
+{
+    char pad0[0x418];
+    uint64_t pRace; // +0x418
+};
+
 
 extern uint64_t NukaColaSpell_DO_pForm;
 extern uint64_t TESObjectREFR_pPlayerRefr;
@@ -3839,7 +3846,7 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
         t1 = *(uint64_t*)(arEvt);
         if ((t1 != (uint64_t)0)) {
             if ((t1 == TESObjectREFR_pPlayerRefr)) {
-                t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x418);
+                t2 = ((Actor*)t0)->pRace;
                 if ((t2 != (uint64_t)0)) {
                     *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x8) = (uint8_t)0x0;
                     BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler((t2 + (uint64_t)0x78), self);
@@ -3850,7 +3857,7 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
                     t4 = ActorTypeCreatureDLC03_DO_pForm;
                     t5 = ActorTypeCreatureNukaWorld_DO_pForm;
                     t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x50);
-                    r7 = ((uint64_t (*)(uint64_t, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x8))((t3 + (uint64_t)0x50), t4, 0);
+                    r7 = reinterpret_cast<IKeywordFormBase*>((t3 + (uint64_t)0x50))->HasKeyword(reinterpret_cast<const BGSKeyword *>(t4), 0);
                     if (((uint8_t)r7 != (uint8_t)0x0)) {
                         increment = MiscStatManager_Increment(TESTrackedEvents_strCreaturesKilledDLC03, true);
                         v0 = (uint64_t)increment;
@@ -3859,7 +3866,7 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
                     }
                     t9 = *(uint64_t*)(arEvt + 0x8);
                     t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t9 + 0x50);
-                    r11 = ((uint64_t (*)(uint64_t, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t10 + 0x8))((t9 + (uint64_t)0x50), t5, 0);
+                    r11 = reinterpret_cast<IKeywordFormBase*>((t9 + (uint64_t)0x50))->HasKeyword(reinterpret_cast<const BGSKeyword *>(t5), 0);
                     t12 = *(uint8_t**)((uint8_t*)(uint8_t*)t10 + 0x8);
                     if (((uint8_t)r11 != (uint8_t)0x0)) {
                         t13 = NukaColaSpell_DO_pForm;

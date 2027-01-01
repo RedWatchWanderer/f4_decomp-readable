@@ -1365,13 +1365,13 @@ public:
     virtual void Unk25();
     virtual void Unk26();
     virtual void Unk27();
-    virtual void* Call(void* a, void* none, void* b, bool flag);  // slot 28
+    virtual void* SetCallableFromTasklets(void* a, void* none, void* b, bool flag);  // slot 28
 };
 
 // Forwards to slot 28 with a null second argument.
 void BSScript_Internal_VirtualMachine_SetCallableFromTasklets(VirtualMachine* object, void* asObjectName, void* asFunctionName, bool abTaskletCallable)
 {
-    object->Call(asObjectName, 0, asFunctionName, abTaskletCallable);
+    object->SetCallableFromTasklets(asObjectName, 0, asFunctionName, abTaskletCallable);
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SetCallableFromTasklets_BSScriptInternalVirtualMachine
 
@@ -2022,11 +2022,11 @@ struct BSTSmartPointer_BSScript_Object {
 // Error logger. The handle-lookup failure is the virtual at vtable slot 6.
 struct IObjectHandlePolicy {
     virtual unsigned __int64 unused0() { return 0; }
-    virtual unsigned __int64 unused1() { return 0; }
-    virtual unsigned __int64 unused2() { return 0; }
-    virtual unsigned __int64 unused3() { return 0; }
-    virtual unsigned __int64 unused4() { return 0; }
-    virtual unsigned __int64 unused5() { return 0; }
+    virtual unsigned __int64 HandleIsType() { return 0; }
+    virtual unsigned __int64 GetHandleType() { return 0; }
+    virtual unsigned __int64 IsHandleLoaded() { return 0; }
+    virtual unsigned __int64 IsHandleObjectAvailable() { return 0; }
+    virtual unsigned __int64 ShouldAttemptToCleanHandle() { return 0; }
     virtual unsigned __int64 EmptyHandle() { return 0; }
 };
 
@@ -4383,65 +4383,65 @@ extern "C" int BSScript_Internal_WriteArraysFunctor_operator_call(void* context,
 
 struct IVirtualMachine {
     virtual void slot00() = 0;
-    virtual void slot01() = 0;
-    virtual void slot02() = 0;
-    virtual void slot03() = 0;
-    virtual void slot04() = 0;
-    virtual void slot05() = 0;
-    virtual void slot06() = 0;
-    virtual void slot07() = 0;
+    virtual void SetLoader() = 0;
+    virtual void SetLinkedCallback() = 0;
+    virtual void Update() = 0;
+    virtual void UpdateTasklets() = 0;
+    virtual void SetOverstressed() = 0;
+    virtual void IsCompletelyFrozen() = 0;
+    virtual void RegisterObjectType() = 0;
     virtual void slot08() = 0;
     virtual void slot09() = 0;
     virtual void slot10() = 0;
     virtual void slot11() = 0;
-    virtual void slot12() = 0;
-    virtual void slot13() = 0;
-    virtual void slot14() = 0;
-    virtual void slot15() = 0;
-    virtual void slot16() = 0;
-    virtual void slot17() = 0;
-    virtual void slot18() = 0;
-    virtual void slot19() = 0;
-    virtual void slot20() = 0;
-    virtual void slot21() = 0;
+    virtual void GetTypeIDForScriptObject() = 0;
+    virtual void GetScriptObjectsWithATypeID() = 0;
+    virtual void GetParentNativeType() = 0;
+    virtual void TypeIsValid() = 0;
+    virtual void ReloadType() = 0;
+    virtual void TasksToJobs() = 0;
+    virtual void CalculateFullReloadList() = 0;
+    virtual void GetScriptStructType() = 0;
+    virtual void GetScriptStructTypeNoLoad() = 0;
+    virtual void GetChildStructTypes() = 0;
     virtual void slot22() = 0;
     virtual void slot23() = 0;
-    virtual void slot24() = 0;
+    virtual void CreateStruct() = 0;
     virtual void slot25() = 0;
     virtual void slot26() = 0;
-    virtual void slot27() = 0;
+    virtual void BindNativeMethod() = 0;
     virtual void slot28() = 0;
     virtual void slot29() = 0;
-    virtual void slot30() = 0;
-    virtual void slot31() = 0;
-    virtual void slot32() = 0;
-    virtual void slot33() = 0;
-    virtual void slot34() = 0;
-    virtual void slot35() = 0;
-    virtual void slot36() = 0;
+    virtual void ForEachBoundObject() = 0;
+    virtual void FindBoundObject() = 0;
+    virtual void MoveBoundObjects() = 0;
+    virtual void ResetAllBoundObjects() = 0;
+    virtual void CastObject() = 0;
+    virtual void SetPropertyValue() = 0;
+    virtual void GetPropertyValue() = 0;
     virtual void slot37() = 0;
     virtual void slot38() = 0;
-    virtual void slot39() = 0;
-    virtual void slot40() = 0;
-    virtual void slot41() = 0;
-    virtual void slot42() = 0;
-    virtual void slot43() = 0;
-    virtual void slot44() = 0;
+    virtual void HandleImplementsEvent() = 0;
+    virtual void AddEventRelay() = 0;
+    virtual void RemoveEventRelay() = 0;
+    virtual void RemoveAllEventRelays() = 0;
+    virtual void SendEvent() = 0;
+    virtual void DispatchStaticCall() = 0;
     virtual void slot45() = 0;
     virtual void slot46() = 0;
-    virtual void slot47() = 0;
-    virtual void slot48() = 0;
-    virtual void slot49() = 0;
-    virtual void slot50() = 0;
+    virtual void DispatchUnboundMethodCall() = 0;
+    virtual void IsWaitingOnLatent() = 0;
+    virtual void ReturnFromLatent() = 0;
+    virtual void GetErrorLogger() = 0;
     virtual void slot51() = 0;
     virtual void slot52() = 0;
     virtual void slot53() = 0;
     virtual void slot54() = 0;
-    virtual void slot55() = 0;
-    virtual void slot56() = 0;
-    virtual void slot57() = 0;
-    virtual void slot58() = 0;
-    virtual void slot59() = 0;
+    virtual void GetSavePatcherInterface() = 0;
+    virtual void RegisterForLogEvent() = 0;
+    virtual void UnregisterForLogEvent() = 0;
+    virtual void RegisterForStatsEvent() = 0;
+    virtual void UnregisterForStatsEvent() = 0;
     virtual void slot60() = 0;
     virtual void PostCachedErrorToLogger(void* message, int severity) = 0;
 };
@@ -4721,66 +4721,66 @@ struct SaveLoad
 struct IVirtualMachine
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v8();
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void v22();
     virtual void v23();
-    virtual void v24();
+    virtual void CreateStruct();
     virtual void v25();
     virtual void v26();
-    virtual void v27();
+    virtual void BindNativeMethod();
     virtual void v28();
     virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void v37();
     virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v45();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void v44();
 
     virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void v51();
     virtual void v52();
     virtual void v53();
     virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual void v57();
-    virtual void v58();
-    virtual void v59();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void v60();
     virtual void PostCachedErrorToLogger(void* message, int severity);
     uint8_t pad18[0x10];
@@ -8057,7 +8057,7 @@ struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32 {
 int SegmentedDwordArray_IndexOf(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32* arObjectArena, const uint32_t* arValue,
     const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     uint32_t* end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     uint32_t* current = it.current;
@@ -12342,29 +12342,24 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_Stack(BSTScatterTabl
     BSTScatterTableEntry* pentry = list->pTable;
     if (pentry != 0)
     {
-        uint32_t uisize = list->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = list->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext != 0)
             {
-                --uisize;
-                if (pentry->pNext != 0)
+                aFunctor(pentry, &pentry->Value);
+                BSScript_Stack* holder = pentry->Value;
+                pentry->pNext = 0;
+                if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                 {
-                    aFunctor(pentry, &pentry->Value);
-                    BSScript_Stack* holder = pentry->Value;
-                    pentry->pNext = 0;
-                    if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
+                    BSScript_Stack_dtor(holder);
+                    if (MemoryManager_Instance_uiinitFence != 2)
                     {
-                        BSScript_Stack_dtor(holder);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -12420,26 +12415,22 @@ extern "C" void BSTScatterTableBase_KillTable_BSScript_Stack_BSTScatterTableScra
 {
     BSTScatterTableEntry* pentry = static_cast<BSTScatterTableEntry*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != nullptr) {
-                    aFunctor(pentry, &pentry->Value);
-                    void* ptr = pentry->Value;
-                    pentry->pNext = nullptr;
-                    if (ptr != nullptr) {
-                        if (_InterlockedDecrement(&static_cast<RefCounted*>(ptr)->refCount) == 0) {
-                            BSScript_Stack_dtor(ptr);
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != nullptr) {
+                aFunctor(pentry, &pentry->Value);
+                void* ptr = pentry->Value;
+                pentry->pNext = nullptr;
+                if (ptr != nullptr) {
+                    if (_InterlockedDecrement(&static_cast<RefCounted*>(ptr)->refCount) == 0) {
+                        BSScript_Stack_dtor(ptr);
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
                     }
                 }
-                pentry = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+            }
+            pentry = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);
@@ -12576,27 +12567,23 @@ extern "C" void BSTScatterTableBase_KillTable_ScriptNode(Cls* self, void (*aFunc
 {
     Entry* pentry = static_cast<Entry*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->unk10 != nullptr) {
-                    aFunctor(pentry, &pentry->ptr);
-                    Entry* p = static_cast<Entry*>(pentry->ptr);
-                    pentry->unk10 = nullptr;
-                    if (p != nullptr) {
-                        if (_InterlockedDecrement(&p->refCount) == 0) {
-                            BSScript_Internal_ScriptNode_dtor(p);
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->unk10 != nullptr) {
+                aFunctor(pentry, &pentry->ptr);
+                Entry* p = static_cast<Entry*>(pentry->ptr);
+                pentry->unk10 = nullptr;
+                if (p != nullptr) {
+                    if (_InterlockedDecrement(&p->refCount) == 0) {
+                        BSScript_Internal_ScriptNode_dtor(p);
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
                     }
-                    BSFixedString_dtor(pentry);
                 }
-                pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+                BSFixedString_dtor(pentry);
+            }
+            pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             void* block = self->pTable;
@@ -12758,24 +12745,20 @@ void BSTScatterTableBase_KillTable_TargetList(EntryTable* table, EntryCallback a
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    TargetList* value = pentry->Value;
-                    pentry->pNext = 0;
-                    if (value) {
-                        if (_InterlockedDecrement(reinterpret_cast<long*>(&value->uiRefCount)) == 0) {
-                            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&value->field_10, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
-                            ReleaseStorage(value);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                TargetList* value = pentry->Value;
+                pentry->pNext = 0;
+                if (value) {
+                    if (_InterlockedDecrement(reinterpret_cast<long*>(&value->uiRefCount)) == 0) {
+                        BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&value->field_10, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
+                        ReleaseStorage(value);
                     }
-                    pentry->Key.~BSFixedString();
                 }
-                ++pentry;
-            } while (uisize != 0);
+                pentry->Key.~BSFixedString();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ReleaseStorage(table->entries);
@@ -13032,23 +13015,19 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_Internal_EventRelay(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    BSScript_Internal_EventRelay* shared = pentry->Value;
-                    pentry->pNext = 0;
-                    if (shared) {
-                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
-                            BSTScatterTableBase_KillTable_TargetList(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_TargetList, true);
-                            HeapFree(shared);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                BSScript_Internal_EventRelay* shared = pentry->Value;
+                pentry->pNext = 0;
+                if (shared) {
+                    if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
+                        BSTScatterTableBase_KillTable_TargetList(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_TargetList, true);
+                        HeapFree(shared);
                     }
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -13188,29 +13167,24 @@ void BSTScatterTableBase_KillTable_Struct(BSTScatterTableBase* list, EntryCallba
     BSTScatterTableEntry* pentry = list->pTable;
     if (pentry != 0)
     {
-        uint32_t uisize = list->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = list->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext != 0)
             {
-                --uisize;
-                if (pentry->pNext != 0)
+                aFunctor(pentry, &pentry->Value);
+                BSScript_Struct* holder = pentry->Value;
+                pentry->pNext = 0;
+                if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                 {
-                    aFunctor(pentry, &pentry->Value);
-                    BSScript_Struct* holder = pentry->Value;
-                    pentry->pNext = 0;
-                    if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
+                    BSScript_Struct_dtor(holder);
+                    if (MemoryManager_Instance_uiinitFence != 2)
                     {
-                        BSScript_Struct_dtor(holder);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -16780,7 +16754,7 @@ extern "C" void BSFixedString_dtor(void* handle);   // the handle release
 
 // The sink interface stand-in: the report virtual sits at dispatch-table slot 61.
 struct IVirtualMachine {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s50(); virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59(); virtual void s60();
+    virtual void s0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update(); virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID(); virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType(); virtual void TasksToJobs(); virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes(); virtual void s22(); virtual void s23(); virtual void CreateStruct(); virtual void s25(); virtual void s26(); virtual void BindNativeMethod(); virtual void s28(); virtual void s29(); virtual void ForEachBoundObject(); virtual void FindBoundObject(); virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue(); virtual void GetPropertyValue(); virtual void s37(); virtual void s38(); virtual void HandleImplementsEvent(); virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent(); virtual void DispatchStaticCall(); virtual void s45(); virtual void s46(); virtual void DispatchUnboundMethodCall(); virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger(); virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54(); virtual void GetSavePatcherInterface(); virtual void RegisterForLogEvent(); virtual void UnregisterForLogEvent(); virtual void RegisterForStatsEvent(); virtual void UnregisterForStatsEvent(); virtual void s60();
     virtual void Report(LocalMsg* msg, int a3);
     void PostErrorToLogger(void* aFunctorOrString, int aSeverity);
 };

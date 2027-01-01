@@ -506,11 +506,11 @@ namespace BSScript
     struct IObjectHandlePolicy
     {
         virtual ~IObjectHandlePolicy();
-        virtual void vfn1() = 0;
-        virtual void vfn2() = 0;
-        virtual void vfn3() = 0;
-        virtual void vfn4() = 0;
-        virtual void vfn5() = 0;
+        virtual void HandleIsType() = 0;
+        virtual void GetHandleType() = 0;
+        virtual void IsHandleLoaded() = 0;
+        virtual void IsHandleObjectAvailable() = 0;
+        virtual void ShouldAttemptToCleanHandle() = 0;
         virtual unsigned __int64 EmptyHandle() const = 0;
     };
 }

@@ -296,15 +296,13 @@ void Scaleform_ArrayDH_dtor_DisplayObjectBase(Scaleform_ArrayDH* apArg1)
     unsigned __int64 value = apArg1->Data_Size;
     void* value3 = (uint8_t*)apArg1->Data_Data + (apArg1->Data_Size - 1) * 8;
     Object2* cur = (Object2*)value3;
-    unsigned __int64 cur2 = value;
-    while ((cur2) != 0)
+    for (unsigned __int64 cur2 = value; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)
         {
             Scaleform_RefCountNTSImpl_Release(cur->m0);
         }
         cur = (Object2*)((uint8_t*)cur - 0x8);
-        cur2 = cur2 - 1;
     }
     Scaleform_Memory_pGlobalHeap->Free(apArg1->Data_Data);
 }
@@ -440,15 +438,13 @@ void Scaleform_ArrayDataBase_dtor_DisplayObjectBase(Scaleform_ArrayDataBase* apA
     unsigned __int64 value = apArg1->Size;
     void* value3 = (uint8_t*)apArg1->Data + (apArg1->Size - 1) * 8;
     Object2* cur = (Object2*)value3;
-    unsigned __int64 cur2 = value;
-    while ((cur2) != 0)
+    for (unsigned __int64 cur2 = value; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)
         {
             Scaleform_RefCountNTSImpl_Release(cur->m0);
         }
         cur = (Object2*)((uint8_t*)cur - 0x8);
-        cur2 = cur2 - 1;
     }
     Scaleform_Memory_pGlobalHeap->Free(apArg1->Data);
 }
@@ -587,7 +583,7 @@ struct Scaleform_GFx_AS3_PtrReleaseProxy_328
     uint64_t unk00;
     uint64_t unk08;
     void* Data;
-    void* field18;
+    void* Data2;
     void* pNext;
 };
 
@@ -601,12 +597,12 @@ void Scaleform_GFx_AS3_PtrReleaseProxy_328_dtor(Scaleform_GFx_AS3_PtrReleaseProx
     if (self->pNext != 0)
         Scaleform_RefCountImpl_Release(self->pNext);
 
-    void* field18 = self->field18;
+    void* field18 = self->Data2;
     if (field18 != 0)
     {
         if (((uintptr_t)field18 & 1) != 0)
         {
-            self->field18 = (void*)((uintptr_t)field18 - 1);
+            self->Data2 = (void*)((uintptr_t)field18 - 1);
         }
         else
         {
@@ -10347,7 +10343,7 @@ struct Scaleform_GFx_DisplayObject
 struct Object6
 {
     uint8_t pad0[0x48];
-    void* m48; // +0x48
+    void* SpriteObj; // +0x48
 };
 
 struct Scaleform_StringDataPtr
@@ -10380,11 +10376,11 @@ void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_CreateFakeScene(Scaleform
         value7 = value5;
         value8 = (Object6*)value6;
     }
-    if (value8->m48 != 0)
+    if (value8->SpriteObj != 0)
     {
-        Scaleform_RefCountNTSImpl_Release(value8->m48);
+        Scaleform_RefCountNTSImpl_Release(value8->SpriteObj);
     }
-    value8->m48 = value7;
+    value8->SpriteObj = value7;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_CreateFakeScene
@@ -10454,38 +10450,35 @@ void Scaleform_GFx_AS3_MovieRoot_AddScriptableMovieClip(Scaleform_GFx_AS3_MovieR
 
 DisplayObject* Scaleform_GFx_AS3_Instances_fl_display_Loader_CreateStageObject(Loader* owner)
 {
-    if (owner->pDispObj != 0)
-        goto done;
+    if (owner->pDispObj == 0) {
+        Scaleform_GFx_AS3_MovieRoot* worker = owner->pTraits->pVM->worker;
 
-    Scaleform_GFx_AS3_MovieRoot* worker = owner->pTraits->pVM->worker;
+        void* target;
+        DisplayObject* result;
 
-    void* target;
-    DisplayObject* result;
+        void* created = worker->pMovieImpl->pHeap->create(0x160, 0);
 
-    void* created = worker->pMovieImpl->pHeap->create(0x160, 0);
+        target = 0;
+        if (created != 0) {
+            uint32_t flags = 0x40000;
+            void* parameter = worker->pMovieImpl->pMainMovieDef;
+            result = Scaleform_GFx_AS3_AvmLoader_ctor(created, worker, parameter, 0, &flags);
+        } else {
+            result = (DisplayObject*)target;
+        }
 
-    target = 0;
-    if (created != 0) {
-        uint32_t flags = 0x40000;
-        void* parameter = worker->pMovieImpl->pMainMovieDef;
-        result = Scaleform_GFx_AS3_AvmLoader_ctor(created, worker, parameter, 0, &flags);
-    } else {
-        result = (DisplayObject*)target;
+        DisplayObject* previous = owner->pDispObj;
+        if (previous != 0)
+            Scaleform_RefCountNTSImpl_Release((RefCounted*)previous);
+        owner->pDispObj = result;
+
+        if (result != 0)
+            target = &result->entries[result->selector];
+
+        Scaleform_GFx_AS3_AvmDisplayObj_AssignAS3Obj(target, owner);
+        Scaleform_GFx_AS3_AvmDisplayObj_SetAppDomain(target, Scaleform_GFx_AS3_Traits_GetAppDomain(owner->pTraits));
+        Scaleform_GFx_AS3_MovieRoot_AddScriptableMovieClip(worker, owner->pDispObj);
     }
-
-    DisplayObject* previous = owner->pDispObj;
-    if (previous != 0)
-        Scaleform_RefCountNTSImpl_Release((RefCounted*)previous);
-    owner->pDispObj = result;
-
-    if (result != 0)
-        target = &result->entries[result->selector];
-
-    Scaleform_GFx_AS3_AvmDisplayObj_AssignAS3Obj(target, owner);
-    Scaleform_GFx_AS3_AvmDisplayObj_SetAppDomain(target, Scaleform_GFx_AS3_Traits_GetAppDomain(owner->pTraits));
-    Scaleform_GFx_AS3_MovieRoot_AddScriptableMovieClip(worker, owner->pDispObj);
-
-done:
     return owner->pDispObj;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Loader_CreateStageObject
@@ -17026,13 +17019,11 @@ void Scaleform_ArrayData_Resize_String(Scaleform_ArrayData* self, uint64_t newSi
     if (newSize > oldSize)
     {
         void** element = &self->Data[oldSize];
-        uint64_t remaining = newSize - oldSize;
-        while (remaining != 0)
+        for (uint64_t remaining = newSize - oldSize; remaining != 0; --remaining)
         {
             if (element != 0)
                 Scaleform_String_ctor_SF_String_2(element);
             ++element;
-            --remaining;
         }
     }
 }

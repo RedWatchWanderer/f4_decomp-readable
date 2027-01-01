@@ -1015,13 +1015,9 @@ struct ByteBuffer {
 
 void hkbInternal_hks_HksCharacterBuffer_replaceChar(ByteBuffer* buffer, uint8_t from, uint8_t to)
 {
-    uint64_t i = 0;
-    if (buffer->m_dataLen > 0) {
-        do {
-            if (buffer->m_buffer[i] == from)
-                buffer->m_buffer[i] = to;
-            ++i;
-        } while (i < buffer->m_dataLen);
+    for (uint64_t i = 0; i < buffer->m_dataLen; ++i) {
+        if (buffer->m_buffer[i] == from)
+            buffer->m_buffer[i] = to;
     }
 }
 
@@ -1034,7 +1030,7 @@ struct CompilerReader
     void* m0; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
-    void* m18; // +0x18
+    void* m_bytesRemaining; // +0x18
     void* m_bufferPos; // +0x20
     int m28; // +0x28
 };
@@ -1047,7 +1043,7 @@ void* hkbInternal_hks_CompilerReader_ctor(CompilerReader* apArg1, void* s, void*
     apArg1->m8 = reader;
     apArg1->m10 = udata;
     apArg1->m28 = 0;
-    apArg1->m18 = 0;
+    apArg1->m_bytesRemaining = 0;
     apArg1->m_bufferPos = 0;
     hkbInternal_hks_CompilerReader_advance(apArg1, s, reader, udata);
     return apArg1;
@@ -1341,15 +1337,13 @@ fail:
 uint32_t hkbInternal_hks_TrivialHash_hashString(const uint8_t* data, uint64_t length)
 {
     uint32_t eax = 0x3be7d3e7;
-    uint64_t index = 0;
-    while (index < length)
+    for (uint64_t index = 0; index < length; ++index)
     {
         int32_t ch = (int8_t)data[index];
         uint32_t shiftedLeft = eax << 5;
         uint32_t shiftedRight = eax >> 2;
         uint32_t sum = (uint32_t)ch + shiftedLeft + shiftedRight;
         eax = eax ^ sum;
-        index++;
     }
 
     uint32_t ecx = eax;
@@ -1704,7 +1698,7 @@ struct CompilerStateInterface
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10(const char* message, int* code) = 0;
+    virtual void signalError(const char* message, int* code) = 0;
 };
 
 struct CompilerToken
@@ -1800,7 +1794,7 @@ CompilerToken CompilerLexer::hkbInternal_hks_CompilerLexer_getToken()
                     return result;
                 }
                 errToken[0] = 0x400023;
-                this->m_compilerState->unk10("invalid long string delimiter", errToken);
+                this->m_compilerState->signalError("invalid long string delimiter", errToken);
                 continue;
             }
             this->m_reader.hkbInternal_hks_CompilerReader_skipNext();

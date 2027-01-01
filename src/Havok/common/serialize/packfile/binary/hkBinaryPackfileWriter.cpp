@@ -114,7 +114,7 @@ public:
 // src: PC_PDB_2019 0x1417e0040
 void hkBinaryPackfileWriter::writeClassName(SaveContext& context, const hkClass& k, int absoluteDataStart)
 {
-    unsigned int sig = k.getSignature(0);
+    int sig = k.getSignature(0);
     if (context.m_endianSwapRequired)
     {
         union { unsigned int u; unsigned char s[4]; } u;

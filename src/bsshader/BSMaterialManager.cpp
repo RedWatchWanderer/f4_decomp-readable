@@ -376,7 +376,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
 
 void AcquireRead(volatile long* aCtrl, BSSafeSleep* aSleeper)
 {
-    long oldCount = *aCtrl;
+    unsigned int oldCount = *aCtrl;
     oldCount &= 0x7fffffff;
     for (;;)
     {

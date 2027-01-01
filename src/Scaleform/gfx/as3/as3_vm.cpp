@@ -282,16 +282,16 @@ Value* Scaleform_GFx_AS3_Value_ctor_Catch(Value* self, void* v)
 namespace ns_Scaleform_GFx_AS3_Value_ctor_CheckTypeTF {
 struct Value
 {
-	unsigned int u0;
+	unsigned long Flags;
 	char pad04[0x4];
-	unsigned __int64 u8;
+	unsigned __int64 Bonus;
 };
 void Scaleform_GFx_AS3_Value_PickUnsafe_ThunkFunction(Value* apThis);
 
 Value* Scaleform_GFx_AS3_Value_ctor_CheckTypeTF(Value* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u8 = 0;
+	apThis->Flags = 0;
+	apThis->Bonus = 0;
 	Scaleform_GFx_AS3_Value_PickUnsafe_ThunkFunction(apThis);
 	return apThis;
 }
@@ -301,16 +301,16 @@ Value* Scaleform_GFx_AS3_Value_ctor_CheckTypeTF(Value* apThis)
 namespace ns_Scaleform_GFx_AS3_Value_ctor_Function {
 struct Value
 {
-	unsigned int u0;
+	unsigned long Flags;
 	char pad04[0x4];
-	unsigned __int64 u8;
+	unsigned __int64 Bonus;
 };
 void Scaleform_GFx_AS3_Value_PickUnsafe_Function(Value* apThis);
 
 Value* Scaleform_GFx_AS3_Value_ctor_Function(Value* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u8 = 0;
+	apThis->Flags = 0;
+	apThis->Bonus = 0;
 	Scaleform_GFx_AS3_Value_PickUnsafe_Function(apThis);
 	return apThis;
 }
@@ -10353,18 +10353,14 @@ Scaleform_ArrayData* Scaleform_ArrayData_ctor_int(Scaleform_ArrayData* array, in
     if ((uint64_t)count > oldSize)
     {
         Value* element = array->Data + oldSize;
-        uint64_t remaining = (uint64_t)count - oldSize;
-        if (remaining != 0)
+        for (uint64_t remaining = (uint64_t)count - oldSize; remaining != 0; --remaining)
         {
-            do
+            if (element != 0)
             {
-                if (element != 0)
-                {
-                    element->Flags = 0;
-                    element->Bonus = 0;
-                }
-                ++element;
-            } while (--remaining != 0);
+                element->Flags = 0;
+                element->Bonus = 0;
+            }
+            ++element;
         }
     }
 
@@ -10701,7 +10697,7 @@ struct Value
 struct SrcObj
 {
     uint8_t pad[8];
-    uint64_t f8;                // 0x08
+    uint64_t pManager;                // 0x08
 };
 union VU { uint64_t volatile q[2]; uint32_t d[4]; };
 
@@ -10710,7 +10706,7 @@ void* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_ASString(void* ret, Value* to, S
 {
     SrcObj* o = *from;
     VU vu;
-    if ((uint64_t)o == o->f8 + 0x68)
+    if ((uint64_t)o == o->pManager + 0x68)
     {
         uint64_t v = vu.q[1];
         to->Flags &= 0xffffffec;
@@ -10990,7 +10986,7 @@ struct Scaleform_HashNode {
     uint8_t unknown14[4];
     uint64_t Second_Bonus;
     uint64_t field20;
-    uint64_t field28;
+    uint64_t Second_value_2;
 };
 
 struct ObservedLayout1 {
@@ -11001,7 +10997,7 @@ struct ObservedLayout1 {
     uint8_t unknown14[4];
     uint64_t Second_Bonus;
     uint64_t field20;
-    uint64_t field28;
+    uint64_t Second_value_2;
 };
 
 uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_AS3_All(ObservedLayout1* typed1, const Scaleform_HashNode* src)
@@ -11017,8 +11013,8 @@ uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_AS3_All(ObservedLayout1* typed1,
     typed1->Second_Bonus = value241;
     const uint64_t value321 = src->field20;
     typed1->field20 = value321;
-    const uint64_t value401 = src->field28;
-    typed1->field28 = value401;
+    const uint64_t value401 = src->Second_value_2;
+    typed1->Second_value_2 = value401;
     const uint32_t value481 = src->Second_Flags;
     if (!(static_cast<int32_t>((value481 & 0x1f)) <= static_cast<int32_t>(9))) {
         if (!((static_cast<uint8_t>((value481 >> 9)) & 1) == 0)) {
@@ -11029,7 +11025,7 @@ uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_AS3_All(ObservedLayout1* typed1,
                 if (!(static_cast<int32_t>((value481 & 0x1f)) <= static_cast<int32_t>(10))) {
                     if (!(static_cast<int32_t>((value481 & 0x1f)) <= static_cast<int32_t>(15))) {
                         if (!(static_cast<int32_t>((value481 & 0x1f)) > static_cast<int32_t>(0x11))) {
-                            const uint64_t value961 = src->field28;
+                            const uint64_t value961 = src->Second_value_2;
                             if (!(value961 == 0)) {
                                 const uint32_t value1111 = *reinterpret_cast<const uint32_t*>(value961 + 0x20);
                                 *reinterpret_cast<uint32_t*>(value961 + 0x20) = ((value1111 + 1) & 0x8fbfffffu);
@@ -11068,7 +11064,7 @@ struct Scaleform_HashNode {
     uint8_t unknown14[4];
     uint64_t Second_Bonus;
     uint64_t field20;
-    uint64_t field28;
+    uint64_t Second_value_2;
 };
 
 uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_NodeRef(Scaleform_HashNode* typed1, const ObservedLayout2* src)
@@ -11087,7 +11083,7 @@ uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_No
     const uint64_t value401 = *reinterpret_cast<const uint64_t*>(value221 + 0x10);
     typed1->field20 = value401;
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value221 + 0x18);
-    typed1->field28 = value481;
+    typed1->Second_value_2 = value481;
     const uint32_t value561 = *reinterpret_cast<const uint32_t*>(value221);
     if (!(static_cast<int32_t>((value561 & 0x1f)) <= static_cast<int32_t>(9))) {
         if (!((static_cast<uint8_t>((value561 >> 9)) & 1) == 0)) {
@@ -11477,7 +11473,7 @@ struct Scaleform_HashNode {
     uint8_t unknownc[4];
     uint64_t Second_Bonus;
     uint64_t field18;
-    uint64_t field20;
+    uint64_t Second_value_2;
 };
 
 struct ObservedLayout1 {
@@ -11486,7 +11482,7 @@ struct ObservedLayout1 {
     uint8_t unknownc[4];
     uint64_t Second_Bonus;
     uint64_t field18;
-    uint64_t field20;
+    uint64_t Second_value_2;
 };
 
 uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_AS3_All(ObservedLayout1* typed1, const Scaleform_HashNode* src)
@@ -11500,8 +11496,8 @@ uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_AS3_All(ObservedLayout1* typed
     typed1->Second_Bonus = value181;
     const uint64_t value261 = src->field18;
     typed1->field18 = value261;
-    const uint64_t value341 = src->field20;
-    typed1->field20 = value341;
+    const uint64_t value341 = src->Second_value_2;
+    typed1->Second_value_2 = value341;
     const uint32_t value421 = src->Second_Flags;
     if (!(static_cast<int32_t>((value421 & 0x1f)) <= static_cast<int32_t>(9))) {
         if (!((static_cast<uint8_t>((value421 >> 9)) & 1) == 0)) {
@@ -11512,7 +11508,7 @@ uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_AS3_All(ObservedLayout1* typed
                 if (!(static_cast<int32_t>((value421 & 0x1f)) <= static_cast<int32_t>(10))) {
                     if (!(static_cast<int32_t>((value421 & 0x1f)) <= static_cast<int32_t>(15))) {
                         if (!(static_cast<int32_t>((value421 & 0x1f)) > static_cast<int32_t>(0x11))) {
-                            const uint64_t value901 = src->field20;
+                            const uint64_t value901 = src->Second_value_2;
                             if (!(value901 == 0)) {
                                 const uint32_t value1051 = *reinterpret_cast<const uint32_t*>(value901 + 0x20);
                                 *reinterpret_cast<uint32_t*>(value901 + 0x20) = ((value1051 + 1) & 0x8fbfffffu);
@@ -11549,7 +11545,7 @@ struct Scaleform_HashNode {
     uint8_t unknownc[4];
     uint64_t Second_Bonus;
     uint64_t field18;
-    uint64_t field20;
+    uint64_t Second_value_2;
 };
 
 uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_NodeRef(Scaleform_HashNode* typed1, const ObservedLayout2* src)
@@ -11566,7 +11562,7 @@ uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_Node
     const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value161 + 0x10);
     typed1->field18 = value341;
     const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value161 + 0x18);
-    typed1->field20 = value421;
+    typed1->Second_value_2 = value421;
     const uint32_t value501 = *reinterpret_cast<const uint32_t*>(value161);
     if (!(static_cast<int32_t>((value501 & 0x1f)) <= static_cast<int32_t>(9))) {
         if (!((static_cast<uint8_t>((value501 >> 9)) & 1) == 0)) {
@@ -13784,7 +13780,7 @@ struct ActionEntry
     uint8_t pad3c[0x4];
     void* Function_Bonus;
     void* Function_value_VNumber;
-    void* Function_value_VS__2;
+    void* Function_value_2;
     void* CFunction;
     void* pNLoadInitCL;
 };
@@ -13868,7 +13864,7 @@ void* Scaleform_GFx_AS3_MovieRoot_ActionEntry_ctor(ActionEntry* apArg1)
             (&apArg1->Function_Flags)[0] &= -0x220;
             (&apArg1->Function_Bonus)[0] = 0;
             (&apArg1->Function_value_VNumber)[0] = 0;
-            (&apArg1->Function_value_VS__2)[0] = 0;
+            (&apArg1->Function_value_2)[0] = 0;
         }
         else
         {
@@ -13965,7 +13961,7 @@ struct Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor_Sub {
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t pConstructor;
 };
 
 struct Anonimous {
@@ -14057,10 +14053,10 @@ extern "C" void* Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor(Anonimous* self
     Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(self, vm, &Scaleform_GFx_AS3_InstanceTraits_Anonimous_CInfo);
     self->unk00 = (uint64_t)&Scaleform_GFx_AS3_InstanceTraits_Prototype_vftable;
     Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor_Sub* sub = *(Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor_Sub**)(vm->TraitsObject + 0xc8);
-    if (sub->unk88 == 0) {
+    if (sub->pConstructor == 0) {
         ((Scaleform::GFx::AS3::InstanceTraits::Traits *)sub)->InitOnDemand();
     }
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr((uint8_t*)self + 0x88, (void*)sub->unk88);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr((uint8_t*)self + 0x88, (void*)sub->pConstructor);
     self->unk00 = (uint64_t)&Scaleform_GFx_AS3_InstanceTraits_Anonimous_vftable;
     return self;
 }
@@ -15027,7 +15023,7 @@ struct Scaleform_GFx_AS3_CallFrame {
     uint8_t unknown6c[4];
     uint64_t Invoker_Bonus;
     uint64_t field78;
-    uint64_t field80;
+    uint64_t Invoker_value_2;
 };
 
 struct CallFrame {
@@ -15051,7 +15047,7 @@ struct CallFrame {
     uint8_t unknown6c[4];
     uint64_t Invoker_Bonus;
     uint64_t Invoker_value_VNumber;
-    uint64_t Invoker_value_VS__2;
+    uint64_t Invoker_value_2;
 };
 
 uint64_t Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(CallFrame* typed1, const Scaleform_GFx_AS3_CallFrame* other)
@@ -15093,8 +15089,8 @@ uint64_t Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(CallFrame* typed1, const Scale
     typed1->Invoker_Bonus = value1291;
     const uint64_t value1371 = other->field78;
     typed1->Invoker_value_VNumber = value1371;
-    const uint64_t value1451 = other->field80;
-    typed1->Invoker_value_VS__2 = value1451;
+    const uint64_t value1451 = other->Invoker_value_2;
+    typed1->Invoker_value_2 = value1451;
     const uint32_t value1591 = other->Invoker_Flags;
     if (!(static_cast<int32_t>((value1591 & 0x1f)) <= static_cast<int32_t>(9))) {
         if (!((static_cast<uint8_t>((value1591 >> 9)) & 1) == 0)) {
@@ -15105,7 +15101,7 @@ uint64_t Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(CallFrame* typed1, const Scale
                 if (!(static_cast<int32_t>((value1591 & 0x1f)) <= static_cast<int32_t>(10))) {
                     if (!(static_cast<int32_t>((value1591 & 0x1f)) <= static_cast<int32_t>(15))) {
                         if (!(static_cast<int32_t>((value1591 & 0x1f)) > static_cast<int32_t>(0x11))) {
-                            const uint64_t value2111 = other->field80;
+                            const uint64_t value2111 = other->Invoker_value_2;
                             if (!(value2111 == 0)) {
                                 const uint32_t value2231 = *reinterpret_cast<const uint32_t*>(value2111 + 0x20);
                                 *reinterpret_cast<uint32_t*>(value2111 + 0x20) = ((value2231 + 1) & 0x8fbfffffu);
@@ -15758,7 +15754,7 @@ void Scaleform_GFx_AS3_Traits_ConstructTail(void* traits, void* obj);
 struct NsObj
 {
     uint8_t pad[0x18];
-    volatile uint64_t field18;
+    volatile uint64_t GC;
 };
 
 struct Traits
@@ -15785,7 +15781,7 @@ struct Instance
 Instance::Instance(Traits& t)
 {
     NsObj* ns = t.pVM;
-    uint64_t v8 = ns->field18;
+    uint64_t v8 = ns->GC;
     this->RefCount = 1;
     this->vptr = (uint64_t)Scaleform_GFx_AS3_Object_vftable;
     this->field8 = v8;
@@ -17354,7 +17350,7 @@ struct Scaleform_GFx_AS3_Multiname {
     uint8_t unknown14[4];
     uint64_t Name_Bonus;
     uint64_t field20;
-    uint64_t field28;
+    uint64_t Name_value_2;
 };
 
 struct Multiname {
@@ -17365,7 +17361,7 @@ struct Multiname {
     uint8_t unknown14[4];
     uint64_t Name_Bonus;
     uint64_t field20;
-    uint64_t field28;
+    uint64_t Name_value_2;
 };
 
 uint64_t Scaleform_GFx_AS3_Multiname_ctor_AS3_All(Multiname* typed1, const Scaleform_GFx_AS3_Multiname* other)
@@ -17384,8 +17380,8 @@ uint64_t Scaleform_GFx_AS3_Multiname_ctor_AS3_All(Multiname* typed1, const Scale
     typed1->Name_Bonus = value381;
     const uint64_t value461 = other->field20;
     typed1->field20 = value461;
-    const uint64_t value541 = other->field28;
-    typed1->field28 = value541;
+    const uint64_t value541 = other->Name_value_2;
+    typed1->Name_value_2 = value541;
     const uint32_t value621 = other->Name_Flags;
     if (!(static_cast<int32_t>((value621 & 0x1f)) <= static_cast<int32_t>(9))) {
         if (!((static_cast<uint8_t>((value621 >> 9)) & 1) == 0)) {
@@ -17396,7 +17392,7 @@ uint64_t Scaleform_GFx_AS3_Multiname_ctor_AS3_All(Multiname* typed1, const Scale
                 if (!(static_cast<int32_t>((value621 & 0x1f)) <= static_cast<int32_t>(10))) {
                     if (!(static_cast<int32_t>((value621 & 0x1f)) <= static_cast<int32_t>(15))) {
                         if (!(static_cast<int32_t>((value621 & 0x1f)) > static_cast<int32_t>(0x11))) {
-                            const uint64_t value1141 = other->field28;
+                            const uint64_t value1141 = other->Name_value_2;
                             if (!(value1141 == 0)) {
                                 const uint32_t value1231 = *reinterpret_cast<const uint32_t*>(value1141 + 0x20);
                                 *reinterpret_cast<uint32_t*>(value1141 + 0x20) = ((value1231 + 1) & 0x8fbfffffu);
@@ -17741,7 +17737,7 @@ struct PropRef {
     uint8_t unknown14[4];
     uint64_t This_Bonus;
     uint64_t field20;
-    uint64_t field28;
+    uint64_t This_value_2;
 };
 
 struct Value {
@@ -17749,7 +17745,7 @@ struct Value {
     uint8_t unknown4[4];
     uint64_t Bonus;
     uint64_t field10;
-    uint64_t field18;
+    uint64_t value_2;
 };
 
 uint64_t Scaleform_GFx_AS3_PropRef_ctor_Value(PropRef* typed1, const Value* _this, uint64_t si, uint64_t index)
@@ -17762,8 +17758,8 @@ uint64_t Scaleform_GFx_AS3_PropRef_ctor_Value(PropRef* typed1, const Value* _thi
     typed1->This_Bonus = value121;
     const uint64_t value231 = _this->field10;
     typed1->field20 = value231;
-    const uint64_t value311 = _this->field18;
-    typed1->field28 = value311;
+    const uint64_t value311 = _this->value_2;
+    typed1->This_value_2 = value311;
     const uint32_t value391 = _this->Flags;
     if (!(static_cast<int32_t>((value391 & 0x1f)) <= static_cast<int32_t>(9))) {
         if (!((static_cast<uint8_t>((value391 >> 9)) & 1) == 0)) {
@@ -17774,7 +17770,7 @@ uint64_t Scaleform_GFx_AS3_PropRef_ctor_Value(PropRef* typed1, const Value* _thi
                 if (!(static_cast<int32_t>((value391 & 0x1f)) <= static_cast<int32_t>(10))) {
                     if (!(static_cast<int32_t>((value391 & 0x1f)) <= static_cast<int32_t>(15))) {
                         if (!(static_cast<int32_t>((value391 & 0x1f)) > static_cast<int32_t>(0x11))) {
-                            const uint64_t value861 = _this->field18;
+                            const uint64_t value861 = _this->value_2;
                             if (!(value861 == 0)) {
                                 const uint32_t value1011 = *reinterpret_cast<const uint32_t*>(value861 + 0x20);
                                 *reinterpret_cast<uint32_t*>(value861 + 0x20) = ((value1011 + 1) & 0x8fbfffffu);
@@ -17899,7 +17895,7 @@ struct Prototype
 struct VM
 {
 	char pad00[0x1d8];
-	Type2_1d8* p1d8;
+	Type2_1d8* TraitsObject;
 };
 
 struct Type2_1d8
@@ -17924,7 +17920,7 @@ public:
 	virtual void V9();
 	virtual void InitOnDemand();
 	char pad08[0x80];
-	unsigned __int64 u88;
+	unsigned __int64 pConstructor;
 };
 
 extern char Scaleform_GFx_AS3_InstanceTraits_Prototype_vftable[];
@@ -17935,12 +17931,12 @@ Prototype* Scaleform_GFx_AS3_InstanceTraits_Prototype_ctor_AS3_All(Prototype* ap
 {
 	Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor();
 	apThis->p0 = Scaleform_GFx_AS3_InstanceTraits_Prototype_vftable;
-	Traits* pc82 = vm->p1d8->pc8;
-	if (!pc82->u88)
+	Traits* pc82 = vm->TraitsObject->pc8;
+	if (!pc82->pConstructor)
 	{
 	pc82->InitOnDemand();
 	}
-	Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&apThis->pConstructor, pc82->u88);
+	Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&apThis->pConstructor, pc82->pConstructor);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_Prototype_ctor_AS3_All
@@ -18298,16 +18294,16 @@ struct Value
     uint8_t pad4[0x4];
     void* Bonus;
     void* m10;
-    void* m18;
+    void* value_2;
 };
 
 struct Object5
 {
     int m0;
     uint8_t pad4[0x4];
-    void* m8;
+    void* Bonus;
     void* m10;
-    void* m18;
+    void* value_2;
 };
 
 extern "C" void Scaleform_GFx_AS3_ReadArgs_ctor(void*, void*, void*, void*);
@@ -18323,10 +18319,10 @@ void* Scaleform_GFx_AS3_ReadArgsMnObject_ctor(ReadArgsMnObject* apArg1, VMFile* 
     Object5* sub = (Object5*)apArg1->ArgObject;
     ValueStack* value3 = apArg1->OpStack;
     sub->m0 = value3->pCurrent->Flags;
-    sub->m8 = value3->pCurrent->Bonus;
+    sub->Bonus = value3->pCurrent->Bonus;
     Value* value4 = value3->pCurrent;
     sub->m10 = value4->m10;
-    sub->m18 = value4->m18;
+    sub->value_2 = value4->value_2;
     (*(__int64*)&value3->pCurrent) += -0x20;
     Scaleform_GFx_AS3_StackReader_CheckObject(apArg1, sub, value3);
     return apArg1;
@@ -18672,7 +18668,7 @@ struct ReadMn;
 struct VMFile
 {
 	char pad00[0x28];
-	unsigned __int64 u28;
+	unsigned __int64 VMRef;
 };
 
 struct ReadMn
@@ -18687,7 +18683,7 @@ void Scaleform_GFx_AS3_StackReader_Read(ReadMn*, void*);
 
 ReadMn* Scaleform_GFx_AS3_ReadMn_ctor(ReadMn* apThis, VMFile* file)
 {
-	unsigned __int64 u282 = file->u28;
+	unsigned __int64 u282 = file->VMRef;
 	apThis->VMRef = u282;
 	apThis->OpStack = u282 + 0x40;
 	Scaleform_GFx_AS3_Multiname_ctor_VMFile(&apThis->k10);

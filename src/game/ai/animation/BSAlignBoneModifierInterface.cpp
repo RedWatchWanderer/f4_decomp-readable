@@ -637,7 +637,7 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 struct NiRefObject
 {
     virtual void Destroy(uint32_t flags);
-    virtual void ReleaseHandle();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -658,7 +658,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSA
     {
         NiRefObject* object = (--cursor)->object;
         if (object && (_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0)
-            object->ReleaseHandle();
+            object->DeleteThis();
     }
     while (--remaining >= 0);
 }

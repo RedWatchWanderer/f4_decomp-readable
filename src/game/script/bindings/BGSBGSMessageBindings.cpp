@@ -779,13 +779,13 @@ namespace BSScript
     {
     public:
         virtual void Unk00();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual void Unk06();
-        virtual void Unk07();
+        virtual void SetLoader();
+        virtual void SetLinkedCallback();
+        virtual void Update();
+        virtual void UpdateTasklets();
+        virtual void SetOverstressed();
+        virtual void IsCompletelyFrozen();
+        virtual void RegisterObjectType();
         virtual void Unk08();
         virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer<ObjectTypeInfo>& objectType);
 
@@ -1727,7 +1727,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSMessageBindings(voi
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSMessageBindings(BSScript_NativeFunction1* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
         p1 = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));

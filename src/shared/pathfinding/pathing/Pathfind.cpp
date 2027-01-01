@@ -3634,7 +3634,7 @@ struct SegmentedPointerArray {
 int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value,
     const ArrayEqualFunctor<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> >& arFunctor)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);
     void** current = it.current;

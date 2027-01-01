@@ -3926,7 +3926,7 @@ int inflateReset_2(void* self)
 {
     if (self)
     {
-        void* target = *(void**)((char*)self + 0x28);
+        void* target = ((z_stream_s*)self)->state;
         if (target)
         {
             *(void**)((char*)target + 0x2c) = 0;

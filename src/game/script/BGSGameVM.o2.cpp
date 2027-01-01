@@ -1343,7 +1343,7 @@ struct LockSlot {
 // virtual slot is invoked when the decremented count reaches a 0x400 boundary.
 struct NiRefObject {
     virtual void notifyA() = 0;                  // vtable slot 0
-    virtual void notifyB() = 0;                  // vtable slot 1
+    virtual void DeleteThis() = 0;                  // vtable slot 1
     volatile long lockCount;                     // +8
 };
 
@@ -1360,7 +1360,7 @@ void ReleaseAllSlotLocks()
         NiRefObject* obj = cur->object;
         if (obj) {
             if ((_InterlockedDecrement(&obj->lockCount) & 0x3ff) == 0)
-                obj->notifyB();
+                obj->DeleteThis();
         }
     }
 }

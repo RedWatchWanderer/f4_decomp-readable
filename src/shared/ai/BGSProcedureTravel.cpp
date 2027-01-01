@@ -1412,9 +1412,9 @@ void BGSProcedureTravelExecState::UpdateActorSpeed(Actor*** arContext, float afR
     if (ractor == TESObjectREFR_pPlayerRefr) {
         return;
     }
-    AIProcess* pproc = *reinterpret_cast<AIProcess**>(reinterpret_cast<char*>(ractor) + 0x300);
+    AIProcess* pproc = ractor->pCurrentProcess;
     ActorPackage* pactorPack = AIProcess_GetActorPackageThatIsRunning(pproc);
-    uint32_t emovemode;
+    int emovemode;
     if (AIProcess_QCommandType(pproc)) {
         const float distance = pDestination->GetRefDistanceSqFrom(ractor);
         const float fCommandRadiusSq = fCommandRunDistance_uValue_str * fCommandRunDistance_uValue_str;

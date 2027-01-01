@@ -185,13 +185,13 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x70];
-    int m70; // +0x70
+    float m_timeSinceLastModify; // +0x70
 };
 
 
 void hkbMoveCharacterModifier_activate(Object* apArg1)
 {
-    apArg1->m70 = 0;
+    apArg1->m_timeSinceLastModify = 0;
 }
 
 // @f4 0x141ef1760  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifier.cpp:57

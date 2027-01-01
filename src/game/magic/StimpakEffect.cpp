@@ -397,7 +397,7 @@ struct StimpakEffect
 struct Result1
 {
 	char pad00[0xd8];
-	unsigned __int64 ud8;
+	unsigned __int64 pHEALTH;
 };
 
 extern void* StimpakEffect_vftable[];
@@ -410,7 +410,7 @@ StimpakEffect* StimpakEffect_ctor(StimpakEffect* apThis)
 	apThis->pVtable = StimpakEffect_vftable;
 	apThis->EssentialTeammate = 0;
 	Result1* instance = BSTSingletonImplicit_ActorValue_QInstance();
-	apThis->pWhichActorValue = instance->ud8;
+	apThis->pWhichActorValue = instance->pHEALTH;
 	return apThis;
 }
 }   // namespace ns_StimpakEffect_ctor

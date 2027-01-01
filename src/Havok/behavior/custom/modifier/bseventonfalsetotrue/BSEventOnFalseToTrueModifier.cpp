@@ -182,27 +182,27 @@ struct Object3
 struct Object4
 {
     char pad0[0x58];
-    unsigned char m58;
-    bool m59;
+    unsigned char m_bEnableEvent1;
+    bool m_bVariableToTest1;
     uint8_t pad5a[0x6u];
-    int m60;
+    int m_EventToSend1_m_id;
     uint8_t pad64[0x4];
     void* m68;
-    unsigned char m70;
-    unsigned char m71;
+    unsigned char m_bEnableEvent2;
+    unsigned char m_bVariableToTest2;
     bool pad72[0x6];
-    int32_t m78;
+    int32_t m_EventToSend2_m_id;
     bool pad7c[0x4];
     void* __restrict m80;
-    unsigned char m88;
-    unsigned char m89;
+    unsigned char m_bEnableEvent3;
+    unsigned char m_bVariableToTest3;
     uint8_t pad8a[0x6];
-    unsigned int m90;
+    int m_EventToSend3_m_id;
     uint8_t pad94[0x4];
-    void* m98;
-    bool ma0;
-    bool ma1;
-    unsigned char ma2;
+    void* m_EventToSend3_m_payload;
+    bool m_bSlot1ActivatedLastFrame;
+    bool m_bSlot2ActivatedLastFrame;
+    bool m_bSlot3ActivatedLastFrame;
 };
 
 struct StackObj20
@@ -230,38 +230,38 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
     }
     if (0 != value)
     {
-        if (((!apArg1->ma0 && apArg1->m58) && apArg1->m59 != 0) && apArg1->m60 != -1)
+        if (((!apArg1->m_bSlot1ActivatedLastFrame && apArg1->m_bEnableEvent1) && apArg1->m_bVariableToTest1 != 0) && apArg1->m_EventToSend1_m_id != -1)
         {
             void* value3 = apArg1->m68;
-            tmp.m_id = apArg1->m60;
+            tmp.m_id = apArg1->m_EventToSend1_m_id;
             tmp.m_sender = apArg1;
             tmp.m_payload = value3;
             if (0 != value2)
             {
-                auto t1 = apArg1->m60;
+                auto t1 = apArg1->m_EventToSend1_m_id;
                 int result = value2->vf4(((t1)));
                 tmp.m_id = result;
             }
             hkQueue_hkbEvent_enqueue(value, &tmp);
         }
-        if (((0 == apArg1->ma1 && apArg1->m70 != 0) && apArg1->m71 != 0) && apArg1->m78 != -1)
+        if (((0 == apArg1->m_bSlot2ActivatedLastFrame && apArg1->m_bEnableEvent2 != 0) && apArg1->m_bVariableToTest2 != 0) && apArg1->m_EventToSend2_m_id != -1)
         {
-            tmp.m_id = apArg1->m78;
+            tmp.m_id = apArg1->m_EventToSend2_m_id;
             tmp.m_sender = apArg1;
             tmp.m_payload = (((apArg1->m80)));
             if (value2 != 0)
             {
-                tmp.m_id = (value2->vf4((((&apArg1->m78)[0]))));
+                tmp.m_id = (value2->vf4((((&apArg1->m_EventToSend2_m_id)[0]))));
             }
             hkQueue_hkbEvent_enqueue(value, &tmp);
         }
-        if (((apArg1->ma2 == 0 && 0 != apArg1->m88) && apArg1->m89) && apArg1->m90 != -1)
+        if (((apArg1->m_bSlot3ActivatedLastFrame == 0 && 0 != apArg1->m_bEnableEvent3) && apArg1->m_bVariableToTest3) && apArg1->m_EventToSend3_m_id != -1)
         {
             int value12;
-            value12 = apArg1->m90;
-            tmp.m_id = (&apArg1->m90)[0];
+            value12 = apArg1->m_EventToSend3_m_id;
+            tmp.m_id = (&apArg1->m_EventToSend3_m_id)[0];
             tmp.m_sender = apArg1;
-            tmp.m_payload = (apArg1->m98);
+            tmp.m_payload = (apArg1->m_EventToSend3_m_payload);
             if (value2 != 0)
             {
                 tmp.m_id = (value2->vf4(value12));
@@ -269,9 +269,9 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
             hkQueue_hkbEvent_enqueue(value, &tmp);
         }
     }
-    apArg1->ma0 = (((apArg1->m58)) != 0 && apArg1->m59 != 0);
-    apArg1->ma1 = ((apArg1->m70) && apArg1->m71);
-    apArg1->ma2 = (!(apArg1->m88 != 0 && apArg1->m89 != 0) ? 0 : 1);
+    apArg1->m_bSlot1ActivatedLastFrame = (((apArg1->m_bEnableEvent1)) != 0 && apArg1->m_bVariableToTest1 != 0);
+    apArg1->m_bSlot2ActivatedLastFrame = ((apArg1->m_bEnableEvent2) && apArg1->m_bVariableToTest2);
+    apArg1->m_bSlot3ActivatedLastFrame = (!(apArg1->m_bEnableEvent3 != 0 && apArg1->m_bVariableToTest3 != 0) ? 0 : 1);
 }
 
 // @f4 0x141f67610  Havok/behavior/custom/modifier/bseventonfalsetotrue/BSEventOnFalseToTrueModifier.cpp:109

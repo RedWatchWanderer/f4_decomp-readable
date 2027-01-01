@@ -639,29 +639,29 @@ extern "C" void Scaleform_String_operator_add_assign(void* self, void* other);
 
 struct Cls {
     uint8_t unk00[8];
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t FileName;
+    uint64_t ParentPath;
 };
 
 extern "C" void Scaleform_GFx_URLBuilder_DefaultBuildURL(Cls* ppath, Cls* loc)
 {
-    uint64_t v = loc->unk08 & 0xFFFFFFFFFFFFFFFCULL;
+    uint64_t v = loc->FileName & 0xFFFFFFFFFFFFFFFCULL;
     if (Scaleform_GFx_URLBuilder_IsPathAbsolute(reinterpret_cast<void*>(v + 0xC))) {
-        Scaleform_String_operator_assign_SF_String(ppath, &loc->unk08);
+        Scaleform_String_operator_assign_SF_String(ppath, &loc->FileName);
         return;
     }
-    uint64_t a = loc->unk10 & 0xFFFFFFFFFFFFFFFCULL;
+    uint64_t a = loc->ParentPath & 0xFFFFFFFFFFFFFFFCULL;
     uint64_t len = *reinterpret_cast<uint64_t*>(a) & 0x7FFFFFFFFFFFFFFFULL;
     if (len > 0) {
-        Scaleform_String_operator_assign_SF_String(ppath, &loc->unk10);
-        uint64_t b = loc->unk10 & 0xFFFFFFFFFFFFFFFCULL;
+        Scaleform_String_operator_assign_SF_String(ppath, &loc->ParentPath);
+        uint64_t b = loc->ParentPath & 0xFFFFFFFFFFFFFFFCULL;
         int c = *reinterpret_cast<signed char*>(b + len + 0xB);
         if (c != 0x5C && c != 0x2F) {
             Scaleform_String_AppendString_char(ppath, "/", -1);
         }
-        Scaleform_String_operator_add_assign(ppath, &loc->unk08);
+        Scaleform_String_operator_add_assign(ppath, &loc->FileName);
     } else {
-        Scaleform_String_operator_assign_SF_String(ppath, &loc->unk08);
+        Scaleform_String_operator_assign_SF_String(ppath, &loc->FileName);
     }
 }
 }   // namespace ns_Scaleform_GFx_URLBuilder_DefaultBuildURL

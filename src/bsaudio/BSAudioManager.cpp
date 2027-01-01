@@ -1271,33 +1271,30 @@ void BSAudioManager::UnRegisterObjectOutputOverride(unsigned long long apObj)
             do
             {
                 if (node->Key == apObj)
-                    goto found;
+                {
+                    BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* next = node->pNext;
+                    BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* sentinel = OutputOverrideMap_pTerminator;
+                    if (next == sentinel)
+                    {
+                        if (previous != NULL)
+                            previous->pNext = sentinel;
+                        node->pNext = NULL;
+                    }
+                    else
+                    {
+                        node->pNext = NULL;
+                        memcpy_s(node, sizeof(BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr), next, sizeof(BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr));
+                        next->pNext = NULL;
+                    }
+                    ++OutputOverrideMap_uiFree;
+                    break;
+                }
                 previous = node;
                 node = node->pNext;
             } while (node != OutputOverrideMap_pTerminator);
-            goto unlock;
-
-        found:
-
-            BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* next = node->pNext;
-            BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* sentinel = OutputOverrideMap_pTerminator;
-            if (next == sentinel)
-            {
-                if (previous != NULL)
-                    previous->pNext = sentinel;
-                node->pNext = NULL;
-            }
-            else
-            {
-                node->pNext = NULL;
-                memcpy_s(node, sizeof(BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr), next, sizeof(BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr));
-                next->pNext = NULL;
-            }
-            ++OutputOverrideMap_uiFree;
         }
     }
 
-unlock:
     uint32_t oldCount = OutputOverrideLock.lockCount;
     uint32_t newCount = oldCount - 1;
     if (newCount == 0)
@@ -2278,31 +2275,25 @@ int BSAudioManager_IsValid(__int64 self)
         v1052 = (__int64)(v1041 + t6);
         t7 = (__int64)(v1052 << (int)3);
         v1053 = (__int64)(v1048 + t7);
-        if (v1053 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1053) + 16) != (__int64)0) {
-                LocalL:;
-                if ((int)*(int*)((char*)(v1053)) == (int)(v1018)) goto L141acc47f;
-                v1053 = (__int64)(*(__int64*)((char*)(v1053) + 16));
-                if (v1053 != (__int64)0) {
-                    if (v1053 != (__int64)*(__int64*)((char*)(v1003) + 112)) goto LocalL;
+        if (v1053 != (__int64)0 && (__int64)*(__int64*)((char*)(v1053) + 16) != (__int64)0) {
+            do {
+                if ((int)*(int*)((char*)(v1053)) == (int)(v1018)) {
+                    if (v1053 <= (__int64)0 && v1053 >= (__int64)0) break;
+                    v1072 = (__int64)(*(__int64*)((char*)(v1053) + 8));
+                    if (v1072 == (__int64)0 || (int)*(int*)((char*)(v1072) + 24) != (int)(v1018)) break;
+                    v1054 = (unsigned char)((unsigned char)1);
+                    goto LType;
                 }
-            }
+                v1053 = (__int64)(*(__int64*)((char*)(v1053) + 16));
+            } while (v1053 != (__int64)0 && v1053 != (__int64)*(__int64*)((char*)(v1003) + 112));
         }
     }
-    LCopy:;
     v1054 = (unsigned char)((unsigned char)0);
     LType:;
     v1055 = (__int64)((__int64)StateMapRWLock);
     BSReadWriteLock_UnlockRead((__int64)(v1055));
     v1069 = (unsigned int)(v1054);
     return (int)((int)(v1069));
-    L141acc47f:;
-    if (v1053 <= (__int64)0 && v1053 >= (__int64)0) goto LCopy;
-    v1072 = (__int64)(*(__int64*)((char*)(v1053) + 8));
-    if (v1072 == (__int64)0) goto LCopy;
-    if ((int)*(int*)((char*)(v1072) + 24) != (int)(v1018)) goto LCopy;
-    v1054 = (unsigned char)((unsigned char)1);
-    goto LType;
 }
 }   // namespace ns_BSAudioManager_IsValid
 
@@ -4880,20 +4871,18 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
                 v1094 = (__int64)(v1108 + t22);
                 t23 = (__int64)(v1094 << (int)3);
                 v1109 = (__int64)(v1103 + t23);
-                if (v1109 != (__int64)0) {
-                    if ((__int64)*(__int64*)((char*)(v1109) + 16) != v1104) {
-                        LocalL:;
+                if (v1109 != (__int64)0 && (__int64)*(__int64*)((char*)(v1109) + 16) != v1104) {
+                    for (;;) {
                         if ((int)*(int*)((char*)(v1109)) != (int)(rz_v2)) {
                             v1109 = (__int64)(*(__int64*)((char*)(v1109) + 16));
-                            if (v1109 == (__int64)0) goto LCopy;
-                            if (v1109 != (__int64)*(__int64*)((char*)(v1086) + 64)) goto LocalL;
-                            goto LCopy;
+                            if (v1109 != (__int64)0 && v1109 != (__int64)*(__int64*)((char*)(v1086) + 64)) continue;
+                        } else {
+                            v1104 = (__int64)(v1109);
                         }
-                        v1104 = (__int64)(v1109);
+                        break;
                     }
                 }
             }
-            LCopy:;
             if (GetAtEntry(v1104, v1111)) {
                 v1112 = (unsigned int)(*(int*)((char*)(v1111) + 152));
                 v1113 = (unsigned int)(v1112 >> (unsigned char)5);
@@ -5001,33 +4990,31 @@ unsigned int lambda_67678690c4638bbbbd354b2ca16faa40::operator()(unsigned int au
 
     BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* prev = nullptr;
     do {
-        if (entry->Key == auiID)
-            goto found;
+        if (entry->Key == auiID) {
+            MultisoundArray* component = entry->Value;
+            BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* next = entry->pNext;
+            if (next == table.pTerminator) {
+                if (prev)
+                    prev->pNext = table.pTerminator;
+                entry->pNext = nullptr;
+            } else {
+                entry->pNext = nullptr;
+                memcpy_s(entry, sizeof(BSTScatterTableEntry_unsigned_int_BSMultisound_ptr), next, sizeof(BSTScatterTableEntry_unsigned_int_BSMultisound_ptr));
+                next->pNext = nullptr;
+            }
+
+            ++table.uiFree;
+            if (component) {
+                component->~MultisoundArray();
+                if (MemoryManager_Instance_uiinitFence != 2u)
+                    MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+                MemoryManager_Instance_cbuffer.Deallocate(component, false);
+            }
+            return 1;
+        }
         prev = entry;
         entry = entry->pNext;
     } while (entry != table.pTerminator);
-    return 1;
-
-found:
-    MultisoundArray* component = entry->Value;
-    BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* next = entry->pNext;
-    if (next == table.pTerminator) {
-        if (prev)
-            prev->pNext = table.pTerminator;
-        entry->pNext = nullptr;
-    } else {
-        entry->pNext = nullptr;
-        memcpy_s(entry, sizeof(BSTScatterTableEntry_unsigned_int_BSMultisound_ptr), next, sizeof(BSTScatterTableEntry_unsigned_int_BSMultisound_ptr));
-        next->pNext = nullptr;
-    }
-
-    ++table.uiFree;
-    if (component) {
-        component->~MultisoundArray();
-        if (MemoryManager_Instance_uiinitFence != 2u)
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(component, false);
-    }
     return 1;
 }
 }   // namespace ns_BSAudioManager_lambda_67678690_operator_call
@@ -5618,14 +5605,14 @@ uint32_t BSAudioManager_lambda_5c0da078_operator_call(IdSearchContext* __restric
             found = index;
     }
 
-    if (found == UINT32_MAX)
-        { ret_p2 = 1; goto exit_p2; }
-
-    BSTSmallArray_unsigned_int_2** slot = context->pfamily;
-    found = 0;
-    *slot = apFamily;
-    ret_p2 = found;
-    exit_p2:
+    if (found == UINT32_MAX) {
+        ret_p2 = 1;
+    } else {
+        BSTSmallArray_unsigned_int_2** slot = context->pfamily;
+        found = 0;
+        *slot = apFamily;
+        ret_p2 = found;
+    }
     return ret_p2;
 }
 }   // namespace ns_BSAudioManager_lambda_5c0da078_operator_call
@@ -7936,29 +7923,27 @@ int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 aFunctor)
     count = *(int*)(obj + 0x38);
     cursor = *(__int64*)(obj + 0x30);
     value = ptr + 128;
-    if (count != 0) {
-        do {
-            value2 = *(int*)cursor;
-            ptr2 = *(__int64*)aFunctor;
-            value3 = (__int64)&value4;
-            value5 = value2;
-            --count;
-            ptr3 = ptr2 + 288;
-            BSCRC32_GenerateCRC_2(value3, value5, 0);
-            ptr4 = *(__int64*)(ptr3 + 0x20);
-            if (ptr4 != 0) {
-                value6 = ((unsigned int)*(int*)(ptr3 + 4) - 1) & (__int64)(unsigned int)(int)value4;
-                value7 = value6 + (value6 << 1);
-                ptr5 = ptr4 + (value7 << 3);
-                if (*(__int64*)(ptr4 + value7 * 8 + 16) != 0) {
-                    ptr6 = 0;
-                    again:
-                    if (*(int*)ptr5 != (int)value2) {
-                        ptr6 = ptr5;
-                        ptr5 = *(__int64*)(ptr5 + 0x10);
-                        if (ptr5 != *(__int64*)(ptr3 + 0x10)) goto again;
-                        goto done;
-                    }
+    while (count != 0) {
+        value2 = *(int*)cursor;
+        ptr2 = *(__int64*)aFunctor;
+        value3 = (__int64)&value4;
+        value5 = value2;
+        --count;
+        ptr3 = ptr2 + 288;
+        BSCRC32_GenerateCRC_2(value3, value5, 0);
+        ptr4 = *(__int64*)(ptr3 + 0x20);
+        if (ptr4 != 0) {
+            value6 = ((unsigned int)*(int*)(ptr3 + 4) - 1) & (__int64)(unsigned int)(int)value4;
+            value7 = value6 + (value6 << 1);
+            ptr5 = ptr4 + (value7 << 3);
+            if (*(__int64*)(ptr4 + value7 * 8 + 16) != 0) {
+                ptr6 = 0;
+                again:
+                if (*(int*)ptr5 != (int)value2) {
+                    ptr6 = ptr5;
+                    ptr5 = *(__int64*)(ptr5 + 0x10);
+                    if (ptr5 != *(__int64*)(ptr3 + 0x10)) goto again;
+                } else {
                     ptr7 = *(__int64*)(ptr5 + 0x10);
                     value8 = *(__int64*)(ptr3 + 0x10);
                     value9 = *(__int64*)(ptr5 + 8);
@@ -7982,16 +7967,15 @@ int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 aFunctor)
                     }
                 }
             }
-            done:
-            cursor += 4;
-            if ((unsigned __int64)cursor >= (unsigned __int64)value) {
-                ptr = *(__int64*)(ptr + 0x80);
-                if (ptr != 0) {
-                    cursor = ptr;
-                    value = ptr + 128;
-                }
+        }
+        cursor += 4;
+        if ((unsigned __int64)cursor >= (unsigned __int64)value) {
+            ptr = *(__int64*)(ptr + 0x80);
+            if (ptr != 0) {
+                cursor = ptr;
+                value = ptr + 128;
             }
-        } while (count != 0);
+        }
     }
     return BSContainer::Continue;
 }
@@ -9295,20 +9279,19 @@ bool BSTScatterTableKernel_GetAt_BSAudioManager(BSTScatterTableKernel* table, co
     const BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
     if (entry != nullptr && entry->pNext != nullptr)
     {
-    checkEntry:
-      if (entry->Key == *aKey)
-        goto foundEntry;
-      entry = entry->pNext;
-      if (entry == nullptr)
-        goto done;
-      if (entry != table->pTerminator)
-        goto checkEntry;
-      goto done;
-    foundEntry:
-      found = entry;
+        do
+        {
+            if (entry->Key == *aKey)
+            {
+                found = entry;
+                break;
+            }
+            entry = entry->pNext;
+            if (entry == nullptr)
+              break;
+        } while (entry != table->pTerminator);
     }
   }
-done:
 
   const bool result = found != nullptr;
   if (result)
@@ -10341,25 +10324,21 @@ extern "C" void BSTScatterTableBase_KillTable_CategoryChangeCrossfade(Cls* self,
 {
     Entry* pentry = static_cast<Entry*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->unk10 != nullptr) {
-                    aFunctor(pentry, &pentry->unk08);
-                    void* ref = pentry->unk08;
-                    pentry->unk10 = nullptr;
-                    if (ref != nullptr) {
-                        if (_InterlockedDecrement(&static_cast<RefCounted*>(ref)->refCount) == 0) {
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->unk10 != nullptr) {
+                aFunctor(pentry, &pentry->unk08);
+                void* ref = pentry->unk08;
+                pentry->unk10 = nullptr;
+                if (ref != nullptr) {
+                    if (_InterlockedDecrement(&static_cast<RefCounted*>(ref)->refCount) == 0) {
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, false);
                     }
                 }
-                pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+            }
+            pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             void* block = self->pTable;
@@ -10409,25 +10388,21 @@ extern "C" void BSTScatterTableBase_KillTable_VolumeFadeDesc(Cls* self, void (*a
 {
     Entry* pentry = static_cast<Entry*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->unk10 != nullptr) {
-                    aFunctor(pentry, &pentry->unk08);
-                    void* ref = pentry->unk08;
-                    pentry->unk10 = nullptr;
-                    if (ref != nullptr) {
-                        if (_InterlockedDecrement(&static_cast<RefCounted*>(ref)->refCount) == 0) {
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->unk10 != nullptr) {
+                aFunctor(pentry, &pentry->unk08);
+                void* ref = pentry->unk08;
+                pentry->unk10 = nullptr;
+                if (ref != nullptr) {
+                    if (_InterlockedDecrement(&static_cast<RefCounted*>(ref)->refCount) == 0) {
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, false);
                     }
                 }
-                pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+            }
+            pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             void* block = self->pTable;
@@ -10574,23 +10549,19 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_BSISoundCategory(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     Entry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    SharedBlock* shared = pentry->Value;
-                    pentry->pNext = 0;
-                    if (shared) {
-                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
-                            BSTScatterTableBase_KillTable_BSISoundCategoryUtils(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
-                            HeapFree(shared);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                SharedBlock* shared = pentry->Value;
+                pentry->pNext = 0;
+                if (shared) {
+                    if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
+                        BSTScatterTableBase_KillTable_BSISoundCategoryUtils(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
+                        HeapFree(shared);
                     }
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -10769,17 +10740,13 @@ void BSTScatterTableBase_KillTable_BSAudio(BSTScatterTableBase* table, SlotCallb
 {
     BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                uisize--;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, pentry->field_8);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                pentry++;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, pentry->field_8);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            pentry++;
         }
         if (abFreeMemory) {
             table->uiSize = 0;
@@ -13932,8 +13899,7 @@ void BSTScatterTableBase_dtor_BSGameSound(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSGameSound(entry, &entry->owner);
                 entry->data = 0;
@@ -13985,8 +13951,7 @@ void BSTScatterTableBase_dtor_BSMultisound(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSMultisound(entry, &entry->owner);
                 entry->data = 0;
@@ -14038,8 +14003,7 @@ void BSTScatterTableBase_dtor_BSSoundInfo(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSSoundInfo(entry, &entry->owner);
                 entry->data = 0;
@@ -14291,8 +14255,7 @@ void BSTScatterTableBase_dtor_NiAVObject_BSISoundOutputModel(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSISoundOutputModel(entry, &entry->owner);
                 entry->data = 0;
@@ -14396,17 +14359,13 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_dtor_BSAudio() {
     Entry* cur = pTable;
     if (cur != nullptr) {
-        uint32_t n = uiSize;
-        if (n != 0) {
-            do {
-                --n;
-                if (cur->ptr10 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_BSAudio(cur, &cur->unk08);
-                    cur->ptr10 = nullptr;
-                    cur->key.~BSFixedString();
-                }
-                ++cur;
-            } while (n != 0);
+        for (uint32_t n = uiSize; n-- != 0;) {
+            if (cur->ptr10 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_BSAudio(cur, &cur->unk08);
+                cur->ptr10 = nullptr;
+                cur->key.~BSFixedString();
+            }
+            ++cur;
         }
         uiSize = 0;
         uiFree = 0;

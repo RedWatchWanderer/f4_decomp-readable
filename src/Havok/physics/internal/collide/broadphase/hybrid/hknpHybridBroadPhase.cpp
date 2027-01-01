@@ -483,7 +483,7 @@ void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridB
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
@@ -511,7 +511,7 @@ void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridB
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
@@ -623,7 +623,7 @@ void hkArrayBase_hkRadixSort_SortData32_clearAndDeallocate(ValueBuffer* buffer, 
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
@@ -775,7 +775,7 @@ struct RecordArray;
 
 struct OptimizeStruct
 {
-    __m128 unk00;
+    __m128 m_centerSpace;
     __m128 unk10;
 };
 
@@ -796,7 +796,7 @@ void hkArrayBase_OptimizeStruct_pushBack(hkArrayBase_OptimizeStruct* array, void
     OptimizeStruct* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = t->unk00;
+        slot->m_centerSpace = t->m_centerSpace;
         slot->unk10 = t->unk10;
     }
 
@@ -2466,7 +2466,7 @@ namespace ns_hkArray_OptimizeStruct_hkContainerTempAllocator_pushBack {
 
 struct OptimizeStruct
 {
-    __m128 unk00;
+    __m128 m_centerSpace;
     __m128 unk10;
 };
 
@@ -2488,7 +2488,7 @@ void hkArray_OptimizeStruct_hkContainerTempAllocator_pushBack(hkArray_OptimizeSt
     OptimizeStruct* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = e->unk00;
+        slot->m_centerSpace = e->m_centerSpace;
         slot->unk10 = e->unk10;
     }
 

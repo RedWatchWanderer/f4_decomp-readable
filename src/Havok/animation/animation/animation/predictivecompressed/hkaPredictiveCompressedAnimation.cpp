@@ -127,8 +127,8 @@ struct hkaPredictiveCompressedAnimation;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* m_data; // +0x0
+    unsigned int m_size; // +0x8
     uint8_t padc[0x4];
     void* m10; // +0x10
     int m18; // +0x18
@@ -158,8 +158,8 @@ void hkaPredictiveCompressedAnimation_getDataChunks(hkaPredictiveCompressedAnima
 {
     int tmp;
     int tmp2;
-    apArg4->m0 = apArg1;
-    apArg4->m8 = 0xc0;
+    apArg4->m_data = apArg1;
+    apArg4->m_size = 0xc0;
     hkaPredictiveCompressedAnimation_getCompressedDataOffset(apArg1, frame, &tmp2, &tmp);
     apArg4->m10 = ((uint8_t*)apArg1->m_compressedData_m_data + ((unsigned __int64)(unsigned int)tmp2));
     apArg4->m18 = tmp - tmp2;

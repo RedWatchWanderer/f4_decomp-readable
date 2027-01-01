@@ -178,7 +178,7 @@ bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, T
     int value;
     Object4* value2;
     void* value3;
-    int i = 0;
+    unsigned int i = 0;
     Object3* cur2;
     value = HolotapesDataA_iSize;
     if (value != 0)
@@ -190,16 +190,14 @@ bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, T
         {
             if (cur2->m0 == value3)
             {
-                goto L_37;
+                BSFixedString_operator_assign(val, (uint8_t*)&value2->strValue + (((unsigned __int64)i) << 4));
+                return true;
             }
             i = i + 1;
             cur2 = (Object3*)((uint8_t*)cur2 + 0x10);
         } while (((unsigned int)(i)) < (unsigned int)value);
     }
     return false;
-    L_37: ;
-    BSFixedString_operator_assign(val, (uint8_t*)&value2->strValue + (((unsigned __int64)(unsigned int)i) << 4));
-    return true;
 }
 }   // namespace ns_HolotapeDataManager_QueryHolotapeData
 

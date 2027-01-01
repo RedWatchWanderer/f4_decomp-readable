@@ -119,6 +119,12 @@ public:
     virtual size_t DoRead(void* buffer, size_t size) throw();
 
     uint64_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -260,7 +266,7 @@ void NiIntegerExtraData::NiIntegerExtraData_LoadBinary(NiStream& kStream) throw(
 {
     NiExtraData::LoadBinary(kStream);
     NiBinaryStream* reader = kStream.m_pkIstr;
-    reader->m_uiAbsoluteCurrentPos += reader->DoRead(&m_iValue, 4);
+    reader->Read(&m_iValue, 4);
 }
 }   // namespace ns_NiIntegerExtraData_LoadBinary
 

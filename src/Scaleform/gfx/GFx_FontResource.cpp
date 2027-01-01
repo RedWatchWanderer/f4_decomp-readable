@@ -5768,7 +5768,7 @@ struct FontDataCompactedSwf
     uint8_t pad39[0x27];
     unsigned char m60; // +0x60
     uint8_t pad61[0x27];
-    void* m88; // +0x88
+    char* CompactedFontValue_Name_Data; // +0x88
 };
 
 struct MemoryHeap
@@ -5800,9 +5800,9 @@ void Scaleform_GFx_FontDataCompactedSwf_dtor(FontDataCompactedSwf* apArg1)
 {
     unsigned char* compacted = &apArg1->m60;
     apArg1->m0 = Scaleform_GFx_FontDataCompactedSwf_vftable;
-    if ((&apArg1->m88)[0] != 0)
+    if ((&apArg1->CompactedFontValue_Name_Data)[0] != 0)
     {
-        Scaleform_Memory_pGlobalHeap->Free(apArg1->m88);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1->CompactedFontValue_Name_Data);
     }
     Scaleform_RefCountNTSImplCore_dtor(compacted);
     Scaleform_ArrayPagedBase_ClearAndRelease_uchar(&apArg1->m38);
@@ -5929,7 +5929,7 @@ struct Arg1
 	char pad04[0x4];
 	unsigned int Second_HType;
 	char pad0c[0x4];
-	unsigned __int64 u10;
+	unsigned __int64 Second_pResource;
 };
 
 struct Scaleform_HashNode
@@ -5949,7 +5949,7 @@ Scaleform_HashNode* Scaleform_HashNode_operator_assign_GFx_FontResource(Scalefor
 	apThis->First = apArg1->First;
 	if (!apArg1->Second_HType)
 	{
-	unsigned __int64 u102 = apArg1->u10;
+	unsigned __int64 u102 = apArg1->Second_pResource;
 	if (u102)
 	{
 	Scaleform_GFx_Resource_AddRef(u102);
@@ -5964,7 +5964,7 @@ Scaleform_HashNode* Scaleform_HashNode_operator_assign_GFx_FontResource(Scalefor
 	}
 	}
 	apThis->Second_HType = apArg1->Second_HType;
-	apThis->u10 = apArg1->u10;
+	apThis->u10 = apArg1->Second_pResource;
 	return apThis;
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_GFx_FontResource
@@ -7041,7 +7041,7 @@ uint64_t Scaleform_GFx_Resource_AddRef(uint64_t);
 struct ResourceHandle {
     uint32_t HType;
     uint8_t unknown4[4];
-    uint64_t field8;
+    uint64_t pResource;
 };
 
 void Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle(uint64_t self, uint64_t textureId, const ResourceHandle* rh)
@@ -7060,7 +7060,7 @@ void Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle(uint64_t self, uin
     pres.value2 = static_cast<uint64_t>(0);
     const uint32_t value351 = rh->HType;
     if (!(value351 != 0)) {
-        const uint64_t value401 = rh->field8;
+        const uint64_t value401 = rh->pResource;
         if (!(value401 == 0)) {
             Scaleform_GFx_Resource_AddRef(value401);
             const uint32_t value12 = pres.value1;
@@ -7074,7 +7074,7 @@ void Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle(uint64_t self, uin
     }
     const uint32_t value761 = rh->HType;
     pres.value1 = value761;
-    const uint64_t value911 = rh->field8;
+    const uint64_t value911 = rh->pResource;
     pres.value2 = value911;
     localState2.value1 = textureId;
     localState2.value2 = reinterpret_cast<uintptr_t>(&pres);
@@ -9262,18 +9262,15 @@ struct FontData : Font {
 // src: PC_PDB_2019 0x14230af70
 float FontData::GetGlyphHeight(unsigned int glyphIndex) const
 {
-    if ((glyphIndex & 0xffff) == 0xffff)
-        goto fallback;
-    if (AdvanceTable_Data_Size == 0)
-        goto fallback;
+    if ((glyphIndex & 0xffff) == 0xffff || AdvanceTable_Data_Size == 0) {
+        return GetGlyphHeightFallback(glyphIndex);
+    }
     {
         size_t index = glyphIndex;
         if (index < AdvanceTable_Data_Size)
             return (float)AdvanceTable_Data_Data[index].Height / 20.0f;
     }
     return 0.0f;
-fallback:
-    return GetGlyphHeightFallback(glyphIndex);
 }
 
 } }

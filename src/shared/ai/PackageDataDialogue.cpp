@@ -178,7 +178,7 @@ Object* RTDynamicCast(void*, int, void*, void*, int);
 
 void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
 {
-    Object* pcopy = (Object*)(RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESDialoguePackageData_RTTI_Type_Descriptor, 0));
+    TESDialoguePackageData* pcopy = (TESDialoguePackageData*)(RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESDialoguePackageData_RTTI_Type_Descriptor, 0));
     void* value10 = 0;
     if (pcopy != 0)
     {

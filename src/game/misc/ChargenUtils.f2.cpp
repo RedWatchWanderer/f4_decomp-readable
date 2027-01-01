@@ -931,10 +931,7 @@ void BGSChargenUtils::SetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEntr
                 }
             }
 
-            if (afIntensity <= zero)
-                goto applyTint;
-
-            if (BGSCharacterTint_GetEntryType(ptemplate->eSlot) == BGSCharacterTint::Type_Palette)
+            if (!(afIntensity <= zero) && BGSCharacterTint_GetEntryType(ptemplate->eSlot) == BGSCharacterTint::Type_Palette)
             {
                 uint32_t colorIndex = BGSChargenUtils_GetFaceExtraColorIndex(this, aGroupIndex, aEntryIndex);
                 float defaultIntensity;
@@ -955,8 +952,6 @@ void BGSChargenUtils::SetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEntr
                 if (defaultIntensity > zero)
                     afIntensity = defaultIntensity;
             }
-
-        applyTint:
             TESNPC_SetTintingData(pTargetNPC, ptemplate->usUniqueID, afIntensity, uicolor);
             if (Actor_GetNPC(pPlayer) == pTargetNPC)
                 PlayerCharacter_SetTintingData(pPlayer, ptemplate->usUniqueID, afIntensity, uicolor);

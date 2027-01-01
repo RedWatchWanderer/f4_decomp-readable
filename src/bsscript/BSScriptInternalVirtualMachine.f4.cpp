@@ -20194,7 +20194,7 @@ struct WriteObjectTableEntryFunctor {
 };
 int WriteObjectTableEntryFunctor::BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(const AttachedScript& attached) {
     BSFixedString typeName;
-    bool ucloadedFromDisk = false;
+    unsigned char ucloadedFromDisk = 0;
     uint64_t uiscriptHandle = 0;
     if (attached.Object()) {
         uiscriptHandle = kSaveLoadInterface->ops->GetID(kSaveLoadInterface, attached.Object());

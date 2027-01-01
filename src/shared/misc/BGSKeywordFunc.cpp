@@ -399,17 +399,13 @@ void BSTScatterTableBase_KillTable_BGSKeywordFunc(BSTScatterTableBase* container
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -1544,7 +1540,7 @@ void BSTScatterTableKernel_InitializeTable_BGSKeywordFunc(ArrayObject* obj, void
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;

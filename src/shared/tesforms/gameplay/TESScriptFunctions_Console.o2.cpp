@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/loaded_cells.h"
 #include <stdint.h>
 #include <string.h>
 #include "TESObjectREFR.h"
@@ -2850,7 +2851,7 @@ struct TESQuest
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void unk190();
-    virtual void unk198();
+    virtual void IsReference();
     virtual void GetRefCount();
     virtual void GetTextForParsedSubTag();
     virtual void Copy();
@@ -2935,7 +2936,7 @@ struct IVirtualMachine
     virtual void RemoveAllEventRelays();
     virtual void SendEvent();
     virtual void DispatchStaticCall();
-    virtual void unk168();
+    virtual void DispatchMethodCall();
     virtual void unk170();
     virtual void DispatchUnboundMethodCall();
     virtual void IsWaitingOnLatent();
@@ -3133,7 +3134,7 @@ struct IVirtualMachine
     virtual void unk150();
     virtual void unk158();
     virtual void unk160();
-    virtual void unk168();
+    virtual void DispatchMethodCall();
     virtual void unk170();
     virtual void unk178();
     virtual void unk180();
@@ -3372,18 +3373,18 @@ bool CalculateFormFromString(const char* const apString, Script const* const apS
             if (arpOutForm) {
                 retVal = true;
             } else {
-                char* end = 0;
-                unsigned int formID = strtoul(apString, &end, 16);
+                char* pendPos = 0;
+                unsigned int formID = strtoul(apString, &pendPos, 16);
                 arpOutForm = TESForm::GetFormByNumericID(formID);
                 if (arpOutForm) {
                     retVal = true;
                 } else {
                     float oldScriptValue = 0.0f;
                     if (apScript && apScriptLocals) {
-                        unsigned int pendPos = 0;
-                        if (apScript->FindVariable(apString, &pendPos) &&
-                            apScriptLocals->IsReferenceVariable(pendPos) == 1) {
-                            oldScriptValue = apScriptLocals->GetVariable(pendPos, apScript);
+                        unsigned int variableID = 0;
+                        if (apScript->FindVariable(apString, &variableID) &&
+                            apScriptLocals->IsReferenceVariable(variableID) == 1) {
+                            oldScriptValue = apScriptLocals->GetVariable(variableID, apScript);
                             Script_GetNumericIDFromFloat(&formID, &oldScriptValue);
                             arpOutForm = TESForm::GetFormByNumericID(formID);
                             retVal = (arpOutForm != 0);
@@ -4032,11 +4033,18 @@ struct NiAVObject : NiObjectNET {
 void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
                    NiRefObject* apMap, NiRefObject* apNormals, float afScale)
 {
-    if (!apObj->IsTriShape())
-        goto fallback;
+    if (!apObj->IsTriShape() || (apSubObjectName && !operator_eq_BSFixedString_char(apObj->name, apSubObjectName)))
+    {
+        SubObjectList* list;
+        list = apObj->IsNode();
+        if (!list)
+            return;
 
-    if (apSubObjectName && !operator_eq_BSFixedString_char(apObj->name, apSubObjectName))
-        goto fallback;
+        list = apObj->IsNode();
+        for (uint32_t index = 0; index < list->count; ++index)
+            SetEnv((NiAVObject *)(list->entries[index]), apSubObjectName, apMap, apNormals, afScale);
+        return;
+    }
 
     TESForm* form;
     form = apObj->IsTriShape();
@@ -4112,16 +4120,6 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
     }
 
     return;
-
-fallback:
-    SubObjectList* list;
-    list = apObj->IsNode();
-    if (!list)
-        return;
-
-    list = apObj->IsNode();
-    for (uint32_t index = 0; index < list->count; ++index)
-        SetEnv((NiAVObject *)(list->entries[index]), apSubObjectName, apMap, apNormals, afScale);
 }
 }   // namespace ns_SetEnv
 
@@ -12912,222 +12910,24 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
 
 // @f4 0x14053ff20  shared/fileio/TES.h:728
 namespace ns_TES_ForEachLoadedReference_lambda_0b13e2fc {
-struct GridDistantArray;
-struct NiDirectionalLight;
-class lambda_0b13e2fc870e20977d913b718b1b5503;
-typedef lambda_0b13e2fc870e20977d913b718b1b5503 LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-using BSContainer::ForEachResult;
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(const ForEachReferenceFunc<LoadedRefFunc>& func);
-};
-
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult TESObjectCELL_ForEachReference_lambda_0b13e2fc(const lambda_0b13e2fc870e20977d913b718b1b5503& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-
-    TESObjectCELL* GetSkyCell() const;
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes;
-
 // src: PC_PDB_2019 0x14053ff20
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
-{
-    ForEachResult result;
-    TESObjectCELL* interior = tes->pInteriorCell;
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(func);
-    }
-    if (result == BSContainer::Continue) {
-        TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
-            result = sky->TESObjectCELL_ForEachReference_lambda_0b13e2fc(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->TESObjectCELL_ForEachReference_lambda_0b13e2fc(arFunc);
-done:
-    return result;
-}
+class lambda_0b13e2fc870e20977d913b718b1b5503;
 }   // namespace ns_TES_ForEachLoadedReference_lambda_0b13e2fc
+template BSContainer::ForEachResult loaded_cells::TES::ForEachLoadedReference(const ns_TES_ForEachLoadedReference_lambda_0b13e2fc::lambda_0b13e2fc870e20977d913b718b1b5503& arFunc, loaded_cells::TESObjectCELL* apStartCell) const;
 
 // @f4 0x14053ffb0  shared/fileio/TES.h:728
 namespace ns_TES_ForEachLoadedReference_lambda_573b1479 {
-struct GridDistantArray;
-struct NiDirectionalLight;
-class lambda_573b147980e6b4fe02499c59704fb00a;
-typedef lambda_573b147980e6b4fe02499c59704fb00a LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-using BSContainer::ForEachResult;
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(const ForEachReferenceFunc<LoadedRefFunc>& func);
-};
-
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult TESObjectCELL_ForEachReference_lambda_573b1479(const lambda_573b147980e6b4fe02499c59704fb00a& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-
-    TESObjectCELL* GetSkyCell() const;
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes;
-
 // src: PC_PDB_2019 0x14053ffb0
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
-{
-    ForEachResult result;
-    TESObjectCELL* interior = tes->pInteriorCell;
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(func);
-    }
-    if (result == BSContainer::Continue) {
-        TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
-            result = sky->TESObjectCELL_ForEachReference_lambda_573b1479(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->TESObjectCELL_ForEachReference_lambda_573b1479(arFunc);
-done:
-    return result;
-}
+class lambda_573b147980e6b4fe02499c59704fb00a;
 }   // namespace ns_TES_ForEachLoadedReference_lambda_573b1479
+template BSContainer::ForEachResult loaded_cells::TES::ForEachLoadedReference(const ns_TES_ForEachLoadedReference_lambda_573b1479::lambda_573b147980e6b4fe02499c59704fb00a& arFunc, loaded_cells::TESObjectCELL* apStartCell) const;
 
 // @f4 0x140540040  shared/fileio/TES.h:728
 namespace ns_TES_ForEachLoadedReference_lambda_a5f6bec2 {
-struct GridDistantArray;
-struct NiDirectionalLight;
-class lambda_a5f6bec27ce70096ed4d6e4ff5d588cb;
-typedef lambda_a5f6bec27ce70096ed4d6e4ff5d588cb LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-using BSContainer::ForEachResult;
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult ForEachAttachedCell(const ForEachReferenceFunc<LoadedRefFunc>& func);
-};
-
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult ForEachReference(const lambda_a5f6bec27ce70096ed4d6e4ff5d588cb& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-
-    TESObjectCELL* GetSkyCell() const;
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes;
-
 // src: PC_PDB_2019 0x140540040
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
-{
-    ForEachResult result;
-    TESObjectCELL* interior = tes->pInteriorCell;
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        result = pGridCellA->ForEachAttachedCell(func);
-    }
-    if (result == BSContainer::Continue) {
-        TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
-            result = sky->ForEachReference(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->ForEachReference(arFunc);
-done:
-    return result;
-}
+class lambda_a5f6bec27ce70096ed4d6e4ff5d588cb;
 }   // namespace ns_TES_ForEachLoadedReference_lambda_a5f6bec2
+template BSContainer::ForEachResult loaded_cells::TES::ForEachLoadedReference(const ns_TES_ForEachLoadedReference_lambda_a5f6bec2::lambda_a5f6bec27ce70096ed4d6e4ff5d588cb& arFunc, loaded_cells::TESObjectCELL* apStartCell) const;
 
 // @f4 0x1405400d0  shared/tesforms/character/TESQuest.h:1129
 namespace ns_TESQuest_ForEachObjective_lambda_6a8ffa4d {

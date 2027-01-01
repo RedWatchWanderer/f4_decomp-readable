@@ -2822,7 +2822,7 @@ struct Object2;
 struct hkDataObjectNative
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_object_m_variant_m_class; // +0x18
 };
 
 struct Object2
@@ -2834,7 +2834,7 @@ Object2* hkClass_getMember(void*);
 
 void* hkDataObjectNative_getMemberName(hkDataObjectNative* apArg1)
 {
-    return hkClass_getMember(apArg1->m18)->m0;
+    return hkClass_getMember(apArg1->m_object_m_variant_m_class)->m0;
 }
 }   // namespace ns_hkDataObjectNative_getMemberName
 
@@ -2844,7 +2844,7 @@ struct SourceObject {
     void* unk00;
     void* unk08;
     void* unk10;
-    void* field18;
+    void* m_object_m_variant_m_class;
 };
 
 struct hkDataObject_Value {
@@ -2856,7 +2856,7 @@ void* hkClass_getMember(void* arg, uint32_t flags);
 
 hkDataObject_Value* hkDataObjectNative_getMemberValue(SourceObject* self, hkDataObject_Value* result, uint32_t it)
 {
-    void* value = hkClass_getMember(self->field18, it);
+    void* value = hkClass_getMember(self->m_object_m_variant_m_class, it);
     result->m_impl = self;
     result->m_handle = value;
     return result;
@@ -3569,7 +3569,7 @@ void hkDataArrayNative_setAll_short(hkDataArrayNative* context, const uint16_t* 
     {
         uint16_t* base = context->setSize(n);
         uint16_t* scaled = hkClassMember_getClassMemberTypeProperties(hkClassMember::TYPE_INT16);
-        hkString_memCpy(*(void* *)&((fields::hkDataArrayNative *)context)->m_address, v, (int32_t)*(int16_t*)((char*)scaled + 0x10) * (int32_t)n);
+        hkString_memCpy(*(void* *)&((fields::hkDataArrayNative *)context)->m_address, v, (int32_t)((hkClassMember::TypeProperties*)scaled)->m_size * (int32_t)n);
     }
 }
 }   // namespace ns_hkDataArrayNative_setAll_short

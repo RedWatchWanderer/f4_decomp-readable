@@ -121,18 +121,18 @@ void BGSPackageDataList_Remove(PackageDataList* list, PackageData* apData)
         do
         {
             if (entries[i] == apData)
-                goto removeEntry;
+            {
+                for (uint32_t j = i + 1; j < list->uiDataSize; ++j)
+                {
+                    list->pDataA[j - 1] = list->pDataA[j];
+                    list->pUIDsA[j - 1] = list->pUIDsA[j];
+                }
+                delete apData;
+                --list->uiDataSize;
+                return;
+            }
         } while (++i < count);
         return;
-
-    removeEntry:
-        for (uint32_t j = i + 1; j < list->uiDataSize; ++j)
-        {
-            list->pDataA[j - 1] = list->pDataA[j];
-            list->pUIDsA[j - 1] = list->pUIDsA[j];
-        }
-        delete apData;
-        --list->uiDataSize;
     }
 }
 
@@ -1394,8 +1394,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_IPackageData(EntryCallba
     if (pTable)
     {
         Entry* pentry = pTable;
-        uint32_t uisize = uiSize;
-        while (uisize--)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {

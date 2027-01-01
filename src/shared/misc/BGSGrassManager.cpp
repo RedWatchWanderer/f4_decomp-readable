@@ -2312,8 +2312,7 @@ void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(Collecti
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_NiObject_BSTScatterTableHeapAllocator_256(entry, &entry->owner);
                 entry->data = 0;
@@ -2365,8 +2364,7 @@ void BSTScatterTableBase_dtor_NiObject_bool_256(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_NiObject_bool_256(entry, &entry->owner);
                 entry->data = 0;
@@ -2418,8 +2416,7 @@ void BSTScatterTableBase_dtor_GrassType(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_GrassType(entry, &entry->owner);
                 entry->data = 0;
@@ -3559,7 +3556,7 @@ struct SpinRWLock {
 // Acquires a shared reader lock with spin-and-sleep backoff while an exclusive writer holds bit 31.
 // src: reasoned name
 void SpinRWLock::LockRead(uint32_t& arSleeper) {
-    int32_t oldCount = lock.v & 0x7FFFFFFF;
+    unsigned int oldCount = lock.v & 0x7FFFFFFF;
     VolInt expected(oldCount);
     VolInt desired(oldCount + 1);
     long prev = _InterlockedCompareExchange(&lock.v, desired.v, expected.v);
@@ -5974,7 +5971,7 @@ struct BSResource_EntryDB_BSModelDB_DBTraits
 
 int BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(BSResource_EntryDB_BSModelDB_DBTraits* owner, BSResource_RHandleType* arHandle, bool abFlush, uint32_t auiMaxPriority)
 {
-    int eresult = BSResource::EC_NOT_EXIST;
+    BSResource::ErrorCode eresult = BSResource::EC_NOT_EXIST;
     void* pentry = arHandle->pEntry;
     if (pentry)
     {

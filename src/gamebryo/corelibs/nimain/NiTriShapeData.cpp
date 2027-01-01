@@ -22,6 +22,12 @@ struct NiBinaryStream
     virtual uint64_t DoRead(void* buffer, uint64_t size);  // vtable +0x28
 
     uint64_t m_uiAbsoluteCurrentPos;  // 8
+    uint64_t Read(void* apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream
@@ -56,23 +62,23 @@ void NiTriShapeData::LoadBinary(NiStream& kStream)
     NiTriBasedGeomData::LoadBinary(kStream);
 
     NiBinaryStream* reader = kStream.m_pkIstr;
-    reader->m_uiAbsoluteCurrentPos += reader->DoRead(&m_uiTriListLength, 4);
+    reader->Read(&m_uiTriListLength, 4);
 
     uint8_t bHasList;
     reader = kStream.m_pkIstr;
-    reader->m_uiAbsoluteCurrentPos += reader->DoRead(&bHasList, 1);
+    reader->Read(&bHasList, 1);
 
     if (bHasList && m_uiTriListLength)
     {
         void* buffer = NiMalloc_uint64((uint64_t)m_uiTriListLength * 2);
         m_pusTriList = buffer;
         reader = kStream.m_pkIstr;
-        reader->m_uiAbsoluteCurrentPos += reader->DoRead(buffer, (uint64_t)m_uiTriListLength * 2);
+        reader->Read(buffer, (uint64_t)m_uiTriListLength * 2);
     }
 
     uint16_t num;
     reader = kStream.m_pkIstr;
-    reader->m_uiAbsoluteCurrentPos += reader->DoRead(&num, 2);
+    reader->Read(&num, 2);
 
     if (num)
     {
@@ -80,7 +86,7 @@ void NiTriShapeData::LoadBinary(NiStream& kStream)
         {
             NiBinaryStream* r = kStream.m_pkIstr;
             uint16_t usCount;
-            r->m_uiAbsoluteCurrentPos += r->DoRead(&usCount, 2);
+            r->Read(&usCount, 2);
             if (usCount)
             {
                 NiBinaryStream* reader2 = kStream.m_pkIstr;
@@ -169,7 +175,7 @@ void NiTriShapeData::SaveBinary(NiStream& kStream)
 {
     NiTriBasedGeomData::SaveBinary(kStream);
     kStream.m_pkOstr->Write(&m_uiTriListLength, 4);
-    bool bHasList = m_pusTriList != 0;
+    unsigned char bHasList = m_pusTriList != 0;
     kStream.m_pkOstr->Write(&bHasList, 1);
     if (bHasList)
     {
@@ -777,7 +783,7 @@ struct NiTriShapeData
 
 void NiTriShapeData::Replace(uint32_t auiTriangles, void* pusTriList)
 {
-    void* ptrilist = (void*)_InterlockedExchange64((int64_t*)&m_pusTriList, (int64_t)pusTriList);
+    unsigned short* ptrilist = (unsigned short*)_InterlockedExchange64((int64_t*)&m_pusTriList, (int64_t)pusTriList);
     if (pusTriList != ptrilist && ptrilist != NULL)
         NiFree(ptrilist);
     m_usTriangles = auiTriangles;

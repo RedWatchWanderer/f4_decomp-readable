@@ -679,7 +679,7 @@ extern int (*imp_stricmp)(const char*, const char*);
 
 int GetIndexForDLCFilename(const char* apFilename)
 {
-    int retval = -1;
+    unsigned int retval = 0xFFFFFFFF;
     const char* target = apFilename;
     const char** table = pDLCMasterFileNamesA;
     uint32_t i = 0;
@@ -688,9 +688,9 @@ int GetIndexForDLCFilename(const char* apFilename)
         if (i >= 7)
             break;
         if (imp_stricmp(table[i], target) == 0)
-            retval = (int)i;
+            retval = i;
         ++i;
-    } while (retval == -1);
+    } while (retval == 0xFFFFFFFF);
     return retval;
 }
 }   // namespace ns_GetIndexForDLCFilename

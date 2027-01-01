@@ -1919,7 +1919,7 @@ class Actor;
 struct Result
 {
     uint8_t  pad000[0x24];
-    uint32_t field24;   // +0x24
+    uint32_t fTimeStamp;   // +0x24
 };
 
 // Looks the value up.  src: reasoned name
@@ -1936,7 +1936,7 @@ float CombatState::GetUnreachableTargetTime(Actor* apTarget) const
     if (punreachableTarget != NULL)
     {
         union { uint32_t u; float f; } v;
-        v.u = punreachableTarget->field24;
+        v.u = punreachableTarget->fTimeStamp;
         return AITimer_fTimer - v.f;
     }
     return -FLT_MAX;
@@ -2880,15 +2880,15 @@ struct SearchContainer
 int Find_lambda_2306ea0c(SearchContainer* container, const KeyTarget* target, uint32_t startIndex)
 {
     uint32_t isize = container->count;
-    int iretIndex = -1;
+    unsigned int iretIndex = 0xFFFFFFFF;
     uint32_t i = startIndex;
 
     while (i < isize) {
-        if (iretIndex != -1)
+        if (iretIndex != 0xFFFFFFFF)
             break;
         uint32_t key = target->key;
         if (container->items[i]->unk10() == key)
-            iretIndex = (int)i;
+            iretIndex = i;
         ++i;
     }
     return iretIndex;

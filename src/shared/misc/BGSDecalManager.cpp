@@ -884,7 +884,7 @@ struct NiNode {
 };
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern "C" void BSTArray_ConditionalRemove_BGSDecalNode(__int64, __int64, unsigned char);
@@ -1003,7 +1003,7 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
                           t31 = (int)_InterlockedDecrement((long*)(t29));
                           if (t31 == (int)0) {
                               v1123 = (__int64)(*(__int64*)((char*)(v1122)));
-                              ((NiRefObject*)(v1122))->s1();
+                              ((NiRefObject*)(v1122))->DeleteThis();
                           }
                       }
                       v1119 = (__int64)(v1119 + (__int64)8);
@@ -2214,6 +2214,12 @@ void BGSDecalManager::UpdateDecalLighting(NiAVObject& arAVObject, unsigned short
 
 // @f4 0x140182d90  shared/misc/BGSDecalManager.cpp:1316
 namespace ns_BGSDecalEmitter_ctor {
+struct BSTempEffectParticle
+{
+    char pad0[0x8];
+    long m_uiRefCount; // +0x8
+};
+
 class BGSImpactData;
 class BSTempEffectParticle;
 struct BGSDecalEmitter {
@@ -2231,7 +2237,7 @@ extern "C" BGSDecalEmitter* BGSDecalEmitter_ctor(BGSDecalEmitter* self, BSTempEf
 
     if (apParticleData != nullptr)
     {
-        _InterlockedIncrement((long*)((uint8_t*)apParticleData + 8));
+        _InterlockedIncrement(&apParticleData->m_uiRefCount);
         self->spParticleData = apParticleData;
     }
 
@@ -5358,7 +5364,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
 void PushPointer(BSTLocklessQueue_PtrMultiProdCons* ring, void* apElement)
 {
-    long i = ring->uiQueueAlloced;
+    unsigned int i = ring->uiQueueAlloced;
     for (;;) {
         if (((ring->uiQueueFetched ^ (i + 1)) & 0xff) == 0) {
             Sleep(0);
@@ -5371,7 +5377,7 @@ void PushPointer(BSTLocklessQueue_PtrMultiProdCons* ring, void* apElement)
         i = ring->uiQueueAlloced;
     }
     ring->QueueA[i & 0xff] = apElement;
-    long j = ring->uiQueueEnd;
+    unsigned int j = ring->uiQueueEnd;
     while (ring->QueueA[j & 0xff]) {
         if (ring->uiQueueEnd == ring->uiQueueAlloced) {
             break;
@@ -6881,7 +6887,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(BSTLocklessQueue_PtrMultiProdCons* ring)
 {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     for (;;) {
         if (i == ring->uiQueueEnd)
             return 0;
@@ -6891,7 +6897,7 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons* ring)
     }
     void* pelement = ring->QueueA[i & 0xff];
     ring->QueueA[i & 0xff] = 0;
-    long j = ring->uiQueueFetched;
+    unsigned int j = ring->uiQueueFetched;
     while (!ring->QueueA[ring->uiQueueFetched & 0xff]) {
         if (ring->uiQueueFetched == ring->uiQueueStart)
             break;
@@ -7730,7 +7736,7 @@ struct Object3
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -7758,7 +7764,7 @@ void BGSDecalManager::RemoveAllPermanentDecals()
                     long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value6->vf1();
+                        value6->DeleteThis();
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x8);

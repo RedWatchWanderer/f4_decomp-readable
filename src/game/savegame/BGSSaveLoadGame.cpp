@@ -1953,22 +1953,19 @@ uint32_t BGSSaveLoadGame_GetConvertedFormID(FormTable* self, uint32_t key)
     if (high == 0xfe) {
         uint32_t index = (key >> 12) & 0xfff;
         if (index >= self->SavedFiles_SmallFileA_iSize)
-            goto fail;
+            return 0;
         entry = self->SavedFiles_SmallFileA_pBuffer[index];
     } else {
         if (high >= self->SavedFiles_FileA_iSize)
-            goto fail;
+            return 0;
         entry = self->SavedFiles_FileA_pBuffer[high];
     }
 
-    if (!entry)
-        goto fail;
-
-    result = key;
-    TESFile_AdjustFormIDFileIndex(entry, &result);
-    return result;
-
-fail:
+    if (entry) {
+        result = key;
+        TESFile_AdjustFormIDFileIndex(entry, &result);
+        return result;
+    }
     return 0;
 }
 
@@ -2176,11 +2173,10 @@ void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
         ptr = ((((unsigned int)*(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiSize - 1) & (__int64)(unsigned int)(int)value2) << 4) + value3;
         if (*(__int64*)(ptr + 8) != 0) {
             ptr2 = 0;
-            again:
-            if (*(int*)ptr != (int)value) {
+            while (*(int*)ptr != (int)value) {
                 ptr2 = ptr;
                 ptr = *(__int64*)(ptr + 8);
-                if (ptr != *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTerminator) goto again;
+                if (ptr != *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTerminator) continue;
                 return;
             }
             ptr3 = *(__int64*)(ptr + 8);
@@ -3689,20 +3685,15 @@ void BSTScatterTableBase_KillTable_BGSSaveLoadGameUtil(Table* self, void* aFunct
     Table* s = self;
     if (pentry)
     {
-        unsigned int uisize = s->count;
-        if (uisize)
+        for (unsigned int uisize = s->count; uisize-- != 0;)
         {
-            do
+            if (pentry->next != (void*)z)
             {
-                --uisize;
-                if (pentry->next != (void*)z)
-                {
-                    unsigned int h = pentry->value;
-                    BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call(f, pentry->key, &h);
-                    pentry->next = (void*)z;
-                }
-                ++pentry;
-            } while (uisize);
+                unsigned int h = pentry->value;
+                BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call(f, pentry->key, &h);
+                pentry->next = (void*)z;
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {

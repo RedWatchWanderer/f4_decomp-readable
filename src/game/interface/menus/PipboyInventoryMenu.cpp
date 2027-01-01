@@ -261,14 +261,14 @@ extern uint32_t TabFiltersC[7];
 
 int PipboyInventoryMenu_GetTabByFilter(void* self, uint32_t aiFilterVal)
 {
-    int returnVal = -1;
+    unsigned int returnVal = 0xFFFFFFFF;
     uint32_t tabIdx = 0;
     do
     {
         if (tabIdx >= 7) break;
         if (TabFiltersC[tabIdx] == aiFilterVal) returnVal = tabIdx;
         ++tabIdx;
-    } while (returnVal == -1);
+    } while (returnVal == 0xFFFFFFFF);
     return returnVal;
 }
 

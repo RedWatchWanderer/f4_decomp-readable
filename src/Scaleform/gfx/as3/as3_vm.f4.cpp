@@ -8866,14 +8866,12 @@ public:
         ResizeNoConstruct(pHeap, newSize);
         if (newSize > oldSize) {
             T* p = Data + oldSize;
-            unsigned __int64 count = newSize - oldSize;
-            while (count) {
+            for (unsigned __int64 count = newSize - oldSize; count; --count) {
                 if (p) {
                     p->Flags = 0;
                     p->VWeak = 0;
                 }
                 ++p;
-                --count;
             }
         }
     }
@@ -23999,7 +23997,7 @@ struct Class {
     virtual void V18();
     virtual void V19();
     virtual void V20();
-    virtual void Call(const Value& _this, unsigned int argc, const Value* argv); // +0xa8
+    virtual void PostInit(const Value& _this, unsigned int argc, const Value* argv); // +0xa8
 };
 
 struct Traits {
@@ -24112,7 +24110,7 @@ unsigned int Scaleform::GFx::AS3::AvmDisplayObj::CallCtor(bool execute) {
         return 0;
     }
     uint64_t stackSize = vm->CallStack_Size;
-    ctor->Call(_this, 0, 0);
+    ctor->PostInit(_this, 0, 0);
     if (vm->CallStack_Size > stackSize) {
         if (execute) {
             vm->ExecuteCode(1);
@@ -88382,16 +88380,13 @@ CheckResult Tracer::MergeValues(UPInt ind, TR::State& to, const TR::State& from,
         }
 
         // Check tmp bit.
-        tr = from_tr;
-        while (tr)
+        for (tr = from_tr; tr; tr = tr->GetParent())
         {
             if (tr->IsTmpBit())
             {
                 // We found a common base.
                 break;
             }
-
-            tr = tr->GetParent();
         }
 
         if (tr)
@@ -88408,11 +88403,9 @@ CheckResult Tracer::MergeValues(UPInt ind, TR::State& to, const TR::State& from,
 
         // Clear tmp bit. It should always be false.
         {
-            tr = to_tr;
-            while (tr)
+            for (tr = to_tr; tr; tr = tr->GetParent())
             {
                 tr->SetTmpBit(false);
-                tr = tr->GetParent();
             }
         }
     }

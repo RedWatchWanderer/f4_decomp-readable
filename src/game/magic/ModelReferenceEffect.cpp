@@ -1626,7 +1626,7 @@ void ModelReferenceEffect::ModelReferenceEffect_SwitchFirstThirdPerson()
         Actor* ptargetActor = ReferenceEffect_GetTargetActor();
         if (ptargetActor && ptargetActor == TESObjectREFR_pPlayerRefr)
         {
-            void* pfromNode = slot.spRoot;
+            NiNode* pfromNode = slot.spRoot;
             ModelReferenceEffect_DetachHitEffectArt();
             TargetItem* ptoNode = ptargetActor->GetCurrent3D()->IsNode();
             slot.BSAttachTechniques_AttachTechniqueInput_SetRoot(ptoNode);

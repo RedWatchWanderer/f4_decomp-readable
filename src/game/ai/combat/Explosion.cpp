@@ -6765,7 +6765,7 @@ struct NiRefObject {
         };
     };
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
 };
 
 struct PoolEntry {
@@ -6800,7 +6800,7 @@ void BSPointerHandle_Explosion::Release() {
             if (obj) {
                 arrayEntry->obj = NULL;
                 if ((_InterlockedDecrement(&obj->refCountRaw) & 0x3ff) == 0) {
-                    obj->Destroy();
+                    obj->DeleteThis();
                 }
             }
             arrayEntry->valid = 0;

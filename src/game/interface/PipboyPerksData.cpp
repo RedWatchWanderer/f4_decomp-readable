@@ -251,6 +251,14 @@ void PipboyPerksData::DoClearSink()
 
 // @f4 0x140c336d0  game/interface/PipboyPerksData.cpp:220
 namespace ns_PipboyPerksData_ProcessEvent {
+struct BGSPerk
+{
+    char pad0[0x59];
+    unsigned char Data_cLevel; // +0x59
+    char pad5A[0x26];
+    __int64 pNextPerk; // +0x80
+};
+
 extern unsigned char pPlayer[];
 extern unsigned char hPlayer[];
 int PipboyArray_GetSize(__int64);
@@ -302,10 +310,10 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
         v1026 = (__int64)(*(__int64*)((char*)(v1010) + 8));
         v1027 = (unsigned int)((unsigned int)0);
         v1028 = (unsigned int)((unsigned int)(v1027));
-        auto t1 = v1026 != (__int64)0 ? *(__int64*)((char*)(v1026) + 128) : v1027;
+        auto t1 = v1026 != (__int64)0 ? ((BGSPerk*)v1026)->pNextPerk : v1027;
         v1029 = (__int64)(t1);
         if (v1029 != (__int64)0) {
-            v1030 = (unsigned int)(*(unsigned char*)((char*)(v1026) + 89));
+            v1030 = (unsigned int)(((BGSPerk*)v1026)->Data_cLevel);
             do {
                 if ((signed char)*(unsigned char*)((char*)(v1029) + 89) <= (signed char)((unsigned char)(v1030))) goto LCopy;
                 v1029 = (__int64)(*(__int64*)((char*)(v1029) + 128));

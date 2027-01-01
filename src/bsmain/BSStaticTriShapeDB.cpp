@@ -3656,7 +3656,7 @@ struct BSQueuedResourceCollection_BSStaticTriShapeDB {
     uint8_t unk8c[0x34];
     uint32_t queueSize;
     uint32_t unkc4;
-    int32_t unkc8;
+    unsigned int BusyList;
 };
 
 // vtables of the collection and of its PostFlushNotify subobject (src: RTTI)
@@ -3675,7 +3675,7 @@ BSQueuedResourceCollection_BSStaticTriShapeDB* ConstructBSQueuedResourceCollecti
     collection->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSStaticTriShapeDB_IEntryDB;
     collection->unk88 = 0x80000000;
     BSTArrayBase_ctor(&collection->queueSize);
-    collection->unkc8 = -1;
+    collection->BusyList = -1;
     return collection;
 }
 }   // namespace ns_BSQueuedResourceCollection_ctor_BSStaticTriShapeDB
@@ -6332,6 +6332,7 @@ struct ID
     unsigned int uiFile;
     unsigned int uiExt;
     unsigned int uiDir;
+    bool operator==(const ID& arID) const { return (QFileAndExt() == arID.QFileAndExt()) & (uiDir == arID.uiDir); }
 };
 
 // Common part of every resource entry. // src: PDB 1.10.155
@@ -6354,10 +6355,7 @@ BSResource_Entry* BSResource_REntryCache_AcquireIfExistImpl_BSStaticTriShapeDB(v
     if (pentry == nullptr || (void*)pentry == BSResource_REntryCache_deadbeef_BSStaticTriShapeDB)
         return nullptr;
 
-    bool sameFile = pentry->NameID.QFileAndExt() ==
-                    id->QFileAndExt();
-    bool sameDir = pentry->NameID.uiDir == id->uiDir;
-    if ((sameFile & sameDir) == 0)
+    if (!(pentry->NameID == *id))
         return nullptr;
 
     _InterlockedIncrement(&pentry->Ctrl);
@@ -6377,7 +6375,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
 
 void BSResource_REntryCache_AcquireReadCtrl_BSStaticTriShapeDB(volatile long* lock, BSSafeSleep* arSleeper)
 {
-    long oldCount = *lock;
+    unsigned int oldCount = *lock;
     oldCount &= 0x7fffffff;
     for (;;)
     {

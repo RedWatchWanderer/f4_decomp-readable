@@ -3032,7 +3032,7 @@ struct BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32 {
 // src: reasoned name (index of the element matching *value in read order, -1 when absent)
 int SegmentedRecordArray_IndexOfId(BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32* arObjectArena, const uint32_t* arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     Record* end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     Record* current = it.current;
@@ -5357,8 +5357,7 @@ void BSTScatterTableBase_dtor_uint_SyncData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_SyncData(entry, &entry->owner);
                 entry->data = 0;
@@ -5410,8 +5409,7 @@ void BSTScatterTableBase_dtor_SubgraphIdentifier_SyncData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_SyncData(entry, &entry->owner);
                 entry->data = 0;
@@ -5450,7 +5448,7 @@ struct HashTable
     int unk00;
     uint32_t count;    // 04
     uint32_t limit;    // 08
-    uint32_t unk0C;    // 0C
+    uint32_t uiLastFree;    // 0C
     void* end;         // 10
     int m_version;
     BSTScatterTableEntry* buckets;  // 20
@@ -5489,13 +5487,13 @@ void BSTScatterTableBase_dtor_BGSSynchronizedAnimationManager(HashTable* table)
         table->count = 0;
         table->limit = 0;
         table->buckets = 0;
-        table->unk0C = 0;
+        table->uiLastFree = 0;
     }
     else
     {
         table->count = 0;
         table->limit = 0;
-        table->unk0C = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSSynchronizedAnimationManager
@@ -6992,19 +6990,19 @@ void BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(BSTA
         {
             unsigned __int64 remaining = count;
             CharacterData* cursor = element;
-        loop_top:
-            BSFixedString_dtor(&cursor->AnimationName);
-            if (cursor->allocator.data != nullptr)
+            do
             {
-                BSTArrayHeapAllocator_Deallocate(&cursor->allocator);
-                cursor->base.size = 0;
-            }
-            BSTArrayBase_dtor(&cursor->base);
-            BSTArrayHeapAllocator_dtor(&cursor->allocator);
-            BSFixedString_dtor(&cursor->sEventName);
-            ++cursor;
-            if (--remaining)
-                goto loop_top;
+                BSFixedString_dtor(&cursor->AnimationName);
+                if (cursor->allocator.data != nullptr)
+                {
+                    BSTArrayHeapAllocator_Deallocate(&cursor->allocator);
+                    cursor->base.size = 0;
+                }
+                BSTArrayBase_dtor(&cursor->base);
+                BSTArrayHeapAllocator_dtor(&cursor->allocator);
+                BSFixedString_dtor(&cursor->sEventName);
+                ++cursor;
+            } while (--remaining);
         }
         if (abFreeMemory)
             BSTAlignedHeapArrayAllocatorBase_Deallocate(this_);
@@ -9635,43 +9633,38 @@ void* BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(B
     Object5* sub;
     void* value6;
     Object7* value8;
-    if (apArg1->pCurr != 0)
+    if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
     {
-        if (apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext)
+        Object4* value3;
+        void* value4;
+        if (apArg1->pAvail != 0)
         {
-            goto L_7b;
+            value = apArg1->pAvail;
+            apArg1->pAvail = (BSTObjectArena_Page*)apArg1->pAvail->pNext;
+            value3 = (Object4*)value;
+            value4 = apArg1->pAvail->pNext;
+        }
+        else
+        {
+            result = ScrapHeap_Allocate(apArg1->pScrapHeap, 0x2a08, 0x10);
+            value3 = (Object4*)result;
+            value4 = result;
+        }
+        if (value3 != 0)
+        {
+            sub = (Object5*)&value3->m2a00;
+            sub->m0 = 0;
+            value6 = apArg1->ppTail;
+            apArg1->ppTail->m0 = value3;
+            apArg1->ppTail = (Object6*)sub;
+        }
+        apArg1->pCurr = (Object2*)value3;
+        apArg1->pCurrAddPos = (Object7*)value3;
+        if (apArg1->pCurrHeadPos == 0)
+        {
+            apArg1->pCurrHeadPos = value3;
         }
     }
-    Object4* value3;
-    void* value4;
-    if (apArg1->pAvail != 0)
-    {
-        value = apArg1->pAvail;
-        apArg1->pAvail = (BSTObjectArena_Page*)apArg1->pAvail->pNext;
-        value3 = (Object4*)value;
-        value4 = apArg1->pAvail->pNext;
-    }
-    else
-    {
-        result = ScrapHeap_Allocate(apArg1->pScrapHeap, 0x2a08, 0x10);
-        value3 = (Object4*)result;
-        value4 = result;
-    }
-    if (value3 != 0)
-    {
-        sub = (Object5*)&value3->m2a00;
-        sub->m0 = 0;
-        value6 = apArg1->ppTail;
-        apArg1->ppTail->m0 = value3;
-        apArg1->ppTail = (Object6*)sub;
-    }
-    apArg1->pCurr = (Object2*)value3;
-    apArg1->pCurrAddPos = (Object7*)value3;
-    if (apArg1->pCurrHeadPos == 0)
-    {
-        apArg1->pCurrHeadPos = value3;
-    }
-    L_7b: ;
     value8 = apArg1->pCurrAddPos;
     ++apArg1->Size;
     apArg1->pCurrAddPos = (Object7*)&value8->m150;

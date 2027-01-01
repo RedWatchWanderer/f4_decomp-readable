@@ -211,7 +211,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void CombatBehaviorContextAcquireObject_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
@@ -236,7 +236,7 @@ void CombatBehaviorContextAcquireObject_LoadGame(uint64_t self, uint64_t apLoadG
                 return;
             } else {
                 const uint64_t value851 = *reinterpret_cast<const uint64_t*>(value521);
-                reinterpret_cast<NiRefObject*>(value521)->Invoke();
+                reinterpret_cast<NiRefObject*>(value521)->DeleteThis();
                 return;
             }
         }
@@ -3021,7 +3021,7 @@ struct TBO_InstanceData
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -3049,7 +3049,7 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorAcquireFurniture(CombatBehavio
         NiRefObject* value3 = sub->m8;
         if (_InterlockedDecrement((long*)&sub->m8->m8) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if (sub->m0 != 0)
@@ -3095,7 +3095,7 @@ struct TBO_InstanceData
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -3116,7 +3116,7 @@ void CombatBehaviorStack::Deallocate()
         NiRefObject* value3 = sub->m0;
         if (_InterlockedDecrement((long*)&sub->m0->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     uiSize += -0x48;
@@ -3172,7 +3172,7 @@ inline long AtomicDecrement(volatile long* value)
 struct NiRefObject
 {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;         // 0x08
 };
 
@@ -3201,7 +3201,7 @@ void Stack::CombatBehaviorStack_Deallocate_CombatBehaviorFindObject()
     if (s)
     {
         if (AtomicDecrement(&s->refCount) == 0)
-            s->Destroy();
+            s->DeleteThis();
     }
     entry->Clear();
     uiSize -= 0x20;
@@ -7890,7 +7890,7 @@ struct TBO_InstanceData
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -7911,7 +7911,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_Exit(void* apArg
         NiRefObject* value3 = sub->m0;
         if (_InterlockedDecrement((long*)&sub->m0->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     apArg2->Stack_uiSize += -0x48;
@@ -8809,7 +8809,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextAcquire
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextAcquireObject;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextAcquireObject;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextAcquireObject, 1, 0);
         if (witness == 1) {

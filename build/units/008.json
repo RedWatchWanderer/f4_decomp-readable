@@ -58989,7 +58989,7 @@
 "functions":[
 {
 "address":"0x141c62270",
-"symbol":"?NiPSysCylinderEmitter_CopyMembers@@YAXPEAUObject@@PEAUArg1@@@Z",
+"symbol":"?NiPSysCylinderEmitter_CopyMembers@@YAXPEAUObject@@PEAUNiPSysCylinderEmitter@@@Z",
 "size":44
 },
 {

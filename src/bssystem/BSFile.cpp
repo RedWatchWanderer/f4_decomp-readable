@@ -263,8 +263,7 @@ void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *aFile,
   unsigned error = 0;
   size_t cached = 0, dirty = 0;
   size_t aligned = (bytes + 0xffff) & 0xffff0000U;
-  size_t remain = aligned < limit ? aligned : limit;
-  while (remain && !error) {
+  for (size_t remain = aligned < limit ? aligned : limit; remain && !error; remain -= 65536) {
     FilePageLock lock(cache->Prot);
     size_t key = (pageBase | page) + 1;
     FilePageIndex *index = &cache->index;
@@ -293,7 +292,6 @@ void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *aFile,
     BSBTreeFile_PageInfoTable_ReleaseInfo(index, &release);
     lock.release();
     ++page;
-    remain -= 65536;
   }
 }
 }   // namespace ns_BSFile_PageCache_PrefetchAt
@@ -1408,7 +1406,7 @@ unsigned __int64 BSFile::ReadUsingExtraFeatures(void* pBuffer, unsigned __int64 
     {
         DiskReadClosure fnDiskRead = { this };
 
-        unsigned __int64 uiCopied = 0;
+        unsigned __int64 uiRead = 0;
         unsigned __int64 uiAvailBufferBytes = uiAuxWritePos - uiAuxReadPos;
         if (uiBytes > uiAvailBufferBytes)
         {
@@ -1417,23 +1415,23 @@ unsigned __int64 BSFile::ReadUsingExtraFeatures(void* pBuffer, unsigned __int64 
                 memcpy_s(pBuffer, uiAvailBufferBytes, m_pAuxBuffer + uiAuxReadPos, uiAvailBufferBytes);
                 pBuffer = (char*)pBuffer + uiAvailBufferBytes;
                 uiBytes -= uiAvailBufferBytes;
-                uiCopied = uiAvailBufferBytes;
+                uiRead = uiAvailBufferBytes;
             }
             Flush();
             if (uiBytes > uiIOSize)
             {
-                unsigned __int64 result = uiCopied + BSFile_lambda_3c105f59_operator_call(&fnDiskRead, pBuffer, uiBytes);
+                unsigned __int64 result = uiRead + BSFile_lambda_3c105f59_operator_call(&fnDiskRead, pBuffer, uiBytes);
                 Prefetch(uiTrueFilePos, uiIOSize, uiStreamerPriority + 1);
                 return result;
             }
-            unsigned __int64 uiRead = BSFile_lambda_3c105f59_operator_call(&fnDiskRead, m_pAuxBuffer, uiIOSize);
-            uiBytes = uiRead < uiBytes ? uiRead : uiBytes;
-            uiAuxWritePos = uiRead;
+            unsigned __int64 uiAuxBytes = BSFile_lambda_3c105f59_operator_call(&fnDiskRead, m_pAuxBuffer, uiIOSize);
+            uiBytes = uiAuxBytes < uiBytes ? uiAuxBytes : uiBytes;
+            uiAuxWritePos = uiAuxBytes;
             Prefetch(uiTrueFilePos, uiIOSize, uiStreamerPriority + 1);
         }
         memcpy_s(pBuffer, uiBytes, m_pAuxBuffer + uiAuxReadPos, uiBytes);
         uiAuxReadPos += uiBytes;
-        return uiCopied + uiBytes;
+        return uiRead + uiBytes;
     }
     return 0;
 }

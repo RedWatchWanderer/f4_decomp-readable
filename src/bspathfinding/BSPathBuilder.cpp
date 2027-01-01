@@ -1606,24 +1606,22 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
                     v1107 = (__int64)(v1106 + t18);
                     t19 = (__int64)(v1107 << (int)3);
                     v1108 = (__int64)(v1102 + t19);
-                    if (v1108 != (__int64)0) {
-                        if ((__int64)*(__int64*)((char*)(v1108) + 16) != v1013) {
-                            LocalL:;
+                    if (v1108 != (__int64)0 && (__int64)*(__int64*)((char*)(v1108) + 16) != v1013) {
+                        for (;;) {
                             if ((int)*(int*)((char*)(v1108)) != (int)(v1086)) {
                                 v1108 = (__int64)(*(__int64*)((char*)(v1108) + 16));
-                                if (v1108 == (__int64)0) goto LCopy;
-                                if (v1108 != (__int64)*(__int64*)((char*)(aspLoadedNavmeshes) + 24)) goto LocalL;
-                                goto LCopy;
+                                if (v1108 != (__int64)0 && v1108 != (__int64)*(__int64*)((char*)(aspLoadedNavmeshes) + 24)) continue;
+                            } else {
+                                v1109 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
+                                v1110 = (__int64)(arOutAllowedMeshesA);
+                                t25 = (__int64)(v1083 << (int)3);
+                                v1111 = (__int64)(v1109 + t25);
+                                AddUnique_BSNavmeshInfo_BSScrapArrayAllocator((__int64)(v1110), (__int64)(v1111));
                             }
-                            v1109 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-                            v1110 = (__int64)(arOutAllowedMeshesA);
-                            t25 = (__int64)(v1083 << (int)3);
-                            v1111 = (__int64)(v1109 + t25);
-                            AddUnique_BSNavmeshInfo_BSScrapArrayAllocator((__int64)(v1110), (__int64)(v1111));
+                            break;
                         }
                     }
                 }
-                LCopy:;
                 v1081 = (unsigned int)(v1081 + (unsigned int)1);
             } while (v1081 < (unsigned int)*(int*)((char*)((__int64)&lframe) + 40));
         }
@@ -1869,19 +1867,15 @@ extern "C" uint32_t Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_
 {
     uint32_t isize = self->count;
     uint32_t idx = 0xFFFFFFFF;
-    uint32_t i = start;
-    if (start < isize) {
-        do {
-            if (idx != 0xFFFFFFFF) {
-                break;
-            }
-            uint8_t* data = self->data;
-            uint8_t v = *value;
-            if (data[i] == v) {
-                idx = i;
-            }
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = start; i < isize; ++i) {
+        if (idx != 0xFFFFFFFF) {
+            break;
+        }
+        uint8_t* data = self->data;
+        uint8_t v = *value;
+        if (data[i] == v) {
+            idx = i;
+        }
     }
     return idx;
 }
@@ -1985,19 +1979,15 @@ void BSTScatterTableBase_KillTable_BSNavmesh(BSTScatterTableBase* map, EntryCall
 {
     BSTScatterTableEntry* pentry = map->pTable;
     if (pentry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    BSNavmesh* object = pentry->Value;
-                    pentry->pNext = 0;
-                    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
-                        delete object;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                BSNavmesh* object = pentry->Value;
+                pentry->pNext = 0;
+                if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
+                    delete object;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(map->pThreadScrapHeap, map->pTable);

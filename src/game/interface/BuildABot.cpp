@@ -3273,76 +3273,72 @@ int BuildABot_lambda_c21c5f34_operator_call(void* context, TESForm* object)
     for (;;)
     {
         Entry* table = BuildABot_EquipWeapFirstKeywords_pTable;
-        if (table == 0)
-            goto grow;
-
-        uint32_t mask = BuildABot_EquipWeapFirstKeywords_uiSize - 1;
-        uint32_t index = h & mask;
-        Entry* head = &table[index];
-
-        if (head->next == 0)
+        if (table != 0)
         {
-            Entry* sentinel = BuildABot_EquipWeapFirstKeywords_pTerminator;
-            head->key = object;
-            head->next = sentinel;
-            --BuildABot_EquipWeapFirstKeywords_uiFree;
-            return true;
-        }
+            uint32_t mask = BuildABot_EquipWeapFirstKeywords_uiSize - 1;
+            uint32_t index = h & mask;
+            Entry* head = &table[index];
 
-        Entry* current = head;
-        do
-        {
-            if (current->key == object)
-                return true;
-            current = current->next;
-        } while (current != BuildABot_EquipWeapFirstKeywords_pTerminator);
-
-        if (BuildABot_EquipWeapFirstKeywords_uiFree != 0)
-            goto insert;
-
-    grow:
-        BSTScatterTableBase_Rehash_BSTScatterTableTraits_BuildABot(&BuildABot_EquipWeapFirstKeywords_at_8);
-        continue;
-
-    insert:
-        uint32_t hint = BuildABot_EquipWeapFirstKeywords_uiLastFree;
-        do
-        {
-            hint = (hint - 1) & mask;
-            BuildABot_EquipWeapFirstKeywords_uiLastFree = hint;
-            Entry* slot = &table[hint];
-            if (slot->next == 0)
-                freeSlot = slot;
-        } while (freeSlot == 0);
-
-        --BuildABot_EquipWeapFirstKeywords_uiFree;
-
-        uint32_t rehash;
-        BSCRC32_GenerateCRC_uint64(&rehash, head->key, 0);
-        uint32_t newIndex = rehash & (BuildABot_EquipWeapFirstKeywords_uiSize - 1);
-        Entry* target = &table[newIndex];
-
-        if (head == target)
-        {
-            Entry* next = head->next;
-            freeSlot->key = object;
-            freeSlot->next = next;
-            head->next = freeSlot;
-        }
-        else
-        {
-            Entry* previous = target;
-            while (previous->next != head)
+            if (head->next == 0)
             {
-                Entry** field = &previous->next;
-                previous = *field;
+                Entry* sentinel = BuildABot_EquipWeapFirstKeywords_pTerminator;
+                head->key = object;
+                head->next = sentinel;
+                --BuildABot_EquipWeapFirstKeywords_uiFree;
+                return true;
             }
-            memcpy_s(freeSlot, sizeof(Entry), head, sizeof(Entry));
-            previous->next = freeSlot;
-            head->next = BuildABot_EquipWeapFirstKeywords_pTerminator;
-            head->key = object;
+
+            Entry* current = head;
+            do
+            {
+                if (current->key == object)
+                    return true;
+                current = current->next;
+            } while (current != BuildABot_EquipWeapFirstKeywords_pTerminator);
+
+            if (BuildABot_EquipWeapFirstKeywords_uiFree != 0)
+            {
+                uint32_t hint = BuildABot_EquipWeapFirstKeywords_uiLastFree;
+                do
+                {
+                    hint = (hint - 1) & mask;
+                    BuildABot_EquipWeapFirstKeywords_uiLastFree = hint;
+                    Entry* slot = &table[hint];
+                    if (slot->next == 0)
+                        freeSlot = slot;
+                } while (freeSlot == 0);
+
+                --BuildABot_EquipWeapFirstKeywords_uiFree;
+
+                uint32_t rehash;
+                BSCRC32_GenerateCRC_uint64(&rehash, head->key, 0);
+                uint32_t newIndex = rehash & (BuildABot_EquipWeapFirstKeywords_uiSize - 1);
+                Entry* target = &table[newIndex];
+
+                if (head == target)
+                {
+                    Entry* next = head->next;
+                    freeSlot->key = object;
+                    freeSlot->next = next;
+                    head->next = freeSlot;
+                }
+                else
+                {
+                    Entry* previous = target;
+                    while (previous->next != head)
+                    {
+                        Entry** field = &previous->next;
+                        previous = *field;
+                    }
+                    memcpy_s(freeSlot, sizeof(Entry), head, sizeof(Entry));
+                    previous->next = freeSlot;
+                    head->next = BuildABot_EquipWeapFirstKeywords_pTerminator;
+                    head->key = object;
+                }
+                return true;
+            }
         }
-        return true;
+        BSTScatterTableBase_Rehash_BSTScatterTableTraits_BuildABot(&BuildABot_EquipWeapFirstKeywords_at_8);
     }
 }
 }   // namespace ns_BuildABot_lambda_c21c5f34_operator_call
@@ -5737,7 +5733,7 @@ struct BSTObjectArena {
 int SegmentedPointerArray_IndexOf(BSTObjectArena* arObjectArena, void* const* arValue,
     const ArrayEqualFunctor<BSConnectPoint::ChildOrigin const*,BSConnectPoint::ChildOrigin const*>& arFunctor)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
@@ -5850,7 +5846,7 @@ struct BSTObjectArena {
 int SegmentedPairArray_IndexOf(BSTObjectArena* arObjectArena, const TaggedPointer* arValue,
     const ArrayEqualFunctor<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>,BSTTuple<BGSMod::Attachment::Mod const*,unsigned char> >& arFunctor)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     TaggedPointer* end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     TaggedPointer* current = it.current;
@@ -9240,16 +9236,12 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BuildABot(EntryTable* t
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -9294,16 +9286,12 @@ void BSTScatterTableBase_KillTable_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy(En
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -9360,26 +9348,21 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_BSGeometry(Fun
     if (pTable)
     {
         BSTScatterTableEntry* pentry = pTable;
-        int32_t uisize = uiSize;
-        if (uisize)
+        for (int32_t uisize = uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext)
             {
-                --uisize;
-                if (pentry->pNext)
+                aFunctor(*pentry, *pentry);
+                NiRefObject* object = pentry->Item;
+                pentry->pNext = 0;
+                if (object)
                 {
-                    aFunctor(*pentry, *pentry);
-                    NiRefObject* object = pentry->Item;
-                    pentry->pNext = 0;
-                    if (object)
-                    {
-                        long count = _InterlockedDecrement(&object->m_uiRefCount);
-                        if (count == 0)
-                            object->DeleteThis();
-                    }
+                    long count = _InterlockedDecrement(&object->m_uiRefCount);
+                    if (count == 0)
+                        object->DeleteThis();
                 }
-                ++pentry;
-            } while (uisize);
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -10726,16 +10709,12 @@ void BSTScatterTableBase_dtor_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy(BSTScat
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -10790,28 +10769,23 @@ void BSTScatterTableBase_dtor_NiPointer_BSGeometry(BSTScatterTableBase* apArg1)
     void* zero = nullptr;
     if (pTable != nullptr)
     {
-        uint32_t count = (uint32_t)apArg1->uiSize;
-        if (count != 0)
+        for (uint32_t count = (uint32_t)apArg1->uiSize; count-- != 0;)
         {
-            do
+            if (pTable->m8 != zero)
             {
-                --count;
-                if (pTable->m8 != zero)
+                BSTScatterTableKernel_NoOpFunctor_NiPointer_BSGeometry(pTable, pTable);
+                NiRefObject* value = pTable->m0;
+                pTable->m8 = zero;
+                if (value != nullptr)
                 {
-                    BSTScatterTableKernel_NoOpFunctor_NiPointer_BSGeometry(pTable, pTable);
-                    NiRefObject* value = pTable->m0;
-                    pTable->m8 = zero;
-                    if (value != nullptr)
+                    long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
+                    if (refCount == 0)
                     {
-                        long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
-                        if (refCount == 0)
-                        {
-                            value->DeleteThis();
-                        }
+                        value->DeleteThis();
                     }
                 }
-                pTable = (Object2*)((uint8_t*)pTable + 0x10);
-            } while (count != 0);
+            }
+            pTable = (Object2*)((uint8_t*)pTable + 0x10);
         }
         Object2* block = (Object2*)apArg1->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -13749,8 +13723,7 @@ void BSInputEventSingleUser::PerformInputProcessing(InputEvent const* apQueueHea
     if (!apQueueHead)
         return;
 
-    InputEvent const* pcurrEvent = apQueueHead;
-    while (pcurrEvent) {
+    for (InputEvent const* pcurrEvent = apQueueHead; pcurrEvent; pcurrEvent = pcurrEvent->pNext) {
         if (pcurrEvent->eHandled != InputEvent::HR_HANDLED_STOP && InputEventHandlingEnabled && receiver.AcceptEvent(pcurrEvent)) {
             switch (pcurrEvent->eEventType) {
             case IET_BUTTON:
@@ -13776,7 +13749,6 @@ void BSInputEventSingleUser::PerformInputProcessing(InputEvent const* apQueueHea
                 break;
             }
         }
-        pcurrEvent = pcurrEvent->pNext;
     }
 }
 }   // namespace ns_BSInputEventSingleUser_PerformInputProcessing

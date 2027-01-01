@@ -13,6 +13,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/BSRangeNode.h"
 #include "types/NiStream.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141cbfcc0  bsmain/BSRangeNode.cpp:66
 namespace ns_BSRangeNode_CreateClone {
@@ -179,7 +180,7 @@ template <class T>
 inline void RangeNodeSaveBinary(RangeNodeStream& stream, const T& value)
 {
     RangeNodeBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSRangeNode@@, an NiNode); the fields this function saves

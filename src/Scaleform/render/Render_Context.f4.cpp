@@ -481,11 +481,9 @@ Context::~Context()
     {
         // Hand every page's snapshot data back to the active snapshot so it is freed with it.
         List<SnapshotPage>& snapshotPages = activeSnapshot->SnapshotPages;
-        EntryPage* page = Table.EntryPages.GetFirst();
-        while (!Table.EntryPages.IsNull(page))
+        for (EntryPage* page = Table.EntryPages.GetFirst(); !Table.EntryPages.IsNull(page); page = page->pNext)
         {
             snapshotPages.PushBack(page->pSnapshotPage);
-            page = page->pNext;
         }
         destroySnapshot(pSnapshots[SS_Active]);
     }
@@ -1221,12 +1219,10 @@ namespace Scaleform
                     }
 
                     List<SnapshotPage>& sspages = pSnapshots[SS_Captured]->SnapshotPages;
-                    SnapshotPage* ppage = sspages.GetFirst();
-                    while (!sspages.IsNull(ppage))
+                    for (SnapshotPage* ppage = sspages.GetFirst(); !sspages.IsNull(ppage); ppage = ppage->pNext)
                     {
                         if (ppage->pEntryPage)
                             ppage->pEntryPage->pDisplaySnapshotPage = ppage;
-                        ppage = ppage->pNext;
                     }
 
                     pSnapshots[SS_Finalizing] = pSnapshots[SS_Displaying];
@@ -1891,11 +1887,9 @@ public:
 
     void GetActiveSnapshotPages(List<SnapshotPage>* plist)
     {
-        EntryPage* ppage = EntryPages.GetFirst();
-        while (!EntryPages.IsNull(ppage))
+        for (EntryPage* ppage = EntryPages.GetFirst(); !EntryPages.IsNull(ppage); ppage = ppage->pNext)
         {
             plist->PushBack(ppage->pSnapshotPage);
-            ppage = ppage->pNext;
         }
     }
     void NextSnapshot(Snapshot* pnewSnapshot);

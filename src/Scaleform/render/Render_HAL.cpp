@@ -3662,16 +3662,12 @@ extern "C" Entry* Scaleform_ArrayBase_Pop_HAL(Scaleform_ArrayBase* self, Entry* 
 
     if (newSize > oldSize) {
         uint8_t* p = reinterpret_cast<uint8_t*>(self->Data_Data) + (oldSize << 4);
-        uint64_t count = newSize - oldSize;
-        if (count != 0) {
-            do {
-                if (p != nullptr) {
-                    *reinterpret_cast<void**>(p) = nullptr;
-                    *reinterpret_cast<void**>(p + 8) = nullptr;
-                }
-                p += 0x10;
-                --count;
-            } while (count != 0);
+        for (uint64_t count = newSize - oldSize; count != 0; --count) {
+            if (p != nullptr) {
+                *reinterpret_cast<void**>(p) = nullptr;
+                *reinterpret_cast<void**>(p + 8) = nullptr;
+            }
+            p += 0x10;
         }
     }
 
@@ -5277,18 +5273,14 @@ extern "C" void Scaleform_ArrayData_Resize_FilterStackEntry(Scaleform_ArrayData*
     if (newSize > oldSize)
     {
         uint64_t* p = (uint64_t*)(self->Data + (oldSize << 4));
-        uint64_t n = newSize - oldSize;
-        if (n != 0)
+        for (uint64_t n = newSize - oldSize; n != 0; --n)
         {
-            do
+            if (p != nullptr)
             {
-                if (p != nullptr)
-                {
-                    p[0] = 0;
-                    p[1] = 0;
-                }
-                p += 2;
-            } while (--n);
+                p[0] = 0;
+                p[1] = 0;
+            }
+            p += 2;
         }
     }
 }
@@ -7299,7 +7291,7 @@ public:
 	virtual void Realloc();
 	virtual void Free();
 	virtual void V13();
-	virtual unsigned __int64 V14(HAL*, unsigned int, void*);
+	virtual unsigned __int64 AllocAutoHeap(HAL*, unsigned int, void*);
 };
 
 struct HAL
@@ -7317,7 +7309,7 @@ void Scaleform_Render_HAL_initMatrices(HAL* apThis)
 	Local8 kLocal8;
 	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x41;
-	unsigned __int64 r0 = v0->V14(apThis, 0x2c0, &kLocal8);
+	unsigned __int64 r0 = v0->AllocAutoHeap(apThis, 0x2c0, &kLocal8);
 	unsigned __int64 v1;
 	if (r0)
 	{

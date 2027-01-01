@@ -1181,7 +1181,7 @@ void* ExtraDataList_GetInstanceData(void* a_entry);
 
 int BGSInventoryItem::GetInstanceDataStack(const TBO_InstanceData* apInstanceData)
 {
-    int uistackCounter = 0;
+    unsigned int uistackCounter = 0;
     for (Stack* pstack = spStackData; pstack != 0; pstack = pstack->spNextStack) {
         if (ExtraDataList_GetInstanceData(pstack->spExtra) == apInstanceData) {
             return uistackCounter;
@@ -2860,12 +2860,11 @@ extern "C" unsigned __int64 ExtraDataList_GetOwner(unsigned __int64 arg);
 unsigned __int64 BGSInventoryItem::GetOwnerForm() {
     BGSInventoryItem_Stack* node = spStackData;
     unsigned __int64 result = 0;
-loop_head:
-    if (!node) goto done;
-    result = ExtraDataList_GetOwner(node->spExtra);
-    node = node->spNextStack;
-    if (!result) goto loop_head;
-done:
+    do {
+        if (!node) break;
+        result = ExtraDataList_GetOwner(node->spExtra);
+        node = node->spNextStack;
+    } while (!result);
     return result;
 }
 }   // namespace ns_BGSInventoryItem_GetOwnerForm
@@ -5091,10 +5090,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GetItemOwnershipFunctor>(GetItemOwnershipFunctor& functor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
-    Stack* pstack = spStackData;
-    while (eresult == BSContainer::Continue && pstack) {
+    for (Stack* pstack = spStackData; eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         eresult = functor(pstack->spExtra);
-        pstack = pstack->spNextStack;
     }
     return eresult;
 }
@@ -5315,10 +5312,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<GetValueFunctor>(GetValueFunctor& functor)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    Stack* pstack = spStackData;
-    while (result == BSContainer::Continue && pstack) {
+    for (Stack* pstack = spStackData; result == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         result = functor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return result;
 }

@@ -2228,14 +2228,14 @@ struct Object;
 
 struct Object
 {
-	float f0;
+	float x1;
 	char pad04[0x4];
-	float f8;
+	float x2;
 };
 
 void Scaleform_Render_Rect_float_SetWidth(Object* apThis, float afArg1)
 {
-	apThis->f8 = afArg1 + apThis->f0;
+	apThis->x2 = afArg1 + apThis->x1;
 }
 
 // @f4 0x14210a6e0  Scaleform/gfx/GFx_PlayerImpl.h:798

@@ -88,33 +88,23 @@ void Movement_TypeData_Read(layout::Movement_TypeData* self,int64_t *arStream)
 
   int64_t value1;
 
-  int64_t value2;
 
-  int64_t value3;
 
   reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<BSFixedString*>(self));
 
   value1 = reinterpret_cast<int64_t>(&self->DefaultData);
 
-  value2 = 7;
 
-  do {
+  for (int64_t value2 = 7; value2 != 0; --value2) {
 
-    value3 = 4;
 
-    do {
+    for (int64_t value3 = 4; value3 != 0; --value3) {
 
       reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<float*>(value1));
 
       value1 = value1 + 4;
-
-      value3 = value3 + -1;
-
-    } while (value3 != 0);
-
-    value2 = value2 + -1;
-
-  } while (value2 != 0);
+    }
+  }
 
   reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(self->fFloatHeight);
 
@@ -206,19 +196,15 @@ extern "C" bool BSPathingStreamWrite_Write_Movement_MaxSpeeds(BSPathingStreamWri
 extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Read(BSPathingStreamRead* arStream, uint32_t* arVal)
 {
     uint32_t* rbx = arVal;
-    uint64_t ebp = 7;
-    do {
-        uint64_t edi = 4;
-        do {
+    for (uint64_t ebp = 7; ebp != 0; --ebp) {
+        for (uint64_t edi = 4; edi != 0; --edi) {
             void** vtable = *reinterpret_cast<void***>(arStream);
             typedef bool (*Fn)(BSPathingStreamRead*, uint32_t*);
             Fn fn = reinterpret_cast<Fn>(vtable[1]);
             fn(arStream, rbx);
             rbx += 1;
-            --edi;
-        } while (edi != 0);
-        --ebp;
-    } while (ebp != 0);
+        }
+    }
     return true;
 }
 

@@ -3199,19 +3199,17 @@ bool IsInArray_NiCollisionTraversals(const IntersectionTestArray* arArray, const
     int foundIndex = -1;
     uint32_t index = 0;
 
-    if (iSize == 0)
-        goto done;
-    size_t byteOffset = 0;
-scan:
-    if (foundIndex != -1)
-        goto done;
-    if (*(NiCollisionTraversals::IFindIntersections**)((char*)arArray->data + byteOffset) == arValue->pPtr)
-        foundIndex = (int)index;
-    ++index;
-    byteOffset += sizeof(IntersectionTestPtr);
-    if (index < iSize)
-        goto scan;
-done:
+    if (iSize != 0) {
+        size_t byteOffset = 0;
+        do {
+            if (foundIndex != -1)
+                break;
+            if (*(NiCollisionTraversals::IFindIntersections**)((char*)arArray->data + byteOffset) == arValue->pPtr)
+                foundIndex = (int)index;
+            ++index;
+            byteOffset += sizeof(IntersectionTestPtr);
+        } while (index < iSize);
+    }
     return foundIndex != -1;
 }
 }   // namespace ns_IsInArray_NiCollisionTraversals

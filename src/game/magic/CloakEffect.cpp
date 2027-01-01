@@ -387,7 +387,7 @@ class NiRefObject
 {
 public:
 	virtual ~NiRefObject();
-	virtual void Destroy();
+	virtual void DeleteThis();
 
 	unsigned int m_uiRefCount;
 };
@@ -437,7 +437,7 @@ BSTArray::~BSTArray()
 				if (pObj) {
 					NiRefObject* pRef = &pObj->referred;
 					if ((_InterlockedDecrement((long*)&pRef->m_uiRefCount) & 0x3ff) == 0) {
-						pRef->Destroy();
+						pRef->DeleteThis();
 					}
 				}
 				++iter;

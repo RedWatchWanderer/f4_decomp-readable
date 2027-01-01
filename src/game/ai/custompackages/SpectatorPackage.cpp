@@ -1595,7 +1595,7 @@ extern uint64_t appTimer_uiLastTime;
 void SpectatorPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     TESPackage::SaveGame(apSaveGameBuffer);
-    uint64_t ipathTimeDelta = appTimer_uiLastTime - iLastPathRequestTime;
+    __int64 ipathTimeDelta = appTimer_uiLastTime - iLastPathRequestTime;
     apSaveGameBuffer->Write(ipathTimeDelta);
     apSaveGameBuffer->Write(fTimer);
     apSaveGameBuffer->Write(fConversationTimer);
@@ -1658,7 +1658,7 @@ public:
 void SpectatorPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESPackage::LoadGame(apLoadGameBuffer);
-    uint64_t ipathTimeDelta = 0;
+    __int64 ipathTimeDelta = 0;
     apLoadGameBuffer->LoadDataEndian(&ipathTimeDelta, sizeof(ipathTimeDelta), sizeof(ipathTimeDelta));
     iLastPathRequestTime = appTimer_uiLastTime - ipathTimeDelta;
     apLoadGameBuffer->LoadDataEndian(&fTimer, sizeof(fTimer), sizeof(fTimer));

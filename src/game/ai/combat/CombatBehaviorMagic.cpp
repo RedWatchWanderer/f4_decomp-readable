@@ -5598,7 +5598,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextMagic;
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMagic;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMagic;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextMagic, 1, 0);
         if (witness == 1) {
@@ -6177,7 +6177,7 @@ struct TableEntry {
 // Registered objects carry an atomic reference count and a virtual table.
 struct NiRefObject {
     virtual void unk00();
-    virtual void onReleased();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -6192,7 +6192,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
         NiRefObject* object = reinterpret_cast<NiRefObject*>(entry->obj);
         if (object) {
             if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0)
-                object->onReleased();
+                object->DeleteThis();
         }
     }
 }

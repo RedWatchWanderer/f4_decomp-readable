@@ -901,7 +901,7 @@ public:
 class ZoneEntry : public bhkTTNode<RefHandle> {
 public:
     virtual TargetEntry* AddTarget(RefHandle, hknpBodyId, uint32_t, bool&);
-    virtual void UnknownVirtual10(bhkWorld*, bool&);
+    virtual void Run(bhkWorld*, bool&);
 };
 class BGSZoneTargetListener {
 public:
@@ -985,7 +985,7 @@ void TESTrapListener::Update(float)
     bool bshouldDelete = false;
     for (ZoneEntry* ptrap = zones; ptrap; ) {
         ZoneEntry* next = static_cast<ZoneEntry*>(ptrap->next);
-        ptrap->UnknownVirtual10(world, bshouldDelete);
+        ptrap->Run(world, bshouldDelete);
         ptrap = next;
     }
     bForceUpdateAll = false;

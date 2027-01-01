@@ -2154,7 +2154,7 @@ void MemoryManager_Deallocate(void* manager, BSTScatterTableEntry_void_ptr_BSCom
 void BSTScatterTableBase_KillTable_DoClearVisibilityMap(BSTScatterTableBase* self, void*, bool abFreeMemory)
 {
     if (self->pTable != NULL) {
-        int uisize = self->uiSize;
+        unsigned int uisize = self->uiSize;
         if (uisize != 0) {
             BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* pentry = self->pTable;
             do {
@@ -2357,8 +2357,7 @@ void BSTScatterTableBase_dtor_BSCompoundFrustum(Collection* object)
 {
     BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_BSCompoundFrustum(entry, &entry->Value);
                 entry->pNext = 0;

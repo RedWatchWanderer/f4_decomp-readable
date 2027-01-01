@@ -102,7 +102,7 @@ struct NiNode {
     virtual void Unk_3E();
     virtual void Unk_3F();
     virtual void Unk_40();
-    virtual void Unk_41(int, __int64);
+    virtual void SetAt(int, __int64);
 };
 
 extern unsigned char NiRefObject_vftable[];
@@ -150,7 +150,7 @@ __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 u
     __int64 ptr2 = *(__int64*)(obj + 0x18);
     *(__int64*)(ptr2 + 0x108) |= (__int64)2048;
     *(int*)(ptr2 + 0xbc) = 1065353216;
-    ((NiNode*)BSShaderManager_St)->Unk_41(10, *(__int64*)(obj + 0x18));
+    ((NiNode*)BSShaderManager_St)->SetAt(10, *(__int64*)(obj + 0x18));
     return obj;
 }
 }   // namespace ns_NVFlex_DebrisInstanceManager_ctor
@@ -249,37 +249,35 @@ void DebrisInstanceManager::Reset()
     }
     BSTScatterTableEntry* value10;
     if (0 != this->m_instanceGroups_pTable) {
-        if (!this->m_instanceGroups_uiSize)
+        if (this->m_instanceGroups_uiSize)
         {
-            goto L_83;
-        }
-        cur = (BSTScatterTableEntry*)this->m_instanceGroups_pTable;
-        cur2 = this->m_instanceGroups_uiSize;
-        do
-        {
-            --cur2;
-            if (cur->pNext != nullptr)
+            cur = (BSTScatterTableEntry*)this->m_instanceGroups_pTable;
+            cur2 = this->m_instanceGroups_uiSize;
+            do
             {
-                BSTScatterTableKernel_NoOpFunctor_DebrisInstanceGroup(cur, ((uint8_t*)cur) + 0x8);
-                value7 = cur->Value;
-                cur->pNext = 0;
-                if (value7)
+                --cur2;
+                if (cur->pNext != nullptr)
                 {
-                    long count0;
-                    count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
-                    if (0 == count0)
+                    BSTScatterTableKernel_NoOpFunctor_DebrisInstanceGroup(cur, ((uint8_t*)cur) + 0x8);
+                    value7 = cur->Value;
+                    cur->pNext = 0;
+                    if (value7)
                     {
-                        value7->DeleteThis();
+                        long count0;
+                        count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
+                        if (0 == count0)
+                        {
+                            value7->DeleteThis();
+                        }
                     }
                 }
-            }
-            cur = (BSTScatterTableEntry*)(0x18 + ((char*)cur));
-        } while ((cur2) != 0);
-        value10 = cur;
+                cur = (BSTScatterTableEntry*)(0x18 + ((char*)cur));
+            } while ((cur2) != 0);
+            value10 = cur;
+        }
     } else {
         cur2 = 0;
         this->m_instanceGroups_uiSize = cur2;
-        L_83: ;
     }
     this->m_instanceGroups_uiFree = this->m_instanceGroups_uiSize;
     value10 = (BSTScatterTableEntry*)this->m_instanceGroups_pTable;

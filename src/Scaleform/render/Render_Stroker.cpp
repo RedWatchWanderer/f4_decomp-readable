@@ -331,7 +331,7 @@ struct Stroker
 {
     void* m0; // +0x0
     void* pHeap; // +0x8
-    void* m10; // +0x10
+    void* Path_Path_pHeap; // +0x10
     void* Path_Path_Size; // +0x18
     void* Path_Path_NumPages; // +0x20
     void* Path_Path_MaxPages; // +0x28
@@ -352,7 +352,7 @@ Stroker* Scaleform_Render_Stroker_ctor(Stroker* apArg1, void* heap)
 {
     apArg1->pHeap = heap;
     apArg1->m0 = Scaleform_Render_Stroker_vftable;
-    (&apArg1->m10)[0] = heap;
+    (&apArg1->Path_Path_pHeap)[0] = heap;
     (&apArg1->Path_Path_Size)[0] = 0;
     apArg1->Path_Path_NumPages = 0;
     apArg1->Path_Path_MaxPages = 0;

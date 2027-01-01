@@ -174,11 +174,11 @@ void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* apFile, BGSSaveLoadFileEntry& 
         loadBuffer.Read(iversion);
         arFileEntry.iVersion = iversion;
         if (iversion >= 11) {
-            int32_t isaveGameNumber = 0;
+            unsigned int isaveGameNumber = 0;
             loadBuffer.Read(isaveGameNumber);
             arFileEntry.uiSaveGameNumber = isaveGameNumber;
             BGSSaveLoadFileEntry_SetPlayerName(&arFileEntry, BGSLoadGameBuffer_LoadStringA_char(&loadBuffer, 0));
-            int32_t iplayerLevel = 0;
+            unsigned int iplayerLevel = 0;
             loadBuffer.Read(iplayerLevel);
             arFileEntry.iPlayerLevel = iplayerLevel;
             BGSSaveLoadFileEntry_SetLocation(&arFileEntry, BGSLoadGameBuffer_LoadStringA_char(&loadBuffer, 0));
@@ -199,9 +199,9 @@ void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* apFile, BGSSaveLoadFileEntry& 
             loadBuffer.Read(fthreshold);
             arFileEntry.offset.fLevelProgress = fprogress;
             arFileEntry.offset.fLevelThreshold = fthreshold;
-            int32_t uilowTime;
+            unsigned int uilowTime;
             loadBuffer.Read(uilowTime);
-            int32_t uihighTime;
+            unsigned int uihighTime;
             loadBuffer.Read(uihighTime);
             BGSSaveLoadFileEntry_SetSaveTime(&arFileEntry, uilowTime, uihighTime);
             BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int screenShotDims;

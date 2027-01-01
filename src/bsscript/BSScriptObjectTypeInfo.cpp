@@ -317,8 +317,6 @@ __int64 BSScript_ObjectTypeInfo_BinarySearch_VariableInfo(__int64, __int64, int,
 bool BSScript_ObjectTypeInfo_HasVariableRecurse(layout::BSScript_ObjectTypeInfo* self, __int64 asName, bool abCheckValid)
 {
     unsigned int v1004;
-    ;
-    ;
     unsigned int v1007;
     layout::BSScript_ObjectTypeInfo* v1008;
     __int64 v1009;
@@ -335,40 +333,33 @@ bool BSScript_ObjectTypeInfo_HasVariableRecurse(layout::BSScript_ObjectTypeInfo*
     layout::BSScript_ObjectTypeInfo* v1032;
     __int64 variableInfo;
     layout::BSScript_ObjectTypeInfo* v1046;
-    ;
     __int64 v1048;
     unsigned char v1053;
     unsigned char v1062;
     unsigned char v1068;
     __int64 t5; bool vret = true;
     v1004 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 64));
-    ;
-    ;
     v1007 = (unsigned int)(v1004 & (unsigned int)3);
     v1008 = self;
-    if (v1007 != (unsigned int)3) {
-        if ((unsigned char)(abCheckValid) != (unsigned char)0) goto LocalL;
-        if (v1007 != (unsigned int)2) goto LocalL;
+    if (v1007 == (unsigned int)3 || ((unsigned char)(abCheckValid) == (unsigned char)0 && v1007 == (unsigned int)2)) {
+        v1009 = (__int64)((__int64)(asName));
+        string = (__int64)BSFixedString_QString((__int64)(v1009));
+        v1023 = (unsigned int)(*(int*)((char*)(v1008) + 64));
+        v1024 = (unsigned int)(v1023);
+        v1025 = (__int64)(string);
+        v1026 = (__int64)(v1008->pData);
+        v1027 = (__int64)((unsigned __int64)(v1024) >> (unsigned char)3);
+        v1028 = (unsigned int)(v1023 >> (unsigned char)8);
+        v1029 = (unsigned int)((unsigned int)(v1027) & (unsigned int)31);
+        v1030 = (unsigned int)(v1028 & (unsigned int)1023);
+        t5 = (__int64)(v1029 << (int)3);
+        v1031 = (__int64)(v1026 + t5);
+        v1032 = v1008;
+        variableInfo = (__int64)BSScript_ObjectTypeInfo_BinarySearch_VariableInfo((__int64)(v1032), (__int64)(v1031), (int)((int)(v1030)), (__int64)(v1025));
+        if (variableInfo != (__int64)0) goto LCopy;
     }
-    v1009 = (__int64)((__int64)(asName));
-    string = (__int64)BSFixedString_QString((__int64)(v1009));
-    v1023 = (unsigned int)(*(int*)((char*)(v1008) + 64));
-    v1024 = (unsigned int)(v1023);
-    v1025 = (__int64)(string);
-    v1026 = (__int64)(v1008->pData);
-    v1027 = (__int64)((unsigned __int64)(v1024) >> (unsigned char)3);
-    v1028 = (unsigned int)(v1023 >> (unsigned char)8);
-    v1029 = (unsigned int)((unsigned int)(v1027) & (unsigned int)31);
-    v1030 = (unsigned int)(v1028 & (unsigned int)1023);
-    t5 = (__int64)(v1029 << (int)3);
-    v1031 = (__int64)(v1026 + t5);
-    v1032 = v1008;
-    variableInfo = (__int64)BSScript_ObjectTypeInfo_BinarySearch_VariableInfo((__int64)(v1032), (__int64)(v1031), (int)((int)(v1030)), (__int64)(v1025));
-    if (variableInfo != (__int64)0) goto LCopy;
-    LocalL:;
     v1046 = v1008->pParentTypeInfo.pPtr;
     if (v1046 != (__int64)0) {
-        ;
         v1048 = (__int64)((asName));
         v1053 = ((((unsigned char)BSScript_ObjectTypeInfo_HasVariableRecurse(v1046, (__int64)(v1048), (int)((int)(((unsigned char)(abCheckValid)))))) != 0) != 0) != 0;
         if (v1053 != (unsigned char)0) goto LCopy;
@@ -3533,7 +3524,7 @@ void ObjectTypeInfo::QuickSortRecursive(PropertyInfo* apBase, unsigned auiCount)
             BSSwap_BSScript_ObjectTypeInfo_PropertyInfo(apBase, apBase + 1);
         return;
     }
-    int uimid = static_cast<int>(auiCount / 2);
+    unsigned int uimid = auiCount / 2;
 
     const char* pivot = BSFixedString_QString(&apBase[uimid].name);
     BSSwap_BSScript_ObjectTypeInfo_PropertyInfo(apBase, &apBase[uimid]);

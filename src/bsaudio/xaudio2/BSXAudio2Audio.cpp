@@ -2276,7 +2276,7 @@ void BSTScatterTableKernel_InitializeTable_BSAudio(ArrayObject* obj, void** apTa
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;
@@ -2904,7 +2904,7 @@ public:
 // src: reasoned; drops a reference, deleting the object (slot 14) at zero; returns the new count. Name unknown.
 long CXAPOBase_Release(Counted_141af4480* object)
 {
-    long uTmpReferenceCount = _InterlockedDecrement(&object->m_lReferenceCount);
+    unsigned long uTmpReferenceCount = _InterlockedDecrement(&object->m_lReferenceCount);
     if (uTmpReferenceCount == 0 && object) {
         object->DeletingDestructor(1);
     }

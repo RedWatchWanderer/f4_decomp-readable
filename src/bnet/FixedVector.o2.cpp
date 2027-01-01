@@ -3713,7 +3713,9 @@ void bnet_impl_FixedVector_resize_uchar_8096(DynArray_1426b7360* array, uint64_t
         if (count > 0x1fa0)
         {
             array->MigrateToDynamic(count);
-            goto call_path;
+            std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_resize(array, count);
+            array->m18 = (uint64_t)(array->m08 - array->m00);
+            return;
         }
         if (size < count)
         {
@@ -3732,10 +3734,6 @@ void bnet_impl_FixedVector_resize_uchar_8096(DynArray_1426b7360* array, uint64_t
     }
     array->m18 = count;
     return;
-
-call_path:
-    std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_resize(array, count);
-    array->m18 = (uint64_t)(array->m08 - array->m00);
 }
 }   // namespace ns_bnet_impl_FixedVector_resize_uchar_8096
 

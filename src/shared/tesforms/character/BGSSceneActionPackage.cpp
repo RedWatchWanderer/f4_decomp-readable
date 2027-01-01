@@ -398,7 +398,7 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
                 if (pactor->pCurrentProcess != 0 && pactor->pCurrentProcess->CurrentPackage_pPackage == value3)
                 {
                     void* value5 = spref;
-                    void* pprocess = pactor->pCurrentProcess;
+                    AIProcess* pprocess = pactor->pCurrentProcess;
                     unsigned char result3 = BGSScene_IsScenePackageActionActive(apParentScene, value3, pactor);
                     if (result3 == 0)
                     {

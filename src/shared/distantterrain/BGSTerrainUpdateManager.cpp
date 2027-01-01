@@ -67,7 +67,7 @@ QueuedTerrainUpgrade::QueuedTerrainUpgrade(TerrainNode* apNode)
     pHandle[3].pEntry = 0;
     eContentType = 1;
     pNode = apNode;
-    for (int i = 0; i < 4; i++)
+    for (unsigned int i = 0; i < 4; i++)
     {
         TerrainNode* pchild = apNode->pChildren ? &apNode->pChildren[i] : 0;
         BGSBtrDB_Request(&NewChunks[i], pchild, (pchild->uiNodeState >> 21) & 0x3fc, pchild->sBaseCellX, pchild->sBaseCellY);
@@ -294,8 +294,7 @@ struct BGSQueuedTerrainUpgrade
 void BGSQueuedTerrainUpgrade::BGSQueuedTerrainUpgrade_Cancel()
 {
     DeferredResource** slot = NewChunks;
-    size_t remaining = 4;
-    do
+    for (size_t remaining = 4; remaining != 0; --remaining)
     {
         DeferredResource* resource = *slot;
         if (resource)
@@ -311,7 +310,7 @@ void BGSQueuedTerrainUpgrade::BGSQueuedTerrainUpgrade_Cancel()
             }
         }
         ++slot;
-    } while (--remaining);
+    }
     bCancelled = true;
 }
 }   // namespace ns_BGSQueuedTerrainUpgrade_Cancel
@@ -1096,9 +1095,9 @@ bool BGSTerrainUpdateManager_RequestExistence(void* a, void* b, int* c)
 struct Item
 {
     virtual void unk00(int flags) = 0;
-    virtual bool unk08() = 0;
-    virtual void unk10() = 0;
-    virtual bool unk18() = 0;
+    virtual bool GetFormComponentType() = 0;
+    virtual void InitializeDataComponent() = 0;
+    virtual bool ClearDataComponent() = 0;
     virtual void unk20() = 0;
 };
 
@@ -1121,13 +1120,13 @@ void BGSTerrainUpdateManager_ProcessUpdates(Container* container)
     while (uicurUpdate < container->base.size)
     {
         Item* pupdate = container->PendingUpdates_pBuffer[uicurUpdate];
-        if (!pupdate->unk18())
+        if (!pupdate->ClearDataComponent())
         {
             pupdate->unk20();
         }
-        else if (pupdate->unk08())
+        else if (pupdate->GetFormComponentType())
         {
-            pupdate->unk10();
+            pupdate->InitializeDataComponent();
             changed = true;
         }
         else
@@ -2730,27 +2729,23 @@ bool BGSQueuedTerrainUpgrade_CheckValid(const CellQuery* query)
 {
     const CellNode* node = query->pNode;
     const CellNode* children;
-    if (!node->HasChildren())
+    if (node->HasChildren())
     {
-        goto notReady;
-    }
-
-    children = node->pChildren;
-    for (uint32_t index = 0; index < 4; ++index)
-    {
-        const CellNode* child = children ? children + index : 0;
-        if (!child->IsReady())
+        children = node->pChildren;
+        for (uint32_t index = 0; index < 4; ++index)
         {
-            goto notReady;
+            const CellNode* child = children ? children + index : 0;
+            if (!child->IsReady())
+            {
+                return false;
+            }
+        }
+
+        if (!query->bCancelled)
+        {
+            return true;
         }
     }
-
-    if (!query->bCancelled)
-    {
-        return true;
-    }
-
-notReady:
     return false;
 }
 

@@ -5249,8 +5249,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -7961,8 +7960,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -8545,8 +8543,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -12632,8 +12629,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -13236,8 +13232,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -16657,8 +16652,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -25415,11 +25409,11 @@ class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void reset();
     virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();  // 30
+    virtual void hasHit();
+    virtual void getNumHits();
+    virtual void getHits();  // 30
 };
 
 struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
@@ -25439,7 +25433,7 @@ struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
 
 void hknpCompoundShapeInternals_ScaleAndTransformCollector::hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals()
 {
-    m_childCollector->Unk06();
+    m_childCollector->getHits();
 }
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals
 
@@ -25605,10 +25599,10 @@ class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void reset();
     virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();  // 28
+    virtual void hasHit();
+    virtual void getNumHits();  // 28
 };
 
 struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
@@ -25628,7 +25622,7 @@ struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
 
 void hknpCompoundShapeInternals_ScaleAndTransformCollector::hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals()
 {
-    m_childCollector->Unk05();
+    m_childCollector->getNumHits();
 }
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals
 
@@ -25829,9 +25823,9 @@ class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void reset();
     virtual void Unk03();
-    virtual void Unk04();  // 20
+    virtual void hasHit();  // 20
 };
 
 struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
@@ -25851,7 +25845,7 @@ struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
 
 void hknpCompoundShapeInternals_ScaleAndTransformCollector::hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals()
 {
-    m_childCollector->Unk04();
+    m_childCollector->hasHit();
 }
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals
 
@@ -27339,8 +27333,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -27766,7 +27759,7 @@ class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();  // 10
+    virtual void reset();  // 10
 };
 
 struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
@@ -27786,7 +27779,7 @@ struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
 
 void hknpCompoundShapeInternals_ScaleAndTransformCollector::hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals()
 {
-    m_childCollector->Unk02();
+    m_childCollector->reset();
 }
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals
 
@@ -28011,12 +28004,12 @@ void hkArray_unsigned_short_hkContainerHeapAllocator_swap(Data* firstObject, Dat
     secondObject->m_data = d;
 
     uint32_t savedDword8FromSecond = secondObject->m_size;
-    uint32_t s = firstObject->m_size;
+    int s = firstObject->m_size;
     firstObject->m_size = savedDword8FromSecond;
     secondObject->m_size = s;
 
     uint32_t savedDwordCFromSecond = secondObject->m_capacityAndFlags;
-    uint32_t c = firstObject->m_capacityAndFlags;
+    int c = firstObject->m_capacityAndFlags;
     firstObject->m_capacityAndFlags = savedDwordCFromSecond;
     secondObject->m_capacityAndFlags = c;
 }
@@ -28038,12 +28031,12 @@ extern "C" void hkArray_hkcdDynamicTree_Codec32_hkContainerHeapAllocator_swap(hk
     a->m_data = d;
 
     uint32_t src_f08 = a->m_size;
-    uint32_t s = dest->m_size;
+    int s = dest->m_size;
     dest->m_size = src_f08;
     a->m_size = s;
 
     uint32_t src_f0c = a->m_capacityAndFlags;
-    uint32_t c = dest->m_capacityAndFlags;
+    int c = dest->m_capacityAndFlags;
     dest->m_capacityAndFlags = src_f0c;
     a->m_capacityAndFlags = c;
 }

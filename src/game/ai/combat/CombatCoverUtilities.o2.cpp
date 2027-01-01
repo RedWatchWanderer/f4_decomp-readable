@@ -2540,7 +2540,7 @@ struct BSPathingStreamRead
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual uint8_t unknown060(uint32_t* outValue);
+    virtual uint8_t DoReadNumericID(uint32_t* outValue);
 };
 
 struct BSNavmeshInfoMap
@@ -2555,7 +2555,7 @@ extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pIns
 uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities(BSPathingStreamRead* object, void** arpVal)
 {
     uint32_t infoID = 0;
-    uint8_t bret = object->unknown060(&infoID);
+    uint8_t bret = object->DoReadNumericID(&infoID);
     if (infoID != 0)
     {
         *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(infoID);
@@ -2584,7 +2584,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoReadNumericID(uint64_t) = 0;
 };
 class DispatchInterface_4e {
 public:
@@ -2618,7 +2618,7 @@ uint8_t BSPathingStream_Trait_BSNavmeshEdgeHandle_Read(uint64_t arStream, uint64
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
@@ -2655,7 +2655,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoReadNumericID(uint64_t) = 0;
 };
 class DispatchInterface_4e {
 public:
@@ -2680,7 +2680,7 @@ uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, BSNavme
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
@@ -4059,7 +4059,7 @@ namespace ns_BSPathingStream_Trait_BSNavmeshEdgeHandle_Write {
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
@@ -4070,7 +4070,7 @@ public:
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot10();
-    virtual void WriteID(uint32_t id);
+    virtual void DoWriteNumericID(uint32_t id);
 };
 
 
@@ -4081,7 +4081,7 @@ bool BSPathingStream_Trait_BSNavmeshEdgeHandle_Write(BSPathingStreamWrite* arStr
     uint32_t id = 0;
     if (object)
         id = object->NavMeshID;
-    arStream->WriteID(id);
+    arStream->DoWriteNumericID(id);
     arStream->WriteUInt16(arVal->usTriangle);
     arStream->WriteUInt32(arVal->iEdgeIndex);
     return true;

@@ -4400,7 +4400,7 @@ struct UnkStruct {
     uint64_t unk_field_40;
     uint64_t unk_field_41;
     uint64_t unk_field_42;
-    uint64_t unk150;
+    uint64_t pMELEE_DAMAGE;
 };
 
 extern "C" UnkStruct* BSTSingletonImplicit_ActorValue_QInstance();
@@ -4408,7 +4408,7 @@ extern "C" UnkStruct* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" uint64_t ActorValue_QMELEE_DAMAGE()
 {
     UnkStruct* ptr = BSTSingletonImplicit_ActorValue_QInstance();
-    return ptr->unk150;
+    return ptr->pMELEE_DAMAGE;
 }
 }   // namespace ns_ActorValue_QMELEE_DAMAGE
 
@@ -4751,7 +4751,7 @@ struct UnkStruct {
     uint64_t unk_field_94;
     uint64_t unk_field_95;
     uint64_t unk_field_96;
-    uint64_t unk300;
+    uint64_t pRAD_INGESTION_RESISTANCE;
 };
 
 extern "C" UnkStruct* BSTSingletonImplicit_ActorValue_QInstance();
@@ -4759,7 +4759,7 @@ extern "C" UnkStruct* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" uint64_t ActorValue_QRAD_INGESTION_RESISTANCE()
 {
     UnkStruct* ptr = BSTSingletonImplicit_ActorValue_QInstance();
-    return ptr->unk300;
+    return ptr->pRAD_INGESTION_RESISTANCE;
 }
 }   // namespace ns_ActorValue_QRAD_INGESTION_RESISTANCE
 

@@ -6869,6 +6869,10 @@ struct CombatBehaviorThread {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread; // current thread's context
+struct CombatBehaviorAccessors
+{
+    static void* GetNode() { return CombatBehaviorController_pCurrentThread->pCurrentNode; }
+};
 
 int IndexChildSelector_SelectChild(const char* name, void* table, int length);
 void CombatBehaviorThread_Descend_uint(CombatBehaviorThread* context, int index);
@@ -6879,9 +6883,9 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* context);
 // name falls back to the default entry.
 void CombatBehaviorChildSelector_IndexChildSelector_Enter(const char* prefixedName)
 {
-    void* table = CombatBehaviorController_pCurrentThread->pCurrentNode;
-    int uichildIndex = IndexChildSelector_SelectChild(prefixedName + 1, table, -1);
-    if (uichildIndex != -1) {
+    void* table = CombatBehaviorAccessors::GetNode();
+    unsigned int uichildIndex = IndexChildSelector_SelectChild(prefixedName + 1, table, -1);
+    if (uichildIndex != 0xFFFFFFFF) {
         CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, uichildIndex);
         return;
     }
@@ -9395,7 +9399,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextGun;
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextGun;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextGun;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextGun, 1, 0);
         if (witness == 1) {

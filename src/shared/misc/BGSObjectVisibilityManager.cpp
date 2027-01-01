@@ -1464,18 +1464,14 @@ extern "C" void BSTScatterTableBase_dtor_CombatMathUtilities(BSTScatterTableBase
 {
     BSTScatterTableEntry* elem = self->pTable;
     if (elem != nullptr) {
-        uint32_t count = self->uiSize;
-        if (count != 0) {
-            do {
-                --count;
-                if (elem->pNext != nullptr) {
-                    uint32_t v = elem->Key;
-                    uint32_t tmp = v;
-                    BSTScatterTableKernel_NoOpFunctor_CombatMathUtilities(&tmp, elem->unk10);
-                    elem->pNext = nullptr;
-                }
-                elem = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(elem) + 0x90);
-            } while (count != 0);
+        for (uint32_t count = self->uiSize; count-- != 0;) {
+            if (elem->pNext != nullptr) {
+                uint32_t v = elem->Key;
+                uint32_t tmp = v;
+                BSTScatterTableKernel_NoOpFunctor_CombatMathUtilities(&tmp, elem->unk10);
+                elem->pNext = nullptr;
+            }
+            elem = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(elem) + 0x90);
         }
         BSTScatterTableEntry* block = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2315,7 +2311,7 @@ void BSTScatterTableKernel_InitializeTable_BGSObjectVisibilityManager(BSTScatter
     if (apTable != 0 && apArg1->uiSize != 0)
     {
         int value = apArg1->uiSize;
-        int uisize = value;
+        unsigned int uisize = value;
         Object3* cur2 = (Object3*)&apTable->pNext;
         do
         {

@@ -7636,8 +7636,7 @@ void Tessellator::collectFanEdges(MonotoneType* m)
 {
     LeftChain.Clear();
     RightChain.Clear();
-    MonoVertexType* thisVer = m->start;
-    while(thisVer)
+    for (MonoVertexType* thisVer = m->start; thisVer; thisVer = thisVer->next)
     {
         if(isLeft(thisVer->srcVer))
         {
@@ -7647,7 +7646,6 @@ void Tessellator::collectFanEdges(MonotoneType* m)
         {
             RightChain.PushBack(thisVer);
         }
-        thisVer = thisVer->next;
     }
     if (LeftChain.GetSize())
     {
@@ -15704,9 +15702,9 @@ void Tessellator::triangulateMonotoneAA(MonotoneType* m)
 
     MonoStack.Clear();
     MonoStack.PushBack(vertex); vertex = vertex->next;
-    MonoStack.PushBack(vertex); vertex = vertex->next;
+    MonoStack.PushBack(vertex); 
 
-    while(vertex)
+    for (vertex = vertex->next; vertex; vertex = vertex->next)
     {
         MonoVertexType* topStrip = vertex;
         MonoVertexType* topStack = MonoStack.Back();
@@ -15718,7 +15716,6 @@ void Tessellator::triangulateMonotoneAA(MonotoneType* m)
             MonoStack.PushBack(topStack);
             MonoStack.PushBack(topStrip);
         }
-        vertex = vertex->next;
     }
     triangulateMountainAA();
 

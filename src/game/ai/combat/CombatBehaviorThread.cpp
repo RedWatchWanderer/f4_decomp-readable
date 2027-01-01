@@ -1325,7 +1325,7 @@ struct BGSSaveFormBuffer {
 
 extern "C" void CombatBehaviorThread_Save(BGSSaveFormBuffer* apSaveGameBuffer, CombatBehaviorThread* apThread)
 {
-    int isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+    unsigned int isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
     uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
     CombatBehaviorThread_SaveGame(apThread, apSaveGameBuffer);
     uint32_t delta = apSaveGameBuffer->iBufferPosition - iposition1;
@@ -1345,10 +1345,10 @@ struct BGSLoadFormBuffer {
 
 extern "C" void CombatBehaviorThread_Load(BGSLoadFormBuffer* apLoadGameBuffer, CombatBehaviorThread* apThread)
 {
-    int uisaveGameSubBufferSize = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    unsigned int uisaveGameSubBufferSize = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     uint32_t uisaveGameBufferPosition = apLoadGameBuffer->iBufferPosition;
     CombatBehaviorThread_LoadGame(apThread, apLoadGameBuffer);
-    uint32_t total = uisaveGameBufferPosition + static_cast<uint32_t>(uisaveGameSubBufferSize);
+    uint32_t total = uisaveGameBufferPosition + uisaveGameSubBufferSize;
     if (apLoadGameBuffer->iBufferPosition < total) {
         apLoadGameBuffer->iBufferPosition = total;
     }

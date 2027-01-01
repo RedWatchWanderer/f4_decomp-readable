@@ -309,7 +309,7 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50
 struct NiRefObject
 {
     virtual void Dummy0();
-    virtual void Destroy() throw();
+    virtual void DeleteThis() throw();
     volatile long m_uiRefCount;
 };
 
@@ -362,7 +362,7 @@ FindUnloadedUniqueNPCRefsForAliasVisitor* FindUnloadedUniqueNPCRefsForAliasVisit
         {
             NiRefObject* h = &old->holder;
             if (((_InterlockedExchangeAdd(&h->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-                h->Destroy();
+                h->DeleteThis();
         }
     }
     ExtraDataList_SetLocation(self->spTestRef->spExtraList, self->pThisLoc);
@@ -1270,8 +1270,7 @@ void BSTScatterTableBase_dtor_TESQuest_TESFile(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESQuest_TESFile(entry, &entry->owner);
                 entry->data = 0;
@@ -1798,16 +1797,15 @@ BSContainer::ForEachResult TargetsUpdater::operator()(TESQuestTarget* apTarget)
 			if (uiCount != 0)
 			{
 				size_t uiOffset = 0;
-			scan:
-				if (uiIndex != 0xFFFFFFFF)
-					goto remove;
-				if (*(TESQuestTarget**)((char*)pTargets->pData + uiOffset) == pTarget)
-					uiIndex = uiPos;
-				++uiPos;
-				uiOffset += sizeof(TESQuestTarget*);
-				if (uiPos < uiCount)
-					goto scan;
-			remove:
+				do
+				{
+				    if (uiIndex != 0xFFFFFFFF)
+				    	break;
+				    if (*(TESQuestTarget**)((char*)pTargets->pData + uiOffset) == pTarget)
+				    	uiIndex = uiPos;
+				    ++uiPos;
+				    uiOffset += sizeof(TESQuestTarget*);
+				} while (uiPos < uiCount);
 				if (uiIndex != 0xFFFFFFFF)
 					BSTArray_TESQuestTarget_BSScrapArrayAllocator_RemoveFast(pTargets, uiIndex, 1);
 			}
@@ -1882,13 +1880,13 @@ int ActorUpdater::TargetsUpdater_TESQuestTarget_BSTArrayHeapAllocator_operator_c
             }
         } else {
             ActorList* list = TargetArray;
-            int index = -1;
-            for (int i = 0; static_cast<uint32_t>(i) < list->size && index == -1; ++i) {
+            unsigned int index = 0xFFFFFFFF;
+            for (int i = 0; static_cast<uint32_t>(i) < list->size && index == 0xFFFFFFFF; ++i) {
                 if (static_cast<Actor**>(list->data)[i] == subject) {
                     index = i;
                 }
             }
-            if (index != -1) {
+            if (index != 0xFFFFFFFF) {
                 list->BSTArray_TESQuestTarget_BSTArrayHeapAllocator_RemoveFast(index, 1);
             }
         }

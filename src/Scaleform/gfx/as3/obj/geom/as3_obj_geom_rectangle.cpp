@@ -7573,7 +7573,7 @@ struct Result {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t a2;
 };
 
 // src: reasoned name
@@ -7606,7 +7606,7 @@ struct VM {
 struct Source {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t _2;
 };
 
 // src: reasoned name
@@ -7638,13 +7638,13 @@ inline void Variant::Release()
 Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_double_Vector3D(Result* self, VM* vm, void* result, uint32_t argc, Frame* argv, Source* da)
 {
     Scaleform_GFx_AS3_UnboxArgV2_ctor_double_Vector3D(self, vm, result, argc, argv, da);
-    self->unk20 = da->unk10;
+    self->a2 = da->_2;
     if (vm->HandleException == 0 && argc > 2) {
         Variant variant;
         variant.bits = 0;
         variant.value = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &variant, &argv->unk40);
-        self->unk20 = variant.extra;
+        self->a2 = variant.extra;
         variant.Release();
     }
     return self;
@@ -8018,14 +8018,14 @@ struct ColorTransform
 {
 	void** pVtable;
 	char pad08[0x38];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-	unsigned __int64 u50;
-	unsigned __int64 u58;
-	unsigned __int64 u60;
-	unsigned __int64 u68;
-	unsigned __int64 u70;
-	unsigned __int64 u78;
+	unsigned __int64 alphaMultiplier;
+	unsigned __int64 alphaOffset;
+	unsigned __int64 blueMultiplier;
+	unsigned __int64 blueOffset;
+	unsigned __int64 greenMultiplier;
+	unsigned __int64 greenOffset;
+	unsigned __int64 redMultiplier;
+	unsigned __int64 redOffset;
 };
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(ColorTransform* apThis);
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_vftable[];
@@ -8034,14 +8034,14 @@ ColorTransform* Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_ctor(ColorTra
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_vftable;
-	apThis->u70 = 0x3ff0000000000000;
-	apThis->u60 = 0x3ff0000000000000;
-	apThis->u50 = 0x3ff0000000000000;
-	apThis->u40 = 0x3ff0000000000000;
-	apThis->u78 = 0;
-	apThis->u68 = 0;
-	apThis->u58 = 0;
-	apThis->u48 = 0;
+	apThis->redMultiplier = 0x3ff0000000000000;
+	apThis->greenMultiplier = 0x3ff0000000000000;
+	apThis->blueMultiplier = 0x3ff0000000000000;
+	apThis->alphaMultiplier = 0x3ff0000000000000;
+	apThis->redOffset = 0;
+	apThis->greenOffset = 0;
+	apThis->blueOffset = 0;
+	apThis->alphaOffset = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_ctor
@@ -8183,12 +8183,12 @@ struct Matrix
 {
 	void** pVtable;
 	char pad08[0x38];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-	unsigned __int64 u50;
-	unsigned __int64 u58;
-	unsigned __int64 u60;
-	unsigned __int64 u68;
+	unsigned __int64 a;
+	unsigned __int64 b;
+	unsigned __int64 c;
+	unsigned __int64 d;
+	unsigned __int64 tx;
+	unsigned __int64 ty;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_vftable[];
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Matrix* apThis);
@@ -8197,12 +8197,12 @@ Matrix* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_ctor(Matrix* apThis)
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_Matrix_vftable;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
-	apThis->u50 = 0;
-	apThis->u58 = 0;
-	apThis->u60 = 0;
-	apThis->u68 = 0;
+	apThis->a = 0;
+	apThis->b = 0;
+	apThis->c = 0;
+	apThis->d = 0;
+	apThis->tx = 0;
+	apThis->ty = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_ctor
@@ -8344,8 +8344,8 @@ struct Point
 {
 	void** pVtable;
 	char pad08[0x38];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
+	unsigned __int64 x;
+	unsigned __int64 y;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_Point_vftable[];
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Point* apThis);
@@ -8354,8 +8354,8 @@ Point* Scaleform_GFx_AS3_Instances_fl_geom_Point_ctor(Point* apThis)
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_Point_vftable;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
+	apThis->x = 0;
+	apThis->y = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_ctor
@@ -8410,10 +8410,10 @@ struct Rectangle
 {
 	void** pVtable;
 	char pad08[0x38];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-	unsigned __int64 u50;
-	unsigned __int64 u58;
+	unsigned __int64 height;
+	unsigned __int64 width;
+	unsigned __int64 x;
+	unsigned __int64 y;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_vftable[];
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Rectangle* apThis);
@@ -8422,10 +8422,10 @@ Rectangle* Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_ctor(Rectangle* apThis)
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_vftable;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
-	apThis->u50 = 0;
-	apThis->u58 = 0;
+	apThis->height = 0;
+	apThis->width = 0;
+	apThis->x = 0;
+	apThis->y = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_ctor

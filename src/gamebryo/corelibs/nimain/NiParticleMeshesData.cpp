@@ -511,10 +511,10 @@ struct NiNode
     virtual void InsertChildAt();
     virtual void unk1e0();
     virtual void unk1e8();
-    virtual void unk1f0(uint32_t index, NiNode** out);
-    virtual void unk1f8(uint32_t index);
+    virtual void DetachChildAt(uint32_t index);
+    virtual void DetachChildAt(uint32_t index, NiNode** out);
     virtual void unk200();
-    virtual void unk208(uint32_t index, NiNode* mesh);
+    virtual void SetAt(uint32_t index, NiNode* mesh);
 
     long m_uiRefCount;
 };
@@ -580,15 +580,15 @@ void NiParticleMeshesData_RemoveParticle(NiParticleMeshesData* self, uint16_t us
 
     if (usParticle == usLastParticle)
     {
-        self->m_spParticleMeshes->unk1f8(usLastParticle);
+        self->m_spParticleMeshes->DetachChildAt(usLastParticle);
     }
     else
     {
         NiNode* spLastMesh = 0;
-        self->m_spParticleMeshes->unk1f0(usLastParticle, &spLastMesh);
+        self->m_spParticleMeshes->DetachChildAt(usLastParticle, &spLastMesh);
         uint32_t index = usParticle;
-        self->m_spParticleMeshes->unk1f8(index);
-        self->m_spParticleMeshes->unk208(index, spLastMesh);
+        self->m_spParticleMeshes->DetachChildAt(index);
+        self->m_spParticleMeshes->SetAt(index, spLastMesh);
 
         if (spLastMesh != 0)
         {

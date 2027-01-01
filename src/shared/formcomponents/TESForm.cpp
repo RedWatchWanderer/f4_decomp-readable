@@ -655,7 +655,7 @@ int TESForm_GetDataSizeAdded(TESForm* form) {
     TESHealthForm* pHealth = dynamic_cast<TESHealthForm*>(form);
     TESWeightForm* pWeight = dynamic_cast<TESWeightForm*>(form);
     TESAttackDamageForm* pAttack = dynamic_cast<TESAttackDamageForm*>(form);
-    int iretsize = 0;
+    unsigned int iretsize = 0;
     if (pValue) iretsize += 4;
     if (pHealth) iretsize += 4;
     if (pWeight) iretsize += 4;
@@ -1935,7 +1935,7 @@ uint32_t TESForm_GetFormTypeFromFormString(uint32_t aiFormString)
     if (aiFormString == ilastformstring)
         return lasttype;
 
-    uint32_t i = 0;
+    int i = 0;
     Entry* entry = formEnumString_0_iFormString;
     int64_t end = (int64_t)ppStaggerMagnitudeNames_2;
     do
@@ -5327,17 +5327,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_TESForm(BSTScatterTableBase* co
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -5911,8 +5907,7 @@ void BSTScatterTableBase_dtor_uint_TESForm(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_TESForm(entry, &entry->owner);
                 entry->data = 0;
@@ -5977,8 +5972,7 @@ void BSTScatterTableBase_dtor_BSFixedString_TESForm(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -6120,8 +6114,7 @@ void TESForm::AllFormsByEditorID::TESForm_AllFormsByEditorID_dtor()
     ScatterEntry* pEntry = table->m_pEntries;
     if (pEntry != nullptr)
     {
-        uint32_t i = table->m_uiCount;
-        while (i-- != 0)
+        for (uint32_t i = table->m_uiCount; i-- != 0;)
         {
             if (pEntry->next != nullptr)
             {

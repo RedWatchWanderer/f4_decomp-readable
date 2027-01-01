@@ -14,6 +14,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "shared/IBSTCreator.h"
+class IAIWorldLocation;
 
 // @f4 0x140716ca0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -181,7 +183,7 @@ void BGSVisitProceduresInitActorLocation_dtor(uint64_t *self)
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
     iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
     if (iAIWorldLocation2 != (int64_t *)0x0) {
-      (*reinterpret_cast<const StoredCallback2*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
     }
   }
   self[1] = 0;
@@ -257,7 +259,7 @@ void BGSVisitProceduresInitActorLocation::SetInitialLocation(IAIWorldLocation co
             p_Var2 = (uint64_t *)(uint64_t)(&((IAIWorldLocation *)v1)->QType());
             v4 = (int64_t *)(((uint8_t *)(ScatterTableFindValue((Owner *)((uint8_t *)(BSTSingletonImplicit_QInstance_IAIWorldLocation())), *(unsigned __int64 const *)(p_Var2)))));
             if (v4 != (int64_t *)0x0) {
-                (*(void (**)(int64_t *, int64_t *))(*v4 + 0x10))(v4,v1);
+                reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(v4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(v1));
             }
         }
         v5 = (uint64_t)((IAIWorldLocation *)a1)->Clone();
@@ -293,6 +295,7 @@ namespace ns_BGSVisitProceduresInitActorLocation_SetInitialRef {
 struct HandleTarget {
     uint64_t pad00;
     uint32_t refFlags;
+    unsigned int QHandleEntryIndex() const { return refFlags >> 11; }
 };
 
 struct HandleEntry {
@@ -319,7 +322,7 @@ static __forceinline bool IsValidHandle(uint32_t h) {
     if (((e.flags ^ h) & 0x3e00000) != 0) {
         return false;
     }
-    return (e.obj->refFlags >> 11) == idx;
+    return e.obj->QHandleEntryIndex() == idx;
 }
 
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialRef(BGSVisitProceduresInitActorLocation* self, const layout::BSPointerHandle_TESObjectREFR* ahRef) {

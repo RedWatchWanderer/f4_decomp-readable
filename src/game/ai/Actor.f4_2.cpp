@@ -1366,34 +1366,34 @@ void Actor::UpdateMotionDrivenState()
 
     bool bwantMotionDriven = true;
     bool bisMotionDriven = pmovement->IsMotionDriven();
-    bool blastAnimationDriven = false;
-    bool blastGraphDriven = false;
-    pCurrentProcess->GetLastGraphMotionVariables(blastAnimationDriven, blastGraphDriven);
-    bool bwantAnimationSynced = false;
-    bool bisGraphDriven = IsGraphSetGraphDriven() && !IsInScene277() && !IsInFurniture291() && bAllowGraphDrivenS_uValue_str;
-    if (blastGraphDriven != bisGraphDriven)
+    bool bisAllowingRotation = false;
+    bool bisGraphDriven = false;
+    pCurrentProcess->GetLastGraphMotionVariables(bisAllowingRotation, bisGraphDriven);
+    bool bwantAllowRotation = false;
+    bool bwantGraphDriven = IsGraphSetGraphDriven() && !IsInScene277() && !IsInFurniture291() && bAllowGraphDrivenS_uValue_str;
+    if (bisGraphDriven != bwantGraphDriven)
         ForceUpdateCachedMovementType();
 
     BSTSmartPointer<BSAnimationGraphManager> spanimGraph;
     if (GetAnimationGraphManagerImpl(spanimGraph)) {
         bool bwantAnimationDriven = false;
-        bool bvar7 = false;
+        bool bwantAnimationSynced = false;
         if (GetGraphVariableCacheBool(1, bwantAnimationDriven)) {
-            GetGraphVariableCacheBool(7, bvar7);
-            bwantMotionDriven = !bwantAnimationDriven && !bvar7;
+            GetGraphVariableCacheBool(7, bwantAnimationSynced);
+            bwantMotionDriven = !bwantAnimationDriven && !bwantAnimationSynced;
         }
-        if (GetGraphVariableCacheBool(0, bwantAnimationSynced))
-            bwantMotionDriven = !bwantAnimationDriven && !bvar7 && !bwantAnimationSynced;
+        if (GetGraphVariableCacheBool(0, bwantAllowRotation))
+            bwantMotionDriven = !bwantAnimationDriven && !bwantAnimationSynced && !bwantAllowRotation;
     }
-    bool bisAllowingRotation = false;
-    GetGraphVariableCacheBool(8, bisAllowingRotation);
-    bool bwantAllowRotation = spMovementController && spMovementController->GetInterface(IMovementQueryTweenerState_TypeString) && bwantMotionDriven;
+    bool bpathingInterruptibleIdle = false;
+    GetGraphVariableCacheBool(8, bpathingInterruptibleIdle);
+    bool bisMovementControllerPlayingIdle = spMovementController && spMovementController->GetInterface(IMovementQueryTweenerState_TypeString) && bwantMotionDriven;
 
-    if (blastGraphDriven != bisGraphDriven || bisMotionDriven != bwantMotionDriven || blastAnimationDriven != bwantAnimationSynced || bisAllowingRotation != bwantAllowRotation) {
+    if (bisGraphDriven != bwantGraphDriven || bisMotionDriven != bwantMotionDriven || bisAllowingRotation != bwantAllowRotation || bpathingInterruptibleIdle != bisMovementControllerPlayingIdle) {
         const BSAnimationGraphEvent& event = bwantMotionDriven ? AnimationSystemUtils::QMotionDrivenEvent()
-            : bwantAnimationSynced ? AnimationSystemUtils::QAllowRotationEvent() : AnimationSystemUtils::QAnimationDrivenEvent();
+            : bwantAllowRotation ? AnimationSystemUtils::QAllowRotationEvent() : AnimationSystemUtils::QAnimationDrivenEvent();
         Actor::ProcessEvent(event, 0);
-        pCurrentProcess->SetLastGraphMotionVariables(bwantAnimationSynced, bisGraphDriven);
+        pCurrentProcess->SetLastGraphMotionVariables(bwantAllowRotation, bwantGraphDriven);
     }
 }
 }   // namespace ns_Actor_UpdateMotionDrivenState

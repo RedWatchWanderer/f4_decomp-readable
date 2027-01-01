@@ -1752,7 +1752,7 @@ void BSCRC32_GenerateCRC_2(void*, int, int);
 
 int CollectUsedUniqueIDsVisitor_operator_call_ExtraDataList(CollectUsedUniqueIDsVisitor* apThis, void* arExtra)
 {
-    int uiignore;
+    unsigned int uiignore;
     unsigned short usuniqueID;
     int tmp3;
     unsigned char tmp4;
@@ -2510,7 +2510,7 @@ int HasQuestObjectFunctor_operator_call_BGSInventoryItem(HasQuestObjectFunctor* 
     {
         if (cur == 0)
         {
-            goto L_45;
+            break;
         }
         value3 = 1;
         if (ExtraDataList_HasQuestObjectAlias(cur->m18) != 0)
@@ -2520,7 +2520,6 @@ int HasQuestObjectFunctor_operator_call_BGSInventoryItem(HasQuestObjectFunctor* 
         }
         cur = (Object2*)cur->m10;
     } while (value3 == 1);
-    L_45: ;
     result = (apThis->bFound == result);
     return result != 0;
 }
@@ -2753,59 +2752,51 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, BGSInventoryItem_Stac
     {
         if (apThis->eCurrentFormType != LIGH_ID)
         {
-            if (apThis->eCurrentFormType != WEAP_ID)
+            if (apThis->eCurrentFormType == WEAP_ID)
             {
-                goto L_14b;
+                tmp2.currentObject = &currentObject;
+                value3 = arStack->usFlags;
+                tmp2.__this = apThis;
+                tmp3 = value3 & 7;
+                result3 = BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_cd15dccd(&tmp3, &tmp2);
             }
-            tmp2.currentObject = &currentObject;
-            value3 = arStack->usFlags;
-            tmp2.__this = apThis;
-            tmp3 = value3 & 7;
-            result3 = BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_cd15dccd(&tmp3, &tmp2);
-            goto L_14b;
         }
-        tmp4.currentObject = &currentObject;
-        value5 = arStack->usFlags;
-        tmp4.__this = apThis;
-        tmp5 = value5 & 7;
-        result4 = BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_ea0d1a46(&tmp5, &tmp4);
+        else
+        {
+            tmp4.currentObject = &currentObject;
+            value5 = arStack->usFlags;
+            tmp4.__this = apThis;
+            tmp5 = value5 & 7;
+            result4 = BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_ea0d1a46(&tmp5, &tmp4);
+        }
     }
     else
+    if (((*(unsigned char*)&arStack->usFlags) & 7) != 0)
     {
-        if (((*(unsigned char*)&arStack->usFlags) & 7) != 0)
+        pnpc = apThis->rRef->data_pObjectReference;
+        result5 = ExtraDataList_GetInstanceData(arStack->spExtra);
+        result6 = BGSObjectInstance_ctor_TESForm(&armor, apThis->pCurrentObj, result5);
+        int value10;
+        if (armor.spInstanceData != 0)
         {
-            pnpc = apThis->rRef->data_pObjectReference;
-            result5 = ExtraDataList_GetInstanceData(arStack->spExtra);
-            result6 = BGSObjectInstance_ctor_TESForm(&armor, apThis->pCurrentObj, result5);
-            int value10;
-            if (armor.spInstanceData != 0)
-            {
-                value10 = armor.spInstanceData->m56;
-            }
-            else
-            {
-                value10 = armor.pObject->m2a6;
-            }
-            result7 = TESObjectARMO_AddToBiped(&armor, pnpc->m1b8, apThis->rspBipedAnim, pnpc->m70 & 1, value10);
-            apThis->bOK = 1;
-            value11 = (TBO_InstanceData *)(armor.spInstanceData);
-            if (value11 != 0)
-            {
-                if (_InterlockedDecrement((long*)&value11->uiRefCount) == 0)
-                {
-                    result8 = value11->vf0(1);
-                }
-            }
+            value10 = armor.spInstanceData->m56;
+        }
+        else
+        {
+            value10 = armor.pObject->m2a6;
+        }
+        result7 = TESObjectARMO_AddToBiped(&armor, pnpc->m1b8, apThis->rspBipedAnim, pnpc->m70 & 1, value10);
+        apThis->bOK = 1;
+        value11 = (TBO_InstanceData *)(armor.spInstanceData);
+        if (value11 != 0 && _InterlockedDecrement((long*)&value11->uiRefCount) == 0)
+        {
+            result8 = value11->vf0(1);
         }
     }
-    L_14b: ;
     value12 = currentObject.spInstanceData;
-    if (value12 != 0)
+    if (value12 != 0 && _InterlockedDecrement((long*)&value12->uiRefCount) == 0)
     {
-        if (_InterlockedDecrement((long*)&value12->uiRefCount) == 0)
-        {
-            result9 = value12->vf0(1);
-        }
+        result9 = value12->vf0(1);
     }
     return BSContainer::Continue;
 }
@@ -5638,16 +5629,12 @@ struct NiControllerManager {
 
 extern "C" void NiControllerManager_DeactivateAll(NiControllerManager* self, float fEaseOutTime)
 {
-    uint32_t ui = 0;
-    if (self->m_kActiveSequences_m_uiUsed > 0) {
-        do {
-            void* pkSequence = self->m_kActiveSequences_m_pBase[ui];
-            void** vtable = *reinterpret_cast<void***>(pkSequence);
-            typedef void (*Fn)(void*, float, uint32_t);
-            Fn fn = reinterpret_cast<Fn>(vtable[0x140 / 8]);
-            fn(pkSequence, fEaseOutTime, 0);
-            ++ui;
-        } while (ui < self->m_kActiveSequences_m_uiUsed);
+    for (uint32_t ui = 0; ui < self->m_kActiveSequences_m_uiUsed; ++ui) {
+        void* pkSequence = self->m_kActiveSequences_m_pBase[ui];
+        void** vtable = *reinterpret_cast<void***>(pkSequence);
+        typedef void (*Fn)(void*, float, uint32_t);
+        Fn fn = reinterpret_cast<Fn>(vtable[0x140 / 8]);
+        fn(pkSequence, fEaseOutTime, 0);
     }
 }
 }   // namespace ns_NiControllerManager_DeactivateAll
@@ -9203,10 +9190,8 @@ struct ExtraInitActions {
 
 void ExtraInitActions::OnInit(void* arRef)
 {
-    InitActionI* node = upHead;
-    while (node != 0) {
+    for (InitActionI* node = upHead; node != 0; node = node->upNext) {
         node->OnInit(arRef);
-        node = node->upNext;
     }
 }
 }   // namespace ns_ExtraInitActions_OnInit

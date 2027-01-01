@@ -429,15 +429,14 @@ extern "C" void std_mersenne_twister_engine_seed(std_mersenne_twister_engine_see
     uint32_t value = seed;
     uint32_t i = 1;
     uint32_t* p = self->state;
-    uint64_t n = 0x26F;
-    do {
+    for (uint64_t n = 0x26F; n != 0; --n) {
         uint32_t high = value >> 30;
         value ^= high;
         value = value * 0x6C078965U + i;
         ++i;
         *p = value;
         ++p;
-    } while (--n);
+    }
     self->_Idx = 0x270;
 }
 

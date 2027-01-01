@@ -8774,7 +8774,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2_long_long_long
 struct Scaleform_GFx_AS3_DefArgs2_long_long
 {
     int m0; // +0x0
-    int m4; // +0x4
+    long _1; // +0x4
 };
 
 struct Object3
@@ -8818,7 +8818,7 @@ Scaleform_GFx_AS3_UnboxArgV2_long_long_long* Scaleform_GFx_AS3_UnboxArgV2_long_l
         Scaleform_GFx_AS3_Value_Convert2Int32(argv, &tmp, sub);
     }
     Object4* sub2 = (Object4*)&apArg1->m20;
-    sub2->m0 = da->m4;
+    sub2->m0 = da->_1;
     if (vm->HandleException == 0 && (unsigned int)apArg4 > 1)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(&argv->m20, &tmp, sub2);
@@ -9366,7 +9366,7 @@ struct Vector_object
     uint8_t unk08[0x70];
     int32_t typeId;
     uint8_t unk7c[0x54];
-    void* unkd0;
+    void* EnclosedClassTraits;
 };
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ConstructedObject*);
 
@@ -9376,7 +9376,7 @@ Vector_object* Scaleform_GFx_AS3_ClassTraits_fl_vec_Vector_object_ctor(Vector_ob
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor((ConstructedObject*)object);
     object->vtable = &Scaleform_GFx_AS3_ClassTraits_fl_vec_Vector_object_vftable;
-    object->unkd0 = 0;
+    object->EnclosedClassTraits = 0;
     object->typeId = 0xb;
     return object;
 }
@@ -9984,8 +9984,7 @@ void Scaleform_ArrayDH_dtor_ASStringNode(Scaleform_ArrayDH_Scaleform_Ptr_Scalefo
     unsigned __int64 value = apArg1->Data_Size;
     void* value3 = (uint8_t*)apArg1->Data_Data + (apArg1->Data_Size - 1) * 8;
     Object2* cur = (Object2*)value3;
-    unsigned __int64 cur2 = value;
-    while ((cur2) != 0)
+    for (unsigned __int64 cur2 = value; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)
         {
@@ -9996,7 +9995,6 @@ void Scaleform_ArrayDH_dtor_ASStringNode(Scaleform_ArrayDH_Scaleform_Ptr_Scalefo
             }
         }
         cur = (Object2*)((uint8_t*)cur - 0x8);
-        cur2 = cur2 - 1;
     }
     Scaleform_Memory_pGlobalHeap->Free(apArg1->Data_Data);
 }

@@ -302,7 +302,7 @@ struct BGSSceneActionPlayerDialogue;
 struct Arg1
 {
 	char pad00[0x90];
-	unsigned int u90;
+	unsigned int iDialogueTarget;
 	char pad94[0x4];
 	unsigned __int64 u98;
 	unsigned __int64 ua0;
@@ -334,7 +334,7 @@ void BGSSceneActionConversationBase_Copy();
 void BGSSceneActionPlayerDialogue_Copy(BGSSceneActionPlayerDialogue* apThis, Arg1* apCopy)
 {
 	BGSSceneActionConversationBase_Copy();
-	apThis->iDialogueTarget = apCopy->u90;
+	apThis->iDialogueTarget = apCopy->iDialogueTarget;
 	apThis->u98 = apCopy->u98;
 	apThis->ub8 = apCopy->ub8;
 	apThis->ua0 = apCopy->ua0;
@@ -499,11 +499,11 @@ struct BGSSceneActionPlayerDialogue;
 struct BGSSceneActionPlayerDialogue
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int iFlags;
 	char pad14[0x74];
-	unsigned __int64 u88;
+	unsigned __int64 pCurrentTopic;
 	char pad90[0x48];
-	unsigned __int64 ud8;
+	unsigned __int64 pTopic;
 	unsigned int ue0;
 };
 
@@ -511,12 +511,12 @@ unsigned __int64 BGSSceneAction_Revert();
 
 void BGSSceneActionPlayerDialogue_Revert(BGSSceneActionPlayerDialogue* apThis)
 {
-	apThis->u10 = apThis->u10 & 0xfdffbfff;
-	apThis->ud8 = 0;
+	apThis->iFlags = apThis->iFlags & 0xfdffbfff;
+	apThis->pTopic = 0;
 	unsigned __int64 revert = BGSSceneAction_Revert();
 	unsigned __int64 v0 = revert;
 	apThis->ue0 = 4;
-	apThis->u88 = 0;
+	apThis->pCurrentTopic = 0;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_Revert
 

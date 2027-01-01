@@ -531,7 +531,7 @@ public:
 bool BSTScatterTableBase::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel(const uint64_t& aKey, const TableValue& aValue, bool& arPreviousValue)
 {
     uint32_t hash = HashKey(aKey);
-    uint32_t iresult;
+    int iresult;
     while ((iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(pTable, hash, aKey, aValue, arPreviousValue)) == 0)
         BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy();
     return iresult == 1;

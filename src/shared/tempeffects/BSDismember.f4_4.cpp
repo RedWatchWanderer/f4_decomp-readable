@@ -679,14 +679,14 @@ void BGSDismembermentManager::PostprocessCut(NiPointer<NiNode>& aOutput, Dismemb
 
     BoneMap boneMap;
     {
-        CollectBonesFunctor cb = { &stumpCenter, &arInput, &limbCenter, &boneMap, this, limbGeomName, &limbA };
+        CollectBonesFunctor collectBones = { &stumpCenter, &arInput, &limbCenter, &boneMap, this, limbGeomName, &limbA };
         BSTArrayIterator<BSDismember::DismemberCSData*> it = begin(arInput.PostProcessShapeDataArray);
         BSTArrayIterator<BSDismember::DismemberCSData*> itEnd = end(arInput.PostProcessShapeDataArray);
         // Q14: the iterator is reached through its address, which keeps it in its stack slot
         BSTArrayIterator<BSDismember::DismemberCSData*>* pIt = &it;
         for (; *pIt != itEnd; ++*pIt)
         {
-            if (BSDismember_lambda_e4217d57_operator_call(&cb, **pIt) != kForEachContinue)
+            if (BSDismember_lambda_e4217d57_operator_call(&collectBones, **pIt) != kForEachContinue)
                 break;
         }
     }
@@ -694,9 +694,9 @@ void BGSDismembermentManager::PostprocessCut(NiPointer<NiNode>& aOutput, Dismemb
     BSDismember::CloneDimensions dimensions;
     BSDismember::FindRootFunctor fr(boneMap);
     fr(arInput.CreationData.spModelRoot);
-    BSDismember::CloneBoneFunctor cproc(boneMap, &arInput, dimensions, fr.pRoot);
-    NiPointer<NiNode> sprootBoneParent(cproc.CloneRoot());
-    NiNode* pHitBone = cproc.pHitBone;
+    BSDismember::CloneBoneFunctor cb(boneMap, &arInput, dimensions, fr.pRoot);
+    NiPointer<NiNode> sprootBoneParent(cb.CloneRoot());
+    NiNode* pHitBone = cb.pHitBone;
 
     if (limbA.size && sprootBoneParent && pHitBone)
     {

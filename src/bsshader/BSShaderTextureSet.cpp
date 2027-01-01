@@ -304,7 +304,7 @@ void BSTextureSet::AttemptPrefetch(TextureHandle* apOutHandles, PrefetchArgs con
     PrefetchArgs const* args = apArgsA;
     size_t remaining = auiArgCount;
     do {
-        const int itype = args->eTextureType;
+        const BSShaderProperty::TextureTypeEnum itype = args->eTextureType;
         const bool bSRGB = args->bSRGB;
         const char* pname = ((::BSTextureSet *)this)->GetTextureFilename(itype);
         if (pname != nullptr) {
@@ -400,9 +400,15 @@ struct NiBinaryStream
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size); // slot 5
+    virtual uint64_t DoRead(void* buffer, uint32_t size); // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos; // 0x08
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: RTTI
@@ -433,7 +439,7 @@ void BSShaderTextureSet::LoadBinary(NiStream& kStream)
     NiObject_LoadBinary(this, &kStream);
     NiBinaryStream* in = kStream.m_pkIstr;
     int32_t count = 0;
-    in->m_uiAbsoluteCurrentPos += in->Read(&count, 4);
+    in->Read(&count, 4);
     for (int32_t i = 0; i < count; ++i)
     {
         kStream.LoadCStringAsFixedString(&textures[i]);
@@ -473,6 +479,12 @@ public:
     virtual size_t DoWrite(const void* buffer, size_t bytes);   // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Write(const void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: modding community (NiStream: its output stream at +0x3A0)
@@ -486,7 +498,7 @@ template <class T>
 inline void TextureSetSaveBinary(NiStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSShaderTextureSet@@); the fields this function saves

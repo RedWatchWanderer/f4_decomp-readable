@@ -75024,7 +75024,7 @@
 "?CombatBlackboardManager_AddMember@ns_init_LastFleeDoorKey@@YAXPEAXPEAUKeyObject@1@@Z":"0x141001b70",
 "?CombatBlackboardMemberBase_ctor@ns_init_FindAttackLocationFailedTimeStampKey@@YAXPEAXPEBD@Z":"0x141001360",
 "?CombatBlackboardMemberBase_ctor@ns_init_LastFleeDoorKey@@YAXPEAUKeyObject@1@PEBD@Z":"0x141001360",
-"?CombatBlackboard_Set_AITimeStamp@ValueTable@ns_CombatBehaviorSetBlackboardData_ctor@@QEAAXAEBIAEBM@Z":"0x14088a670",
+"?CombatBlackboard_Set_AITimeStamp@CombatBlackboard@ns_CombatBehaviorSetBlackboardData_ctor@@QEAAXAEBIAEBM@Z":"0x14088a670",
 "?CombatBlackboard_Set_AITimeStamp@ns_CombatBlackboard_Set@@YAXPEAX0PEAM@Z":"0x14088a670",
 "?CombatCoveredPath_GetClassType_local_static_guard@ns_CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation@@3IA":"0x145a59528",
 "?CombatCoveredPath_GetClassType_local_static_guard@ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation@@3IA":"0x145a59528",

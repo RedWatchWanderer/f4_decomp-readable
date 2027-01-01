@@ -331,7 +331,7 @@ static inline BSPointerHandle<TESObjectREFR> GetHandle(TESObjectREFR *apObject) 
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void ReadFloat(float &) = 0;
   virtual void ReadDouble(double &) = 0;
   virtual void ReadInt(int &) = 0;
@@ -343,7 +343,7 @@ public:
   virtual void ReadString(void *) = 0;
   virtual void ReadBool(bool &) = 0;
   virtual void ReadLocation(void *) = 0;
-  virtual void ReadFormID(unsigned &) = 0;
+  virtual void DoReadNumericID(unsigned &) = 0;
 };
 class NiPoint3 {
 public:
@@ -393,7 +393,7 @@ void PathingRequestFlyAction::Read(BSPathingStreamRead &arStream) {
   arStream.ReadBool(bhasTarget);
   if (bhasTarget) {
     unsigned formID;
-    arStream.ReadFormID(formID);
+    arStream.DoReadNumericID(formID);
     TESForm *pform = TESForm::GetFormByNumericID(formID);
     hTarget = GetHandle(pform ? pform->AsReference() : 0);
   }
@@ -402,19 +402,19 @@ void PathingRequestFlyAction::Read(BSPathingStreamRead &arStream) {
   arStream.ReadBool(bhasIdle);
   if (bhasIdle) {
     unsigned formID;
-    arStream.ReadFormID(formID);
+    arStream.DoReadNumericID(formID);
     pFormEntry = AsIdle(TESForm::GetFormByNumericID(formID));
   }
   arStream.ReadBool(bhasIdle);
   if (bhasIdle) {
     unsigned formID;
-    arStream.ReadFormID(formID);
+    arStream.DoReadNumericID(formID);
     pFormAction = AsIdle(TESForm::GetFormByNumericID(formID));
   }
   arStream.ReadBool(bhasIdle);
   if (bhasIdle) {
     unsigned formID;
-    arStream.ReadFormID(formID);
+    arStream.DoReadNumericID(formID);
     pFormActionFailed = AsIdle(TESForm::GetFormByNumericID(formID));
   }
   arStream.ReadBool(bDisableCollisionChecks);

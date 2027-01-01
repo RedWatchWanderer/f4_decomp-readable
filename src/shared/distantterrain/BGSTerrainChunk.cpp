@@ -5498,7 +5498,7 @@ struct BSSafeSleep
 
 void BSResource_REntryCache_AcquireReadCtrl_BGSTerrainChunk(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
-	long oldCount = apCtrl->iValue & 0x7fffffff;
+	unsigned int oldCount = apCtrl->iValue & 0x7fffffff;
 	long iOld;
 	while ((iOld = apCtrl->CompareExchange(oldCount, oldCount + 1)) != oldCount)
 	{
@@ -5619,7 +5619,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x3ff) == 0) {
             Sleep(0);
@@ -5628,7 +5628,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BG
         }
     }
     QueueA[i & 0x3ff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x3ff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -6643,14 +6643,14 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name
 void* BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk() {
     for (;;) {
-        long i = uiQueueStart;
+        unsigned int i = uiQueueStart;
         if (i == uiQueueEnd) {
             return nullptr;
         }
         if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i) {
             void* pelement = QueueA[i & 0x3ff];
             QueueA[i & 0x3ff] = nullptr;
-            long j = uiQueueFetched;
+            unsigned int j = uiQueueFetched;
             if (!QueueA[uiQueueFetched & 0x3ff]) {
                 do {
                     if (uiQueueFetched == uiQueueStart) {
@@ -8443,8 +8443,7 @@ Entry* BSResource_Streamer_TableFind_BGSTerrainChunk(BSResource_Streamer* self, 
     Entry* preq = 0;
     uint32_t active = self->TableActive;
     uint32_t idx = (apEntry >> 4) & 0x3ff;
-    uint32_t count = 0x400;
-    while (active != 0 && count != 0) {
+    for (uint32_t count = 0x400; active != 0 && count != 0; --count) {
         Entry* e = self->pTableA[idx];
         if (!e) {
             active = 0;
@@ -8456,7 +8455,6 @@ Entry* BSResource_Streamer_TableFind_BGSTerrainChunk(BSResource_Streamer* self, 
             --active;
         }
         idx = (idx * 5 + 1) & 0x3ff;
-        --count;
     }
     return preq;
 }
@@ -8563,7 +8561,7 @@ struct BSResource_EntryDB_BGSBtrDB_DBTraits
 
 int BSResource_EntryDB_BGSBtrDB_DBTraits_WaitFor(BSResource_EntryDB_BGSBtrDB_DBTraits* owner, BSResource_RHandleType* arHandle, bool abFlush, uint32_t auiMaxPriority)
 {
-    int eresult = BSResource::EC_NOT_EXIST;
+    BSResource::ErrorCode eresult = BSResource::EC_NOT_EXIST;
     void* pentry = arHandle->pEntry;
     if (pentry)
     {

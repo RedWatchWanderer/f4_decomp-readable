@@ -1712,18 +1712,14 @@ void Scaleform::ArrayBase<DisplayEntryArrayData>::InsertAt(
 
     if (newCount > oldCount) {
         Entry* slot = Data.elems + oldCount;
-        size_t remaining = newCount - oldCount;
-        if (remaining == 0)
-            goto afterInit;
-        do {
+        for (size_t remaining = newCount - oldCount; remaining != 0; --remaining) {
             if (slot) {
                 slot->pCharacter = 0;
                 slot->TreeIndex = 0xFFFFFFFFu;
                 slot->MaskTreeIndex = 0xFFFFFFFFu;
             }
             ++slot;
-        } while (--remaining);
-    afterInit: ;
+        }
     }
 
     size_t count = Data.count;
@@ -2776,19 +2772,18 @@ bool DisplayList::RemoveDisplayObject(void* owner, void* ch)
         {
             if (cur2->m0 == ch)
             {
-                goto L_39;
+                if (cur >= 0)
+                {
+                    ++ModId;
+                    result = Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(this, owner, cur, value);
+                    pCachedChar = 0;
+                }
+                break;
             }
             cur = cur + 1;
             cur2 = (Object2*)((uint8_t*)cur2 + 0x10);
         } while (((unsigned __int64)(cur)) < (unsigned __int64)value);
         return false;
-        L_39: ;
-        if (cur >= 0)
-        {
-            ++ModId;
-            result = Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(this, owner, cur, value);
-            pCachedChar = 0;
-        }
     }
     return false;
 }
@@ -4076,12 +4071,10 @@ void Scaleform_ArrayData_Resize_DepthToIndexMapElem(Scaleform_ArrayData* array, 
 
     if (newSize > oldCount) {
         uint64_t* slot = array->Data + oldCount;
-        uint64_t remaining = newSize - oldCount;
-        while (remaining != 0) {
+        for (uint64_t remaining = newSize - oldCount; remaining != 0; --remaining) {
             if (slot)
                 *slot = (uint64_t)-1;
             slot++;
-            remaining--;
         }
     }
 }
@@ -4108,14 +4101,12 @@ void Scaleform_ArrayData_Resize_DisplayEntry(Scaleform_ArrayData* array, uint64_
 
     if (newSize > oldSize) {
         DisplayEntry* entry = &array->Data[oldSize];
-        uint64_t remaining = newSize - oldSize;
-        while (remaining != 0) {
+        for (uint64_t remaining = newSize - oldSize; remaining != 0; --remaining) {
             if (entry != 0) {
                 entry->pCharacter = 0;
                 entry->unk08 = 0xffffffffffffffff;
             }
             ++entry;
-            --remaining;
         }
     }
 }

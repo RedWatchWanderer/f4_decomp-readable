@@ -699,37 +699,36 @@ void quickSortRecursive<hkcdOperandImpl::SrcPoly, CmpFn>(hkcdOperandImpl::SrcPol
     int i, j;
     __declspec(align(16)) hkcdOperandImpl::SrcPoly str;
 
-begin:
-    i = h;
-    j = d;
+    for (;;) {
+        i = h;
+        j = d;
 
-    str = pArr[(d + h) >> 1];
+        str = pArr[(d + h) >> 1];
 
-    do {
-        while (cmpLess(pArr[j], str)) {
-            j++;
-        }
-        while (cmpLess(str, pArr[i])) {
-            i--;
-        }
-        if (i >= j) {
-            if (i != j) {
-                hkcdOperandImpl::SrcPoly zal;
-                zal = pArr[i];
-                pArr[i] = pArr[j];
-                pArr[j] = zal;
+        do {
+            while (cmpLess(pArr[j], str)) {
+                j++;
             }
-            i--;
-            j++;
-        }
-    } while (j <= i);
+            while (cmpLess(str, pArr[i])) {
+                i--;
+            }
+            if (i >= j) {
+                if (i != j) {
+                    hkcdOperandImpl::SrcPoly zal;
+                    zal = pArr[i];
+                    pArr[i] = pArr[j];
+                    pArr[j] = zal;
+                }
+                i--;
+                j++;
+            }
+        } while (j <= i);
 
-    if (d < i) {
-        quickSortRecursive(pArr, d, i, cmpLess);
-    }
-    if (j < h) {
+        if (d < i) {
+            quickSortRecursive(pArr, d, i, cmpLess);
+        }
+        if (j >= h) break;
         d = j;
-        goto begin;
     }
 }
 

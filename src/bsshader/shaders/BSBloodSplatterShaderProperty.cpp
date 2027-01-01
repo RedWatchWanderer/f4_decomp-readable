@@ -124,7 +124,7 @@ struct BloodSplatterShaderPropertyView {
 // Rebuilds the single blood-splatter pass when the render mode changed, then returns the pass list.
 BloodSplatterPassList* GetRenderPasses(BloodSplatterShaderPropertyView* property, void* geometry, uint32_t renderMode, void* accumulator)
 {
-    uint32_t idebugPasses = renderMode << 8;
+    int idebugPasses = renderMode << 8;
     if (property->iLastRenderPassState != idebugPasses) {
         BSShaderProperty_RenderPassArray_Clear(&property->kRenderPassList);
         BloodSplatterRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&property->kRenderPassList, BSBloodSplatterShader_pInstance, property, geometry,

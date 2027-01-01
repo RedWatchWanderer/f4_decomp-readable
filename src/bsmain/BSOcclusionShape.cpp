@@ -22,9 +22,9 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0x10];
-    int m10;
-    int m14;
-    int m18;
+    int kCenter_x;
+    int kCenter_y;
+    int kCenter_z;
     uint8_t pad1c[0x4];
     int m20;
     float m24;
@@ -66,9 +66,9 @@ struct Object2
 
 void BSOcclusionShape_CopyMembers(Object* apArg1, Object2* pDest)
 {
-    pDest->kCenter_x = apArg1->m10;
-    pDest->kCenter_y = apArg1->m14;
-    pDest->kCenter_z = apArg1->m18;
+    pDest->kCenter_x = apArg1->kCenter_x;
+    pDest->kCenter_y = apArg1->kCenter_y;
+    pDest->kCenter_z = apArg1->kCenter_z;
     (&pDest->bDirtyVertices)[0] = 1;
     float z2 = apArg1->m2c;
     float y2 = apArg1->m28;

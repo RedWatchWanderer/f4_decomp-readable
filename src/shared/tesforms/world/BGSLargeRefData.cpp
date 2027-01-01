@@ -1615,16 +1615,12 @@ void BSTScatterTableBase_KillTable_uint_BSTArray_BGSLargeRefData_REF_CELL_DATA(B
 {
     BSTScatterTableEntry* pentry = cont->pTable;
     if (pentry) {
-        int uisize = cont->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (unsigned int uisize = cont->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* head = cont->pTable;
@@ -1684,22 +1680,17 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_QueuedPromoteLargeRefere
 	BSTScatterTableEntry* pentry = pTable;
 	if (pentry)
 	{
-		uint32_t uisize = uiSize;
-		if (uisize)
+		for (uint32_t uisize = uiSize; uisize-- != 0;)
 		{
-			do
+			if (pentry->pNext)
 			{
-				--uisize;
-				if (pentry->pNext)
-				{
-					aFunctor(pentry, &pentry->Value);
-					QueuedPromoteLargeReferencesTask* v = pentry->Value;
-					pentry->pNext = 0;
-					if (v && AtomicDecrement(&v->iRefCount) == 0)
-						delete v;
-				}
-				++pentry;
-			} while (uisize);
+				aFunctor(pentry, &pentry->Value);
+				QueuedPromoteLargeReferencesTask* v = pentry->Value;
+				pentry->pNext = 0;
+				if (v && AtomicDecrement(&v->iRefCount) == 0)
+					delete v;
+			}
+			++pentry;
 		}
 		if (abFreeMemory)
 		{
@@ -2296,13 +2287,9 @@ struct ShutdownTable {
 void ShutdownTable::BSTScatterTableBase_dtor_BGSLargeRefData() {
     ShutdownEntry* entry = entries;
     if (entry) {
-        uint32_t remaining = bounds.uiSize;
-        if (remaining) {
-            do {
-                --remaining;
-                entry->Clear();
-                ++entry;
-            } while (remaining);
+        for (uint32_t remaining = bounds.uiSize; remaining-- != 0;) {
+            entry->Clear();
+            ++entry;
         }
 
         ReleaseTableStorage(entries);

@@ -2957,8 +2957,7 @@ void BSTScatterTableBase_dtor_ShapeRef(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_ShapeRef(entry, &entry->owner);
                 entry->data = 0;
@@ -5335,14 +5334,9 @@ struct std__Tree_node_std_pair_char_double_void_ptr
 std__Tree_node_std_pair_char_double_void_ptr* std_Tree_val_std_Tree_simple_types_std_pair_char_double_Max(std__Tree_node_std_pair_char_double_void_ptr* _Pnode)
 {
     std__Tree_node_std_pair_char_double_void_ptr* result = _Pnode;
-    std__Tree_node_std_pair_char_double_void_ptr* node = _Pnode->_Right;
-    if (node->_Isnil == 0)
+    for (std__Tree_node_std_pair_char_double_void_ptr* node = _Pnode->_Right; node->_Isnil == 0; node = node->_Right)
     {
-        do
-        {
-            result = node;
-            node = node->_Right;
-        } while (node->_Isnil == 0);
+        result = node;
     }
     return result;
 }
@@ -5361,14 +5355,9 @@ struct std__Tree_node_std_pair_char_std_pair_long_double_void_ptr
 std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* std_Tree_val_Max_char(std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Pnode)
 {
     std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* result = _Pnode;
-    std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* node = _Pnode->_Right;
-    if (node->_Isnil == 0)
+    for (std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* node = _Pnode->_Right; node->_Isnil == 0; node = node->_Right)
     {
-        do
-        {
-            result = node;
-            node = node->_Right;
-        } while (node->_Isnil == 0);
+        result = node;
     }
     return result;
 }
@@ -5411,12 +5400,8 @@ struct TreeContainer {
 // tree is empty.  src: reasoned name (leftmost lookup of an ordered tree)
 std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* std_Tree_val_Min_char(TreeContainer* _Pnode) {
     std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* result = (std__Tree_node_std_pair_char_std_pair_long_double_void_ptr*)_Pnode;
-    std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* node = _Pnode->_Left;
-    if (!node->_Isnil) {
-        do {
-            result = node;
-            node = node->_Left;
-        } while (!node->_Isnil);
+    for (std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* node = _Pnode->_Left; !node->_Isnil; node = node->_Left) {
+        result = node;
     }
     return result;
 }
@@ -5785,11 +5770,11 @@ struct hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_
 
 extern "C" hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_Struct* hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve(hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_Struct* self, hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_Struct* out, void* alloc, uint32_t n)
 {
-    uint32_t capacity = self->unk0c & 0x3fffffff;
-    if ((int32_t)capacity < (int32_t)n)
+    int capacity = self->unk0c & 0x3fffffff;
+    if (capacity < (int32_t)n)
     {
-        uint32_t cap2 = capacity + capacity;
-        if ((int32_t)n < (int32_t)cap2)
+        int cap2 = capacity + capacity;
+        if ((int32_t)n < cap2)
         {
             n = cap2;
         }

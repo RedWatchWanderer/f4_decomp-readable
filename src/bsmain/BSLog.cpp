@@ -494,22 +494,22 @@ void LogWriteThread::RemoveLog(BSLog* apLog)
                 found = i;
             ++i;
         } while (i < iSize);
-        if (found == 0xFFFFFFFFu)
-            goto unlock;
-        if (iSize == 1)
+        if (found != 0xFFFFFFFFu)
         {
-            if (kLogs.data != nullptr)
-                kLogs.size = 0;
-        }
-        else
-        {
-            BSTArrayBase_MoveItems(&kLogs.size, kLogs.data, found, found + 1u,
-                          iSize - found - 1u, sizeof(BSLog*));
-            --kLogs.size;
+            if (iSize == 1)
+            {
+                if (kLogs.data != nullptr)
+                    kLogs.size = 0;
+            }
+            else
+            {
+                BSTArrayBase_MoveItems(&kLogs.size, kLogs.data, found, found + 1u,
+                              iSize - found - 1u, sizeof(BSLog*));
+                --kLogs.size;
+            }
         }
     }
 
-unlock:
     if (pLock != nullptr)
     {
         uint32_t uiLockCount = pLock->lockCount;
@@ -715,22 +715,22 @@ int BSSystemFile_DoWrite(BSSystemFile*, __int64, __int64, __int64);
 int WriteToFile_BSSystemFile_char(BSSystemFile* akFile, __int64 pBuffer, int auiBufferLength)
 {
     __int64 scurBufferPos;
-    __int64 uiremainingSize;
-    __int64 uibytesWritten;
-    unsigned char bsuccess;
+    unsigned __int64 uiremainingSize;
+    unsigned __int64 uibytesWritten;
+    bool bsuccess;
     unsigned int doWrite;
     scurBufferPos = pBuffer;
     uiremainingSize = (unsigned int)auiBufferLength;
     uibytesWritten = 0;
-    bsuccess = 1;
+    bsuccess = true;
     if (auiBufferLength != (unsigned int)0) {
         again:
-        if (bsuccess != 0) {
+        if (bsuccess) {
             doWrite = BSSystemFile_DoWrite(akFile, scurBufferPos, uiremainingSize, (__int64)&uibytesWritten);
             akFile->uiFlags &= -2147483647 - 1;
             akFile->uiFlags |= (int)doWrite;
             if (doWrite != 0) {
-                bsuccess = 0;
+                bsuccess = false;
             } else {
                 uiremainingSize -= uibytesWritten;
                 scurBufferPos += uibytesWritten;

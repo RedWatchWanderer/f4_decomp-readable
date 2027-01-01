@@ -99,11 +99,10 @@ void SettingHandlerMap_InstallSettingHandler(Setting* pSetting, void (*apFn)(con
         if ((__int64)*(__int64*)((char*)(v1126) + (v1131)*8 + 16) != (__int64)0) {
             v1133 = 0;
             v1134 = 0;
-            LocalL:;
-            if ((__int64)*(__int64*)((char*)(v1132)) != (__int64)v1006) {
+            while ((__int64)*(__int64*)((char*)(v1132)) != (__int64)v1006) {
                 v1134 = (__int64)(v1132);
                 v1132 = (__int64)(*(__int64*)((char*)(v1132) + 16));
-                if (v1132 != (__int64)*(__int64*)((char*)(v1112) + 24)) goto LocalL;
+                if (v1132 != (__int64)*(__int64*)((char*)(v1112) + 24)) continue;
                 return;
             }
             v1138 = (__int64)(*(__int64*)((char*)(v1132) + 16));
@@ -820,8 +819,7 @@ void BSTScatterTableBase_dtor_Setting_BSTScatterTableHeapAllocator(BSTScatterTab
     if (map->pTable)
     {
         MapEntry* entry = map->pTable;
-        uint32_t remaining = map->uiSize;
-        while (remaining--)
+        for (uint32_t remaining = map->uiSize; remaining-- != 0;)
         {
             if (entry->next)
             {

@@ -1038,7 +1038,7 @@ struct Value
     uint32_t unk04;
     Scaleform_GFx_AS3_WeakProxy* Bonus;
     void* unk10;
-    void* unk18;
+    void* value_2;
 };
 
 struct MemoryHeap
@@ -1077,7 +1077,7 @@ void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Destruct(Value* p)
         p->Bonus = 0;
         p->Flags &= 0xfffffde0;
         p->unk10 = 0;
-        p->unk18 = 0;
+        p->value_2 = 0;
     }
     else
     {
@@ -4114,8 +4114,8 @@ struct Object5;
 struct Object
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    void* m18; // +0x18
+    char* Name; // +0x10
+    char* NamespaceName; // +0x18
 };
 
 struct Object2
@@ -4169,14 +4169,14 @@ void ThunkInfo::EmptyFunc(Object* ti, Object2* vm)
 {
     void* str;
     Scaleform_String_ctor_char_SF_String_2(&str, "The method ");
-    if (ti->m18 != 0)
+    if (ti->NamespaceName != 0)
     {
-        Scaleform_String_AppendString_char(&str, ti->m18, -1);
+        Scaleform_String_AppendString_char(&str, ti->NamespaceName, -1);
         Scaleform_String_AppendString_char(&str, "::", -1);
     }
-    if (ti->m10 != 0)
+    if (ti->Name != 0)
     {
-        Scaleform_String_AppendString_char(&str, ti->m10, -1);
+        Scaleform_String_AppendString_char(&str, ti->Name, -1);
         Scaleform_String_AppendString_char(&str, "()", -1);
     }
     Scaleform_String_AppendString_char(&str, " is not implemented\012", -1);
@@ -4528,14 +4528,14 @@ struct Object
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    bool Result; // +0x0
 };
 
 
 Object2* Scaleform_GFx_AS3_XMLSupport_EqualsQName(void* __restrict apArg1, Object2* apArg2, Object* __restrict result)
 {
     result->m0 = 0;
-    apArg2->m0 = 0;
+    apArg2->Result = 0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupport_EqualsQName
@@ -4627,7 +4627,7 @@ struct Object
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    bool Result; // +0x0
 };
 
 struct Object3
@@ -4639,7 +4639,7 @@ struct Object3
 Object2* Scaleform_GFx_AS3_XMLSupport_EqualsXML_Value(void* apArg1, Object2* apArg2, Object* stop, Object3* result)
 {
     stop->m0 = 1;
-    apArg2->m0 = 0;
+    apArg2->Result = 0;
     result->m0 = 0;
     return apArg2;
 }
@@ -4685,7 +4685,7 @@ struct XML
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void Finalize_GC();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -4781,14 +4781,14 @@ struct Object
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    bool Result; // +0x0
 };
 
 
 Object2* Scaleform_GFx_AS3_XMLSupport_EqualsXMLList(void* __restrict apArg1, Object2* apArg2, Object* __restrict result)
 {
     result->m0 = 0;
-    apArg2->m0 = 0;
+    apArg2->Result = 0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupport_EqualsXMLList
@@ -6416,18 +6416,15 @@ void Scaleform_GFx_AS3_FindGOProperty(__int64 result, __int64 vm, __int64 go, __
     if (value5 != 0) {
         do {
             ptr = *(__int64*)((char*)*(__int64*)go + index * 8);
-            if (ctr != 0) {
-                if (value4 != ((Traits*)*(__int64*)(ptr + 0x28))->Unk_07()) goto done;
-            }
-            locals.first = 12;
-            locals.third = 0;
-            locals.fourth = ptr;
-            if (ptr != 0) {
-                *(int*)(ptr + 0x20) = ((unsigned int)*(int*)(ptr + 0x20) + 1) & -1883242497;
-            }
-            Scaleform_GFx_AS3_FindPropertyWith(result, vm, (__int64)&locals, mn, Scaleform::GFx::AS3::FindGet);
-            if (((unsigned char)ptr & 1) == 0) {
+            if (ctr == 0 || value4 == ((Traits*)*(__int64*)(ptr + 0x28))->Unk_07()) {
+                locals.first = 12;
+                locals.third = 0;
+                locals.fourth = ptr;
                 if (ptr != 0) {
+                    *(int*)(ptr + 0x20) = ((unsigned int)*(int*)(ptr + 0x20) + 1) & -1883242497;
+                }
+                Scaleform_GFx_AS3_FindPropertyWith(result, vm, (__int64)&locals, mn, Scaleform::GFx::AS3::FindGet);
+                if (((unsigned char)ptr & 1) == 0 && ptr != 0) {
                     value6 = *(int*)(ptr + 0x20);
                     if ((value6 & 4194303) != 0) {
                         value7 = value6 - 1;
@@ -6436,12 +6433,10 @@ void Scaleform_GFx_AS3_FindGOProperty(__int64 result, __int64 vm, __int64 go, __
                         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value8);
                     }
                 }
+                if (Scaleform_GFx_AS3_PropRef_operator_cast_bool(result) != 0) break;
             }
-            if (Scaleform_GFx_AS3_PropRef_operator_cast_bool(result) != 0) goto done2;
-            done:
             ++index;
         } while ((unsigned __int64)index < (unsigned __int64)value5);
-        done2:;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_FindGOProperty
@@ -9172,17 +9167,12 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 void Scaleform_GFx_AS3_NamespaceSet_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
   uint64_t value1;
-  uint64_t index;
 
   value1 = *(uint64_t *)(self + 0x30);
-  index = 0;
-  if (value1 != 0) {
-    do {
-      if (*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) != 0) {
-        (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 0x28) + index * 8));
-      }
-      index = index + 1;
-    } while (index < value1);
+  for (uint64_t index = 0; index < value1; ++index) {
+    if (*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) != 0) {
+      (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 0x28) + index * 8));
+    }
   }
   return;
 }
@@ -13831,7 +13821,7 @@ class DisplayObjectBase {
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void GetMatrix();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -15356,7 +15346,7 @@ struct DisplayObjectBase
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void GetMatrix();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -16654,7 +16644,7 @@ struct VM
     uint64_t unkB0;
     uint64_t ExceptionObj_Bonus;
     uint64_t ExceptionObj_value_VNumber;
-    uint64_t ExceptionObj_value_VS__2;
+    uint64_t ExceptionObj_value_2;
     uint64_t GlobalObjects_Data_Data;
     uint64_t GlobalObjects_Data_Size;
     uint64_t GlobalObjects_Data_Policy;
@@ -16679,7 +16669,7 @@ struct VM
     uint64_t unk178;
     uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t CallStack_DefaultValue_Invoker_value_VNumber;
-    uint64_t CallStack_DefaultValue_Invoker_value_VS__2;
+    uint64_t CallStack_DefaultValue_Invoker_value_2;
     uint64_t SystemDomain;
     uint64_t CurrentDomain;
     uint64_t PublicNamespace;
@@ -16807,7 +16797,7 @@ struct VM
     uint64_t unkB0;
     uint64_t ExceptionObj_Bonus;
     uint64_t ExceptionObj_value_VNumber;
-    uint64_t ExceptionObj_value_VS__2;
+    uint64_t ExceptionObj_value_2;
     uint64_t GlobalObjects_Data_Data;
     uint64_t GlobalObjects_Data_Size;
     uint64_t GlobalObjects_Data_Policy;
@@ -16832,7 +16822,7 @@ struct VM
     uint64_t unk178;
     uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t CallStack_DefaultValue_Invoker_value_VNumber;
-    uint64_t CallStack_DefaultValue_Invoker_value_VS__2;
+    uint64_t CallStack_DefaultValue_Invoker_value_2;
     uint64_t SystemDomain;
     uint64_t CurrentDomain;
     uint64_t PublicNamespace;
@@ -17279,7 +17269,7 @@ struct VM
     uint64_t unk178;
     uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t CallStack_DefaultValue_Invoker_value_VNumber;
-    uint64_t CallStack_DefaultValue_Invoker_value_VS__2;
+    uint64_t CallStack_DefaultValue_Invoker_value_2;
     uint64_t SystemDomain;
     uint64_t CurrentDomain;
     uint64_t PublicNamespace;
@@ -17407,7 +17397,7 @@ struct VM
     uint64_t unk178;
     uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t CallStack_DefaultValue_Invoker_value_VNumber;
-    uint64_t CallStack_DefaultValue_Invoker_value_VS__2;
+    uint64_t CallStack_DefaultValue_Invoker_value_2;
     uint64_t SystemDomain;
     uint64_t CurrentDomain;
     uint64_t PublicNamespace;
@@ -17529,7 +17519,7 @@ struct VM
     uint64_t unkB0;
     uint64_t ExceptionObj_Bonus;
     uint64_t ExceptionObj_value_VNumber;
-    uint64_t ExceptionObj_value_VS__2;
+    uint64_t ExceptionObj_value_2;
     uint64_t GlobalObjects_Data_Data;
     uint64_t GlobalObjects_Data_Size;
     uint64_t GlobalObjects_Data_Policy;
@@ -17554,7 +17544,7 @@ struct VM
     uint64_t unk178;
     uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t CallStack_DefaultValue_Invoker_value_VNumber;
-    uint64_t CallStack_DefaultValue_Invoker_value_VS__2;
+    uint64_t CallStack_DefaultValue_Invoker_value_2;
     uint64_t SystemDomain;
     uint64_t CurrentDomain;
     uint64_t PublicNamespace;
@@ -17662,7 +17652,7 @@ struct VM
     uint64_t unkB0;
     uint64_t ExceptionObj_Bonus;
     uint64_t ExceptionObj_value_VNumber;
-    uint64_t ExceptionObj_value_VS__2;
+    uint64_t ExceptionObj_value_2;
     uint64_t GlobalObjects_Data_Data;
     uint64_t GlobalObjects_Data_Size;
     uint64_t GlobalObjects_Data_Policy;
@@ -17687,7 +17677,7 @@ struct VM
     uint64_t unk178;
     uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t CallStack_DefaultValue_Invoker_value_VNumber;
-    uint64_t CallStack_DefaultValue_Invoker_value_VS__2;
+    uint64_t CallStack_DefaultValue_Invoker_value_2;
     uint64_t SystemDomain;
     uint64_t CurrentDomain;
     uint64_t PublicNamespace;
@@ -18191,7 +18181,7 @@ struct VM
     uint64_t unk178;
     uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t CallStack_DefaultValue_Invoker_value_VNumber;
-    uint64_t CallStack_DefaultValue_Invoker_value_VS__2;
+    uint64_t CallStack_DefaultValue_Invoker_value_2;
     uint64_t SystemDomain;
     uint64_t CurrentDomain;
     uint64_t PublicNamespace;
@@ -20997,7 +20987,7 @@ void Scaleform_GFx_AS3_Object_GetDynamicProperty(Object* apArg1, int ind, void* 
         {
             if ((unsigned __int64)cursor->m0 != -2)
             {
-                goto L_32;
+                break;
             }
             {
                 __int64& index_in1 = index;
@@ -21006,7 +20996,6 @@ void Scaleform_GFx_AS3_Object_GetDynamicProperty(Object* apArg1, int ind, void* 
                 index_in1 = index_in1 + 1;
             }
         } while (((unsigned __int64)(index)) <= (unsigned __int64)limit);
-        L_32: ;
         entry = table;
     }
     Scaleform_GFx_AS3_Value_Assign_AS3_All(out, ((char*)entry->m0) + ((((unsigned __int64)(uint32_t)ind) << 6) + 0x30), limit, table);

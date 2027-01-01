@@ -1081,7 +1081,7 @@ inline long AtomicDecrement(volatile long* value)
 struct NiRefObject
 {
     virtual void Unused() throw();
-    virtual void Destroy() throw();
+    virtual void DeleteThis() throw();
     volatile long refCount;     // 0x08
 };
 
@@ -1094,7 +1094,7 @@ struct Ptr
     {
         NiRefObject* p = object;
         if (p && AtomicDecrement(&p->refCount) == 0)
-            p->Destroy();
+            p->DeleteThis();
     }
 };
 

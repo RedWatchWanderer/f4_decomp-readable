@@ -577,21 +577,13 @@ struct CachedValues_ClearCachedActorValues_Struct {
 
 extern "C" void CachedValues_ClearCachedActorValues(CachedValues_ClearCachedActorValues_Struct* self)
 {
-    uint32_t i = 0;
-    if (self->pActorValueCache_iSize > 0) {
-        do {
-            uint8_t* p = reinterpret_cast<uint8_t*>(self->pActorValueCache_pBuffer);
-            p[static_cast<uint64_t>(i) * 8 + 4] = 1;
-            ++i;
-        } while (i < self->pActorValueCache_iSize);
+    for (uint32_t i = 0; i < self->pActorValueCache_iSize; ++i) {
+        uint8_t* p = reinterpret_cast<uint8_t*>(self->pActorValueCache_pBuffer);
+        p[static_cast<uint64_t>(i) * 8 + 4] = 1;
     }
-    uint32_t j = 0;
-    if (self->pPermanentActorValueCache_iSize > 0) {
-        do {
-            uint8_t* p = reinterpret_cast<uint8_t*>(self->pPermanentActorValueCache_pBuffer);
-            p[static_cast<uint64_t>(j) * 8 + 4] = 1;
-            ++j;
-        } while (j < self->pPermanentActorValueCache_iSize);
+    for (uint32_t j = 0; j < self->pPermanentActorValueCache_iSize; ++j) {
+        uint8_t* p = reinterpret_cast<uint8_t*>(self->pPermanentActorValueCache_pBuffer);
+        p[static_cast<uint64_t>(j) * 8 + 4] = 1;
     }
 }
 

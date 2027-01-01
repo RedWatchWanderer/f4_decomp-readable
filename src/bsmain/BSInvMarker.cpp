@@ -101,9 +101,15 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Write(const void* data, uint32_t size);
+    virtual uint64_t DoRead(const void* data, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;      // 0x08
+    uint64_t Read(const void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -124,13 +130,13 @@ struct InvMarkerData
 void InvMarkerData::LoadBinary(NiStream& arStream)
 {
     NiBinaryStream* s = arStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(&usXRot, 2);
+    s->Read(&usXRot, 2);
     s = arStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(&usYRot, 2);
+    s->Read(&usYRot, 2);
     s = arStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(&usZRot, 2);
+    s->Read(&usZRot, 2);
     s = arStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(&fScale, 4);
+    s->Read(&fScale, 4);
 }
 }   // namespace ns_InvMarkerData_LoadBinary
 
@@ -240,6 +246,12 @@ public:
     virtual uint64_t DoRead(void* buffer, uint64_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -251,7 +263,7 @@ public:
 static inline void ReadBytes(NiStream* stream, void* buffer, uint64_t size)
 {
     NiBinaryStream* r = stream->m_pkIstr;
-    r->m_uiAbsoluteCurrentPos += r->DoRead(buffer, size);
+    r->Read(buffer, size);
 }
 
 struct BSInvMarker {

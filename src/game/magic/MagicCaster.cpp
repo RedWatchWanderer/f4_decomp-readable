@@ -1281,34 +1281,24 @@ void MagicCaster_ProcessQuickRelease(MagicCaster* self, QuickReleaseParameters* 
         }
         VTableObject* providerObject = (VTableObject*)ptarget;
         void* pmagicTarget = ((ProviderGetFn)providerObject->unk00[0x7d])(providerObject);
-        if (pmagicTarget == 0)
-            goto failure;
-        if (MagicTarget_IsSpellTarget(pmagicTarget, params->pSpell))
-            goto failure;
+        if (pmagicTarget == 0 || MagicTarget_IsSpellTarget(pmagicTarget, params->pSpell)) goto failure;
         bool flag = params->LoadCast;
         void* data = params->pSource;
         float scale = 1.0f;
         int state = (int)zero;
-        if (MagicCaster_FindTargets_uint(self, scale, &state, data, flag, zero != 0))
-            goto accepted;
-        goto failure;
+        if (!MagicCaster_FindTargets_uint(self, scale, &state, data, flag, zero != 0)) goto failure;
     }
     else
-    {
-        if (!MagicCaster_ReleaseCast(self, params->pSource, 0))
-            goto exit;
-    }
-accepted:
+    if (!MagicCaster_ReleaseCast(self, params->pSource, 0))
+        return;
     {
         CompletionFn completion = (CompletionFn)params->pSuccessCallback;
         if (completion != 0)
             completion(params->pSpell, ptarget, params->SuccessCallbackPayload);
     }
-    goto exit;
+    return;
 failure:
     MagicCaster_InterruptCast(self, 0);
-exit:
-    ;
 }
 }   // namespace ns_MagicCaster_ProcessQuickRelease
 
@@ -4205,15 +4195,13 @@ struct ReleaseSoundFunctor
 
 void ReleaseSoundFunctor::EffectSetting_ForEachCastingSound_ReleaseSoundFunctor()
 {
-    int eid = 0;
-    do
+    for (int eid = 0; eid <= 4; ++eid)
     {
         MagicCaster* t = rCaster;
         SlotEntry* e = t->hSounds_pBuffer + static_cast<uint32_t>(eid);
         if (BSSoundHandle_IsValid(e))
             BSSoundHandle_Release(t->hSounds_pBuffer + static_cast<uint32_t>(eid), 1);
-        ++eid;
-    } while (eid <= 4);
+    }
 }
 }   // namespace ns_EffectSetting_ForEachCastingSound_ReleaseSoundFunctor
 

@@ -726,12 +726,12 @@ void CombatEquipment::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     int count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_SetSize(this, count);
     int remaining = count;
-    int iloop = 0;
+    unsigned int iloop = 0;
     if (remaining != 0)
     {
         do
         {
-            NiPointer_CombatInventoryItem* spitem = (NiPointer_CombatInventoryItem*)((uint8_t*)ItemArray_pBuffer + ((unsigned __int64)(unsigned int)iloop) * 8);
+            NiPointer_CombatInventoryItem* spitem = (NiPointer_CombatInventoryItem*)((uint8_t*)ItemArray_pBuffer + ((unsigned __int64)iloop) * 8);
             CombatFormObject* loaded = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
             if (spitem->m_pObject != (void*)loaded)
             {
@@ -757,7 +757,7 @@ void CombatEquipment::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 iloop--;
             }
             iloop++;
-        } while ((unsigned int)iloop < (unsigned int)remaining);
+        } while (iloop < (unsigned int)remaining);
     }
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &usUsedSlots, 2, 2);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &m18, 4, 4);
@@ -1229,11 +1229,9 @@ void CombatInventory::Clear()
     CombatEquipment_Clear(&DesiredEquipment);
     CombatEquipment_Clear(&CurrentEquipment);
     ClearElems<Elem16>(&EquippedItemArray);
-    size_t i = 0;
-    do {
+    for (size_t i = 0; i < 7; ++i) {
         ClearElems<Elem8>(&InventoryArray[i]);
-        ++i;
-    } while (i < 7);
+    }
 }
 }   // namespace ns_CombatInventory_Clear
 
@@ -1718,42 +1716,37 @@ float CombatInventory_CalculateCurrentEquipmentScore(const CombatInventory* targ
 {
     float fscore = -1.0f;
 
-    if (!CombatInventory_IsItemValid((ObjectA*)target, (ObjectB*)apItem))
-        goto done;
-
-    uint32_t mask = 1u << ((apItem->Flags >> 4) & 0xf);
-    if ((target->uiItemRestrictions & mask) > 0)
-        goto done;
-
-    if (!CombatInventory_CheckMinimumRange((ObjectA*)target, (ObjectB*)apItem))
-        goto done;
-
-    fscore = apItem->fScore;
-
-    bool bequipped = (target->EquippedItemArray_iSize == 0) || CombatInventory_IsItemEquipped_CombatInventoryItem((ObjectA*)target, (ObjectB*)apItem);
-
-    float v = apItem->GetEquipRange();
-    float fmaxRange = v + target->fActorExtents;
-
-    float fmodifiedMaxRange = (bequipped ? fCombatInventoryMaxRangeEquippedBonus_uValue_str : 0.0f) + fmaxRange;
-    if (target->fEffectiveDistanceMin > fmodifiedMaxRange)
+    if (CombatInventory_IsItemValid((ObjectA*)target, (ObjectB*)apItem))
     {
-        fscore *= (fCombatInventoryMaxRangeScoreMult_uValue_str * fmaxRange) / target->fEffectiveDistanceMin;
-    }
-    else
-    {
-        float v2 = apItem->GetMinRange();
-        if (v2 > 0.0f)
+        uint32_t mask = 1u << ((apItem->Flags >> 4) & 0xf);
+        if (!((target->uiItemRestrictions & mask) > 0) && CombatInventory_CheckMinimumRange((ObjectA*)target, (ObjectB*)apItem))
         {
-            float t = (bequipped ? 0.0f : fCombatInventoryMinRangeUnequippedBonus_uValue_str) + target->fActorExtents + v2;
-            if (t > target->fEffectiveDistanceMax)
-                fscore *= fCombatInventoryMinRangeScoreMult_uValue_str;
+            fscore = apItem->fScore;
+
+            bool bequipped = (target->EquippedItemArray_iSize == 0) || CombatInventory_IsItemEquipped_CombatInventoryItem((ObjectA*)target, (ObjectB*)apItem);
+
+            float v = apItem->GetEquipRange();
+            float fmaxRange = v + target->fActorExtents;
+
+            float fmodifiedMaxRange = (bequipped ? fCombatInventoryMaxRangeEquippedBonus_uValue_str : 0.0f) + fmaxRange;
+            if (target->fEffectiveDistanceMin > fmodifiedMaxRange)
+            {
+                fscore *= (fCombatInventoryMaxRangeScoreMult_uValue_str * fmaxRange) / target->fEffectiveDistanceMin;
+            }
+            else
+            {
+                float v2 = apItem->GetMinRange();
+                if (v2 > 0.0f)
+                {
+                    float t = (bequipped ? 0.0f : fCombatInventoryMinRangeUnequippedBonus_uValue_str) + target->fActorExtents + v2;
+                    if (t > target->fEffectiveDistanceMax)
+                        fscore *= fCombatInventoryMinRangeScoreMult_uValue_str;
+                }
+            }
+
+            fscore += (bequipped ? fCombatInventoryEquippedScoreBonus_uValue_str : 0.0f);
         }
     }
-
-    fscore += (bequipped ? fCombatInventoryEquippedScoreBonus_uValue_str : 0.0f);
-
-done:
     return fscore;
 }
 }   // namespace ns_CombatInventory_CalculateCurrentEquipmentScore
@@ -1774,9 +1767,9 @@ struct Object
 // src: reasoned name — reads the value from the looked-up object, or zero.
 float CombatInventory_CalculateCurrentMaximumRange(void* self, int32_t aeCategory)
 {
-    Object* pitem = (Object*)CombatInventory_FindCurrentMaximumRangeItem(self, aeCategory);
+    CombatInventoryItem* pitem = (CombatInventoryItem*)CombatInventory_FindCurrentMaximumRangeItem(self, aeCategory);
     if (pitem)
-        return ((CombatInventoryItem *)pitem)->GetMaxRange();
+        return pitem->GetMaxRange();
 
     return 0.0f;
 }
@@ -6769,8 +6762,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BGSObjectInstance_BSTSet
 {
     BSTScatterTableEntry* pentry = this->pTable;
     if (pentry) {
-        uint32_t uisize = this->uiSize;
-        while (uisize--) {
+        for (uint32_t uisize = this->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->key);
                 pentry->pNext = 0;
@@ -6844,21 +6836,17 @@ void BSTScatterTableBase_KillTable_BGSObjectInstance_uint(BSTScatterTableBase* m
 {
     BSTScatterTableEntry_BGSObjectInstance_unsigned_int* entry = map->pTable;
     if (entry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (entry->pNext != 0) {
-                    aFunctor(entry, &entry->unk10);
-                    RefCounted* ref = entry->Key_spInstanceData;
-                    entry->pNext = 0;
-                    if (ref != 0) {
-                        if (_InterlockedDecrement(&ref->uiRefCount) == 0)
-                            ref->Release(1);
-                    }
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (entry->pNext != 0) {
+                aFunctor(entry, &entry->unk10);
+                RefCounted* ref = entry->Key_spInstanceData;
+                entry->pNext = 0;
+                if (ref != 0) {
+                    if (_InterlockedDecrement(&ref->uiRefCount) == 0)
+                        ref->Release(1);
                 }
-                ++entry;
-            } while (uisize != 0);
+            }
+            ++entry;
         }
         if (abFreeMemory) {
             entry = map->pTable;
@@ -7286,8 +7274,8 @@ extern void BSTArray_Insert_CombatInventoryItem(SortedArray* entries, uint32_t i
 
 int32_t SortedInsert_CombatInventoryItem_2048(SortedArray* arArray, const ArrayEntry& arValue)
 {
-    const int32_t uiindex = FindFirstGreaterEqualSorted_CombatInventoryItem_2048(arArray, arValue);
-    if (uiindex != -1)
+    const unsigned int uiindex = FindFirstGreaterEqualSorted_CombatInventoryItem_2048(arArray, arValue);
+    if (uiindex != 0xFFFFFFFF)
         BSTArray_Insert_CombatInventoryItem(arArray, uiindex, arValue);
     return uiindex;
 }

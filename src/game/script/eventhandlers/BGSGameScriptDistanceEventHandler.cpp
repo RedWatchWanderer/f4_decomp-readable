@@ -470,7 +470,7 @@ struct IObjectHandlePolicy
 {
     virtual void v0();
     virtual bool HandleIsType(uint32_t code, void* arg);   // 0x08
-    virtual void a0();
+    virtual void GetHandleType();
     virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();

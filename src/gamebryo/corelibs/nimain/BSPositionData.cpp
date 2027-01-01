@@ -257,6 +257,12 @@ public:
 	virtual void GetBufferInfo();
 	virtual unsigned __int64 DoRead(void*, unsigned int);
 	unsigned __int64 m_uiAbsoluteCurrentPos;
+    unsigned __int64 Read(void* apBuffer, unsigned auiBytes)
+    {
+        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct BSPositionData
@@ -283,8 +289,7 @@ BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 arGeom, N
 	Local10 kLocal10;
 	NiBinaryStream* p3982 = apArg1.m_pkIstr;
 	kLocal10.u0 = 0;
-	unsigned __int64 r0 = p3982->DoRead(&kLocal10, 4);
-	p3982->m_uiAbsoluteCurrentPos = p3982->m_uiAbsoluteCurrentPos + r0;
+	p3982->Read(&kLocal10, 4);
 	BSPositionData* v2;
 	if (kLocal10.u0)
 	{

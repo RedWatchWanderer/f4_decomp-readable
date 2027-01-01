@@ -94,11 +94,11 @@ bool BSGrabIKNote::ParseTextKey(const NiTextKey* apTextKey)
 		{
 			++ptext;
 
-			char gain[5];
-			strncpy_s(gain, ptext, 4);
+			char gainStr[5];
+			strncpy_s(gainStr, ptext, 4);
 			{
-				NiString gainStr(gain);
-				if (!gainStr.ToFloat(fGain))
+				NiString gain(gainStr);
+				if (!gain.ToFloat(fGain))
 					bret = false;
 				ptext += 4;
 			}

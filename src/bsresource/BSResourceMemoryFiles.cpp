@@ -452,8 +452,7 @@ void BSTScatterTableBase_KillTable_MemoryFileBuffer(BSTScatterTableBase* self, v
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext != 0)
             {
@@ -1680,7 +1679,7 @@ void BSTScatterTableKernel_InitializeTable_BSResource(char* apThis, Entry20* apT
 {
 	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+	for (unsigned int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
 		apTable->pNext = 0;
 }
 

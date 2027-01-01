@@ -70,18 +70,16 @@ void LevelUpMenu::HandleEvent(ButtonEvent* apEvent)
         BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
         atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
     }
-    if (userEvent(apEvent)->pData == UserEvents_QZoomIn_ZoomInStr.pData)
-        goto zoomKey;
-    guard = UserEvents_QZoomOut_local_static_guard;
-    if ((guard & 1) == 0) {
-        UserEvents_QZoomOut_local_static_guard = guard | 1;
-        BSFixedString_ctor_char(&UserEvents_QZoomOut_ZoomOutStr, "ZoomOut");
-        atexit_atonexit(atexit_UserEvents_QZoomOut_ZoomOutStr);
+    if (userEvent(apEvent)->pData != UserEvents_QZoomIn_ZoomInStr.pData) {
+        guard = UserEvents_QZoomOut_local_static_guard;
+        if ((guard & 1) == 0) {
+            UserEvents_QZoomOut_local_static_guard = guard | 1;
+            BSFixedString_ctor_char(&UserEvents_QZoomOut_ZoomOutStr, "ZoomOut");
+            atexit_atonexit(atexit_UserEvents_QZoomOut_ZoomOutStr);
+        }
+        if (userEvent(apEvent)->pData != UserEvents_QZoomOut_ZoomOutStr.pData)
+            goto baseHandle;
     }
-    if (userEvent(apEvent)->pData != UserEvents_QZoomOut_ZoomOutStr.pData)
-        goto baseHandle;
-
-zoomKey:
     if (apEvent->fValue != 0.0f) {
         if (apEvent->fHeldDownSecs == 0.0f) {
             guard = BSFixedString_QEmptyString_local_static_guard;
@@ -90,15 +88,14 @@ zoomKey:
                 BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
                 atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
             }
-            if (strCurrZoomDirection.pData != BSFixedString_QEmptyString_empty.pData)
-                goto heldBranch;
-            firstZoomDirection = UserEvents_QZoomOut();
-            step = (userEvent(apEvent)->pData == firstZoomDirection->pData) ? -1.0f : 1.0f;
-            LevelUpMenu_ZoomGrid(this - 16, step);
-            source = userEvent(apEvent);
-            goto assignSource;
+            if (strCurrZoomDirection.pData == BSFixedString_QEmptyString_empty.pData) {
+                firstZoomDirection = UserEvents_QZoomOut();
+                step = (userEvent(apEvent)->pData == firstZoomDirection->pData) ? -1.0f : 1.0f;
+                LevelUpMenu_ZoomGrid(this - 16, step);
+                source = userEvent(apEvent);
+                goto assignSource;
+            }
         }
-heldBranch:
         if (apEvent->fValue != 0.0f) {
             if (apEvent->fHeldDownSecs >= 0.0f &&
                 (strCurrZoomDirection.pData == userEvent(apEvent)->pData ||

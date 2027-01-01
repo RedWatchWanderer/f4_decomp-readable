@@ -193,12 +193,12 @@ namespace GameScript
     {
     public:
         virtual ~HandlePolicy();
-        virtual void vfunc01();
-        virtual void vfunc02();
-        virtual void vfunc03();
-        virtual void vfunc04();
-        virtual void vfunc05();
-        virtual void vfunc06();
+        virtual void HandleIsType();
+        virtual void GetHandleType();
+        virtual void IsHandleLoaded();
+        virtual void IsHandleObjectAvailable();
+        virtual void ShouldAttemptToCleanHandle();
+        virtual void EmptyHandle();
         virtual uint64_t GetHandleForObject(uint16_t auiTypeID, const void* apObject) const;
     };
 

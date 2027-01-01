@@ -1300,9 +1300,9 @@ struct BSScrapArray_BSScript_Variable {
 };
 
 struct Src {
-    const void* f00;
+    const void* _Object_arMenuName;
     uint64_t f08;
-    const bool* f10;
+    const bool* _Object_abOpening;
 };
 
 // src: PC_PDB_2019 0x1413380f0
@@ -1311,11 +1311,11 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
         Variable tmp(TypeInfo(2));
-        BSScript_Variable_FromString(&tmp, src.f00);
+        BSScript_Variable_FromString(&tmp, src._Object_arMenuName);
         tmp.Swap(arArgs.pBuffer[0]);
     }
     {
-        bool b1 = *src.f10;
+        bool b1 = *src._Object_abOpening;
         Variable tmp(TypeInfo(5));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::BOOL) {
             tmp.value = b1 ? 1ull : 0ull;
@@ -1526,65 +1526,65 @@ struct ErrorString {
 
 struct IVirtualMachine {
     virtual void release(int flags);
-    virtual void unk08() ;
-    virtual void unk10() ;
-    virtual void unk18() ;
-    virtual void unk20() ;
-    virtual void unk28() ;
-    virtual void unk30() ;
-    virtual void unk38() ;
+    virtual void SetLoader() ;
+    virtual void SetLinkedCallback() ;
+    virtual void Update() ;
+    virtual void UpdateTasklets() ;
+    virtual void SetOverstressed() ;
+    virtual void IsCompletelyFrozen() ;
+    virtual void RegisterObjectType() ;
     virtual void unk40() ;
     virtual void unk48() ;
     virtual void unk50() ;
     virtual void unk58() ;
-    virtual void unk60() ;
-    virtual void unk68() ;
-    virtual void unk70() ;
-    virtual void unk78() ;
-    virtual void unk80() ;
-    virtual void unk88() ;
-    virtual void unk90() ;
-    virtual void unk98() ;
-    virtual void unka0() ;
-    virtual void unka8() ;
+    virtual void GetTypeIDForScriptObject() ;
+    virtual void GetScriptObjectsWithATypeID() ;
+    virtual void GetParentNativeType() ;
+    virtual void TypeIsValid() ;
+    virtual void ReloadType() ;
+    virtual void TasksToJobs() ;
+    virtual void CalculateFullReloadList() ;
+    virtual void GetScriptStructType() ;
+    virtual void GetScriptStructTypeNoLoad() ;
+    virtual void GetChildStructTypes() ;
     virtual void unkb0() ;
     virtual void unkb8() ;
-    virtual void unkc0() ;
+    virtual void CreateStruct() ;
     virtual void unkc8() ;
     virtual void unkd0() ;
-    virtual void unkd8() ;
+    virtual void BindNativeMethod() ;
     virtual void unke0() ;
     virtual void unke8() ;
-    virtual void unkf0() ;
-    virtual void unkf8() ;
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
+    virtual void ForEachBoundObject() ;
+    virtual void FindBoundObject() ;
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void unk128();
     virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void unk168();
     virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void unk198();
     virtual void unk1a0();
     virtual void unk1a8();
     virtual void unk1b0();
-    virtual void unk1b8();
-    virtual void unk1c0();
-    virtual void unk1c8();
-    virtual void unk1d0();
-    virtual void unk1d8();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void unk1e0();
     virtual void PostCachedErrorToLogger(ErrorCapture* capture, uint32_t flags);
     long refCount;
@@ -1938,65 +1938,65 @@ namespace BSScript
     {
     public:
         virtual ~IVirtualMachine();
-        virtual void GetSize();
-        virtual void GetPosition();
-        virtual void Seek();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual void Unk06();
-        virtual void Unk07();
+        virtual void SetLoader();
+        virtual void SetLinkedCallback();
+        virtual void Update();
+        virtual void UpdateTasklets();
+        virtual void SetOverstressed();
+        virtual void IsCompletelyFrozen();
+        virtual void RegisterObjectType();
         virtual void Unk08();
         virtual void Unk09();
         virtual void Unk0A();
         virtual void Unk0B();
-        virtual void Unk0C();
-        virtual void Unk0D();
-        virtual void Unk0E();
-        virtual void Unk0F();
-        virtual void Unk10();
-        virtual void Unk11();
-        virtual void Unk12();
-        virtual void Unk13();
-        virtual void Unk14();
-        virtual void Unk15();
+        virtual void GetTypeIDForScriptObject();
+        virtual void GetScriptObjectsWithATypeID();
+        virtual void GetParentNativeType();
+        virtual void TypeIsValid();
+        virtual void ReloadType();
+        virtual void TasksToJobs();
+        virtual void CalculateFullReloadList();
+        virtual void GetScriptStructType();
+        virtual void GetScriptStructTypeNoLoad();
+        virtual void GetChildStructTypes();
         virtual void Unk16();
         virtual void Unk17();
-        virtual void Unk18();
+        virtual void CreateStruct();
         virtual void Unk19();
         virtual void Unk1A();
-        virtual void Unk1B();
+        virtual void BindNativeMethod();
         virtual void Unk1C();
         virtual void Unk1D();
-        virtual void Unk1E();
-        virtual void Unk1F();
-        virtual void Unk20();
-        virtual void Unk21();
-        virtual void Unk22();
-        virtual void Unk23();
-        virtual void Unk24();
+        virtual void ForEachBoundObject();
+        virtual void FindBoundObject();
+        virtual void MoveBoundObjects();
+        virtual void ResetAllBoundObjects();
+        virtual void CastObject();
+        virtual void SetPropertyValue();
+        virtual void GetPropertyValue();
         virtual void Unk25();
         virtual void Unk26();
-        virtual void Unk27();
-        virtual void Unk28();
-        virtual void Unk29();
-        virtual void Unk2A();
-        virtual void Unk2B();
-        virtual void Unk2C();
+        virtual void HandleImplementsEvent();
+        virtual void AddEventRelay();
+        virtual void RemoveEventRelay();
+        virtual void RemoveAllEventRelays();
+        virtual void SendEvent();
+        virtual void DispatchStaticCall();
         virtual void Unk2D();
         virtual void Unk2E();
-        virtual void Unk2F();
-        virtual void Unk30();
-        virtual void Unk31();
-        virtual void Unk32();
+        virtual void DispatchUnboundMethodCall();
+        virtual void IsWaitingOnLatent();
+        virtual void ReturnFromLatent();
+        virtual void GetErrorLogger();
         virtual void Unk33();
         virtual void Unk34();
         virtual void Unk35();
         virtual void Unk36();
-        virtual void Unk37();
-        virtual void Unk38();
-        virtual void Unk39();
-        virtual void Unk3A();
-        virtual void Unk3B();
+        virtual void GetSavePatcherInterface();
+        virtual void RegisterForLogEvent();
+        virtual void UnregisterForLogEvent();
+        virtual void RegisterForStatsEvent();
+        virtual void UnregisterForStatsEvent();
         virtual void Unk3C();
         virtual void PostError(const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity) const;    // 0x3d
     };
@@ -2979,10 +2979,10 @@ struct IVirtualMachine {
     virtual void SetLoader();
     virtual void SetLinkedCallback();
     virtual void Update();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v8();
     virtual void v9();
     virtual void v10();
@@ -4116,24 +4116,20 @@ void BSTScatterTableBase_KillTable_EventRegistrationObjectList(EntryTable* table
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    EventRegistrationObjectList* value = pentry->Value;
-                    pentry->pNext = 0;
-                    if (value) {
-                        if (_InterlockedDecrement(reinterpret_cast<long*>(&value->uiRefCount)) == 0) {
-                            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&value->field_10, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
-                            ReleaseStorage(value);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                EventRegistrationObjectList* value = pentry->Value;
+                pentry->pNext = 0;
+                if (value) {
+                    if (_InterlockedDecrement(reinterpret_cast<long*>(&value->uiRefCount)) == 0) {
+                        BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&value->field_10, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
+                        ReleaseStorage(value);
                     }
-                    pentry->Key.~BSFixedString();
                 }
-                ++pentry;
-            } while (uisize != 0);
+                pentry->Key.~BSFixedString();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ReleaseStorage(table->entries);
@@ -6295,7 +6291,7 @@ public:
     virtual void v0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update();
     virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
     virtual void v8();
-    virtual bool Fetch(int id, ObjectTypeInfo** out);     // slot 9 (+0x48)
+    virtual bool GetScriptObjectType(int id, ObjectTypeInfo** out);     // slot 9 (+0x48)
 };
 
 Result* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(Result* result, ObjectTypeInfo** input, int flags);
@@ -6306,7 +6302,7 @@ Result* BSScript_TypeTraits_BGSMessage_QTypeInfo_BGSGameScriptMenuEventHandler(R
     Result failed;
     Result fetched;
     Result* result;
-    if (source->Fetch(0x6c, &held))
+    if (source->GetScriptObjectType(0x6c, &held))
         result = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&fetched, &held, 0);
     else
     {
@@ -6854,9 +6850,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_arMenuName;
-    void* _Callee__Object_aVM;
-    void* _Callee__Object_abOpening;
+    void* arMenuName;
+    void* aVM;
+    void* abOpening;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6872,9 +6868,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_3f5623e4_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_3f5623e4;
-        copy->_Callee__Object_arMenuName = impl->_Callee__Object_arMenuName;
-        copy->_Callee__Object_aVM = impl->_Callee__Object_aVM;
-        copy->_Callee__Object_abOpening = impl->_Callee__Object_abOpening;
+        copy->arMenuName = impl->arMenuName;
+        copy->aVM = impl->aVM;
+        copy->abOpening = impl->abOpening;
     }
     return copy;
 }
@@ -6908,8 +6904,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvent;
-    void* _Callee__Object___this;
+    void* arEvent;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6925,8 +6921,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_55872eda_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_55872eda;
-        copy->_Callee__Object_arEvent = impl->_Callee__Object_arEvent;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvent = impl->arEvent;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -6960,9 +6956,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_arEventName;
-    void* _Callee__Object_aVM;
-    void* _Callee__Object_apAssocMessage;
+    void* arEventName;
+    void* aVM;
+    void* apAssocMessage;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6978,9 +6974,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_756bd238_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_756bd238;
-        copy->_Callee__Object_arEventName = impl->_Callee__Object_arEventName;
-        copy->_Callee__Object_aVM = impl->_Callee__Object_aVM;
-        copy->_Callee__Object_apAssocMessage = impl->_Callee__Object_apAssocMessage;
+        copy->arEventName = impl->arEventName;
+        copy->aVM = impl->aVM;
+        copy->apAssocMessage = impl->apAssocMessage;
     }
     return copy;
 }
@@ -7023,7 +7019,7 @@ struct Lambda3f5623e4FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda3f5623e4FuncImpl() {}
 
-    void* _Callee__Object_arMenuName;
+    void* arMenuName;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -7108,7 +7104,7 @@ struct Lambda756bd238FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda756bd238FuncImpl() {}
 
-    void* _Callee__Object_arEventName;
+    void* arEventName;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -7275,9 +7271,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_arMenuName;
-    void* _Callee__Object_aVM;
-    void* _Callee__Object_abOpening;
+    void* arMenuName;
+    void* aVM;
+    void* abOpening;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -7293,9 +7289,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_3f5623e4_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_3f5623e4;
-        copy->_Callee__Object_arMenuName = impl->_Callee__Object_arMenuName;
-        copy->_Callee__Object_aVM = impl->_Callee__Object_aVM;
-        copy->_Callee__Object_abOpening = impl->_Callee__Object_abOpening;
+        copy->arMenuName = impl->arMenuName;
+        copy->aVM = impl->aVM;
+        copy->abOpening = impl->abOpening;
     }
     return copy;
 }
@@ -7369,9 +7365,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_arEventName;
-    void* _Callee__Object_aVM;
-    void* _Callee__Object_apAssocMessage;
+    void* arEventName;
+    void* aVM;
+    void* apAssocMessage;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -7387,9 +7383,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_756bd238_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_756bd238;
-        copy->_Callee__Object_arEventName = impl->_Callee__Object_arEventName;
-        copy->_Callee__Object_aVM = impl->_Callee__Object_aVM;
-        copy->_Callee__Object_apAssocMessage = impl->_Callee__Object_apAssocMessage;
+        copy->arEventName = impl->arEventName;
+        copy->aVM = impl->aVM;
+        copy->apAssocMessage = impl->apAssocMessage;
     }
     return copy;
 }

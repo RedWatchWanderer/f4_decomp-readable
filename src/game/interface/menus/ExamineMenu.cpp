@@ -711,7 +711,7 @@ extern "C" void UIUtils_PlayMenuSound_char(const char* name);
 
 extern "C" void ExamineMenu_StartModifyMode(ExamineMenu* self)
 {
-    void* pobj = reinterpret_cast< ::ExamineMenu*>(self)->GetCurrentObj();
+    TESBoundObject* pobj = reinterpret_cast< ::ExamineMenu*>(self)->GetCurrentObj();
     if (pobj != nullptr) {
         uint8_t value = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(pobj) + 0x1A);
         if (value == 0x2B || value == 0x1D) {
@@ -1227,7 +1227,7 @@ struct ExamineMenu {
 
 extern "C" void ExamineMenu_GetCurrentInstanceData(ExamineMenu* self, void* aspCurrentExtra)
 {
-    void* pobjextra = reinterpret_cast< ::ExamineMenu*>(self)->GetObjectInstanceExtra();
+    BGSObjectInstanceExtra* pobjextra = reinterpret_cast< ::ExamineMenu*>(self)->GetObjectInstanceExtra();
     void** rdi = &self->ModdedInventoryItem_pObject;
     if (*rdi == nullptr) {
         reinterpret_cast< ::ExamineMenu*>(self)->CreateModdedInventoryItem();
@@ -3468,57 +3468,44 @@ uint32_t ExamineMenu_lambda_9bab4bf8_operator_call(Capture* capture, Item* arIte
 {
     uint32_t result = 0;
     TESForm* form = arItem->pObject;
-    if (!form)
-        goto done;
-    if (form->cFormType != 0x23)
-        goto done;
+    if (form && form->cFormType == 0x23) {
+        uint32_t rank = 0;
+        BGSInventoryItem_Stack* node = arItem->spStackData;
+        do {
+            if (!node)
+                break;
+            rank = ExtraDataList_GetModRank(node->spExtra);
+            node = node->spNextStack;
+        } while (!rank);
 
-    uint32_t rank = 0;
-    BGSInventoryItem_Stack* node = arItem->spStackData;
-    for (;;) {
-        if (!node)
-            break;
-        rank = ExtraDataList_GetModRank(node->spExtra);
-        node = node->spNextStack;
-        if (!rank)
-            continue;
-        break;
+        if (form->cFormType == 0x23 && TestBit(form->iFormFlags, 7)) {
+            Mod* defaultMod = static_cast<Mod*>(TESObjectMISC_GetDefaultMod(form));
+            if (capture->apObj->mod == defaultMod && (capture->__this->host->IsFiltered() || capture->apObj->cRank == rank)) {
+                __declspec(align(16)) GFx::Scaleform::Value value;
+                value.pObjectInterface = nullptr;
+                value.Type = 2;
+                value.mValue.b = 1;
+                bool flag = (capture->tmpObj->Type & 0x8f) == 0x0a;
+                Scaleform_GFx_Value_ObjectInterface_SetMember(capture->tmpObj->pObjectInterface,
+                              reinterpret_cast<void*>(capture->tmpObj->mValue.q),
+                              "hasLooseMod", value, flag);
+                if (TestBit(value.Type, 6))
+                    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, reinterpret_cast<void*>(value.mValue.q));
+
+                value.pObjectInterface = nullptr;
+                value.Type = 4;
+                value.mValue.d = rank;
+                flag = (capture->tmpObj->Type & 0x8f) == 0x0a;
+                Scaleform_GFx_Value_ObjectInterface_SetMember(capture->tmpObj->pObjectInterface,
+                              reinterpret_cast<void*>(capture->tmpObj->mValue.q),
+                              "looseModRank", value, flag);
+                if (TestBit(value.Type, 6))
+                    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, reinterpret_cast<void*>(value.mValue.q));
+
+                *capture->looseModFound = 1;
+            }
+        }
     }
-
-    if (form->cFormType != 0x23)
-        goto done;
-    if (!TestBit(form->iFormFlags, 7))
-        goto done;
-    Mod* defaultMod = static_cast<Mod*>(TESObjectMISC_GetDefaultMod(form));
-    if (capture->apObj->mod != defaultMod)
-        goto done;
-    if (!capture->__this->host->IsFiltered() && capture->apObj->cRank != rank)
-        goto done;
-
-    __declspec(align(16)) GFx::Scaleform::Value value;
-    value.pObjectInterface = nullptr;
-    value.Type = 2;
-    value.mValue.b = 1;
-    bool flag = (capture->tmpObj->Type & 0x8f) == 0x0a;
-    Scaleform_GFx_Value_ObjectInterface_SetMember(capture->tmpObj->pObjectInterface,
-                  reinterpret_cast<void*>(capture->tmpObj->mValue.q),
-                  "hasLooseMod", value, flag);
-    if (TestBit(value.Type, 6))
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, reinterpret_cast<void*>(value.mValue.q));
-
-    value.pObjectInterface = nullptr;
-    value.Type = 4;
-    value.mValue.d = rank;
-    flag = (capture->tmpObj->Type & 0x8f) == 0x0a;
-    Scaleform_GFx_Value_ObjectInterface_SetMember(capture->tmpObj->pObjectInterface,
-                  reinterpret_cast<void*>(capture->tmpObj->mValue.q),
-                  "looseModRank", value, flag);
-    if (TestBit(value.Type, 6))
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, reinterpret_cast<void*>(value.mValue.q));
-
-    *capture->looseModFound = 1;
-
-done:
     result = *capture->looseModFound == 0;
     return result;
 }
@@ -7483,11 +7470,11 @@ unsigned int FindFirstGreaterEqualSorted_NiAVObject_BGSKeyword_lambda_415acfef_b
     {
         if (uiExactIndex != 0xFFFFFFFFu)
             return uiExactIndex;
-        unsigned int imid = ifront + ((aiEnd - ifront) >> 1);
+        int imid = ifront + ((aiEnd - ifront) >> 1);
         int aiCompare = kFunctor(arValue, arArray[imid]);
         if (aiCompare > 0)
         {
-            aiEnd = static_cast<int>(imid) - 1;
+            aiEnd = imid - 1;
         }
         else if (aiCompare == 0)
         {
@@ -7496,7 +7483,7 @@ unsigned int FindFirstGreaterEqualSorted_NiAVObject_BGSKeyword_lambda_415acfef_b
         }
         else
         {
-            ifront = static_cast<int>(imid) + 1;
+            ifront = imid + 1;
         }
     }
     if (uiExactIndex == 0xFFFFFFFFu)
@@ -9726,25 +9713,21 @@ struct Inner {
 
 extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_62d768cb(BGSTypedKeywordValueArray_2* self, Sub* aFunc)
 {
-    uint32_t i = 0;
-    if (self->uiSize > 0) {
-        do {
-            void* rbp = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, self->pArray[i]);
-            Inner* inner = reinterpret_cast<Inner*>(aFunc->arEntry);
-            uint8_t* p;
-            if (inner->flags & 0x80000000U) {
-                p = reinterpret_cast<uint8_t*>(inner) + 0x10;
-            } else {
-                p = inner->unk10;
-            }
-            void* r = BGSInventoryItem_GetStackAt(*aFunc->apItem, *reinterpret_cast<uint16_t*>(p));
-            bool res = UIUtils_ShouldShowModSlot(rbp, *aFunc->apItem, r, aFunc->containerToEvalA);
-            *aFunc->shouldShowASlot = res;
-            if (*aFunc->shouldShowASlot != 0) {
-                break;
-            }
-            ++i;
-        } while (i < self->uiSize);
+    for (uint32_t i = 0; i < self->uiSize; ++i) {
+        void* rbp = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, self->pArray[i]);
+        Inner* inner = reinterpret_cast<Inner*>(aFunc->arEntry);
+        uint8_t* p;
+        if (inner->flags & 0x80000000U) {
+            p = reinterpret_cast<uint8_t*>(inner) + 0x10;
+        } else {
+            p = inner->unk10;
+        }
+        void* r = BGSInventoryItem_GetStackAt(*aFunc->apItem, *reinterpret_cast<uint16_t*>(p));
+        bool res = UIUtils_ShouldShowModSlot(rbp, *aFunc->apItem, r, aFunc->containerToEvalA);
+        *aFunc->shouldShowASlot = res;
+        if (*aFunc->shouldShowASlot != 0) {
+            break;
+        }
     }
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_62d768cb
@@ -12511,9 +12494,9 @@ extern "C" void BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_In
 extern "C" int32_t SortedInsert_NiAVObject(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t uiindex = FindFirstGreaterEqualSorted_NiAVObject_BGSKeyword_lambda_415acfef_bool(arArray, arValue, arFunctor, &local);
-    if (uiindex != -1) {
-        BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Insert(arArray, (uint32_t)uiindex, arValue);
+    unsigned int uiindex = FindFirstGreaterEqualSorted_NiAVObject_BGSKeyword_lambda_415acfef_bool(arArray, arValue, arFunctor, &local);
+    if (uiindex != 0xFFFFFFFF) {
+        BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Insert(arArray, uiindex, arValue);
     }
     return uiindex;
 }

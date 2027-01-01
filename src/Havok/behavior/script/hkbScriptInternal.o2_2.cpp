@@ -65,13 +65,13 @@ struct HksGlobal
 {
     uint8_t pad0[0x1c8];
     void* m1c8; // +0x1c8
-    void* m1d0; // +0x1d0
+    void* m_registry_v; // +0x1d0
 };
 
 struct Object3
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* v; // +0x8
     unsigned char m10; // +0x10
 };
 
@@ -81,7 +81,7 @@ int hkbInternal_hks_debug_getregistry(lua_State* s)
     HksGlobal* value = s->m_global;
     Object3* value2 = s->m_apistack_top;
     s->m_apistack_top->m0 = s->m_global->m1c8;
-    value2->m8 = value->m1d0;
+    value2->v = value->m_registry_v;
     s->m_apistack_top = (Object3*)&value2->m10;
     return 1;
 }
@@ -1909,11 +1909,9 @@ int hkbInternal_hks_io_lines_file(lua_State* s)
     *top = *base;
     s->top = top + 1;
     hkbInternal_HksObject* end = s->base + 1;
-    hkbInternal_HksObject* o = top + 1;
-    while (o < end)
+    for (hkbInternal_HksObject* o = top + 1; o < end; ++o)
     {
         o->t = 0;
-        o = o + 1;
     }
     end->v.f = 0.0f;
     end->t = 3;
@@ -4242,11 +4240,9 @@ int hkbInternal_hks_os_difftime(lua_State* s)
     int64_t startTime = hkbInternal_luaL_checkinteger((EvalContext*)s, 2);
 
     HksObject* usedEnd = s->m_apistack_base;
-    HksObject* cursor = s->m_apistack_top;
-    while (cursor < usedEnd)
+    for (HksObject* cursor = s->m_apistack_top; cursor < usedEnd; ++cursor)
     {
         cursor->t = 0;
-        ++cursor;
     }
     s->m_apistack_top = usedEnd;
 
@@ -5063,17 +5059,8 @@ void hkbInternal_hks_package_module_setfenv(lua_State* s)
     HksObject* check;
 
     slot = s->top - 1;
-    if (slot < s->base)
-        goto callPath;
-    if (((uint32_t)slot->tagAndPad & 0xf) == 0xa)
-        goto errorPath;
-
-callPath:
-    if (!hkbInternal_lua_getstack(s, 1, ar))
-        goto errorPath;
-    if (hkbInternal_lua_getinfo(s, "f", ar))
-        goto successPath;
-
+    if (!(slot < s->base) && ((uint32_t)slot->tagAndPad & 0xf) == 0xa) goto errorPath;
+    if (hkbInternal_lua_getstack(s, 1, ar) && hkbInternal_lua_getinfo(s, "f", ar)) goto successPath;
 errorPath:
     hkbInternal_luaL_error(s, "'module' not called from a Lua function");
 
@@ -5298,25 +5285,22 @@ int hkbInternal_hks_package_seeall(__int64 obj)
     hkbInternal_luaL_checktype(obj, 1, (unsigned int)(1 + 4));
     value = *(__int64*)(obj + 0x50);
     value2 = *(__int64*)(obj + 0x48);
-    if ((unsigned __int64)value < (unsigned __int64)value2) {
-        if ((unsigned int)hkbInternal_hks_obj_getmetatable(obj, value, value2) != 0) {
-            *(__int64*)(obj + 0x48) = value2 + 16;
-            goto done;
+    if ((unsigned __int64)value < (unsigned __int64)value2 && (unsigned int)hkbInternal_hks_obj_getmetatable(obj, value, value2) != 0) {
+        *(__int64*)(obj + 0x48) = value2 + 16;
+    } else {
+        hkbInternal_lua_createtable(obj, 0, 0);
+        ptr = *(__int64*)(obj + 0x48);
+        value3 = *(__int64*)(ptr - 0x10);
+        value4 = ptr + 16;
+        *(__int64*)ptr = value3;
+        *(__int64*)(ptr + 8) = *(__int64*)(ptr - 8);
+        value5 = *(__int64*)(obj + 0x50);
+        *(__int64*)(obj + 0x48) = value4;
+        if ((unsigned __int64)value5 < (unsigned __int64)value4) {
+            hkbInternal_hks_obj_setmetatable(obj, value5, value4 + -16);
+            *(__int64*)(obj + 0x48) += (__int64)-16;
         }
     }
-    hkbInternal_lua_createtable(obj, 0, 0);
-    ptr = *(__int64*)(obj + 0x48);
-    value3 = *(__int64*)(ptr - 0x10);
-    value4 = ptr + 16;
-    *(__int64*)ptr = value3;
-    *(__int64*)(ptr + 8) = *(__int64*)(ptr - 8);
-    value5 = *(__int64*)(obj + 0x50);
-    *(__int64*)(obj + 0x48) = value4;
-    if ((unsigned __int64)value5 < (unsigned __int64)value4) {
-        hkbInternal_hks_obj_setmetatable(obj, value5, value4 + -16);
-        *(__int64*)(obj + 0x48) += (__int64)-16;
-    }
-    done:
     ptr2 = *(__int64*)(obj + 0x48);
     *(__int64*)ptr2 = *(__int64*)(obj + 0x70);
     value6 = *(__int64*)(obj + 0x78);
@@ -7374,12 +7358,8 @@ int string_reverse(HksLuaState* s)
     HksLuaBuffer b;
     const char* str = hkbInternal_luaL_checklstring(s, 1, &len);
     hkbInternal_luaL_buffinit(s, &b);
-    const char* p = str + len - 1;
-    if (p >= str) {
-        do {
-            hkbInternal_luaL_addchar(&b, *p);
-            --p;
-        } while (p >= str);
+    for (const char* p = str + len - 1; p >= str; --p) {
+        hkbInternal_luaL_addchar(&b, *p);
     }
     hkbInternal_luaL_pushresult(&b);
     return 1;
@@ -20599,31 +20579,28 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_Preprocessor(hkbInternal_hks_
         ptr = obj->m_firstNode;
         cursor = reinterpret_cast<__int64>(ptr->m_buffer);
         if (cursor != 0) {
-            again:
-            ptr2 = *(__int64*)((char*)*(__int64*)(cursor + 0x620) + 0x608);
-            if (ptr2 != 0) {
-                do {
-                    ptr3 = *(__int64*)cursor;
-                    ptr4 = *(__int64*)(ptr2 + 0x608);
-                    hkbInternal_hks_MemoryManager_release(*(__int64*)(ptr3 + 0x10), ptr2, 1560, hkbInternal::hks::Alloc_Dynamic_Buffer);
-                    ptr2 = ptr4;
-                } while (ptr4 != 0);
-            }
-            if (cursor == reinterpret_cast<__int64>(ptr->m_buffer) + 4872) {
-                ptr = ptr->m_nextNode;
-                if (ptr != 0) {
-                    cursor = reinterpret_cast<__int64>(ptr->m_buffer);
-                    goto done;
+            do {
+                ptr2 = *(__int64*)((char*)*(__int64*)(cursor + 0x620) + 0x608);
+                if (ptr2 != 0) {
+                    do {
+                        ptr3 = *(__int64*)cursor;
+                        ptr4 = *(__int64*)(ptr2 + 0x608);
+                        hkbInternal_hks_MemoryManager_release(*(__int64*)(ptr3 + 0x10), ptr2, 1560, hkbInternal::hks::Alloc_Dynamic_Buffer);
+                        ptr2 = ptr4;
+                    } while (ptr4 != 0);
                 }
-                cursor = 0;
-                ptr = nullptr;
-                goto done;
-            }
-            cursor += 1624;
-            done:
-            if (cursor != reinterpret_cast<__int64>(obj->m_bufferNextPlace)) {
-                if (cursor != 0) goto again;
-            }
+                if (cursor == reinterpret_cast<__int64>(ptr->m_buffer) + 4872) {
+                    ptr = ptr->m_nextNode;
+                    if (ptr != 0) {
+                        cursor = reinterpret_cast<__int64>(ptr->m_buffer);
+                    } else {
+                        cursor = 0;
+                        ptr = nullptr;
+                    }
+                } else {
+                    cursor += 1624;
+                }
+            } while (cursor != reinterpret_cast<__int64>(obj->m_bufferNextPlace) && cursor != 0);
         }
     }
     ptr5 = obj->m_firstNode->m_nextNode;
@@ -21015,23 +20992,20 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_ExpListEntry(__int64 obj)
         ptr = *(__int64*)(obj + 0x580);
         index = *(__int64*)(ptr + 0x560);
         if (index != 0) {
-            again:
-            hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_dtor(index);
-            if (index == *(__int64*)(ptr + 0x560) + 1032) {
-                ptr = *(__int64*)(ptr + 0x568);
-                if (ptr != 0) {
-                    index = *(__int64*)(ptr + 0x560);
-                    goto done;
+            do {
+                hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_dtor(index);
+                if (index == *(__int64*)(ptr + 0x560) + 1032) {
+                    ptr = *(__int64*)(ptr + 0x568);
+                    if (ptr != 0) {
+                        index = *(__int64*)(ptr + 0x560);
+                    } else {
+                        index = 0;
+                        ptr = 0;
+                    }
+                } else {
+                    index += 344;
                 }
-                index = 0;
-                ptr = 0;
-                goto done;
-            }
-            index += 344;
-            done:
-            if (index != *(__int64*)(obj + 0x598)) {
-                if (index != 0) goto again;
-            }
+            } while (index != *(__int64*)(obj + 0x598) && index != 0);
         }
     }
     ptr2 = *(__int64*)((char*)*(__int64*)(obj + 0x580) + 0x568);
@@ -21187,25 +21161,22 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_UpvalueDescription(hkbInterna
         v1004 = self->m_firstNode;
         v1005 = (__int64)(v1004->m_buffer);
         if (v1005 != (__int64)0) {
-            LocalL:;
-            v1006 = v1004->m_buffer;
-            v1007 = (__int64)(reinterpret_cast<__int64>(v1006) + (__int64)112);
-            if (v1005 == v1007) {
-                v1004 = v1004->m_nextNode;
-                if (v1004 != (__int64)0) {
-                    v1005 = (__int64)(v1004->m_buffer);
-                    goto LCopy;
+            do {
+                v1006 = v1004->m_buffer;
+                v1007 = (__int64)(reinterpret_cast<__int64>(v1006) + (__int64)112);
+                if (v1005 == v1007) {
+                    v1004 = v1004->m_nextNode;
+                    if (v1004 != (__int64)0) {
+                        v1005 = (__int64)(v1004->m_buffer);
+                    } else {
+                        std::atomic_signal_fence(std::memory_order_seq_cst);
+                        v1005 = (unsigned int)((unsigned int)0);
+                        v1004 = nullptr;
+                    }
+                } else {
+                    v1005 = (__int64)(v1005 + (__int64)16);
                 }
-                std::atomic_signal_fence(std::memory_order_seq_cst);
-                v1005 = (unsigned int)((unsigned int)0);
-                v1004 = nullptr;
-                goto LCopy;
-            }
-            v1005 = (__int64)(v1005 + (__int64)16);
-            LCopy:;
-            if (v1005 != (__int64)v1003->m_bufferNextPlace) {
-                if (v1005 != (__int64)0) goto LocalL;
-            }
+            } while (v1005 != (__int64)v1003->m_bufferNextPlace && v1005 != (__int64)0);
         }
     }
     v1008 = v1003->m_firstNode;
@@ -25627,8 +25598,7 @@ struct NodeB
 void NodeB::destroy(lua_State* s)
 {
     void** slot = m_children;
-    uint64_t count = 14;
-    do
+    for (uint64_t count = 14; count != 0; --count)
     {
         void* node = *slot;
         if (node != NULL)
@@ -25638,7 +25608,7 @@ void NodeB::destroy(lua_State* s)
             *slot = NULL;
         }
         ++slot;
-    } while (--count != 0);
+    }
 }
 }   // namespace ns_hkbInternal_hks_GettableProfiler_NodeB_destroy
 

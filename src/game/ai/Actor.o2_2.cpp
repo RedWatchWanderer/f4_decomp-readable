@@ -816,10 +816,7 @@ struct BSPointerHandleSmartPointer {
 bool IsCriminalValid(BSPointerHandleSmartPointer* aspCriminal)
 {
     Actor* pObject = aspCriminal->m_pObject;
-    if (!pObject)
-        goto accepted;
-
-    {
+    if (pObject) {
         uint32_t uFlags = pObject->iFormFlags;
         uint8_t bit11 = (uint8_t)(uFlags >> 11) & 1;
         uint8_t bit5 = (uint8_t)(uFlags >> 5) & 1;
@@ -827,8 +824,6 @@ bool IsCriminalValid(BSPointerHandleSmartPointer* aspCriminal)
         if (bit11 || bit5 || pObject->m_pVTable->Check(pObject, true))
             return false;
     }
-
-accepted:
     return true;
 }
 }   // namespace ns_IsCriminalValid
@@ -2263,7 +2258,7 @@ public:
 	virtual void UpdateAnimation();
 	virtual void CollectPickNodes();
 	virtual void V161();
-	virtual void V162();
+	virtual void GetBiped();
 	virtual void GetCurrentBiped();
 	virtual void SetBiped();
 	virtual void AttachWeapon();
@@ -3405,10 +3400,10 @@ int Actor_lambda_36dd7852_operator_call(__int64 self, __int64 apContObj)
     v1007 = (unsigned int)(*(int*)((char*)((__int64)(apContObj))));
     *(__int64*)((char*)(v1005)) = (__int64)(v1006);
     v1008 = (__int64)(*(__int64*)((char*)(v1005) + 8));
-    if (v1008 == (__int64)0) goto LocalL;
-    v1007 = (unsigned int)((v1007 < v1004) ? v1004 : v1007);
-    *(int*)((char*)(v1008) + 32) = (int)(v1007);
-    LocalL:;
+    if (v1008 != (__int64)0) {
+        v1007 = (unsigned int)((v1007 < v1004) ? v1004 : v1007);
+        *(int*)((char*)(v1008) + 32) = (int)(v1007);
+    }
     v1009 = (__int64)(*(__int64*)((char*)((__int64)(self))));
     v1010 = (__int64)((*(__int64*)((char*)((__int64)(self)) + 8)));
     v1011 = (__int64)(*(__int64*)((char*)(v1009)));
@@ -3419,11 +3414,11 @@ int Actor_lambda_36dd7852_operator_call(__int64 self, __int64 apContObj)
     v1026 = (__int64)(*(__int64*)((char*)(v1009)));
     (*(__int64*)((char*)(v1026)));
     v1032 = (unsigned char)((MagicItem*)(v1026))->s113();
-    if (v1032 == (unsigned char)0) goto LCopy;
-    v1041 = (__int64)(*(__int64*)((char*)(v1009)));
-    *(__int64*)((char*)(v1010)) = (__int64)(v1041);
-    v1004 = (unsigned int)((unsigned int)0);
-
+    if (v1032 != (unsigned char)0) {
+        v1041 = (__int64)(*(__int64*)((char*)(v1009)));
+        *(__int64*)((char*)(v1010)) = (__int64)(v1041);
+        v1004 = (unsigned int)((unsigned int)0);
+    }
     LCopy:;
     LType:;
     v1044 = (unsigned int)(v1004);
@@ -7434,40 +7429,36 @@ int BSTObjectArena_ForEach_Actor(Container* self)
 
         --uinumObj;
 
-        if ((*current)->pCurrentProcess == 0)
-            goto nextEntry;
-
-        component = object ? TESObjectREFR_GetWorldSpace(object) : 0;
-        scanned = component ? TESWorldSpace_GetCellFromWorldCoord(component, &object->field0d0) : 0;
-        if (scanned != 0 && scanned->cCellState == TESObjectCELL::CS_ATTACHED)
+        if ((*current)->pCurrentProcess != 0)
         {
-            retry = *current;
-            AIProcess_KnockExplosion(retry->pCurrentProcess, retry, &retry->field0d0, 0.0f);
-            goto nextEntry;
+            component = object ? TESObjectREFR_GetWorldSpace(object) : 0;
+            scanned = component ? TESWorldSpace_GetCellFromWorldCoord(component, &object->field0d0) : 0;
+            if (scanned != 0 && scanned->cCellState == TESObjectCELL::CS_ATTACHED)
+            {
+                retry = *current;
+                AIProcess_KnockExplosion(retry->pCurrentProcess, retry, &retry->field0d0, 0.0f);
+            }
+            else
+            {
+                Actor_StopInteractingQuick(*current, force, force, force);
+                held = *current;
+
+                if (held->pCurrentProcess == 0 || !AIProcess_GetKillQueued(held->pCurrentProcess))
+                {
+                    held->hMyKiller_iBits = BSUntypedPointerHandle_21_5_hNull;
+                    TaskQueueInterface_QueueActorKill(TaskQueueInterface_pInstance, held, 0.0f, 0, 1, 0);
+
+                    expected = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker;
+                    state = TESObjectREFR_GetHandle(held, &local);
+                    if (expected == state->field00)
+                    {
+                        tracker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+                        value = held->GetCurrentScene();
+                        MenuTopicManager_SpeakerShutMenu(tracker, held, value, 1);
+                    }
+                }
+            }
         }
-
-        Actor_StopInteractingQuick(*current, force, force, force);
-        held = *current;
-
-        if (held->pCurrentProcess != 0)
-        {
-            if (AIProcess_GetKillQueued(held->pCurrentProcess))
-                goto nextEntry;
-        }
-
-        held->hMyKiller_iBits = BSUntypedPointerHandle_21_5_hNull;
-        TaskQueueInterface_QueueActorKill(TaskQueueInterface_pInstance, held, 0.0f, 0, 1, 0);
-
-        expected = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker;
-        state = TESObjectREFR_GetHandle(held, &local);
-        if (expected != state->field00)
-            goto nextEntry;
-
-        tracker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
-        value = held->GetCurrentScene();
-        MenuTopicManager_SpeakerShutMenu(tracker, held, value, 1);
-
-    nextEntry:
         ++current;
         if (current >= blockEnd)
         {
@@ -15494,16 +15485,12 @@ struct BGSKeywordForm {
 
 extern "C" void BGSKeywordForm_ForEachKeyword_lambda_d9bb3bad(BGSKeywordForm* self, lambda_d9bb3bad* arFunc)
 {
-    uint32_t i = 0;
-    if (self->uiNumKeywords > 0) {
-        do {
-            void* item = self->pKeywordsA[i];
-            void* local = item;
-            if (item != nullptr) {
-                AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(arFunc->arOutKeywordA, &local);
-            }
-            ++i;
-        } while (i < self->uiNumKeywords);
+    for (uint32_t i = 0; i < self->uiNumKeywords; ++i) {
+        void* item = self->pKeywordsA[i];
+        void* local = item;
+        if (item != nullptr) {
+            AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(arFunc->arOutKeywordA, &local);
+        }
     }
     void* result = reinterpret_cast< ::BGSKeywordForm*>(self)->GetDefaultKeyword();
     if (result != nullptr) {
@@ -15525,15 +15512,13 @@ struct Actor {
 void Actor::ForEachMagicCaster()
 {
     ActorMagicCaster** slot = subsystems;
-    uint64_t remaining = 4;
-    do {
+    for (uint64_t remaining = 4; remaining != 0; --remaining) {
         ActorMagicCaster* subsystem = *slot;
         if (subsystem != 0) {
             subsystem->ClearMagicNode();
         }
         ++slot;
-        --remaining;
-    } while (remaining != 0);
+    }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_ClearMagicNodeVisitor
 
@@ -17599,16 +17584,12 @@ void BSTScatterTableBase_KillTable_BSTFreeListElem(ExtendedMap* map, EntryCallba
 {
     MapEntry* pentry = map->pTable;
     if (pentry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    callback(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                callback(pentry, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (freeBuckets) {
             map->uiSize = 0;

@@ -358,7 +358,7 @@ void BGSProcedureHoldPositionExecState_RecycleChildren(int64_t self)
 
     if (iAIWorldLocation2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback2*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
 
     }
 
@@ -376,7 +376,7 @@ void BGSProcedureHoldPositionExecState_RecycleChildren(int64_t self)
 
     if (iAIWorldLocation2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback4*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
 
     }
 
@@ -394,7 +394,7 @@ void BGSProcedureHoldPositionExecState_RecycleChildren(int64_t self)
 
     if (iAIWorldLocation2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback6*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
 
     }
 

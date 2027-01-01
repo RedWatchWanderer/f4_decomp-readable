@@ -77,18 +77,14 @@ struct PipboyArray {
 
 extern "C" void PipboyArray_Clear(PipboyArray* self)
 {
-    uint32_t i = 0;
-    if (self->Elements_iSize > 0) {
-        do {
-            void* pelement = self->Elements_pBuffer[i];
-            int v = PipboyValue_GetId(pelement);
-            PipboyArray_RecordRemovedElement(self, v);
-            if (pelement != nullptr) {
-                void** vtbl = *reinterpret_cast<void***>(pelement);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(pelement, 1);
-            }
-            ++i;
-        } while (i < self->Elements_iSize);
+    for (uint32_t i = 0; i < self->Elements_iSize; ++i) {
+        void* pelement = self->Elements_pBuffer[i];
+        int v = PipboyValue_GetId(pelement);
+        PipboyArray_RecordRemovedElement(self, v);
+        if (pelement != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(pelement);
+            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(pelement, 1);
+        }
     }
     if (self->Elements_pBuffer != nullptr) {
         self->Elements_iSize = 0;

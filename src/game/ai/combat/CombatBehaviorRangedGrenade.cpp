@@ -2933,17 +2933,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_CombatBlackboardMemberBase(BSTS
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -3886,8 +3882,7 @@ void BSTScatterTableBase_dtor_CombatBlackboardFlag(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_CombatBlackboardFlag(entry, &entry->owner);
                 entry->data = 0;
@@ -3952,8 +3947,7 @@ void BSTScatterTableBase_dtor_BSFixedString_CombatBlackboardMemberBase(BSTScatte
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -7031,7 +7025,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextGrenade
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextGrenade;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextGrenade;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextGrenade, 1, 0);
         if (witness == 1) {

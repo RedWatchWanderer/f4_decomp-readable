@@ -312,7 +312,7 @@ struct IObjectHandlePolicy {
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
     virtual void* EmptyHandle();                       // 30
-    virtual void* Find(void* key, void* value);   // 38
+    virtual void* GetHandleForObject(void* key, void* value);   // 38
 };
 
 struct Registry {
@@ -356,7 +356,7 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj(BSTSmartPoi
         _InterlockedIncrement(&object->refCount);
     }
     if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
-        void* item = akHandlePolicy->Find(0, akCObj);
+        void* item = akHandlePolicy->GetHandleForObject(0, akCObj);
         if (akHandlePolicy->HandleIsType(index, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), owner, item);
         }
@@ -585,7 +585,7 @@ struct ObjectTypeInfo {
 struct IVirtualMachine {
     virtual void v0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update(); virtual void UpdateTasklets();
     virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType(); virtual void v8();
-    virtual bool Get(uint32_t i, ObjectTypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t i, ObjectTypeInfo** out);
 };
 extern uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, ObjectTypeInfo** in, uint32_t flag);
 
@@ -594,7 +594,7 @@ uint64_t* BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj(uint64
     uint64_t out;
     uint64_t tmp;
     uint64_t* pk;
-    if (src->Get(0, &ref)) {
+    if (src->GetScriptObjectType(0, &ref)) {
         pk = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&out, &ref, 0);
     } else {
         tmp = 0;
@@ -646,14 +646,14 @@ public:
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unk08();
-    virtual bool GetComplexType(uint32_t index, BSTSmartPointer_BSScript_ObjectTypeInfo& type);
+    virtual bool GetScriptObjectType(uint32_t index, BSTSmartPointer_BSScript_ObjectTypeInfo& type);
 };
 
 // Builds the type information for the source's complex type, or the plain object type when it has none.
 TypeInfo BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj_2(IVirtualMachine* arVM)
 {
     BSTSmartPointer_BSScript_ObjectTypeInfo pobjType = {0};
-    TypeInfo result = arVM->GetComplexType(0, pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(pobjType, false) : TypeInfo(1);
+    TypeInfo result = arVM->GetScriptObjectType(0, pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(pobjType, false) : TypeInfo(1);
     ObjectTypeInfo* object = pobjType.pPtr;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;

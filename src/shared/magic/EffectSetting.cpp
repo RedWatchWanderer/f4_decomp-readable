@@ -872,7 +872,7 @@ static_assert(sizeof(EffectSetting) == 0x1b0, "Effect setting layout");
 // src: CommonLibF4 EffectSetting and TESForm copy interface.
 void EffectSetting::Copy(TESForm* apCopy)
 {
-    const auto* psetting = dynamic_cast<EffectSetting*>(apCopy);
+    const EffectSetting* psetting = dynamic_cast<EffectSetting*>(apCopy);
     if (!psetting)
         return;
 
@@ -3719,7 +3719,7 @@ struct Node { uint64_t m_item; Node* m_pkNext; };
 
 int FUN_140071C40(Node* p)
 {
-    int uiItems = 0;
+    unsigned int uiItems = 0;
     while (p) {
         if (p->m_item) ++uiItems;
         p = p->m_pkNext;

@@ -280,8 +280,7 @@ namespace Scaleform
         {
             if (!pRootNode)
             {
-                MovieDefRootNode* node = GetMovieImpl()->RootMovieDefNodes.GetFirst();
-                while (!GetMovieImpl()->RootMovieDefNodes.IsNull(node))
+                for (MovieDefRootNode* node = GetMovieImpl()->RootMovieDefNodes.GetFirst(); !GetMovieImpl()->RootMovieDefNodes.IsNull(node); node = node->pNext)
                 {
                     if (node->pDefImpl == pDefImpl && node->ImportFlag == importFlag)
                     {
@@ -289,7 +288,6 @@ namespace Scaleform
                         pRootNode = node;
                         break;
                     }
-                    node = node->pNext;
                 }
 
                 if (!pRootNode)

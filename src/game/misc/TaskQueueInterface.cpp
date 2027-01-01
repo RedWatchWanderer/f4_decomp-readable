@@ -712,38 +712,35 @@ void TaskQueueInterface::QueueNodeDetach(NiAVObject* apObject)
         task.pTaskDataA[1].pData = apObject;
         _InterlockedIncrement(&((RefCountedObject*)apObject)->refCount);
 
-        if (!TaskQueueInterface_bActive)
-            goto LABEL_8;
-        unsigned int threadId = TaskQueueInterface_ThreadID;
-        if (threadId == GetCurrentThreadId())
-            goto LABEL_8;
-
-        BSSpinLock* lock = (BSSpinLock*)&ActiveQueueLock;
-        BSSpinLock_Lock(lock, nullptr);
-
-        void* queue = pActiveQueue;
-        void** vtable = *(void***)queue;
-        typedef bool (*PushFn)(void*, BSPackedTask*);
-        bool pushed = ((PushFn)vtable[1])(queue, &task);
-
-        unsigned int old = ActiveQueueLock_uiLockCount;
-        unsigned int next = old - 1;
-        if (next == 0)
+        if (TaskQueueInterface_bActive)
         {
-            ActiveQueueLock = next;
-            _mm_mfence();
-            _InterlockedCompareExchange((long*)&ActiveQueueLock_uiLockCount, (long)next, (long)old);
-        }
-        else
-        {
-            _InterlockedDecrement((long*)&ActiveQueueLock_uiLockCount);
-        }
+            unsigned int threadId = TaskQueueInterface_ThreadID;
+            if (threadId != GetCurrentThreadId())
+            {
+                BSSpinLock* lock = (BSSpinLock*)&ActiveQueueLock;
+                BSSpinLock_Lock(lock, nullptr);
 
-        if (!pushed)
-            goto LABEL_8;
-        return;
+                void* queue = pActiveQueue;
+                void** vtable = *(void***)queue;
+                typedef bool (*PushFn)(void*, BSPackedTask*);
+                bool pushed = ((PushFn)vtable[1])(queue, &task);
 
-    LABEL_8:
+                unsigned int old = ActiveQueueLock_uiLockCount;
+                unsigned int next = old - 1;
+                if (next == 0)
+                {
+                    ActiveQueueLock = next;
+                    _mm_mfence();
+                    _InterlockedCompareExchange((long*)&ActiveQueueLock_uiLockCount, (long)next, (long)old);
+                }
+                else
+                {
+                    _InterlockedDecrement((long*)&ActiveQueueLock_uiLockCount);
+                }
+
+                if (pushed) return;
+            }
+        }
         TaskQueueInterface_TaskUnpackFunc(&task);
     }
 }
@@ -3052,31 +3049,30 @@ void TaskQueueInterface::QueueUpdate3D(TESObjectREFR* apRef, uint32_t aiFlags)
     if (TaskQueueInterface_bActive != 0)
     {
         uint32_t mainThread = TaskQueueInterface_ThreadID;
-        if (mainThread == GetCurrentThreadId())
-            goto dispatch_done;
-
-        BSSpinLock_Lock(&ActiveQueueLock, 0);
-
-        bool handled = pActiveQueue->m_pVtable->m_pfnDispatch(pActiveQueue, &task);
-
-        uint32_t count = ActiveQueueLock.uiLockCount;
-        uint32_t next = count - 1;
-        if (next == 0)
+        if (mainThread != GetCurrentThreadId())
         {
-            ActiveQueueLock.OwningThread = next;
-            _mm_mfence();
-            _InterlockedCompareExchange(&ActiveQueueLock.uiLockCount, next, count);
-        }
-        else
-        {
-            _InterlockedDecrement(&ActiveQueueLock.uiLockCount);
-        }
+            BSSpinLock_Lock(&ActiveQueueLock, 0);
 
-        if (handled)
-            return;
+            bool handled = pActiveQueue->m_pVtable->m_pfnDispatch(pActiveQueue, &task);
+
+            uint32_t count = ActiveQueueLock.uiLockCount;
+            uint32_t next = count - 1;
+            if (next == 0)
+            {
+                ActiveQueueLock.OwningThread = next;
+                _mm_mfence();
+                _InterlockedCompareExchange(&ActiveQueueLock.uiLockCount, next, count);
+            }
+            else
+            {
+                _InterlockedDecrement(&ActiveQueueLock.uiLockCount);
+            }
+
+            if (handled)
+                return;
+        }
     }
 
-dispatch_done:
     TaskQueueInterface_TaskUnpackFunc(&task);
 }
 }   // namespace ns_TaskQueueInterface_QueueUpdate3D
@@ -7337,7 +7333,7 @@ struct NiAVObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual Node* v4();
+    virtual Node* IsNode();
 };
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_046e47ec(NiAVObject* apAVObject, void** visitor)
@@ -7348,7 +7344,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_046e47ec(NiAVObject* apAVObject, 
         if (casted) {
             BSClothExtraData_ScaleSkinBones(casted, *visitor);
         }
-        Node* node = apAVObject->v4();
+        Node* node = apAVObject->IsNode();
         if (node) {
             uint32_t count = node->children.esize;
             for (uint32_t i = 0; i < count && result != 1; ++i) {
@@ -7784,28 +7780,23 @@ void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(Object* apArg1)
     void* zero = nullptr;
     if (pTable != nullptr)
     {
-        uint32_t count = (uint32_t)apArg1->uiSize;
-        if (count != 0)
+        for (uint32_t count = (uint32_t)apArg1->uiSize; count-- != 0;)
         {
-            do
+            if (pTable->m8 != zero)
             {
-                --count;
-                if (pTable->m8 != zero)
+                BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy(pTable, pTable);
+                NiRefObject* value = pTable->m0;
+                pTable->m8 = zero;
+                if (value != nullptr)
                 {
-                    BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy(pTable, pTable);
-                    NiRefObject* value = pTable->m0;
-                    pTable->m8 = zero;
-                    if (value != nullptr)
+                    long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
+                    if (refCount == 0)
                     {
-                        long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
-                        if (refCount == 0)
-                        {
-                            value->DeleteThis();
-                        }
+                        value->DeleteThis();
                     }
                 }
-                pTable = (Object2*)((uint8_t*)pTable + 0x10);
-            } while (count != 0);
+            }
+            pTable = (Object2*)((uint8_t*)pTable + 0x10);
         }
         Object2* block = (Object2*)apArg1->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)

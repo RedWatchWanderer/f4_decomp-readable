@@ -537,7 +537,7 @@ void GetMemoryStats(BSSmallBlockAllocator* allocator, MemoryStats* apStats)
     apStats->reserved = allocator->reservedSize;
     apStats->uiCommittedSize = committed;
     apStats->uiOverhead = (committed >> 13) * 32 + 0x1268;
-    uint32_t iblockSize = 8;
+    int iblockSize = 8;
     for (uint32_t i = 0; i < 64; ++i) {
         apStats->uiFreeSize += allocator->pools[i].freeBlocks * iblockSize;
         apStats->uiUsedSize += allocator->pools[i].usedBlocks * iblockSize;

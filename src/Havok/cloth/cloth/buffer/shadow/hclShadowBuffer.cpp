@@ -179,6 +179,15 @@ int32_t hclShadowBuffer_getRuntimeBufferSize(Owner* self)
 }
 
 // @f4 0x141fae170  Havok/cloth/cloth/buffer/shadow/hclShadowBuffer.cpp:113
+struct hclShadowBufferDefinition
+{
+    char pad0[0x58];
+    char m_shadowPositions; // +0x58
+    char m_shadowNormals; // +0x59
+    char m_shadowTangents; // +0x5A
+    char m_shadowBiTangents; // +0x5B
+};
+
 int64_t hclShadowBuffer_prepareRuntimeBuffers(int64_t self,int64_t buffer)
 
 {
@@ -191,7 +200,7 @@ int64_t hclShadowBuffer_prepareRuntimeBuffers(int64_t self,int64_t buffer)
 
   value2 = *(int *)(definition + 0x20) * 0x10 + 0x7fU & 0xffffff80;
 
-  if (*(char *)(definition + 0x58) != '\0') {
+  if (((hclShadowBufferDefinition*)definition)->m_shadowPositions != '\0') {
 
     *(int64_t *)&((fields::hclShadowBuffer *)self)->m_positions_m_bufferStart = buffer;
 
@@ -199,7 +208,7 @@ int64_t hclShadowBuffer_prepareRuntimeBuffers(int64_t self,int64_t buffer)
 
   }
 
-  if (*(char *)(definition + 0x59) != '\0') {
+  if (((hclShadowBufferDefinition*)definition)->m_shadowNormals != '\0') {
 
     *(int64_t *)&((fields::hclShadowBuffer *)self)->m_normals_m_bufferStart = buffer;
 
@@ -207,7 +216,7 @@ int64_t hclShadowBuffer_prepareRuntimeBuffers(int64_t self,int64_t buffer)
 
   }
 
-  if (*(char *)(definition + 0x5a) != '\0') {
+  if (((hclShadowBufferDefinition*)definition)->m_shadowTangents != '\0') {
 
     *(int64_t *)&((fields::hclShadowBuffer *)self)->m_tangents_m_bufferStart = buffer;
 
@@ -215,7 +224,7 @@ int64_t hclShadowBuffer_prepareRuntimeBuffers(int64_t self,int64_t buffer)
 
   }
 
-  if (*(char *)(definition + 0x5b) != '\0') {
+  if (((hclShadowBufferDefinition*)definition)->m_shadowBiTangents != '\0') {
 
     *(int64_t *)&((fields::hclShadowBuffer *)self)->m_biTangents_m_bufferStart = buffer;
 

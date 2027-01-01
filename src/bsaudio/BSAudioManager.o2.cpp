@@ -4713,11 +4713,9 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_NiAVObject_NiPoint3()
     uiLastFree = uinewsize;
     if (newEntries) {
         BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* entry = newEntries;
-        uint32_t remaining = uinewsize;
-        while (remaining) {
+        for (uint32_t remaining = uinewsize; remaining; --remaining) {
             entry->pNext = 0;
             ++entry;
-            --remaining;
         }
     }
     if (poldTable) {

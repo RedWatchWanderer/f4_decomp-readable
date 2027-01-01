@@ -71,7 +71,7 @@ struct Object2;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    Object2* m_impl; // +0x0
 };
 
 struct Object2
@@ -111,7 +111,7 @@ struct Object2
 
 void hkDataObject_destroyMember(Object* apArg1)
 {
-    apArg1->m0->vf29();
+    apArg1->m_impl->vf29();
 }
 
 // @f4 0x141938550  Havok/common/serialize/data/hkDataObject.cpp:18

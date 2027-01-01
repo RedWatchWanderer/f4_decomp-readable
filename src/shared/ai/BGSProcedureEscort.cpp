@@ -234,7 +234,7 @@ void Actor_StopMoving(Actor* actor, float delay);                               
 void BGSProcedureEscort_InitExecState(BGSProcedureEscort* procedure, BGSProcessContext* arContext)
 {
     Actor* ractor = arContext->rParams->rProcessingActor;
-    if (!*reinterpret_cast<void**>(reinterpret_cast<char*>(ractor) + 0x300)) {
+    if (!ractor->pCurrentProcess) {
         return;
     }
     EscortExecState* rexecState = arContext->rExecState;

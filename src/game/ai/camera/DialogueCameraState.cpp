@@ -1508,27 +1508,25 @@ skipUnavailableShots:
         }
         if (btryFailSafe) {
             ClearCameraPathFields();
-            if (!defaultPath) {
-                goto rememberShot;
+            if (defaultPath) {
+                TESObjectREFR* target = spDialogueTarget;
+                TESObjectREFR* subject = spDialoguePrimary;
+                btryFailSafe = false;
+                pCameraPath = defaultPath->GetCameraPathToPlay(subject, target);
+                pCameraList = &pCameraPath->ShotList;
+                if (UseNextCamera()) {
+                    pCamera->FreeCamera();
+                    pCameraPath = savedPath;
+                    pCameraList = pholdCameraList;
+                    switched = true;
+                }
+                btryFailSafe = true;
             }
-            TESObjectREFR* target = spDialogueTarget;
-            TESObjectREFR* subject = spDialoguePrimary;
-            btryFailSafe = false;
-            pCameraPath = defaultPath->GetCameraPathToPlay(subject, target);
-            pCameraList = &pCameraPath->ShotList;
-            if (UseNextCamera()) {
-                pCamera->FreeCamera();
-                pCameraPath = savedPath;
-                pCameraList = pholdCameraList;
-                switched = true;
-            }
-            btryFailSafe = true;
         } else {
             ClearCameraPathFields();
         }
     }
 
-rememberShot:
     pLastCameraA[eDialogueNewCameraAction] = pCamera;
     return switched;
 }

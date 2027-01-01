@@ -611,11 +611,11 @@ uint64_t RecurseAndGetObjectByIndexInSceneGraph(uint64_t, uint64_t);
 
 uint64_t GetObjectByIndexInSceneGraph(uint64_t apRoot, uint64_t aiIndex)
 {
-    uint32_t iindex;
+    int iindex;
     if (!(static_cast<uint32_t>(aiIndex) != 0xffffffffu)) {
         return static_cast<uint64_t>(0);
     }
-    iindex = static_cast<uint32_t>(aiIndex);
+    iindex = aiIndex;
     const uint64_t callResult1 = RecurseAndGetObjectByIndexInSceneGraph(apRoot, reinterpret_cast<uintptr_t>(&iindex));
     return callResult1;
 }
@@ -749,11 +749,11 @@ uint64_t RecurseAndGetGeometryByIndexInSceneGraph(uint64_t, uint64_t, uint64_t, 
 
 uint64_t GetGeometryByIndexInSceneGraph(uint64_t apRoot, uint64_t aiIndex, uint64_t abIgnoreDecals, uint64_t abRestrictToBlocks, uint64_t abIgnoreSkinnedDecals)
 {
-    uint32_t iindex;
+    int iindex;
     if (!(static_cast<uint32_t>(aiIndex) != 0xffffffffu)) {
         return static_cast<uint64_t>(0);
     }
-    iindex = static_cast<uint32_t>(aiIndex);
+    iindex = aiIndex;
     const uint64_t callResult1 = RecurseAndGetGeometryByIndexInSceneGraph(apRoot, reinterpret_cast<uintptr_t>(&iindex), abIgnoreDecals, abRestrictToBlocks, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abIgnoreSkinnedDecals))));
     return callResult1;
 }

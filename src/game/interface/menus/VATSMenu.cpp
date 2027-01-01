@@ -615,8 +615,8 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0xd48];
-    float md48; // +0xd48
-    int md4c; // +0xd4c
+    float fVATSCriticalCharge; // +0xd48
+    unsigned int uiVATSCriticalCount; // +0xd4c
 };
 
 extern "C" {
@@ -639,13 +639,13 @@ void* UIMessageQueue_AddMessage(void*, void*, int);
 
 void* VATSMenuPrivate_StaticUpdate()
 {
-    unsigned char bvalidTargetFound;
+    bool bvalidTargetFound;
     void* tmp2;
     void* value;
     void* result;
     unsigned char result2;
     void* value14;
-    unsigned char bcanShowMenu;
+    bool bcanShowMenu;
     unsigned char result4;
     void* result5;
     void* value7;
@@ -663,7 +663,7 @@ void* VATSMenuPrivate_StaticUpdate()
         {
             bcanShowMenu = VATSMenuPrivate_CanShowMenu();
             void* value13;
-            if (bcanShowMenu != 0)
+            if (bcanShowMenu)
             {
                 result4 = VATSMenuPrivate_ProcessPotentialTargets();
                 if (result4 != 0)
@@ -673,7 +673,7 @@ void* VATSMenuPrivate_StaticUpdate()
                 bvalidTargetFound = result4;
                 tmp2 = &bvalidTargetFound;
                 result5 = BSTArray_ForEach_lambda_518534b9(VATSMenuPrivate_PotentialTargets, &tmp2);
-                if (bvalidTargetFound == 0)
+                if (!bvalidTargetFound)
                 {
                     goto L_8c;
                 }
@@ -695,9 +695,9 @@ void* VATSMenuPrivate_StaticUpdate()
     }
     if (pPlayer != 0)
     {
-        if (fVATSCriticalChargeLimit_uValue_str > pPlayer->md48)
+        if (fVATSCriticalChargeLimit_uValue_str > pPlayer->fVATSCriticalCharge)
         {
-            VATSMenuPrivate_bPlayCriticalAvailable = (pPlayer->md4c == 0 ? 1 : VATSMenuPrivate_bPlayCriticalAvailable);
+            VATSMenuPrivate_bPlayCriticalAvailable = (pPlayer->uiVATSCriticalCount == 0 ? 1 : VATSMenuPrivate_bPlayCriticalAvailable);
         }
     }
     return pPlayer;
@@ -2044,8 +2044,8 @@ void VatsMenuObj::VATSMenuPrivate_VatsMenuObj_HandleMessage(UIMessage& arMessage
                 default:
                     return;
                 }
-                int uinewIndex = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(forward);
-                if (uinewIndex != -1) {
+                unsigned int uinewIndex = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(forward);
+                if (uinewIndex != 0xFFFFFFFF) {
                     VATSMenuPrivate_VatsMenuObj_SelectPart(uinewIndex);
                     VATSMenuPrivate_VatsMenuObj_SetMenuState(VATSMenuPrivate::STATE_TARGET_SELECT);
                     VatsEffectControl_ScreenEffects_fBurstState = fVatsEffectBurstIntensity_uValue_str;
@@ -2118,8 +2118,8 @@ extern "C" float VatsEffectControl_ScreenEffects_fBurstFadeRate;
 
 extern "C" void VATSMenuPrivate_VatsMenuObj_CycleBodyPart(void* self, bool aDirection)
 {
-    int uinewIndex = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(self, aDirection == 0 ? VATSMenuPrivate::VatsMenuObj_ArrayIterDirection::ITER_PREV_ITEM : VATSMenuPrivate::VatsMenuObj_ArrayIterDirection::ITER_NEXT_ITEM);
-    if (uinewIndex == -1) {
+    unsigned int uinewIndex = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(self, aDirection == 0 ? VATSMenuPrivate::VatsMenuObj_ArrayIterDirection::ITER_PREV_ITEM : VATSMenuPrivate::VatsMenuObj_ArrayIterDirection::ITER_NEXT_ITEM);
+    if (uinewIndex == 0xFFFFFFFF) {
         return;
     }
     VATSMenuPrivate_VatsMenuObj_SelectPart(self, uinewIndex);
@@ -2700,7 +2700,7 @@ struct Object2
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 extern int UserEvents_QLook_local_static_guard;
@@ -2735,7 +2735,7 @@ bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, InputEvent* apE
         {
             Object3* result7 = UserEvents_QCursor(UserEvents_QChangePart_ChangePartStr);
             Object2* result8 = apEvent->QUserEvent();
-            if (result8->m0 != result7->m0 && apEvent->eEventType != IET_BUTTON)
+            if (result8->m0 != result7->pData && apEvent->eEventType != IET_BUTTON)
             {
                 return false;
             }
@@ -3558,12 +3558,10 @@ struct Finder
 
 int Finder::VATSMenu_lambda_b157552f_operator_call(BSTSmallArray_VATSMenuPrivate_ActionInfo_3* arActionGroup)
 {
-    uint32_t uiactionIndex = 0;
-    while (!*btargeted && uiactionIndex < arActionGroup->iSize)
+    for (uint32_t uiactionIndex = 0; !*btargeted && uiactionIndex < arActionGroup->iSize; ++uiactionIndex)
     {
         Element* data = (arActionGroup->capacityAndFlags & 0x80000000) ? (Element*)&arActionGroup->heapData : arActionGroup->heapData;
         *btargeted = data[uiactionIndex].key == arREFR;
-        ++uiactionIndex;
     }
     return !*btargeted;
 }
@@ -7722,20 +7720,18 @@ bool IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_ArrayEqualFunctor(VatsTargetAr
 
     (void)arFunctor;
 
-    if (iSize == 0)
-        goto done;
-    size_t byteOffset = 0;
-scan:
-    if (foundIndex != -1)
-        goto done;
-    if (*(void**)((char*)arArray->pBuffer + byteOffset) == arValue->First &&
-        *(void**)((char*)arArray->pBuffer + byteOffset + 8) == arValue->Second)
-        foundIndex = (int)index;
-    ++index;
-    byteOffset += sizeof(BSTTuple_TESObjectREFR_ptr_BGSBodyPart_ptr);
-    if (index < iSize)
-        goto scan;
-done:
+    if (iSize != 0) {
+        size_t byteOffset = 0;
+        do {
+            if (foundIndex != -1)
+                break;
+            if (*(void**)((char*)arArray->pBuffer + byteOffset) == arValue->First &&
+                *(void**)((char*)arArray->pBuffer + byteOffset + 8) == arValue->Second)
+                foundIndex = (int)index;
+            ++index;
+            byteOffset += sizeof(BSTTuple_TESObjectREFR_ptr_BGSBodyPart_ptr);
+        } while (index < iSize);
+    }
     return foundIndex != -1;
 }
 }   // namespace ns_IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_ArrayEqualFunctor
@@ -10895,14 +10891,14 @@ struct VirtualTable
     void* unk18;
     void* unk20;
     int32_t unk28;
-    void* unk30;
+    void* rTypedOwner;
 };
 
 void BSTFunction_VATSMenuPrivate_VatsMenuObj_CallFlashFunction(void* self)
 {
     VirtualTable* vtable = static_cast<VirtualTable*>(self);
     void (*func)(void*) = static_cast<void (*)(void*)>(vtable->unk20);
-    func(static_cast<char*>(vtable->unk30) + vtable->unk28);
+    func(static_cast<char*>(vtable->rTypedOwner) + vtable->unk28);
 }
 
 // @f4 0x140be5e80  bscore/BSTArray.inl:1188
@@ -12686,7 +12682,7 @@ void VATSMenuPrivate_PartInfo_IssueRaycast(PartInfo*);
 bool PartInfo::ProcessOcclusionQueries() const
 {
     PartInfo* part = const_cast<PartInfo*>(this);
-    bool result = true;
+    bool ballQueriesProcessed = true;
     uint32_t first = part->spVatsEffectTarget->m98;
     if (first < 0xffffffffU)
         part->OcclusionResults[0] = first;
@@ -12714,18 +12710,18 @@ bool PartInfo::ProcessOcclusionQueries() const
     }
     else
     {
-        result = false;
+        ballQueriesProcessed = false;
     }
 
     if (part->hPartRaycast.ullData != 0xffffffffffffffffULL)
     {
-        bhkCollisionQueryResult queryResult = { 0, 0, 7 };
-        int eresultState = bhkCollisionQuery_GetResults(part->hPartRaycast, queryResult, 0);
+        bhkCollisionQueryResult result = { 0, 0, 7 };
+        int eresultState = bhkCollisionQuery_GetResults(part->hPartRaycast, result, 0);
 
         if (eresultState == 1)
         {
             part->bRaycastSuccess = eresultState != 0;
-            if (bhkCollisionQueryResult_HasHit(queryResult) && VATSGlassOccludeMaterial_pForm != 0)
+            if (bhkCollisionQueryResult_HasHit(result) && VATSGlassOccludeMaterial_pForm != 0)
             {
                 Collector tempRayCollector;
                 __m128 zero = _mm_setzero_ps();
@@ -12755,7 +12751,7 @@ bool PartInfo::ProcessOcclusionQueries() const
 
                 tempRayCollector.m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
                 tempRayCollector.m_hits_m_size = 0;
-                bhkCollisionQueryResult_FillCollector(queryResult, &tempRayCollector);
+                bhkCollisionQueryResult_FillCollector(result, &tempRayCollector);
 
                 uint8_t* hits = (uint8_t*)tempRayCollector.m_hits_m_data;
                 void* pcell = *(void**)((uint8_t*)pPlayer + 0xb8);
@@ -12796,7 +12792,7 @@ bool PartInfo::ProcessOcclusionQueries() const
             }
 
             part->hPartRaycast.ullData = 0xffffffffffffffffULL;
-            return result;
+            return ballQueriesProcessed;
         }
 
         if (eresultState == 2)
@@ -12806,7 +12802,7 @@ bool PartInfo::ProcessOcclusionQueries() const
             VATSMenuPrivate_PartInfo_IssueRaycast(part);
     }
 
-    return result;
+    return ballQueriesProcessed;
 }
 }   // namespace ns_VATSMenuPrivate_PartInfo_ProcessOcclusionQueries
 

@@ -635,28 +635,27 @@ __int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(Scaleform_HashSetBase* o
     if (*(__int64*)ptr2 != -2) {
         ptr3 = *(__int64*)(ptr2 + 8);
         if (((unsigned int)*(int*)(ptr3 + 0x1c) & static_cast<__int64>(ptr->SizeMask)) == value2) {
-            again:
-            ptr4 = *(__int64*)(ptr2 + 8);
-            ptr3 = (unsigned int)*(int*)(ptr4 + 0x1c) & ptr->SizeMask;
-            if (ptr3 == value) {
-                value3 = obj2->Length;
-                ptr3 = (unsigned int)*(int*)(ptr4 + 0x20);
-                if (ptr3 == value3) {
-                    ptr3 = strncmp_2(*(__int64*)ptr4, reinterpret_cast<__int64>(obj2->pStr), value3, reinterpret_cast<__int64>(ptr));
-                    if ((unsigned int)ptr3 == 0) goto done;
+            for (;;) {
+                ptr4 = *(__int64*)(ptr2 + 8);
+                ptr3 = (unsigned int)*(int*)(ptr4 + 0x1c) & ptr->SizeMask;
+                if (ptr3 == value) {
+                    value3 = obj2->Length;
+                    ptr3 = (unsigned int)*(int*)(ptr4 + 0x20);
+                    if (ptr3 == value3) {
+                        ptr3 = strncmp_2(*(__int64*)ptr4, reinterpret_cast<__int64>(obj2->pStr), value3, reinterpret_cast<__int64>(ptr));
+                        if ((unsigned int)ptr3 == 0) {
+                            result = value2;
+                            return result;
+                        }
+                    }
                 }
+                value2 = *(__int64*)ptr2;
+                if (value2 == -1) break;
+                ptr = obj->pTable;
+                ptr2 = ((value2 + 1) << 4) + reinterpret_cast<__int64>(ptr);
             }
-            value2 = *(__int64*)ptr2;
-            if (value2 == -1) goto done2;
-            ptr = obj->pTable;
-            ptr2 = ((value2 + 1) << 4) + reinterpret_cast<__int64>(ptr);
-            goto again;
-            done:
-            result = value2;
-            return result;
         }
     }
-    done2:
     result = ptr3 | -1;
     return result;
 }
@@ -1526,7 +1525,7 @@ struct ASStringNode
 struct Object3
 {
     uint8_t pad0[0x18];
-    int m18;
+    unsigned long RefCount;
 };
 
 void* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(void*, void*, uint64_t, void*, uint64_t);
@@ -1536,7 +1535,7 @@ void ASString::Append(void* str, uint64_t len)
 {
     void* hoist0 = pNode->pManager;
     Object3* result = (Object3*)(Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(hoist0, pNode->pData, pNode->Size, str, len));
-    ++result->m18;
+    ++result->RefCount;
     void* value2 = pNode;
     if (--pNode->RefCount == 0)
     {

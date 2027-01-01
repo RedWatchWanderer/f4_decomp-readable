@@ -160,10 +160,8 @@ struct TableA : ScatterTable
         Entry* entry = entries;
         if (entry)
         {
-            uint32_t remaining = capacity;
-            while (remaining)
+            for (uint32_t remaining = capacity; remaining; --remaining)
             {
-                --remaining;
                 if (entry->next)
                 {
                     BSTScatterTableKernel_NoOpFunctor_uint_PipboyObject(entry, &entry->value);
@@ -187,9 +185,8 @@ struct TableB : ScatterTable
         if (entry)
         {
             uint32_t remaining = capacity;
-            while (remaining)
+            for (; remaining; --remaining)
             {
-                --remaining;
                 if (entry->next)
                 {
                     BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_TESObjectREFR(entry, &entry->value);
@@ -214,9 +211,8 @@ struct TableC : ScatterTable
         if (entry)
         {
             uint32_t remaining = capacity;
-            while (remaining)
+            for (; remaining; --remaining)
             {
-                --remaining;
                 if (entry->next)
                 {
                     BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int(entry, &entry->value);

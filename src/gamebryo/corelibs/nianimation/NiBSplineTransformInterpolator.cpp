@@ -13,6 +13,7 @@
 #include "types/NiQuatTransform.h"
 #include "types/NiBSplineData.h"
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c393a0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:240
 // src: FNV derived clone member-copy reference; target eleven dword fields with unresolved semantic types.
@@ -122,7 +123,7 @@ template <class T>
 inline void SplineSaveBinary(SplineStream& stream, const T& value)
 {
     SplineBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiBSplineTransformInterpolator@@); the fields this function streams

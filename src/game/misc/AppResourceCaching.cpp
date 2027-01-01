@@ -1039,7 +1039,7 @@ struct HashTable
     int unk00;
     uint32_t count;    // 04
     uint32_t limit;    // 08
-    uint32_t unk0C;    // 0C
+    uint32_t uiLastFree;    // 0C
     void* end;         // 10
     int m_version;
     int m_mask;
@@ -1077,13 +1077,13 @@ void BSTScatterTableBase_dtor_BSResource_ID(HashTable* table)
         table->count = 0;
         table->limit = 0;
         table->buckets = 0;
-        table->unk0C = 0;
+        table->uiLastFree = 0;
     }
     else
     {
         table->count = 0;
         table->limit = 0;
-        table->unk0C = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSResource_ID
@@ -3750,7 +3750,7 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
     __int64 ps;
     __int64 v1006;
     __int64 pd;
-    unsigned char bcontinue;
+    bool bcontinue;
 
 
     unsigned char v1015;
@@ -3761,7 +3761,7 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
     ps = (__int64)((__int64)(apSource));
     pd = (__int64)((__int64)(apDest));
 
-    bcontinue = (unsigned char)((unsigned char)1);
+    bcontinue = ((unsigned char)1);
     unsigned int c;
     do {
         {
@@ -3784,7 +3784,7 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
             *(unsigned char*)((char*)(pd)) = (unsigned char)(pathSeparator);
             goto LCopy;
         }
-        bcontinue = (unsigned char)((unsigned char)0);
+        bcontinue = ((unsigned char)0);
         LocalL:Help_1(pd, c);
         LCopy:;
         pd = (__int64)(pd + (__int64)1);

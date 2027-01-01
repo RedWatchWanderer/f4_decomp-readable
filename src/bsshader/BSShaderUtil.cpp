@@ -593,7 +593,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual void unk20();
+    virtual void IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -1030,7 +1030,7 @@ struct NiAVObject
     virtual void* DeleteThis();
     virtual void* GetRTTI();
     virtual void* unk18();
-    virtual void* unk20();
+    virtual void* IsNode();
     virtual void* IsSwitchNode();
     virtual void* IsFadeNode();
 
@@ -3820,7 +3820,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -3868,7 +3868,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(NiAVObject* apAVObject
                 }
             }
         }
-        if (Node* pnode = apAVObject->unk20()) {
+        if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

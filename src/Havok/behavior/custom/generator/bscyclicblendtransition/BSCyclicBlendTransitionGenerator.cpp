@@ -597,15 +597,10 @@ extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(B
         void* rax = arContext->m_character;
         rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x80);
         if (rcx == nullptr) {
-            goto fail;
+            return nullptr;
         }
     }
-    if (apGenerator == nullptr) {
-        goto fail;
-    }
-    if (apGenerator->m_type != HKB_NODE_TYPE_BLENDER_GENERATOR) {
-        goto fail;
-    }
+    if (apGenerator == nullptr || apGenerator->m_type != HKB_NODE_TYPE_BLENDER_GENERATOR) return nullptr;
     {
         void* rax = hkbBehaviorGraph_getNodeClone(rcx, apGenerator);
         if (rax == nullptr) {
@@ -613,7 +608,6 @@ extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(B
         }
         return rax;
     }
-fail:
     return nullptr;
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate

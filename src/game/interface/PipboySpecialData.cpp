@@ -467,19 +467,19 @@ void* BSTSingletonImplicit_ActorValue_QInstance();
 void InitSpecialActorValuePointers_PipboySpecialData()
 {
     void* ptr1 = BSTSingletonImplicit_ActorValue_QInstance();
-    PipboySpecialData_SpecialStatTypesSC = *(void**)((uint8_t*)ptr1 + 0x248);
+    PipboySpecialData_SpecialStatTypesSC = ((ActorValue*)ptr1)->pSTRENGTH;
     void* ptr2 = BSTSingletonImplicit_ActorValue_QInstance();
-    PipboySpecialData_SpecialStatTypesSC_1 = *(void**)((uint8_t*)ptr2 + 0x170);
+    PipboySpecialData_SpecialStatTypesSC_1 = ((ActorValue*)ptr2)->pPERCEPTION;
     void* ptr3 = BSTSingletonImplicit_ActorValue_QInstance();
-    PipboySpecialData_SpecialStatTypesSC_2 = *(void**)((uint8_t*)ptr3 + 0xc0);
+    PipboySpecialData_SpecialStatTypesSC_2 = ((ActorValue*)ptr3)->pENDURANCE;
     void* ptr4 = BSTSingletonImplicit_ActorValue_QInstance();
-    PipboySpecialData_SpecialStatTypesSC_3 = *(void**)((uint8_t*)ptr4 + 0x88);
+    PipboySpecialData_SpecialStatTypesSC_3 = ((ActorValue*)ptr4)->pCHARISMA;
     void* ptr5 = BSTSingletonImplicit_ActorValue_QInstance();
-    PipboySpecialData_SpecialStatTypesSC_4 = *(void**)((uint8_t*)ptr5 + 0x100);
+    PipboySpecialData_SpecialStatTypesSC_4 = ((ActorValue*)ptr5)->pINTELLIGENCE;
     void* ptr6 = BSTSingletonImplicit_ActorValue_QInstance();
-    PipboySpecialData_SpecialStatTypesSC_5 = *(void**)((uint8_t*)ptr6 + 0x18);
+    PipboySpecialData_SpecialStatTypesSC_5 = ((ActorValue*)ptr6)->pAGILITY;
     void* ptr7 = BSTSingletonImplicit_ActorValue_QInstance();
-    PipboySpecialData_SpecialStatTypesSC_6 = *(void**)((uint8_t*)ptr7 + 0x140);
+    PipboySpecialData_SpecialStatTypesSC_6 = ((ActorValue*)ptr7)->pLUCK;
 }
 }   // namespace ns_InitSpecialActorValuePointers_PipboySpecialData
 
@@ -824,19 +824,19 @@ void* BSTSingletonImplicit_ActorValue_QInstance();
 void init_PipboySpecialData_SpecialStatTypesSC()
 {
     void* ptr1 = BSTSingletonImplicit_ActorValue_QInstance();
-    PipboySpecialData_SpecialStatTypesSC = *(void**)((uint8_t*)ptr1 + 0x248);
+    PipboySpecialData_SpecialStatTypesSC = ((ActorValue*)ptr1)->pSTRENGTH;
     void* ptr2 = BSTSingletonImplicit_ActorValue_QInstance();
-    PipboySpecialData_SpecialStatTypesSC_1 = *(void**)((uint8_t*)ptr2 + 0x170);
+    PipboySpecialData_SpecialStatTypesSC_1 = ((ActorValue*)ptr2)->pPERCEPTION;
     void* ptr3 = BSTSingletonImplicit_ActorValue_QInstance();
-    PipboySpecialData_SpecialStatTypesSC_2 = *(void**)((uint8_t*)ptr3 + 0xc0);
+    PipboySpecialData_SpecialStatTypesSC_2 = ((ActorValue*)ptr3)->pENDURANCE;
     void* ptr4 = BSTSingletonImplicit_ActorValue_QInstance();
-    PipboySpecialData_SpecialStatTypesSC_3 = *(void**)((uint8_t*)ptr4 + 0x88);
+    PipboySpecialData_SpecialStatTypesSC_3 = ((ActorValue*)ptr4)->pCHARISMA;
     void* ptr5 = BSTSingletonImplicit_ActorValue_QInstance();
-    PipboySpecialData_SpecialStatTypesSC_4 = *(void**)((uint8_t*)ptr5 + 0x100);
+    PipboySpecialData_SpecialStatTypesSC_4 = ((ActorValue*)ptr5)->pINTELLIGENCE;
     void* ptr6 = BSTSingletonImplicit_ActorValue_QInstance();
-    PipboySpecialData_SpecialStatTypesSC_5 = *(void**)((uint8_t*)ptr6 + 0x18);
+    PipboySpecialData_SpecialStatTypesSC_5 = ((ActorValue*)ptr6)->pAGILITY;
     void* ptr7 = BSTSingletonImplicit_ActorValue_QInstance();
-    PipboySpecialData_SpecialStatTypesSC_6 = *(void**)((uint8_t*)ptr7 + 0x140);
+    PipboySpecialData_SpecialStatTypesSC_6 = ((ActorValue*)ptr7)->pLUCK;
 }
 }   // namespace ns_init_PipboySpecialData_SpecialStatTypesSC
 

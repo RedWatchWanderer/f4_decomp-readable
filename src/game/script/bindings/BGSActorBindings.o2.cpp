@@ -2994,7 +2994,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_Actor_BSFixedString_0(voi
 
 uint64_t BSScript_NativeFunction1_Actor_void_BSFixedString_MarshallAndDispatch(BSScript_NativeFunction1_Actor_void_BSFixedString_ptr* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
         p1 = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));
@@ -3944,7 +3944,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_BSFixedString(
 
 uint64_t BSScript_NativeFunction1_Actor_bool_BSFixedString_MarshallAndDispatch(BSScript_NativeFunction1_Actor_bool_BSFixedString_ptr* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
         p1 = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));
@@ -6770,7 +6770,7 @@ public:
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unk08();
-    virtual bool GetObjectTypeInfo(uint32_t formType, ObjectTypePointer& type);
+    virtual bool GetScriptObjectType(uint32_t formType, ObjectTypePointer& type);
 };
 
 // Returns the array type of the script object type registered for form type 0x41.
@@ -6778,7 +6778,7 @@ TypeInfo BSScript_ArrayWrapper_Actor_QTypeInfo(IVirtualMachine* arVM)
 {
     ObjectTypePointer type;
     type.object = 0;
-    TypeInfo info = arVM->GetObjectTypeInfo(0x41, type) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(type, false) : TypeInfo(1);
+    TypeInfo info = arVM->GetScriptObjectType(0x41, type) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(type, false) : TypeInfo(1);
     type.Release();
     TypeInfo result = info;
     result.SetArray();
@@ -7126,7 +7126,7 @@ public:
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void v8();
-    virtual bool Get(uint32_t id, ObjectTypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t id, ObjectTypeInfo** out);
 };
 
 Result BSScript_TypeTraits_BGSTextureSet_QTypeInfo(IVirtualMachine* src)
@@ -7135,7 +7135,7 @@ Result BSScript_TypeTraits_BGSTextureSet_QTypeInfo(IVirtualMachine* src)
     Result tmp;
     Result one;
     Result* p;
-    if (src->Get(9, &pobjType))
+    if (src->GetScriptObjectType(9, &pobjType))
         p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &pobjType, 0);
     else
     {

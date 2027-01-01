@@ -993,6 +993,7 @@ public:
     uint32_t flags;                     // 0x40
     char pad44[0xc8 - 0x44];
     TESWorldSpace* pWorldSpace;         // 0xc8
+    TESWorldSpace* GetWorldSpace() const { return (flags & 1) ? 0 : pWorldSpace; }
 };
 
 class LoadedLandData
@@ -1033,7 +1034,7 @@ NiPoint2 TESObjectLAND::GetMinMaxBlockHeight(int iblock)
             {
                 fHeight = real_c5000000;
                 TESObjectCELL* pCell = pParentCell;
-                if (pCell && !(pCell->flags & 1) && pCell->pWorldSpace)
+                if (pCell && pCell->GetWorldSpace())
                     fHeight = pCell->pWorldSpace->GetDefaultLandHeight();
             }
             else
@@ -1067,6 +1068,7 @@ struct Child {
     uint8_t flags;
     uint8_t unk41[0x87];
     void* unkc8;
+    void* GetWorldSpace() const { return (flags & 1) ? 0 : unkc8; }
 };
 
 struct TESObjectLAND {
@@ -1109,11 +1111,11 @@ NiPoint2* TESObjectLAND_GetMinMaxLandHeight(TESObjectLAND* obj, NiPoint2* out)
         {
             float first = real_c5000000;
             Child* firstChild = obj->pParentCell;
-            if (firstChild && !(firstChild->flags & 1) && firstChild->unkc8)
+            if (firstChild && firstChild->GetWorldSpace())
                 first = TESWorldSpace_GetDefaultLandHeight(firstChild->unkc8);
             float second = real_c5000000;
             Child* secondChild = obj->pParentCell;
-            if (secondChild && !(secondChild->flags & 1) && secondChild->unkc8)
+            if (secondChild && secondChild->GetWorldSpace())
                 second = TESWorldSpace_GetDefaultLandHeight(secondChild->unkc8);
             NiPoint2 local;
             local.y = first;

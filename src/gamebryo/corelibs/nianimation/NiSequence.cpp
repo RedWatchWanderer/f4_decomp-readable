@@ -31,6 +31,12 @@ struct NiBinaryStream
     virtual unsigned __int64 DoWrite(const void* pvBuffer, unsigned __int64 uiBytes);
 
     unsigned __int64 m_uiAbsoluteCurrentPos; // 0x08
+    unsigned __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
+    {
+        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiTPrimitiveArrayCharPtr
@@ -75,13 +81,13 @@ void NiSequence::LoadBinary(NiStream& kStream)
     NiStream_LoadCString(&kStream, &m_pcName);
 
     NiBinaryStream* pIstr = kStream.m_pkIstr;
-    pIstr->m_uiAbsoluteCurrentPos += pIstr->DoRead(&m_uiTextKeyReference, 4);
+    pIstr->Read(&m_uiTextKeyReference, 4);
 
     NiStream_ReadLinkID(&kStream);
 
     unsigned int uiNumKeys;
     pIstr = kStream.m_pkIstr;
-    pIstr->m_uiAbsoluteCurrentPos += pIstr->DoRead(&uiNumKeys, 4);
+    pIstr->Read(&uiNumKeys, 4);
 
     NiTPrimitiveArrayCharPtr* pArray = &m_kObjectName;
     NiTArray_char_NiTMallocInterface_char_SetSize(pArray, uiNumKeys);
@@ -225,21 +231,20 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
             if (ui >= v1104) {
                 v1105 = (unsigned int)(ui + (unsigned int)1);
                 *(unsigned short*)((char*)(v1010) + 66) = (unsigned short)((unsigned short)(v1105));
-                if (v1087 == (__int64)(*(__int64*)NiTArray_tcmp_NiTransformController)) goto LocalL;
-                *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)1;
-                goto LocalL;
+                if (v1087 != (__int64)(*(__int64*)NiTArray_tcmp_NiTransformController)) {
+                    *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)1;
+                }
+            } else {
+                v1106 = (__int64)((__int64)(*(__int64*)NiTArray_tcmp_NiTransformController));
+                v1060 = (__int64)(*(__int64*)((char*)(v1010) + 56));
+                if (v1087 != v1106) {
+                    if ((__int64)*(__int64*)((char*)(v1071) + v1060) == v1106) {
+                        *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)1;
+                    }
+                } else if ((__int64)*(__int64*)((char*)(v1071) + v1060) != v1106) {
+                    *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)(v1072);
+                }
             }
-            v1106 = (__int64)((__int64)(*(__int64*)NiTArray_tcmp_NiTransformController));
-            v1060 = (__int64)(*(__int64*)((char*)(v1010) + 56));
-            if (v1087 != v1106) {
-                if ((__int64)*(__int64*)((char*)(v1071) + v1060) != v1106) goto LocalL;
-                *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)1;
-                goto LocalL;
-            }
-            if ((__int64)*(__int64*)((char*)(v1071) + v1060) != v1106) {
-                *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)(v1072);
-            }
-            LocalL:;
             v1060 = (__int64)(*(__int64*)((char*)(v1010) + 56));
             v1108 = (__int64)(*(__int64*)((char*)(v1071) + v1060));
             if (v1108 != v1087) {

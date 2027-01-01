@@ -91,11 +91,10 @@ void bhkTelekinesisListener_SubscribeForContacts(__int64 apColObj)
             value6 = value4;
             if (value5 == 0) {
                 hknpBSWorld_unmarkForRead(value6);
-                goto done;
+            } else {
+                hknpBSWorld_unmarkForWrite(value6);
             }
-            hknpBSWorld_unmarkForWrite(value6);
         }
-        done:;
     }
 }
 }   // namespace ns_bhkTelekinesisListener_SubscribeForContacts

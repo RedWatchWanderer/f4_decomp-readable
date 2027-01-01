@@ -882,19 +882,15 @@ void MagicItem_Copy(MagicItem* owner, Source* apCopy)
     owner->CopyMagicItemData(apCopy);
     MagicItem_RemoveAllEffects(owner);
 
-    uint32_t i = 0;
-    if (apCopy->count > 0) {
-        do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* item = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
-            if (item) {
-                void* element = apCopy->elements[i];
-                item = EffectItem_ctor(item, element);
-            }
-            MagicItem_AddEffect(owner, item);
-            ++i;
-        } while (i < apCopy->count);
+    for (uint32_t i = 0; i < apCopy->count; ++i) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        void* item = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+        if (item) {
+            void* element = apCopy->elements[i];
+            item = EffectItem_ctor(item, element);
+        }
+        MagicItem_AddEffect(owner, item);
     }
 }
 }   // namespace ns_MagicItem_Copy
@@ -1049,13 +1045,12 @@ extern char TESForm_RTTI_Type_Descriptor;
 void* MagicItem_GetMagicItemByNumericID()
 {
     void* pform = TESForm_GetFormByNumericID();
-    if (!pform)
-        goto done;
-    I* p = (I*)pform;
-    if (!p->IsMagicItem())
-        goto done;
-    return __RTDynamicCast(pform, 0, &TESForm_RTTI_Type_Descriptor, &MagicItem_RTTI_Type_Descriptor, 0);
-done:
+    if (pform) {
+        I* p = (I*)pform;
+        if (p->IsMagicItem()) {
+            return __RTDynamicCast(pform, 0, &TESForm_RTTI_Type_Descriptor, &MagicItem_RTTI_Type_Descriptor, 0);
+        }
+    }
     return nullptr;
 }
 
@@ -4401,14 +4396,13 @@ bool FindEqualsFunctor::MatchCondition(__int64 apItem)
 
 // @f4 0x14007b410  shared/magic/MagicItem.cpp:119
 bool FindNonExcludedDeliveryFunctor_MatchCondition(void* self, void* other) {
-    if (!other) goto false_ret;
-    void* p = *(void* *)&((fields::EffectItem *)other)->pEffectSetting;
-    int v;
-    if (p) v = *(int*)((char*)p + 0xf4);
-    else v = 5;
-    if (v == ((fields::FindNonExcludedDeliveryFunctor *)self)->eExcludedDelivery) goto false_ret;
-    return true;
-false_ret:
+    if (other) {
+        void* p = *(void* *)&((fields::EffectItem *)other)->pEffectSetting;
+        int v;
+        if (p) v = *(int*)((char*)p + 0xf4);
+        else v = 5;
+        if (v != ((fields::FindNonExcludedDeliveryFunctor *)self)->eExcludedDelivery) return true;
+    }
     return false;
 }
 

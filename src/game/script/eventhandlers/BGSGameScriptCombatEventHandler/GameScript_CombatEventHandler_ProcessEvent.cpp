@@ -26,12 +26,12 @@ namespace BSScript {
 struct IObjectHandlePolicy {
 public:
   virtual ~IObjectHandlePolicy();
-  virtual void VFunc1();
-  virtual void VFunc2();
-  virtual void VFunc3();
-  virtual void VFunc4();
-  virtual void VFunc5();
-  virtual uint64_t GetInvalidHandle() const;
+  virtual void HandleIsType();
+  virtual void GetHandleType();
+  virtual void IsHandleLoaded();
+  virtual void IsHandleObjectAvailable();
+  virtual void ShouldAttemptToCleanHandle();
+  virtual uint64_t EmptyHandle() const;
   virtual uint64_t GetHandleForObject(uint32_t auiTypeID, const void *apObject) const;
 };
 } // namespace BSScript

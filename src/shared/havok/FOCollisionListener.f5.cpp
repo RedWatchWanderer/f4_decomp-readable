@@ -212,18 +212,18 @@ class FOCollisionListener
 // src: PC_PDB_2019 0x140630c70
 void FOCollisionListener::OnContactImpulseEvent(const hknpEventHandlerInput& input, const hknpEvent& event)
 {
-    const hknpContactImpulseEvent& evt = static_cast<const hknpContactImpulseEvent&>(event);
+    const hknpContactImpulseEvent& impulseEvent = static_cast<const hknpContactImpulseEvent&>(event);
     hkcdManifold4 manifold;
-    hknpContactSolverEvent_calculateContactPointPositions(&evt, input.m_world, &manifold);
+    hknpContactSolverEvent_calculateContactPointPositions(&impulseEvent, input.m_world, &manifold);
     hkVector4f sum;
     sum.setZero();
     float ftotalImpulseHK = 0;
-    for (int i = 0; i < (evt.m_contactSolverType == 1
-                             ? int(evt.m_contactJacobian.manifolds[evt.m_manifoldIndex].m_numContactPoints)
-                             : int(evt.m_contactJacobian.stream->m_numPoints));
+    for (int i = 0; i < (impulseEvent.m_contactSolverType == 1
+                             ? int(impulseEvent.m_contactJacobian.manifolds[impulseEvent.m_manifoldIndex].m_numContactPoints)
+                             : int(impulseEvent.m_contactJacobian.stream->m_numPoints));
          ++i)
     {
-        float fpointImpulse = evt.m_contactImpulses[i];
+        float fpointImpulse = impulseEvent.m_contactImpulses[i];
         if (fpointImpulse > 0)
         {
             sum.m_quad =
@@ -234,8 +234,8 @@ void FOCollisionListener::OnContactImpulseEvent(const hknpEventHandlerInput& inp
     __declspec(align(16)) NiPoint3A location;
     _mm_store_ps(&location.x,
                  _mm_mul_ps(_mm_mul_ps(_mm_set1_ps(1.0f / ftotalImpulseHK), sum.m_quad), vHk2BSScaleSC_FOCollisionListener.m_quad));
-    const hknpBody& a = input.m_world->getBody(evt.m_bodyIds[0]);
-    const hknpBody& b = input.m_world->getBody(evt.m_bodyIds[1]);
+    const hknpBody& a = input.m_world->getBody(impulseEvent.m_bodyIds[0]);
+    const hknpBody& b = input.m_world->getBody(impulseEvent.m_bodyIds[1]);
     const hknpMotion& ma = input.m_world->getMotion(a.m_motionId);
     const hknpMotion& mb = input.m_world->getMotion(b.m_motionId);
     float maxVelocity = 0;
@@ -265,18 +265,18 @@ void FOCollisionListener::OnContactImpulseEvent(const hknpEventHandlerInput& inp
             return;
         if (a.m_shape && b.m_shape)
         {
-            unsigned iska = evt.getShapeKey(0);
-            unsigned iskb = evt.getShapeKey(1);
+            unsigned iska = impulseEvent.getShapeKey(0);
+            unsigned iskb = impulseEvent.getShapeKey(1);
             unsigned materialA = bhkUtilFunctions_GetMaterialForShape(a.m_shape, iska);
             unsigned materialB = bhkUtilFunctions_GetMaterialForShape(b.m_shape, iskb);
-            BGSCollisionSoundEvent impact;
-            impact.materialA = materialA;
-            impact.materialB = materialB;
-            impact.position.x = location.x;
-            impact.position.y = location.y;
-            impact.position.z = location.z;
-            impact.velocity = velocity;
-            BSTSingletonSDMBase_pinstanceS_BGSImpactManager->sink.Notify(impact, 0);
+            BGSCollisionSoundEvent evt;
+            evt.materialA = materialA;
+            evt.materialB = materialB;
+            evt.position.x = location.x;
+            evt.position.y = location.y;
+            evt.position.z = location.z;
+            evt.velocity = velocity;
+            BSTSingletonSDMBase_pinstanceS_BGSImpactManager->sink.Notify(evt, 0);
         }
     }
     bhkNPCollisionObject* pcolA = bhkNPCollisionObject::Getbhk(a);
@@ -313,10 +313,10 @@ void FOCollisionListener::OnContactImpulseEvent(const hknpEventHandlerInput& inp
     _mm_store_ps(&contactNormal.x, manifold.m_normal.m_quad);
     if (sprefA.m_pObject && queries(sprefA.m_pObject)->AsProjectile(sprefA.m_pObject) &&
         queries(sprefA.m_pObject)->IsGrenade(sprefA.m_pObject))
-        GrenadeProjectile_ReportCollision(static_cast<GrenadeProjectile*>(sprefA.m_pObject), evt, location, contactNormal);
+        GrenadeProjectile_ReportCollision(static_cast<GrenadeProjectile*>(sprefA.m_pObject), impulseEvent, location, contactNormal);
     if (refB.m_pObject && queries(refB.m_pObject)->AsProjectile(refB.m_pObject) &&
         queries(refB.m_pObject)->IsGrenade(refB.m_pObject))
-        GrenadeProjectile_ReportCollision(static_cast<GrenadeProjectile*>(refB.m_pObject), evt, location, contactNormal);
+        GrenadeProjectile_ReportCollision(static_cast<GrenadeProjectile*>(refB.m_pObject), impulseEvent, location, contactNormal);
 }
 }   // namespace ns_FOCollisionListener_OnContactImpulseEvent
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

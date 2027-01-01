@@ -127,7 +127,7 @@ void TESModelDB_QueueTextureSet(TESModel* apThis, TESModel* apParent, unsigned i
     if (apThis == 0)
         return;
     if (apParent == 0)
-        goto L_115;
+        return;
     unsigned int level = aTextureLoadLevel;
     TESModel* model = apParent;
     void* db = apThis;
@@ -169,16 +169,12 @@ void TESModelDB_QueueTextureSet(TESModel* apThis, TESModel* apParent, unsigned i
     {
         QueuedFile_QueueMe(ptr2);
         ptr2 = queuedtex.spCollection;
-        if (ptr2 != 0)
+        if (ptr2 != 0 && _InterlockedDecrement((long*)&ptr2->iRefCount) == 0)
         {
-            if (_InterlockedDecrement((long*)&ptr2->iRefCount) == 0)
-            {
-                BSTextureDB_QueuedHandles* obj2 = ptr2;
-                delete obj2;
-            }
+            BSTextureDB_QueuedHandles* obj2 = ptr2;
+            delete obj2;
         }
     }
-L_115: ;
 }
 }   // namespace ns_TESModelDB_QueueTextureSet
 

@@ -881,7 +881,7 @@ struct CountedArray
 
 int bhkCollisionQueryResult_GetHitCount(CountedArray* array)
 {
-    int uihitCount = 0;
+    unsigned int uihitCount = 0;
     uint32_t count = array->uiResultSize;
     if (count == 0)
         return uihitCount;
@@ -2902,7 +2902,7 @@ void hkArrayBase_hknpShape_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAlloc
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
@@ -2933,7 +2933,7 @@ void hkArrayBase_hknpClosestPointsQuery_clearAndDeallocate(hkArrayBase_hknpClose
     buffer->m_size = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x38;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x38;
         alloc->bufFree(buffer->m_data, numBytes);
     }
     buffer->m_data = 0;
@@ -3370,8 +3370,8 @@ class Allocator;
 struct hkRotationf
 {
     __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
+    __m128 m_col1;
+    __m128 m_col2;
 };
 
 struct hkArrayBase_hkRotationf
@@ -3391,8 +3391,8 @@ void hkArrayBase_hkRotationf_pushBack(hkArrayBase_hkRotationf* array, void* allo
 
     hkRotationf* slot = array->m_data + array->m_size;
     slot->unk00 = t->unk00;
-    slot->unk10 = t->unk10;
-    slot->unk20 = t->unk20;
+    slot->m_col1 = t->m_col1;
+    slot->m_col2 = t->m_col2;
 
     ++array->m_size;
 }
@@ -4541,7 +4541,7 @@ struct hkReferencedObject
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void getClassType() = 0;
-    virtual void release() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     uint16_t refCount;
     uint16_t flags;
 };
@@ -4572,7 +4572,7 @@ void atexit_ClosestRequestA()
                 if (_InterlockedCompareExchange(reinterpret_cast<long*>(&object->refCount), static_cast<long>(newValue), static_cast<long>(oldValue)) == static_cast<long>(oldValue))
                 {
                     if (static_cast<uint16_t>(newValue) == 0)
-                        object->release();
+                        object->deleteThisReferencedObject();
                     break;
                 }
             }
@@ -4590,7 +4590,7 @@ struct hkReferencedObject
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void getClassType() = 0;
-    virtual void release() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     uint16_t refCount;
     uint16_t flags;
 };
@@ -4621,7 +4621,7 @@ void atexit_RayCastRequestA()
                 if (_InterlockedCompareExchange(reinterpret_cast<long*>(&object->refCount), static_cast<long>(newValue), static_cast<long>(oldValue)) == static_cast<long>(oldValue))
                 {
                     if (static_cast<uint16_t>(newValue) == 0)
-                        object->release();
+                        object->deleteThisReferencedObject();
                     break;
                 }
             }
@@ -4639,7 +4639,7 @@ struct hkReferencedObject
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void getClassType() = 0;
-    virtual void release() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     uint16_t refCount;
     uint16_t flags;
 };
@@ -4670,7 +4670,7 @@ void atexit_ShapeCastRequestA()
                 if (_InterlockedCompareExchange(reinterpret_cast<long*>(&object->refCount), static_cast<long>(newValue), static_cast<long>(oldValue)) == static_cast<long>(oldValue))
                 {
                     if (static_cast<uint16_t>(newValue) == 0)
-                        object->release();
+                        object->deleteThisReferencedObject();
                     break;
                 }
             }

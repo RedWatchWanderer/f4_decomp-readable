@@ -117,16 +117,10 @@ struct BSScaleformExternalTexture {
 
 extern "C" void BSScaleformExternalTexture_ReleaseTexture(BSScaleformExternalTexture* self)
 {
-    if (self->spGamebryoTexture == nullptr) {
-        if (BSFixedString_QLength(&self->bsfixedstring) == 0) {
-            goto cleanup;
-        }
-    }
-    {
+    if (self->spGamebryoTexture != nullptr || BSFixedString_QLength(&self->bsfixedstring) != 0) {
         void* global = BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
         BSScaleformImageLoader_RemoveTexture(*reinterpret_cast<void**>(static_cast<uint8_t*>(global) + 0x28), self);
     }
-cleanup:
     {
         NiTexture* obj = self->spGamebryoTexture;
         if (obj != nullptr) {

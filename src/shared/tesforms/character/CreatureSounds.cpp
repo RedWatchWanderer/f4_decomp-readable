@@ -120,9 +120,9 @@ bool CreatureSounds::LoadCreatureSoundV2(TESFile& arFile, bool& arbSkipChunkAdva
     } while (!bDone && arFile.NextChunk());
     bool bFound = false;
     if (chunk == 'E2SC' && arFile.NextChunk() && arFile.GetTESChunk() == 'F2SC') {
-        bool temp = false;
+        unsigned char temp = 0;
         arFile.GetChunkData(&temp, 1);
-        StopLoopWhenUnconscious = temp != false;
+        StopLoopWhenUnconscious = temp != 0;
         bFound = true;
     }
     arbSkipChunkAdvance = !bFound || bUnknownChunk;

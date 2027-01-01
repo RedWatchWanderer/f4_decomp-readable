@@ -777,13 +777,13 @@ struct ObjectTypeInfo {
 
 struct IObjectHandlePolicy {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void* slot_07(uint32_t code, void* name);
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t code, void* name);
 };
 
 struct IVirtualMachine {
@@ -888,7 +888,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocationBindings
             owner->DecRef();
         ObjectTypeInfo* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         Object* pnewObj = 0;
-        void* handle = arVM->GetObjectHandlePolicy()->slot_07(0x6b, name);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x6b, name);
         void* key = BSFixedString_QString(&info->field_10);
         if (!arVM->FindBoundObject(handle, key, 0, &pnewObj, false)) {
             if (arVM->CreateObject(&info->field_10, &pnewObj)) {
@@ -948,56 +948,56 @@ class IObjectBindPolicy;
 class IVirtualMachine {
 public:
     virtual ~IVirtualMachine();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk0A();
     virtual void Unk0B();
     virtual bool GetTypeIDForScriptObject(const BSFixedString& className, uint32_t& typeId);
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Unk16();
     virtual void Unk17();
-    virtual void Unk18();
+    virtual void CreateStruct();
     virtual void Unk19();
     virtual void Unk1A();
-    virtual void Unk1B();
+    virtual void BindNativeMethod();
     virtual void Unk1C();
     virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Unk25();
     virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Unk2D();
     virtual void Unk2E();
-    virtual void Unk2F();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void Unk33();
     virtual void Unk34();
     virtual IObjectBindPolicy* GetObjectBindPolicy();
@@ -1433,7 +1433,7 @@ struct ScopeObject {
     TypeInfo kRetType;
     BSTTuple_BSFixedString_BSScript_TypeInfo* kDescTable_pEntries;
     uint8_t field_38[0x18];
-    void* field_50;
+    void* pStub;
 };
 
 struct AllocationTagScope {
@@ -1453,7 +1453,7 @@ ScopeObject* BSScript_NativeFunction1_BGSLocation_void_bool_ctor(ScopeObject* ob
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_BGSLocation_void_bool_vftable;
-    object->field_50 = apStub;
+    object->pStub = apStub;
     AllocationTagScope scope(0x12);
     object->kRetType = TypeInfo(0);
     BSTTuple_BSFixedString_BSScript_TypeInfo* owner = object->kDescTable_pEntries;
@@ -2935,7 +2935,7 @@ void BSTScatterTableKernel_InitializeTable_BGSLocation_bool(ArrayObject* obj, vo
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->count;
+    unsigned int uisize = obj->count;
     while (uisize--)
     {
         *p = nullptr;

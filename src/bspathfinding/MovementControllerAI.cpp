@@ -1276,24 +1276,19 @@ bool MovementControllerAI::ForEachAgentMapping(F1& arMappingFunctor, F2& arModif
                                                BSScrapArray<T> const& arMappingArray)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    unsigned int i = 0;
-    if (arMappingArray.iSize > 0)
+    for (unsigned int i = 0; i < arMappingArray.iSize; ++i)
     {
-        do
-        {
-            if (result != BSContainer::Continue)
-                break;
-            unsigned int idxTmp = i;
-            T const* pBase = arMappingArray.pBuffer;
-            unsigned int index = arMappingFunctor(*(pBase + idxTmp));
-            SmallAgentsArray& arr = spAgentsA;
-            ActiveAgentSmartPtr* pAgents =
-                (arr.m_uiFlags & 0x80000000u)
-                    ? (ActiveAgentSmartPtr*)((char*)&arr + 8)
-                    : arr.m_pData;
-            result = arModifyFunctor(pAgents[index]);
-            ++i;
-        } while (i < arMappingArray.iSize);
+        if (result != BSContainer::Continue)
+            break;
+        unsigned int idxTmp = i;
+        T const* pBase = arMappingArray.pBuffer;
+        unsigned int index = arMappingFunctor(*(pBase + idxTmp));
+        SmallAgentsArray& arr = spAgentsA;
+        ActiveAgentSmartPtr* pAgents =
+            (arr.m_uiFlags & 0x80000000u)
+                ? (ActiveAgentSmartPtr*)((char*)&arr + 8)
+                : arr.m_pData;
+        result = arModifyFunctor(pAgents[index]);
     }
     return result == BSContainer::Continue;
 }

@@ -4439,7 +4439,7 @@ extern "C" void* TaskQueueInterface_pInstance;
 
 extern "C" int PlayerCamera_SetReferenceCollisionGroupToCamera(void* self)
 {
-    void* preference3D = reinterpret_cast<TESObjectREFR*>(self)->Get3D();
+    NiAVObject* preference3D = reinterpret_cast<TESObjectREFR*>(self)->Get3D();
     uint32_t edi = 0;
     uint32_t ebx = 0xFFFFFFFFU;
     if (preference3D != nullptr) {
@@ -5099,6 +5099,12 @@ uint32_t PlayerCamera_lambda_c6aa403a_operator_call(Functor* self, Form** arEqui
 
 // @f4 0x14124ee90  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_PlayerCamera {
+struct TESCameraState
+{
+    char pad0[0x10];
+    long uiRefCount; // +0x10
+};
+
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 
@@ -5119,7 +5125,7 @@ uint32_t BSTArray_Add_PlayerCamera(void* pThis, void* aP0) {
         if (slot) {
             *slot = aP0;
             if (aP0) {
-                _InterlockedIncrement((long*)((char*)aP0 + 0x10));
+                _InterlockedIncrement(&((TESCameraState*)aP0)->uiRefCount);
             }
         }
     }

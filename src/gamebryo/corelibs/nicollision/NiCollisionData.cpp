@@ -55,6 +55,12 @@ public:
     virtual size_t DoRead(void* buffer, size_t bytes);   // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: modding community (NiStream: its input stream at +0x398)
@@ -68,7 +74,7 @@ template <class T>
 inline void CollisionLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 // src: Gamebryo (NiBoundingVolume: slot 6 gives its type)
@@ -97,7 +103,7 @@ void LoadBinary(NiCollisionData* data, NiStream& kStream)
     NiCollisionObject_LoadBinary(data, kStream);
     CollisionLoadBinary(kStream, data->m_ePropagationMode);
     CollisionLoadBinary(kStream, data->m_eCollisionMode);
-    bool bABV;
+    unsigned char bABV;
     CollisionLoadBinary(kStream, bABV);
     if (bABV) {
         data->m_pkModelABV = NiBoundingVolume_CreateFromStream(kStream);
@@ -135,9 +141,15 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Write(const void* buffer, uint32_t size);
+    virtual uint64_t DoWrite(const void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -177,7 +189,7 @@ public:
 static inline void WriteBytes(NiStream* stream, const void* buffer, uint32_t size)
 {
     NiBinaryStream* writer = stream->m_pkOstr;
-    writer->m_uiAbsoluteCurrentPos += writer->Write(buffer, size);
+    writer->Write(buffer, size);
 }
 
 class NiBoundingVolume {
@@ -1076,14 +1088,20 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoadEnum_NiCollisionData_CollisionMode(NiBinaryStream* is, void* pValue)
 {
-	is->m_uiAbsoluteCurrentPos += is->Read(pValue, 4);
+	is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiCollisionData_CollisionMode
 
@@ -1096,14 +1114,20 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoadEnum_NiCollisionData_PropagationMode(NiBinaryStream* is, void* pValue)
 {
-	is->m_uiAbsoluteCurrentPos += is->Read(pValue, 4);
+	is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiCollisionData_PropagationMode
 
@@ -1150,8 +1174,14 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
@@ -1166,7 +1196,7 @@ struct NiStream {
 void NiStream::NiStreamLoadEnum_NiCollisionData_CollisionMode(void* value)
 {
     NiBinaryStream* s = m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 4);
+    s->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiCollisionData_CollisionMode
 
@@ -1179,8 +1209,14 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
@@ -1195,7 +1231,7 @@ struct NiStream {
 void NiStream::NiStreamLoadEnum_NiCollisionData_PropagationMode(void* value)
 {
     NiBinaryStream* s = m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 4);
+    s->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiCollisionData_PropagationMode
 

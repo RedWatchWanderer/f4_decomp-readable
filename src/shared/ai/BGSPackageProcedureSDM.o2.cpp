@@ -1428,7 +1428,7 @@ void BSTScatterTableKernel_InitializeTable_IAIWorldLocation(ArrayObject* obj, vo
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;
@@ -2697,7 +2697,7 @@ void BGSProcedureTreeOneChildExecState_RecycleChildren(int64_t self)
 
     if (iProcedureTreeExecState2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback2*>((*iProcedureTreeExecState2 + 0x10)))((uint64_t)(iProcedureTreeExecState2), (uint64_t)(pChildState2));
+      reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(iProcedureTreeExecState2)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(pChildState2));
 
     }
 

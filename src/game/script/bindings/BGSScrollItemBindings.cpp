@@ -104,7 +104,7 @@ unsigned char GameScript_ScrollCastFunctor_SaveImpl(Object* apThis, unsigned __i
 	{
 	formID = p102->iFormID;
 	}
-	unsigned char retVal = GameScript_WriteFormIDToSave(arStorage, formID);
+	bool retVal = GameScript_WriteFormIDToSave(arStorage, formID);
 	unsigned __int64 v3;
 	v3 = retVal;
 	if ((unsigned char)retVal)

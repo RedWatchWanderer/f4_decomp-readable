@@ -350,6 +350,12 @@ float TESObjectREFR::CombatUtilities_GetForwardExtent()
 
 // @f4 0x1410ae890  game/ai/combat/CombatUtilities.cpp:256
 namespace ns_CombatUtilities_GetForwardCollisionExtent {
+struct bhkCharacterController
+{
+    char pad0[0x440];
+    bool bUseBumper; // +0x440
+};
+
 struct Vec { float x, y, z, w; };
 struct Vec2 { float pad; float value; };
 
@@ -544,7 +550,7 @@ float TESObjectREFR::CombatUtilities_GetForwardCollisionExtent()
         char* mover = Actor_GetCharController(actor);
         if (mover) {
             Data* d;
-            if (*(uint8_t*)(mover + 0x440))
+            if (((bhkCharacterController*)mover)->bUseBumper)
                 d = (Data*)(mover + 0x220);
             else
                 d = (Data*)(mover + 0x1f0);
@@ -9503,7 +9509,7 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUt
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
-	Elem2_8* ploc = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	BSFastNavmeshEdgeHandle* ploc = (BSFastNavmeshEdgeHandle*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (ploc)
 	{
 	ploc->pNavMesh = amValue->pNavMesh;

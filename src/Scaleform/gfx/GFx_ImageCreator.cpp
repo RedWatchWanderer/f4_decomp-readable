@@ -142,7 +142,7 @@ struct SourceData
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint64_t unk08;
+    uint64_t pHeap;
     uint32_t unk10;
     uint32_t unk14;
 };
@@ -184,7 +184,7 @@ struct Target
 void Scaleform_GFx_ImageCreator_CreateImage(Holder* holder, SourceData* source, Target* target)
 {
     Param param;
-    param.unk08 = source->unk08;
+    param.unk08 = source->pHeap;
     param.unk00 = source->unk10;
     param.unk18 = 0;
     param.unk10 = holder->unk18;

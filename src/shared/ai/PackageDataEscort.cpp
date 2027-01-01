@@ -66,8 +66,8 @@ struct Object3;
 struct TESEscortPackageData
 {
     uint8_t pad0[0x8];
-    PackageLocation* m8; // +0x8
-    int m10; // +0x10
+    PackageLocation* pSearchLocation; // +0x8
+    int iFollowPackRadius; // +0x10
 };
 
 struct PackageLocation
@@ -98,10 +98,10 @@ void TESEscortPackageData_Copy(TESEscortPackageData* apArg1, void* apCopy)
     void* value9 = 0;
     if (pcopy != 0)
     {
-        if (apArg1->m8 != 0)
+        if (apArg1->pSearchLocation != 0)
         {
-            apArg1->m8->vf0(0 + 1);
-            apArg1->m8 = 0;
+            apArg1->pSearchLocation->vf0(0 + 1);
+            apArg1->pSearchLocation = 0;
         }
         void* value8 = 0;
         if (pcopy->pSearchLocation != 0)
@@ -117,11 +117,11 @@ void TESEscortPackageData_Copy(TESEscortPackageData* apArg1, void* apCopy)
                 void* result5 = PackageLocation_ctor(result4);
                 value6 = result5;
             }
-            apArg1->m8 = (PackageLocation*)value6;
+            apArg1->pSearchLocation = (PackageLocation*)value6;
             PackageLocation_Copy(value6, pcopy->pSearchLocation, 0);
             value8 = value6;
         }
-        apArg1->m10 = pcopy->iFollowPackRadius;
+        apArg1->iFollowPackRadius = pcopy->iFollowPackRadius;
         value9 = value8;
     }
 }
@@ -282,7 +282,7 @@ void TESEscortPackageData_LoadGame(TESEscortPackageData* data, BGSLoadGameBuffer
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->iFollowPackRadius, 4, 4);
 
-    uint8_t bhasLocation = 0;
+    bool bhasLocation = false;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
     if (bhasLocation)
     {

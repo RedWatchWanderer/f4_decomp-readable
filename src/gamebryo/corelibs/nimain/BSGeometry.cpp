@@ -1455,6 +1455,16 @@ void* BSGeometry_GetVertexDesc(Obj* self)
 // @f4 0x141bb1640  gamebryo/corelibs/nimain/BSGeometry.cpp:43
 namespace ns_BSGeometry_ctor_uint64 {
 // src: PC_PDB_2019 0x141bb1640 (declaration types; members are read and written at byte offsets)
+struct BSGeometry
+{
+    char pad0[0x140];
+    uint64_t spSkinInstance; // +0x140
+    uint64_t pRendererData; // +0x148
+    uint64_t uiVertexDesc; // +0x150
+    char pad158[0x1];
+    uint8_t Registered; // +0x159
+};
+
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -1480,10 +1490,10 @@ uint64_t BSGeometry_ctor_uint64(uint64_t self, uint64_t apRendererData, uint64_t
     *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x12c) = 0;
     *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x130) = (uint64_t)0;
     ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x140) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x148) = apRendererData;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x150) = auiVertexDesc;
-    ((uint8_t*)((uint8_t*)(uint8_t*)self + 0x159))[0] = (uint8_t)0x0;
+    ((BSGeometry*)self)->spSkinInstance = (uint64_t)0;
+    ((BSGeometry*)self)->pRendererData = apRendererData;
+    ((BSGeometry*)self)->uiVertexDesc = auiVertexDesc;
+    (&((BSGeometry*)self)->Registered)[0] = (uint8_t)0x0;
     t0 = ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f;
     if ((t0 != (uint64_t)0)) {
         ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f = (uint64_t)0;
@@ -1558,7 +1568,7 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Write(const void* buffer, uint32_t bytes);
+    virtual uint64_t DoWrite(const void* buffer, uint32_t bytes);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -1891,7 +1901,7 @@ void SetFlagBit64(BSShaderProperty* object, uint32_t aiFlag, bool abSetFlag)
     if (abSetFlag) {
         object->ulFlags |= uimask;
     } else {
-        *(uint64_t*)((char*)object + 0x30) &= ~uimask;
+        object->ulFlags &= ~uimask;
     }
 }
 

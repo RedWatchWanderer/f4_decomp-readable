@@ -1121,9 +1121,8 @@ bool TESActorBaseData_HasCircularTemplateHierarchy(TESActorBase* apBase)
     if (apBase->ppTemplateFormA != 0)
     {
         MapObject* map = reinterpret_cast<MapObject*>(&checkedmap);
-        uint64_t remaining = 13;
 
-        while (remaining != 0)
+        for (uint64_t remaining = 13; remaining != 0; --remaining)
         {
             void* templ = apBase->ppTemplateFormA[slot];
             if (templ != 0)
@@ -1149,7 +1148,6 @@ bool TESActorBaseData_HasCircularTemplateHierarchy(TESActorBase* apBase)
             }
 
             ++slot;
-            --remaining;
         }
     }
 
@@ -2569,22 +2567,20 @@ int Find_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction(const BSTArray_TE
     int result = -1;
     uint32_t i = 0;
 
-    if (iSize == 0)
-        goto done;
-    void** pBuffer;
-scan:
-    if (result != -1)
-        goto done;
-    if (arArray->ExtendedBuffer.Core.uiUsingInternalBuffer)
-        pBuffer = (void**)arArray->ExtendedBuffer.Core.Buffer.InternalA;
-    else
-        pBuffer = (void**)arArray->ExtendedBuffer.Core.Buffer.pExternal;
-    if (pBuffer[i] == (void*)*arValue)
-        result = (int)i;
-    ++i;
-    if (i < iSize)
-        goto scan;
-done:
+    if (iSize != 0) {
+        void** pBuffer;
+        do {
+            if (result != -1)
+                break;
+            if (arArray->ExtendedBuffer.Core.uiUsingInternalBuffer)
+                pBuffer = (void**)arArray->ExtendedBuffer.Core.Buffer.InternalA;
+            else
+                pBuffer = (void**)arArray->ExtendedBuffer.Core.Buffer.pExternal;
+            if (pBuffer[i] == (void*)*arValue)
+                result = (int)i;
+            ++i;
+        } while (i < iSize);
+    }
     return result;
 }
 }   // namespace ns_Find_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction
@@ -3231,16 +3227,12 @@ void BSTScatterTableBase_dtor_TESLevCharacter(BSTScatterTableBase* table)
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_TESLevCharacter(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_TESLevCharacter(entry, &entry->field_08);
+                entry->field_10 = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
         table->uiSize = 0;

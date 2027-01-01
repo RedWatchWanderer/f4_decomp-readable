@@ -965,19 +965,15 @@ struct BGSDistantTreeBlock {
 
 extern "C" void BGSDistantTreeBlock_CullTrees(BGSDistantTreeBlock* self, bool abCull)
 {
-    uint32_t uigroup = 0;
-    if (self->TreeGroups_iSize > 0) {
-        do {
-            void* item = self->TreeGroups_pBuffer[uigroup];
-            void* obj = *reinterpret_cast<void**>(item);
-            if (obj != nullptr) {
-                void** vtbl = *reinterpret_cast<void***>(obj);
-                typedef void (*Fn)(void*, uint8_t);
-                Fn fn = reinterpret_cast<Fn>(vtbl[0x2d]);
-                fn(obj, abCull);
-            }
-            ++uigroup;
-        } while (uigroup < self->TreeGroups_iSize);
+    for (uint32_t uigroup = 0; uigroup < self->TreeGroups_iSize; ++uigroup) {
+        void* item = self->TreeGroups_pBuffer[uigroup];
+        void* obj = *reinterpret_cast<void**>(item);
+        if (obj != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(obj);
+            typedef void (*Fn)(void*, uint8_t);
+            Fn fn = reinterpret_cast<Fn>(vtbl[0x2d]);
+            fn(obj, abCull);
+        }
     }
 }
 }   // namespace ns_BGSDistantTreeBlock_CullTrees
@@ -1868,11 +1864,17 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(uint64_t apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoad_unsigned_int(NiBinaryStream* is, uint64_t apValue, uint32_t auiNumEls)
 {
-    is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, (uint64_t)auiNumEls << 2);
+    is->Read(apValue, (uint64_t)auiNumEls << 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_unsigned_int
 
@@ -1957,12 +1959,17 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(uint64_t apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiStreamLoadBinary_unsigned_int_NiBinaryStream(NiBinaryStream* binstream, uint64_t value)
 {
-    uint64_t result = binstream->DoRead(value, 4);
-    binstream->m_uiAbsoluteCurrentPos += result;
+    binstream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_int_NiBinaryStream
 
@@ -1975,14 +1982,20 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiStreamLoadBinary_float_NiBinaryStream(NiBinaryStream* binstream, void* value)
 {
-	binstream->m_uiAbsoluteCurrentPos += binstream->Read(value, 4);
+	binstream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_float_NiBinaryStream
 
@@ -1995,7 +2008,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamLoadBinary_NiPointer_BSTriShape(void* buffer);
@@ -2004,7 +2017,7 @@ struct NiBinaryStream {
 // Reads 8 bytes and moves on by what was read.
 void NiBinaryStream::NiStreamLoadBinary_NiPointer_BSTriShape(void* value)
 {
-    m_uiAbsoluteCurrentPos += Read(value, 8);
+    m_uiAbsoluteCurrentPos += DoRead(value, 8);
 }
 }   // namespace ns_NiStreamLoadBinary_NiPointer_BSTriShape
 
@@ -3369,8 +3382,7 @@ void BSTScatterTableBase_dtor_InstanceData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_InstanceData(entry, &entry->owner);
                 entry->data = 0;
@@ -3422,8 +3434,7 @@ void BSTScatterTableBase_dtor_TreeGroup(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TreeGroup(entry, &entry->owner);
                 entry->data = 0;
@@ -4329,10 +4340,10 @@ struct TreeType
 	unsigned int uiNumber;
 	unsigned int fWidth;
 	unsigned int fHeight;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
+	unsigned int u0;
+	unsigned int v0;
+	unsigned int u1;
+	unsigned int v1;
 	char pad1c[0x4];
 	BSTriShape* spTreeModel;
 };
@@ -4370,10 +4381,10 @@ unsigned int BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add(Obj
 	v2->u0 = aValue->uiNumber;
 	v2->u4 = aValue->fWidth;
 	v2->u8 = aValue->fHeight;
-	v2->uc = aValue->uc;
-	v2->u10 = aValue->u10;
-	v2->u14 = aValue->u14;
-	v2->u18 = aValue->u18;
+	v2->uc = aValue->u0;
+	v2->u10 = aValue->v0;
+	v2->u14 = aValue->u1;
+	v2->u18 = aValue->v1;
 	v2->p20 = aValue->spTreeModel;
 	BSTriShape* p202 = aValue->spTreeModel;
 	if (p202)
@@ -4464,7 +4475,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BGSDistantTreeBlock(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7ff) == 0) {
             Sleep(0);
@@ -4473,7 +4484,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BG
         }
     }
     QueueA[i & 0x7ff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7ff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -5657,21 +5668,21 @@ struct PointerRingQueue {
 void* PopPointerRingQueue(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
-    long i = queue->readClaimed.sequence;
+    unsigned int i = queue->readClaimed.sequence;
     while (i != queue->writeCompleted.sequence) {
-        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        const long next = static_cast<long>(i + 1);
         if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
-            const uint32_t index = static_cast<uint32_t>(i) & slotMask;
+            const uint32_t index = i & slotMask;
             void*& slot = queue->QueueA[index];
             void* pelement = slot;
             slot = nullptr;
 
-            long j = queue->readCompleted.sequence;
+            unsigned int j = queue->readCompleted.sequence;
             while (!queue->QueueA[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
-                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(j) + 1);
+                const long nextCompleted = static_cast<long>(j + 1);
                 if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, j) != j) {
                     break;
                 }
@@ -5927,7 +5938,7 @@ struct BSFixedString {
 };
 
 struct CArgs {
-    uint64_t f0;
+    uint64_t pNode;
     uint32_t f8;
     BSFixedString str;
 };
@@ -5959,7 +5970,7 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
     BSFixedString* pTmp = BSFixedString_ctor_char(&tmp, apNameText);
 
     CArgs cargs;
-    cargs.f0 = arUserArgs.f0;
+    cargs.pNode = arUserArgs.pNode;
     cargs.f8 = arUserArgs.f8;
     BSFixedString_ctor_2(&cargs.str, pTmp);
     BSFixedString_dtor(&tmp);

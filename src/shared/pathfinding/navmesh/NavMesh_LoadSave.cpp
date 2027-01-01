@@ -70,11 +70,11 @@ extern "C" void NavMesh_SetDelete(NavMesh* self, bool abDeleted)
 {
     uint32_t bit = (self->iFormFlags >> 5) & 1;
     if (abDeleted != (uint8_t)bit) {
-        uint8_t baltered = 1;
+        bool baltered = true;
         void* pfile = TESForm_GetFile(self, 0);
         if (abDeleted != 0) {
             if (pfile == nullptr || TESFile_GetMaster(static_cast<const uint8_t*>(pfile)) == 0) {
-                baltered = 0;
+                baltered = false;
             }
         }
         TESForm_SetDelete(self, abDeleted);

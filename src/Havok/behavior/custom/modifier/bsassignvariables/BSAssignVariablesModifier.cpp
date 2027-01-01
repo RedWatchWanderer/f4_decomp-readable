@@ -256,6 +256,12 @@ void BSAssignVariablesModifier_activate(int64_t self)
 }
 
 // @f4 0x141f5d0b0  Havok/behavior/custom/modifier/bsassignvariables/BSAssignVariablesModifier.cpp:136
+struct BSAssignVariablesModifier
+{
+    char pad0[0x50];
+    uint8_t m_enable; // +0x50
+};
+
 extern uint8_t hkbModifier_vftable[];
 extern uint8_t BSAssignVariablesModifier_vftable[];
 void hkbNode_ctor();
@@ -265,7 +271,7 @@ uint64_t * BSAssignVariablesModifier_ctor_2(uint64_t *self,int64_t arCopy)
 {
   hkbNode_ctor();
   *self = (uint64_t)hkbModifier_vftable;
-  *(uint8_t *)(self + 10) = *(uint8_t *)(arCopy + 0x50);
+  *(uint8_t *)(self + 10) = ((BSAssignVariablesModifier*)arCopy)->m_enable;
   *self = (uint64_t)BSAssignVariablesModifier_vftable;
   *(uint32_t *)(self + 0xb) = *(uint32_t *)(arCopy + 0x58);
   *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue1 = *(uint32_t *)(arCopy + 0x5c);

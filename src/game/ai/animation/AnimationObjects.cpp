@@ -735,7 +735,7 @@ void AnimationObjects::Load(BGSLoadGameBuffer* buffer)
     uint32_t icount;
     BGSLoadGameBuffer_LoadDataEndian(buffer, &icount, 4, 4);
     for (uint32_t i = 0; i < icount; ++i) {
-        uint8_t bvisible = 0;
+        bool bvisible = false;
         Handle_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle formID(0);
         BGSLoadGameBuffer_LoadFormID(buffer, &formID);
         TESObjectREFR* ref = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(formID.id));
@@ -1168,7 +1168,7 @@ public:
     virtual void vf20();
     virtual void vf28();
     virtual void vf30();
-    virtual void vf38(uint8_t* flag);
+    virtual void WriteImpl(uint8_t* flag);
 };
 
 template <int A, int B>
@@ -1247,7 +1247,7 @@ BSContainer::ForEachResult SaveAnimObjectFunctor::AnimationObjects_lambda_19b3bd
         (*apSaveGameBuffer)->SaveFormID(0, 0);
         (*apSaveGameBuffer)->SaveFormID(0, 0);
         uint8_t flag = 0;
-        saveStream->vf38(&flag);
+        saveStream->WriteImpl(&flag);
     }
     return BSContainer::Continue;
 }
@@ -1537,7 +1537,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -1576,7 +1576,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_1c70347b(NiAVObject* apAVObject, 
             ShadowSceneNode_RemoveLight_NiLight(first, value);
         }
 
-        if (Node* node = apAVObject->unk20()) {
+        if (Node* node = apAVObject->IsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)

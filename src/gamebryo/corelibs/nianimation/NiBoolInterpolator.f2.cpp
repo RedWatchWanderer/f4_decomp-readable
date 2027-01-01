@@ -53,7 +53,7 @@ bool __thiscall NiBoolInterpolator::NiBoolInterpolator_Update_bool(float fTime, 
 
         unsigned char ucSize = pData->m_ucKeySize;
 
-        void* pkKeys = pData->m_pkKeys;
+        NiBoolKey* pkKeys = pData->m_pkKeys;
 
         if (uiNumKeys > 0)
 

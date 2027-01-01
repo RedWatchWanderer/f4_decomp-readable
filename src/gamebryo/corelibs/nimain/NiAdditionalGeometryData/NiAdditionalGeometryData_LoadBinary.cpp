@@ -15,8 +15,14 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void*, unsigned);
+    virtual size_t DoRead(void*, unsigned);
     size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, unsigned auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -29,7 +35,7 @@ public:
 // Reads n bytes into data and accounts for them on the stream.
 inline void ReadBytes(NiStream& stream, void* data, unsigned n) {
     NiBinaryStream* reader = stream.m_pkIstr;
-    reader->m_uiAbsoluteCurrentPos += reader->Read(data, n);
+    reader->Read(data, n);
 }
 
 class NiAdditionalGeometryData : public NiObject {

@@ -2158,7 +2158,7 @@ void CollectObjectChildren(void* object, void*** arFunc)
         void** children = *reinterpret_cast<void***>(state + 0x10);
         BGSKeywordFunc_InterpretKeyword(**arFunc, children[i]);
     }
-    void* pdef = ((BGSKeywordForm *)object)->GetDefaultKeyword();
+    BGSKeyword* pdef = ((BGSKeywordForm *)object)->GetDefaultKeyword();
     if (pdef)
         BGSKeywordFunc_InterpretKeyword(**arFunc, pdef);
 }

@@ -551,17 +551,17 @@ ByteVector* ByteVector::std_vector_char_std_allocator_char_ctor_BSFaceGenBinaryF
 namespace ns_std_vector_char_std_allocator_char_ctor_uint64 {
 struct Object
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	char* _Myfirst;
+	char* _Mylast;
+	char* _Myend;
 };
 void std_vector_char_std_allocator_char_resize(Object* apThis);
 
 Object* std_vector_char_std_allocator_char_ctor_uint64(Object* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->_Myfirst = 0;
+	apThis->_Mylast = 0;
+	apThis->_Myend = 0;
 	std_vector_char_std_allocator_char_resize(apThis);
 	return apThis;
 }

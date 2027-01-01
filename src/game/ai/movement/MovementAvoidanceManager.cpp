@@ -309,12 +309,11 @@ void MovementAvoidanceManager_Update(__int64 self)
             _mm_mfence();
             t19 = (__int64)((__int64)&*(int*)((char*)(v1079) + 4));
             v_w_rax = (int)_InterlockedCompareExchange((long*)(t19), (long)((int)(v1006)), (long)((int)(v1110)));
-            goto LCopy;
+        } else {
+            t23 = (__int64)((__int64)&*(int*)((char*)(v1079) + 4));
+            t25 = (int)_InterlockedDecrement((long*)(t23));
         }
-        t23 = (__int64)((__int64)&*(int*)((char*)(v1079) + 4));
-        t25 = (int)_InterlockedDecrement((long*)(t23));
     }
-    LCopy:;
     if ((__int64)*(__int64*)((char*)((__int64)&lframe) + 24) != v1006) {
         v1112 = (__int64)((__int64)&lframe + (__int64)16);
         BSScrapArrayAllocator_Deallocate((__int64)(v1112));

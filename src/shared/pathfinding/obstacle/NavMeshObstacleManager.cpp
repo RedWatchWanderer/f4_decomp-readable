@@ -77,6 +77,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiPointer_BSNavmeshObstacleData.h"
+#include "IKeywordFormBase.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class ObstacleTaskData;
@@ -417,8 +418,7 @@ public:
   __forceinline void Clear(F &visitor, bool freeMemory = true) throw() {
     Entry *entry = entries;
     if (entry) {
-      unsigned left = capacity;
-      while (left--) {
+      for (unsigned left = capacity; left-- != 0;) {
         if (entry->next) {
           visitor(entry->key, entry->value);
           ClearSlot(entry->value, *entry);
@@ -2632,13 +2632,13 @@ void NavMeshObstacleManager::RemoveActivationListener(bhkNPCollisionObject* apCo
             if (pEntry->pNext != nullptr)
             {
                 BSTScatterTableEntry* pPrev = nullptr;
-            checkEntry:
-                if (pEntry->Item == apCollisionObject)
-                    goto foundEntry;
-                pPrev = pEntry;
-                pEntry = pEntry->pNext;
-                if (pEntry != pSet->pTerminator)
-                    goto checkEntry;
+                do
+                {
+                    if (pEntry->Item == apCollisionObject)
+                        goto foundEntry;
+                    pPrev = pEntry;
+                    pEntry = pEntry->pNext;
+                } while (pEntry != pSet->pTerminator);
                 goto unlock;
 
             foundEntry:
@@ -5938,7 +5938,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
 {
     unsigned char flag2;
     __int64 value;
-    unsigned char isExternallyControlled;
+    bool isExternallyControlled;
     __int64 value2;
     unsigned char flag4;
     __int64 value3;
@@ -5953,20 +5953,20 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
     flag2 = TESObjectREFR_GetWorldSpace() != 0;
     BSFixedString_ctor_char((__int64)&value, TESObjectREFR_GetModel(obj));
     if ((unsigned char)(unsigned int)flag == 0) {
-        if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, PowerArmor_GetFurnitureKeyword(), 0) == 0) {
-            if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) == 0) {
+        if (reinterpret_cast<IKeywordFormBase*>(obj + 80)->HasKeyword(reinterpret_cast<const BGSKeyword *>(PowerArmor_GetFurnitureKeyword()), 0) == 0) {
+            if (reinterpret_cast<IKeywordFormBase*>(obj + 80)->HasKeyword(reinterpret_cast<const BGSKeyword *>(InteractionUtils_GetCutNavmeshWhenLandedKeyword()), 0) == 0) {
                 if (TESForm_IsCreated(obj) == 0) {
-                    isExternallyControlled = 0;
+                    isExternallyControlled = false;
                     goto done;
                 }
             }
         }
     }
-    isExternallyControlled = 1;
+    isExternallyControlled = true;
     done:
     value2 = (__int64)((TESObjectREFR *)obj)->Get3D();
     if (value2 != 0) {
-        if (isExternallyControlled != 0) {
+        if (isExternallyControlled) {
             if (HasNavmmeshObstacleCollider_Recursive_NiAVObject(value2) == 0) {
                 flag4 = 1;
                 goto done2;
@@ -6036,7 +6036,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
 {
     unsigned char flag2;
     __int64 value;
-    unsigned char isExternallyControlled;
+    bool isExternallyControlled;
     __int64 value2;
     unsigned char flag4;
     __int64 value3;
@@ -6051,20 +6051,20 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
     flag2 = TESObjectREFR_GetWorldSpace() != 0;
     BSFixedString_ctor_char((__int64)&value, TESObjectREFR_GetModel(obj));
     if ((unsigned char)(unsigned int)flag == 0) {
-        if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, PowerArmor_GetFurnitureKeyword(), 0) == 0) {
-            if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) == 0) {
+        if (reinterpret_cast<IKeywordFormBase*>(obj + 80)->HasKeyword(reinterpret_cast<const BGSKeyword *>(PowerArmor_GetFurnitureKeyword()), 0) == 0) {
+            if (reinterpret_cast<IKeywordFormBase*>(obj + 80)->HasKeyword(reinterpret_cast<const BGSKeyword *>(InteractionUtils_GetCutNavmeshWhenLandedKeyword()), 0) == 0) {
                 if (TESForm_IsCreated(obj) == 0) {
-                    isExternallyControlled = 0;
+                    isExternallyControlled = false;
                     goto done;
                 }
             }
         }
     }
-    isExternallyControlled = 1;
+    isExternallyControlled = true;
     done:
     value2 = (__int64)((TESObjectREFR *)obj)->Get3D();
     if (value2 != 0) {
-        if (isExternallyControlled != 0) {
+        if (isExternallyControlled) {
             if (HasNavmmeshObstacleCollider_Recursive_NiAVObject(value2) == 0) {
                 flag4 = 1;
                 goto done2;
@@ -6628,16 +6628,12 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObject_BSTSetKeyValuePolicy(Ent
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -6785,7 +6781,7 @@ void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFun
     int64_t *v1;
     int64_t *v2;
     uint8_t *v3;
-    int uisize;
+    unsigned int uisize;
     uint32_t *v5;
 
     v5 = *(uint32_t **)(self + 0x20);
@@ -8212,7 +8208,7 @@ class NiRefObject
 {
 public:
 	virtual void v0();
-	virtual void Destroy() throw();
+	virtual void DeleteThis() throw();
 	volatile long refCount;        // 0x08
 };
 
@@ -8242,22 +8238,17 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_bhkNPCollisionObject_BSNavmes
 	Entry* entry = pTable;
 	if (entry)
 	{
-		uint32_t n = uiSize;
-		if (n)
+		for (uint32_t n = uiSize; n-- != 0;)
 		{
-			do
+			if (entry->next)
 			{
-				--n;
-				if (entry->next)
-				{
-					BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSNavmeshObstacleData(entry, &entry->value);
-					NiRefObject* v = entry->value;
-					entry->next = 0;
-					if (v && AtomicDecrement(&v->refCount) == 0)
-						v->Destroy();
-				}
-				++entry;
-			} while (n);
+				BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSNavmeshObstacleData(entry, &entry->value);
+				NiRefObject* v = entry->value;
+				entry->next = 0;
+				if (v && AtomicDecrement(&v->refCount) == 0)
+					v->DeleteThis();
+			}
+			++entry;
 		}
 		Entry* storage = pTable;
 		if (MemoryManager_Instance_uiinitFence != 2)
@@ -11692,13 +11683,13 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_hknpEventHandlerInput_NavMeshObstacleManager(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t sizeMatch = (methodLength == 0x10);
+    bool sizeMatch = (methodLength == 0x10);
     uint64_t value = methodData->unk00;
-    uint8_t addrMatch;
+    bool addrMatch;
     if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
-        addrMatch = 1;
+        addrMatch = true;
     } else {
-        addrMatch = 0;
+        addrMatch = false;
     }
     if (sizeMatch && addrMatch) {
         return 1;
@@ -11725,13 +11716,13 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_hknpBodyId_NavMeshObstacleManager(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t sizeMatch = (methodLength == 0x10);
+    bool sizeMatch = (methodLength == 0x10);
     uint64_t value = methodData->unk00;
-    uint8_t addrMatch;
+    bool addrMatch;
     if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
-        addrMatch = 1;
+        addrMatch = true;
     } else {
-        addrMatch = 0;
+        addrMatch = false;
     }
     if (sizeMatch && addrMatch) {
         return 1;

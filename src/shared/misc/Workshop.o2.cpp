@@ -4195,8 +4195,7 @@ void BSTScatterTableBase_dtor_BSTSet(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTSet(entry, &entry->owner);
                 entry->data = 0;
@@ -4248,8 +4247,7 @@ void BSTScatterTableBase_dtor_BSTTuple3(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTTuple3(entry, &entry->owner);
                 entry->data = 0;
@@ -6879,15 +6877,15 @@ void Workshop_FindWorkshopEditItem_operator_call(void* apThis, BSPointerHandle_T
 {
     int tmp;
     void* spref;
-    unsigned char hasLinks;
-    int linkType;
+    bool hasLinks;
+    unsigned int linkType;
     PickRefUpdateEvent tmp5;
     tmp = ahRef->iBits;
     Workshop_SetSelectedEditItem(&tmp, ahRef, arContactPoint);
     spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
     linkType = 0;
-    hasLinks = 0;
+    hasLinks = false;
     Object2* value3 = (Object2*)spref;
     unsigned char result3 = SplineUtils_GetClosestConnectionType(spref, arContactPoint, 0, &linkType, &hasLinks);
     if (result3 != 0)
@@ -10677,10 +10675,8 @@ bool PowerUtils::TraverseConnectionsOptions::CheckConnection(unsigned int aRoot,
 
             result = (linkTypeA == 1);
         }
-        goto done;
     }
-
-    if (this->WiredOnly)
+    else if (this->WiredOnly)
     {
         result = (arConnection.uiConnector != 0);
         if (!result)
@@ -10692,12 +10688,11 @@ bool PowerUtils::TraverseConnectionsOptions::CheckConnection(unsigned int aRoot,
                 result = (pconnection != nullptr && PowerUtils_TransmitsPowerWhenSnapped(pconnection));
             }
         }
-        goto done;
     }
-
-    result = true;
-
-done:
+    else
+    {
+        result = true;
+    }
     return result;
 }
 }   // namespace ns_PowerUtils_TraverseConnectionsOptions_CheckConnection
@@ -11319,7 +11314,7 @@ void NiCamera::BSTArray_Clear_BSPointerHandle_TESObjectREFR(bool abFreeMemory)
 namespace ns_BSTArray_Clear_BSPointerHandleSmartPointer {
 struct NiRefObject {
     virtual void Unknown00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -11350,7 +11345,7 @@ void BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_
                 if (object) {
                     NiRefObject* counter = &object->counter;
                     if ((_InterlockedDecrement((long*)&counter->m_uiRefCount) & 0x3ff) == 0) {
-                        counter->Destroy();
+                        counter->DeleteThis();
                     }
                 }
                 ++item;
@@ -12504,7 +12499,7 @@ void BSTArray_DestructItems_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle
 namespace ns_BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR {
 struct NiRefObject {
     virtual void Vfn0();
-    virtual void Vfn8();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 struct Elem {
@@ -12524,7 +12519,7 @@ void BSTArray::BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandl
         if (obj) {
             NiRefObject* r = &obj->ref;
             if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3FF) == 0) {
-                r->Vfn8();
+                r->DeleteThis();
             }
         }
     }
@@ -12610,7 +12605,7 @@ struct FuncImpl
 
 void* PowerUtils_PowerGrid_FindRadiatorToPowerItem(void* self, void* arRefr)
 {
-    void* presult = 0;
+    TESObjectREFR* presult = 0;
     Capture capture;
     capture.arRefr = arRefr;
     capture.self = self;

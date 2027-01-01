@@ -1057,7 +1057,7 @@ struct BGSProcedureAcquireExecState {
 
 extern "C" void BGSProcedureAcquireExecState_InitLoadGame(BGSProcedureAcquireExecState* self)
 {
-    void* ppackTarget = self->TargetWrapper_Pointer;
+    PackageTarget* ppackTarget = self->TargetWrapper_Pointer;
     PackageTarget_SetTargType(ppackTarget, PTT_REFERENCE);
     uint32_t value = self->hAcquireRef;
     PackageTarget_SetTargReference_BSPointerHandle(ppackTarget, &value);

@@ -62,19 +62,17 @@ void CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(CombatTunnel
 L_77:
     {
         float f = -FLT_MAX;
-        if (f < self->UpdateTimer.fTargetTime) goto end;
-        if (f < self->TunnelTimer.fTargetTime) goto end;
+        if (f < self->UpdateTimer.fTargetTime) return;
+        if (f < self->TunnelTimer.fTargetTime) return;
         float v1 = fCombatPathingTunnelControllerUpdateTime_uValue_str;
         float v0 = AITimer_fTimer;
         self->UpdateTimer.fStartTime = v0;
         self->UpdateTimer.fTargetTime = v1;
-        goto end;
+        return;
     }
 L_a7:
     *reinterpret_cast<int*>(&self->UpdateTimer.fStartTime) = -8388609;
     *reinterpret_cast<int*>(&self->UpdateTimer.fTargetTime) = -8388609;
-end:
-    ;
 }
 }   // namespace ns_CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent
 

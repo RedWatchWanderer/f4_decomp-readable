@@ -1896,7 +1896,7 @@ public:
     virtual void unresolved_vfunc_9();
     virtual void ReadBool(bool& abValue);           // slot 10 (+0x50)
     virtual void unresolved_vfunc_11();
-    virtual void ReadID(unsigned int& auiID);       // slot 12 (+0x60)
+    virtual void DoReadNumericID(unsigned int& auiID);       // slot 12 (+0x60)
 };
 
 // Reads a point's three coordinates.
@@ -1937,7 +1937,7 @@ struct AvoidActorInfo
 // src: PC_PDB_2019 0x142546aa0
 void AvoidActorInfo::Read(BSPathingStreamRead& arStream)
 {
-    arStream.ReadID(iActorID);
+    arStream.DoReadNumericID(iActorID);
     ReadPoint(arStream, CurrentLocation);
     ReadPoint(arStream, AvoidNodeLocation);
     arStream.ReadFloat(fActorRadius);

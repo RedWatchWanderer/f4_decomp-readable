@@ -4641,16 +4641,16 @@ namespace ns_BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObject
 struct IObjectHandlePolicy {
     virtual bool Unk00();
     virtual bool HandleIsType(int id, void* data);
-    virtual bool Unk10();
+    virtual bool GetHandleType();
     virtual bool IsHandleLoaded(void* data);
-    virtual bool Unk20();
-    virtual bool Unk28();
-    virtual bool Unk30();
-    virtual bool Unk38();
-    virtual bool Unk40();
-    virtual bool Unk48();
-    virtual bool Unk50();
-    virtual bool Unk58();
+    virtual bool IsHandleObjectAvailable();
+    virtual bool ShouldAttemptToCleanHandle();
+    virtual bool EmptyHandle();
+    virtual bool GetHandleForObject();
+    virtual bool HasParent();
+    virtual bool GetParentHandle();
+    virtual bool GetHandleScriptsMovedFrom();
+    virtual bool GetSaveRemappedHandle();
     virtual void* GetObjectForHandle(int id, void* data);
 };
 
@@ -4662,24 +4662,22 @@ extern void* BSScript_Object_GetHandle(void* self);
 void* BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings(void* akVar)
 {
     bool ok = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
-    if (!ok)
-        goto done;
-    {
-        void* data = *BSScript_Variable_AsObjectReference(akVar);
-        if (!ok || !data)
-            goto done;
-        if (!BSScript_Object_pHandlePolicy->HandleIsType(0x62, BSScript_Object_GetHandle(data)))
-            goto fail;
-        void* again = *BSScript_Variable_AsObjectReference(akVar);
-        if (!again)
-            goto fail;
-        void* handle = BSScript_Object_GetHandle(again);
-        if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle))
-            return BSScript_Object_pHandlePolicy->GetObjectForHandle(0x62, handle);
+    if (ok) {
+        {
+            void* data = *BSScript_Variable_AsObjectReference(akVar);
+            if (!ok || !data)
+                return 0;
+            if (!BSScript_Object_pHandlePolicy->HandleIsType(0x62, BSScript_Object_GetHandle(data)))
+                return 0;
+            void* again = *BSScript_Variable_AsObjectReference(akVar);
+            if (!again)
+                return 0;
+            void* handle = BSScript_Object_GetHandle(again);
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle))
+                return BSScript_Object_pHandlePolicy->GetObjectForHandle(0x62, handle);
+        }
+        return 0;
     }
-fail:
-    return 0;
-done:
     return 0;
 }
 }   // namespace ns_BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings
@@ -10376,7 +10374,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_int_BSFixed
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_int(BSScript_NativeFunction1_TESObjectREFR_int_BSFixedString_ptr* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
         p1 = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));
@@ -10423,7 +10421,7 @@ struct BSScript_NativeFunction1_TESObjectREFR_unsigned_int_unsigned_int {
 bool BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR(BSScript_NativeFunction1_TESObjectREFR_unsigned_int_unsigned_int* self, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
-    int p1;
+    unsigned int p1;
     if (arStackFrame->uiSize > 0) {
         ScriptVariable* var = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint);
         if (BSScript_TypeInfo_GetRawType(&var->VarType) == BSScript::TypeInfo_RawType::INT) {
@@ -10552,7 +10550,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_float_BSFix
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_float(BSScript_NativeFunction1_TESObjectREFR_float_BSFixedString_ptr* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
         p1 = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));
@@ -11282,7 +11280,7 @@ struct NativeFunction
 __int64 BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_BGSLocation(NativeFunction *self, __int64 arSelf, __int64 arVM,
                       unsigned int auiStackID, __int64 arRetVal, const StackFrame *arStackFrame)
 {
-    int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     __int64 p1;
     if (arStackFrame->uiSize > 0)
     {
@@ -11546,7 +11544,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_BSFixedStri
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_bool(BSScript_NativeFunction1_TESObjectREFR_bool_BSFixedString_ptr* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
         p1 = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));
@@ -13513,7 +13511,7 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_int(BSScript
         }
     }
 
-    uint32_t p2;
+    int p2;
     if (arStackFrame->uiSize > 1)
     {
         void* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, uipageHint);
@@ -14731,7 +14729,7 @@ bool BSScript_NativeFunction2_TESObjectREFR_bool_unsigned_int_bool::BSScript_Nat
                                    ScriptVariable* arRetVal, StackFrame* arStackFrame)
 {
     const uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
-    int32_t p1;
+    unsigned int p1;
     if (arStackFrame->uiSize > 0) {
         ScriptVariable* value = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint);
         if (BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::INT) {
@@ -15474,7 +15472,7 @@ void BSScript_NativeFunction3_StubHandler_CallStub_BSFixedString_float(void* rec
 void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(BSScript_NativeFunction3* source, void* arSelf, void* arVM,
                    uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, reinterpret_cast<Container*>(arStackFrame));
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, reinterpret_cast<Container*>(arStackFrame));
 
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
@@ -17996,13 +17994,13 @@ public:
 class IVirtualMachine {
 public:
     virtual ~IVirtualMachine();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v08();
     virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer<ObjectTypeInfo>& arTypeInfo);   // 0x48
 };
@@ -18318,7 +18316,7 @@ public:
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unknown40();
-    virtual bool GetObject(uint32_t id, ObjectTypeInfo** object);   // 0x48
+    virtual bool GetScriptObjectType(uint32_t id, ObjectTypeInfo** object);   // 0x48
 };
 
 Value BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ObjectTypeInfo** object, uint32_t flags);
@@ -18327,7 +18325,7 @@ Value BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ObjectTypeInfo** obj
 Value BSScript_TypeTraits_TESObjectCELL_QTypeInfo_BGSTESObjectREFRBindings(IVirtualMachine* arVM)
 {
     ObjectTypeInfo* pobjType = 0;
-    Value result = arVM->GetObject(0x3f, &pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&pobjType, 0) : Value(1);
+    Value result = arVM->GetScriptObjectType(0x3f, &pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&pobjType, 0) : Value(1);
     ObjectTypeInfo* held = pobjType;
     if (held && _InterlockedDecrement(&held->refCount) == 0)
         delete held;
@@ -18367,7 +18365,7 @@ public:
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unk08();
-    virtual bool Find(uint32_t type, ObjectTypeInfo** entry);
+    virtual bool GetScriptObjectType(uint32_t type, ObjectTypeInfo** entry);
 };
 
 LookupStatus BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ObjectTypeInfo** entry, uint32_t flags);
@@ -18376,7 +18374,7 @@ LookupStatus BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ObjectTypeInf
 LookupStatus BSScript_TypeTraits_TESTopic_QTypeInfo(IVirtualMachine* arVM)
 {
     ObjectTypeInfo* pobjType = 0;
-    LookupStatus status = arVM->Find(0x4e, &pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&pobjType, 0) : LookupStatus(1);
+    LookupStatus status = arVM->GetScriptObjectType(0x4e, &pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&pobjType, 0) : LookupStatus(1);
     ObjectTypeInfo* object = pobjType;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
@@ -18541,7 +18539,7 @@ struct IVirtualMachine {
 	virtual void IsCompletelyFrozen();
 	virtual void RegisterObjectType();
 	virtual void Unk08();
-	virtual bool GetEntry(uint32_t id, ObjectTypeInfo** out);
+	virtual bool GetScriptObjectType(uint32_t id, ObjectTypeInfo** out);
 };
 
 struct EntryResult {
@@ -18561,7 +18559,7 @@ extern EntryResult BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ObjectT
 EntryResult BSScript_TypeTraits_TESKey_QTypeInfo_BGSTESObjectREFRBindings_2(IVirtualMachine* arVM)
 {
 	ObjectTypeInfo* pobjType = 0;
-	EntryResult result = arVM->GetEntry(0x2f, &pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&pobjType, 0) : EntryResult(1);
+	EntryResult result = arVM->GetScriptObjectType(0x2f, &pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&pobjType, 0) : EntryResult(1);
 	ObjectTypeInfo* held = pobjType;
 	if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
 		held->DeleteThis(1);

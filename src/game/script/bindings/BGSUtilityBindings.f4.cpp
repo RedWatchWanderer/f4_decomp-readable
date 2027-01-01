@@ -105,7 +105,7 @@ public:
     virtual void UnregisterForLogEvent() = 0;
     virtual void RegisterForStatsEvent() = 0;
     virtual void UnregisterForStatsEvent() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
 };
 
 BSFixedString GameScript_st_Utility_GetCurrentBudget(IVirtualMachine* apVM, uint32_t auiStackID)
@@ -113,7 +113,7 @@ BSFixedString GameScript_st_Utility_GetCurrentBudget(IVirtualMachine* apVM, uint
     BSFixedString result;
     BSFixedString_ctor(&result);
     CachedErrorMessageString message("GetCurrentBudget not supported when memory tracking is disabled.");
-    apVM->ReportError(&message, auiStackID, 2);
+    apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     return result;
 }
 }   // namespace ns_GameScript_st_Utility_GetCurrentBudget
@@ -223,7 +223,7 @@ public:
     virtual void UnregisterForLogEvent() = 0;
     virtual void RegisterForStatsEvent() = 0;
     virtual void UnregisterForStatsEvent() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
 };
 
 BSFixedString GameScript_st_Utility_GetBudgetName(IVirtualMachine* apVM, uint32_t auiStackID)
@@ -231,7 +231,7 @@ BSFixedString GameScript_st_Utility_GetBudgetName(IVirtualMachine* apVM, uint32_
     BSFixedString result;
     BSFixedString_ctor(&result);
     CachedErrorMessageString message("GetBudgetName not supported when memory tracking is disabled.");
-    apVM->ReportError(&message, auiStackID, 2);
+    apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     return result;
 }
 }   // namespace ns_GameScript_st_Utility_GetBudgetName

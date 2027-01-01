@@ -570,17 +570,13 @@ struct DataWithKey {
 bool TESContainer::HasObject(uint32_t aiFormID)
 {
     bool bresult = false;
-    uint32_t i = 0;
-    if (uiNumContainerObjects != 0) {
-        do {
-            KeyedEntry* entry = (KeyedEntry*)pContainerObjectsA[i];
-            DataWithKey* data = (DataWithKey*)entry->data;
-            if (data->key == aiFormID) {
-                bresult = true;
-                i = uiNumContainerObjects;
-            }
-            ++i;
-        } while (i < uiNumContainerObjects);
+    for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
+        KeyedEntry* entry = (KeyedEntry*)pContainerObjectsA[i];
+        DataWithKey* data = (DataWithKey*)entry->data;
+        if (data->key == aiFormID) {
+            bresult = true;
+            i = uiNumContainerObjects;
+        }
     }
     return bresult;
 }

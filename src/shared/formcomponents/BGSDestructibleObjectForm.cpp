@@ -1232,27 +1232,22 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ap
         if (ptr2 != (__int64)BSDebrisNode_ms_RTTI) {
             ptr2 = *(__int64*)(ptr2 + 8);
             if (ptr2 != 0) goto again;
-            goto done;
-        }
-        if (BSRangeNode_SetCurrent(apRoot, (unsigned int)(unsigned char)(unsigned int)aiStageIndex) != 0) {
+        } else if (BSRangeNode_SetCurrent(apRoot, (unsigned int)(unsigned char)(unsigned int)aiStageIndex) != 0) {
             pParentCell2 = *(__int64 *)&((fields::TESObjectREFR *)apRef)->pParentCell;
             BGSDebris_SpawnDebris(apDebris, pParentCell2, apRoot + 160, (unsigned int)aiNumParticles, TESObjectREFR_GetScale(apRef), value5);
             uinumDebris = 1;
         }
     }
-    done:
     ptr3 = ((Callback)*(__int64*)((char*)*(__int64*)apRoot + 0x20))(apRoot);
-    if (ptr3 != 0) {
-        if (*(__int64*)(ptr3 + 0x10) != *(__int64*)FixedStrings_strRefAttachNode) {
-            if ((unsigned short)value5 < *(unsigned short*)(ptr3 + 0x132)) {
-                do {
-                    value7 = *(__int64*)((char*)*(__int64*)(ptr3 + 0x128) + (__int64)(unsigned int)value5 * 8);
-                    spawnDebrisAtDebrisNodes = BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(value, value7, apDebris, (unsigned int)aiStageIndex, apRef, (unsigned int)aiNumParticles);
-                    value9 = *(unsigned short*)(ptr3 + 0x132);
-                    value5 = (unsigned int)value5 + 1;
-                    uinumDebris = uinumDebris + spawnDebrisAtDebrisNodes;
-                } while ((unsigned int)value5 < value9);
-            }
+    if (ptr3 != 0 && *(__int64*)(ptr3 + 0x10) != *(__int64*)FixedStrings_strRefAttachNode) {
+        if ((unsigned short)value5 < *(unsigned short*)(ptr3 + 0x132)) {
+            do {
+                value7 = *(__int64*)((char*)*(__int64*)(ptr3 + 0x128) + (__int64)(unsigned int)value5 * 8);
+                spawnDebrisAtDebrisNodes = BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(value, value7, apDebris, (unsigned int)aiStageIndex, apRef, (unsigned int)aiNumParticles);
+                value9 = *(unsigned short*)(ptr3 + 0x132);
+                value5 = (unsigned int)value5 + 1;
+                uinumDebris = uinumDebris + spawnDebrisAtDebrisNodes;
+            } while ((unsigned int)value5 < value9);
         }
     }
     return uinumDebris;

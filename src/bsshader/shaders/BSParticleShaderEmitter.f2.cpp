@@ -83,8 +83,8 @@ void BSParticleShaderEmitter::InitParticleData()
     float frotateMax = pProp->fRotate + pProp->fRotateVar;
     float frotateSpeedMin = pProp->fRotateSpeed - pProp->fRotateSpeedVar;
     float frotateSpeedMax = pProp->fRotateSpeed + pProp->fRotateSpeedVar;
-    int uitextureCountX = pProp->uiTextureCountX;
-    int uitextureCountY = pProp->uiTextureCountY;
+    unsigned int uitextureCountX = pProp->uiTextureCountX;
+    unsigned int uitextureCountY = pProp->uiTextureCountY;
 
     for (unsigned int i = 0; i < 78; ++i) {
         InstanceDataA[i].kPosition.x = FLT_MAX;
@@ -186,7 +186,7 @@ void BSParticleShaderEmitter::UpdateParticles(float afDelta)
     __int64 particlesToGenerate = (__int64)fgenerate;
     fGenerateRemainder = fgenerate - (float)(unsigned int)particlesToGenerate;
 
-    unsigned int i = 0;
+    int i = 0;
     ParticleData* particle = InstanceDataA;
     do
     {

@@ -774,9 +774,9 @@ uint8_t ExtraDataList_IsCopyableExtra(int64_t apExtra)
 
 {
 
-  uint8_t bretval;
+  bool bretval;
 
-  bretval = 1;
+  bretval = true;
 
   if (apExtra != 0) {
 
@@ -840,7 +840,7 @@ uint8_t ExtraDataList_IsCopyableExtra(int64_t apExtra)
 
     case 0xd4:
 
-      bretval = 0;
+      bretval = false;
 
     }
 
@@ -8906,12 +8906,8 @@ uint8_t ExtraDataList_GetRoomIsLinked(uint8_t *self,layout::BSPointerHandle_TESO
     if ((v1 == (uint8_t *)0x0) || (*(int64_t *)(v1 + 0x18) == 0)) {
         return false;
     }
-    v2 = (int *)(*(int64_t *)(v1 + 0x18) + 0x10);
-    if (v2 != (int *)0x0) {
-        do {
-            if (*v2 == static_cast<int>(ahRef->iBits)) break;
-            v2 = *(int **)(v2 + 2);
-        } while (v2 != (int *)0x0);
+    for (v2 = (int *)(*(int64_t *)(v1 + 0x18) + 0x10); v2 != (int *)0x0; v2 = *(int **)(v2 + 2)) {
+        if (*v2 == static_cast<int>(ahRef->iBits)) break;
     }
     return v2 != (int *)0x0;
 }
@@ -10340,8 +10336,7 @@ void ExtraDataList_RemovePlayerCrimeListExtra(Object* list, Actor* apActor)
             AllocationContextScope scope;
             scope.Enter(0x5e);
 
-            BSSimpleList_Crime_ptr* plist = pextra->pCrime;
-            while (plist)
+            for (BSSimpleList_Crime_ptr* plist = pextra->pCrime; plist; plist = plist->m_pkNext)
             {
                 Crime* pcrime = plist->m_item;
                 if (!pcrime)
@@ -10357,7 +10352,6 @@ void ExtraDataList_RemovePlayerCrimeListExtra(Object* list, Actor* apActor)
                         BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&handle, apActor);
                     Crime_RemoveActorKnowList(pcrime, &handle);
                 }
-                plist = plist->m_pkNext;
             }
 
             BSSimpleList_Crime_ptr* head = pextra->pCrime;
@@ -11743,7 +11737,7 @@ void ExtraDataList::ToggleAction(int aeType)
     result = (Object*)(ExtraDataList_GetExtraData(this, 0xd));
     if (result != 0)
     {
-        int newAction;
+        unsigned int newAction;
         if ((aeType & result->m18) != 0)
         {
             newAction = ~aeType & result->m18;

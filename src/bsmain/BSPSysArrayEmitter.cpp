@@ -342,7 +342,7 @@ namespace ns_BSPSysArrayEmitter_SetupArray {
 struct NiRefObject
 {
     virtual void unk00() = 0;
-    virtual void Release() = 0;
+    virtual void DeleteThis() = 0;
 
     long m_uiRefCount;
 };
@@ -399,7 +399,7 @@ void BSPSysArrayEmitter::SetupArray()
             aObjects_m_pBase[i] = 0;
             long count0 = _InterlockedDecrement(&ref->m_uiRefCount);
             if (count0 == 0)
-                ref->Release();
+                ref->DeleteThis();
         }
         ++i;
     }
@@ -596,7 +596,7 @@ struct BSPSysArrayEmitter
 	volatile unsigned int u78;
 	char pad7c[0x4];
 	void** pVtable80;
-	volatile unsigned __int64 u88;
+	volatile unsigned __int64 aObjects_m_pBase;
 	volatile unsigned int u90;
 	volatile unsigned int u94;
 };
@@ -612,7 +612,7 @@ BSPSysArrayEmitter* BSPSysArrayEmitter_ctor(BSPSysArrayEmitter* apThis)
 	apThis->u90 = 0;
 	apThis->pVtable80 = NiTPrimitiveArray_NiPointer_NiAVObject_vftable;
 	apThis->u94 = 0x10000;
-	apThis->u88 = 0;
+	apThis->aObjects_m_pBase = 0;
 	return apThis;
 }
 }   // namespace ns_BSPSysArrayEmitter_ctor

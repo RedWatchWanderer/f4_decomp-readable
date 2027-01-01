@@ -175833,7 +175833,7 @@
 },
 {
 "address":"0x141260870",
-"symbol":"??$ForEachLoadedReference@Vlambda_059ee31355b11eccdb860613ab8860e8@ns_TES_ForEachLoadedReference_lambda_059ee313@@@TES@ns_TES_ForEachLoadedReference_lambda_059ee313@@QEBA?AW4ForEachResult@BSContainer@1@AEBVlambda_059ee31355b11eccdb860613ab8860e8@1@PEAVTESObjectCELL@1@@Z",
+"symbol":"??$ForEachLoadedReference@Vlambda_059ee31355b11eccdb860613ab8860e8@ns_TES_ForEachLoadedReference_lambda_059ee313@@@TES@loaded_cells@@QEBA?AW4ForEachResult@BSContainer@@AEBVlambda_059ee31355b11eccdb860613ab8860e8@ns_TES_ForEachLoadedReference_lambda_059ee313@@PEAVTESObjectCELL@1@@Z",
 "size":141
 },
 {
@@ -176368,6 +176368,8 @@
 }
 ],
 "symbols":{
+"??$ForEachAttachedCell@U?$ForEachReferenceFunc@Vlambda_059ee31355b11eccdb860613ab8860e8@ns_TES_ForEachLoadedReference_lambda_059ee313@@@loaded_cells@@@GridCellArray@loaded_cells@@QEBA?AW4ForEachResult@BSContainer@@AEBU?$ForEachReferenceFunc@Vlambda_059ee31355b11eccdb860613ab8860e8@ns_TES_ForEachLoadedReference_lambda_059ee313@@@1@PEAVTESObjectCELL@1@@Z":"0x141260730",
+"??$ForEachReference@Vlambda_059ee31355b11eccdb860613ab8860e8@ns_TES_ForEachLoadedReference_lambda_059ee313@@@TESObjectCELL@loaded_cells@@QEBA?AW4ForEachResult@BSContainer@@AEBVlambda_059ee31355b11eccdb860613ab8860e8@ns_TES_ForEachLoadedReference_lambda_059ee313@@@Z":"0x141260970",
 "??1Element_Script_dtor@ns_ConsoleCommand_scalar_deleting_dtor@@QEAA@XZ":"0x1404e16f0",
 "??1Script@ns_ConsoleCommand_scalar_deleting_dtor@@QEAA@XZ":"0x1404e16f0",
 "??Y?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@ns_BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea@@QEAAAEAV01@PEBD@Z":"0x14006e150",
@@ -176709,8 +176711,7 @@
 "?FormatTextBuffer@ns_WriteConsoleFile@@YAHPEAD_KPEBDZZ":"0x1400431d0",
 "?GameMenuBase_dtor@ns_Console_scalar_deleting_dtor@@YAXPEAUConsole@1@@Z":"0x140b325a0",
 "?GetNextWord@ns_ProcessMacros@@YAEAEAPEBDPEADPEBD2_N@Z":"0x14125d710",
-"?GetSkyCell@TES@ns_TES_ForEachLoadedReference_lambda_059ee313@@QEBAPEAVTESObjectCELL@2@XZ":"0x1400f5350",
-"?GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313@GridCellArray@ns_TES_ForEachLoadedReference_lambda_059ee313@@QEAA?AW4ForEachResult@BSContainer@2@AEBU?$ForEachReferenceFunc@Vlambda_059ee31355b11eccdb860613ab8860e8@ns_TES_ForEachLoadedReference_lambda_059ee313@@@@@Z":"0x141260730",
+"?GetSkyCell@TES@loaded_cells@@QEBAPEAVTESObjectCELL@2@XZ":"0x1400f5350",
 "?GridCellArray_Get@ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313@@YAPEAPEAUGridEntry@1@PEAUGrid@1@II@Z":"0x1401d2d00",
 "?GridCellArray_Get@ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313@@YAPEAPEAUTESObjectCELL@1@PEAUGridCellArray@1@II@Z":"0x1401d2d00",
 "?GridCellArray_Get@ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313@@YAPEAPEAVTESObjectCELL@@PEAUGridCellArray@1@II@Z":"0x1401d2d00",
@@ -176896,7 +176897,6 @@
 "?SwapElements@BSTArrayInternal@ns_ArrayPartitionRecursive_lambda_6eb8d344@@YAXPEAX00I@Z":"0x141b11260",
 "?SwapElements@BSTArrayInternal@ns_ArrayPartitionRecursive_lambda_d8c81905@@YAXPEAX00I@Z":"0x141b11260",
 "?TESForm_SetTemporary@ns_ConsoleCommand_ctor@@YAXPEAD@Z":"0x140153f00",
-"?TESObjectCELL_ForEachReference_lambda_059ee313@TESObjectCELL@ns_TES_ForEachLoadedReference_lambda_059ee313@@QEAA?AW4ForEachResult@BSContainer@2@AEBVlambda_059ee31355b11eccdb860613ab8860e8@2@@Z":"0x141260970",
 "?TESObjectCELL_ForEachReference_lambda_059ee313@ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313@@YAHPEAUGridEntry@1@PEAX@Z":"0x141260970",
 "?TESObjectCELL_ForEachReference_lambda_059ee313@ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313@@YAHPEAUTESObjectCELL@1@PEAX@Z":"0x141260970",
 "?TESObjectCELL_ForEachReference_lambda_059ee313@ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313@@YAHPEAVTESObjectCELL@@PEAX@Z":"0x141260970",
@@ -177112,7 +177112,7 @@
 "?strPrevious@ns_atexit_strPrevious@@3DA":"0x145adb238",
 "?strPrevious@ns_init_strPrevious@@3VBSFixedString@1@A":"0x145adb238",
 "?strTakeAllTheThings@ns_init_nsContainerMenu_strTakeAllTheThings@@3VBSFixedString@1@A":"0x145adb588",
-"?tes@ns_TES_ForEachLoadedReference_lambda_059ee313@@3PEAVTES@1@EA":"0x145aa4288",
+"?tes@loaded_cells@@3PEAUTES@1@EA":"0x145aa4288",
 "?vBS2HkScaleSC_BookMenu@ns_init_bhkConvert_vBS2HkScaleSC_BookMenu@@3MA":"0x145adb2c0",
 "?vBS2HkScaleSC_Console@ns_init_bhkConvert_vBS2HkScaleSC_Console@@3MA":"0x145adb4e0",
 "?vBS2HkScaleSC_ContainerMenu@ns_init_bhkConvert_vBS2HkScaleSC_ContainerMenu@@3MA":"0x145adb5a0",

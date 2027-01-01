@@ -12211,16 +12211,15 @@ void hkbInternal::hks::GarbageCollector::finalizeUserdataWorker(lua_State* calli
             stepsLeft = m_stepsLeft - m_costs_m_traverseUserdata;
         }
         m_activeUD = next;
-        if (stepsLeft < m_target) goto finish;
+        if (stepsLeft < m_target)
+        {
+            stack = callingState->m_apistack_top;
+            *(unsigned int*)((char*)stack + 8) = 0;
+            goto common;
+        }
         m_stepsLeft = stepsLeft;
         ud = (UserData*)next;
-        if (next) continue;
-        goto tail;
-
-    finish:
-        stack = callingState->m_apistack_top;
-        *(unsigned int*)((char*)stack + 8) = 0;
-        goto common;
+        if (!next) break;
     }
 
 tail:
@@ -15086,14 +15085,14 @@ struct Inner
 struct lua_State
 {
     char pad00[0x10];
-    char* unk10;
+    char* m_global;
 };
 
 void hkbInternal_hks_GarbageCollector_writeBarrier(void* arg);
 
 void hkbInternal_hks_obj_gc_write_barrier(lua_State* s)
 {
-    Inner* inner = (Inner*)(s->unk10 + 0x58);
+    Inner* inner = (Inner*)(s->m_global + 0x58);
     if (inner->unk60 == 1)
         hkbInternal_hks_GarbageCollector_writeBarrier(inner);
 }
@@ -21032,10 +21031,8 @@ void hkbInternal_hks_BreakpointList_DeleteAll(int64_t self)
 {
   int64_t value1;
   int64_t value2;
-  int64_t index;
 
-  index = 0;
-  do {
+  for (int64_t index = 0; index < 0x80; ++index) {
     value2 = *(int64_t *)(self + index * 8);
     while (value2 != 0) {
       value1 = *(int64_t *)(value2 + 0x400);
@@ -21043,8 +21040,7 @@ void hkbInternal_hks_BreakpointList_DeleteAll(int64_t self)
       value2 = value1;
     }
     *(uint64_t *)(self + index * 8) = 0;
-    index = index + 1;
-  } while (index < 0x80);
+  }
   *(uint64_t *)(self + 0x408) = 0;
   return;
 }

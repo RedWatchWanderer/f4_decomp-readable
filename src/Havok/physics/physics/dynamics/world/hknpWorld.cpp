@@ -15681,7 +15681,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -15717,7 +15717,7 @@ public:
                 desired = old ^ (((old - 1) ^ old) & 0xffff);
             } while (_InterlockedCompareExchange(&state, desired, old) != old);
             if ((uint16_t)desired == 0)
-                Destroy();
+                deleteThisReferencedObject();
         }
     }
 };
@@ -22387,7 +22387,7 @@ bool* hkArrayBase_hkTaskGraph_TaskInfo_isEmpty(const hkArrayBase_hkTaskGraph_Tas
 // src: reasoned - negated dword field test at 0xc
 bool hkBlockStreamBase_Range_isEmpty(void* self)
 {
-    return !(*(int*)((char*)self + 0xc));
+    return !(((hkBlockStreamBase::Range*)self)->m_numElements);
 }
 
 // @f4 0x1414d4460  Havok/physics/physics/dynamics/constraint/hknpConstraint.h:85

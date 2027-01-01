@@ -1235,19 +1235,7 @@ struct BSShaderAccumulator
 // src: PC_PDB_2019 0x14282da60
 bool BSShaderAccumulator::RegisterObject_VatsQuery(BSShaderAccumulator* apAccumulator, BSGeometry* apGeometry, BSShaderProperty* apShaderProp)
 {
-    if (apGeometry != nullptr)
-    {
-        if (apGeometry->vptr->GetRenderPass(apGeometry) != nullptr)
-        {
-            goto registerPass;
-        }
-    }
-    if ((apShaderProp->ulFlags & 0x0800000000000000ull) <= 0)
-    {
-        return true;
-    }
-
-registerPass:
+    if ((apGeometry == nullptr || apGeometry->vptr->GetRenderPass(apGeometry) == nullptr) && (apShaderProp->ulFlags & 0x0800000000000000ull) <= 0) return true;
     BSRenderPass* ppass = apShaderProp->vptr->GetRenderPass(apShaderProp, apGeometry);
     if (ppass == nullptr || ppass->uiPassEnum == -1)
     {
@@ -3079,7 +3067,8 @@ struct Extra {
 struct RenderState {
     uint32_t flags;
     uint8_t unk04[0xa4];
-    uint32_t mode;
+    uint32_t depthMode;
+    void DepthStencilStateSetDepthMode(unsigned int aeMode) { if (depthMode != aeMode) { flags |= 0x4; depthMode = aeMode; } }
 };
 
 struct Renderer {
@@ -3199,28 +3188,20 @@ void RenderDebugGeo_Recursive(NiAVObject* apObj, BSShaderAccumulator* apAccumula
                 if ((flags & 0x100000000) > 0)
                 {
                     RenderState* state = GetState(BSGraphics_pCurContext);
-                    if (state->mode != 3)
-                    {
-                        state->mode = 3;
-                        state->flags |= 4;
-                    }
+                    state->DepthStencilStateSetDepthMode(3);
                 }
                 else
                 {
                     RenderState* state = GetState(BSGraphics_pCurContext);
-                    if (state->mode != 1)
-                    {
-                        state->mode = 1;
-                        state->flags |= 4;
-                    }
+                    state->DepthStencilStateSetDepthMode(1);
                 }
             }
             else
             {
                 RenderState* state = GetState(BSGraphics_pCurContext);
-                if (state->mode != 0)
+                if (state->depthMode != 0)
                 {
-                    (&state->mode)[0] = 0;
+                    (&state->depthMode)[0] = 0;
                     state->flags |= 4;
                 }
             }
@@ -3228,11 +3209,7 @@ void RenderDebugGeo_Recursive(NiAVObject* apObj, BSShaderAccumulator* apAccumula
             BSBatchRenderer_RenderPassImmediately(prplist->pass, prplist->pass->uiPassEnum, pgeom->HasExtraFlag());
 
             RenderState* state = GetState(BSGraphics_pCurContext);
-            if (state->mode != 3)
-            {
-                state->flags |= 4;
-                state->mode = 3;
-            }
+            state->DepthStencilStateSetDepthMode(3);
         }
     }
     else

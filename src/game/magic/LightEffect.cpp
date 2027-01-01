@@ -924,9 +924,9 @@ extern "C" void* FindAttachNode(void* arEffect, void* apRoot)
     visitor.bAllAttached = 1;
     visitor.pNode = 0;
     ActiveEffect_ForEachHitEffect(arEffect, &visitor);
-    void* presult = 0;
+    NiAVObject* presult = 0;
     if (visitor.bAllAttached != 0) {
-        presult = reinterpret_cast<void*>(visitor.pNode);
+        presult = reinterpret_cast<NiAVObject*>(visitor.pNode);
     }
     return presult;
 }

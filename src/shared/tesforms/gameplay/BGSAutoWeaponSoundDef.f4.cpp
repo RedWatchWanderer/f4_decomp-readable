@@ -107,7 +107,7 @@ void BGSAutoWeaponSoundDef::Load(TESFile *apFile) {
     case 'SMTI': {
       apFile->NextChunk();
       RateOfFireData newData;
-      unsigned eloopChunk;
+      CHUNK_ID eloopChunk;
       while ((eloopChunk = apFile->GetTESChunk()) != 'EMTI') {
         switch (eloopChunk) {
         case 'VTNI':

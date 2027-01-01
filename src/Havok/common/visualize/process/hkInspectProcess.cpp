@@ -959,7 +959,7 @@ public:
 
 int hkIArchive_read32u(hkIArchive* archive)
 {
-    int t;
+    unsigned int t;
     archive->readArrayGeneric(&t, 4, 1);
     return t;
 }

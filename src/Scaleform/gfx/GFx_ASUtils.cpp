@@ -163,8 +163,7 @@ char* LocalFn(unsigned int val, char* buf, unsigned long long size, int radix) {
     case 2: {
         char* first_one = 0;
         unsigned int mask = 1;
-        unsigned int bit = 0;
-        do {
+        for (unsigned int bit = 0; bit < 32; ++bit) {
             if ((unsigned long long)bit >= max_digits) {
                 break;
             }
@@ -179,8 +178,7 @@ char* LocalFn(unsigned int val, char* buf, unsigned long long size, int radix) {
             if (mask == 0) {
                 mask = 1;
             }
-            ++bit;
-        } while (bit < 32);
+        }
         if (first_one == 0) {
             return buf + size - 2;
         }

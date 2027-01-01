@@ -1400,27 +1400,25 @@ Object* BSTCachedCalculation_lambda_ce70b206_operator_call(Object* apArg1)
         result2 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value4, &tmp);
         if (apArg1->m8 != 0)
         {
-            if (apArg1->m0 == (void*)tmp)
+            if (apArg1->m0 != (void*)tmp)
             {
-                goto L_b5;
-            }
-            value7 = apArg1->m0;
-            if (tmp != 0)
-            {
-                value6 = apArg1->m0;
-                _InterlockedIncrement((long*)&tmp->m28);
-                value7 = (Object5*)value6;
-            }
-            apArg1->m0 = (Object5*)tmp;
-            if (value7 == 0)
-            {
-                goto L_b5;
-            }
-            sub = (NiRefObject*)&value7->m20;
-            result3 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-            if (((result3) & 0x3ff) == 0)
-            {
-                result4 = sub->DeleteThis();
+                value7 = apArg1->m0;
+                if (tmp != 0)
+                {
+                    value6 = apArg1->m0;
+                    _InterlockedIncrement((long*)&tmp->m28);
+                    value7 = (Object5*)value6;
+                }
+                apArg1->m0 = (Object5*)tmp;
+                if (value7 != 0)
+                {
+                    sub = (NiRefObject*)&value7->m20;
+                    result3 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+                    if (((result3) & 0x3ff) == 0)
+                    {
+                        result4 = sub->DeleteThis();
+                    }
+                }
             }
         }
         else
@@ -1433,7 +1431,6 @@ Object* BSTCachedCalculation_lambda_ce70b206_operator_call(Object* apArg1)
             apArg1->m0 = (Object5*)tmp;
             apArg1->m8 = 1;
         }
-        L_b5: ;
         value14 = -1;
         if (tmp != 0)
         {

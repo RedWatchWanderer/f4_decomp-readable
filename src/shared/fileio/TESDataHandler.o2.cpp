@@ -1382,9 +1382,9 @@ struct StreamBase
 
 long StreamBase::IncRef()
 {
-    long uiwitness = uiFlags;
+    unsigned int uiwitness = uiFlags;
     long comparand;
-    long uinewval;
+    unsigned int uinewval;
     long result;
     do
     {
@@ -1642,7 +1642,7 @@ bool TESForm_IsInFile(const VersionedOwner* owner)
 {
     VersionedEntry* entry = *reinterpret_cast<VersionedEntry* const*>(reinterpret_cast<const uint8_t*>(owner) + 8);
     if (entry) {
-        uint32_t stored = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(entry) + 8);
+        uint32_t stored = ((TESFileArray*)entry)->uiNumElements;
         return TESFileArray_IndexInArray(entry) != stored;
     }
     return false;
@@ -2917,7 +2917,7 @@ extern "C" NavMeshObstacleCoverManager BSTSingletonImplicit_NavMeshObstacleCover
 // src: PDB 1.10.155 BSTSingletonImplicit<NavMeshObstacleCoverManager>::QInstance
 extern "C" NavMeshObstacleCoverManager* BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance()
 {
-    long witness = BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance_initBarrier;
+    unsigned int witness = BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance_initBarrier;
     if (witness != 2)
     {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance_initBarrier, 1, 0);
@@ -3849,48 +3849,37 @@ struct BSTScatterTableBase {
 BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_TESForm_Iterator(BSTScatterTableBase* self, BSTScatterTableBase_Iterator* out, BSTScatterTableBase_Iterator* aWhere) {
     BSTScatterTableEntry_unsigned_int_TESForm_ptr* node = aWhere->pCurr;
     BSTScatterTableEntry_unsigned_int_TESForm_ptr* pfree;
-    if (!node)
-        goto finish;
-
-    pfree = node->pNext;
-    if (!pfree)
-        goto scan;
-
-    if (pfree == self->pTerminator) {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_2(&hash, (uint32_t)node->Key, 0);
-        size_t index = (size_t)hash & (size_t)(self->uiSize - 1);
-        BSTScatterTableEntry_unsigned_int_TESForm_ptr* bucket = self->pTable + index;
-        if (bucket != node) {
-            BSTScatterTableEntry_unsigned_int_TESForm_ptr* prev = bucket;
-            while (prev->pNext != node)
-                prev = prev->pNext;
-            prev->pNext = self->pTerminator;
+    if (node) {
+        pfree = node->pNext;
+        if (pfree) {
+            if (pfree == self->pTerminator) {
+                uint32_t hash;
+                BSCRC32_GenerateCRC_2(&hash, (uint32_t)node->Key, 0);
+                size_t index = (size_t)hash & (size_t)(self->uiSize - 1);
+                BSTScatterTableEntry_unsigned_int_TESForm_ptr* bucket = self->pTable + index;
+                if (bucket != node) {
+                    BSTScatterTableEntry_unsigned_int_TESForm_ptr* prev = bucket;
+                    while (prev->pNext != node)
+                        prev = prev->pNext;
+                    prev->pNext = self->pTerminator;
+                }
+                pfree = node;
+                ++node;
+            } else {
+                node->Key = pfree->Key;
+                node->Value = pfree->Value;
+                node->pNext = pfree->pNext;
+                if (pfree < node)
+                    ++node;
+            }
+            pfree->pNext = nullptr;
+            ++self->uiFree;
         }
-        pfree = node;
-        ++node;
-        goto common;
-    } else {
-        node->Key = pfree->Key;
-        node->Value = pfree->Value;
-        node->pNext = pfree->pNext;
-        if (pfree < node)
+        do {
+            if (node >= aWhere->pEnd || node->pNext != nullptr) break;
             ++node;
+        } while (node == node);
     }
-
-common:
-    pfree->pNext = nullptr;
-    ++self->uiFree;
-
-scan:
-    if (node >= aWhere->pEnd)
-        goto finish;
-    if (node->pNext != nullptr)
-        goto finish;
-    ++node;
-    if (node == node) goto scan;
-
-finish:
     BSTScatterTableEntry_unsigned_int_TESForm_ptr* last = aWhere->pEnd;
     out->pCurr = node;
     out->pEnd = last;

@@ -3543,13 +3543,13 @@ void BShkbAnimationGraph::ReleaseRagdollImpl()
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator& allocator = router->heap();
     void* mem = 0;
-    void* pserializedInterface = 0;
+    hkbnpSerializedRagdollInterface* pserializedInterface = 0;
     if ((mem = allocator.blockAlloc(0x18)) != 0)
         pserializedInterface = hkbnpSerializedRagdollInterface_ctor(mem, pragdollData);
 
     hkbCharacter_setRagdollInterface(&m_character, (hkbRagdollInterface*)pserializedInterface);
 
-    hkbnpSerializedRagdollInterface* ser = (hkbnpSerializedRagdollInterface*)pserializedInterface;
+    hkbnpSerializedRagdollInterface* ser = pserializedInterface;
     if (ser->getMemorySizeAndFlags() != 0)
         ser->removeReference();
 
@@ -3824,7 +3824,7 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
-    virtual void* Slot04(const Block* block);
+    virtual void* WriteImpl(const Block* block);
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 4. Name unknown.
@@ -3832,7 +3832,7 @@ void WriteSavedHavokVectorData(IAnimationStreamWrite* arWriteTo, const void* arS
 {
     Block tempVector;
     memcpy_s(&tempVector, 16, arSavedHavokVectorDataC, 16);
-    arWriteTo->Slot04(&tempVector);
+    arWriteTo->WriteImpl(&tempVector);
 }
 }   // namespace ns_WriteSavedHavokVectorData
 
@@ -3878,7 +3878,7 @@ public:
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
-    virtual void* Slot03(const Block* block);
+    virtual void* WriteImpl(const Block* block);
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 3. Name unknown.
@@ -3886,7 +3886,7 @@ void WriteSavedHavokQuaternionData(IAnimationStreamWrite* arWriteTo, const void*
 {
     Block tempQuaternion;
     memcpy_s(&tempQuaternion, 16, arSavedHavokQuaternionDataC, 16);
-    arWriteTo->Slot03(&tempQuaternion);
+    arWriteTo->WriteImpl(&tempQuaternion);
 }
 }   // namespace ns_WriteSavedHavokQuaternionData
 
@@ -3930,7 +3930,7 @@ class IAnimationStreamWrite {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void* Slot02(const Block* block);
+    virtual void* WriteImpl(const Block* block);
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 2. Name unknown.
@@ -3938,7 +3938,7 @@ void WriteSavedHavokQsTransformData(IAnimationStreamWrite* arWriteTo, const void
 {
     Block tempTransf;
     memcpy_s(&tempTransf, 48, arSavedHavokQsTransformDataC, 48);
-    arWriteTo->Slot02(&tempTransf);
+    arWriteTo->WriteImpl(&tempTransf);
 }
 }   // namespace ns_WriteSavedHavokQsTransformData
 
@@ -4074,7 +4074,7 @@ public:
     virtual void ReadVector4(void *out);
     virtual void ReadQuaternion(void *out);
     virtual void Unk_06();
-    virtual void ReadImpl(void *out);
+    virtual void ReadImpl(float &arValue);
 };
 
 struct Quad_ReadSavedLookAtModifierBoneData { uint8_t bytes[16]; };
@@ -4105,17 +4105,17 @@ void ReadSavedLookAtModifierBoneData(IAnimationStreamRead *arReadFrom, uint8_t *
 {
     ReadQuat(arReadFrom, arBoneData);
     ReadVec(arReadFrom, arBoneData + 0x10);
-    arReadFrom->ReadImpl(arBoneData + 0x20);
-    arReadFrom->ReadImpl(arBoneData + 0x24);
-    arReadFrom->ReadImpl(arBoneData + 0x28);
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x20));
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x24));
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x28));
     ReadMat(arReadFrom, arBoneData + 0x2c);
     ReadMat(arReadFrom, arBoneData + 0x5c);
-    arReadFrom->ReadImpl(arBoneData + 0x8c);
-    arReadFrom->ReadImpl(arBoneData + 0x90);
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x8c));
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x90));
     ReadMat(arReadFrom, arBoneData + 0x94);
     ReadMat(arReadFrom, arBoneData + 0xc4);
-    arReadFrom->ReadImpl(arBoneData + 0xf4);
-    arReadFrom->ReadImpl(arBoneData + 0xf8);
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0xf4));
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0xf8));
 }
 }   // namespace ns_ReadSavedLookAtModifierBoneData
 
@@ -6508,8 +6508,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_short_BSTScatterTableDef
     if (pTable)
     {
         Entry* pentry = pTable;
-        uint32_t uisize = uiSize;
-        while (uisize--)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {
@@ -6562,17 +6561,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_short_BSTScatterTableScrapAlloc
 {
     BSTScatterTableEntry_BSFixedString_short* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
@@ -6615,17 +6610,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_float_BSTScatterTableScrapAlloc
 {
     BSTScatterTableEntry_BSFixedString_float* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
@@ -6730,17 +6721,13 @@ extern "C" void BSTScatterTableBase_KillTable_SavedDirectAtModifierData(BSTScatt
 {
     BSTScatterTableEntry* pentry = static_cast<BSTScatterTableEntry*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != nullptr) {
-                    aFunctor(pentry, pentry->unk08);
-                    pentry->pNext = nullptr;
-                    BSFixedString_dtor(pentry);
-                }
-                pentry = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(pentry) + 0x98);
-            } while (uisize != 0);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != nullptr) {
+                aFunctor(pentry, pentry->unk08);
+                pentry->pNext = nullptr;
+                BSFixedString_dtor(pentry);
+            }
+            pentry = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(pentry) + 0x98);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);
@@ -6784,17 +6771,13 @@ void BSTScatterTableBase_KillTable_SavedLayerGeneratorData(BSTScatterTableBase* 
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
@@ -6882,17 +6865,13 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_SavedPoseMatchingGenData(BSTSc
 {
     BSTScatterTableEntry* pentry = static_cast<BSTScatterTableEntry*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != nullptr) {
-                    aFunctor(pentry, reinterpret_cast<uint8_t*>(pentry) + 8);
-                    pentry->pNext = nullptr;
-                    BSFixedString_dtor(pentry);
-                }
-                pentry = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(pentry) + 0x28);
-            } while (uisize != 0);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != nullptr) {
+                aFunctor(pentry, reinterpret_cast<uint8_t*>(pentry) + 8);
+                pentry->pNext = nullptr;
+                BSFixedString_dtor(pentry);
+            }
+            pentry = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(pentry) + 0x28);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);
@@ -7009,20 +6988,15 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_SavedSyncClipGenData(Cal
     Element* pentry = pTable;
     if (pentry)
     {
-        uint32_t uisize = uiSize;
-        if (uisize)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext)
             {
-                --uisize;
-                if (pentry->pNext)
-                {
-                    aFunctor(pentry, &pentry->shared);
-                    pentry->pNext = 0;
-                    pentry->Key.~BSFixedString();
-                }
-                ++pentry;
-            } while (uisize);
+                aFunctor(pentry, &pentry->shared);
+                pentry->pNext = 0;
+                pentry->Key.~BSFixedString();
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -7076,8 +7050,7 @@ void BSTScatterTableBase::KillTable(void (&aFunctor)(BSFixedString const&, Saved
     BSTScatterTableEntry* pentry = this->pTable;
     if (pentry)
     {
-        unsigned int uisize = this->uiSize;
-        while (uisize--)
+        for (unsigned int uisize = this->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {
@@ -17555,8 +17528,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_short_BSTScatterTableDefaultK
     Entry* entry = pTable;
     if (entry)
     {
-        uint32_t remaining = uiSize;
-        while (remaining--)
+        for (uint32_t remaining = uiSize; remaining-- != 0;)
         {
             if (entry->data)
             {
@@ -17609,17 +17581,13 @@ void ScrapHeap_Deallocate(void* heap, void* memory);
 void BSTScatterTableBase_dtor_BSFixedString_short_BSTScatterTableScrapAllocator(BSTScatterTableBase* container) {
     Entry* entry = container->pTable;
     if (entry) {
-        uint32_t remaining = container->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_short_BSTScatterTableScrapAllocator(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                    entry->key.~BSFixedString();
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_short_BSTScatterTableScrapAllocator(entry, &entry->field_08);
+                entry->field_10 = 0;
+                entry->key.~BSFixedString();
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(container->pThreadScrapHeap, container->pTable);
         container->uiSize = 0;

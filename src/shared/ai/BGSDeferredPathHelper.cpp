@@ -1537,7 +1537,7 @@ public:
 // src: PC_PDB_2019 0x14000dc20
 void BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamRequest, 8192, 0>::Add(BSResource::StreamRequest* apElement)
 {
-    long i = uiQueueEnd;
+    unsigned int i = uiQueueEnd;
     for (;;) {
         if (((uiQueueStart ^ (i + 1)) & 0x1fff) == 0) {
             Sleep(0);
@@ -1550,7 +1550,7 @@ void BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamRequest, 8192, 0>::Add
         i = uiQueueEnd;
     }
     QueueA[i & 0x1fff] = apElement;
-    long j = uiQueueFetched;
+    unsigned int j = uiQueueFetched;
     while (QueueA[j & 0x1fff]) {
         if (uiQueueFetched == uiQueueEnd) {
             break;
@@ -1609,7 +1609,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* arena, HandleStateWor
 uint32_t BSResource_EntryDB_BSModelDB_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
     HandleStateWord* pentry = *arHandle;
-    uint32_t eresult = BSResource::EC_NONE;
+    BSResource::ErrorCode eresult = BSResource::EC_NONE;
 
     uint32_t state = pentry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
@@ -1785,32 +1785,25 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 
 void* BSTLocklessQueue_PtrMultiProdCons_Next_NiNode(BSTLocklessQueue_PtrMultiProdCons* self)
 {
-    long i = self->uiQueueStart;
+    unsigned int i = self->uiQueueStart;
     while (i != self->uiQueueEnd) {
-        if (_InterlockedCompareExchange(&self->uiQueueStart, i + 1, i) == i)
-            goto got;
+        if (_InterlockedCompareExchange(&self->uiQueueStart, i + 1, i) == i) {
+            void* pelement = self->QueueA[i & 0x1fff];
+            self->QueueA[i & 0x1fff] = nullptr;
+
+            unsigned int j = self->uiQueueFetched;
+            while (self->QueueA[(uint32_t)self->uiQueueFetched & 0x1fff] == nullptr) {
+                if (self->uiQueueFetched == self->uiQueueStart)
+                    break;
+                if (_InterlockedCompareExchange(&self->uiQueueFetched, j + 1, j) != j)
+                    break;
+                j = self->uiQueueFetched;
+            }
+            return pelement;
+        }
         i = self->uiQueueStart;
     }
     return nullptr;
-
-got:
-    void* pelement = self->QueueA[(uint32_t)i & 0x1fff];
-    self->QueueA[(uint32_t)i & 0x1fff] = nullptr;
-
-    long j = self->uiQueueFetched;
-    if (self->QueueA[(uint32_t)self->uiQueueFetched & 0x1fff] == nullptr) {
-        for (;;) {
-            if (self->uiQueueFetched == self->uiQueueStart)
-                break;
-            if (_InterlockedCompareExchange(&self->uiQueueFetched, j + 1, j) != j)
-                break;
-            j = self->uiQueueFetched;
-            if (self->QueueA[(uint32_t)self->uiQueueFetched & 0x1fff] == nullptr)
-                continue;
-            break;
-        }
-    }
-    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_NiNode
 
@@ -2847,7 +2840,7 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 // Reference-counted object: virtual slots, then a 32-bit count.
 struct NiRefObject {
     virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -2868,7 +2861,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         NiRefObject* object = cursor->object;
         if (object != 0) {
             if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0) {
-                object->VirtualSlot1();
+                object->DeleteThis();
             }
         }
     }

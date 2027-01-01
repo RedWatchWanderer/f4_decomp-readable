@@ -1013,19 +1013,14 @@ void BSTScatterTableBase_dtor_NiPoint3_uint(BSTScatterTableBase* owner)
     Element* element = owner->pTable;
     if (element)
     {
-        uint32_t count = owner->uiSize;
-        if (count)
+        for (uint32_t count = owner->uiSize; count-- != 0;)
         {
-            do
+            if (element->ptr10)
             {
-                --count;
-                if (element->ptr10)
-                {
-                    BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(element, &element->unk0c);
-                    element->ptr10 = nullptr;
-                }
-                element = reinterpret_cast<Element*>(reinterpret_cast<char*>(element) + 0x18);
-            } while (count);
+                BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(element, &element->unk0c);
+                element->ptr10 = nullptr;
+            }
+            element = reinterpret_cast<Element*>(reinterpret_cast<char*>(element) + 0x18);
         }
 
         Element* base = owner->pTable;

@@ -250,6 +250,12 @@ int CombatPathBuilder_lambda_1d2006d3_operator_call(unsigned char** owner, layou
 
 // @f4 0x1411e2b00  game/ai/combat/CombatPathBuilder.cpp:53
 namespace ns_CombatRayCastPath_BuildPath_BSPathingLocation {
+struct CombatPathingRequest
+{
+    char pad0[0x8];
+    long uiRefCount; // +0x8
+};
+
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
     long uiRefCount; // +0x8
@@ -340,7 +346,7 @@ bool CombatRayCastPath::BuildPath(const BSPathingLocation& arStart, const BSPath
         void* spRequest = this->spRequest;
         if (spRequest != 0)
         {
-            _InterlockedIncrement((long*)((uint8_t*)spRequest + 8));
+            _InterlockedIncrement(&((CombatPathingRequest*)spRequest)->uiRefCount);
         }
         if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
         {
@@ -5635,16 +5641,7 @@ unsigned char CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_4ec4e
     int tmp5;
     unsigned short value = arStart->usTriangle;
     tmp = 0;
-    if (value != arEnd->usTriangle)
-    {
-        goto rest;
-    }
-    if (arStart->pNavMesh != arEnd->pNavMesh)
-    {
-        goto rest;
-    }
-    return true;
-rest:
+    if (value == arEnd->usTriangle && arStart->pNavMesh == arEnd->pNavMesh) return true;
     float value2 = arStart->Location_x;
     float value3 = arStart->Location_y;
     traverseFunctor.bresult = &tmp;

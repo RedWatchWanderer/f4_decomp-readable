@@ -1880,22 +1880,22 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* pHeadMem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (unsigned)sizeof(BSSimpleList<SCRIPT_LOCAL*>), 0, false);
-    BSSimpleList<SCRIPT_LOCAL*>* pList;
+    BSSimpleList<SCRIPT_LOCAL*>* pNewList;
     if (pHeadMem != nullptr) {
-        pList = (BSSimpleList<SCRIPT_LOCAL*>*)pHeadMem;
-        pList->m_item = nullptr;
-        pList->m_pkNext = nullptr;
+        pNewList = (BSSimpleList<SCRIPT_LOCAL*>*)pHeadMem;
+        pNewList->m_item = nullptr;
+        pNewList->m_pkNext = nullptr;
     } else {
-        pList = nullptr;
+        pNewList = nullptr;
     }
 
-    BSSimpleList<ScriptVariable*>* pVariables = &listVariables;
-    if (pVariables != nullptr) {
+    BSSimpleList<ScriptVariable*>* pList = &listVariables;
+    if (pList != nullptr) {
         do {
-            ScriptVariable* pVar = pVariables->m_item;
+            ScriptVariable* pVar = pList->m_item;
             if (pVar == nullptr)
                 break;
-            pVariables = pVariables->m_pkNext;
+            pList = pList->m_pkNext;
 
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1906,7 +1906,7 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
                 pLocal->uiID = pVar->data.uiID;
                 pLocal->fValue = pVar->data.fValue;
 
-                BSSimpleList<SCRIPT_LOCAL*>* pLast = pList;
+                BSSimpleList<SCRIPT_LOCAL*>* pLast = pNewList;
                 while (pLast->m_pkNext != nullptr)
                     pLast = pLast->m_pkNext;
 
@@ -1927,11 +1927,11 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
                     pLast->m_item = pLocal;
                 }
             }
-        } while (pVariables != nullptr);
+        } while (pList != nullptr);
     }
 
     etMemContextS = marker.saved;
-    return pList;
+    return pNewList;
 }
 }   // namespace ns_Script_CreateLocalList
 
@@ -3445,32 +3445,31 @@ void Script::AddPendingEnabledReference(TESObjectREFR* apRef)
                 previous = node;
                 node = node->m_pkNext;
             } while (node);
-            if (!node)
-                goto afterRemove;
-            if (node == &Script_ReferencesToDisable) {
-                if (nextNode) {
-                    Script_ReferencesToDisable_m_pkNext = nextNode->m_pkNext;
-                    Script_ReferencesToDisable.m_item = nextNode->m_item;
-                    nextNode->m_pkNext = 0;
-                    BSSimpleList_TESObjectREFR_RemoveAll(nextNode, 0, 0);
+            if (node) {
+                if (node == &Script_ReferencesToDisable) {
+                    if (nextNode) {
+                        Script_ReferencesToDisable_m_pkNext = nextNode->m_pkNext;
+                        Script_ReferencesToDisable.m_item = nextNode->m_item;
+                        nextNode->m_pkNext = 0;
+                        BSSimpleList_TESObjectREFR_RemoveAll(nextNode, 0, 0);
+                        if (MemoryManager_Instance_uiinitFence != 2)
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, nextNode, false);
+                    }
+                    else
+                        Script_ReferencesToDisable.m_item = 0;
+                }
+                else {
+                    previous->m_pkNext = node->m_pkNext;
+                    node->m_pkNext = 0;
+                    BSSimpleList_TESObjectREFR_RemoveAll(node, 0, 0);
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, nextNode, false);
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
                 }
-                else
-                    Script_ReferencesToDisable.m_item = 0;
-            }
-            else {
-                previous->m_pkNext = node->m_pkNext;
-                node->m_pkNext = 0;
-                BSSimpleList_TESObjectREFR_RemoveAll(node, 0, 0);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
             }
         }
 
-    afterRemove:
         if (!Script_IsPendingEnabledReference(apRef)) {
             if (Script_ReferencesToEnable) {
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -5722,7 +5721,7 @@ struct BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr {
 
 int BSSimpleList_SCRIPT_REFERENCED_OBJECT_ItemsInList(BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr* entry)
 {
-    int uiItems = 0;
+    unsigned int uiItems = 0;
     while (entry != nullptr)
     {
         if (entry->m_item != nullptr)
@@ -5744,7 +5743,7 @@ struct BSSimpleList_ScriptVariable_ptr {
 
 int BSSimpleList_ScriptVariable_ItemsInList(BSSimpleList_ScriptVariable_ptr* entry)
 {
-    int uiItems = 0;
+    unsigned int uiItems = 0;
     while (entry != nullptr)
     {
         if (entry->m_item != nullptr)

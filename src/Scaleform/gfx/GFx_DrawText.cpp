@@ -2391,14 +2391,14 @@ struct DrawTextImpl;
 struct DrawTextImpl
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* pTextNode; // +0x18
 };
 
 void Scaleform_Render_TreeText_SetBorderColor_Color(void*);
 
 void Scaleform_GFx_DrawTextImpl_SetBorderColor(DrawTextImpl* apArg1)
 {
-    Scaleform_Render_TreeText_SetBorderColor_Color(apArg1->m18);
+    Scaleform_Render_TreeText_SetBorderColor_Color(apArg1->pTextNode);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetBorderColor
 

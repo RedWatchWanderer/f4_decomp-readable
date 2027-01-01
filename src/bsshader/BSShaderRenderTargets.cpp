@@ -320,7 +320,7 @@ void BSShaderRenderTargets_Create() {
         BSGraphics_DepthStencilTargetProperties dsprop(512, 512, 0, 1, 0, 1, 0);
         dsprop.Create(7, 0);
     }
-    for (unsigned itarget = 70; width > 1 || height > 1; ++itarget) {
+    for (int itarget = 70; width > 1 || height > 1; ++itarget) {
         if (width % 4 == 0)
             width = width / 4;
         else

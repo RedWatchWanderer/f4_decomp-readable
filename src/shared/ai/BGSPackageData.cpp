@@ -1244,7 +1244,7 @@ void BGSPackageDataLocationWrapper_dtor(uint64_t *self)
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
     iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
     if (iAIWorldLocation2 != (int64_t *)0x0) {
-      (*reinterpret_cast<const StoredCallback2*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
     }
   }
   self[1] = (uint64_t)IPackageData_vftable;
@@ -5277,7 +5277,7 @@ struct BGSPackageDataPointerTemplate
 struct Object2
 {
     uint8_t pad0[0x10];
-    PackageLocation* m10; // +0x10
+    PackageLocation* NameAndFlags; // +0x10
 };
 
 struct PackageLocation
@@ -5306,10 +5306,10 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
         if (psourcePtr != 0)
         {
             void* value4 = psourcePtr;
-            if (apArg1->m10 != 0)
+            if (apArg1->NameAndFlags != 0)
             {
                 void* value2 = psourcePtr;
-                apArg1->m10->vf0(0 + 1);
+                apArg1->NameAndFlags->vf0(0 + 1);
                 value4 = value2;
             }
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -5323,7 +5323,7 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
                 void* result5 = PackageLocation_ctor(result4);
                 value8 = result5;
             }
-            apArg1->m10 = (PackageLocation*)value8;
+            apArg1->NameAndFlags = (PackageLocation*)value8;
             PackageLocation_Copy(value8, value4, 0);
             value10 = value8;
             psourcePtr = value4;
@@ -5928,7 +5928,7 @@ void BSTScatterTableKernel_InitializeTable_IPackageData(ArrayObject* obj, void**
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;

@@ -441,7 +441,7 @@ unsigned char CombatPath::QBuildingFailed()
 namespace ns_CombatPath_Queue {
 struct NiRefObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 
 int BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(__int64, __int64);
@@ -497,7 +497,7 @@ void CombatPath_Queue(__int64 obj)
             ptr2 = ptr + 32;
             if (((unsigned int)(int)_InterlockedDecrement((long*)(ptr2 + 8)) & 1023) == 0) {
                 *(__int64*)ptr2;
-                ((NiRefObject*)ptr2)->Unk_01();
+                ((NiRefObject*)ptr2)->DeleteThis();
             }
         }
     }
@@ -508,7 +508,7 @@ void CombatPath_Queue(__int64 obj)
 namespace ns_CombatPath_Start {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 int BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(__int64, __int64);
@@ -536,7 +536,7 @@ void CombatPath_Start(__int64 self)
     __int64 v1056;
     __int64 v1069;
     unsigned int interlockedDecrement;
-    unsigned char bresult;
+    bool bresult;
     unsigned int v1103;
     unsigned int v1104;
     unsigned int v1105;
@@ -589,14 +589,14 @@ void CombatPath_Start(__int64 self)
                 t16 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                 if (t16 == (unsigned int)0) {
                     (*(__int64*)((char*)(v1069)));
-                    ((NiRefObject*)(v1069))->s1();
+                    ((NiRefObject*)(v1069))->DeleteThis();
                 }
             }
         }
         return;
     }
     *(int*)((char*)((__int64)(self)) + 24) = (int)((int)8);
-    bresult = (unsigned char)CombatPath_StartQueuedPath();
+    bresult = CombatPath_StartQueuedPath();
     v1103 = (unsigned int)((int)6);
     v1104 = (unsigned int)((int)2);
     v1105 = (unsigned int)((bresult != (unsigned char)0) ? v1104 : v1103);
@@ -681,7 +681,7 @@ struct CombatPathController
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount;
 };
 
@@ -751,7 +751,7 @@ void CombatPath::Stop()
             long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
             if (((result5 - 1) & 0x3ff) == 0)
             {
-                sub->vf1();
+                sub->DeleteThis();
             }
         }
     }
@@ -1202,7 +1202,7 @@ void CombatPath::Resume()
 namespace ns_CombatPath_Fail {
 struct NiRefObject {
   virtual void Reserved();
-  virtual void Destroy();
+  virtual void DeleteThis();
   volatile long m_uiRefCount;
 };
 class CombatController;
@@ -1222,7 +1222,7 @@ inline void ReleaseActor(Actor *actor) {
   NiRefObject &ref = actor->reference;
   long count = _InterlockedExchangeAdd(&ref.m_uiRefCount, -1) - 1;
   if ((count & 0x3ff) == 0)
-    ref.Destroy();
+    ref.DeleteThis();
 }
 
 struct CombatPath;
@@ -2388,7 +2388,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void CombatPath_LoadGame(layout::CombatPath* self, uint64_t apLoadGameBuffer)
@@ -2412,7 +2412,7 @@ void CombatPath_LoadGame(layout::CombatPath* self, uint64_t apLoadGameBuffer)
             const uint32_t atomicValue1671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1401)->value));
             if (!(atomicValue1671 != 0)) {
                 const uint64_t value1731 = *reinterpret_cast<const uint64_t*>(value1401);
-                reinterpret_cast<NiRefObject*>(value1401)->Invoke();
+                reinterpret_cast<NiRefObject*>(value1401)->DeleteThis();
                 return;
             } else {
                 return;
@@ -4025,7 +4025,7 @@ class CombatPath
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
     virtual void Unk_02();
     virtual void Unk_03();
     virtual void Unk_04();
@@ -4148,7 +4148,7 @@ struct Object4;
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -4924,7 +4924,7 @@ extern "C" void CombatPathDestinationRef_SetupRequest(void* self);
 extern "C" void CombatPathDestinationActor_SetupRequest(void* self, void* obj)
 {
     CombatPathDestinationRef_SetupRequest(self);
-    void* prequest = reinterpret_cast<CombatPath*>(obj)->GetRequest();
+    CombatPathingRequest* prequest = reinterpret_cast<CombatPath*>(obj)->GetRequest();
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(prequest) + 0x148) = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38);
 }
 
@@ -6271,7 +6271,7 @@ struct CombatPathController {
 };
 struct NiRefObject {
     virtual void s0();
-    virtual __int64 s1();
+    virtual __int64 DeleteThis();
 };
 struct vc2 {
     virtual void s0();
@@ -6418,7 +6418,7 @@ void CombatAnimatedPath_Update(__int64 self)
     t31 = (unsigned int)((unsigned int)(v1016) & (unsigned int)1023);
     if (t31 == (unsigned int)0) {
         v1128 = (__int64)(*(__int64*)((char*)(v1125)));
-        v1016 = (__int64)((NiRefObject*)(v1125))->s1();
+        v1016 = (__int64)((NiRefObject*)(v1125))->DeleteThis();
     }
     LCopy:;
     v1062 = (__int64)(*(__int64*)((char*)((__int64)&spactor)));

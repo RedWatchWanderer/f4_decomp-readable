@@ -989,7 +989,7 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    Object2* m_coreShape; // +0x30
 };
 
 struct Object2
@@ -1028,7 +1028,7 @@ struct Object2
 
 void* hknpDecoratorShape_buildSurfaceGeometry(Object* apArg1, void* apArg2)
 {
-    apArg1->m30->vf28(apArg2);
+    apArg1->m_coreShape->vf28(apArg2);
     return apArg2;
 }
 

@@ -396,33 +396,32 @@ void BGSSoundTagComponent::BGSSoundTagComponent_ClearDataComponent()
         {
             SoundTagSlot* previous = NULL;
             SoundTagSlot* const end = ComponentMap_pTerminator;
-        search:
-            if (slot->key == self)
-                goto found;
-            previous = slot;
-            slot = slot->next;
-            if (slot != end)
-                goto search;
-            goto released;
-        found:
-            SoundTagSlot* following = slot->next;
-            if (following == end)
+            do
             {
-                if (previous)
-                    previous->next = end;
-                slot->next = NULL;
-            }
-            else
-            {
-                slot->next = NULL;
-                memcpy_s(slot, sizeof(SoundTagSlot), following, sizeof(SoundTagSlot));
-                following->next = NULL;
-            }
-            ++ComponentMap_uiFree;
+                if (slot->key == self)
+                {
+                    SoundTagSlot* following = slot->next;
+                    if (following == end)
+                    {
+                        if (previous)
+                            previous->next = end;
+                        slot->next = NULL;
+                    }
+                    else
+                    {
+                        slot->next = NULL;
+                        memcpy_s(slot, sizeof(SoundTagSlot), following, sizeof(SoundTagSlot));
+                        following->next = NULL;
+                    }
+                    ++ComponentMap_uiFree;
+                    break;
+                }
+                previous = slot;
+                slot = slot->next;
+            } while (slot != end);
         }
     }
 
-released:
     uint32_t count = (uint32_t)ComponentMapLock_uiLockCount;
     if (count - 1 == 0)
     {
@@ -1020,8 +1019,7 @@ void BSTScatterTableBase_dtor_BGSSoundTagComponent(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSSoundTagComponent(entry, &entry->owner);
                 entry->data = 0;

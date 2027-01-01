@@ -3984,50 +3984,48 @@ __forceinline bool IsFreeSlot(const ScatterEntry* entry, const ScatterEntry* end
 ScatterIterator* BSTScatterTableBase_RemoveAtImpl_SayOnceTimeStampStruct(ScatterTable* self, ScatterIterator* result, const ScatterIterator* aWhere)
 {
     ScatterEntry* pCurr = aWhere->pCurr;
-    if (pCurr == nullptr)
-        goto finish;
-
-    ScatterEntry* pfree = pCurr->pNext;
-    if (pfree != nullptr)
+    if (pCurr != nullptr)
     {
-        if (pfree == self->pTerminator)
+        ScatterEntry* pfree = pCurr->pNext;
+        if (pfree != nullptr)
         {
-            unsigned int crc;
-            BSCRC32_GenerateCRC_2(crc, pCurr->Key, 0);
-            ScatterEntry* bucket = &self->pTable[crc & (self->uiSize - 1)];
-            if (bucket != pCurr)
+            if (pfree == self->pTerminator)
             {
-                ScatterEntry* entry = bucket;
-                ScatterEntry** link = &bucket->pNext;
-                if (entry->pNext != pCurr)
+                unsigned int crc;
+                BSCRC32_GenerateCRC_2(crc, pCurr->Key, 0);
+                ScatterEntry* bucket = &self->pTable[crc & (self->uiSize - 1)];
+                if (bucket != pCurr)
                 {
-                    do
+                    ScatterEntry* entry = bucket;
+                    ScatterEntry** link = &bucket->pNext;
+                    if (entry->pNext != pCurr)
                     {
-                        entry = *link;
-                        link = &entry->pNext;
-                    } while (*link != pCurr);
+                        do
+                        {
+                            entry = *link;
+                            link = &entry->pNext;
+                        } while (*link != pCurr);
+                    }
+                    entry->pNext = self->pTerminator;
                 }
-                entry->pNext = self->pTerminator;
-            }
-            pfree = pCurr;
-            ++pCurr;
-        }
-        else
-        {
-            pCurr->Key = pfree->Key;
-            pCurr->Value = pfree->Value;
-            pCurr->pNext = pfree->pNext;
-            if (pfree < pCurr)
+                pfree = pCurr;
                 ++pCurr;
+            }
+            else
+            {
+                pCurr->Key = pfree->Key;
+                pCurr->Value = pfree->Value;
+                pCurr->pNext = pfree->pNext;
+                if (pfree < pCurr)
+                    ++pCurr;
+            }
+            pfree->pNext = nullptr;
+            ++self->uiFree;
         }
-        pfree->pNext = nullptr;
-        ++self->uiFree;
+
+        while (IsFreeSlot(pCurr, aWhere->pEnd))
+            ++pCurr;
     }
-
-    while (IsFreeSlot(pCurr, aWhere->pEnd))
-        ++pCurr;
-
-finish:
     ScatterEntry* pEnd = aWhere->pEnd;
     result->pCurr = pCurr;
     result->pEnd = pEnd;

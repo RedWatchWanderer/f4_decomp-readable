@@ -503,7 +503,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
             }
         }
         if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0) && !menu->bMenuOpening) {
-            void* pFirstPersonGraph = ((PlayerCharacter *)pPlayer)->Get3D(true);
+            NiAVObject* pFirstPersonGraph = ((PlayerCharacter *)pPlayer)->Get3D(true);
             if (pFirstPersonGraph) {
                 NiUpdateData data;
                 data.pCamera = 0;

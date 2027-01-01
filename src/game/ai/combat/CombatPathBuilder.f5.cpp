@@ -724,10 +724,10 @@ void CombatNavmeshSearch::SetupSearch()
     if (!spPath)
         return;
 
-    NiPoint3 startLocation = NiPoint3::ZERO;
+    NiPoint3 currentPoint = NiPoint3::ZERO;
     float fcurrentParameter = 0.0f;
     const BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>& spNewPath = pBuilder->spSolution;
-    spPath->FindClosestPointOnPath(spRequest->StartLocation, 0.0f, fcurrentParameter, startLocation);
+    spPath->FindClosestPointOnPath(spRequest->StartLocation, 0.0f, fcurrentParameter, currentPoint);
 
     uint32_t uiCurrent = fcurrentParameter > 0.0f ? (uint32_t)CeilFloat(fcurrentParameter) : 1;
     uint32_t uiStart = uiCurrent;
@@ -747,34 +747,34 @@ void CombatNavmeshSearch::SetupSearch()
         startPathingLocation.ClearTriangleData();
         uiStart = uiLast + 1;
     } else {
-        startPathingLocation = spRequest->StartLocation.HasNavMeshData() ? BSPathingLocation(spRequest->StartLocation) : BSPathingLocation(startLocation, spRequest->StartLocation);
+        startPathingLocation = spRequest->StartLocation.HasNavMeshData() ? BSPathingLocation(spRequest->StartLocation) : BSPathingLocation(currentPoint, spRequest->StartLocation);
     }
 
     FindTriangleForLocationTraversableFilter filter(spRequest->ucNavmeshFlags, 0.0f, 64.0f);
-    BSFastNavmeshTriLocation triangleLocation;
-    if (startPathingLocation.ResolveNavMeshInfo(filter) && startPathingLocation.GetFastNavMeshTriLocation(triangleLocation)) {
+    BSFastNavmeshTriLocation startLocation;
+    if (startPathingLocation.ResolveNavMeshInfo(filter) && startPathingLocation.GetFastNavMeshTriLocation(startLocation)) {
         BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator> locationArray;
         for (uint32_t i = uiStart; i < spPath->NodeArray.size; ++i) {
             if (spPath->NodeArray[i].IsTeleportDoorNode())
                 break;
-            BSPathingLocation currentPoint(spPath->NodeArray[i]);
-            currentPoint.ClearTriangleData();
-            BSFastNavmeshTriLocation pathLocation;
-            if (!currentPoint.ResolveNavMeshInfo(filter) || !currentPoint.GetFastNavMeshTriLocation(pathLocation))
+            BSPathingLocation pathLocation(spPath->NodeArray[i]);
+            pathLocation.ClearTriangleData();
+            BSFastNavmeshTriLocation triangleLocation;
+            if (!pathLocation.ResolveNavMeshInfo(filter) || !pathLocation.GetFastNavMeshTriLocation(triangleLocation))
                 break;
-            locationArray.Add(pathLocation);
+            locationArray.Add(triangleLocation);
         }
 
         if (locationArray.size == spPath->NodeArray.size - uiStart) {
             if (uiCurrent < uiStart) {
-                spNewPath->AddNode(BSPathingLocation(startLocation, spRequest->StartLocation), NiPoint3::ZERO);
+                spNewPath->AddNode(BSPathingLocation(currentPoint, spRequest->StartLocation), NiPoint3::ZERO);
                 for (; uiCurrent < uiStart; ++uiCurrent)
                     spNewPath->NodeArray.Add(spPath->NodeArray[uiCurrent]);
             }
 
             ClearSearchData();
             int ilastEdge = -1;
-            AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* plastNode = AddStartNode(triangleLocation, 0.0f);
+            AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* plastNode = AddStartNode(startLocation, 0.0f);
             for (uint32_t i = 0; i < locationArray.size; ++i) {
                 SearchContext context = { &plastNode, this };
                 const BSFastNavmeshTriLocation& location = locationArray[i];

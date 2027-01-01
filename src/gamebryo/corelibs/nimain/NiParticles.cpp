@@ -239,13 +239,13 @@ void NiParticles_LoadBinary(Object_141bb6ac0* object, SaveData_141bb6ac0* data)
 
     if (data->m_BSStreamHeader_uiVersion >= 0x49) {
         Stream_141bb6ac0* stream = data->m_pkIstr;
-        stream->m_uiAbsoluteCurrentPos += stream->DoRead(&object->sFarFadeBegin, 2);
+        reinterpret_cast<NiBinaryStream*>(stream)->Read(&object->sFarFadeBegin, 2);
         stream = data->m_pkIstr;
-        stream->m_uiAbsoluteCurrentPos += stream->DoRead(&object->sFarFadeEnd, 2);
+        reinterpret_cast<NiBinaryStream*>(stream)->Read(&object->sFarFadeEnd, 2);
         stream = data->m_pkIstr;
-        stream->m_uiAbsoluteCurrentPos += stream->DoRead(&object->sNearFadeBegin, 2);
+        reinterpret_cast<NiBinaryStream*>(stream)->Read(&object->sNearFadeBegin, 2);
         stream = data->m_pkIstr;
-        stream->m_uiAbsoluteCurrentPos += stream->DoRead(&object->sNearFadeEnd, 2);
+        reinterpret_cast<NiBinaryStream*>(stream)->Read(&object->sNearFadeEnd, 2);
     }
 
     if (data->m_BSStreamHeader_uiVersion >= 0x65)
@@ -797,7 +797,7 @@ void NiParticles_RecordParticleUpdate(int32_t auiUpdateCount)
 {
     if (auiUpdateCount)
     {
-        long uiPrevCount;
+        unsigned int uiPrevCount;
         do
         {
             uiPrevCount = NiParticles_uiParticlesUpdatedThisFrameS;

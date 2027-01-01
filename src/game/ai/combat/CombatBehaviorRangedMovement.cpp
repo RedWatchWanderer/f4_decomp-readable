@@ -7636,7 +7636,7 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMaintainOpt
 struct NiRefObject
 {
     virtual void Slot00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -7731,7 +7731,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMaintainOptimalRang
         {
             uint32_t remaining = _InterlockedDecrement((long*)&old->m_uiRefCount);
             if (remaining == 0)
-                old->Destroy();
+                old->DeleteThis();
         }
     }
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &entry->unk10, 12, 4);
@@ -7874,7 +7874,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextRangedM
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextRangedMovement;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextRangedMovement;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextRangedMovement, 1, 0);
         if (witness == 1) {

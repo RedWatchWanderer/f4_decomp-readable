@@ -7304,14 +7304,11 @@ void Scaleform_Render_Text_StyledText_EnsureTermNull(layout::Text_StyledText* ob
     if (value3 != 0) {
         value4 = *(__int64*)result;
         value5 = value3 + -1;
-        if (value4 != 0) {
-            if ((unsigned __int64)value5 < (unsigned __int64)value3) {
-                ptr2 = value4 + (value5 << 1);
-                goto done2;
-            }
+        if (value4 != 0 && (unsigned __int64)value5 < (unsigned __int64)value3) {
+            ptr2 = value4 + (value5 << 1);
+        } else {
+            ptr2 = 0;
         }
-        ptr2 = 0;
-        done2:
         value6 = *(unsigned short*)ptr2;
         if (value6 == 10) goto done3;
         if (value6 == 13) goto done3;
@@ -11814,20 +11811,15 @@ void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<Scaleform::P
     if (newSize > oldSize)
     {
         uint8_t* dest = *(uint8_t**)this + oldSize * 0x18;
-        unsigned __int64 count = newSize - oldSize;
-        if (count != 0)
+        for (unsigned __int64 count = newSize - oldSize; count != 0; --count)
         {
-            do
+            if (dest != nullptr)
             {
-                if (dest != nullptr)
-                {
-                    *(unsigned __int64*)dest = 0;
-                    *(unsigned __int64*)(dest + 8) = 0;
-                    *(unsigned __int64*)(dest + 0x10) = 0;
-                }
-                dest += 0x18;
-                --count;
-            } while (count != 0);
+                *(unsigned __int64*)dest = 0;
+                *(unsigned __int64*)(dest + 8) = 0;
+                *(unsigned __int64*)(dest + 0x10) = 0;
+            }
+            dest += 0x18;
         }
     }
 }

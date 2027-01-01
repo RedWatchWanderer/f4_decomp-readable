@@ -371,14 +371,9 @@ void ObstacleTaskNavMeshOperation_PrintDebugText(void*, int, IDebugText*);
 void ObstacleTaskData::PrintDebugText(int aLoc, IDebugText* apText)
 {
     apText->PrintLine(aLoc, 1, "Navmesh %08x:", pInfo->NavMeshID);
-    unsigned int i = 0;
-    if (i < Operations_iSize)
+    for (unsigned int i = 0; i < Operations_iSize; ++i)
     {
-        do
-        {
-            ObstacleTaskNavMeshOperation_PrintDebugText((uint8_t*)Operations_pBuffer + (((unsigned __int64)i * 3) * 8), aLoc, apText);
-            i++;
-        } while (i < Operations_iSize);
+        ObstacleTaskNavMeshOperation_PrintDebugText((uint8_t*)Operations_pBuffer + (((unsigned __int64)i * 3) * 8), aLoc, apText);
     }
 }
 }   // namespace ns_ObstacleTaskData_PrintDebugText

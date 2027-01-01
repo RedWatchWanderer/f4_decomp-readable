@@ -6698,6 +6698,7 @@ struct Codec3Axis6
     unsigned char reserved[3];   // 0x00
     unsigned char m_hiData;       // 0x03
     unsigned short m_loData;       // 0x04
+    int getData() const { return (m_hiData << 16) | m_loData; }
 };
 
 struct NodeSlot
@@ -6744,7 +6745,7 @@ struct hknpExternMeshShapeGeometry
     virtual void v03();
     virtual void v04();
     virtual void v05();
-    virtual unsigned int v06(unsigned int key);
+    virtual unsigned int getTriangleShapeTag(unsigned int key);
 };
 
 // Object at query+0x00.
@@ -6779,7 +6780,7 @@ struct hknpShapeTagCodec
     virtual void v02();
     virtual void v03();
     virtual void v04();
-    virtual void v05(unsigned short triangle, int count, void* first, void* second,
+    virtual void decode(unsigned short triangle, int count, void* first, void* second,
                      hknpExternMeshShape* state, int key, void* unused, const hknpQueryFilterData* aabb);
 };
 
@@ -6864,7 +6865,7 @@ void hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper::hkcdTreeQueries_AabbOverla
 {
     hknpExternMeshShapeInternals_AabbOverlaps* s = m_query;
     const Codec3Axis6* node = leaf.m_node;
-    unsigned int key = ((unsigned int)node->m_hiData << 16) | (unsigned int)node->m_loData;
+    unsigned int key = node->getData();
     int base = s->m_targetShapeInfo->m_shapeKeyPath_m_size;
 unsigned int sum = (unsigned int)s->m_targetShape->m_numShapeKeyBits + (unsigned int)base;
     unsigned __int64 shift = 0x20ull - sum;
@@ -6875,8 +6876,8 @@ unsigned int sum = (unsigned int)s->m_targetShape->m_numShapeKeyBits + (unsigned
     {
         void* zero = nullptr;
         hknpQueryFilterData aabb = *s->m_targetShapeFilterData;
-        unsigned int triangle = s->m_targetShape->m_geometry->v06(key);
-        s->m_shapeTagCodec->v05((unsigned short)triangle, 5, s->m_targetShapeInfo->m_body,
+        unsigned int triangle = s->m_targetShape->m_geometry->getTriangleShapeTag(key);
+        s->m_shapeTagCodec->decode((unsigned short)triangle, 5, s->m_targetShapeInfo->m_body,
                              s->m_targetShapeInfo->m_rootShape, s->m_targetShape, (int)leafKey, zero, &aabb);
 
         hknpAabbQuery* holder = s->m_query;
@@ -7337,6 +7338,7 @@ struct Codec3Axis6
     unsigned char reserved[3];   // 0x00
     unsigned char m_hiData;       // 0x03
     unsigned short m_loData;       // 0x04
+    int getData() const { return (m_hiData << 16) | m_loData; }
 };
 
 struct NodeSlot
@@ -7390,7 +7392,7 @@ struct hknpExternMeshShapeGeometry
     virtual void v03();
     virtual void v04();
     virtual void v05();
-    virtual unsigned int v06(unsigned int key);
+    virtual unsigned int getTriangleShapeTag(unsigned int key);
 };
 
 // Object at query+0x00.
@@ -7425,7 +7427,7 @@ struct hknpShapeTagCodec
     virtual void v02();
     virtual void v03();
     virtual void v04();
-    virtual void v05(unsigned short triangle, int count, void* first, void* second,
+    virtual void decode(unsigned short triangle, int count, void* first, void* second,
                      hknpExternMeshShape* state, int key, void* unused, const hknpQueryFilterData* aabb);
 };
 
@@ -7509,7 +7511,7 @@ void hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper::hkcdTreeQueries_AabbOverlap
 {
     hknpExternMeshShapeInternals_AabbOverlaps* s = m_query;
     const Codec3Axis6* node = leaf.m_node;
-    unsigned int key = ((unsigned int)node->m_hiData << 16) | (unsigned int)node->m_loData;
+    unsigned int key = node->getData();
     int base = s->m_targetShapeInfo->m_shapeKeyPath_m_size;
 unsigned int sum = (unsigned int)s->m_targetShape->m_numShapeKeyBits + (unsigned int)base;
     unsigned __int64 shift = 0x20ull - sum;
@@ -7520,8 +7522,8 @@ unsigned int sum = (unsigned int)s->m_targetShape->m_numShapeKeyBits + (unsigned
     {
         void* zero = nullptr;
         hknpQueryFilterData aabb = *s->m_targetShapeFilterData;
-        unsigned int triangle = s->m_targetShape->m_geometry->v06(key);
-        s->m_shapeTagCodec->v05((unsigned short)triangle, 5, s->m_targetShapeInfo->m_body,
+        unsigned int triangle = s->m_targetShape->m_geometry->getTriangleShapeTag(key);
+        s->m_shapeTagCodec->decode((unsigned short)triangle, 5, s->m_targetShapeInfo->m_body,
                              s->m_targetShapeInfo->m_rootShape, s->m_targetShape, (int)leafKey, zero, &aabb);
 
         hknpAabbQuery* holder = s->m_query;
@@ -12757,7 +12759,7 @@ namespace hkcdCompressedAabbCodecs
 	{
 		__forceinline bool isLeaf() const { return (m_hiData & 0x80) == 0; }
 
-		__forceinline hkUint32 getLeafData() const { return (hkUint32(m_hiData) << 16) | m_loData; }
+		__forceinline hkUint32 getLeafData() const { return getData(); }
 
 		__forceinline int getChildOffset() const { return ((m_hiData & 0x7f) << 16) | m_loData; }
 
@@ -12783,6 +12785,7 @@ namespace hkcdCompressedAabbCodecs
 		hkUint8 m_xyz[3];
 		hkUint8 m_hiData;
 		hkUint16 m_loData;
+		int getData() const { return (m_hiData << 16) | m_loData; }
 	};
 }
 
@@ -17635,7 +17638,7 @@ struct hkMemoryAllocator
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void bufFree(void*, int);
 };
 
 struct hkBaseObject
@@ -17660,7 +17663,7 @@ struct hkArray
         m_size = 0;
         if (m_capacityAndFlags >= 0)
         {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->vf4(m_data, (m_capacityAndFlags & 0x3fffffff) * Stride);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * Stride);
         }
         m_data = 0;
         m_capacityAndFlags = 0x80000000;
@@ -24395,12 +24398,12 @@ extern "C" void hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_sw
     a->m_data = d;
 
     uint32_t src_f08 = a->m_size;
-    uint32_t s = dest->m_size;
+    int s = dest->m_size;
     dest->m_size = src_f08;
     a->m_size = s;
 
     uint32_t src_f0c = a->m_capacityAndFlags;
-    uint32_t c = dest->m_capacityAndFlags;
+    int c = dest->m_capacityAndFlags;
     dest->m_capacityAndFlags = src_f0c;
     a->m_capacityAndFlags = c;
 }
@@ -24423,12 +24426,12 @@ extern "C" void hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap(hkArray_
     a->m_data = d;
 
     uint32_t src_f08 = a->m_size;
-    uint32_t s = dest->m_size;
+    int s = dest->m_size;
     dest->m_size = src_f08;
     a->m_size = s;
 
     uint32_t src_f0c = a->m_capacityAndFlags;
-    uint32_t c = dest->m_capacityAndFlags;
+    int c = dest->m_capacityAndFlags;
     dest->m_capacityAndFlags = src_f0c;
     a->m_capacityAndFlags = c;
 }

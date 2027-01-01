@@ -122,6 +122,12 @@ public:
     virtual uint64_t DoRead(Object* object, uint32_t count);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(Object* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream
@@ -147,8 +153,7 @@ public:
 void Object::NiTextKey_LoadBinary(NiStream& stream)
 {
     NiBinaryStream* reader = stream.m_pkIstr;
-    uint64_t result = reader->DoRead(this, 4);
-    reader->m_uiAbsoluteCurrentPos += result;
+    reader->Read(this, 4);
     stream.LoadFixedString(string008);
 }
 }   // namespace ns_NiTextKey_LoadBinary
@@ -172,6 +177,12 @@ struct NiBinaryStream
     virtual uint64_t DoWrite(NiTextKey* result, int count);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(NiTextKey* apBuffer, int auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -185,8 +196,7 @@ void NiStream_SaveFixedString(NiStream* source, uint8_t* data);
 void NiTextKey_SaveBinary(NiTextKey* result, NiStream& stream)
 {
     NiBinaryStream* accumulator = stream.m_pkOstr;
-    uint64_t added = accumulator->DoWrite(result, 4);
-    accumulator->m_uiAbsoluteCurrentPos += added;
+    accumulator->Write(result, 4);
     NiStream_SaveFixedString(&stream, result->m_kText);
 }
 }   // namespace ns_NiTextKey_SaveBinary

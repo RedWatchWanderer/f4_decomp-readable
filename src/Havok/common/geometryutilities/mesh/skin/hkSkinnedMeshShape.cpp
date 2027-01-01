@@ -326,7 +326,7 @@ struct Part
     uint8_t unk1d;
     uint8_t unk1e;
     uint8_t unk1f;
-    uint8_t unk20[16];
+    uint8_t m_boundingSphere[16];
 };
 
 struct hkStorageSkinnedMeshShape
@@ -344,8 +344,8 @@ void hkStorageSkinnedMeshShape_getPart(const hkStorageSkinnedMeshShape* containe
     partOut->m_numIndices = entry->m_numIndices;
     partOut->m_boneSetId = entry->m_boneSetId;
     partOut->m_meshSectionIndex = entry->m_meshSectionIndex;
-    __m128 vec = _mm_load_ps((const float*)&entry->unk20[0]);
-    _mm_store_ps((float*)&partOut->unk20[0], vec);
+    __m128 vec = _mm_load_ps((const float*)&entry->m_boundingSphere[0]);
+    _mm_store_ps((float*)&partOut->m_boundingSphere[0], vec);
 }
 }   // namespace ns_hkStorageSkinnedMeshShape_getPart
 
@@ -519,7 +519,7 @@ struct Part
 {
     __m128 unk00;
     __m128 unk10;
-    __m128 unk20;
+    __m128 m_boundingSphere;
 };
 
 struct hkArray_hkSkinnedMeshShape_Part
@@ -550,7 +550,7 @@ void hkStorageSkinnedMeshShape_addPart(hkStorageSkinnedMeshShape* owner, const P
     {
         slot->unk00 = p->unk00;
         slot->unk10 = p->unk10;
-        slot->unk20 = p->unk20;
+        slot->m_boundingSphere = p->m_boundingSphere;
     }
 
     array->m_size++;
@@ -754,26 +754,28 @@ template <>
 void hkAlgorithm::quickSortRecursive<hkSkinnedMeshShape::Part, CmpFn_t>(hkSkinnedMeshShape::Part* pArr, int d, int h, CmpFn_t cmpLess) {
     int i, j;
     __declspec(align(16)) hkSkinnedMeshShape::Part str;
-begin:
-    i = h;
-    j = d;
-    str = pArr[(d + h) >> 1];
-    do {
-        while (cmpLess(pArr[j], str)) { j++; }
-        while (cmpLess(str, pArr[i])) { i--; }
-        if (i >= j) {
-            if (i != j) {
-                hkSkinnedMeshShape::Part* pi = pArr + i;
-                hkSkinnedMeshShape::Part* pj = pArr + j;
-                __declspec(align(16)) hkSkinnedMeshShape::Part zal;
-                zal = *pi; *pi = *pj; *pj = zal;
+    for (;;) {
+        i = h;
+        j = d;
+        str = pArr[(d + h) >> 1];
+        do {
+            while (cmpLess(pArr[j], str)) { j++; }
+            while (cmpLess(str, pArr[i])) { i--; }
+            if (i >= j) {
+                if (i != j) {
+                    hkSkinnedMeshShape::Part* pi = pArr + i;
+                    hkSkinnedMeshShape::Part* pj = pArr + j;
+                    __declspec(align(16)) hkSkinnedMeshShape::Part zal;
+                    zal = *pi; *pi = *pj; *pj = zal;
+                }
+                i--;
+                j++;
             }
-            i--;
-            j++;
-        }
-    } while (j <= i);
-    if (d < i) { quickSortRecursive(pArr, d, i, cmpLess); }
-    if (j < h) { d = j; goto begin; }
+        } while (j <= i);
+        if (d < i) { quickSortRecursive(pArr, d, i, cmpLess); }
+        if (j >= h) break;
+        d = j;
+    }
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkSkinnedMeshShape
 

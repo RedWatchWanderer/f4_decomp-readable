@@ -304,7 +304,7 @@ const CombatBehaviorTree* CombatBehaviorTreeManager::FindRoot(const BSFixedStrin
 struct UnkStruct {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pRoot;
 };
 
 extern "C" UnkStruct* CombatBehaviorTreeManager_FindRoot();
@@ -315,7 +315,7 @@ extern "C" uint64_t CombatBehaviorTreeManager_FindRootNode()
 
     if (ptree != nullptr)
     {
-        return ptree->unk10;
+        return ptree->pRoot;
     }
 
     return 0;

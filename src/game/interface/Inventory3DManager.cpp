@@ -2448,12 +2448,8 @@ struct Inventory3DManager {
 
 extern "C" void Inventory3DManager_UpdateItemTransition(Inventory3DManager* self)
 {
-    uint32_t uiindex = 0;
-    if (self->LoadedModelsA_iSize > 0) {
-        do {
-            LoadedInventoryModel_Update(reinterpret_cast<uint8_t*>(self->LoadedModelsA_pBuffer) + (static_cast<uint64_t>(uiindex) * 0xA0));
-            ++uiindex;
-        } while (uiindex < self->LoadedModelsA_iSize);
+    for (uint32_t uiindex = 0; uiindex < self->LoadedModelsA_iSize; ++uiindex) {
+        LoadedInventoryModel_Update(reinterpret_cast<uint8_t*>(self->LoadedModelsA_pBuffer) + (static_cast<uint64_t>(uiindex) * 0xA0));
     }
 }
 }   // namespace ns_Inventory3DManager_UpdateItemTransition
@@ -4931,16 +4927,21 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84(BGSObjectInstanc
 parse_loop:
     {
         uint8_t tag = cursor[3];
-        if (tag == 0)
-            goto parse_zero;
-        if (tag == 0xff)
-            goto empty;
-        uint32_t word = *(uint32_t*)cursor;
-        ++passes;
-        cursor += 4;
-        sum += word & 0xffffff;
-        if (passes < 1)
-            goto parse_loop;
+        if (tag == 0) {
+            uint32_t packed = *(uint32_t*)cursor;
+            uint32_t shifted = packed >> 3;
+            items = (uint8_t*)((uintptr_t)sum + (uintptr_t)base);
+            count = shifted & 0x1fffff;
+            goto loop_check;
+        }
+        if (tag != 0xff) {
+            uint32_t word = *(uint32_t*)cursor;
+            ++passes;
+            cursor += 4;
+            sum += word & 0xffffff;
+            if (passes < 1)
+                goto parse_loop;
+        }
     }
 
 empty:
@@ -4955,32 +4956,21 @@ loop_check:
             uint32_t value = *(uint32_t*)entry;
             void* resolved = BGSObjectInstanceExtra_GetModFromID(value);
             if (!resolved)
-                goto next_item;
+                continue;
             void** node = (void**)*arFunctor;
             if (cur[2] != 0)
-                goto next_item;
+                continue;
             if (*(uint8_t*)node[0] != 0) {
                 uint32_t flags = *(uint32_t*)((uint8_t*)resolved + 0x10);
                 bool check = (flags >> 7) & 1;
                 if (check)
-                    goto next_item;
+                    continue;
             }
             if (!Inventory3DManager_lambda_69226b11_operator_call(node[1], resolved, cur[0]))
                 return;
-        next_item:
-            ;
         }
     }
     return;
-
-parse_zero:
-    {
-        uint32_t packed = *(uint32_t*)cursor;
-        uint32_t shifted = packed >> 3;
-        items = (uint8_t*)((uintptr_t)sum + (uintptr_t)base);
-        count = shifted & 0x1fffff;
-        goto loop_check;
-    }
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84
 
@@ -5095,16 +5085,12 @@ void BSTScatterTableBase_KillTable_Inventory3DManager(EntryTable* table, void (*
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -6069,7 +6055,7 @@ struct BSQueuedResourceCollection
     uint64_t unk98;
     uint64_t unkA0;
     TextureEntryDatabase unkA8; // 0xA8
-    uint32_t unkB0;            // 0xB0
+    uint32_t BusyList;            // 0xB0
 };
 
 void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSQueuedResourceCollection* object);
@@ -6083,7 +6069,7 @@ void* BSQueuedResourceCollection_ctor_BSTextureDB(BSQueuedResourceCollection* ob
     object->unk60 = BSQueuedResourceCollection_vftable_BSTextureDB_1_IEntryDB;
     object->unk88 = 0x80000000;
     BSTArrayBase_ctor(&object->unkA8);
-    object->unkB0 = 0xffffffff;
+    object->BusyList = 0xffffffff;
 
     return object;
 }
@@ -6718,16 +6704,12 @@ void BSTScatterTableBase_dtor_Inventory3DManager(BSTScatterTableBase* container)
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_Inventory3DManager(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_Inventory3DManager(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)

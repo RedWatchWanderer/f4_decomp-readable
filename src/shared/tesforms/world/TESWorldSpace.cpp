@@ -712,6 +712,16 @@ void TESWorldSpace::PrefetchCellData(int aiX, int aiY, uint32_t aPriority)
 #pragma push_macro("LocalOFFSET_DATA")
 #pragma push_macro("LocalTESWorldSpace")
 namespace ns_TESWorldSpace_GetIndexForCellCoord {
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
+inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
 // addr: 0x140492270
 // src: reasoned from PC_PDB_2019 0x140492270
 
@@ -740,24 +750,18 @@ protected:
     LocalOFFSET_DATA* GetOffsetData(TESFile* apFile);
 };
 
-// Rounds toward negative infinity.
-inline float FloorF(float afValue)
-{
-    float fTrunc = (float)(int)afValue;
-    return afValue - fTrunc >= 0.0f ? fTrunc : fTrunc - 1.0f;
-}
 
 // Returns the linear index of cell (aiX, aiY) within the file's offset grid, or -1.
 int TESWorldSpace::GetIndexForCellCoord(TESFile* apFile, int aiX, int aiY)
 {
-    LocalOFFSET_DATA* pdata = GetOffsetData(apFile);
+    TESWorldSpace::OFFSET_DATA* pdata = GetOffsetData(apFile);
     if (!pdata)
         return -1;
 
-    int iminX = (int)FloorF(pdata->fMinX) >> 12;
-    int iminY = (int)FloorF(pdata->fMinY) >> 12;
-    int imaxX = (int)FloorF(pdata->fMaxX) >> 12;
-    int imaxY = (int)FloorF(pdata->fMaxY) >> 12;
+    int iminX = WorldToCellCoord(pdata->fMinX);
+    int iminY = WorldToCellCoord(pdata->fMinY);
+    int imaxX = WorldToCellCoord(pdata->fMaxX);
+    int imaxY = WorldToCellCoord(pdata->fMaxY);
     if (aiX <= imaxX && aiX >= iminX && aiY <= imaxY && aiY >= iminY)
         return (imaxX - iminX + 1) * (aiY - iminY) - iminX + aiX;
     return -1;
@@ -1565,7 +1569,7 @@ extern void *BGSLocation_GetEncounterZone(void *source, bool create);
 // src: reasoned — uses cached data or requests a creatable fallback from the
 // object.
 void *ResolveCachedOrCreatedData(layout::TESWorldSpace* object) {
-  void *pzone =
+  BGSEncounterZone *pzone =
       object->pEncounterZone;
   if (!pzone) {
     void *ploc = TESWorldSpace_GetLocation(object);
@@ -1967,18 +1971,23 @@ void TESWorldSpace::SetMusicType(BGSMusicType* apType) { pMusicType = apType; }
 }   // namespace ns_TESWorldSpace_SetMusicType
 
 // @f4 0x140493d80  shared/tesforms/world/TESWorldSpace.cpp:2993
-
-inline float Floor(float value)
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
 {
-    float result = static_cast<float>(static_cast<int>(value));
-    return value - result >= 0.0f ? result : result - 1.0f;
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
 }
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
+inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
+
 
 // Packs the 4096-unit cell coordinates of a point into one key: x in the high half, y in the low half.
 uint32_t TESWorldSpace_GetKeyForWorldCoord(const NiPoint3& aCoord)
 {
-    int icellx = static_cast<int>(Floor(aCoord.x)) >> 12;
-    int icelly = static_cast<int>(Floor(aCoord.y)) >> 12;
+    int icellx = WorldToCellCoord(aCoord.x);
+    int icelly = WorldToCellCoord(aCoord.y);
     return (icellx << 16) | static_cast<uint16_t>(icelly);
 }
 
@@ -2311,7 +2320,7 @@ void TESWorldSpace::ReleaseCell(TESObjectCELL* cell) {
         int x;
         int icelly;
         cell->GetDataXandY(x, icelly);
-        const uint32_t key = (static_cast<uint32_t>(static_cast<int16_t>(x)) << 16) | static_cast<uint16_t>(icelly);
+        const int key = (static_cast<uint32_t>(static_cast<int16_t>(x)) << 16) | static_cast<uint16_t>(icelly);
         CellMapLock.Lock();
         uint32_t hash;
         BSCRC32::GenerateCRC(hash, key, 0);
@@ -4184,7 +4193,7 @@ struct LOADED_CELL_DATA {
 bool TESWorldSpace::GetFlightMaxHeightAtPoint(const NiPoint3& aPoint, float afRadius, float& afOutMaxHeight) const
 {
     bool bResult = true;
-    int uiradius = ((unsigned int)afRadius + 127) & ~127;
+    unsigned int uiradius = ((unsigned int)afRadius + 127) & ~127;
     int iX = (int)aPoint.x;
     int istartX = iX - uiradius;
     int iendX = iX + uiradius;
@@ -4533,13 +4542,11 @@ public:
 	virtual bool IsKeysEqual(T_Key k0, T_Key k1) const { return k0 == k1; }
 
 	bool GetAt(T_Key key, T_Data& data) {
-		Item* item = m_ppkHashTable[KeyToHashIndex(key)];
-		while (item) {
+		for (Item* item = m_ppkHashTable[KeyToHashIndex(key)]; item; item = item->m_pkNext) {
 			if (IsKeysEqual(key, item->m_key)) {
 				data = item->m_val;
 				return true;
 			}
-			item = item->m_pkNext;
 		}
 		return false;
 	}
@@ -6247,16 +6254,12 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_lambda_93906626(SlotListener* aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    TESWorldSpace_lambda_93906626_operator_call(aFunctor, pentry->Key, pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize);
+        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                TESWorldSpace_lambda_93906626_operator_call(aFunctor, pentry->Key, pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = pTable;
@@ -7332,8 +7335,7 @@ void BSTScatterTableBase_dtor_int_TESObjectCELL(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_int_TESObjectCELL(entry, &entry->owner);
                 entry->data = 0;
@@ -7385,8 +7387,7 @@ void BSTScatterTableBase_dtor_BSSimpleList_TESObjectREFR(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSSimpleList_TESObjectREFR(entry, &entry->owner);
                 entry->data = 0;
@@ -7438,8 +7439,7 @@ void BSTScatterTableBase_dtor_BSTArray_NiPointer(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTArray_NiPointer(entry, &entry->owner);
                 entry->data = 0;
@@ -7491,8 +7491,7 @@ void BSTScatterTableBase_dtor_uint_BGSLocation(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_BGSLocation(entry, &entry->owner);
                 entry->data = 0;

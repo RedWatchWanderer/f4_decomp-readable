@@ -167,14 +167,14 @@ inline uint64_t Outstanding(uint32_t pauses, uint32_t resumes)
 bool BSTaskThread::Pause()
 {
     BSSafeSleep sleeper; // Q14: declared before the first read
-    long long val = PauseResumeRequest.value;
+    unsigned __int64 val = PauseResumeRequest.value;
     uint32_t paused = (uint32_t)val + 1;
-    uint32_t resumes = (uint32_t)((uint64_t)val >> 32);
-    long long witness = PauseResumeRequest.CompareSwap((val & 0xffffffff00000000ULL) | paused, val);
+    uint32_t resumes = (uint32_t)(val >> 32);
+    unsigned __int64 witness = PauseResumeRequest.CompareSwap((val & 0xffffffff00000000ULL) | paused, val);
     while (witness != val) {
         val = witness;
         paused = (uint32_t)val + 1;
-        resumes = (uint32_t)((uint64_t)val >> 32);
+        resumes = (uint32_t)(val >> 32);
         sleeper.Wait();
         witness = PauseResumeRequest.CompareSwap((val & 0xffffffff00000000ULL) | paused, val);
     }
@@ -4864,7 +4864,7 @@ struct Queue
 
 void* Queue::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Next()
 {
-    long i = uiQueueStart;
+    unsigned int i = uiQueueStart;
     while (i != uiQueueEnd)
     {
         if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i)
@@ -4872,7 +4872,7 @@ void* Queue::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Next()
             void* pelement = QueueA[i & 0x1ff];
             QueueA[i & 0x1ff] = 0;
             _mm_mfence();
-            long j = uiQueueFetched;
+            unsigned int j = uiQueueFetched;
             while (QueueA[uiQueueFetched & 0x1ff] == 0)
             {
                 if (uiQueueFetched == uiQueueStart)

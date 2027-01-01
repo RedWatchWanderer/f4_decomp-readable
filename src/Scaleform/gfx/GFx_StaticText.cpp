@@ -1258,25 +1258,21 @@ struct Elem {
 extern "C" void Scaleform_GFx_StaticTextRecordList_Clear(StaticTextRecordList* self)
 {
     uint64_t count = self->Records_Data_Size;
-    uint64_t i = 0;
-    if (count != 0) {
-        do {
-            Elem* elem = reinterpret_cast<Elem*>(self->Records_Data_Data[i]);
-            if (elem != nullptr) {
-                if (elem->unk18 == 0) {
-                    void* p = elem->unk20;
-                    if (p != nullptr) {
-                        Scaleform_GFx_Resource_Release(p);
-                    }
+    for (uint64_t i = 0; i < count; ++i) {
+        Elem* elem = reinterpret_cast<Elem*>(self->Records_Data_Data[i]);
+        if (elem != nullptr) {
+            if (elem->unk18 == 0) {
+                void* p = elem->unk20;
+                if (p != nullptr) {
+                    Scaleform_GFx_Resource_Release(p);
                 }
-                void* mgr = Scaleform_Memory_pGlobalHeap;
-                void** vtbl = *reinterpret_cast<void***>(mgr);
-                reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, *reinterpret_cast<void**>(elem));
-                void* mgr2 = Scaleform_Memory_pGlobalHeap;
-                reinterpret_cast<Scaleform::MemoryHeap*>(mgr2)->Free(elem);
             }
-            ++i;
-        } while (i < count);
+            void* mgr = Scaleform_Memory_pGlobalHeap;
+            void** vtbl = *reinterpret_cast<void***>(mgr);
+            reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, *reinterpret_cast<void**>(elem));
+            void* mgr2 = Scaleform_Memory_pGlobalHeap;
+            reinterpret_cast<Scaleform::MemoryHeap*>(mgr2)->Free(elem);
+        }
     }
     if (self->Records_Data_Size > 0 && (self->Records_Data_Policy & ~1ULL) > 0) {
         void* p = self->Records_Data_Data;
@@ -1510,15 +1506,15 @@ uint8_t* StaticTextCharacter::CreateTextHighlighter()
 }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_CreateTextHighlighter
 
-// @f4 0x1422ff490  Scaleform/gfx/GFx_StaticText.cpp:232
+// @y 0x1422ff490  Scaleform/gfx/GFx_StaticText.cpp:232
 namespace ns_Scaleform_GFx_StaticTextDef_DefPointTestLocal {
 struct Arg1;
 struct StaticTextDef;
 
 struct Arg1
 {
-	float f0;
-	float f4;
+	float x;
+	float y;
 };
 
 struct StaticTextDef
@@ -1532,13 +1528,13 @@ struct StaticTextDef
 
 unsigned char Scaleform_GFx_StaticTextDef_DefPointTestLocal(StaticTextDef* apThis, Arg1* pt)
 {
-	float v0 = pt->f0;
+	float v0 = pt->x;
 	if (apThis->TextRect_x2 >= v0)
 	{
 	if (v0 >= apThis->TextRect_x1)
 	{
 	float f2c2 = apThis->TextRect_y2;
-	float v2 = pt->f4;
+	float v2 = pt->y;
 	if (f2c2 >= v2)
 	{
 	if (v2 >= apThis->TextRect_y1)

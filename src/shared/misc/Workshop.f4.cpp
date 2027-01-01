@@ -3257,7 +3257,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Slot08B();
-    virtual NiObjectNET* Slot08C() const;
+    virtual NiObjectNET* Get3D() const;
 };
 
 extern BSFixedString BSConnectPoint_Parents_TagS;        // name of the extra data that holds the parent links
@@ -3276,7 +3276,7 @@ namespace
 
         if (apRefr)
         {
-            NiObjectNET* pObject = apRefr->Slot08C();
+            NiObjectNET* pObject = apRefr->Get3D();
             if (pObject)
             {
                 NiExtraData* pExtra = pObject->GetExtraData(BSConnectPoint_Parents_TagS);

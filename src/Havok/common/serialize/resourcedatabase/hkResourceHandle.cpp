@@ -437,12 +437,12 @@ uint64_t * hkMemoryResourceContainer_ctor_char(uint64_t *self)
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name;
 };
 
 uint64_t hkMemoryResourceContainer_getName(UnkObject* obj)
 {
-    return obj->unk10 & ~(uint64_t)1;
+    return obj->m_name & ~(uint64_t)1;
 }
 
 // @f4 0x141ef88c0  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:326

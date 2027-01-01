@@ -3137,11 +3137,11 @@ BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator* BSTArray_BGSMod_Attac
 // @f4 0x14004db00  bsmain/bsdatabuffer.h:97
 namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor {
 extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void*);
-struct S { uint64_t f00; uint32_t f08; };
+struct S { char* pBuffer; uint32_t uiSize; };
 S* BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor(S* self)
 {
-    self->f00 = 0;
-    self->f08 = 0;
+    self->pBuffer = 0;
+    self->uiSize = 0;
     BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self);
     return self;
 }

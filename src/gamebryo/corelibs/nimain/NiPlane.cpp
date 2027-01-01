@@ -63,8 +63,14 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
@@ -88,7 +94,7 @@ void NiPlane::NiPlane_LoadBinary(NiStream& stream)
 {
     NiPoint3_LoadBinary(this, &stream);
     NiBinaryStream* s = stream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&m_fConstant, 4);
+    s->Read(&m_fConstant, 4);
 }
 }   // namespace ns_NiPlane_LoadBinary
 
@@ -102,8 +108,14 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
@@ -127,6 +139,6 @@ void NiPlane::NiPlane_SaveBinary(NiStream& stream)
 {
     NiPoint3_SaveBinary(this, &stream);
     NiBinaryStream* s = stream.m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&m_fConstant, 4);
+    s->Write(&m_fConstant, 4);
 }
 }   // namespace ns_NiPlane_SaveBinary

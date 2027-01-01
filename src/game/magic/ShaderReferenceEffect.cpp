@@ -1677,7 +1677,7 @@ struct PlayerCharacter {
     virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround();
     virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData();
     virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach();
-    virtual GlobalState* unk458(int mode);
+    virtual GlobalState* Get3D(int mode);
 };
 
 extern PlayerCharacter* pPlayer;
@@ -1762,9 +1762,9 @@ void ShaderReferenceEffect::StartParticleShaders()
 
     if (target == reinterpret_cast<TESObjectREFR*>(pPlayer))
     {
-        if (pPlayer->unk458(0))
+        if (pPlayer->Get3D(0))
         {
-            GlobalState* state = pPlayer->unk458(0);
+            GlobalState* state = pPlayer->Get3D(0);
             if ((static_cast<uint8_t>(~state->unk108) & 1) != 0)
                 uiFlags |= 1;
             else

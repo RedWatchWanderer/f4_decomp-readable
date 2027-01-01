@@ -2408,7 +2408,7 @@ struct Flags {
 
 struct NiRefObject {
     virtual void V0();
-    virtual void ReleaseThis();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -2424,7 +2424,7 @@ struct SmartPtr2 {
     ~SmartPtr2() {
         NiRefObject* p = m_pObject;
         if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0) {
-            p->ReleaseThis();
+            p->DeleteThis();
         }
     }
 };
@@ -2435,7 +2435,7 @@ struct RawSmartPtr2 {
     ~RawSmartPtr2() {
         NiRefObject* p = ptr;
         if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0) {
-            p->ReleaseThis();
+            p->DeleteThis();
         }
     }
 };

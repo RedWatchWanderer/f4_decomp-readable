@@ -196,9 +196,9 @@ int BSPlatform_BSCreationClubManager_PurchaseCreation(__int64 self, __int64 arCr
         __int64 acct = *(__int64*)(self + 8);
         if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
-            __int64 uirequestId = BSPlatform_BSCreationClubManager_PurchaseCreationAsync(self, arCreation,
+            unsigned __int64 uirequestId = BSPlatform_BSCreationClubManager_PurchaseCreationAsync(self, arCreation,
                 [&eresult](BSPlatform::BNetResult aeResult, unsigned __int64) { eresult = aeResult; });
-            if (uirequestId != -1)
+            if (uirequestId != 0xFFFFFFFFFFFFFFFF)
             {
                 BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
                 return eresult;
@@ -992,15 +992,17 @@ BNetResult BSCreationClubManager::RefreshSteamEntitlements()
 
 // @f4 0x1425c4e10  bsplatform/BSCreationClubManager.cpp:559
 namespace ns_BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync {
-// src: reasoned name for the platform utility's ticket query
+// src: PC_PDB_2019
 class BSSystemUtility
 {
 public:
     static BSSystemUtility& QInstance();
 
     virtual ~BSSystemUtility();
-    virtual void GetAuthenticationInfo(uint8_t** ticket, uint64_t* ticketSize) = 0;
+    virtual void GetAuthenticationInfo(char*& arTicket, unsigned __int64& arTicketSize);
 };
+
+inline bool BSstrempty(const char* apString) { return !apString || !*apString; }
 
 namespace BSPlatform
 {
@@ -1013,10 +1015,9 @@ namespace BSPlatform
     public:
         virtual ~BSBethesdaPlatform();
 
-        // src: reasoned names for the leading platform state fields
-        bool initialized;
-        bool shuttingDown;
-        bool steamEntitlementsEnabled;
+        unsigned char cSingleton;   // the singleton base
+        bool bEnablePlatform;
+        bool bInitialized;
     };
 
     // src: PC_PDB_2019 0x1425b28d0
@@ -1033,35 +1034,29 @@ namespace BSPlatform
         typedef std::function<void(BNetResult, uint64_t)> EntitlementsCallback;
 
         uint64_t RefreshSteamEntitlementsAsync(EntitlementsCallback aCallback);
+        uint64_t RefreshSteamEntitlementsAsync(unsigned char* apAppTicket, uint64_t aiAppTicketSize, EntitlementsCallback aCallback);
 
     private:
+        bool IsPlatformInitialized() const { return pParent && pParent->bInitialized; }
+        bool IsLoggedIn() const { return IsPlatformInitialized() && pAccountManager && pAccountManager->IsLoggedIn(true); }
+
         BSBethesdaPlatform* pParent;
         BSBNetAccountManager* pAccountManager;
     };
 
-    uint64_t BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync_uchar(BSCreationClubManager* manager, uint8_t* pappTicket,
-                           uint64_t uiappTicketSize, BSCreationClubManager::EntitlementsCallback* aCallback);
-
     // src: PC_PDB_2019 0x1425c4e10
-    uint64_t BSCreationClubManager::RefreshSteamEntitlementsAsync(const EntitlementsCallback aCallback)
+    uint64_t BSCreationClubManager::RefreshSteamEntitlementsAsync(EntitlementsCallback aCallback)
     {
         // src: reasoned name for the asynchronous request identifier
         uint64_t uirequestId = UINT64_MAX;
-        if (pParent && pParent->steamEntitlementsEnabled && pAccountManager &&
-            pAccountManager->IsLoggedIn(true))
+        if (IsLoggedIn())
         {
-            uint8_t* pappTicket = nullptr;
+            char* pappTicket = nullptr;
             uint64_t uiappTicketSize = 0;
-            BSSystemUtility::QInstance().GetAuthenticationInfo(&pappTicket, &uiappTicketSize);
-            if (pappTicket && *pappTicket)
+            BSSystemUtility::QInstance().GetAuthenticationInfo(pappTicket, uiappTicketSize);
+            if (!BSstrempty(pappTicket))
             {
-                // The overload takes ownership of the callback constructed in its argument storage.
-                std::aligned_storage<sizeof(EntitlementsCallback),
-                                     __alignof(EntitlementsCallback)>::type callbackStorage;
-                std::allocator<EntitlementsCallback>().construct(
-                    reinterpret_cast<EntitlementsCallback*>(&callbackStorage), aCallback);
-                uirequestId = BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync_uchar(this, pappTicket, uiappTicketSize,
-                                           reinterpret_cast<EntitlementsCallback*>(&callbackStorage));
+                uirequestId = RefreshSteamEntitlementsAsync(reinterpret_cast<unsigned char*>(pappTicket), uiappTicketSize, aCallback);
             }
         }
 
@@ -2195,13 +2190,9 @@ struct LocalArray : HeapGuard, BaseGuard {
         T* pData = static_cast<T*>(data);
         if (pData) {
             uint32_t uiSize = size;
-            if (uiSize) {
-                unsigned __int64 uiCount = uiSize;
-                do {
-                    BSPlatform_BSCreation_dtor(pData);
-                    ++pData;
-                    --uiCount;
-                } while (uiCount);
+            for (unsigned __int64 uiCount = uiSize; uiCount; --uiCount) {
+                BSPlatform_BSCreation_dtor(pData);
+                ++pData;
             }
             Deallocate();
             size = 0;
@@ -2304,9 +2295,9 @@ int BSPlatform_BSCreationClubManager_UpdateCreation(__int64 self, __int64 arCrea
         __int64 acct = *(__int64*)(self + 8);
         if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
-            __int64 uirequestId = BSPlatform_BSCreationClubManager_UpdateCreationAsync(self, arCreation,
+            unsigned __int64 uirequestId = BSPlatform_BSCreationClubManager_UpdateCreationAsync(self, arCreation,
                 [&eresult](BSPlatform::BNetResult aeResult, unsigned __int64) { eresult = aeResult; });
-            if (uirequestId != -1)
+            if (uirequestId != 0xFFFFFFFFFFFFFFFF)
             {
                 BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
                 return eresult;
@@ -2332,9 +2323,9 @@ int BSPlatform_BSCreationClubManager_DeleteCreation(__int64 self, __int64 apCont
         __int64 acct = *(__int64*)(self + 8);
         if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
-            __int64 uirequestId = BSPlatform_BSCreationClubManager_DeleteCreationAsync(self, apContentId,
+            unsigned __int64 uirequestId = BSPlatform_BSCreationClubManager_DeleteCreationAsync(self, apContentId,
                 [&eresult](BSPlatform::BNetResult aeResult, unsigned __int64) { eresult = aeResult; });
-            if (uirequestId != -1)
+            if (uirequestId != 0xFFFFFFFFFFFFFFFF)
             {
                 BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
                 return eresult;

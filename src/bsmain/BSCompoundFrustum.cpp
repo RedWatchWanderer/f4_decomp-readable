@@ -827,11 +827,9 @@ struct BSCompoundFrustum {
 extern "C" void BSCompoundFrustum_StartGroupUnion(BSCompoundFrustum* self)
 {
     int next = self->iFreeOp + 1;
-    if (next < self->kFunctionOperators_iSize) {
-        goto skip;
+    if (next >= self->kFunctionOperators_iSize) {
+        BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(&self->kFunctionOperators_pBuffer, self->kFunctionOperators_iSize + 10);
     }
-    BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(&self->kFunctionOperators_pBuffer, self->kFunctionOperators_iSize + 10);
-skip:
     uint64_t idx = static_cast<uint32_t>(self->iFreeOp);
     self->bPrethreaded = 0;
     self->kFunctionOperators_pBuffer[idx * 3] = 5;

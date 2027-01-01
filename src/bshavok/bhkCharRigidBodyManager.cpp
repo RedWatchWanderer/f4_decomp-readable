@@ -392,8 +392,7 @@ void bhkCharRigidBodyManager::UnregisterAllCharRigidBodyControllers()
     Item* items = mRigidBodyControllerIndex_pTable;
     if (items != NULL)
     {
-        uint32_t remaining = mRigidBodyControllerIndex_uiSize;
-        while (remaining--)
+        for (uint32_t remaining = mRigidBodyControllerIndex_uiSize; remaining-- != 0;)
         {
             if (items->pNext != 0)
             {

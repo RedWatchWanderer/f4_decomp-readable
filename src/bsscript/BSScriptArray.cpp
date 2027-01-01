@@ -197,41 +197,39 @@ int BSScript_Array_SaveArray(Array* obj, __int64 arStorage, __int64 aSaveLoadInt
         __int64 eighth;
     } uicurElement;
     unsigned int value3;
-    unsigned char bretVal;
+    bool bretVal;
     __int64 value4;
     __int64 third2;
     __int64 sixth2;
     __int64 fifth2;
     value3 = 0;
-    bretVal = 1;
+    bretVal = true;
     uicurElement.first = value3;
     again:
     if (value3 < (unsigned int)obj->ElementsA.iSize) {
-        if (bretVal != 0) {
-            if (BSScript_Variable_WriteVariable(((__int64)value3 << 4) + reinterpret_cast<__int64>(obj->ElementsA.pBuffer), arStorage, aSaveLoadInterface) != 0) {
-                bretVal = 1;
-                goto done;
-            }
+        if (bretVal &&
+                BSScript_Variable_WriteVariable(((__int64)value3 << 4) + reinterpret_cast<__int64>(obj->ElementsA.pBuffer), arStorage, aSaveLoadInterface) != 0) {
+            bretVal = true;
+        } else {
+            value4 = (__int64)&uicurElement;
+            third2 = (__int64)&uicurElement.third;
+            bretVal = false;
+            uicurElement.sixth = aSaveLoadInterface;
+            uicurElement.seventh = reinterpret_cast<__int64>(obj);
+            uicurElement.eighth = value4;
+            BSScript_ICachedErrorMessage_ctor(third2);
+            sixth2 = (__int64)&uicurElement.sixth;
+            fifth2 = (__int64)&uicurElement.fifth;
+            uicurElement.fourth = sixth2;
+            uicurElement.third = (__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_vftable;
+            BSFixedString_ctor(fifth2);
+            ((BSScript::IVirtualMachine *)aVM)->PostCachedErrorToLogger(*(const BSScript::ICachedErrorMessage *)((__int64)&uicurElement.third), (BSScript::ErrorLogger::Severity)2);
+            BSFixedString_dtor((__int64)&uicurElement.fifth);
+            BSScript_ICachedErrorMessage_dtor((__int64)&uicurElement.third);
         }
-        value4 = (__int64)&uicurElement;
-        third2 = (__int64)&uicurElement.third;
-        bretVal = 0;
-        uicurElement.sixth = aSaveLoadInterface;
-        uicurElement.seventh = reinterpret_cast<__int64>(obj);
-        uicurElement.eighth = value4;
-        BSScript_ICachedErrorMessage_ctor(third2);
-        sixth2 = (__int64)&uicurElement.sixth;
-        fifth2 = (__int64)&uicurElement.fifth;
-        uicurElement.fourth = sixth2;
-        uicurElement.third = (__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_vftable;
-        BSFixedString_ctor(fifth2);
-        ((BSScript::IVirtualMachine *)aVM)->PostCachedErrorToLogger(*(const BSScript::ICachedErrorMessage *)((__int64)&uicurElement.third), (BSScript::ErrorLogger::Severity)2);
-        BSFixedString_dtor((__int64)&uicurElement.fifth);
-        BSScript_ICachedErrorMessage_dtor((__int64)&uicurElement.third);
-        done:
         value3 = (unsigned int)uicurElement.first + 1;
         uicurElement.first = value3;
-        if (bretVal != 0) goto again;
+        if (bretVal) goto again;
     }
     return (unsigned int)bretVal;
 }

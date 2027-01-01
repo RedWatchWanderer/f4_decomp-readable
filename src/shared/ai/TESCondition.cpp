@@ -402,17 +402,17 @@ extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraF
     if (count >= 5) {
         return;
     }
-    uint8_t bfound = 0;
+    bool bfound = false;
     uint32_t i = 0;
     if (count != 0) {
         do {
-            if (bfound != 0) {
+            if (bfound) {
                 return;
             }
-            bfound = (self->pExtraForms[i] == value) ? 1 : 0;
+            bfound = (self->pExtraForms[i] == value) ? true : false;
             ++i;
         } while (i < count);
-        if (bfound != 0) {
+        if (bfound) {
             return;
         }
     }
@@ -555,10 +555,8 @@ struct Node {
 
 extern "C" void TESCondition_InitItem(Node** head, TESForm* apOwner)
 {
-    Node* pitem = *head;
-    while (pitem != nullptr) {
+    for (Node* pitem = *head; pitem != nullptr; pitem = pitem->pNext) {
         TESConditionItem_InitItem(pitem, apOwner);
-        pitem = pitem->pNext;
     }
 }
 }   // namespace ns_TESCondition_InitItem

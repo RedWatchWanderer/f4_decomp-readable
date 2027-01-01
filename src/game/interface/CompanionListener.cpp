@@ -114,7 +114,7 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     uint8_t *v4;
     bool v5;
     char v6;
-    uint32_t ecommandType;
+    COMMAND_TYPE ecommandType;
     uint8_t *tESForm;
     uint8_t *v9;
     uint8_t *v10;
@@ -143,7 +143,7 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
 LAB:
     BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent((uint8_t *)(self + 0x18),&home_18);
     if (self[0x20] != (uint8_t)0x0) {
-        ecommandType = ((uint32_t)(((PlayerCharacter *)(pPlayer))->EvaluateForCommandType((Actor *)(v9), (TESObjectREFR *)(v4))));
+        ecommandType = ((((PlayerCharacter *)(pPlayer))->EvaluateForCommandType((Actor *)(v9), (TESObjectREFR *)(v4))));
         v12 = ((char *)(UIUtils::GetHUDTextForCommandOnTarget((COMMAND_TYPE)(ecommandType), (TESObjectREFR *)(v4))));
         *(char * *)&((fields::CompanionListener *)self)->pCommandText = v12;
     }

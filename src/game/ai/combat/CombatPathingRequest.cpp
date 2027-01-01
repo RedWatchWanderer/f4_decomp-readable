@@ -4078,10 +4078,10 @@ struct Object
     int eState; // +0x1c8
     uint8_t pad1cc[0x4];
     void* pSearch; // +0x1d0
-    void* m1d8; // +0x1d8
+    void* Goal_pNavMesh; // +0x1d8
     unsigned short Goal_usTriangle; // +0x1e0
     uint8_t pad1e2[0x6];
-    float m1e8; // +0x1e8
+    float Goal_Location_x; // +0x1e8
     float Goal_Location_y; // +0x1ec
     float Goal_Location_z; // +0x1f0
     uint8_t pad1f4[0x4];
@@ -4154,9 +4154,9 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSe
         float value7;
         value7 = apArg1->spRequest->Start_Location_Location_y;
         float value8 = apArg1->spRequest->Start_Location_Location_z;
-        (&apArg1->m1d8)[0] = 0;
+        (&apArg1->Goal_pNavMesh)[0] = 0;
         apArg1->Goal_usTriangle = 0xffff;
-        apArg1->m1e8 = value6;
+        apArg1->Goal_Location_x = value6;
         apArg1->Goal_Location_y = value7;
         apArg1->Goal_Location_z = value8;
     }

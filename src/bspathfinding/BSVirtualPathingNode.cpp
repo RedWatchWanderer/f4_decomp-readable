@@ -88,6 +88,14 @@ extern "C" void* BSVirtualPathingNode_ctor_BSPathingLocation(void* self)
 
 // @f4 0x1424fb5c0  bspathfinding/BSVirtualPathingNode.cpp:79
 namespace ns_BSVirtualPathingNode_ctor_BSNavmeshInfo {
+struct BSNavmeshInfo
+{
+    char pad0[0x4];
+    uint32_t ApproxLocation_x; // +0x4
+    uint32_t ApproxLocation_y; // +0x8
+    uint32_t ApproxLocation_z; // +0xC
+};
+
 extern "C" void BSPathingLocation_ctor(void* self);
 extern "C" void BSPathingLocation_SetNavMeshInfo(void* self, void* src);
 
@@ -109,9 +117,9 @@ extern "C" BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSNavmeshInfo(BSVirtu
     if (apNavMeshInfo != nullptr) {
         self->Location_uiClientData = 1;
         BSPathingLocation_SetNavMeshInfo(self, apNavMeshInfo);
-        self->Location_Location_x = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apNavMeshInfo) + 4);
-        self->Location_Location_y = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apNavMeshInfo) + 8);
-        self->Location_Location_z = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apNavMeshInfo) + 0xc);
+        self->Location_Location_x = ((BSNavmeshInfo*)apNavMeshInfo)->ApproxLocation_x;
+        self->Location_Location_y = ((BSNavmeshInfo*)apNavMeshInfo)->ApproxLocation_y;
+        self->Location_Location_z = ((BSNavmeshInfo*)apNavMeshInfo)->ApproxLocation_z;
     }
     return self;
 }
@@ -426,7 +434,7 @@ bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 // Runs BSPathingLocation_operator_assign, then rebuilds the flags byte at +0x2B: bit 1 always, bit 0 when BSPathingLocation_ResolveNavMeshInfo answers true.
 void BSVirtualPathingNode_SetLocation(char* object)
 {
-    char ucflags = object[0x2B];
+    unsigned char ucflags = object[0x2B];
     BSPathingLocation_operator_assign(object);
     ucflags |= 2;
     if (BSPathingLocation_ResolveNavMeshInfo(object)) {

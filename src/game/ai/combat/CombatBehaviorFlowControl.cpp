@@ -248,7 +248,7 @@ struct CandidateList
 int PriorityChildSelector_SelectChild(void* unused, CandidateList* list, unsigned int start)
 {
     int best = 0;
-    int uihighestPriorityIndex = -1;
+    unsigned int uihighestPriorityIndex = 0xFFFFFFFF;
     for (unsigned int i = start + 1; i < list->uiChildCount; ++i)
     {
         Candidate* pchild = list->pChildArray[i];
@@ -256,7 +256,7 @@ int PriorityChildSelector_SelectChild(void* unused, CandidateList* list, unsigne
         if (uichildValue > (unsigned int)best)
         {
             best = (int)uichildValue;
-            uihighestPriorityIndex = (int)i;
+            uihighestPriorityIndex = i;
             if (uichildValue == 100)
                 break;
         }

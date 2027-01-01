@@ -35,7 +35,7 @@ bool hknpQueryAabbNmpUtil_checkNmpStillValid(const Bounds* aabb, const Bounds* n
 {
     __m128 innerUpper = _mm_load_ps(aabb->m_max);
     __m128 outerLower = _mm_load_ps(nmp->m_min);
-    uint32_t cacheTtl = *nmpTimeToLive;
+    int cacheTtl = *nmpTimeToLive;
     __m128 upperOk = _mm_cmple_ps(innerUpper, _mm_load_ps(nmp->m_max));
     __m128 lowerOk = _mm_cmple_ps(outerLower, _mm_load_ps(aabb->m_min));
     __m128 combined = _mm_and_ps(upperOk, lowerOk);

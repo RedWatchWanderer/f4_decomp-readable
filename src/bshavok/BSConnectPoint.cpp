@@ -738,6 +738,12 @@ struct NiBinaryStream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual __int64 DoRead(void* dst, unsigned __int64 size);
     __int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 struct NiStream {
     char pad[8]; unsigned int m_BSStreamHeader_uiVersion; char pad2[0x398 - 0xc]; NiBinaryStream* m_pkIstr;
@@ -757,7 +763,7 @@ void Parent::BSConnectPoint_Parent_LoadBinary(NiStream& arStream) {
         a.NiQuaternion_LoadBinary(&arStream);
         b.NiPoint3_LoadBinary(&arStream);
         NiBinaryStream* in = arStream.m_pkIstr;
-        in->m_uiAbsoluteCurrentPos += in->DoRead(&fScale, 4);
+        in->Read(&fScale, 4);
         arStream.LoadCStringAsFixedString(&ParentName);
     } else {
         arStream.LoadCStringAsFixedString(&ParentName);
@@ -765,7 +771,7 @@ void Parent::BSConnectPoint_Parent_LoadBinary(NiStream& arStream) {
         a.NiQuaternion_LoadBinary(&arStream);
         b.NiPoint3_LoadBinary(&arStream);
         NiBinaryStream* in = arStream.m_pkIstr;
-        in->m_uiAbsoluteCurrentPos += in->DoRead(&fScale, 4);
+        in->Read(&fScale, 4);
     }
 }
 }   // namespace ns_BSConnectPoint_Parent_LoadBinary
@@ -1325,7 +1331,7 @@ struct Ctx {
 extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, NiAVObject* obj, BSFlattenedBoneRef* arBone)
 {
     if (obj != nullptr) {
-        void* pnode = reinterpret_cast<NiNode*>(obj)->IsNode();
+        NiNode* pnode = reinterpret_cast<NiNode*>(obj)->IsNode();
         if (pnode != nullptr && arBone->iBone < 0) {
             void* p = arBone->spBaseObj;
             void* r = reinterpret_cast<NiNode*>(p)->IsNode();
@@ -1337,9 +1343,9 @@ extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, NiAVObjec
                 NiNode_ForEachChild_lambda_c6a322de(pnode, &ctx);
             }
         }
-        void* pparent = obj->m_pkParent;
+        NiNode* pparent = obj->m_pkParent;
         if (pparent != nullptr) {
-            reinterpret_cast<NiNode*>(pparent)->DetachChild(reinterpret_cast<NiAVObject*>(obj));
+            pparent->DetachChild(reinterpret_cast<NiAVObject*>(obj));
         }
     }
     return BSContainer::Continue;
@@ -1426,7 +1432,7 @@ struct Visitor {
 
 struct NiNode {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -1483,7 +1489,7 @@ struct NiNode {
     virtual void vf55();
     virtual void vf56();
     virtual void vf57();
-    virtual void vf58(void*, bool);
+    virtual void AttachChild(void*, bool);
 };
 
 struct TargetHolder {
@@ -1513,7 +1519,7 @@ struct BSGeometry {
 
 struct NiObject {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -1566,7 +1572,7 @@ int BSConnectPoint_lambda_8e277268_operator_call(SelfObj* self, NiObject* apObje
                     }
                 }
                 pskin->pRootParent = self->apParent->target;
-                self->apParent->target->vf58(inner, true);
+                self->apParent->target->AttachChild(inner, true);
                 BSTScatterTableBase_dtor_NiObject_bool_256(&cp.b);
                 BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&cp.a);
             }
@@ -2559,7 +2565,7 @@ struct bhkPhysicsSystem {
     virtual void vf40();
     virtual void vf48();
     virtual void vf50();
-    virtual void vf58();
+    virtual void IsDynamicTriShape();
     virtual void vf60();
     virtual void vf68();
     virtual void vf70();
@@ -3385,23 +3391,18 @@ void BSTScatterTableBase_KillTable_BSFlattenedBoneRef(BSTScatterTableBase* self,
     BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef* pentry = self->pTable;
     if (pentry)
     {
-        unsigned int uisize = self->uiSize;
-        if (uisize)
+        for (unsigned int uisize = self->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext)
             {
-                --uisize;
-                if (pentry->pNext)
-                {
-                    aFunctor(pentry->Key, pentry->value);
-                    NiAVObject* v = pentry->value.m_pObject;
-                    pentry->pNext = 0;
-                    if (v) { long r = _InterlockedDecrement(&v->m_uiRefCount); if (!r) v->decRef(); }
-                    NiAVObject* k = pentry->Key;
-                    if (k) { long r = _InterlockedDecrement(&k->m_uiRefCount); if (!r) k->decRef(); }
-                }
-                ++pentry;
-            } while (uisize);
+                aFunctor(pentry->Key, pentry->value);
+                NiAVObject* v = pentry->value.m_pObject;
+                pentry->pNext = 0;
+                if (v) { long r = _InterlockedDecrement(&v->m_uiRefCount); if (!r) v->decRef(); }
+                NiAVObject* k = pentry->Key;
+                if (k) { long r = _InterlockedDecrement(&k->m_uiRefCount); if (!r) k->decRef(); }
+            }
+            ++pentry;
         }
         if (abFreeMemory) { self->uiSize = 0; self->pTable = 0; }
     }

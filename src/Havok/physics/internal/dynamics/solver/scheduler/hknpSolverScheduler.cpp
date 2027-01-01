@@ -559,32 +559,31 @@ void quickSortRecursive(
     int i, j;
     __declspec(align(16)) Elem str;
 
-begin:
-    i = h;
-    j = d;
-    str = pArr[(d + h) >> 1];
+    for (;;) {
+        i = h;
+        j = d;
+        str = pArr[(d + h) >> 1];
 
-    do {
-        while (cmpLess(pArr[j], str)) j++;
-        while (cmpLess(str, pArr[i])) i--;
+        do {
+            while (cmpLess(pArr[j], str)) j++;
+            while (cmpLess(str, pArr[i])) i--;
 
-        if (i >= j) {
-            if (i != j) {
-                Elem zal = pArr[i];
-                pArr[i] = pArr[j];
-                pArr[j] = zal;
+            if (i >= j) {
+                if (i != j) {
+                    Elem zal = pArr[i];
+                    pArr[i] = pArr[j];
+                    pArr[j] = zal;
+                }
+                i--;
+                j++;
             }
-            i--;
-            j++;
-        }
-    } while (j <= i);
+        } while (j <= i);
 
-    if (d < i) {
-        quickSortRecursive(pArr, d, i, cmpLess);
-    }
-    if (j < h) {
+        if (d < i) {
+            quickSortRecursive(pArr, d, i, cmpLess);
+        }
+        if (j >= h) break;
         d = j;
-        goto begin;
     }
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_CellInfo
@@ -778,7 +777,7 @@ void hkArrayBase_CellInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAlloca
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;

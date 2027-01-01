@@ -998,7 +998,7 @@ void UI3DSceneManager::InitLightingSchemes()
     guard.Enter(0x42);
 
     LightingSchemes.Resize(8);
-    for (uint32_t i = 0; i < 8; ++i)
+    for (int i = 0; i < 8; ++i)
     {
         LightingSchemes[i] = 0;
     }

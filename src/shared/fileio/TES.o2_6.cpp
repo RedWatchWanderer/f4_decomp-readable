@@ -145,12 +145,12 @@ BSGeometry* TES::GetLandGeometry(const NiPoint3& acoord)
     float fy = acoord.y;
     int icellY = WorldToCellCoord(fy);
     TESObjectCELL* ptestcell = TES_GetGridCellCell(this, cx, icellY);
-    if (!ptestcell) goto done;
-    uint32_t k = ptestcell->cCellState;
-    if (k < 3 || k > 8) goto done;
-    TESObjectLAND* land = TESObjectCELL_GetLand(ptestcell);
-    return TESObjectLAND_GetGeometry_NiPoint3(land, acoord);
-done:
+    if (ptestcell) {
+        uint32_t k = ptestcell->cCellState;
+        if (k < 3 || k > 8) return nullptr;
+        TESObjectLAND* land = TESObjectCELL_GetLand(ptestcell);
+        return TESObjectLAND_GetGeometry_NiPoint3(land, acoord);
+    }
     return nullptr;
 }
 }   // namespace ns_TES_GetLandGeometry
@@ -336,7 +336,7 @@ void* BGSMaterialType_GetMaterialFromID(int value);
 
 void* TES_GetMaterial(void* a)
 {
-    int ematerial = TES_GetMaterialType(a);
+    unsigned int ematerial = TES_GetMaterialType(a);
     if (ematerial != 0)
     {
         return BGSMaterialType_GetMaterialFromID(ematerial);

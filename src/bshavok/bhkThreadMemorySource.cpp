@@ -251,7 +251,7 @@ struct bhkThreadMemorySource
 void bhkThreadMemorySource::bhkThreadMemorySource_AttemptMergeAndDecommit()
 {
     Guard guard(Lock);
-    uint32_t irow = uiUsedRows;
+    int irow = uiUsedRows;
     char* item = pRowA;
     if (irow)
     {

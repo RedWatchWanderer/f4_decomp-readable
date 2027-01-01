@@ -834,7 +834,7 @@ void ProcessLists::RemoveReference(const layout::BSPointerHandle_Actor* ahActor,
         IntArray* array = arrays[aWhichList];
 
         int found = -1;
-        for (uint32_t i = 0; i < array->base.size; ++i) {
+        for (int i = 0; i < array->base.size; ++i) {
             if (found != -1)
                 break;
             if (((int32_t*)array->allocator.data)[i] == static_cast<int32_t>(ahActor->iBits))
@@ -13191,7 +13191,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_Actor(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7ff) == 0) {
             Sleep(0);
@@ -13200,7 +13200,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_Ac
         }
     }
     QueueA[i & 0x7ff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7ff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -13993,9 +13993,9 @@ namespace ns_BSTArray_DestructItems_ProcessListJobs {
 class NiRefObject {
 public:
     virtual void Unk00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;     // 0x08
-    void Release() { if ((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1 & 0x3ff) == 0) Destroy(); }
+    void Release() { if ((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1 & 0x3ff) == 0) DeleteThis(); }
 };
 
 struct Holder {
@@ -14310,7 +14310,7 @@ struct ListEntry {
 
 int BSSimpleList_Crime_ItemsInList(ListEntry* entry)
 {
-    int uiItems = 0;
+    unsigned int uiItems = 0;
     while (entry != nullptr)
     {
         if (entry->m_item != nullptr)
@@ -14371,21 +14371,21 @@ struct PointerRingQueue {
 void* PopPointerRingQueue(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
-    long i = queue->readClaimed.sequence;
+    unsigned int i = queue->readClaimed.sequence;
     while (i != queue->writeCompleted.sequence) {
-        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        const long next = static_cast<long>(i + 1);
         if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
-            const uint32_t index = static_cast<uint32_t>(i) & slotMask;
+            const uint32_t index = i & slotMask;
             void*& slot = queue->QueueA[index];
             void* pelement = slot;
             slot = nullptr;
 
-            long j = queue->readCompleted.sequence;
+            unsigned int j = queue->readCompleted.sequence;
             while (!queue->QueueA[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
-                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(j) + 1);
+                const long nextCompleted = static_cast<long>(j + 1);
                 if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, j) != j) {
                     break;
                 }
@@ -14655,7 +14655,7 @@ struct MFJobData { MuzzleFlash* pFlash; float fDeltaTime; bool bRemoved; };   //
 
 struct NiRefObject {
     virtual void s0();
-    virtual __int64 s1();
+    virtual __int64 DeleteThis();
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(__int64, __int64);
@@ -14717,7 +14717,7 @@ __int64 ProcessListJobs_MFJobData_Process(MFJobData* self)
         t11 = (unsigned int)((int)(v1029) & (unsigned int)1023);
         if (t11 == (unsigned int)0) {
             v1054 = (__int64)(*(__int64*)((char*)(v1051)));
-            v1029 = (__int64)((NiRefObject*)(v1051))->s1();
+            v1029 = (__int64)((NiRefObject*)(v1051))->DeleteThis();
         }
     }
     return (__int64)(v1029);

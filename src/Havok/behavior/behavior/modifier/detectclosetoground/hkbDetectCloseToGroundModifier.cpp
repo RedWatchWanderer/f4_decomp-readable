@@ -109,7 +109,7 @@ struct Object2
     uint8_t pad0[0x50];
     unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    unsigned char m58; // +0x58
+    int m_closeToGroundEvent_m_id; // +0x58
 };
 
 struct Object3
@@ -134,7 +134,7 @@ void* hkbDetectCloseToGroundModifier_ctor(hkbDetectCloseToGroundModifier* apArg1
     sub->m0 = 0xffffffff;
     sub->m8 = 0;
     apArg1->m_isCloseToGround = 0;
-    hkString_memCpy(sub, &mod->m58, 0x20);
+    hkString_memCpy(sub, &mod->m_closeToGroundEvent_m_id, 0x20);
     return apArg1;
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_ctor_2

@@ -410,6 +410,7 @@ namespace ns_BGSProcedureFollow_GetFollowTarget {
 struct HandleObject {
     void* vtbl;
     unsigned int uiHandleBits;
+    unsigned int QHandleEntryIndex() const { return uiHandleBits >> 11; }
 };
 
 struct HandleEntry {
@@ -428,7 +429,7 @@ struct BSPointerHandle_TESObjectREFR {
         HandleEntry& e = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[idx];
         unsigned int bits = e.uiBits;
         if ((bits & 0x4000000) && !((bits ^ iBits) & 0x3e00000)) {
-            return (e.pObject->uiHandleBits >> 11) == idx;
+            return e.pObject->QHandleEntryIndex() == idx;
         }
         return false;
     }
@@ -777,6 +778,7 @@ namespace ns_BGSProcedureFollowTo_GetFollowTarget {
 struct HandleObject {
     void* vtbl;
     unsigned int uiHandleBits;
+    unsigned int QHandleEntryIndex() const { return uiHandleBits >> 11; }
 };
 
 struct HandleEntry {
@@ -795,7 +797,7 @@ struct BSPointerHandle_TESObjectREFR {
         HandleEntry& e = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[idx];
         unsigned int bits = e.uiBits;
         if ((bits & 0x4000000) && !((bits ^ iBits) & 0x3e00000)) {
-            return (e.pObject->uiHandleBits >> 11) == idx;
+            return e.pObject->QHandleEntryIndex() == idx;
         }
         return false;
     }
@@ -1169,7 +1171,7 @@ void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BG
     }
     if (ractor->pCurrentProcess != 0)
     {
-        void* pproc = ractor->pCurrentProcess;
+        AIProcess* pproc = ractor->pCurrentProcess;
         tmp2 = BSUntypedPointerHandle_21_5_hNull;
         AIProcess_SetFollowTarget(pproc, &tmp2);
     }

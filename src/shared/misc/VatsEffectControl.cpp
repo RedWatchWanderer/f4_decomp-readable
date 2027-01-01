@@ -158,8 +158,7 @@ void BSGraphics_Renderer_DestroyOcclusionQuery(void*, void*);
 void VatsEffectTarget_dtor(VatsEffectTarget* apThis)
 {
     NiRefObject** query = apThis->OcclusionQueries;
-    __int64 index = 2;
-    do
+    for (__int64 index = 2; index != 0; --index)
     {
         NiRefObject* q = *query;
         if (q != nullptr)
@@ -168,7 +167,7 @@ void VatsEffectTarget_dtor(VatsEffectTarget* apThis)
             *query = nullptr;
         }
         ++query;
-    } while (--index != 0);
+    }
 
     BSTArray_dtor_GeometrySegmentState(&apThis->SavedSegmentStates[0]);
     BSFixedString_dtor(&apThis->Parts_BaseBoneName[0]);
@@ -268,8 +267,7 @@ void VatsEffectTarget::RetrieveOcclusionResults()
 {
     void** objectSlot = OcclusionQueries;
     uint32_t* resultSlot = QueryResults;
-    uint64_t remaining = 2;
-    while (remaining != 0)
+    for (uint64_t remaining = 2; remaining != 0; --remaining)
     {
         void* object = *objectSlot;
         if (object != 0)
@@ -283,7 +281,6 @@ void VatsEffectTarget::RetrieveOcclusionResults()
         }
         ++resultSlot;
         ++objectSlot;
-        --remaining;
     }
 }
 }   // namespace ns_VatsEffectTarget_RetrieveOcclusionResults

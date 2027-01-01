@@ -916,8 +916,7 @@ struct PositionTrackingStream {
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
 void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
-    const size_t transferred = os->dispatch[6](os, value, 4);
-    os->m_uiAbsoluteCurrentPos += transferred;
+    reinterpret_cast<NiBinaryStream*>(os)->Write(value, 4);
 }
 
 // @f4 0x141cd8e70  gamebryo/corelibs/nimain/NiStream.inl:42
@@ -964,6 +963,12 @@ public:
     virtual unsigned long long DoWrite(const void* data, unsigned int byteCount) = 0;
 
     unsigned long long m_uiAbsoluteCurrentPos; // +0x08
+    unsigned long long Write(const void* apBuffer, unsigned int auiBytes)
+    {
+        const unsigned long long uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -975,7 +980,7 @@ public:
 void NiStreamSaveEnum_BSCullingProcess_BSCPCullingType(NiStream* kStream, const void* value)
 {
     NiBinaryStream* out = kStream->m_pkOstr;
-    out->m_uiAbsoluteCurrentPos += out->DoWrite(value, 4u);
+    out->Write(value, 4u);
 }
 }   // namespace ns_NiStreamSaveEnum_BSCullingProcess_BSCPCullingType
 

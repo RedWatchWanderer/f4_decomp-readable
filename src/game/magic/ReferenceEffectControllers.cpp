@@ -2345,7 +2345,7 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
   uint8_t h8 [8];
   struct { uint8_t m0[8]; uint64_t * m8; } s18;
 
-  u4 = (uint32_t)((**(code_t **)(**(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster + 0xb0))(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster));
+  u4 = (uint32_t)(reinterpret_cast<ActorMagicCaster*>(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster)->GetCastingSource());
   u9 = *(uint64_t *)&((fields::WeaponEnchantmentController *)self)->pTarget;
   u6 = Actor_GetMagicEquipSlot(u9,u4);
   pu7 = (uint64_t *)TESObjectREFR_GetEquipIndex(u9,(uint64_t)(h8),u6);
@@ -2367,7 +2367,7 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
     iFirstPerson = 0;
   }
   *(uint8_t *)&((fields::WeaponEnchantmentController *)self)->bFirstPerson = (uint8_t)iFirstPerson;
-  if ((*(char *)(l2 + 0x2cf) == '\a') || ((int)((**(code_t **)(**(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster + 0xb0))(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster)) == 0)) {
+  if ((*(char *)(l2 + 0x2cf) == '\a') || ((int)(reinterpret_cast<ActorMagicCaster*>(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster)->GetCastingSource()) == 0)) {
     u8 = (**(code_t **)(**(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget + 0x508))(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget,*(uint8_t *)&((fields::WeaponEnchantmentController *)self)->bFirstPerson);
     pl8 = (int64_t *)AIProcess_GetTorchBone(l10,u8);
   }

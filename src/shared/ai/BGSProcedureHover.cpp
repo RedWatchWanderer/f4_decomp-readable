@@ -455,7 +455,7 @@ extern "C" void BGSProcedureHover_Process(BGSProcedureHover* self, BGSProcessCon
 {
     Actor* ractor = *arContext->rParams;
     Holder* rexecState = arContext->rExecState;
-    void* pproc = ractor->pCurrentProcess;
+    AIProcess* pproc = ractor->pCurrentProcess;
     Helper* helper = rexecState->helper;
     if (helper == 0 || !((HelperTest)helper->vtable[19])(helper))
         ((SelfSlot)self->vtable[9])(self, arContext);
@@ -1040,7 +1040,7 @@ void Actor::UpdateActorSpeed()
     if (pproc)
     {
         ActorPackage* pactorPackC = AIProcess_GetActorPackageThatIsRunning(pproc);
-        const uint32_t emoveModeC = pactorPackC && pactorPackC->HasActiveSlot()
+        const int emoveModeC = pactorPackC && pactorPackC->HasActiveSlot()
             ? ActorState_GetMoveModeForMaxSpeed(reinterpret_cast<AnimationState*>(animationState), pactorPackC->ucPreferredSpeed)
             : 0x41;
         AIProcess_SetActorsAnimation(pproc, this, emoveModeC, true);

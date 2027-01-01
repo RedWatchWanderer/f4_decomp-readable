@@ -569,7 +569,7 @@ public:
     virtual bool HasParent(uint64_t childHandle) const = 0;
     virtual uint64_t GetParentHandle(uint64_t childHandle) const = 0;
     virtual uint64_t GetHandleScriptsMovedFrom(uint64_t newHandle) const = 0;
-    virtual uint64_t GetSaveLoadHandle(uint64_t handle) const = 0;
+    virtual uint64_t GetSaveRemappedHandle(uint64_t handle) const = 0;
     virtual TESForm* GetObjectForHandle(uint32_t type, uint64_t handle) const = 0;
 };
 }
@@ -1200,20 +1200,20 @@ struct GameScript_Internal_LOSDetectionEventData
 struct IObjectHandlePolicy
 {
     virtual void unused00() = 0;
-    virtual void unused01() = 0;
-    virtual void unused02() = 0;
-    virtual void unused03() = 0;
-    virtual void unused04() = 0;
-    virtual void unused05() = 0;
-    virtual void unused06() = 0;
-    virtual void unused07() = 0;
-    virtual void unused08() = 0;
-    virtual void unused09() = 0;
-    virtual void unused10() = 0;
-    virtual void unused11() = 0;
-    virtual void unused12() = 0;
-    virtual void unused13() = 0;
-    virtual void unused14() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
+    virtual void GetHandleForObject() = 0;
+    virtual void HasParent() = 0;
+    virtual void GetParentHandle() = 0;
+    virtual void GetHandleScriptsMovedFrom() = 0;
+    virtual void GetSaveRemappedHandle() = 0;
+    virtual void GetObjectForHandle() = 0;
+    virtual void PersistHandle() = 0;
+    virtual void ReleaseHandle() = 0;
     virtual void ConvertHandleToString(void* value, BSFixedString* text) = 0;
 };
 

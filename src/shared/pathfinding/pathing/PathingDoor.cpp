@@ -801,6 +801,12 @@ float PathingDoor::GetApproachDistance() const
 
 // @f4 0x140778540  shared/pathfinding/pathing/PathingDoor.cpp:308
 namespace ns_PathingDoor_GetAdditionalPathingCost {
+struct TESForm
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+};
+
 struct NiRefObject {
     virtual void Unk_00();
     virtual void DeleteThis();
@@ -837,13 +843,11 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
         ptr = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, (unsigned int)*(int *)&((fields::PathingDoor *)obj)->DoorID);
         ptr2 = 0;
         if (ptr != 0) {
-            ptr2 = *(unsigned char*)(ptr + 0x1a) == 64 ? ptr : ptr2;
-            if (ptr2 != 0) {
-                if ((*(int*)(ptr2 + 0x28) & 1023) == 0) {
-                    value2 = BSUntypedPointerHandle_21_5_hNull;
-                    value3 = value2;
-                    goto done;
-                }
+            ptr2 = ((TESForm*)ptr)->cFormType == 64 ? ptr : ptr2;
+            if (ptr2 != 0 && (*(int*)(ptr2 + 0x28) & 1023) == 0) {
+                value2 = BSUntypedPointerHandle_21_5_hNull;
+                value3 = value2;
+                goto done;
             }
         }
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((__int64)&value3, ptr2);
@@ -860,11 +864,9 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
     ptr4 = spdoor;
     if (ptr4 != 0) {
         ptr5 = ExpensivePathingDoorDO_SC_pForm;
-        if (ptr5 != 0) {
-            if (*(unsigned char*)(ptr5 + 0x1a) == 4) goto done2;
+        if (ptr5 == 0 || ((TESForm*)ptr5)->cFormType != 4) {
+            ptr5 = 0;
         }
-        ptr5 = 0;
-        done2:
         if ((unsigned char)((Callback)*(__int64*)((char*)*(__int64*)(ptr4 + 0x50) + 8))(ptr4 + 80, ptr5, 0) != 0) {
             result = fExpensiveDoorCost_uValue_str;
         }

@@ -163,47 +163,47 @@ unsigned int BGSMessage::GetConvertedDescription(BSFixedString& arTextOUT) const
     char* const buffer = static_cast<char*>(buf.pPtr);
     char* pcurrentTargetPos = buffer;
     if (text) {
-        char* strcode = text;
-        if (*strcode) {
+        char* cursor = text;
+        if (*cursor) {
             char* const outputEnd = buffer + bufSize - 1;
             do {
                 if (pcurrentTargetPos >= outputEnd)
                     break;
 
-                while (*strcode && *strcode != '[') {
-                    if (*strcode == '\r')
-                        *strcode = ' ';
-                    ++strcode;
+                while (*cursor && *cursor != '[') {
+                    if (*cursor == '\r')
+                        *cursor = ' ';
+                    ++cursor;
                 }
 
                 unsigned int remaining = bufSize - static_cast<unsigned int>(pcurrentTargetPos - buffer);
-                unsigned int copyLength = static_cast<unsigned int>(strcode - text);
+                unsigned int copyLength = static_cast<unsigned int>(cursor - text);
                 if (copyLength < remaining)
                     remaining = copyLength;
                 memcpy_s(pcurrentTargetPos, remaining, text, remaining);
                 pcurrentTargetPos += remaining;
 
-                if (*strcode) {
-                    char* eventStart = ++strcode;
-                    while (*strcode && *strcode != ']')
-                        ++strcode;
+                if (*cursor) {
+                    char* eventStart = ++cursor;
+                    while (*cursor && *cursor != ']')
+                        ++cursor;
 
-                    char strcodeF[64] = "";
-                    unsigned int eventLength = sizeof(strcodeF);
-                    unsigned int codeLength = static_cast<unsigned int>(strcode - eventStart);
+                    char strcode[64] = "";
+                    unsigned int eventLength = sizeof(strcode);
+                    unsigned int codeLength = static_cast<unsigned int>(cursor - eventStart);
                     if (codeLength < eventLength)
                         eventLength = codeLength;
-                    memcpy_s(strcodeF, eventLength, eventStart, eventLength);
+                    memcpy_s(strcode, eventLength, eventStart, eventLength);
 
-                    text = ++strcode;
-                    BSFixedStringCS event(strcodeF);
-                    BSString strbutton;
-                    if (!UIUtils::GetButtonHTMLFromUserEvent(event, strbutton, 0))
+                    text = ++cursor;
+                    BSFixedStringCS strbutton(strcode);
+                    BSString strcodeF;
+                    if (!UIUtils::GetButtonHTMLFromUserEvent(strbutton, strcodeF, 0))
                         ++uiNumFailedConversions;
-                    strcpy_s(pcurrentTargetPos, static_cast<size_t>(strbutton.GetLength()) + 1, strbutton.c_str());
-                    pcurrentTargetPos += strbutton.GetLength();
+                    strcpy_s(pcurrentTargetPos, static_cast<size_t>(strcodeF.GetLength()) + 1, strcodeF.c_str());
+                    pcurrentTargetPos += strcodeF.GetLength();
                 }
-            } while (*strcode);
+            } while (*cursor);
         }
     }
     arTextOUT << buffer;

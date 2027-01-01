@@ -162,7 +162,7 @@ uint32_t LoadGameSizeFromBuffer_char_uint(const void* source, uint32_t* destinat
 // 4 below 2^30, and 0 when the value does not fit.  src: reasoned name
 int GetPackedUIntSize(unsigned int aiVariableValue)
 {
-    int isize = 0;
+    unsigned int isize = 0;
     if (aiVariableValue < 0x40) {
         isize = 1;
     } else if (aiVariableValue < 0x4000) {

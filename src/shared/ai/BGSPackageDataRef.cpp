@@ -391,6 +391,7 @@ struct HandleObject
 {
     char pad00[8];
     uint32_t refCountAndIndex;  // 0x08: handle index in the upper bits
+    unsigned int QHandleEntryIndex() const { return refCountAndIndex >> 11; }
 };
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -410,7 +411,7 @@ inline bool IsHandleValid(uint32_t handle)
     uint32_t flags = entry->flags;
     bool valid = false;
     if (((flags >> 26) & 1) && !((handle ^ flags) & 0x3E00000))
-        valid = (entry->object->refCountAndIndex >> 11) == index;
+        valid = entry->object->QHandleEntryIndex() == index;
     return valid;
 }
 

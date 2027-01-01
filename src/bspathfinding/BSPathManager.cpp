@@ -2370,17 +2370,13 @@ void BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData(HashMap* map
 {
     BSTScatterTableEntry* pentry = map->buckets;
     if (pentry != 0) {
-        uint32_t uisize = map->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                    BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(pentry->Value);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->count; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(pentry->Value);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* released = map->buckets;
@@ -2434,17 +2430,13 @@ void BSTScatterTableBase_KillTable_ClearDataMapFunctor(HashMap* map, void* aFunc
 {
     BSTScatterTableEntry* pentry = map->buckets;
     if (pentry != 0) {
-        uint32_t uisize = map->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    ClearDataMapFunctor_operator_call(aFunctor, pentry->Key, &pentry->Value);
-                    pentry->pNext = 0;
-                    BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(pentry->Value);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->count; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                ClearDataMapFunctor_operator_call(aFunctor, pentry->Key, &pentry->Value);
+                pentry->pNext = 0;
+                BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(pentry->Value);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* released = map->buckets;

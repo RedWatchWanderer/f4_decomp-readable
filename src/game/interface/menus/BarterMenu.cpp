@@ -1093,7 +1093,7 @@ extern uint8_t InventoryUserUIInterface_INVALID_ENTRY;
 
 void* BarterMenu_GetInventoryItemByListIndex(BarterMenu* apThis, unsigned char aInContainer, int aIndex)
 {
-    int tentativeCount;
+    unsigned int tentativeCount;
     if (aInContainer != 0)
     {
         tentativeCount = apThis->ContainerTentativeInv_StackedEntriesA_iSize;
@@ -1102,7 +1102,7 @@ void* BarterMenu_GetInventoryItemByListIndex(BarterMenu* apThis, unsigned char a
     {
         tentativeCount = apThis->PlayerTentativeInv_StackedEntriesA_iSize;
     }
-    if ((unsigned int)aIndex < (unsigned int)tentativeCount)
+    if ((unsigned int)aIndex < tentativeCount)
     {
         if (aInContainer != 0)
         {
@@ -5917,17 +5917,13 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Hand
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    InventoryInterface_Handle_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                InventoryInterface_Handle_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -5984,8 +5980,7 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Hand
     SlotEntry* pentry = self->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->unk10 != 0)
             {
@@ -6586,8 +6581,7 @@ void BSTScatterTableBase_dtor_InventoryInterface(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -7727,11 +7721,11 @@ int BarterMenu::ItemBarterData::GetBarterQuantity() const
 struct UnkObject {
     uint64_t pObjectInterface;
     uint64_t unk08;
-    uint8_t unk10;
+    bool mValue_BValue;
 };
 
 unsigned int Scaleform_GFx_Value_GetBool(UnkObject* self) {
-    return self->unk10;
+    return self->mValue_BValue;
 }
 
 // @f4 0x140b039a0  shared/misc/BGSInventoryItem.h:234

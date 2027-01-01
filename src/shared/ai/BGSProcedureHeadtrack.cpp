@@ -710,8 +710,7 @@ void BSTScatterTableBase_KillTable_IProcedure(BSTScatterTableBase* self, void (*
 {
     BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pentry = self->pTable;
     if (pentry) {
-        int uisize = self->uiSize;
-        while (uisize--) {
+        for (unsigned int uisize = self->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -1136,6 +1135,12 @@ EquippedItem* CopyStateAndRetain(EquippedItem* destination, const EquippedItem* 
 
 // @f4 0x140010970
 namespace ns_EquippedWeapon_ctor_BGSProcedureHeadtrack {
+struct EquippedItemData
+{
+    char pad0[0x8];
+    long m_uiRefCount; // +0x8
+};
+
 extern "C" void BGSObjectInstance_ctor(void*);
 
 struct EquippedWeapon {
@@ -1154,7 +1159,7 @@ EquippedWeapon* EquippedWeapon_ctor_BGSProcedureHeadtrack(EquippedWeapon* self, 
     self->spData = src.spData;
     void* p = src.spData;
     if (p)
-        _InterlockedIncrement((long*)((char*)p + 8));
+        _InterlockedIncrement(&((EquippedItemData*)p)->m_uiRefCount);
     self->spData = p;
     return self;
 }
@@ -1339,8 +1344,7 @@ inline void ScatterTable::Clear(EntryCallback callback, bool release)
     if (entries)
     {
         Entry* entry = entries;
-        uint32_t count = capacity;
-        while (count--)
+        for (uint32_t count = capacity; count-- != 0;)
         {
             if (entry->next)
             {
@@ -2377,7 +2381,7 @@ struct RefObj {
 
 long NiRefObject_DecRefCount(RefObj* self)
 {
-    long uiresult = _InterlockedExchangeAdd(&self->m_uiRefCount, -1);
+    unsigned int uiresult = _InterlockedExchangeAdd(&self->m_uiRefCount, -1);
     long r = uiresult - 1;
     if (r == 0) {
         typedef void (*Fn)(RefObj*);
@@ -3066,7 +3070,7 @@ void C::BSTScatterTableKernel_InitializeTable_IProcedure(void* apTable)
 {
     if (!apTable)
         return;
-    int uisize = count;
+    unsigned int uisize = count;
     if (!uisize)
         return;
     Link* p = (Link*)((uint8_t*)apTable + 16);

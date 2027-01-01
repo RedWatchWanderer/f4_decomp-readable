@@ -1449,21 +1449,16 @@ void ConvertBSDynamicTriShapeToBSTriShape(NiNode* node)
 uint32_t BSGraphics_Utility_ConvertLineConnectivityListToIndexList(uint32_t auiVertexCount, const uint8_t* apInConnectivityList, uint16_t* apOutIndexList)
 {
     uint32_t uinumindices = 0;
-    uint32_t i = 0;
 
-    if (auiVertexCount != 0)
+    for (uint32_t i = 0; i < auiVertexCount; ++i)
     {
-        do
+        if (*apInConnectivityList != 0)
         {
-            if (*apInConnectivityList != 0)
-            {
-                apOutIndexList[uinumindices] = (uint16_t)i;
-                apOutIndexList[uinumindices + 1] = (uint16_t)(i + 1);
-                uinumindices += 2;
-            }
-            ++i;
-            ++apInConnectivityList;
-        } while (i < auiVertexCount);
+            apOutIndexList[uinumindices] = (uint16_t)i;
+            apOutIndexList[uinumindices + 1] = (uint16_t)(i + 1);
+            uinumindices += 2;
+        }
+        ++apInConnectivityList;
     }
 
     return uinumindices;
@@ -2166,7 +2161,7 @@ struct BSTAlignedHeapArrayAllocator
 template <>
 struct BSTAlignedHeapArrayAllocator<16>
 {
-    class Allocator;
+    class Allocator : public BSTAlignedHeapArrayAllocatorBase {};
 };
 
 // src: PDB 1.10.155 (bases; the constructor that reserves and constructs, the item access, the appending and the
@@ -2187,7 +2182,7 @@ public:
     }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
 
     unsigned int Add(T aItem)
     {
@@ -2526,29 +2521,6 @@ namespace BSSkin
     };
 
 }
-
-// src: PDB 1.10.155 (the aligned instance: bases, the constructor that reserves and constructs, the item access,
-// the destructor and InitialSetup; the reserve parameter names are ours)
-template <>
-class BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator> : public BSTAlignedHeapArrayAllocatorBase, public BSTArrayBase
-{
-public:
-    BSTArray(unsigned int aiReserveSize, unsigned int aiInitialSize) { InitialSetup(aiReserveSize, aiInitialSize); }
-    ~BSTArray()
-    {
-        if (QBuffer())
-        {
-            Deallocate();
-            size = 0;
-        }
-    }
-
-    BSSkin::BoundTransform& operator[](unsigned int auiIndex) { return static_cast<BSSkin::BoundTransform*>(QBuffer())[auiIndex]; }
-    const BSSkin::BoundTransform& operator[](unsigned int auiIndex) const { return static_cast<const BSSkin::BoundTransform*>(QBuffer())[auiIndex]; }
-
-private:
-    bool InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize);
-};
 
 namespace BSSkin
 {

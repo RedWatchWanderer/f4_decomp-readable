@@ -161,12 +161,12 @@ struct PathingRequestFly
 struct Arg1
 {
 	char pad00[0x140];
-	unsigned int u140;
+	unsigned int hRef;
 	char pad144[0x4];
 	unsigned __int64 u148;
-	unsigned int u150;
-	unsigned int u154;
-	unsigned int u158;
+	unsigned int fIdleTargetSpeed;
+	unsigned int fHeightOffsetMin;
+	unsigned int fHeightOffsetMax;
 	unsigned char u15c;
 };
 
@@ -174,12 +174,12 @@ void BSPathingRequest_CopyTo();
 
 void PathingRequestFly_CopyTo(const PathingRequestFly* apThis, Arg1* apDest)
 {
-	apDest->u140 = apThis->hRef;
+	apDest->hRef = apThis->hRef;
 	apDest->u148 = apThis->pIdle;
-	apDest->u150 = apThis->fIdleTargetSpeed;
+	apDest->fIdleTargetSpeed = apThis->fIdleTargetSpeed;
 	apDest->u15c = (unsigned char)apThis->bUseHeightOffset;
-	apDest->u154 = apThis->fHeightOffsetMin;
-	apDest->u158 = apThis->fHeightOffsetMax;
+	apDest->fHeightOffsetMin = apThis->fHeightOffsetMin;
+	apDest->fHeightOffsetMax = apThis->fHeightOffsetMax;
 	BSPathingRequest_CopyTo();
 }
 }   // namespace ns_PathingRequestFly_CopyTo
@@ -235,7 +235,7 @@ public:
     virtual void Unk09();
     virtual void ReadBool(bool* value);       // 10
     virtual void Unk11();
-    virtual void ReadFormID(uint32_t* id);    // 12
+    virtual void DoReadNumericID(uint32_t* id);    // 12
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the invalid handle
@@ -261,7 +261,7 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& str
     stream.ReadBool(&bhasRef);
     if (bhasRef) {
         uint32_t formID;
-        stream.ReadFormID(&formID);
+        stream.DoReadNumericID(&formID);
         TESForm* pform = TESForm_GetFormByNumericID(formID);
         TESObjectREFR* pRef = NULL;
         if (pform) {
@@ -281,7 +281,7 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& str
     stream.ReadBool(&bhasIdle);
     if (bhasIdle) {
         uint32_t formID;
-        stream.ReadFormID(&formID);
+        stream.DoReadNumericID(&formID);
         TESForm* pform = TESForm_GetFormByNumericID(formID);
         TESForm* furniture = NULL;
         if (pform && reinterpret_cast<const uint8_t*>(pform)[0x1A] == 0x51) {

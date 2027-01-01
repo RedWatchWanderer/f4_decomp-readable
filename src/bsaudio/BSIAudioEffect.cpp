@@ -813,21 +813,8 @@ namespace BSAudioEffects
     {
         // The parameters are written as a version word, then the two filter floats and
         // the filter mode, each four bytes wide.
-        if (!arBuffer.Put((uint32_t)1)) {
-            goto fail;
-        }
-        if (!arBuffer.Put(fCenterFreq)) {
-            goto fail;
-        }
-        if (!arBuffer.Put(fQValue)) {
-            goto fail;
-        }
-        if (!arBuffer.Put(eFilterMode)) {
-            goto fail;
-        }
-        return true;
-
-    fail:
+        if (!arBuffer.Put((uint32_t)1) || !arBuffer.Put(fCenterFreq)) return false;
+        if (arBuffer.Put(fQValue) && arBuffer.Put(eFilterMode)) return true;
         return false;
     }
 }

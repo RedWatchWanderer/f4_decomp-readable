@@ -720,7 +720,7 @@ struct MemoryHeap {
     virtual void AddRef();
     virtual void Release();
     virtual void Unk_09();
-    virtual __int64 Unk_0A(int, int);
+    virtual __int64 Alloc(int, int);
 };
 typedef void (*Callback2)(__int64);
 
@@ -736,7 +736,7 @@ __int64 Scaleform_Render_PNG_FileReader_ReadImageSource(__int64 unused, __int64 
     __int64 value;
     if (file != 0) {
         if (((Scaleform::File *)file)->IsValid() != 0) {
-            ptr = ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Unk_0A((int)(unsigned int)(0 + 72), 0);
+            ptr = ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Alloc((int)(unsigned int)(0 + 72), 0);
             result = ptr;
             if (ptr != 0) {
                 Scaleform_Render_FileImageSource_ctor(ptr, file, (unsigned int)args->Format, 0);

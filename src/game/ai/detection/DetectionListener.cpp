@@ -177,11 +177,11 @@ struct UnknownRecord
     int unk1c;
     int unk20;
     int unk24;
-    int unk28;
+    unsigned int uiCount;
 };
 void DetectionCollector_DetectionListenerAdded(UnknownRecord* record)
 {
-    ++record->unk28;
+    ++record->uiCount;
 }
 
 // @f4 0x140f5f890

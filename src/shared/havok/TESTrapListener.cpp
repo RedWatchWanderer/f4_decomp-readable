@@ -1573,7 +1573,7 @@ struct KeyedObject {
 // src: reasoned name (index of the element whose key at +0x60 equals *key, in read order; -1 when absent)
 int SegmentedPointerArray_IndexOfKey(SegmentedPointerArray* array, const uint32_t* key)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);
     void** current = it.current;
@@ -3866,7 +3866,7 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 // A refcounted entry: dispatch table in front, the shared count behind it.
 struct NiRefObject {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -3888,7 +3888,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
         NiRefObject* node = (--it)->node;
         if (node != 0) {
             if ((_InterlockedDecrement(&node->m_uiRefCount) & 0x3ff) == 0) {
-                node->Destroy();
+                node->DeleteThis();
             }
         }
     }

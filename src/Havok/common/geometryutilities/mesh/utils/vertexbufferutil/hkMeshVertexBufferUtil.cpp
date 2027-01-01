@@ -1807,13 +1807,11 @@ bool hkMeshVertexBufferUtil_bufferIsSkinnable(hkMeshVertexBuffer* vertexBuffer)
     hkVertexFormat_ctor_hkMeshVertexBuffer(vertexFmt);
     void** vt = *(void***)(void*)vertexBuffer;
     ((void(__cdecl*)(void*, void*))vt[6])(vertexBuffer, vertexFmt);
-    if (hkVertexFormat_findElementIndex(vertexFmt, hkVertexFormat_ComponentUsage::USAGE_POSITION, 0) >= 0) goto yes;
-    if (hkVertexFormat_findElementIndex(vertexFmt, hkVertexFormat_ComponentUsage::USAGE_NORMAL, 0) >= 0) goto yes;
-    if (hkVertexFormat_findElementIndex(vertexFmt, hkVertexFormat_ComponentUsage::USAGE_TANGENT, 0) >= 0) goto yes;
-    if (hkVertexFormat_findElementIndex(vertexFmt, hkVertexFormat_ComponentUsage::USAGE_BINORMAL, 0) >= 0) goto yes;
+    if (hkVertexFormat_findElementIndex(vertexFmt, hkVertexFormat_ComponentUsage::USAGE_POSITION, 0) >= 0 ||
+            hkVertexFormat_findElementIndex(vertexFmt, hkVertexFormat_ComponentUsage::USAGE_NORMAL, 0) >= 0) return true;
+    if (hkVertexFormat_findElementIndex(vertexFmt, hkVertexFormat_ComponentUsage::USAGE_TANGENT, 0) >= 0 ||
+            hkVertexFormat_findElementIndex(vertexFmt, hkVertexFormat_ComponentUsage::USAGE_BINORMAL, 0) >= 0) return true;
     return false;
-yes:
-    return true;
 }
 }   // namespace ns_hkMeshVertexBufferUtil_bufferIsSkinnable
 
@@ -2651,18 +2649,14 @@ void hkMeshVertexBufferUtil_convertUint8ToUint16(StringRow* source, StringRow* d
     uint64_t row = (uint32_t)rowCount;
     do
     {
-        int64_t i = 0;
-        while (i < n)
+        for (int64_t i = 0; i < n; ++i)
         {
             destData[i] = sourceData[i];
-            ++i;
         }
 
-        int64_t j = n;
-        while (j < m)
+        for (int64_t j = n; j < m; ++j)
         {
             destData[j] = sourceData[n - 1];
-            ++j;
         }
 
         destData = (uint16_t*)((uint8_t*)destData + destStride);
@@ -3438,34 +3432,33 @@ void quickSortRecursive(
     int i, j;
     __declspec(align(16)) Buf str;
 
-begin:
-    i = h;
-    j = d;
-    str = pArr[(d + h) >> 1];
+    for (;;) {
+        i = h;
+        j = d;
+        str = pArr[(d + h) >> 1];
 
-    do {
-        while (cmpLess(pArr[j], str)) j++;
-        while (cmpLess(str, pArr[i])) i--;
+        do {
+            while (cmpLess(pArr[j], str)) j++;
+            while (cmpLess(str, pArr[i])) i--;
 
-        if (i >= j) {
-            if (i != j) {
-                Buf& a = pArr[i];
-                Buf& b = pArr[j];
-                __declspec(align(16)) Buf t = a;
-                a = b;
-                b = t;
+            if (i >= j) {
+                if (i != j) {
+                    Buf& a = pArr[i];
+                    Buf& b = pArr[j];
+                    __declspec(align(16)) Buf t = a;
+                    a = b;
+                    b = t;
+                }
+                i--;
+                j++;
             }
-            i--;
-            j++;
-        }
-    } while (j <= i);
+        } while (j <= i);
 
-    if (d < i) {
-        quickSortRecursive(pArr, d, i, cmpLess);
-    }
-    if (j < h) {
+        if (d < i) {
+            quickSortRecursive(pArr, d, i, cmpLess);
+        }
+        if (j >= h) break;
         d = j;
-        goto begin;
     }
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkMeshVertexBuffer

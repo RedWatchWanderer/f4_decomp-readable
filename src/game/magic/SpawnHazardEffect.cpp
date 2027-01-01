@@ -769,7 +769,7 @@ public:
 struct Result1
 {
 	char pad00[0x78];
-	unsigned __int64 u78;
+	unsigned __int64 data_pAssociatedForm;
 };
 
 extern unsigned __int64 TaskQueueInterface_pInstance;
@@ -782,7 +782,7 @@ void SpawnHazardEffect_Start(SpawnHazardEffect* apThis)
 	unsigned __int64 r0 = apThis->pTarget->GetTargetStatsObject();
 	unsigned __int64 v0 = r0;
 	Result1* effectSetting = ActiveEffect_QEffectSetting(apThis);
-	if (effectSetting->u78)
+	if (effectSetting->data_pAssociatedForm)
 	{
 	if (v0)
 	{

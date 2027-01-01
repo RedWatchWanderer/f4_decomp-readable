@@ -214,20 +214,15 @@ namespace GameScript
         Entry* entry = CustomEventRelays_pTable;
         if (entry)
         {
-            uint32_t remaining = CustomEventRelays_uiSize;
-            if (remaining)
+            for (uint32_t remaining = CustomEventRelays_uiSize; remaining-- != 0;)
             {
-                do
+                if (entry->next)
                 {
-                    --remaining;
-                    if (entry->next)
-                    {
-                        BSTScatterTableKernel_NoOpFunctor_CustomEventRelay(entry, &entry->value);
-                        entry->next = 0;
-                        ((RelayStorage*)entry)->~RelayStorage();
-                    }
-                    ++entry;
-                } while (remaining);
+                    BSTScatterTableKernel_NoOpFunctor_CustomEventRelay(entry, &entry->value);
+                    entry->next = 0;
+                    ((RelayStorage*)entry)->~RelayStorage();
+                }
+                ++entry;
             }
         }
         else
@@ -3818,17 +3813,13 @@ void BSTScatterTableBase_KillTable_CustomEventRelay(BSTScatterTableBase* contain
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSTScatterTableDefaultKVStorage_dtor_CustomEventRelay(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSTScatterTableDefaultKVStorage_dtor_CustomEventRelay(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -3896,24 +3887,20 @@ void BSTScatterTableBase_KillTable_CustomEventTargets(EntryTable* table, EntryCa
 {
     TableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    CustomEventTargets* value = pentry->Value;
-                    pentry->pNext = 0;
-                    if (value) {
-                        if (_InterlockedDecrement(reinterpret_cast<long*>(&value->uiRefCount)) == 0) {
-                            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&value->field_10, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
-                            ReleaseStorage(value);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                CustomEventTargets* value = pentry->Value;
+                pentry->pNext = 0;
+                if (value) {
+                    if (_InterlockedDecrement(reinterpret_cast<long*>(&value->uiRefCount)) == 0) {
+                        BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&value->field_10, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
+                        ReleaseStorage(value);
                     }
-                    pentry->Key.~BSFixedString();
                 }
-                ++pentry;
-            } while (uisize != 0);
+                pentry->Key.~BSFixedString();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ReleaseStorage(table->entries);
@@ -5080,8 +5067,7 @@ void BSTScatterTableBase_dtor_CustomEventRelay(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {

@@ -1796,33 +1796,31 @@ void TESTopic_SetSceneforTopic(MapKey *key, MapValue *apScene) {
         if (table.updateExisting(entry, key, apScene))
           break;
         Entry *slot = 0;
-        if (!table.freeCount) {
-          goto growTable;
-        }
-        do {
-          --table.freeIndex;
-          table.freeIndex &= mask;
-          if (!table.entries[table.freeIndex].next)
-            slot = table.entries + table.freeIndex;
-        } while (!slot);
-        --table.freeCount;
-        Entry *home = table.bucket(entry->key);
-        if (entry == home) {
-          new (slot) Entry(key, apScene, entry->next);
-          entry->next = slot;
-        } else {
-          while (home->next != entry)
-            home = home->next;
-          memcpy_s(slot, sizeof(Entry), entry, sizeof(Entry));
-          home->next = slot;
-          entry->next = table.sentinel;
-          entry->key = key;
-          entry->value = apScene;
-        }
+        if (table.freeCount) {
+            do {
+              --table.freeIndex;
+              table.freeIndex &= mask;
+              if (!table.entries[table.freeIndex].next)
+                slot = table.entries + table.freeIndex;
+            } while (!slot);
+            --table.freeCount;
+            Entry *home = table.bucket(entry->key);
+            if (entry == home) {
+              new (slot) Entry(key, apScene, entry->next);
+              entry->next = slot;
+            } else {
+              while (home->next != entry)
+                home = home->next;
+              memcpy_s(slot, sizeof(Entry), entry, sizeof(Entry));
+              home->next = slot;
+              entry->next = table.sentinel;
+              entry->key = key;
+              entry->value = apScene;
+            }
 
-        break;
+            break;
+        }
       }
-    growTable:
       BSTScatterTableBase_Rehash_TESTopic_BGSScene(&table);
     }
   }

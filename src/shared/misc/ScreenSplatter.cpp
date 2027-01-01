@@ -502,7 +502,7 @@ extern "C" ScreenSplatterTextureManager BSTSingletonImplicit_ScreenSplatterTextu
 // src: PDB 1.10.155 BSTSingletonImplicit<ScreenSplatterTextureManager>::QInstance
 extern "C" ScreenSplatterTextureManager* BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance()
 {
-    long witness = BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_initBarrier;
+    unsigned int witness = BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_initBarrier;
     if (witness != 2)
     {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_initBarrier, 1, 0);

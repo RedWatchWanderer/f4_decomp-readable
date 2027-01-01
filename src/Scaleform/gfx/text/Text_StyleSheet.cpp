@@ -691,10 +691,10 @@ namespace ns_Scaleform_Render_Text_Style_ctor {
 struct Style
 {
 	char pad00[0x50];
-	unsigned __int64 u50;
-	unsigned int u58;
+	unsigned __int64 mParagraphFormat_pAllocator;
+	unsigned int mParagraphFormat_RefCount;
 	char pad5c[0x4];
-	unsigned __int64 u60;
+	unsigned __int64 mParagraphFormat_pTabStops;
 	unsigned __int64 u68;
 	unsigned int u70;
 };
@@ -703,11 +703,11 @@ void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Style* apThis);
 Style* Scaleform_Render_Text_Style_ctor(Style* apThis)
 {
 	Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(apThis);
-	apThis->u50 = 0;
-	apThis->u60 = 0;
+	apThis->mParagraphFormat_pAllocator = 0;
+	apThis->mParagraphFormat_pTabStops = 0;
 	apThis->u68 = 0;
 	apThis->u70 = 0;
-	apThis->u58 = 1;
+	apThis->mParagraphFormat_RefCount = 1;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_Text_Style_ctor

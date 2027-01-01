@@ -291,7 +291,7 @@ extern char IMovementSelectIdle_TypeString;
 class BSPathingStreamRead
 {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void V01();
     virtual void V02();
     virtual void V03();
@@ -476,7 +476,7 @@ void MovementHandlerAgentStandard_SaveGame(MovementHandlerAgentStandard* agent, 
 namespace ns_MovementHandlerAgentStandard_LoadGame {
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float&);
     virtual bool ReadDouble(double&);
     virtual bool ReadInt(int&);
@@ -495,7 +495,7 @@ public:
     virtual void Slot16();
     virtual void GetType();
     virtual void GetStaticDataVersionNumber();
-    virtual unsigned int GetVersion() const;
+    virtual unsigned int GetDynamicDataVersionNumber() const;
 };
 
 
@@ -562,7 +562,7 @@ void MovementHandlerAgentStandard::LoadGame(BSPathingStreamRead& arStream)
     currentState = static_cast<State>(state);
 
     ReadPoint(arStream, lastRequestedVelocity);
-    if (arStream.GetVersion() >= 9)
+    if (arStream.GetDynamicDataVersionNumber() >= 9)
         arStream.ReadBool(useRequestedMovement);
     else
         useRequestedMovement = false;

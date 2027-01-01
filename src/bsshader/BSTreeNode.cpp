@@ -129,9 +129,15 @@ public:
     virtual void Seek() = 0;
     virtual void GetPosition() = 0;
     virtual void GetBufferInfo() = 0;
-    virtual uint64_t Read(void* dst, uint32_t size) = 0;
+    virtual uint64_t DoRead(void* dst, uint32_t size) = 0;
 
     uint64_t m_uiAbsoluteCurrentPos; // +0x08
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream
@@ -197,13 +203,13 @@ void BSTreeNode::LoadBinary(NiStream& arStream)
 
     int iSize;
     NiBinaryStream* buf = arStream.m_pkIstr;
-    buf->m_uiAbsoluteCurrentPos += buf->Read(&iSize, sizeof(iSize));
+    buf->Read(&iSize, sizeof(iSize));
     for (int i = 0; i < iSize; ++i)
         arStream.ReadLinkID();
     kTrunkBones.SetSize(iSize);
 
     buf = arStream.m_pkIstr;
-    buf->m_uiAbsoluteCurrentPos += buf->Read(&iSize, sizeof(iSize));
+    buf->Read(&iSize, sizeof(iSize));
     for (int i = 0; i < iSize; ++i)
         arStream.ReadLinkID();
     kBranchBones.SetSize(iSize);
@@ -331,9 +337,15 @@ struct NiBinaryStream
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Write(const void* data, uint32_t size);  // slot 6
+    virtual uint64_t DoWrite(const void* data, uint32_t size);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 0x08
+    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // Stream that objects save themselves into.
@@ -381,13 +393,13 @@ void BSTreeNode::SaveBinary(NiStream& arStream)
 
     uint32_t count = kTrunkBones.size;
     NiBinaryStream* writer = arStream.m_pkOstr;
-    writer->m_uiAbsoluteCurrentPos += writer->Write(&count, 4);
+    writer->Write(&count, 4);
     for (uint32_t i = 0; i < kTrunkBones.size; ++i)
         arStream.SaveLinkID(kTrunkBones[i]);
 
     count = kBranchBones.size;
     writer = arStream.m_pkOstr;
-    writer->m_uiAbsoluteCurrentPos += writer->Write(&count, 4);
+    writer->Write(&count, 4);
     for (uint32_t i = 0; i < kBranchBones.size; ++i)
         arStream.SaveLinkID(kBranchBones[i]);
 }

@@ -2372,7 +2372,7 @@ struct BSPathingStreamRead
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual uint8_t unknown060(uint32_t* outValue);
+    virtual uint8_t DoReadNumericID(uint32_t* outValue);
 };
 
 struct BSNavmeshInfoMap
@@ -2387,7 +2387,7 @@ extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pIns
 uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_BSPathingLocation(BSPathingStreamRead* object, void** arpVal)
 {
     uint32_t infoID = 0;
-    uint8_t bret = object->unknown060(&infoID);
+    uint8_t bret = object->DoReadNumericID(&infoID);
     if (infoID != 0)
     {
         *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(infoID);

@@ -793,7 +793,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v003();
-    virtual NiAVObject* v004();
+    virtual NiAVObject* IsNode();
     virtual void IsSwitchNode();
     virtual NiAVObject* IsFadeNode();
 
@@ -1166,7 +1166,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
                     NiAVObject* pav = apRef->Get3D();
                     if (pav)
                     {
-                        NiAVObject* pNode = pav->v004();
+                        NiAVObject* pNode = pav->IsNode();
                         if (pNode && TestBit(pNode->m_uFlags, 14))
                         {
                             NiAVObject* pGeom = pNode->IsFadeNode();

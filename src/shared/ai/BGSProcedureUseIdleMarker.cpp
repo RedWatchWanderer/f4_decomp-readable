@@ -297,6 +297,7 @@ struct HandleObject
 {
     const void* const* vtable;  // 00
     uint32_t handleAndRefCount;  // 08
+    unsigned int QHandleEntryIndex() const { return handleAndRefCount >> 11; }
 };
 
 struct HandleEntry
@@ -314,7 +315,7 @@ inline bool IsHandleValid(const uint32_t& handle)
     HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
     uint32_t state = entry.state;
     if ((state & 0x4000000) && ((handle ^ state) & 0x3e00000) == 0)
-        return (entry.object->handleAndRefCount >> 11) == index;
+        return entry.object->QHandleEntryIndex() == index;
     return false;
 }
 
@@ -651,7 +652,7 @@ extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BGSProcedureUseIdleMarkerExecState_CleanUp(void* self, layout::BGSProcedureCleanUpContext* objPtr)
 {
     Actor* ractor = objPtr->rActor;
-    void* pproc = ractor->pCurrentProcess;
+    AIProcess* pproc = ractor->pCurrentProcess;
     if (pproc != nullptr) {
         AIProcess_StopCurrentIdle(pproc, ractor, 0, 1);
         uint32_t value = BSUntypedPointerHandle_21_5_hNull;

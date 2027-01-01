@@ -1825,7 +1825,7 @@ struct Object2
     int eCurrentPriority;
     int uiOwnerID;
     int Flags;
-    void* m38;
+    void* UpdateTimer;
     int fMaxDistance;
     uint8_t bTrackLastSeen;
     uint8_t pad45[0x3];
@@ -1855,7 +1855,7 @@ CombatMeleeAimController* CombatMeleeAimController_Clone(Object2* apArg1)
         clone->eCurrentPriority = apArg1->eCurrentPriority;
         clone->uiOwnerID = apArg1->uiOwnerID;
         clone->Flags = apArg1->Flags;
-        clone->UpdateTimer = apArg1->m38;
+        clone->UpdateTimer = apArg1->UpdateTimer;
         clone->m0 = CombatTrackTargetAimController_vftable;
         clone->fMaxDistance = apArg1->fMaxDistance;
         clone->bTrackLastSeen = apArg1->bTrackLastSeen;
@@ -2334,9 +2334,7 @@ uint8_t CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex(uint64
 
   calculateFireLocationOffset = CombatProjectileAimController_CalculateFireLocationOffset(apActor, aEquipIndex, arStance, arAimAngles, (uint64_t)arFireLocation);
   ActorUtils_ApplyActorRotation(arActorRotation, (uint64_t)arFireLocation);
-  arFireLocation->x = arActorLocation->x + arFireLocation->x;
-  arFireLocation->y = arActorLocation->y + arFireLocation->y;
-  arFireLocation->z = arActorLocation->z + arFireLocation->z;
+  *arFireLocation += *arActorLocation;
   return calculateFireLocationOffset;
 }
 
@@ -2550,7 +2548,7 @@ apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fProjectileSpeed,4,4);apLoad
 namespace ns_CombatProjectileAimController_FinishLoadGame {
 struct NiRefObject {
     virtual void s0();
-    virtual __int64 s1();
+    virtual __int64 DeleteThis();
 };
 
 struct HandleManager {
@@ -2705,7 +2703,7 @@ void CombatProjectileAimController_FinishLoadGame(__int64 self)
             t33 = (unsigned int)((unsigned int)(v1039) & 1023);
             if (t33 == (unsigned int)0) {
                 v1163 = (__int64)(*(__int64*)((char*)(v1160)));
-                v1039 = (__int64)((NiRefObject*)(v1160))->s1();
+                v1039 = (__int64)((NiRefObject*)(v1160))->DeleteThis();
             }
         }
     }
@@ -2787,7 +2785,7 @@ void CombatProjectileAimController::CalculateAimOffset(Actor *apTarget, const Ni
   if (aeLOSLocation && !hasFlag(15) &&
       (TargetLocation - AnticipatedFireLocation).lengthSquared() >
           fCombatAimProjectileAdjacentLocationDistance_uValue_str * fCombatAimProjectileAdjacentLocationDistance_uValue_str) {
-    int eadjacentLOSLocation = ACTOR_LOS_LOCATION_TORSO;
+    ACTOR_LOS_LOCATION eadjacentLOSLocation = ACTOR_LOS_LOCATION_TORSO;
     if (aeLOSLocation == ACTOR_LOS_LOCATION_TORSO)
       eadjacentLOSLocation = BSRandom_UnsignedInt() < 0x7fffffffu ? ACTOR_LOS_LOCATION_HEAD : ACTOR_LOS_LOCATION_FEET;
     NiPoint3 adjacentAttackOffset = CombatUtilities_GetTargetAttackOffset(apTarget, eadjacentLOSLocation);
@@ -3397,7 +3395,7 @@ ProjectileData::~ProjectileData() throw()
 // @f4 0x140ff5a60  game/ai/combat/CombatAimController.cpp:1800
 namespace ns_CombatProjectileDebugData_LoadGame {
 struct Reader;
-struct NiRefObject { virtual ~NiRefObject(); virtual void Delete() = 0; long count; };
+struct NiRefObject { virtual ~NiRefObject(); virtual void DeleteThis() = 0; long count; };
 static NiRefObject* GetReference(Projectile* projectile)
 {
     return reinterpret_cast<NiRefObject*>(reinterpret_cast<char*>(projectile) + 0x20);
@@ -3477,7 +3475,7 @@ static inline void AssignProjectile(Projectile*& slot, Projectile* projectile)
         slot = projectile;
         if (previous) {
             NiRefObject* ref = GetReference(previous);
-            if (!(_InterlockedDecrement(&ref->count) & 0x3ff)) ref->Delete();
+            if (!(_InterlockedDecrement(&ref->count) & 0x3ff)) ref->DeleteThis();
         }
     }
 }

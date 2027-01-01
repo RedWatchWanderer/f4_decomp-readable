@@ -14,6 +14,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiPSysModifier.h"
 #include "types/BSMasterParticleSystem.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141ce51e0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:313
 namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers {
@@ -70,7 +71,7 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(input)->Read(&value, sizeof(T));
 }
 
 template <class T>

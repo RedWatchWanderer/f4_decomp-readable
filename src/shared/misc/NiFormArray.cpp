@@ -298,7 +298,7 @@ struct Object
     void* m_pBase;
     unsigned int m_uiMaxSize;
     unsigned int m_uiSize;
-    int m18;
+    unsigned int m_uiESize;
 };
 
 void* NiMalloc_uint64(unsigned __int64, int);
@@ -309,7 +309,6 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
     int cur;
     void* value2;
     void* pSaveBase;
-    int cur2;
     int value5;
     int cur3;
     if (apArg1 != uiMaxSize->m_uiMaxSize)
@@ -323,7 +322,7 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
                 {
                     value2 = uiMaxSize->m_pBase;
                     ((void**)uiMaxSize->m_pBase)[(unsigned int)cur] = 0;
-                    --uiMaxSize->m18;
+                    --uiMaxSize->m_uiESize;
                 }
                 cur = cur + 1;
             } while (((unsigned int)(cur)) < uiMaxSize->m_uiSize);
@@ -334,32 +333,25 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
         if (apArg1 != 0)
         {
             uiMaxSize->m_pBase = (NiMalloc_uint64(((unsigned __int64)(unsigned int)apArg1) << 3, apArg1));
-            cur2 = 0;
-            if (uiMaxSize->m_uiSize > 0)
+            for (int cur2 = 0; ((unsigned int)(cur2)) < uiMaxSize->m_uiSize; ++cur2)
             {
+                (*(void**)((uint8_t*)uiMaxSize->m_pBase + (((unsigned __int64)(unsigned int)cur2) * 8))) = (*(void**)((uint8_t*)pSaveBase + (((unsigned __int64)(unsigned int)cur2) * 8)));
+            }
+            if (!(uiMaxSize->m_uiSize >= uiMaxSize->m_uiMaxSize))
+            {
+                value5 = uiMaxSize->m_uiSize;
+                cur3 = value5;
                 do
                 {
-                    (*(void**)((uint8_t*)uiMaxSize->m_pBase + (((unsigned __int64)(unsigned int)cur2) * 8))) = (*(void**)((uint8_t*)pSaveBase + (((unsigned __int64)(unsigned int)cur2) * 8)));
-                    cur2 = cur2 + 1;
-                } while (((unsigned int)(cur2)) < uiMaxSize->m_uiSize);
+                    ((void**)uiMaxSize->m_pBase)[(unsigned int)cur3] = 0;
+                    cur3 = cur3 + 1;
+                } while (((unsigned int)(cur3)) < uiMaxSize->m_uiMaxSize);
             }
-            if (uiMaxSize->m_uiSize >= uiMaxSize->m_uiMaxSize)
-            {
-                goto L_b7;
-            }
-            value5 = uiMaxSize->m_uiSize;
-            cur3 = value5;
-            do
-            {
-                ((void**)uiMaxSize->m_pBase)[(unsigned int)cur3] = 0;
-                cur3 = cur3 + 1;
-            } while (((unsigned int)(cur3)) < uiMaxSize->m_uiMaxSize);
         }
         else
         {
             uiMaxSize->m_pBase = 0;
         }
-        L_b7: ;
         NiFree_NiMemoryDefines(pSaveBase);
     }
 }

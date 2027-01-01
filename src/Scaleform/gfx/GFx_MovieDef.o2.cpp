@@ -1945,19 +1945,14 @@ void Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::Allocat
     if (newSize > oldSize)
     {
         Scaleform::GFx::TimelineDef::Frame* frame = this->Data + oldSize;
-        unsigned __int64 count = newSize - oldSize;
-        if (count != 0)
+        for (unsigned __int64 count = newSize - oldSize; count != 0; --count)
         {
-            do
+            if (frame)
             {
-                if (frame)
-                {
-                    frame->pTagPtrList = 0;
-                    frame->TagCount = 0;
-                }
-                ++frame;
-                --count;
-            } while (count != 0);
+                frame->pTagPtrList = 0;
+                frame->TagCount = 0;
+            }
+            ++frame;
         }
     }
 }

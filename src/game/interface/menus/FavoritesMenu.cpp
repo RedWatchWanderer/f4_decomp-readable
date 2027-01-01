@@ -995,26 +995,27 @@ public:
         do
         {
             if (pEntry->kKey == kKey)
-                goto found;
+            {
+                entry_type* pNext = pEntry->pNext;
+                if (pNext == pSentinel)
+                {
+                    if (pPrev)
+                        pPrev->pNext = pSentinel;
+                    pEntry->pNext = 0;
+                }
+                else
+                {
+                    pEntry->pNext = 0;
+                    memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
+                    pNext->pNext = 0;
+                }
+                ++uiFree;
+                return;
+            }
             pPrev = pEntry;
             pEntry = pEntry->pNext;
         } while (pEntry != pSentinel);
         return;
-    found:
-        entry_type* pNext = pEntry->pNext;
-        if (pNext == pSentinel)
-        {
-            if (pPrev)
-                pPrev->pNext = pSentinel;
-            pEntry->pNext = 0;
-        }
-        else
-        {
-            pEntry->pNext = 0;
-            memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
-            pNext->pNext = 0;
-        }
-        ++uiFree;
     }
 
 private:
@@ -1221,15 +1222,11 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
         v1030 = (__int64)(v1029 + t5);
         t6 = (__int64)(v1030 << (int)3);
         v1031 = (__int64)(v1025 + t6);
-        if (v1031 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1031) + 16) != (__int64)0) {
-                LocalL:;
+        if (v1031 != (__int64)0 && (__int64)*(__int64*)((char*)(v1031) + 16) != (__int64)0) {
+            do {
                 if ((__int64)*(__int64*)((char*)(v1031)) == v1010) goto LType;
                 v1031 = (__int64)(*(__int64*)((char*)(v1031) + 16));
-                if (v1031 != (__int64)0) {
-                    if (v1031 != (__int64)*(__int64*)((char*)(v1007) + 16)) goto LocalL;
-                }
-            }
+            } while (v1031 != (__int64)0 && v1031 != (__int64)*(__int64*)((char*)(v1007) + 16));
         }
     }
     v1032 = (__int64)((__int64)&v_lh3);
@@ -3973,16 +3970,12 @@ void BSTScatterTableBase_KillTable_BGSConstructibleObject_BSTSetKeyValuePolicy(E
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -4541,16 +4534,12 @@ void BSTScatterTableBase_dtor_BGSConstructibleObject_BSTSetKeyValuePolicy(BSTSca
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSConstructibleObject_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_BGSConstructibleObject_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4597,8 +4586,7 @@ void BSTScatterTableBase_dtor_FavoritesMenu(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_FavoritesMenu(entry, &entry->owner);
                 entry->data = 0;

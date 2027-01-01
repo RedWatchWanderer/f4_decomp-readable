@@ -1230,7 +1230,7 @@ unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWea
                                   unsigned auiShotCount) {
   if (PlayerCharacter_IsGodMode())
     return 100;
-  unsigned uiloadedAmmo;
+  int uiloadedAmmo;
   {
     ScopedInventoryChangeMessageContext scopedMessageContext;
     PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(&scopedMessageContext, true, false);

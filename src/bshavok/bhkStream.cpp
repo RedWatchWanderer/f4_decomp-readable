@@ -86,11 +86,11 @@ public:
     virtual void Seek(int offset);
     virtual unsigned int GetPosition() const;
     virtual void SetEndianSwap(bool swap);
-    virtual size_t Read(void* destination, size_t size);
+    virtual size_t DoRead(void* destination, size_t size);
 
     size_t m_uiAbsoluteCurrentPos;
     void ReadBytes(void* destination, size_t size) {
-        m_uiAbsoluteCurrentPos += Read(destination, size);
+        m_uiAbsoluteCurrentPos += DoRead(destination, size);
     }
 };
 
@@ -237,9 +237,9 @@ public:
     virtual void GetPosition() throw();
     virtual void GetBufferInfo() throw();
     virtual void DoRead() throw();
-    virtual unsigned __int64 Write(void const* buf, size_t numBytes) throw();
+    virtual unsigned __int64 DoWrite(void const* buf, size_t numBytes) throw();
     unsigned __int64 m_uiAbsoluteCurrentPos;
-    void Save(const void* buf, unsigned int n) { m_uiAbsoluteCurrentPos += Write(buf, n); }
+    void Save(const void* buf, unsigned int n) { m_uiAbsoluteCurrentPos += DoWrite(buf, n); }
 };
 
 class NiStream

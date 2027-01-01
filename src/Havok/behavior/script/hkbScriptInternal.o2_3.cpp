@@ -1822,7 +1822,7 @@ namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_Action {
 struct Node
 {
     uint8_t unk00[0x600];
-    Node* unk600;
+    Node* m_buffer;
     uint8_t unk608[0x18];
     Node* unk620;
     uint8_t unk628[8];
@@ -1845,7 +1845,7 @@ hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getS
     {
         Node* parent = node->unk620;
         result->m_iterNode = parent;
-        result->m_iterPos = parent->unk600;
+        result->m_iterPos = parent->m_buffer;
         result->m_index = 0;
     }
     else
@@ -2063,7 +2063,7 @@ namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_ConstructorState 
 struct Node
 {
     uint8_t unk00[0x440];
-    Node* unk440;
+    Node* m_buffer;
     uint8_t unk448[0x18];
     Node* unk460;
     uint8_t unk468[8];
@@ -2085,7 +2085,7 @@ hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getS
     {
         Node* parent = node->unk460;
         result->m_iterNode = parent;
-        result->m_iterPos = parent->unk440;
+        result->m_iterPos = parent->m_buffer;
         result->m_index = 0;
     }
     else
@@ -2187,7 +2187,7 @@ namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_ExpListEntry {
 struct Node
 {
     uint8_t unk00[0x560];
-    void* unk560;
+    void* m_buffer;
     uint8_t unk568[0x18];
     Node* unk580;
     uint8_t unk588[8];
@@ -2209,7 +2209,7 @@ hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getS
     {
         Node* parent = node->unk580;
         result->m_iterNode = parent;
-        result->m_iterPos = parent->unk560;
+        result->m_iterPos = parent->m_buffer;
         result->m_index = 0;
     }
     else
@@ -2227,7 +2227,7 @@ namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_FunctionGeneratio
 struct Node
 {
     uint8_t unk00[0x7840];
-    Node* unk7840;
+    Node* m_buffer;
     uint8_t unk7848[0x18];
     Node* unk7860;
     uint8_t unk7868[8];
@@ -2249,7 +2249,7 @@ hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getS
     {
         Node* parent = node->unk7860;
         result->m_iterNode = parent;
-        result->m_iterPos = parent->unk7840;
+        result->m_iterPos = parent->m_buffer;
         result->m_index = 0;
     }
     else
@@ -2545,7 +2545,7 @@ struct Object
 {
     uint8_t pad0[0x18];
     void* m18; // +0x18
-    void* m20; // +0x20
+    void* m_structIndex_v; // +0x20
 };
 
 struct Object2
@@ -2558,7 +2558,7 @@ struct Object2
 Object2* hkbInternal_hks_CodeGenerator_ExpDescription_getStructIndex(Object* apArg1, Object2* apArg2)
 {
     apArg2->m0 = apArg1->m18;
-    apArg2->v = apArg1->m20;
+    apArg2->v = apArg1->m_structIndex_v;
     return apArg2;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_ExpDescription_getStructIndex
@@ -4171,7 +4171,7 @@ struct HksObject
 struct Object3
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* v; // +0x8
     unsigned char m10; // +0x10
 };
 
@@ -4180,7 +4180,7 @@ void hkbInternal_hks_obj_push(lua_State* s, HksObject* obj)
 {
     Object3* value = s->m_apistack_top;
     s->m_apistack_top->m0 = obj->m0;
-    value->m8 = obj->v;
+    value->v = obj->v;
     s->m_apistack_top = (Object3*)&value->m10;
 }
 }   // namespace ns_hkbInternal_hks_obj_push
@@ -4424,7 +4424,7 @@ struct HksObject
 struct Object3
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* v; // +0x8
     unsigned char m10; // +0x10
 };
 
@@ -4433,7 +4433,7 @@ void hkbInternal_hksi_hks_obj_push(lua_State* s, HksObject* obj)
 {
     Object3* value = s->m_apistack_top;
     s->m_apistack_top->m0 = obj->m0;
-    value->m8 = obj->v;
+    value->v = obj->v;
     s->m_apistack_top = (Object3*)&value->m10;
 }
 }   // namespace ns_hkbInternal_hksi_hks_obj_push

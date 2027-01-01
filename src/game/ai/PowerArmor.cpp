@@ -2122,7 +2122,7 @@ int PowerArmor_lambda_e1854635_operator_call(__int64 self, __int64 arEquippedIte
     unsigned char ok2;
     __int64 f8;
     __int64 framePtr;
-    int uistackcount;
+    unsigned int uistackcount;
     __int64 f16;
     __int64 armorAddr;
     __int64 countAddr;
@@ -13963,10 +13963,8 @@ struct BGSInventoryItem {
 BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_9e61a92d(BGSInventoryItem* apItem, const LocalLambda& arFunctor)
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    Stack* pstack = apItem->spStackData;
-    while (eResult == BSContainer::Continue && pstack) {
+    for (Stack* pstack = apItem->spStackData; eResult == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         eResult = arFunctor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return eResult;
 }
@@ -15838,7 +15836,7 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 class NiRefObject {
 public:
     virtual void Unknown00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -15858,7 +15856,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pow
         --slot;
         NiRefObject* object = slot->object;
         if (object && (_InterlockedDecrement((long*)&object->m_uiRefCount) & 0x3ff) == 0) {
-            object->Destroy();
+            object->DeleteThis();
         }
     } while (--index >= 0);
 }

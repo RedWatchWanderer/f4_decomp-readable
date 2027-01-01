@@ -246,7 +246,7 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* item) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x3fff) == 0) {
             Sleep(0);
@@ -255,7 +255,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* ite
         }
     }
     QueueA[i & 0x3fff] = item;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x3fff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {

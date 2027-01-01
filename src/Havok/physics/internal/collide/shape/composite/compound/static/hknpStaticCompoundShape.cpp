@@ -2680,6 +2680,14 @@ extern "C" int hkcdTreeQueries_IfProcessChildren_call_AabbOverlapsNoEarlyExitWra
 
 // @f4 0x141547d70  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_ClosestFromAabbWrapper {
+namespace hkcdStaticTree
+{
+    template <int BITS> struct Filtering;
+    template <> struct Filtering<1>
+    {
+        static int get(const unsigned int* data, int index) { return (data[index / 32] >> (index % 32)) & 1; }
+    };
+}
 struct hknpShapeKeyMask;
 class hknpStaticCompoundShape;
 class hknpStaticCompoundShapeInternals;
@@ -2695,7 +2703,7 @@ struct hknpStaticCompoundShapeKeyMask
 
     __forceinline hkBool32 isNodeEnabled(int nodeIndex) const
     {
-        return ((m_filter[nodeIndex / 32] >> (nodeIndex % 32)) & 1) != 0;
+        return hkcdStaticTree::Filtering<1>::get(m_filter.begin(), nodeIndex) != 0;
     }
 
     static __forceinline hkBool32 isNodeEnabled(const hknpStaticCompoundShapeKeyMask* mask, int nodeIndex)
@@ -7335,6 +7343,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -7349,7 +7358,7 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
 
         __forceinline hkInt32 getInstanceId() const {
-            return (m_node->m_dataHi << 16) | m_node->m_dataLo;
+            return m_node->getData();
         }
     };
 
@@ -7934,22 +7943,8 @@ __forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
-    hkVector4f c0 = rotation.getColumn<0>();
-    hkVector4f c1 = rotation.getColumn<1>();
-    hkVector4f c2 = rotation.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, 0xe4);
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, 0xd4);
-    c2.m_quad = ctmp;
     hkVector4f t0; t0.setSub(b, a.getTranslation());
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x00);
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x55);
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0xaa);
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0.m_quad, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1.m_quad, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2.m_quad, b2);
-    out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
+    out._setRotatedInverseDir(rotation, t0);
 }
 
 __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
@@ -8550,22 +8545,8 @@ __forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
-    hkVector4f c0 = rotation.getColumn<0>();
-    hkVector4f c1 = rotation.getColumn<1>();
-    hkVector4f c2 = rotation.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, 0xe4);
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, 0xd4);
-    c2.m_quad = ctmp;
     hkVector4f t0; t0.setSub(b, a.getTranslation());
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x00);
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x55);
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0xaa);
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0.m_quad, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1.m_quad, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2.m_quad, b2);
-    out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
+    out._setRotatedInverseDir(rotation, t0);
 }
 
 __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
@@ -8755,8 +8736,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -10926,6 +10906,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -11147,7 +11128,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -11534,6 +11515,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -11752,7 +11734,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -12138,6 +12120,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -12152,7 +12135,7 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
 
         __forceinline hkInt32 getInstanceId() const {
-            return (m_node->m_dataHi << 16) | m_node->m_dataLo;
+            return m_node->getData();
         }
     };
 
@@ -12731,6 +12714,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -12745,7 +12729,7 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
 
         __forceinline hkInt32 getInstanceId() const {
-            return (m_node->m_dataHi << 16) | m_node->m_dataLo;
+            return m_node->getData();
         }
     };
 
@@ -13792,22 +13776,8 @@ __forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
-    hkVector4f c0 = rotation.getColumn<0>();
-    hkVector4f c1 = rotation.getColumn<1>();
-    hkVector4f c2 = rotation.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, 0xe4);
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, 0xd4);
-    c2.m_quad = ctmp;
     hkVector4f t0; t0.setSub(b, a.getTranslation());
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x00);
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x55);
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0xaa);
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0.m_quad, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1.m_quad, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2.m_quad, b2);
-    out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
+    out._setRotatedInverseDir(rotation, t0);
 }
 
 __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
@@ -14807,22 +14777,8 @@ __forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
-    hkVector4f c0 = rotation.getColumn<0>();
-    hkVector4f c1 = rotation.getColumn<1>();
-    hkVector4f c2 = rotation.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, 0xe4);
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, 0xd4);
-    c2.m_quad = ctmp;
     hkVector4f t0; t0.setSub(b, a.getTranslation());
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x00);
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x55);
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0xaa);
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0.m_quad, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1.m_quad, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2.m_quad, b2);
-    out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
+    out._setRotatedInverseDir(rotation, t0);
 }
 
 __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
@@ -15504,8 +15460,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -16613,8 +16568,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -17174,8 +17128,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -19945,6 +19898,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -20166,7 +20120,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -20555,6 +20509,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -20773,7 +20728,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -21134,6 +21089,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -21309,7 +21265,7 @@ __forceinline void processRayCastLeaf(StaticRayCast* rc, const StaticNodeContext
 
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
     const hknpCompoundShape* compound = rc->m_shape;
-    const hkInt32 instanceId = (node->m_dataHi << 16) | node->m_dataLo;
+    const hkInt32 instanceId = node->getData();
     const hknpShapeInstance& instance = compound->m_instances[static_cast<hkInt16>(instanceId)];
     if ((static_cast<hkUint8>(instance.getFlags() >> 6) & 1) == 0) {
         return;
@@ -21637,6 +21593,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -21855,7 +21812,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -22232,6 +22189,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -22246,7 +22204,7 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
 
         __forceinline hkInt32 getInstanceId() const {
-            return (m_node->m_dataHi << 16) | m_node->m_dataLo;
+            return m_node->getData();
         }
     };
 
@@ -22826,6 +22784,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -22840,7 +22799,7 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
 
         __forceinline hkInt32 getInstanceId() const {
-            return (m_node->m_dataHi << 16) | m_node->m_dataLo;
+            return m_node->getData();
         }
     };
 
@@ -23449,6 +23408,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -23667,7 +23627,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -24036,6 +23996,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -24254,7 +24215,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -24638,6 +24599,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -24652,7 +24614,7 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
 
         __forceinline hkInt32 getInstanceId() const {
-            return (m_node->m_dataHi << 16) | m_node->m_dataLo;
+            return m_node->getData();
         }
     };
 
@@ -25234,6 +25196,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -25248,7 +25211,7 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
 
         __forceinline hkInt32 getInstanceId() const {
-            return (m_node->m_dataHi << 16) | m_node->m_dataLo;
+            return m_node->getData();
         }
     };
 
@@ -26397,22 +26360,8 @@ __forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
-    hkVector4f c0 = rotation.getColumn<0>();
-    hkVector4f c1 = rotation.getColumn<1>();
-    hkVector4f c2 = rotation.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, 0xe4);
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, 0xd4);
-    c2.m_quad = ctmp;
     hkVector4f t0; t0.setSub(b, a.getTranslation());
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x00);
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x55);
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0xaa);
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0.m_quad, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1.m_quad, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2.m_quad, b2);
-    out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
+    out._setRotatedInverseDir(rotation, t0);
 }
 
 __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
@@ -26605,8 +26554,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -27175,8 +27123,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -27583,22 +27530,8 @@ __forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
-    hkVector4f c0 = rotation.getColumn<0>();
-    hkVector4f c1 = rotation.getColumn<1>();
-    hkVector4f c2 = rotation.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, 0xe4);
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, 0xd4);
-    c2.m_quad = ctmp;
     hkVector4f t0; t0.setSub(b, a.getTranslation());
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x00);
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x55);
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0xaa);
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0.m_quad, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1.m_quad, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2.m_quad, b2);
-    out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
+    out._setRotatedInverseDir(rotation, t0);
 }
 
 __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
@@ -27791,8 +27724,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -28753,22 +28685,8 @@ __forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
-    hkVector4f c0 = rotation.getColumn<0>();
-    hkVector4f c1 = rotation.getColumn<1>();
-    hkVector4f c2 = rotation.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, 0xe4);
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, 0xd4);
-    c2.m_quad = ctmp;
     hkVector4f t0; t0.setSub(b, a.getTranslation());
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x00);
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x55);
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0xaa);
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0.m_quad, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1.m_quad, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2.m_quad, b2);
-    out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
+    out._setRotatedInverseDir(rotation, t0);
 }
 
 __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
@@ -31701,6 +31619,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -31922,7 +31841,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -32314,6 +32233,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -32532,7 +32452,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -32904,6 +32824,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -33122,7 +33043,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -38172,8 +38093,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
                 nmp = output->m_transformedAabb;
                 nmp.expandBy(dist);
             }
-            nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-            nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+            nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
         }
     }
 }
@@ -39957,8 +39877,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
                 nmp = output->m_transformedAabb;
                 nmp.expandBy(dist);
             }
-            nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-            nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+            nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
         }
     }
 }
@@ -52505,7 +52424,7 @@ int64_t hkcdDynamicTree_DynamicStorage_allocateNode_CodecRawUlong(hkcdDynamicTre
         GrowTag tag;
         hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUlong(pool, &tag, 1);
     }
-    int64_t newNode = pool->m_firstFree;
+    unsigned __int64 newNode = pool->m_firstFree;
     pool->m_firstFree = pool->m_nodes_m_data[static_cast<int32_t>(newNode)].next;
     return newNode;
 }
@@ -53962,11 +53881,11 @@ class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void reset();
     virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();  // 30
+    virtual void hasHit();
+    virtual void getNumHits();
+    virtual void getHits();  // 30
 };
 
 struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
@@ -53986,7 +53905,7 @@ struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
 
 void hknpCompoundShapeInternals_ScaleAndTransformCollector::hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpStaticCompoundShapeInternals()
 {
-    m_childCollector->Unk06();
+    m_childCollector->getHits();
 }
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpStaticCompoundShapeInternals
 
@@ -54226,10 +54145,10 @@ class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void reset();
     virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();  // 28
+    virtual void hasHit();
+    virtual void getNumHits();  // 28
 };
 
 struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
@@ -54249,7 +54168,7 @@ struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
 
 void hknpCompoundShapeInternals_ScaleAndTransformCollector::hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpStaticCompoundShapeInternals()
 {
-    m_childCollector->Unk05();
+    m_childCollector->getNumHits();
 }
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpStaticCompoundShapeInternals
 
@@ -54504,9 +54423,9 @@ class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void reset();
     virtual void Unk03();
-    virtual void Unk04();  // 20
+    virtual void hasHit();  // 20
 };
 
 struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
@@ -54526,7 +54445,7 @@ struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
 
 void hknpCompoundShapeInternals_ScaleAndTransformCollector::hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpStaticCompoundShapeInternals()
 {
-    m_childCollector->Unk04();
+    m_childCollector->hasHit();
 }
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpStaticCompoundShapeInternals
 
@@ -55866,8 +55785,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -56436,8 +56354,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -56862,7 +56779,7 @@ class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();  // 10
+    virtual void reset();  // 10
 };
 
 struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
@@ -56882,7 +56799,7 @@ struct hknpCompoundShapeInternals_ScaleAndTransformCollector {
 
 void hknpCompoundShapeInternals_ScaleAndTransformCollector::hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpStaticCompoundShapeInternals()
 {
-    m_childCollector->Unk02();
+    m_childCollector->reset();
 }
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpStaticCompoundShapeInternals
 
@@ -57410,11 +57327,11 @@ void hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap(hkArray
     this_->m_data = a->m_data;
     a->m_data = d;
 
-    unsigned int c = this_->m_size;
+    int c = this_->m_size;
     this_->m_size = a->m_size;
     a->m_size = c;
 
-    unsigned int s = this_->m_capacityAndFlags;
+    int s = this_->m_capacityAndFlags;
     this_->m_capacityAndFlags = a->m_capacityAndFlags;
     a->m_capacityAndFlags = s;
 }
@@ -57452,7 +57369,7 @@ extern uint64_t hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUlong(uint64
 int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong(DynamicStorage* self,layout::hkResult* res)
 {
   int value1;
-  int64_t newNode;
+  unsigned __int64 newNode;
   int *codecRawUlong;
   uint8_t buffer8 [8];
 

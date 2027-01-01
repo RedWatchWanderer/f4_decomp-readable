@@ -753,16 +753,13 @@ static inline StringDataPtr toStringDataPtr(const unsigned char* d)
 bool Multiname::IsNumericType(const ConstPool& cp) const
 {
     bool result = IsFixedNumType(cp);
-    if (result)
-        goto done;
-    if (isQName(Kind))
+    if (!result && isQName(Kind))
     {
         StringDataPtr name = toStringDataPtr((const unsigned char*)cp.ConstStr.Data[NameIndex].Data);
         const NamespaceInfo& ns = cp.GetNamespace(Ind);
         if (ns.IsPublic() && ns.GetNameURI().IsEmpty())
             result = (name == StringDataPtr("Number", 6));
     }
-done:
     return result;
 }
 

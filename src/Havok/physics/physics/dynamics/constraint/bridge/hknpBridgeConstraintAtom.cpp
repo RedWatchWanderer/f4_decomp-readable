@@ -25,20 +25,20 @@ struct hknpBridgeConstraintAtom
 {
     unsigned short m_type;
     uint8_t pad2[0x6];
-    unsigned char m8[8];
+    unsigned char m_constraintData[8];
 };
 
 hknpBridgeConstraintAtom* hknpBridgeConstraintAtom_ctor(hknpBridgeConstraintAtom* apArg1)
 {
     apArg1->m_type = hkpConstraintAtom::TYPE_BRIDGE;
-    apArg1->m8[0] = 0;
-    apArg1->m8[1] = 0;
-    apArg1->m8[2] = 0;
-    apArg1->m8[3] = 0;
-    apArg1->m8[4] = 0;
-    apArg1->m8[5] = 0;
-    apArg1->m8[6] = 0;
-    apArg1->m8[7] = 0;
+    apArg1->m_constraintData[0] = 0;
+    apArg1->m_constraintData[1] = 0;
+    apArg1->m_constraintData[2] = 0;
+    apArg1->m_constraintData[3] = 0;
+    apArg1->m_constraintData[4] = 0;
+    apArg1->m_constraintData[5] = 0;
+    apArg1->m_constraintData[6] = 0;
+    apArg1->m_constraintData[7] = 0;
     return apArg1;
 }
 }   // namespace ns_hknpBridgeConstraintAtom_ctor
