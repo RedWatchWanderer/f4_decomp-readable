@@ -3246,6 +3246,23 @@ public:
 }
 }
 
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Traits {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual int64_t GetFilePtr();
+};
+}
+}
+}
+
 // src: PC_PDB_2019 0x14208fec0
 bool Scaleform::GFx::AS3::AvmDisplayObj::DoesAbcBelongTo(Scaleform::GFx::MovieDefImpl * defImpl)
 {
@@ -3262,7 +3279,7 @@ bool Scaleform::GFx::AS3::AvmDisplayObj::DoesAbcBelongTo(Scaleform::GFx::MovieDe
         w_v1.v = w_v1.v - 1;
     }
     if (w_v1.v != 0) {
-        v2 = (*(int64_t (**)(int64_t *))(**(int64_t **)(w_v1.v + 0x28) + 0x38))(*(int64_t **)(w_v1.v + 0x28));
+        v2 = reinterpret_cast<Scaleform::GFx::AS3::Traits*>(*(int64_t **)(w_v1.v + 0x28))->GetFilePtr();
         if ((v2 != 0) && (*(uint8_t **)(*(int64_t *)(v2 + 0x98) + 0x170) == a1)) {
             return true;
         }

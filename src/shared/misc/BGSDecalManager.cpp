@@ -896,6 +896,11 @@ extern "C" __int64 BSFadeNode_FindParentFadeNode(__int64);
 extern "C" bool BSFadeNode_UpdateGeomArray(void*, unsigned int);
 extern "C" void* memset(void*, int, size_t);
 
+struct BSFadeNode {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
 {
     __int64 v1007;
@@ -983,7 +988,7 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
                               if (t22 == (int)0) {
                                   v1103 = (__int64)(*(__int64*)((char*)(v1071)));
                                   v1104 = (__int64)(v1071);
-                                  ((void (*)(__int64))(*(__int64*)((char*)(v1103) + 8)))((__int64)(v1104));
+                                  reinterpret_cast<BSFadeNode*>(v1104)->DeleteThis();
                               }
                           }
                       }

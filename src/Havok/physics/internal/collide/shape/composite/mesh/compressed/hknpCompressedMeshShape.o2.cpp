@@ -2958,12 +2958,20 @@ int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::getHeight(Index n
 // @f4 0x1415e60e0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtreebuildtypes.inl:66
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
+struct hknpCompressedMeshShapeCinfo {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void getIndices(uint64_t, uint64_t);
+};
+
 int hkcdStaticMeshTree_BuildGeometryProvider_getIndex(int64_t self,uint64_t ti,int vi)
 {
   int64_t value1;
   int i [4];
 
-  ((Callback3V)(*(uint64_t *)(*(int64_t *)**(uint64_t **)(self + 8) + 0x20)))((uint64_t)((int64_t *)**(uint64_t **)(self + 8)), (uint64_t)(ti), (uint64_t)(i));
+  reinterpret_cast<hknpCompressedMeshShapeCinfo*>((int64_t *)**(uint64_t **)(self + 8))->getIndices((uint64_t)(ti), (uint64_t)(i));
   value1 = *(int64_t *)(self + 0x10);
   i[0] = *(int *)(value1 + (int64_t)i[0] * 4);
   i[1] = *(uint32_t *)(value1 + (int64_t)i[1] * 4);

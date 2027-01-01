@@ -3727,6 +3727,11 @@ namespace ns_RadioManager_lambda_11b8970e_helper_func_cdecl {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* a, void* b);
 extern "C" void RadioManager_UnregisterRadioTransmitter(void* self, int flag);
 
+struct TESObjectREFR {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" int RadioManager_lambda_11b8970e_helper_func_cdecl(layout::BSPointerHandle_TESObjectREFR* self)
 {
     uint32_t value = self->iBits;
@@ -3740,8 +3745,7 @@ extern "C" int RadioManager_lambda_11b8970e_helper_func_cdecl(layout::BSPointerH
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<TESObjectREFR*>(rc)->DeleteThis();
         }
     }
     return BSContainer::Continue;
@@ -11293,6 +11297,11 @@ struct Cls {
     void* unk00;
 };
 
+struct TESObjectREFR {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" int BSTSetBase_SetForEachConstShimFunctor_lambda_5013f851_operator_call(Cls* self, uint32_t* key)
 {
     void* rdi = self->unk00;
@@ -11308,8 +11317,7 @@ extern "C" int BSTSetBase_SetForEachConstShimFunctor_lambda_5013f851_operator_ca
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<TESObjectREFR*>(rc)->DeleteThis();
         }
     }
     return BSContainer::Continue;

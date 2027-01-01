@@ -1423,6 +1423,55 @@ struct Cls_ctx {
     uint16_t unk132;
 };
 
+struct NiAVObject {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void SetAppCulled(uint8_t);
+};
+
 extern "C" int CullCellNodeFunctor_operator_call(CullCellNodeFunctor* self, void* arCell)
 {
     uint32_t* table = &WorldCameraMode_CulledCellNodes;
@@ -1433,8 +1482,7 @@ extern "C" int CullCellNodeFunctor_operator_call(CullCellNodeFunctor* self, void
         if (ctx != nullptr && idx < ctx->unk132) {
             void* pcellNode = ctx->unk128[idx];
             if (pcellNode != nullptr) {
-                void** vtbl = *static_cast<void***>(pcellNode);
-                reinterpret_cast<void(*)(void*, uint8_t)>(vtbl[0x2d])(pcellNode, static_cast<uint8_t>(self->bCull));
+                reinterpret_cast<NiAVObject*>(pcellNode)->SetAppCulled(static_cast<uint8_t>(self->bCull));
             }
         }
         ++table;

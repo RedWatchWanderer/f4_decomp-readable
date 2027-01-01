@@ -982,6 +982,11 @@ void NiTimeController_ProcessClone();
 struct Hold16 { __int64 p; __int64 q; };
 inline Hold16 hold16(__int64 p) { Hold16 r; r.p = p; r.q = 0; return r; }
 
+struct NiProperty {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arCloning)
 {
     __int64 v1005;
@@ -1096,7 +1101,7 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
                                         if (t45 == (int)0) {
                                             v1113 = (__int64)(*(__int64*)((char*)(v1097)));
                                             v1114 = (__int64)(v1097);
-                                            ((void (*)(__int64))(*(__int64*)((char*)(v1113) + 8)))((__int64)(v1114));
+                                            reinterpret_cast<NiProperty*>(v1114)->DeleteThis();
                                         }
                                     }
                                 }

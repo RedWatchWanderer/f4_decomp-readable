@@ -4766,9 +4766,43 @@ void TriangleEvaluator<hknpHeightFieldShape, HeightCacheT<3> >::gatherHeightsAnd
 namespace ns_hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo_NoCacheT {
 typedef void (*Callback6V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
+struct hknpHeightFieldShape {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void getQuadInfoAt(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+};
+
 void hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo(uint64_t *self,uint64_t x,uint64_t z)
 {
-  ((Callback6V)(*(uint64_t *)(*(int64_t *)*self + 0xf0)))((uint64_t)((int64_t *)*self), (uint64_t)(x), (uint64_t)(z), (uint64_t)(self + 2), (uint64_t)(self + 4), (uint64_t)((int64_t)self + 0x24));
+  reinterpret_cast<hknpHeightFieldShape*>((int64_t *)*self)->getQuadInfoAt((uint64_t)(x), (uint64_t)(z), (uint64_t)(self + 2), (uint64_t)(self + 4), (uint64_t)((int64_t)self + 0x24));
   return;
 }
 }   // namespace ns_hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo_NoCacheT

@@ -19620,6 +19620,11 @@ struct PlayerCharacter {
     uint32_t eCurrentCommand;
 };
 
+struct Actor {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* self, TESObjectREFR* apTarget)
 {
     self->pCommandTarget = apTarget;
@@ -19632,8 +19637,7 @@ extern "C" void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* self, T
             long old = _InterlockedExchangeAdd(&rc->refCount, -1);
             long val = old - 1;
             if ((val & 0x3ff) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rc);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+                reinterpret_cast<Actor*>(rc)->DeleteThis();
             }
             ptr = result;
         }

@@ -526,6 +526,24 @@ struct StaticTextCharacter {
     void* pHighlight;
 };
 
+namespace Scaleform {
+struct MemoryHeap {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Free(void*);
+};
+}
+
 extern "C" void Scaleform_GFx_StaticTextCharacter_dtor(StaticTextCharacter* self)
 {
     void* rdi = self->pHighlight;
@@ -537,10 +555,10 @@ extern "C" void Scaleform_GFx_StaticTextCharacter_dtor(StaticTextCharacter* self
         void* rcx = Scaleform_Memory_pGlobalHeap;
         void* rdx = *reinterpret_cast<void**>(rdi);
         void** vtbl = *reinterpret_cast<void***>(rcx);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(rcx, rdx);
+        reinterpret_cast<Scaleform::MemoryHeap*>(rcx)->Free(rdx);
         rcx = Scaleform_Memory_pGlobalHeap;
         vtbl = *reinterpret_cast<void***>(rcx);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(rcx, rdi);
+        reinterpret_cast<Scaleform::MemoryHeap*>(rcx)->Free(rdi);
     }
     Scaleform_RefCountNTSImplCore_dtor(&self->unk120);
     Scaleform_Render_Text_LineBuffer_dtor(&self->unk_c0);

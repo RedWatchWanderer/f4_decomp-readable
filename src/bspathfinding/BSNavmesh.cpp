@@ -79,17 +79,22 @@ struct BSNavmeshWaypoint {
     uint32_t uiFlags;
 };
 
+struct BSPathingStreamWrite {
+    virtual void Unk00();
+    virtual void DoWrite(float);
+};
+
 extern "C" void BSNavmeshWaypoint_Write(const BSNavmeshWaypoint* self, void* arStream)
 {
     void** vtbl = *reinterpret_cast<void***>(arStream);
     typedef void (*SetFloatFn)(void*, float);
     typedef void (*SetWordFn)(void*, uint16_t);
     typedef void (*SetDwordFn)(void*, uint32_t);
-    reinterpret_cast<SetFloatFn>(vtbl[1])(arStream, self->Position_x);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(self->Position_x);
     vtbl = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<SetFloatFn>(vtbl[1])(arStream, self->Position_y);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(self->Position_y);
     vtbl = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<SetFloatFn>(vtbl[1])(arStream, self->Position_z);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(self->Position_z);
     vtbl = *reinterpret_cast<void***>(arStream);
     reinterpret_cast<SetWordFn>(vtbl[6])(arStream, self->usTriangleIndex);
     vtbl = *reinterpret_cast<void***>(arStream);
@@ -107,17 +112,22 @@ struct BSNavmeshWaypoint {
     uint32_t uiFlags;
 };
 
+struct BSPathingStreamRead {
+    virtual void Unk00();
+    virtual void DoRead(void*);
+};
+
 extern "C" void BSNavmeshWaypoint_Read(BSNavmeshWaypoint* self, void* arStream)
 {
     void** vtbl = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn8)(void*, void*);
     typedef void (*Fn30)(void*, void*);
     typedef void (*Fn20)(void*, void*);
-    reinterpret_cast<Fn8>(vtbl[1])(arStream, &self->Position_x);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->Position_x);
     vtbl = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<Fn8>(vtbl[1])(arStream, &self->Position_y);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->Position_y);
     vtbl = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<Fn8>(vtbl[1])(arStream, &self->Position_z);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->Position_z);
     vtbl = *reinterpret_cast<void***>(arStream);
     reinterpret_cast<Fn30>(vtbl[6])(arStream, &self->unk0c);
     vtbl = *reinterpret_cast<void***>(arStream);

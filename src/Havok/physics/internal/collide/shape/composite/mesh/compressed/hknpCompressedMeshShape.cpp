@@ -53433,6 +53433,22 @@ struct hkArray {
     uint32_t m_capacityAndFlags;
 };
 
+namespace hkContainerHeapAllocator {
+struct Allocator {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void bufFree(void*, uint32_t);
+};
+}
+
+struct hkMemoryAllocator {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void blockFree(hkArray*, uint32_t);
+};
+
 extern "C" hkArray* hkArray_scalar_deleting_dtor_hkcdStaticMeshTree(hkArray* self, uint32_t flags)
 {
     uint32_t eax = self->m_capacityAndFlags;
@@ -53442,7 +53458,7 @@ extern "C" hkArray* hkArray_scalar_deleting_dtor_hkcdStaticMeshTree(hkArray* sel
         uint32_t idx = eax & 0x3fffffffU;
         void** vtbl = *reinterpret_cast<void***>(&hkContainerHeapAllocator_s_alloc);
         uint32_t r8d = (idx + idx * 2) << 2;
-        reinterpret_cast<void(*)(void*, void*, uint32_t)>(vtbl[4])(&hkContainerHeapAllocator_s_alloc, rdx, r8d);
+        reinterpret_cast<hkContainerHeapAllocator::Allocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(rdx, r8d);
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000U;
@@ -53450,7 +53466,7 @@ extern "C" hkArray* hkArray_scalar_deleting_dtor_hkcdStaticMeshTree(hkArray* sel
         void* tls = reinterpret_cast<void*(*)(uint32_t)>(imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
         void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58);
         void** vtbl = *reinterpret_cast<void***>(rcx);
-        reinterpret_cast<void(*)(void*, hkArray*, uint32_t)>(vtbl[2])(rcx, self, 0x10);
+        reinterpret_cast<hkMemoryAllocator*>(rcx)->blockFree(self, 0x10);
     }
     return self;
 }

@@ -3600,6 +3600,18 @@ struct BSD3DResourceCreator {
     void* DeferredTextureCopyCache_pAlloc;
 };
 
+struct ID3D11ShaderResourceView {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Release();
+};
+
+struct ID3D11Texture2D {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Release();
+};
+
 extern "C" void BSD3DResourceCreator_ReleaseDeferredTextureCopy(BSD3DResourceCreator* self, DeferredTextureCopyInfo* apDeferredTextureCopyInfo)
 {
     if (apDeferredTextureCopyInfo->pNewSRView != nullptr) {
@@ -3607,7 +3619,7 @@ extern "C" void BSD3DResourceCreator_ReleaseDeferredTextureCopy(BSD3DResourceCre
             Sleep(1);
         }
         void** vtbl = *reinterpret_cast<void***>(apDeferredTextureCopyInfo->pNewSRView);
-        reinterpret_cast<void(*)(void*)>(vtbl[2])(apDeferredTextureCopyInfo->pNewSRView);
+        reinterpret_cast<ID3D11ShaderResourceView*>(apDeferredTextureCopyInfo->pNewSRView)->Release();
         apDeferredTextureCopyInfo->pNewSRView = nullptr;
     }
     if (apDeferredTextureCopyInfo->pNewTexture2D != nullptr) {
@@ -3616,7 +3628,7 @@ extern "C" void BSD3DResourceCreator_ReleaseDeferredTextureCopy(BSD3DResourceCre
             Sleep(1);
         }
         void** vtbl = *reinterpret_cast<void***>(apDeferredTextureCopyInfo->pNewTexture2D);
-        reinterpret_cast<void(*)(void*)>(vtbl[2])(apDeferredTextureCopyInfo->pNewTexture2D);
+        reinterpret_cast<ID3D11Texture2D*>(apDeferredTextureCopyInfo->pNewTexture2D)->Release();
         apDeferredTextureCopyInfo->pNewTexture2D = nullptr;
     }
     BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, apDeferredTextureCopyInfo->pOriginalTexture);

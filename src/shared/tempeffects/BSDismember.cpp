@@ -3652,6 +3652,11 @@ struct BSDismember_DismemberCSData {
     void* pOriginalTri;
 };
 
+struct BSSubIndexTriShape {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" int BSDismember_lambda_1d4dc538_operator_call(void* self, BSDismember_DismemberCSData* apDismemberComputeData)
 {
     BSDismember_DismemberCSData_ClearBuffers(apDismemberComputeData);
@@ -3663,7 +3668,7 @@ extern "C" int BSDismember_lambda_1d4dc538_operator_call(void* self, BSDismember
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(p) + 0x0);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(p);
+            reinterpret_cast<BSSubIndexTriShape*>(p)->DeleteThis();
         }
     }
 
@@ -3672,7 +3677,7 @@ extern "C" int BSDismember_lambda_1d4dc538_operator_call(void* self, BSDismember
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(q) + 0x0);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(q);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(q);
+            reinterpret_cast<BSSubIndexTriShape*>(q)->DeleteThis();
         }
     }
 

@@ -3973,6 +3973,16 @@ namespace ns_atexit_BSShaderManager_St {
 extern "C" void* BSShaderManager_St_spClipVolumeGeom_m_pObject;
 extern "C" void* BSShaderManager_St_spPipboyFXTexture_m_pObject;
 
+struct BSGeometry {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
+struct NiTexture {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void atexit_BSShaderManager_St()
 {
     void* p = BSShaderManager_St_spClipVolumeGeom_m_pObject;
@@ -3980,7 +3990,7 @@ extern "C" void atexit_BSShaderManager_St()
         long* refcount = reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(p) + 8);
         if (_InterlockedDecrement(refcount) == 0) {
             void** vtable = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*)>(vtable[1])(p);
+            reinterpret_cast<BSGeometry*>(p)->DeleteThis();
         }
     }
     void* q = BSShaderManager_St_spPipboyFXTexture_m_pObject;
@@ -3988,7 +3998,7 @@ extern "C" void atexit_BSShaderManager_St()
         long* refcount = reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(q) + 8);
         if (_InterlockedDecrement(refcount) == 0) {
             void** vtable = *reinterpret_cast<void***>(q);
-            reinterpret_cast<void(*)(void*)>(vtable[1])(q);
+            reinterpret_cast<NiTexture*>(q)->DeleteThis();
         }
     }
 }

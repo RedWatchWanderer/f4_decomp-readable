@@ -1992,6 +1992,17 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void hkVertexFormat_ctor_hkMeshVertexBuffer(uint64_t);
 extern void hkMeshVertexBufferUtil_convert(uint64_t, uint64_t);
 
+struct hkMeshVertexBuffer {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void getVertexFormat(uint64_t);
+    virtual uint64_t getNumVertices();
+};
+
 uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *meshSystem,int64_t *srcVb)
 {
   uint32_t value1;
@@ -1999,8 +2010,8 @@ uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *meshSystem,int64_t *srcVb)
   uint8_t vFmt [272];
 
   hkVertexFormat_ctor_hkMeshVertexBuffer((uint64_t)(vFmt));
-  ((Callback2V)(*(uint64_t *)(*srcVb + 0x30)))((uint64_t)(srcVb), (uint64_t)(vFmt));
-  value1 = (uint32_t)(((Callback1R)(*(uint64_t *)(*srcVb + 0x38)))((uint64_t)(srcVb)));
+  reinterpret_cast<hkMeshVertexBuffer*>(srcVb)->getVertexFormat((uint64_t)(vFmt));
+  value1 = (uint32_t)(reinterpret_cast<hkMeshVertexBuffer*>(srcVb)->getNumVertices());
   value2 = (uint64_t)((hkMeshSystem *)meshSystem)->createVertexBuffer(*(const hkVertexFormat *)vFmt, value1);
   hkMeshVertexBufferUtil_convert((uint64_t)(srcVb), (uint64_t)(value2));
   return value2;

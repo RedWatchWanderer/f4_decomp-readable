@@ -7351,6 +7351,24 @@ typedef uint64_t vfunc_t(...);
 extern uint8_t Scaleform_Render_DICommand_vftable;
 extern uint8_t Scaleform_Render_DICommand_HitTest_vftable;
 
+namespace Scaleform {
+namespace Render {
+struct DrawableImage {
+    virtual void Unk00();
+    virtual void AddRef();
+};
+}
+}
+
+namespace Scaleform {
+namespace Render {
+struct Image {
+    virtual void Unk00();
+    virtual void AddRef();
+};
+}
+}
+
 DICommand_HitTest* Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(DICommand_HitTest* self,DICommand_HitTest* a1)
 {
     uint32_t v1;
@@ -7359,12 +7377,12 @@ DICommand_HitTest* Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(DIC
 
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
     if (a1->pImage.pObject != 0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pImage.pObject));
+        reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pImage.pObject)->AddRef();
     }
     self->pImage.pObject = a1->pImage.pObject;
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_HitTest_vftable);
     if (a1->SecondImage.pObject != 0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->SecondImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->SecondImage.pObject));
+        reinterpret_cast<Scaleform::Render::Image*>(a1->SecondImage.pObject)->AddRef();
     }
     self->SecondImage.pObject = a1->SecondImage.pObject;
     v2 = a1->SecondArea.y2;
@@ -7915,6 +7933,15 @@ typedef uint64_t vfunc_t(...);
 extern uint8_t Scaleform_Render_DICommand_vftable;
 extern uint8_t Scaleform_Render_DICommand_PixelDissolve_vftable;
 
+namespace Scaleform {
+namespace Render {
+struct DrawableImage {
+    virtual void Unk00();
+    virtual void AddRef();
+};
+}
+}
+
 DICommand_PixelDissolve* Scaleform_Render_DICommand_PixelDissolve_ctor(DICommand_PixelDissolve* self,DICommand_PixelDissolve* a1)
 {
     uint32_t v1;
@@ -7923,12 +7950,12 @@ DICommand_PixelDissolve* Scaleform_Render_DICommand_PixelDissolve_ctor(DICommand
 
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
     if (a1->pImage.pObject != 0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pImage.pObject));
+        reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pImage.pObject)->AddRef();
     }
     self->pImage.pObject = a1->pImage.pObject;
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_PixelDissolve_vftable);
     if (a1->pSource.pObject != 0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pSource.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pSource.pObject));
+        reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pSource.pObject)->AddRef();
     }
     self->pSource.pObject = a1->pSource.pObject;
     v2 = a1->SourceRect.y2;
@@ -8101,6 +8128,15 @@ typedef uint64_t vfunc_t(...);
 extern uint8_t Scaleform_Render_DICommand_vftable;
 extern uint8_t Scaleform_Render_DICommand_SetPixels_vftable;
 
+namespace Scaleform {
+namespace Render {
+struct DrawableImage {
+    virtual void Unk00();
+    virtual void AddRef();
+};
+}
+}
+
 DICommand_SetPixels* Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(DICommand_SetPixels* self,DICommand_SetPixels* a1)
 {
     uint32_t v1;
@@ -8109,7 +8145,7 @@ DICommand_SetPixels* Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixe
 
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
     if (a1->pImage.pObject != 0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pImage.pObject));
+        reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pImage.pObject)->AddRef();
     }
     self->pImage.pObject = a1->pImage.pObject;
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_SetPixels_vftable);
@@ -8172,6 +8208,15 @@ typedef uint64_t vfunc_t(...);
 extern uint8_t Scaleform_Render_DICommand_vftable;
 extern uint8_t Scaleform_Render_DICommand_SourceRect_vftable;
 
+namespace Scaleform {
+namespace Render {
+struct DrawableImage {
+    virtual void Unk00();
+    virtual void AddRef();
+};
+}
+}
+
 DICommand_SourceRect* Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(DICommand_SourceRect* self,DICommand_SourceRect* a1)
 {
     uint32_t v1;
@@ -8180,12 +8225,12 @@ DICommand_SourceRect* Scaleform_Render_DICommand_SourceRect_ctor_DICommand_Sourc
 
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
     if (a1->pImage.pObject != 0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pImage.pObject));
+        reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pImage.pObject)->AddRef();
     }
     self->pImage.pObject = a1->pImage.pObject;
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_SourceRect_vftable);
     if (a1->pSource.pObject != 0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pSource.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pSource.pObject));
+        reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pSource.pObject)->AddRef();
     }
     self->pSource.pObject = a1->pSource.pObject;
     v2 = a1->SourceRect.y2;

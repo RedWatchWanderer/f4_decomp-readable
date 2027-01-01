@@ -12212,6 +12212,11 @@ void Actor_DeleteCurrentProcess(Topic*);
 void BSTArray_Actor_BSScrapArrayAllocator_Add_NiPointer_Actor(Context*, FoundRef*);
 }
 
+struct TESObjectREFR {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 int ChangeProcessLevelFunctor_operator_call(Context* context, Topic** handle)
 {
     int result = 1;
@@ -12270,7 +12275,7 @@ int ChangeProcessLevelFunctor_operator_call(Context* context, Topic** handle)
             TopicRefCounted* ref = &found->ref;
             uint32_t previous = _InterlockedExchangeAdd(&ref->m_uiRefCount, -1) - 1;
             if ((previous & 0x3ff) == 0)
-                ((void (*)(TopicRefCounted*))ref->vtable[1])(ref);
+                reinterpret_cast<TESObjectREFR*>(ref)->DeleteThis();
         }
     }
     return result;

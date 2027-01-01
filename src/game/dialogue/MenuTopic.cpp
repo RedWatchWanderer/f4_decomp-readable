@@ -976,6 +976,11 @@ struct MenuTopicManager {
     uint8_t unk00[0x14];
 };
 
+struct TESObjectREFR {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" bool MenuTopicManager_GetSpeakerAsActor(MenuTopicManager* self, void** arpActor)
 {
     void* result = nullptr;
@@ -994,8 +999,7 @@ extern "C" bool MenuTopicManager_GetSpeakerAsActor(MenuTopicManager* self, void*
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<TESObjectREFR*>(rc)->DeleteThis();
         }
     }
     return ok;

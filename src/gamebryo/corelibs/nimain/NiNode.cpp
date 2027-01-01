@@ -2555,6 +2555,42 @@ struct NiNode
 void NiAVObject_ProcessClone(NiNode* parent, NiCloningProcess* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 
+struct NiAVObject {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void ProcessClone(NiCloningProcess*);
+};
+
 void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* kCloning)
 {
     NiAVObject_ProcessClone(parent, kCloning);
@@ -2584,7 +2620,7 @@ void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* kCloning)
     {
         Child* pkChild = parent->m_kChildren_m_pBase[i];
         if (pkChild)
-            ((void (*)(Child*, NiCloningProcess*))(*(void***)pkChild)[0x100 / 8])(pkChild, kCloning);
+            reinterpret_cast<NiAVObject*>(pkChild)->ProcessClone(kCloning);
     }
 }
 }   // namespace ns_NiNode_ProcessClone

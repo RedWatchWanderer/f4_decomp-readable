@@ -520,11 +520,45 @@ struct Handle {
     }
 };
 
+namespace Scaleform {
+namespace GFx {
+struct Movie {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual Handle* GetDisplayHandle();
+};
+}
+}
+
 extern "C" void IMenu_DisplayMenu(IMenu* self, bool abRenderMenu)
 {
     void* obj = *(void* *)&((fields::IMenu *)self)->pUIMovie_pObject;
     if (obj) {
-        Handle* src = ((Handle*(*)(void*))(*(void***)obj)[26])(obj);
+        Handle* src = reinterpret_cast<Scaleform::GFx::Movie*>(obj)->GetDisplayHandle();
         Handle h(*src);
         BSScaleformRenderer_DisplayMovie(*(void**)(BSTSingletonSDMBase_pinstanceS_BSScaleformManager + 0x18), &h, abRenderMenu && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->flag != 0);
         _InterlockedExchange((long*)((uint8_t*)self + 0x5c), 0);

@@ -85,11 +85,18 @@ typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 extern void hkMultiMap_clear_hkMultiMapOperations(uint64_t);
 
+namespace hkContainerHeapAllocator {
+struct Allocator {
+    virtual void Unk00();
+    virtual uint64_t blockAlloc(uint64_t);
+};
+}
+
 int64_t * hkMultiMap_ctor_uint64_hkMultiMapOperations(layout::hkMultiMap_unsigned_int64_unsigned_int64_hkMultiMapOperations_unsigned_int64* self)
 {
   int64_t value1;
 
-  value1 = ((Callback2R)(*(uint64_t *)(hkContainerHeapAllocator_s_alloc + 8)))((uint64_t)(&hkContainerHeapAllocator_s_alloc), (uint64_t)(0x100));
+  value1 = reinterpret_cast<hkContainerHeapAllocator::Allocator*>(&hkContainerHeapAllocator_s_alloc)->blockAlloc((uint64_t)(0x100));
   self->m_numElems = 0;
   self->m_hashMod = 0xf;
   self->m_elem = reinterpret_cast<Pair*>(value1);
@@ -143,11 +150,18 @@ typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 extern void hkMultiMap_clear_hkMultiMapIntegralOperations(uint64_t);
 
+namespace hkContainerHeapAllocator {
+struct Allocator {
+    virtual void Unk00();
+    virtual uint64_t blockAlloc(uint64_t);
+};
+}
+
 int64_t * hkMultiMap_ctor_hkMultiMapIntegralOperations(layout::hkMultiMap_unsigned_int64_unsigned_int64_hkMultiMapIntegralOperations* self)
 {
   int64_t value1;
 
-  value1 = ((Callback2R)(*(uint64_t *)(hkContainerHeapAllocator_s_alloc + 8)))((uint64_t)(&hkContainerHeapAllocator_s_alloc), (uint64_t)(0x100));
+  value1 = reinterpret_cast<hkContainerHeapAllocator::Allocator*>(&hkContainerHeapAllocator_s_alloc)->blockAlloc((uint64_t)(0x100));
   self->m_numElems = 0;
   self->m_hashMod = 0xf;
   self->m_elem = reinterpret_cast<Pair*>(value1);

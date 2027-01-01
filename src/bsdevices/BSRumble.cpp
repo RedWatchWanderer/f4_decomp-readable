@@ -200,6 +200,16 @@ extern "C" uint32_t uiRightMotorMax;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern "C" Object* BSInputDeviceManager_QGamepad(void* global);
 
+struct BSGamepadDevice {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void SetVibration(float, float);
+};
+
 // Scales the two inputs and forwards them to the looked-up object.
 extern "C" void PlatformRumble(float x, float y)
 {
@@ -208,7 +218,7 @@ extern "C" void PlatformRumble(float x, float y)
 
     Object* pgamepad = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
     if (pgamepad != 0)
-        ((void (*)(Object*, float, float))pgamepad->vtable[6])(pgamepad, (float)a, (float)b);
+        reinterpret_cast<BSGamepadDevice*>(pgamepad)->SetVibration((float)a, (float)b);
 }
 
 // @f4 0x141b26c50  bsdevices/BSRumble.cpp:264

@@ -3685,6 +3685,11 @@ struct BSPointerHandle_TESObjectREFR {
     uint32_t iBits;
 };
 
+struct TESObjectREFR {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" int TESAudio_lambda_5856d309_helper_func_cdecl(BSPointerHandle_TESObjectREFR* self)
 {
     uint32_t val = self->iBits;
@@ -3697,8 +3702,7 @@ extern "C" int TESAudio_lambda_5856d309_helper_func_cdecl(BSPointerHandle_TESObj
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long v = old - 1;
         if ((v & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<TESObjectREFR*>(rc)->DeleteThis();
         }
     }
     return BSContainer::Continue;

@@ -138,6 +138,11 @@ __int64 NiStream_GetObjectFromLinkID(__int64);
 __int64 NiTArray_SetSize_NiTransformController(__int64, int);
 void atexit_atonexit(__int64);
 
+struct NiObject {
+    virtual void Unk00();
+    virtual __int64 DeleteThis();
+};
+
 void NiSequence_LinkObject(__int64 self, __int64 kStream)
 {
     __int64 v1009;
@@ -268,7 +273,7 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
                 if (t43 == (int)0) {
                     v1122 = (__int64)(*(__int64*)((char*)(v1087)));
                     v1123 = (__int64)(v1087);
-                    v1060 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1122) + 8)))((__int64)(v1123));
+                    v1060 = (__int64)reinterpret_cast<NiObject*>(v1123)->DeleteThis();
                 }
             }
             ui = (unsigned int)(ui + (unsigned int)1);

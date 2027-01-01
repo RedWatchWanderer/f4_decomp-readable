@@ -10380,6 +10380,24 @@ struct Scaleform_ConstPtr_Scaleform_Render_Text_ParagraphFormat { ParagraphForma
 struct Manager { void** vtbl; };
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
+namespace Scaleform {
+struct MemoryHeap {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Free(ParagraphFormat*);
+};
+}
+
 void Scaleform_ConstPtr_Scaleform_Render_Text_ParagraphFormat_dtor(Scaleform_ConstPtr_Scaleform_Render_Text_ParagraphFormat* self)
 {
     ParagraphFormat* o = self->pObject;
@@ -10389,7 +10407,7 @@ void Scaleform_ConstPtr_Scaleform_Render_Text_ParagraphFormat_dtor(Scaleform_Con
         return;
     Scaleform_Render_Text_ParagraphFormat_dtor(o);
     Manager* m = Scaleform_Memory_pGlobalHeap;
-    ((void(*)(Manager*, ParagraphFormat*))m->vtbl[12])(m, o);
+    reinterpret_cast<Scaleform::MemoryHeap*>(m)->Free(o);
 }
 }   // namespace ns_Scaleform_ConstPtr_Scaleform_Render_Text_ParagraphFormat_dtor
 

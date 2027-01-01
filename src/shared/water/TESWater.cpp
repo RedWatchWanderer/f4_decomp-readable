@@ -1552,6 +1552,14 @@ namespace ns_TESWaterSystem_GetWaterGeometry {
 typedef uint64_t (*StoredCallback2)(uint64_t);
 typedef uint64_t (*StoredCallback3)(uint64_t);
 
+struct NiAVObject {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual uint64_t IsNode();
+};
+
 uint64_t TESWaterSystem_GetWaterGeometry(int64_t self,int64_t *apWaterRef)
 
 {
@@ -1568,7 +1576,7 @@ uint64_t TESWaterSystem_GetWaterGeometry(int64_t self,int64_t *apWaterRef)
 
       ((fields::TESWaterSystem *)self)->iGlobalGetWaterGeometryCount = ((fields::TESWaterSystem *)self)->iGlobalGetWaterGeometryCount + 1;
 
-      value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x20)))((uint64_t)(value1));
+      value2 = reinterpret_cast<NiAVObject*>(value1)->IsNode();
 
       if ((value2 != 0) && (value1 = *(int64_t **)value1[0x25], value1 != (int64_t *)0x0)) {
 
@@ -2655,6 +2663,55 @@ struct TESWaterSystem {
     uint32_t WaterDisplacements_iSize;
 };
 
+struct NiAVObject {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void SetAppCulled(uint8_t);
+};
+
 extern "C" void TESWaterSystem_HideAllDisplacementWater(TESWaterSystem* self)
 {
     uint32_t i = 0;
@@ -2662,9 +2719,8 @@ extern "C" void TESWaterSystem_HideAllDisplacementWater(TESWaterSystem* self)
         do {
             void* pdisplacement = self->WaterDisplacements_pBuffer[i];
             void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdisplacement) + 0x30);
-            void** vtbl = *reinterpret_cast<void***>(obj);
             typedef void (*Fn)(void*, uint8_t);
-            reinterpret_cast<Fn>(vtbl[0x168 / 8])(obj, 1);
+            reinterpret_cast<NiAVObject*>(obj)->SetAppCulled(1);
             reinterpret_cast<uint8_t*>(pdisplacement)[0x28] &= 0xFE;
             ++i;
         } while (i < self->WaterDisplacements_iSize);
@@ -5439,6 +5495,12 @@ struct Vtbl2 {
     void* (*unk10)(void*);
 };
 
+struct NiProperty {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void* GetRTTI();
+};
+
 extern "C" int DoAddWater_operator_call(DoAddWater* self, Obj* apAVObject)
 {
     void* r = apAVObject->vtbl->IsTriShape(apAVObject);
@@ -5447,7 +5509,7 @@ extern "C" int DoAddWater_operator_call(DoAddWater* self, Obj* apAVObject)
         void* pprop = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x138);
         if (pprop != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(pprop);
-            void* type = reinterpret_cast<void*(*)(void*)>(vtbl[2])(pprop);
+            void* type = reinterpret_cast<NiProperty*>(pprop)->GetRTTI();
             if (type == &BSWaterShaderProperty_ms_RTTI) {
                 uint8_t b19 = self->bProceduralWater;
                 void* r8 = self->pWaterType;

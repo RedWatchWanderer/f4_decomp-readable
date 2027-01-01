@@ -1747,6 +1747,45 @@ struct RenderObject
 void* Scaleform_String_ctor_char_SF_String_2(ProfileScope* scope, const char* name);
 void Scaleform_Render_RenderQueueProcessor_BeginFrame(void* target);
 
+namespace Scaleform {
+namespace Render {
+struct MeshCache {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void BeginFrame();
+};
+}
+}
+
+namespace Scaleform {
+namespace Render {
+struct TextureManager {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void BeginFrame();
+};
+}
+}
+
+namespace Scaleform {
+namespace Render {
+struct RenderBufferManager {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void BeginFrame();
+};
+}
+}
+
 bool Scaleform_Render_HAL_BeginFrame(RenderObject* object)
 {
     uint32_t flags = object->HALState;
@@ -1775,13 +1814,13 @@ bool Scaleform_Render_HAL_BeginFrame(RenderObject* object)
     Scaleform_Render_RenderQueueProcessor_BeginFrame(handle);
 
     SubObject* stage = ((SubObject* (*)(RenderObject*))object->vtable[0x1f0 / 8])(object);
-    ((void (*)(SubObject*))stage->vtable[0x18 / 8])(stage);
+    reinterpret_cast<Scaleform::Render::MeshCache*>(stage)->BeginFrame();
 
     SubObject* context = ((SubObject* (*)(RenderObject*))object->vtable[0x1e8 / 8])(object);
-    ((void (*)(SubObject*))context->vtable[0x48 / 8])(context);
+    reinterpret_cast<Scaleform::Render::TextureManager*>(context)->BeginFrame();
 
     SubObject* tail = ((SubObject* (*)(RenderObject*))object->vtable[0x98 / 8])(object);
-    ((void (*)(SubObject*))tail->vtable[0x18 / 8])(tail);
+    reinterpret_cast<Scaleform::Render::RenderBufferManager*>(tail)->BeginFrame();
 
     return true;
 }

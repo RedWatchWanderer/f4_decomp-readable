@@ -1372,6 +1372,11 @@ struct BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData
     uint64_t pNext;
 };
 
+struct BGSAttackData {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void BSTScatterTableEntry_dtor_BGSAttackData(BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* self)
 {
     self->pNext = 0;
@@ -1379,8 +1384,7 @@ extern "C" void BSTScatterTableEntry_dtor_BGSAttackData(BSTScatterTableEntry_BSF
     if (p != nullptr) {
         long* refcount = reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(p) + 8);
         if (_InterlockedDecrement(refcount) == 0) {
-            void** vtable = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*)>(vtable[1])(p);
+            reinterpret_cast<BGSAttackData*>(p)->DeleteThis();
         }
     }
     BSFixedString_dtor(self);

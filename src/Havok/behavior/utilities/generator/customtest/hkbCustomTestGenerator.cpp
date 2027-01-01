@@ -2255,6 +2255,13 @@ typedef void (*Callback1V)(void *);
 extern void hkbCustomTestGeneratorSimpleTypes_operator_assign(void);
 struct __declspec(align(16)) Pair32 { uint64_t first; uint64_t second; uint64_t third; uint64_t fourth; };
 
+struct hkReferencedObject {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void deleteThisReferencedObject();
+};
+
 int64_t hkbCustomTestGeneratorComplexTypes_operator_assign(int64_t argument1,int64_t argument2)
 {
   uint32_t value1;
@@ -2276,7 +2283,7 @@ int64_t hkbCustomTestGeneratorComplexTypes_operator_assign(int64_t argument1,int
       value5 = (value1 - 1 ^ value1) & 0xffff ^ value1;
     } while (_InterlockedCompareExchange((long *)((uint32_t *)(value3 + 1)), (long)(value5), (long)(value1)) != (long)(value1));
     if ((short)value5 == 0) {
-      ((Callback1V)(*(uint64_t *)(*value3 + 0x18)))(value3);
+      reinterpret_cast<hkReferencedObject*>(value3)->deleteThisReferencedObject();
     }
   }
   *(uint64_t *)(argument1 + 0x100) = *(uint64_t *)(argument2 + 0x100);

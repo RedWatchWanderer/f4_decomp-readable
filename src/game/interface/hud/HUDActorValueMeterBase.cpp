@@ -106,6 +106,22 @@ extern uint64_t BSFixedString_QString(uint64_t);
 extern uint64_t BSFixedString_QLength(uint64_t);
 extern void BSGFxDisplayObject_GotoAndPlay(uint64_t, uint64_t);
 
+struct HUDActorValueMeterBase {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void OnBeginFlashingMeter();
+};
+
 void HUDActorValueMeterBase_BeginFlashingMeterBar(int64_t *self)
 {
   char value1;
@@ -120,7 +136,7 @@ void HUDActorValueMeterBase_BeginFlashingMeterBar(int64_t *self)
   if ((char)self[0x80] == '\0') {
     BSGFxDisplayObject_GotoAndPlay((uint64_t)(self + 0x66), (uint64_t)("Start"));
   }
-                     ((Callback1V)(*(uint64_t *)(*self + 0x60)))((uint64_t)(self));
+                     reinterpret_cast<HUDActorValueMeterBase*>(self)->OnBeginFlashingMeter();
   return;
 }
 }   // namespace ns_HUDActorValueMeterBase_BeginFlashingMeterBar

@@ -944,6 +944,23 @@ typedef void (*StoredCallback1)(uint64_t, uint64_t);
 uint64_t Script_ParseParameters(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void TESForm_SetIgnoreFriendlyHits(uint64_t, uint8_t);
 
+struct TESObjectREFR {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void AddChange(uint64_t);
+};
+
 uint8_t
 Script_SetIgnoreFriendlyHitsFunction(uint64_t apParameters,uint64_t apCompiledParams,int64_t *apRefObject,uint64_t apContainer,
              uint64_t apScript,uint64_t apScriptLocals,uint64_t afReturnValue,uint64_t auiOffset)
@@ -959,7 +976,7 @@ Script_SetIgnoreFriendlyHitsFunction(uint64_t apParameters,uint64_t apCompiledPa
   }
   if (iindex[0] != 0xffffffff) {
     TESForm_SetIgnoreFriendlyHits((uint64_t)(apRefObject),(uint8_t)(iindex[0] != 0));
-    (*reinterpret_cast<const StoredCallback1*>((*apRefObject + 0x68)))((uint64_t)(apRefObject), (uint64_t)(1));
+    reinterpret_cast<TESObjectREFR*>(apRefObject)->AddChange((uint64_t)(1));
   }
   return 1;
 }

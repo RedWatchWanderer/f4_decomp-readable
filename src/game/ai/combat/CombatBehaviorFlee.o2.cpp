@@ -3293,6 +3293,22 @@ struct CombatPathRequestGeneric {
     uint8_t unk_20[0x10];        // +0x20
 };
 
+struct PathingStreamSaveGame {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void DoWritePathingRequest(BSTSmartPointer_CombatPathingRequest*);
+};
+
 // Generic per-owner step: copies the held reference, calls the scope object's slot 12, then forwards.
 int CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlee(CombatPathRequestGeneric* owner, void* apSaveGameBuffer)
 {
@@ -3306,7 +3322,7 @@ int CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlee(CombatPathRequ
             _InterlockedIncrement(&copy.pPtr->uiRefCount);
         }
 
-        reinterpret_cast<void (*)(ScopeObject*, BSTSmartPointer_CombatPathingRequest*)>(scope.vtable[12])(&scope, &copy);
+        reinterpret_cast<PathingStreamSaveGame*>(&scope)->DoWritePathingRequest(&copy);
 
         CombatPathingRequest* held = copy.pPtr;
         if (held != 0) {

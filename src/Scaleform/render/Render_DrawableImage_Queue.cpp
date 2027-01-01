@@ -473,18 +473,35 @@ struct Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene_Struct {
     uint8_t WasInScene;
 };
 
+namespace Scaleform {
+namespace Render {
+struct HAL {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void EndFrame();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void BeginScene();
+};
+}
+}
+
 extern "C" void Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene(Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene_Struct* self)
 {
     if (self->SceneHandled != 0) {
         if (self->WasInFrame == 0) {
             void* obj = self->hal;
             void** vtable = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*)>(vtable[6])(obj);
+            reinterpret_cast<Scaleform::Render::HAL*>(obj)->EndFrame();
         }
         if (self->WasInScene != 0) {
             void* obj = self->hal;
             void** vtable = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*)>(vtable[9])(obj);
+            reinterpret_cast<Scaleform::Render::HAL*>(obj)->BeginScene();
         }
     }
 }

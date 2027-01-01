@@ -15985,6 +15985,22 @@ struct BSStringT_char_1 {
     uint32_t size;
 };
 
+struct BSAudio {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void GetDeviceInfo(BSStringT_char_1*);
+};
+
 extern "C" bool Script_PrintAudioDeviceInfo()
 {
     BSStringT_char_1 details;
@@ -15992,8 +16008,7 @@ extern "C" bool Script_PrintAudioDeviceInfo()
     details.size = 0;
     BSAudioManager_QInstance();
     void* rax = BSAudioManager_QPlatformInstance();
-    void** vtbl = *reinterpret_cast<void***>(rax);
-    reinterpret_cast<void(*)(void*, BSStringT_char_1*)>(vtbl[0xc])(rax, &details);
+    reinterpret_cast<BSAudio*>(rax)->GetDeviceInfo(&details);
     void* p = details.pString;
     void* rcx = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
     const char* rdx = "";

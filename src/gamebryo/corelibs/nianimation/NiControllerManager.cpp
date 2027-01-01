@@ -3233,6 +3233,11 @@ struct Inner {
     uint32_t unk68;
 };
 
+struct NiControllerSequence {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager* self, NiInterpolator* apInterpolator, bool abActiveOnly)
 {
     uint32_t n = 0;
@@ -3263,7 +3268,7 @@ extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager*
                                     long old = _InterlockedDecrement(&rc->refCount);
                                     if (old == 0) {
                                         void** vtbl = *reinterpret_cast<void***>(rbx);
-                                        reinterpret_cast<void(*)(void*)>(vtbl[1])(rbx);
+                                        reinterpret_cast<NiControllerSequence*>(rbx)->DeleteThis();
                                     }
                                     return rbx;
                                 }
@@ -3276,7 +3281,7 @@ extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager*
                 long old = _InterlockedDecrement(&rc->refCount);
                 if (old == 0) {
                     void** vtbl = *reinterpret_cast<void***>(rbx);
-                    reinterpret_cast<void(*)(void*)>(vtbl[1])(rbx);
+                    reinterpret_cast<NiControllerSequence*>(rbx)->DeleteThis();
                 }
             }
             ++n;

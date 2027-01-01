@@ -2033,6 +2033,11 @@ struct ActiveEffect {
     float fMagnitude;
 };
 
+struct Actor {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(ActiveEffect* self, float afResistance, void* r8, void* apCallback)
 {
     float f = EffectItem_GetMagnitude(self->pEffect);
@@ -2054,8 +2059,7 @@ extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModificatio
             long old = _InterlockedExchangeAdd(&rc->refCount, -1);
             long val = old - 1;
             if ((val & 0x3ff) == 0) {
-                void** vtbl2 = *reinterpret_cast<void***>(rc);
-                reinterpret_cast<void(*)(void*)>(vtbl2[1])(rc);
+                reinterpret_cast<Actor*>(rc)->DeleteThis();
             }
         }
     }

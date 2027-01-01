@@ -12427,13 +12427,27 @@ struct Cls {
     uint32_t count18;
 };
 
+namespace Scaleform {
+struct File {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Write(uint32_t*, uint32_t);
+};
+}
+
 extern "C" void Scaleform_GFx_AS3_SocketBuffer_Write_File(Cls* self, void* obj)
 {
     uint32_t count = self->count18;
-    void** vtable = *reinterpret_cast<void***>(obj);
     uint32_t local = count;
     typedef void (*Fn)(void*, uint32_t*, uint32_t);
-    reinterpret_cast<Fn>(vtable[9])(obj, &local, 4);
+    reinterpret_cast<Scaleform::File*>(obj)->Write(&local, 4);
     if (count != 0) {
         void** vtable2 = *reinterpret_cast<void***>(obj);
         reinterpret_cast<Fn>(vtable2[9])(obj, static_cast<uint32_t*>(self->Data_Data_Data), self->count18);

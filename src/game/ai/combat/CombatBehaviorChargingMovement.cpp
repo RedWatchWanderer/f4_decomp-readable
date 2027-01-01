@@ -9458,6 +9458,16 @@ void CombatPathingSearchPolicyCharge_ctor(SearchData* searchData, const void* se
 void* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyCharge(void* actor, CombatPathRequestGeneric* request, void* destination, __int64 params);
 void BSTScatterTableBase_dtor_BSTTuple_uchar(NodeMap* nodeMap);
 
+struct CombatChargingSearchData {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
+struct CombatTargetLocationSearch {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 // src: PDB 1.10.155 -- CombatPathUtilities::CreateGenericPath<CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyCharge,CombatPathDestinationActor>
 void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyCharge(void* apActor, const CombatPathingGoalPolicyCharge* arGoalPolicy,
                     const void* arSearchPolicy, void* arDestination, __int64 aParameters)
@@ -9488,13 +9498,13 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyCharge(void* 
     RefCounted* p;
     p = request.SearchData.spSearchData;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
-        ((void(*)(RefCounted*))p->vtable[1])(p);
+        reinterpret_cast<CombatChargingSearchData*>(p)->DeleteThis();
     p = request.SearchData.spTargetLocationSearch;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
-        ((void(*)(RefCounted*))p->vtable[1])(p);
+        reinterpret_cast<CombatTargetLocationSearch*>(p)->DeleteThis();
     p = request.GoalData.spSearchData;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
-        ((void(*)(RefCounted*))p->vtable[1])(p);
+        reinterpret_cast<CombatChargingSearchData*>(p)->DeleteThis();
     p = request.GoalData.spTargetLocationSearch;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
         ((void(*)(RefCounted*))p->vtable[1])(p);

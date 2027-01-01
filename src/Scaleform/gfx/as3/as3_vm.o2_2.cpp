@@ -17859,6 +17859,24 @@ extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 
+namespace Scaleform {
+struct MemoryHeap {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Free(int);
+};
+}
+
 // src: PC_PDB_2019 0x142086510
 bool VM::Construct(char const* gname, VMAppDomain& appDomain, Value& result, unsigned int argc, Value const* argv, bool extCall)
 {
@@ -17910,7 +17928,7 @@ done:
             if (--*(int32_t*)counter == 0)
             {
                 GlobalObject* obj = Scaleform_Memory_pGlobalHeap;
-                ((void (*)(GlobalObject*, int))obj->vtable[12])(obj, 0);
+                reinterpret_cast<Scaleform::MemoryHeap*>(obj)->Free(0);
             }
         }
         else

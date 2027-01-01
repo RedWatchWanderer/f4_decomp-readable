@@ -1716,6 +1716,22 @@ struct UI {
     bool RemoveFromMenuStack(Scaleform_Ptr_IMenu* item);
 };
 
+struct IMenu {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void OnRemovedFromMenuStack();
+};
+
 bool UI::RemoveFromMenuStack(Scaleform_Ptr_IMenu* item)
 {
     void* found;
@@ -1727,7 +1743,7 @@ bool UI::RemoveFromMenuStack(Scaleform_Ptr_IMenu* item)
         BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove(arr, ((uint8_t*)found - *arr) >> 3, 1);
         MenuStackRWLock.UnlockWrite();
         ItemBase* b = item->pObject;
-        ((void(*)(ItemBase*))b->vtbl[12])(b);
+        reinterpret_cast<IMenu*>(b)->OnRemovedFromMenuStack();
         UI_OnMenuStackChanged(this);
     }
     if (item->pObject)
@@ -2327,12 +2343,22 @@ struct Cls {
     void* arCustomRenderName;
 };
 
+struct IMenu {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual bool PassesRenderConditionText(int, void*);
+};
+
 extern "C" int UI_lambda_cac9fe86_operator_call(Cls* self, void* arMenu)
 {
-    void** vtable = *reinterpret_cast<void***>(arMenu);
     void* r8 = self->arCustomRenderName;
     typedef bool (*Fn38)(void*, int, void*);
-    bool ok = reinterpret_cast<Fn38>(vtable[7])(arMenu, 3, r8);
+    bool ok = reinterpret_cast<IMenu*>(arMenu)->PassesRenderConditionText(3, r8);
     if (ok) {
         *self->bFoundAtLeastOneMovieToRender = 1;
         void** vt2 = *reinterpret_cast<void***>(arMenu);

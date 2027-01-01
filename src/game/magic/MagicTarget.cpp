@@ -11266,6 +11266,17 @@ struct KeywordDispelFunctor {
     void* pCurrentKeyword;
 };
 
+struct MagicTarget {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void* GetActiveEffectList();
+};
+
 extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(BGSKeywordForm* self, KeywordDispelFunctor* arFunc)
 {
     uint32_t i = 0;
@@ -11278,7 +11289,7 @@ extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(BGSKeywordFor
                     arFunc->pCurrentKeyword = item;
                     void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58);
                     void** vtbl = *reinterpret_cast<void***>(q);
-                    void* r = reinterpret_cast<void*(*)(void*)>(vtbl[7])(q);
+                    void* r = reinterpret_cast<MagicTarget*>(q)->GetActiveEffectList();
                     if (r != nullptr) {
                         ++*(reinterpret_cast<uint8_t*>(r) + 0x18);
                         BSTArray_ForEach_KeywordDispelFunctor(r, arFunc);
@@ -11297,8 +11308,7 @@ extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(BGSKeywordFor
         if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58) != nullptr) {
             arFunc->pCurrentKeyword = r;
             void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58);
-            void** vtbl2 = *reinterpret_cast<void***>(q);
-            void* r2 = reinterpret_cast<void*(*)(void*)>(vtbl2[7])(q);
+            void* r2 = reinterpret_cast<MagicTarget*>(q)->GetActiveEffectList();
             if (r2 != nullptr) {
                 ++*(reinterpret_cast<uint8_t*>(r2) + 0x18);
                 BSTArray_ForEach_KeywordDispelFunctor(r2, arFunc);

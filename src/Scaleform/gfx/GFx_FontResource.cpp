@@ -14070,6 +14070,17 @@ void Scaleform_Render_ShapeDataPackedEncoder::Scaleform_Render_ShapeDataPackedEn
 // @f4 0x1423112c0  Scaleform/gfx/GFx_FontResource.cpp:95
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
+namespace Scaleform {
+namespace GFx {
+namespace TextureGlyphData {
+struct TextureGlyphVisitor {
+    virtual void Unk00();
+    virtual void Visit(uint64_t, uint64_t);
+};
+}
+}
+}
+
 void Scaleform_GFx_TextureGlyphData_VisitTextureGlyphs(int64_t self,int64_t *pvisitor)
 {
   uint64_t value1;
@@ -14081,7 +14092,7 @@ void Scaleform_GFx_TextureGlyphData_VisitTextureGlyphs(int64_t self,int64_t *pvi
   if (value1 != 0) {
     index2 = 0;
     do {
-      ((Callback3V)(*(uint64_t *)(*pvisitor + 8)))((uint64_t)(pvisitor), (uint64_t)(index & 0xffffffff), (uint64_t)(*(int64_t *)(self + 0x20) + index2));
+      reinterpret_cast<Scaleform::GFx::TextureGlyphData::TextureGlyphVisitor*>(pvisitor)->Visit((uint64_t)(index & 0xffffffff), (uint64_t)(*(int64_t *)(self + 0x20) + index2));
       index = index + 1;
       index2 = index2 + 0x40;
     } while (index < value1);

@@ -1705,6 +1705,11 @@ extern "C" bool Actor_IsPathing(void* self);
 extern "C" bool Actor_GetCurrentPathingRequest(void* self, void** out);
 extern "C" int CombatPathUtilities_GetSpeed(float speed);
 
+struct IMovementParameters {
+    virtual void Unk00();
+    virtual float GetMaxSpeed();
+};
+
 extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* apActor)
 {
     int espeed = 0;
@@ -1716,7 +1721,7 @@ extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* apActor)
         if (Actor_GetCurrentPathingRequest(apActor, &sprequest)) {
             void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(sprequest) + 0x100);
             void** vtbl = *reinterpret_cast<void***>(inner);
-            espeed = CombatPathUtilities_GetSpeed(reinterpret_cast<float(*)(void*)>(vtbl[1])(inner));
+            espeed = CombatPathUtilities_GetSpeed(reinterpret_cast<IMovementParameters*>(inner)->GetMaxSpeed());
         }
     }
     if (sprequest != nullptr) {
@@ -2217,14 +2222,32 @@ struct CombatPathingSolution_LoadGame_Struct {
     uint64_t unk08;
 };
 
+struct PathingStreamLoadGame {
+    virtual void Unk00();
+    virtual void DoRead(uint64_t*);
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void DoReadPathingSolution(CombatPathingSolution_LoadGame_Struct*);
+};
+
 extern "C" void CombatPathingSolution_LoadGame(CombatPathingSolution_LoadGame_Struct* self)
 {
     uint64_t obj[2];
     PathingStreamLoadGame_ctor(&obj);
     void** vtable = *reinterpret_cast<void***>(&obj);
-    reinterpret_cast<void(*)(void*, CombatPathingSolution_LoadGame_Struct*)>(vtable[0x70 / 8])(&obj, self);
+    reinterpret_cast<PathingStreamLoadGame*>(&obj)->DoReadPathingSolution(self);
     vtable = *reinterpret_cast<void***>(&obj);
-    reinterpret_cast<void(*)(void*, uint64_t*)>(vtable[1])(&obj, &self->unk08);
+    reinterpret_cast<PathingStreamLoadGame*>(&obj)->DoRead(&self->unk08);
     PathingStreamLoadGame_dtor(&obj);
 }
 

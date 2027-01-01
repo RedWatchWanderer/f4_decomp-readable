@@ -2034,6 +2034,23 @@ void BSTArray_Add_PlayerCamera(char* sub, void* value);
 void BSTArray_Add_PlayerCamera_2(char* sub, void** link);
 void TESCamera_SetState(char* self, void* value);
 
+struct TESCameraState {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void GetTranslation(void**);
+};
+
 // Refreshes the object's cached item when its generation counter is current and it is not disabled.
 void PlayerCamera_StartVATSMode(char* self) {
     if (*reinterpret_cast<int32_t*>(self + 0x64) != hPlayer) {
@@ -2045,7 +2062,7 @@ void PlayerCamera_StartVATSMode(char* self) {
     void* owner = *reinterpret_cast<void**>(self + 0x28);
     void* currentCameraPos[2];
     typedef void (*ItemSlot)(void* self, void** out);
-    reinterpret_cast<ItemSlot>((*reinterpret_cast<void***>(owner))[13])(owner, currentCameraPos);
+    reinterpret_cast<TESCameraState*>(owner)->GetTranslation(currentCameraPos);
     void* current = *reinterpret_cast<void**>(self + 0x28);
     if (current != nullptr && current == *reinterpret_cast<void**>(self + 0x140)) {
         DialogueCameraState_SetCameraTranslation(*reinterpret_cast<void**>(self + 0x140), currentCameraPos);

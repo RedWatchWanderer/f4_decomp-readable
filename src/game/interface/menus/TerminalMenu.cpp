@@ -285,6 +285,11 @@ static inline void DestroyArrayDerived(BSTArrayHeapAllocator* allocator)
     BSTArrayHeapAllocator_dtor(allocator);
 }
 
+struct TESObjectREFR {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 TerminalMenu::~TerminalMenu()
 {
     int32_t negativeOne = -1;
@@ -308,7 +313,7 @@ TerminalMenu::~TerminalMenu()
         MaskedObject* object = &holder->object;
         long oldValue = _InterlockedExchangeAdd(&object->refCount, (long)negativeOne);
         if (((oldValue - 1) & 0x3ff) == 0)
-            ((void (*)(MaskedObject*))object->vtable[1])(object);
+            reinterpret_cast<TESObjectREFR*>(object)->DeleteThis();
     }
 
     TerminalMenuUtils_pDefaultTerminalObj = 0;

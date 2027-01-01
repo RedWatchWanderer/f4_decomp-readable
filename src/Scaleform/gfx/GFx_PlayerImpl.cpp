@@ -5810,6 +5810,18 @@ struct MovieImpl
     size_t IntervalTimers_Data_Size;             // 0x2930
 };
 
+namespace Scaleform {
+namespace GFx {
+struct ASIntervalTimerIntf {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Clear();
+};
+}
+}
+
 // Finds the entry with the given id and activates it.
 extern "C" void Scaleform_GFx_MovieImpl_ClearIntervalTimer(MovieImpl* self, int32_t timerId)
 {
@@ -5819,7 +5831,7 @@ extern "C" void Scaleform_GFx_MovieImpl_ClearIntervalTimer(MovieImpl* self, int3
         if (self->IntervalTimers_Data_Data[i] != 0 &&
             ((int (*)(Object*))self->IntervalTimers_Data_Data[i]->vtable[8])(self->IntervalTimers_Data_Data[i]) == timerId)
         {
-            ((void (*)(Object*))self->IntervalTimers_Data_Data[i]->vtable[4])(self->IntervalTimers_Data_Data[i]);
+            reinterpret_cast<Scaleform::GFx::ASIntervalTimerIntf*>(self->IntervalTimers_Data_Data[i])->Clear();
             break;
         }
     }

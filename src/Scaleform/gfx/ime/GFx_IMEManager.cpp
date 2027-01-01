@@ -1301,6 +1301,15 @@ struct IMEManagerBase
 void Scaleform_HashSetBase_RemoveAlt_Movie(void* owner, void* list);
 void Scaleform_RefCountNTSImpl_Release(void* object);
 
+namespace Scaleform {
+namespace GFx {
+struct ASIMEManager {
+    virtual void Unk00();
+    virtual void ShutDown();
+};
+}
+}
+
 void Scaleform_GFx_IMEManagerBase_ClearActiveMovie(IMEManagerBase* holder)
 {
     if (holder->pMovie != 0)
@@ -1311,7 +1320,7 @@ void Scaleform_GFx_IMEManagerBase_ClearActiveMovie(IMEManagerBase* holder)
         if (callback != 0)
         {
             void** vtable = *(void***)callback;
-            ((void (*)(void*))vtable[1])(callback);
+            reinterpret_cast<Scaleform::GFx::ASIMEManager*>(callback)->ShutDown();
         }
 
         void* allocated = holder->pTextField;

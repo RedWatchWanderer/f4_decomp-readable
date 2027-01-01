@@ -5484,6 +5484,11 @@ struct NiUpdateData {
     uint32_t FadeNodeDepth;
 };
 
+struct BSFadeNode {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void TES_RangedNodeVisibilityChangedCB(NiNode* apNode, bool flag)
 {
     void* rbx = BSFadeNode_FindParentFadeNode(apNode);
@@ -5503,7 +5508,7 @@ extern "C" void TES_RangedNodeVisibilityChangedCB(NiNode* apNode, bool flag)
                 if (rcx != nullptr) {
                     if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
                         void** vtbl = *reinterpret_cast<void***>(rcx);
-                        reinterpret_cast<void(*)(void*)>(vtbl[1])(rcx);
+                        reinterpret_cast<BSFadeNode*>(rcx)->DeleteThis();
                     }
                 }
             }
@@ -5527,7 +5532,7 @@ extern "C" void TES_RangedNodeVisibilityChangedCB(NiNode* apNode, bool flag)
         long count66 = _InterlockedDecrement(&reinterpret_cast<RefCounted*>(rbx)->refCount);
         if (count66 == 0) {
             void** vtbl = *reinterpret_cast<void***>(rbx);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rbx);
+            reinterpret_cast<BSFadeNode*>(rbx)->DeleteThis();
         }
     }
 }

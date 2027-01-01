@@ -1253,6 +1253,14 @@ unsigned char BSScript_Internal_ReadableTypeTable_ReadObjTable(__int64, __int64,
 unsigned char BSScript_Internal_ReadableTypeTable_ReadStructTable(__int64, __int64, __int64, __int64, int);
 void BSTScatterTableBase_ReserveImpl_ReadableTypeTable(__int64, int);
 
+struct BSStorage {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual int Read(int, __int64);
+};
+
 unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aInput, __int64 arSaveLoadInterface, __int64 arVM)
 {
     __int64 v1008;
@@ -1294,14 +1302,14 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
 
 
     uistructTypeCount = (unsigned int)(uiobjTypeCount);
-    v1022 = (int)((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1008) + 32)))((__int64)(aInput), (int)((int)(v1013)), (__int64)(v1014));
+    v1022 = (int)reinterpret_cast<BSStorage*>(aInput)->Read((int)((int)(v1013)), (__int64)(v1014));
     if (v1022 == (unsigned int)0) {
         v1031 = (__int64)(*(__int64*)((char*)(aInput)));
         uiobjTypeCount = (unsigned int)(v_lh1);
         v1032 = (__int64)((__int64)&v_lh1);
         v1033 = (unsigned int)((int)4);
 
-        v1039 = (int)((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1031) + 32)))((__int64)(aInput), (int)((int)(v1033)), (__int64)(v1032));
+        v1039 = (int)reinterpret_cast<BSStorage*>(aInput)->Read((int)((int)(v1033)), (__int64)(v1032));
         if (v1039 == (unsigned int)0) {
             uistructTypeCount = (unsigned int)(v_lh1);
             bretVal = (unsigned char)((unsigned char)1);

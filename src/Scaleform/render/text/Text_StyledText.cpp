@@ -4310,6 +4310,22 @@ extern "C" {
 
 struct ParagraphPtrWrapper { Scaleform::Render::Text::LocalParagraph* pPara; };
 
+namespace Scaleform {
+struct MemoryHeap {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void* Alloc(uint32_t, uint32_t);
+};
+}
+
 // src: PC_PDB_2019 0x142278400
 Scaleform::Render::Text::LocalParagraph* STyledText_AppendNewParagraph(
     Scaleform::Render::Text::LocalStyledText* self,
@@ -4328,9 +4344,8 @@ Scaleform::Render::Text::LocalParagraph* STyledText_AppendNewParagraph(
 
     LocalAllocator* allocator = Scaleform_Render_Text_StyledText_GetAllocator(self);
     void* heap = *(void**)((uint8_t*)allocator + 0x30);
-    void** heapVtable = *(void***)heap;
     LocalParagraph* newParagraph = (LocalParagraph*)
-        ((void* (*)(void*, uint32_t, uint32_t))heapVtable[0x50 / 8])(heap, 0x48, 0);
+        reinterpret_cast<Scaleform::MemoryHeap*>(heap)->Alloc(0x48, 0);
     LocalParagraph* allocated = newParagraph;
     if (allocated)
     {

@@ -543,6 +543,11 @@ struct Cls {
     uint8_t cEdge;
 };
 
+struct BSNavmesh {
+    virtual void Unk00();
+    virtual uint32_t QNavmeshID();
+};
+
 extern "C" uint32_t PathingCoverLocation_GetKey(Cls* self)
 {
     uint32_t result = 0;
@@ -552,7 +557,7 @@ extern "C" uint32_t PathingCoverLocation_GetKey(Cls* self)
         uint8_t edi = self->cEdge;
         uint32_t ebx = word;
         void** vtbl = *reinterpret_cast<void***>(ptr);
-        int32_t eax = reinterpret_cast<uint32_t(*)(void*)>(vtbl[1])(ptr);
+        int32_t eax = reinterpret_cast<BSNavmesh*>(ptr)->QNavmeshID();
         result = ((eax << 16) + ebx * 4) + edi;
     }
     void* rcx = ptr;

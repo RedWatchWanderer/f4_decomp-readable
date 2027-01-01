@@ -17597,6 +17597,61 @@ struct Cls {
     float fFallTime;
 };
 
+struct bhkCharacterController {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void GetPositionImpl(__m128*, uint8_t);
+};
+
 extern "C" void SetupKnockOutCharController()
 {
     void* pcon = Actor_GetCharController();
@@ -17606,11 +17661,10 @@ extern "C" void SetupKnockOutCharController()
     Cls* self = static_cast<Cls*>(pcon);
     self->eWantState = 2;
     bhkCharacterController_UpdateState(self);
-    void** vtbl = *reinterpret_cast<void***>(self);
     self->iFlags &= 0xfffffeffU;
     __m128 tmp;
     self->fFallTime = 0;
-    reinterpret_cast<void(*)(void*, __m128*, uint8_t)>(vtbl[0x33])(self, &tmp, 1);
+    reinterpret_cast<bhkCharacterController*>(self)->GetPositionImpl(&tmp, 1);
     void* rbx = self->Context_m_stateManager;
     __m128 v = _mm_and_ps(hkVector4fComparison_maskToComparison_16_AIProcess_MiddleHigh, tmp);
     __m128 s1 = _mm_shuffle_ps(v, v, 0x4e);

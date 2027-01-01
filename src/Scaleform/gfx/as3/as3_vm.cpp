@@ -976,6 +976,24 @@ void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 
+namespace Scaleform {
+struct MemoryHeap {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Free(void*);
+};
+}
+
 class Value
 {
 public:
@@ -999,7 +1017,7 @@ template <> void Destruct<Value>(char* addr)
         if (--*(uint32_t*)p == 0)
         {
             Manager* mgr = Scaleform_Memory_pGlobalHeap;
-            ((void(*)(Manager*, void*))mgr->vtable[12])(mgr, p);
+            reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(p);
         }
         v->Bonus = 0;
         v->Flags &= 0xfffffde0;
@@ -1039,6 +1057,24 @@ namespace Scaleform {
 
 template <class T> void Destruct(GFx::AS3::Value* pobj);
 
+namespace Scaleform {
+struct MemoryHeap {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Free(void*);
+};
+}
+
 template <> void Destruct<GFx::AS3::Value>(GFx::AS3::Value* pobj)
 {
     GFx::AS3::Value* v = pobj;
@@ -1052,7 +1088,7 @@ template <> void Destruct<GFx::AS3::Value>(GFx::AS3::Value* pobj)
         if (--*(uint32_t*)p == 0)
         {
             Manager* mgr = Scaleform_Memory_pGlobalHeap;
-            ((void(*)(Manager*, void*))mgr->vtable[12])(mgr, p);
+            reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(p);
         }
         v->Bonus = 0;
         v->Flags &= 0xfffffde0;

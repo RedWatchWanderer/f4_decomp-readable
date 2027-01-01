@@ -5583,6 +5583,13 @@ public:
     static void constructWithCopy(T* t, int n, const T& tcopy, hkTrait::TraitBool<0>);
 };
 
+struct hkbEventPayload {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void deleteThisReferencedObject();
+};
+
 // src: PC_PDB_2019 0x1418a0d10
 template <>
 void hkArrayUtil::constructWithCopy<hkbEventProperty>(hkbEventProperty* t, int n, const hkbEventProperty& tcopy,
@@ -5613,8 +5620,7 @@ void hkArrayUtil::constructWithCopy<hkbEventProperty>(hkbEventProperty* t, int n
                 } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&previous->m_referenceCount), next, old) !=
                          old);
                 if ((next & 0xFFFF) == 0) {
-                    void** vtable = reinterpret_cast<void**>(previous->m_vtable);
-                    reinterpret_cast<void (*)(void*)>(vtable[3])(previous);
+                    reinterpret_cast<hkbEventPayload*>(previous)->deleteThisReferencedObject();
                 }
             }
             p->m_payload = incoming;

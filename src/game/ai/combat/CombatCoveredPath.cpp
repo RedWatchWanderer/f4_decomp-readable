@@ -1928,6 +1928,16 @@ void CombatController_ClearStance(CombatController* object);
 void CombatPtr_ctor(CombatPtr* data, CombatCoveredPath* self);
 void CombatEventSource_Unregister(CombatController* object, uint32_t value, CombatPtr* data);
 
+struct CombatAimController {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
+struct CombatCoverLocation {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 void CombatCoveredPath::LeaveCoverLocation()
 {
     uint32_t key = hActor;
@@ -1964,7 +1974,7 @@ void CombatCoveredPath::LeaveCoverLocation()
         spAimController = 0;
         long count0 = _InterlockedDecrement(&first->refCount);
         if (count0 == 0)
-            ((void (*)(CombatController*))first->vtable[1])(first);
+            reinterpret_cast<CombatAimController*>(first)->DeleteThis();
     }
 
     CombatController* second = spCoverLocation;
@@ -1972,7 +1982,7 @@ void CombatCoveredPath::LeaveCoverLocation()
     {
         spCoverLocation = 0;
         if (_InterlockedDecrement(&second->refCount) == 0)
-            ((void (*)(CombatController*))second->vtable[1])(second);
+            reinterpret_cast<CombatCoverLocation*>(second)->DeleteThis();
     }
 
     if (spactor.spObject != 0)
