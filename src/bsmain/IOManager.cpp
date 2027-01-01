@@ -1086,7 +1086,7 @@ extern bool BSTaskThread_sDoUpdateSleep;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 class MemoryManager {
 public:
-    static MemoryManager *Instance() {
+    static MemoryManager *GetSingleton() {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
     }
@@ -1146,8 +1146,8 @@ public:
 // src: PC_PDB_2019 0x141ca3a10
 void IOManager::LoadQueuedPriority(IO_TASK_PRIORITY aePriority) {
     if (eLoadingQueuedPriority == IO_TASK_PRIORITY_INVALID) return;
-    MemoryManager_CleanCompactingStore(MemoryManager::Instance(), false);
-    MemoryManager_CleanPools(MemoryManager::Instance());
+    MemoryManager_CleanCompactingStore(MemoryManager::GetSingleton(), false);
+    MemoryManager_CleanPools(MemoryManager::GetSingleton());
     BSTaskThread_sDoUpdateSleep = false;
     if (!uiQueuedCount && !PostProcessQueue.uiCount && (!pGetExternalCountCallback || !pGetExternalCountCallback())) {
         eLoadingQueuedPriority = IO_PRIORITY_NONE;
@@ -1186,8 +1186,8 @@ void IOManager::LoadQueuedPriority(IO_TASK_PRIORITY aePriority) {
     }
     eLoadingQueuedPriority = IO_PRIORITY_NONE;
     if (pLoadQueuedPriorityCallback) pLoadQueuedPriorityCallback(100.0f);
-    MemoryManager_CleanCompactingStore(MemoryManager::Instance(), false);
-    MemoryManager_CleanPools(MemoryManager::Instance());
+    MemoryManager_CleanCompactingStore(MemoryManager::GetSingleton(), false);
+    MemoryManager_CleanPools(MemoryManager::GetSingleton());
     BSTaskThread_sDoUpdateSleep = true;
 }
 }   // namespace ns_IOManager_LoadQueuedPriority
