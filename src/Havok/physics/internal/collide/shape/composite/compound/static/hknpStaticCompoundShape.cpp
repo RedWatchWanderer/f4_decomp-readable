@@ -7335,6 +7335,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -7349,7 +7350,7 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
 
         __forceinline hkInt32 getInstanceId() const {
-            return (m_node->m_dataHi << 16) | m_node->m_dataLo;
+            return m_node->getData();
         }
     };
 
@@ -10926,6 +10927,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -11147,7 +11149,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -11534,6 +11536,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -11752,7 +11755,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -12138,6 +12141,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -12152,7 +12156,7 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
 
         __forceinline hkInt32 getInstanceId() const {
-            return (m_node->m_dataHi << 16) | m_node->m_dataLo;
+            return m_node->getData();
         }
     };
 
@@ -12731,6 +12735,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -12745,7 +12750,7 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
 
         __forceinline hkInt32 getInstanceId() const {
-            return (m_node->m_dataHi << 16) | m_node->m_dataLo;
+            return m_node->getData();
         }
     };
 
@@ -19945,6 +19950,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -20166,7 +20172,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -20555,6 +20561,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -20773,7 +20780,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -21134,6 +21141,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -21309,7 +21317,7 @@ __forceinline void processRayCastLeaf(StaticRayCast* rc, const StaticNodeContext
 
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
     const hknpCompoundShape* compound = rc->m_shape;
-    const hkInt32 instanceId = (node->m_dataHi << 16) | node->m_dataLo;
+    const hkInt32 instanceId = node->getData();
     const hknpShapeInstance& instance = compound->m_instances[static_cast<hkInt16>(instanceId)];
     if ((static_cast<hkUint8>(instance.getFlags() >> 6) & 1) == 0) {
         return;
@@ -21637,6 +21645,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -21855,7 +21864,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -22232,6 +22241,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -22246,7 +22256,7 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
 
         __forceinline hkInt32 getInstanceId() const {
-            return (m_node->m_dataHi << 16) | m_node->m_dataLo;
+            return m_node->getData();
         }
     };
 
@@ -22826,6 +22836,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -22840,7 +22851,7 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
 
         __forceinline hkInt32 getInstanceId() const {
-            return (m_node->m_dataHi << 16) | m_node->m_dataLo;
+            return m_node->getData();
         }
     };
 
@@ -23449,6 +23460,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -23667,7 +23679,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -24036,6 +24048,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -24254,7 +24267,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -24638,6 +24651,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -24652,7 +24666,7 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
 
         __forceinline hkInt32 getInstanceId() const {
-            return (m_node->m_dataHi << 16) | m_node->m_dataLo;
+            return m_node->getData();
         }
     };
 
@@ -25234,6 +25248,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -25248,7 +25263,7 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
 
         __forceinline hkInt32 getInstanceId() const {
-            return (m_node->m_dataHi << 16) | m_node->m_dataLo;
+            return m_node->getData();
         }
     };
 
@@ -31701,6 +31716,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -31922,7 +31938,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -32314,6 +32330,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -32532,7 +32549,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
@@ -32904,6 +32921,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -33122,7 +33140,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {

@@ -3149,6 +3149,7 @@ public:
         hkUint8 m_aabb[3];
         hkUint8 m_dataHi;
         hkUint16 m_dataLo;
+        int getData() const { return (m_dataHi << 16) | m_dataLo; }
     };
 };
 
@@ -3367,7 +3368,7 @@ __forceinline void castRayIntoInstance(
 
 __forceinline hkInt32 readInstanceId(const StaticNodeContext& leaf) {
     const hkcdStaticTree::DynamicStorage6::Node* node = leaf.m_node;
-    return (node->m_dataHi << 16) | node->m_dataLo;
+    return node->getData();
 }
 
 __forceinline hkInt32 readInstanceId(const DynamicNodeContext& leaf) {
