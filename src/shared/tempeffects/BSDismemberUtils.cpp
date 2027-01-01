@@ -5743,7 +5743,7 @@ template bool BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32
 
 // @f4 0x1402a1920  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_BSSubIndexTriShape {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool BSTObjectArena_QEmpty_BSSubIndexTriShape();
 
@@ -5752,7 +5752,7 @@ public:
     uint32_t Size;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_BSSubIndexTriShape()
+bool BSTObjectArena::BSTObjectArena_QEmpty_BSSubIndexTriShape()
 {
     return Size == 0;
 }
@@ -5760,7 +5760,7 @@ bool NiAVObject::BSTObjectArena_QEmpty_BSSubIndexTriShape()
 
 // @f4 0x1402a1930  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_BSDismember {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool BSTObjectArena_QEmpty_BSDismember();
 
@@ -5769,7 +5769,7 @@ public:
     uint32_t Size;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_BSDismember()
+bool BSTObjectArena::BSTObjectArena_QEmpty_BSDismember()
 {
     return Size == 0;
 }

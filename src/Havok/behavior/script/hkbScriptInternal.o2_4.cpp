@@ -5810,7 +5810,7 @@ void settable_event_outofline_string(lua_State* s, HksObject table, const HksObj
                    const HksObject* value, const hksInstruction* PC, unsigned int counter);
 
 // src: PC_PDB_2019 0x141a5ce60
-void settable_event(lua_State* s, HksObject table, const HksObject* key,
+void settable_event_string(lua_State* s, HksObject table, const HksObject* key,
                    const HksObject* value, const hksInstruction* PC, unsigned int counter)
 {
     if (getType(table) == HKS_TYPE_TABLE) {

@@ -2797,7 +2797,7 @@ struct NiAVObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Vfunc3();
-    virtual Container* GetContainer();
+    virtual Container* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -2814,7 +2814,7 @@ uint32_t BSVisit_TraverseScenegraphGeometries_lambda_43578cf2(NiAVObject* apAVOb
                 NiObjectNET_RemoveExtraData(special, &CachedNameExtraDataNameSC);
             }
         } else {
-            Container* container = apAVObject->GetContainer();
+            Container* container = apAVObject->IsNode();
             if (container) {
                 uint32_t count = container->childCount;
                 for (uint32_t i = 0; i < count && result != 1; i++) {

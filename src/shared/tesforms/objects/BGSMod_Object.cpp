@@ -1979,7 +1979,7 @@ public:
 	virtual void Unk05();
 	virtual void Unk06();
 	virtual void GetFullNameLength();
-	virtual void GetFullName(uint32_t a_arg);  // 40
+	virtual void SetModel(uint32_t a_arg);  // 40
 
 	BSFixedString fullName;  // 08
 };
@@ -2025,7 +2025,7 @@ void BGSMod::Attachment::Mod::InitItemImpl()
 		SetLooseMod(looseMod);
 	}
 	if (HasNameFlag() && name.fullName.QLength())
-		name.GetFullName(0);
+		name.SetModel(0);
 	TESForm_SetInitialized(reinterpret_cast<uint32_t*>(this), true);
 }
 }   // namespace ns_BGSMod_Attachment_Mod_InitItemImpl

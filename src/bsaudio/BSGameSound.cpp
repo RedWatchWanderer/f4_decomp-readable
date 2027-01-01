@@ -87,7 +87,7 @@ public:
     virtual bool UsesCustomReverb() const = 0;
     virtual float DoGetReverbSendLevel() const = 0;
     virtual unsigned int GetOutputChannels() const = 0;
-    virtual uint16_t GetStaticAttenuation() const = 0;
+    virtual uint16_t DoGetStaticAttenuation() const = 0;
 };
 
 class BSGameSound;
@@ -151,7 +151,7 @@ short BSGameSound::CalcEffectiveVolumeMillibels() const {
     }
 
     int millibels = BSAudioUtil::AmplitudeToMillibels(feffectiveVolume);
-    const uint16_t uimodelAttenuation = !pOutputModel ? static_cast<uint16_t>(0) : pOutputModel->GetStaticAttenuation();
+    const uint16_t uimodelAttenuation = !pOutputModel ? static_cast<uint16_t>(0) : pOutputModel->DoGetStaticAttenuation();
     millibels -= usSystemAttenuation + usFaderAttenuation + usStaticAttenuation + uimodelAttenuation + uscategoryAtten;
     if (Is3DSound() || Is2DRadiusSound())
         millibels -= usDistanceAttenuation;
@@ -1669,17 +1669,17 @@ namespace ns_BSISoundOutputModel_GetHasSpeakerBias {
 class BSISoundOutputModel
 {
 public:
-    unsigned short GetStaticAttenuation() const;
+    unsigned short GetHasSpeakerBias() const;
 
 private:
-    // src: reasoned from the virtual dispatch in GetStaticAttenuation
+    // src: reasoned from the virtual dispatch in GetHasSpeakerBias
     virtual void Slot0() = 0;
     virtual void DoGetUsesHRTF() = 0;
     virtual unsigned short DoGetStaticAttenuation() const = 0;
 };
 
 // src: PC_PDB_2019 0x141aefd00
-unsigned short BSISoundOutputModel::GetStaticAttenuation() const
+unsigned short BSISoundOutputModel::GetHasSpeakerBias() const
 {
     return DoGetStaticAttenuation();
 }

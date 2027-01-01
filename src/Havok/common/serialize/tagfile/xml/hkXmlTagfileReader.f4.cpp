@@ -396,7 +396,7 @@ public:
     hkUint8 m_pad0[0xb8];
     hkDataWorld* m_world;
 
-    hkResult readClass();
+    hkResult _parseClassDefinition();
 };
 
 extern "C" void Reader_pushBlock(Reader* self);
@@ -410,7 +410,7 @@ static __forceinline hkResult callEnd(Reader* self) {
     return *Reader_popBlock(self, &r);
 }
 
-hkResult Reader::readClass() {
+hkResult Reader::_parseClassDefinition() {
     Reader_pushBlock(this);
     const char* name = Reader_getAttribute(this, "name");
     if (!name) {

@@ -2816,7 +2816,7 @@
 },
 {
 "address":"0x141974d90",
-"symbol":"?Remove@List@ns_hkgpAbstractMeshDefinitions_List_release_hkgpMeshBase_BaseVertex@@QEAAXPEAUNode@2@@Z",
+"symbol":"?release@List@ns_hkgpAbstractMeshDefinitions_List_release_hkgpMeshBase_BaseVertex@@QEAAXPEAUNode@2@@Z",
 "size":128
 },
 {
@@ -18051,7 +18051,7 @@
 "?objectCopier_calcCArraySize@@YAHPEBVhkClassMember@@@Z":"0x1419cb090",
 "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A":"0x14382a4d0",
 "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A":"0x14382a4c8",
-"?write8u@hkOArchive@@QEAAXE@Z":"0x1417c5920",
+"?write8@hkOArchive@@QEAAXE@Z":"0x1417c5920",
 "?writeArrayGeneric@hkOArchive@@QEAAXPEBXHH@Z":"0x1417c5ca0",
 "?writePodArray@@YAXAEAVhkOArchive@@W4Type@hkClassMember@@HHPEBX@Z":"0x1419cb270",
 "?writeRaw@hkOArchive@@QEAAHPEBXH@Z":"0x1417c5ea0",
@@ -21433,7 +21433,7 @@
 },
 {
 "address":"0x1417d7670",
-"symbol":"?setHalf@hkDataArrayImpl@ns_hkDataArrayImpl_setArray@@UEAAXHVhkHalf@2@@Z",
+"symbol":"?setArray@hkDataArrayImpl@ns_hkDataArrayImpl_setArray@@UEAAXHVhkHalf@2@@Z",
 "size":3
 },
 {
@@ -22651,7 +22651,7 @@
 },
 {
 "address":"0x141938700",
-"symbol":"?setClassVersion@hkDataWorld@ns_hkDataWorld_renameClass@@UEAAXAEAVhkDataClass@@H@Z",
+"symbol":"?setClassVersion@hkDataWorld@ns_hkDataWorld_setClassVersion@@UEAAXAEAVhkDataClass@@PEBDPEAUType@hkTypeManager@2@PEBX@Z",
 "size":3
 },
 {
@@ -22661,7 +22661,7 @@
 },
 {
 "address":"0x141938720",
-"symbol":"?addClassMember@hkDataWorld@ns_hkDataWorld_setClassVersion@@UEAAXAEAVhkDataClass@@PEBDPEAUType@hkTypeManager@2@PEBX@Z",
+"symbol":"?addClassMember@hkDataWorld@ns_hkDataWorld_addClassMember@@UEAAXAEAVhkDataClass@@PEBD1@Z",
 "size":3
 },
 {
@@ -22671,7 +22671,7 @@
 },
 {
 "address":"0x141938740",
-"symbol":"?renameClassMember@hkDataWorld@ns_hkDataWorld_addClassMember@@UEAAXAEAVhkDataClass@@PEBD1@Z",
+"symbol":"?renameClassMember@hkDataWorld@ns_hkDataWorld_renameClassMember@@UEBAXPEBDAEAV?$hkArray@PEAVhkDataObjectImpl@@UhkContainerTempAllocator@@@@@Z",
 "size":3
 },
 {
@@ -22681,7 +22681,7 @@
 },
 {
 "address":"0x141938760",
-"symbol":"?findObjectsByBaseClass@hkDataWorld@ns_hkDataWorld_renameClassMember@@UEBAXPEBDAEAV?$hkArray@PEAVhkDataObjectImpl@@UhkContainerTempAllocator@@@@@Z",
+"symbol":"?renameClass@hkDataWorld@ns_hkDataWorld_renameClass@@UEAAXAEAVhkDataClass@@H@Z",
 "size":3
 },
 {
@@ -30718,7 +30718,7 @@
 },
 {
 "address":"0x1417edbc0",
-"symbol":"?readClass@Reader@ns_Reader_parseClassDefinition@@QEAA?AUhkResult@@XZ",
+"symbol":"?_parseClassDefinition@Reader@ns_Reader_parseClassDefinition@@QEAA?AUhkResult@@XZ",
 "size":711
 },
 {
@@ -43406,7 +43406,7 @@
 },
 {
 "address":"0x1418ea930",
-"symbol":"?lockForUpdate@hkDebugDisplayHandler@ns_hkProcess_init@@UEAAXXZ",
+"symbol":"?init@hkProcess@ns_hkProcess_init@@UEAAXXZ",
 "size":3
 },
 {
@@ -71281,7 +71281,7 @@
 },
 {
 "address":"0x1419465d0",
-"symbol":"?codeEnd@hkcdWingedEdge@ns_hkcdWingedEdge_codeBegin@@SAXXZ",
+"symbol":"?codeBegin@hkcdWingedEdge@ns_hkcdWingedEdge_codeBegin@@SAXXZ",
 "size":3
 },
 {
@@ -85430,7 +85430,7 @@
 },
 {
 "address":"0x1419c82d0",
-"symbol":"?setBodyToNotify@hkpConstraintData@ns_hkpConstraintData_setBreachImpulse@@UEAAXH@Z",
+"symbol":"?setBreachImpulse@hkpConstraintData@ns_hkpConstraintData_setBreachImpulse@@UEAAXH@Z",
 "size":3
 },
 {
@@ -86113,7 +86113,7 @@
 "?g_vectorfConstants_2_m128_f32_0@ns_hkpConstraintDataUtils_getPivotB@@3VhkVector4f@1@B":"0x143828470",
 "?g_vectorfConstants_2_m128_f32_0@ns_hkpConstraintDataUtils_getPivotB@@3VhkVector4f@@B":"0x143828470",
 "?getPlaneMotor@hkpRagdollConstraintData@ns_hkpConstraintDataUtils_deepClone@@QEBAPEAVhkpConstraintMotor@2@XZ":"0x1419302a0",
-"?getPlaneMotor@hkpRagdollConstraintData@ns_hkpConstraintDataUtils_deepClone@@QEBAPEAVhkpConstraintMotor@@XZ":"0x1419302a0",
+"?getTwistMotor@hkpRagdollConstraintData@ns_hkpConstraintDataUtils_deepClone@@QEBAPEAVhkpConstraintMotor@@XZ":"0x1419302a0",
 "?hkMath_hkSse_floatHalf@ns_hkVector4UtilImpl_float_aCos_hkVector4f@@3T__m128@@B":"0x142db9eb0",
 "?hkMath_hkSse_floatOne@ns_hkVector4UtilImpl_float_aCos_hkVector4f@@3T__m128@@B":"0x142db9e80",
 "?hkMath_hkSse_piOver2@ns_hkVector4UtilImpl_float_aCos_hkVector4f@@3T__m128@@B":"0x142db9e30",
@@ -96355,7 +96355,7 @@
 },
 {
 "address":"0x14153cdc0",
-"symbol":"?append@hkArray@ns_hkArray_expandOne_DynamicStorage16@@QEAAPEAUSlotRecord@2@XZ",
+"symbol":"?expandOne@hkArray@ns_hkArray_expandOne_DynamicStorage16@@QEAAPEAUSlotRecord@2@XZ",
 "size":69
 },
 {

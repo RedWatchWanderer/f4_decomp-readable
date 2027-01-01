@@ -2393,7 +2393,7 @@ extern Holder* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern void* appTimer_uiLastTime;
 struct BSStorage {
     virtual void v0(); virtual void GetSize(); virtual void GetPosition(); virtual void Seek();
-    virtual int GetResult(int index, bool* out);
+    virtual int Read(int index, bool* out);
     bool GameScript_LoadObjectReferenceHandle(void* stack, void* arg);
 };
 struct EnableFunctor {
@@ -2404,7 +2404,7 @@ bool EnableFunctor::LoadImpl(BSStorage* aStorage, void* unused, void* arDataVali
     unsigned char value = 0;
     bool ok;
     bool out;
-    if (aStorage->GameScript_LoadObjectReferenceHandle(RefToEnable, arDataValid) && aStorage->GetResult(1, &out) == 0) {
+    if (aStorage->GameScript_LoadObjectReferenceHandle(RefToEnable, arDataValid) && aStorage->Read(1, &out) == 0) {
         value = out;
         ok = true;
     } else {
@@ -4205,7 +4205,7 @@ struct Holder { char pad[0xb0]; IVirtualMachine* current; };
 extern Holder* BSTSingletonSDMBase_pinstanceS_GameVM;
 struct BSStorage {
     virtual void v0(); virtual void GetSize(); virtual void GetPosition(); virtual void Seek();
-    virtual int GetResult(int index, bool* out);
+    virtual int Read(int index, bool* out);
     bool GameScript_LoadObjectReferenceHandle(void* stack, void* arg);
 };
 struct WaitForResourceRecalcFunctor {
@@ -4216,7 +4216,7 @@ bool WaitForResourceRecalcFunctor::LoadImpl(BSStorage* aStorage, void* unused, v
     unsigned char doneRead = 0;
     bool ok;
     bool out;
-    if (aStorage->GameScript_LoadObjectReferenceHandle(stack, arDataValid) && aStorage->GetResult(1, &out) == 0) {
+    if (aStorage->GameScript_LoadObjectReferenceHandle(stack, arDataValid) && aStorage->Read(1, &out) == 0) {
         doneRead = out;
         ok = true;
     } else {

@@ -230,7 +230,7 @@ public:
     virtual void pad_vfunc_160();
     virtual void pad_vfunc_161();
     virtual void pad_vfunc_162();
-    virtual const BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>& GetBiped() const;   // slot 163 (+0x518)
+    virtual const BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>& GetCurrentBiped() const;   // slot 163 (+0x518)
     virtual void pad_vfunc_164();
     virtual void pad_vfunc_165();
     virtual void pad_vfunc_166();
@@ -425,7 +425,7 @@ void TESObjectWEAP::EjectShellCasing(
     AIProcess* pactorAIProcess = pactor ? pactor->GetCurrentProcess() : nullptr;
     if (pactorAIProcess)
     {
-        pWeaponBone = pactorAIProcess->GetWeaponBone(*pactor, pactor->GetBiped(), aEquipIndex);
+        pWeaponBone = pactorAIProcess->GetWeaponBone(*pactor, pactor->GetCurrentBiped(), aEquipIndex);
     }
 
     bool bfoundCasingConnect = false;

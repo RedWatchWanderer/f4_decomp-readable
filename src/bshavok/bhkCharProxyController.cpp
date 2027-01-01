@@ -2493,7 +2493,7 @@ public:
     bhkCharacterProxy* m_proxy;
 
 private:
-    virtual bool RemovePhysicsStepSubscriptionsImpl();
+    virtual bool AddPhysicsStepSubscriptionsImpl();
 };
 
 static bool StartSteps(bhkCharacterProxy* proxy)
@@ -2506,7 +2506,7 @@ static bool StartSteps(bhkCharacterProxy* proxy)
     return false;
 }
 
-bool bhkCharProxyController::RemovePhysicsStepSubscriptionsImpl()
+bool bhkCharProxyController::AddPhysicsStepSubscriptionsImpl()
 {
     if (!m_proxy->m_bSubscribed)
     {

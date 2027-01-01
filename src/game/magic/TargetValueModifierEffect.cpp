@@ -308,7 +308,7 @@ class ActorValueOwner
 {
 public:
     virtual void V0();
-    virtual float GetValue(const ActorValueInfo* apInfo);   // 0x08
+    virtual float GetActorValue(const ActorValueInfo* apInfo);   // 0x08
 };
 
 class Actor
@@ -368,7 +368,7 @@ void TargetValueModifierEffect::Start()
 {
     Actor* pActor = pTarget ? pTarget->GetTargetAsActor() : 0;
     const ActorValueInfo* pAV = pWhichActorValue;
-    float fDelta = GetTargetValue() - pActor->avOwner.GetValue(pAV);
+    float fDelta = GetTargetValue() - pActor->avOwner.GetActorValue(pAV);
     if (ShouldModifyOnStart())
     {
         fMagnitude = fDelta;

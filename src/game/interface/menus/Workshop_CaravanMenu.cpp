@@ -1324,7 +1324,7 @@ class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(Item* item, uint8_t flags);
+    virtual bool HasKeyword(Item* item, uint8_t flags);
 };
 
 struct Container
@@ -1356,7 +1356,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_2a8c18b8(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+        if ((*arFunc->spownedWorkshop)->worker.HasKeyword(*element, 0))
             *arFunc->hasKeyword = true;
         if (*arFunc->hasKeyword)
             break;
@@ -1375,7 +1375,7 @@ class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(Item* item, uint8_t flags);
+    virtual bool HasKeyword(Item* item, uint8_t flags);
 };
 
 struct Container
@@ -1407,7 +1407,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_b032e544(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+        if ((*arFunc->spownedWorkshop)->worker.HasKeyword(*element, 0))
             *arFunc->hasKeyword = true;
         if (*arFunc->hasKeyword)
             break;
@@ -1426,7 +1426,7 @@ class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(Item* item, uint8_t flags);
+    virtual bool HasKeyword(Item* item, uint8_t flags);
 };
 
 struct Container
@@ -1458,7 +1458,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e7c2bb6b(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+        if ((*arFunc->spownedWorkshop)->worker.HasKeyword(*element, 0))
             *arFunc->hasKeyword = true;
         if (*arFunc->hasKeyword)
             break;
@@ -1477,7 +1477,7 @@ class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(Item* item, uint8_t flags);
+    virtual bool HasKeyword(Item* item, uint8_t flags);
 };
 
 struct Container
@@ -1509,7 +1509,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e850dae1(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+        if ((*arFunc->spownedWorkshop)->worker.HasKeyword(*element, 0))
             *arFunc->hasKeyword = true;
         if (*arFunc->hasKeyword)
             break;

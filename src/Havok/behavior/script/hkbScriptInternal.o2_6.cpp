@@ -3583,7 +3583,7 @@ struct HksFile {
 };
 
 // src: PC_PDB_2019 0x141a16d40
-int hksf_feof(HksFile* file)
+int hksf_pclose(HksFile* file)
 {
     return _pclose(file->m_file);
 }

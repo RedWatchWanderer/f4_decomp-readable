@@ -269,7 +269,7 @@ extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedP
 namespace GameScript
 {
 // src: PC_PDB_2019 0x1413c0490
-TESObjectREFR* st_Game_FindRandomReferenceOfType(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void*, TESForm* arg1, float arg2, float arg3, float arg4, float arg5)
+TESObjectREFR* st_Game_FindClosestReferenceOfType(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void*, TESForm* arg1, float arg2, float arg3, float arg4, float arg5)
 {
     TESObjectREFR* result = 0;
     if (arg1 && arg1->IsBoundObject())

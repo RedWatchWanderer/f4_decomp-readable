@@ -564,7 +564,7 @@ public:
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
-    virtual bool IsRunning(); // slot 46
+    virtual bool IsBoundObject(); // slot 46
 
     uint8_t  unk08[0xC];
     uint32_t iFormID; // 0x14
@@ -583,7 +583,7 @@ struct TESObjectREFR
 bool TESObjectREFR::ActorUtils_HasRepairKits()
 {
     TESForm* prepairKit = RepairKitObject_pForm;
-    if (prepairKit && prepairKit->IsRunning() && TESObjectREFR_HasObjectId(prepairKit->iFormID, NULL))
+    if (prepairKit && prepairKit->IsBoundObject() && TESObjectREFR_HasObjectId(prepairKit->iFormID, NULL))
         return true;
     return false;
 }

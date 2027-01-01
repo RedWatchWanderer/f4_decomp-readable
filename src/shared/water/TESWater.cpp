@@ -2104,7 +2104,7 @@ TESWaterNormals* TESWaterSystem::FindWaterNormals(const TESWaterForm* value)
 namespace ns_TESWaterSystem_AddLODWater {
 class NiAVObject;
 class TESWaterSystem;
-struct ExtraData;
+struct BSMultiBoundNode;
 struct Handler;
 struct Queue;
 
@@ -2123,7 +2123,7 @@ struct TESWorldSpace
 };
 
 bool TESWorldSpace_GetNoLODWater(TESWorldSpace* target);
-void NiAVObject_Update(ExtraData* extra, NiUpdateData* data);
+void NiAVObject_Update(BSMultiBoundNode* self, NiUpdateData* data);
 
 struct VTableBase
 {
@@ -2189,7 +2189,7 @@ struct VTableBase
 
 struct NiNode : VTableBase
 {
-    virtual void AttachChild(ExtraData* extra, bool flag) = 0;
+    virtual void AttachChild(BSMultiBoundNode* extra, bool flag) = 0;
 };
 
 struct TESObjectACTI : VTableBase
@@ -2229,10 +2229,10 @@ TESWaterReflections* TESWaterSystem_FindWaterReflectionSkyOnly(void* output);
 
 extern Queue* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(Queue* queue, ExtraData* extra);
+void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(Queue* queue, BSMultiBoundNode* ap3D);
 void TESWaterSystem_EnableWaterSystem(void* output);
 
-void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* apLODWater, TESWorldSpace* apWorldSpace, NiNode* apWaterLODRoot, ExtraData* apBound, bool abLODWaterHeight)
+void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* apLODWater, TESWorldSpace* apWorldSpace, NiNode* apWaterLODRoot, BSMultiBoundNode* apBound, bool abLODWaterHeight)
 {
     if (!apWorldSpace)
         return;

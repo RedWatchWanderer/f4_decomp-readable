@@ -970,12 +970,12 @@ namespace hkbInternal {
 namespace hks {
 class CodeGenerator {
 public:
-    virtual void onExpressionEnd();
+    virtual void onExpressionStart();
 };
 }
 }
 
-void hkbInternal::hks::CodeGenerator::onExpressionEnd()
+void hkbInternal::hks::CodeGenerator::onExpressionStart()
 {
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onExpressionStart
@@ -1560,12 +1560,12 @@ namespace hkbInternal {
 namespace hks {
 class CodeGenerator {
 public:
-    virtual void onUnaryOperatorStart(unsigned int);
+    virtual void onSubexpressionStart(unsigned int);
 };
 }
 }
 
-void hkbInternal::hks::CodeGenerator::onUnaryOperatorStart(unsigned int)
+void hkbInternal::hks::CodeGenerator::onSubexpressionStart(unsigned int)
 {
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onSubexpressionStart

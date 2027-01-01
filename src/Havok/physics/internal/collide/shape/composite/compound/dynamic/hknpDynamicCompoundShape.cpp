@@ -25221,7 +25221,7 @@ struct SlotRecord {
 // src: reasoned name — growable slot table, append returning the new slot.
 class hkArray {
 public:
-    SlotRecord* append();
+    SlotRecord* expandOne();
 
 private:
     SlotRecord* m_data;  // +0x00
@@ -25229,7 +25229,7 @@ private:
     uint32_t m_capacityAndFlags;  // +0x0c
 };
 
-SlotRecord* hkArray::append() {
+SlotRecord* hkArray::expandOne() {
     if (m_size == (m_capacityAndFlags & 0x3fffffffu)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, sizeof(SlotRecord));
     }

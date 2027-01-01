@@ -2701,7 +2701,7 @@ public:
     virtual void UnknownVirtual70();
     virtual void UnknownVirtual78();
     virtual void UnknownVirtual80();
-    virtual CombatPathingRequest* GetPathingRequest() const;
+    virtual CombatPathingRequest* GetRequest() const;
 
     static float GetNormalizedSpeed(SPEED aeSpeed);
 };
@@ -2809,7 +2809,7 @@ bool CombatBehaviorChargePast::BuildPath()
         float fattackerRadius = Actor_GetWidth(spattacker.pObject);
         __declspec(align(16)) NiPoint3A destination = CalculateDestination();
         spPath = CombatPathUtilities::CreatePath(spattacker.pObject, destination, fattackerRadius, Sprint ? 7 : 5);
-        spPath->GetPathingRequest()->fSpeed = CombatPath::GetNormalizedSpeed(CombatPath::SPEED_RUN);
+        spPath->GetRequest()->fSpeed = CombatPath::GetNormalizedSpeed(CombatPath::SPEED_RUN);
         spPath->Start();
         SavedTargetPos.NiPoint3::operator=(sptarget.pObject->GetLocationOnActor());
         if (!spAimController)
@@ -4262,7 +4262,7 @@ class CombatPath : public CombatObject {
 public:
   virtual void Update();
   virtual void Stop();
-  virtual void Begin();
+  virtual void Start();
 };
 class CombatDisableActionController : public CombatObject {
 public:
@@ -4306,7 +4306,7 @@ void CombatBehaviorAnimate::Enter() throw() {
     if (bTurnTowardTarget) {
       spPath.Set(CombatPathUtilities::CreateRotatePath(
           spattacker.pObject, sptarget.pObject->Location, 5));
-      spPath.ptr->Begin();
+      spPath.ptr->Start();
     } else
       spattacker.pObject->StopMoving(1.0f);
     CombatBehaviorContextChargingMovement *ctx = CombatBehaviorController_pCurrentThread->Context();

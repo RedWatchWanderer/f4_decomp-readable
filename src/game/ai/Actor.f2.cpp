@@ -1830,7 +1830,7 @@ public:
     void SetPCapVoiceFailsafeTimer(float afTime);
     DialogueItem* GetGreetingInfo();
     void PlayVoiceFile(DialogueResponse* apResponse, Actor* apActor, BGSSoundOutput* apOutputModel, bool abPCapcall);
-    void SetPlayingPCap(bool abPlaying);
+    void SetPCapLineFired(bool abPlaying);
 };
 struct UpdateReplayDelay {};
 extern void BSTArray_ConditionalRemove_IDLE_REPLAY_DELAY(ReplayDelayArray* self, UpdateReplayDelay* apFunctor, void* apArg);
@@ -1897,7 +1897,7 @@ void Actor::UpdateAnimation(float afDelta)
                     pCurrentProcess->PlayVoiceFile(presponse, this, poutput, true);
                 }
             }
-            pCurrentProcess->SetPlayingPCap(true);
+            pCurrentProcess->SetPCapLineFired(true);
             pCurrentProcess->SetPCapVoiceFailsafeTimer(FLT_MAX);
         }
     }

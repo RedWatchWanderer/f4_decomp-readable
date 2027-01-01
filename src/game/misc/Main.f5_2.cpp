@@ -697,7 +697,7 @@ void RenderCompanionLocalMap();
 
 namespace DrawWorld
 {
-BSGeometryListCullingProcess* QGeometryListCullingProcess();
+BSGeometryListCullingProcess* QWorldAccum();
 void Set1stPersonCameraLocation(const NiPoint3& arLocation);
 void SetSunQueryGeom(BSTriShape* apGeom);
 void SetWeatherRoot(NiNode* apRoot);
@@ -898,7 +898,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
     float fRainDistance = Precipitation_fCurrentCubeSize * 0.5f;
     DrawWorld::SetRainDistance(fRainDistance);
     Sun* pSun = Main_pSky->pSun;
-    pSun->SetAccumulator(reinterpret_cast<BSShaderAccumulator*>(DrawWorld::QGeometryListCullingProcess()));
+    pSun->SetAccumulator(reinterpret_cast<BSShaderAccumulator*>(DrawWorld::QWorldAccum()));
 
     if (BSShaderManager_St_uiFrameCount > BSShaderManager_St_uiForceDisableFrame + 240) {
         BSShaderManager_St_PendingForceDisableSSR.bFlag0 = false;

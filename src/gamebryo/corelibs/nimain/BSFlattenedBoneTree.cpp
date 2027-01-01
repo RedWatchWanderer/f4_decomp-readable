@@ -2145,8 +2145,8 @@ bool NiObject::NiObject_IsFinalKindOf_BSFlattenedBoneTree(const TypeInfo* pkRTTI
 
 // @f4 0x141ba3530  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree_2 {
-struct TypeInfo; struct NiObject { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetType() const; };
-bool NiObject_IsFinalKindOf_BSFlattenedBoneTree_2(const TypeInfo* pkRTTI,const NiObject* pkObject) { if(!pkObject) return false; return pkObject->GetType()==pkRTTI; }
+struct TypeInfo; struct NiObject { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetRTTI() const; };
+bool NiObject_IsFinalKindOf_BSFlattenedBoneTree_2(const TypeInfo* pkRTTI,const NiObject* pkObject) { if(!pkObject) return false; return pkObject->GetRTTI()==pkRTTI; }
 }   // namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree_2
 
 // @f4 0x141ba35d0  bscore/bsthashmap.h:228

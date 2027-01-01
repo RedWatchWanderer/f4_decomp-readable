@@ -34582,7 +34582,7 @@
 },
 {
 "address":"0x1426453a0",
-"symbol":"?SetServer@ConnectionInfo@ns_bnet_ConnectionInfo_DoSetServer@@QEAAXW4Type@BNetServer@2@PEBD1G1@Z",
+"symbol":"?DoSetServer@ConnectionInfo@ns_bnet_ConnectionInfo_DoSetServer@@QEAAXW4Type@BNetServer@2@PEBD1G1@Z",
 "size":141
 },
 {
@@ -147369,7 +147369,7 @@
 },
 {
 "address":"0x1426b7900",
-"symbol":"?StartRequest@WinHttpTransport@bnet@ns_bnet_WinHttpTransport_DoStart@@UEAAXXZ",
+"symbol":"?DoStart@WinHttpTransport@bnet@ns_bnet_WinHttpTransport_DoStart@@UEAAXXZ",
 "size":306
 },
 {
@@ -182810,7 +182810,7 @@
 },
 {
 "address":"0x14170ed70",
-"symbol":"?Allocate@BSTObjectArena@ns_BSTObjectArena_Reserve_AnimationGraphData@@QEAAPEAUPoolItem@2@XZ",
+"symbol":"?Reserve@BSTObjectArena@ns_BSTObjectArena_Reserve_AnimationGraphData@@QEAAPEAUPoolItem@2@XZ",
 "size":135
 },
 {
@@ -187293,7 +187293,7 @@
 },
 {
 "address":"0x141734c90",
-"symbol":"?removeFromWorld@hkbnpSerializedRagdollInterface@ns_hkbnpSerializedRagdollInterface_setPoseWorldSpace@@UEBAXXZ",
+"symbol":"?setPoseWorldSpace@hkbnpSerializedRagdollInterface@ns_hkbnpSerializedRagdollInterface_setPoseWorldSpace@@UEBAXXZ",
 "size":3
 },
 {
@@ -200046,7 +200046,7 @@
 },
 {
 "address":"0x141aefd00",
-"symbol":"?GetStaticAttenuation@BSISoundOutputModel@ns_BSISoundOutputModel_GetHasSpeakerBias@@QEBAGXZ",
+"symbol":"?GetHasSpeakerBias@BSISoundOutputModel@ns_BSISoundOutputModel_GetHasSpeakerBias@@QEBAGXZ",
 "size":7
 },
 {

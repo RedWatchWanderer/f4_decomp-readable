@@ -101,7 +101,7 @@ public:
 class KeepDirectionIDMap {
 public:
     virtual void v00();
-    virtual uint32_t GetID(const void* object);
+    virtual uint32_t GetCheckEndReachedFunctorIndex(const void* object);
 };
 
 // src: RTTI (.?AVPathFollowerStateKeepLastDirection@@); fields from this function
@@ -124,7 +124,7 @@ void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirect
     arStream->WriteFloat(state->y);
     arStream->WriteFloat(state->z);
     arStream->WriteFloat(state->fLastSpeed);
-    uint32_t uifunctorIndex = arFunctorMapper->GetID(state->pCheckEndReachedFunctor);
+    uint32_t uifunctorIndex = arFunctorMapper->GetCheckEndReachedFunctorIndex(state->pCheckEndReachedFunctor);
     arStream->WriteUInt32(uifunctorIndex);
 }
 

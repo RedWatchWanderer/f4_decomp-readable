@@ -6472,7 +6472,7 @@ public:
     virtual void Unk187();
     virtual void Unk188();
     virtual void Unk189();
-    virtual TESObjectCELL* GetData();   // slot 190
+    virtual TESObjectCELL* GetSaveParentCell();   // slot 190
 
     char unk08[0x10 - 0x08];
     uint32_t iFormFlags;          // 10
@@ -6488,7 +6488,7 @@ bool TESObjectREFR_IsRefInExterior(TESObjectREFR* apRef, __int64)
     void* node = 0;
     TESObjectCELL* loaded = apRef->pParentCell;
     if (!loaded)
-        loaded = apRef->GetData();
+        loaded = apRef->GetSaveParentCell();
     if (loaded && !(loaded->flags & 1))
         node = loaded->pWorldSpace;
 
@@ -12236,7 +12236,7 @@ public:
     virtual void Slot112();
     virtual void Slot113();
     virtual void Slot114();
-    virtual void Apply(Handler* origin, bool immediate,
+    virtual void SendContainerChangedEvent(Handler* origin, bool immediate,
                        TESBoundObject* reference, uint32_t mode,
                        uint32_t formId, uint16_t group);
 };
@@ -12260,7 +12260,7 @@ void TESObjectREFR_UniqueIDUpdate(Handler* handler, TESObjectREFR* entry, int ai
         TESForm_SetFormRetainsID(entry, true);
         TESObjectREFR_Events_SendUniqueIDChange(uioldID, uioldbaseID, 0, uireferenceFormID, uibaseObjFormID);
     }
-    handler->Apply(handler, false, entry->data_pObjectReference, aiNumberDropped, uireferenceFormID, 0);
+    handler->SendContainerChangedEvent(handler, false, entry->data_pObjectReference, aiNumberDropped, uireferenceFormID, 0);
 }
 }   // namespace ns_TESObjectREFR_UniqueIDUpdate
 
@@ -18319,7 +18319,7 @@ public:
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();    virtual void Run();
+    virtual void Unk05();    virtual void PopulateGraphNodesToTarget();
 };
 
 // Reasoned: forwards to the interface member at 0x48.
@@ -18333,7 +18333,7 @@ struct TESObjectREFR
 
 void TESObjectREFR::TESObjectREFR_Get3D_BSScrapArray()
 {
-    part.Run();
+    part.PopulateGraphNodesToTarget();
 }
 }   // namespace ns_TESObjectREFR_Get3D_BSScrapArray
 

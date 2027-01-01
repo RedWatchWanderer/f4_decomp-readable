@@ -7245,7 +7245,7 @@ public:
     virtual void v9();
     virtual void v10();
     virtual void DoWriteNumericID();
-    virtual void Write(SharedRef* ref);
+    virtual void DoWritePathingRequest(SharedRef* ref);
 
     char pad08[8];
 };
@@ -7281,7 +7281,7 @@ void CombatPathRequestGeneric::CombatPathRequestGeneric_SaveGame_CombatPathingGo
             _InterlockedIncrement(&ref.ptr->uiRefCount);
         }
         WriterBase& base = writer;
-        base.Write(&ref);
+        base.DoWritePathingRequest(&ref);
         CombatPathingRequest* p = ref.ptr;
         if (p) {
             if (_InterlockedDecrement(&p->uiRefCount) == 0) {

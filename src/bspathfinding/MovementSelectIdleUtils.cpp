@@ -70,13 +70,13 @@ struct IMovementSelectIdle {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
-    virtual void Run(void* first, void* second, void* third, void* context);
+    virtual void PlayIdle(void* first, void* second, void* third, void* context);
 };
 
 // Calls the object's fourth virtual function with its three arguments and the member at +0x28 of BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS.
 void IMovementSelectIdle_PlayIdle(IMovementSelectIdle* object, void* aIdleFormIDC, void* arDynamicIdleNameC, void* arCorrectionC)
 {
-    object->Run(aIdleFormIDC, arDynamicIdleNameC, arCorrectionC, BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS + 0x28);
+    object->PlayIdle(aIdleFormIDC, arDynamicIdleNameC, arCorrectionC, BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS + 0x28);
 }
 }   // namespace ns_IMovementSelectIdle_PlayIdle
 

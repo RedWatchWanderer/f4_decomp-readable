@@ -1547,20 +1547,20 @@ void TESObjectCONT::SetCloseSound(BGSSoundDescriptorForm* apSound) { pCloseSound
 }   // namespace ns_TESObjectCONT_SetCloseSound
 
 // @f4 0x14033ac20  shared/tesforms/objects/TESObjectCONT.h:135
-class BGSVoiceType;
+class BGSSoundDescriptorForm;
 
-class BGSTalkingActivator
+class TESObjectCONT
 {
 public:
-    void TESObjectCONT_SetOpenSound(BGSVoiceType* voiceType);
+    void TESObjectCONT_SetOpenSound(BGSSoundDescriptorForm* voiceType);
 };
 
-void BGSTalkingActivator::TESObjectCONT_SetOpenSound(BGSVoiceType* voiceType)
+void TESObjectCONT::TESObjectCONT_SetOpenSound(BGSSoundDescriptorForm* apSound)
 {
     // The voice type follows the inherited activator data.
-    BGSVoiceType*& objectVoiceType =
-        *reinterpret_cast<BGSVoiceType**>(reinterpret_cast<char*>(this) + 0x150);
-    objectVoiceType = voiceType;
+    BGSSoundDescriptorForm*& objectVoiceType =
+        *reinterpret_cast<BGSSoundDescriptorForm**>(reinterpret_cast<char*>(this) + 0x150);
+    objectVoiceType = apSound;
 }
 
 // @f4 0x14033ac30  shared/tesforms/objects/TESObjectCONT.h:147

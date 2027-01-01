@@ -7629,11 +7629,11 @@ void TESObjectREFR_SetLocationOnReferenceSimple(uint32_t* dest, const uint32_t* 
 }
 
 // @f4 0x1405f7d00  shared/tesforms/world/TESObjectREFR.h:1866
-class bhkCharRigidBodyControllerCinfo;
+class TESObjectREFR;
 
-// src: RTTI (slot 1 of bhkCharRigidBodyControllerCinfo's vtable). Stores the 16-byte
+// src: PDB 1.10.155 (the name). Stores the 16-byte
 // vector it is given at +0xD0.
-void TESObjectREFR_SetLocationOnReferenceSimple(bhkCharRigidBodyControllerCinfo* object, const __m128* value)
+void TESObjectREFR_SetLocationOnReferenceSimple(TESObjectREFR* object, const __m128* value)
 {
     *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xD0) = *value;
 }

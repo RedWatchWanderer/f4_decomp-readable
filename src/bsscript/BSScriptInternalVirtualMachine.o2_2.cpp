@@ -1185,7 +1185,7 @@ public:
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unk08();
-    virtual bool Accept(void* item, void* reserved, void* value);  // slot 9
+    virtual bool CreateObject(void* item, void* reserved, void* value);  // slot 9
 };
 struct VirtualMachine {
     char pad00[0x10];
@@ -1196,7 +1196,7 @@ void BSScript_Internal_VirtualMachine_CallOnInit(VirtualMachine* object, void* v
 // Offers the item to the handler at +0x10 (slot 9); when accepted, records the value (BSScript_Internal_VirtualMachine_CallOnInit).
 bool BSScript_Internal_VirtualMachine_CreateObject_BSScriptInternalVirtualMachine(VirtualMachine* object, void* asObjectTypeName, void* arNewObj)
 {
-    bool bretVal = object->handler.Accept(asObjectTypeName, 0, arNewObj);
+    bool bretVal = object->handler.CreateObject(asObjectTypeName, 0, arNewObj);
     if (bretVal) {
         BSScript_Internal_VirtualMachine_CallOnInit(object, arNewObj);
     }

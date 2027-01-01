@@ -368,7 +368,7 @@ struct MultiCellVisibilityData
 
 unsigned char BSDynamicObjectQueryManager_QEnabled();
 void BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
-void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(MultiCellVisibilityData*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
+void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Umbra_OcclusionBuffer(MultiCellVisibilityData*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
 void MultiCellVisibilityData::DoDynamicObjectQuery_OcclusionBuffer(unsigned __int64 apCamera, unsigned __int64 apUmbraObject, bool abUpdateFadeNodes, unsigned __int64 apOUTVisibleObjects, unsigned __int64 apOUTDynamicObjectBoundsA)
 {
@@ -379,7 +379,7 @@ void MultiCellVisibilityData::DoDynamicObjectQuery_OcclusionBuffer(unsigned __in
 	}
 	else
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(this, apCamera, apUmbraObject, (unsigned char)abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Umbra_OcclusionBuffer(this, apCamera, apUmbraObject, (unsigned char)abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 	}
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer
@@ -402,7 +402,7 @@ struct MultiCellVisibilityData
 
 unsigned char BSDynamicObjectQueryManager_QEnabled();
 void BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
-void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(MultiCellVisibilityData*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
+void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Umbra_ShadowCullerExt(MultiCellVisibilityData*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
 void MultiCellVisibilityData::DoDynamicObjectQuery_ShadowCullerExt(unsigned __int64 apCamera, unsigned __int64 apUmbraObject, bool abUpdateFadeNodes, unsigned __int64 apOUTVisibleObjects, unsigned __int64 apOUTDynamicObjectBoundsA)
 {
@@ -413,7 +413,7 @@ void MultiCellVisibilityData::DoDynamicObjectQuery_ShadowCullerExt(unsigned __in
 	}
 	else
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(this, apCamera, apUmbraObject, (unsigned char)abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Umbra_ShadowCullerExt(this, apCamera, apUmbraObject, (unsigned char)abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 	}
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt
@@ -1578,7 +1578,7 @@ struct MultiCellVisibilityData {
     }
 };
 
-int BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(MultiCellVisibilityData* table, uint64_t apCamera, uint64_t apUmbraObject, uint8_t abUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
+int BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Umbra_OcclusionBuffer(MultiCellVisibilityData* table, uint64_t apCamera, uint64_t apUmbraObject, uint8_t abUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
     Params p;
     p.apCamera = &apCamera;
@@ -1660,7 +1660,7 @@ struct MultiCellVisibilityData {
     }
 };
 
-int BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(MultiCellVisibilityData* table, uint64_t apCamera, uint64_t apUmbraObject, uint8_t abUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
+int BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Umbra_ShadowCullerExt(MultiCellVisibilityData* table, uint64_t apCamera, uint64_t apUmbraObject, uint8_t abUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
     Params p;
     p.apCamera = &apCamera;

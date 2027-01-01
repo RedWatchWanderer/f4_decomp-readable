@@ -635,8 +635,8 @@ public:
     virtual void* IsFadeNode();
     virtual void* IsMultiBoundNode();
     virtual void* IsLeafAnim();
-    virtual void* IsTriShape();
-    virtual BSGeometry* IsGeometry();
+    virtual void* IsTriStrips();
+    virtual BSGeometry* IsTriShape();
 };
 
 class NiTimeController;
@@ -707,7 +707,7 @@ int GetGeometryCountInSceneGraph(NiAVObject* apRoot, bool abIgnoreDecals, bool a
 {
     int icount = 0;
     if (apRoot) {
-        if (apRoot->IsGeometry()) {
+        if (apRoot->IsTriShape()) {
             if ((!abIgnoreDecals || (apRoot->GetName() && strncmp(apRoot->GetName(), "Decal", 5)))
                 && (!abIgnoreSkinnedDecals || (apRoot->GetName() && strncmp(apRoot->GetName(), "Skinned Decal", 13)))
                 && (!abRestrictToBlocks || !strncmp(apRoot->GetName(), "Block (", 7)))

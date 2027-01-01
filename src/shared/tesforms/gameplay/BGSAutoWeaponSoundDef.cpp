@@ -440,7 +440,7 @@ struct BGSAutoWeaponSoundDef {
 };
 
 // Resets the argument and starts the sound.  src: reasoned name
-bool BGSStandardSoundDef_DoMultiResolve(BGSAutoWeaponSoundDef* self, BSScrapArray_BSISoundDescriptor_Resolution* arResolutionA, void* apData)
+bool BGSAutoWeaponSoundDef_DoMultiResolve(BGSAutoWeaponSoundDef* self, BSScrapArray_BSISoundDescriptor_Resolution* arResolutionA, void* apData)
 {
     BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(arResolutionA, 1);
 

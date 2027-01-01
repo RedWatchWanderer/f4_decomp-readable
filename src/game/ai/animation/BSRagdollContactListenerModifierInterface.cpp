@@ -4430,7 +4430,7 @@ template void hkArray<unsigned int, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x140fa0f10  Havok/common/base/container/bitfield/hkBitField.inl:655
 namespace ns_hkBitFieldBase_trySetSize {
-// src: Havok (hkBitField::setSizeAndFill shape: hkArray<hkUint32> words plus the bit count). Reserves one 32-bit
+// src: Havok (hkBitField::trySetSize shape: hkArray<hkUint32> words plus the bit count). Reserves one 32-bit
 // word per 32 bits (hkArrayUtil::_reserve with the container allocator); on failure returns HK_FAILURE, otherwise
 // resizes and fills the bits (hkBitFieldBase_setSizeAndFill) and returns HK_SUCCESS.
 
@@ -4475,14 +4475,14 @@ struct hkArray_unsigned_int
 class hkBitFieldBase
 {
 public:
-    hkResult setSizeAndFill(int startBit, int numBits, int fillValue);
+    hkResult trySetSize(int startBit, int numBits, int fillValue);
     void hkBitFieldBase_setSizeAndFill(int startBit, int numBits, int fillValue);
 
     hkArray_unsigned_int m_words;   // 00
     int m_numBits;                // 10
 };
 
-hkResult hkBitFieldBase::setSizeAndFill(int startBit, int numBits, int fillValue)
+hkResult hkBitFieldBase::trySetSize(int startBit, int numBits, int fillValue)
 {
     hkResult reserveRes = m_words.reserve((numBits + 31) >> 5);
     if (reserveRes != 0)

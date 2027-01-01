@@ -855,7 +855,7 @@ class std___Func_class {
 public:
     bool std_Func_class_Empty_uint();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
@@ -872,7 +872,7 @@ class std___Func_class {
 public:
     bool std_Func_class_Empty_BSTArray_BSCreation();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
@@ -889,7 +889,7 @@ class std___Func_class {
 public:
     bool std_Func_class_Empty_BSPlatform_BSCreation();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
@@ -906,7 +906,7 @@ class std___Func_class {
 public:
     bool std_Func_class_Empty_int();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };

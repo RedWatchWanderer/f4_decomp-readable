@@ -300,7 +300,7 @@ class ActorValueOwner
 {
 public:
     virtual void v0();
-    virtual float GetValue(const ActorValueInfo* akInfo) const;
+    virtual float GetActorValue(const ActorValueInfo* akInfo) const;
 };
 
 class TESObjectREFR
@@ -354,7 +354,7 @@ void BGSEntryPointFunction::AddActorValueMultFunction(TESObjectREFR* apPerkOwner
     ActorValueInfo* pinfo = h->pActorValue;
     if (actor && pinfo)
     {
-        *pvalue += actor->actorValueOwner.GetValue(pinfo) * fmult;
+        *pvalue += actor->actorValueOwner.GetActorValue(pinfo) * fmult;
         h->Run(0, (TargetObj*)apPerkOwner);
     }
 }
@@ -562,7 +562,7 @@ class ActorValueOwner
 {
 public:
     virtual void Slot0();
-    virtual float GetValue(const ActorValueInfo* av) const;
+    virtual float GetActorValue(const ActorValueInfo* av) const;
 };
 
 class TESObjectREFR
@@ -616,7 +616,7 @@ void BGSEntryPointFunction::MultiplyOnePlusActorValueMultFunction(TESObjectREFR*
     const ActorValueInfo* pinfo = holder->pActorValue;
     if (actor && pinfo)
     {
-        float value = actor->avOwner.GetValue(pinfo);
+        float value = actor->avOwner.GetActorValue(pinfo);
         *pValue = (value * fmult + 1.0f) * *pValue;
         holder->Run(0, (TargetObj*)apPerkOwner);
     }

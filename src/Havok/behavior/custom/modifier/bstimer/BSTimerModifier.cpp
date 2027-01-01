@@ -147,7 +147,7 @@ struct hkbSymbolIdMap
     virtual void S1();
     virtual void S2();
     virtual void S3();
-    virtual uint32_t GetId();
+    virtual uint32_t getExternal();
 };
 
 struct hkbBehaviorGraph
@@ -244,7 +244,7 @@ void BSTimerModifier::update(const hkbContext& context, float timestep)
             event.m_payload = m_alarmEvent_m_payload;
             event.m_sender = this;
             if (listener)
-                event.m_id = listener->GetId();
+                event.m_id = listener->getExternal();
             queue->enqueue(event);
         }
         if (m_resetAlarm)

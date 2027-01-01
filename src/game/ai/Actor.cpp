@@ -12607,7 +12607,7 @@ unsigned int Actor::GetActorBaseEnergyLevel()
 namespace ns_Actor_GetIntelligenceLevel {
 struct Callable {
     virtual void unk00();
-    virtual float GetFormComponentType(void* context);
+    virtual float GetActorValue(void* context);
 };
 
 struct Actor {
@@ -12632,7 +12632,7 @@ int Actor::GetIntelligenceLevel()
         return ACTOR_INTELLIGENCE_HIGH;
     }
     ActorValue* engine = BSTSingletonImplicit_ActorValue_QInstance();
-    return AiFormulas_GetIntelligenceLevel((int64_t)callable.GetFormComponentType(engine->pINTELLIGENCE));
+    return AiFormulas_GetIntelligenceLevel((int64_t)callable.GetActorValue(engine->pINTELLIGENCE));
 }
 }   // namespace ns_Actor_GetIntelligenceLevel
 
@@ -20722,7 +20722,7 @@ class AIProcess {
 public:
     bool CheckforNewPackage(Actor *, bool);
     void SetCurrentActionComplete(bool);
-    void SetPCapLineFired(bool);
+    void SetDoingCommand(bool);
     float GetAwarePlayerTimer() const;
     void ModAwarePlayerTimer(float);
     void SetAwarePlayerTimer(float);
@@ -20772,7 +20772,7 @@ void Actor::UpdateCommandState()
         if (!(0.0f < v6)) {
             ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetCommandPackage((TESPackage *)((uint8_t *)0x0));
             ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetCommandType((COMMAND_TYPE)(0));
-            ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetPCapLineFired(false);
+            ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetDoingCommand(false);
             ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearCurrentDataforProcess((Actor *)(self));
             ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetCurrentActionComplete(true);
             v1 = ((AIProcess *)(*(uint8_t **)(self + 0x300)))->CheckforNewPackage((Actor *)(self), true);

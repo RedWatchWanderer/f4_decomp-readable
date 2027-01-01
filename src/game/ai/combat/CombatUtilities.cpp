@@ -1585,7 +1585,7 @@ public:
 	virtual void SetRunsInLow();
 	virtual void SetObjectReference();
 	virtual void MoveHavok();
-	virtual NiPoint3 GetVelocity() const;
+	virtual NiPoint3 GetLinearVelocity() const;
 	virtual void ApplyMovementDelta();
 	virtual void SetActionComplete();
 	virtual void SetMovementComplete();
@@ -1641,7 +1641,7 @@ extern float CombatUtilities_fWorldGravity;
 // src: reasoned from PC_PDB_2019 0x1410afe60, CombatUtilities CalculateProjectileTrajectory
 void CombatUtilities_CalculateProjectileTrajectory_Projectile(const Projectile& arProjectile, float afTime, NiPoint3& arTrajectoryLocation)
 {
-	NiPoint3 projectileVelocity = arProjectile.GetVelocity();
+	NiPoint3 projectileVelocity = arProjectile.GetLinearVelocity();
 	float fGravity = arProjectile.GetGravity();
 
 	float fZ = projectileVelocity.z * afTime + arProjectile.position.z;

@@ -1932,7 +1932,7 @@ public:
 };
 class hkpRagdollConstraintData : public hkpConstraintData {
 public:
-    hkpConstraintMotor* getPlaneMotor() const;
+    hkpConstraintMotor* getTwistMotor() const;
 };
 class hkpParametricCurve : public hkReferencedObject {
 public:
@@ -2008,7 +2008,7 @@ hkpConstraintData* hkpConstraintDataUtils::deepClone(const hkpConstraintData* da
     }
     case 7: {
         hkpRagdollConstraintData* result=hkpConstraintDataUtils_copyAtoms_hkpRagdollConstraintData(static_cast<const hkpRagdollConstraintData*>(data));
-        if (result->getPlaneMotor()) result->getPlaneMotor()->addReference();
+        if (result->getTwistMotor()) result->getTwistMotor()->addReference();
         if (hkpRagdollConstraintData_getConeMotor(result)) hkpRagdollConstraintData_getConeMotor(result)->addReference();
         if (hkpRagdollConstraintData_getPlaneMotor(result)) hkpRagdollConstraintData_getPlaneMotor(result)->addReference();
         return result;

@@ -188,7 +188,7 @@ public:
     virtual void RegisterSaveObject();
     virtual void ChangeObject();
     virtual void GetLinkIDFromObject();
-    virtual bool Process(void* object);   // 0x58
+    virtual bool SaveLinkID(void* object);   // 0x58
 };
 
 // src: RTTI (NiSingleInterpController, virtual slot 30)
@@ -208,7 +208,7 @@ void NiInterpController_SaveBinary(NiSingleInterpController* controller, NiStrea
 bool NiSingleInterpController::NiSingleInterpController_SaveBinary(NiStream& kStream)
 {
     NiInterpController_SaveBinary(this, &kStream);
-    return kStream.Process(m_spInterpolator);
+    return kStream.SaveLinkID(m_spInterpolator);
 }
 }   // namespace ns_NiSingleInterpController_SaveBinary
 

@@ -869,7 +869,7 @@ public:
     virtual void v10();
     virtual void v11();
     virtual void v12();
-    virtual void ReadHandle(void* handle);
+    virtual void DoReadPathingRequest(void* handle);
     virtual void DoReadPathingSolution(void* handle);
 };
 
@@ -902,7 +902,7 @@ void MovementAgentPathFollowerFlight_LoadGame(MovementAgentPathFollowerFlightLoa
     }
     stream->ReadFloat(&agent->fApproximateSolutionDistance);
     stream->ReadFloat(&agent->fSolutionDistanceTraveled);
-    stream->ReadHandle(agent->unk58);
+    stream->DoReadPathingRequest(agent->unk58);
     stream->DoReadPathingSolution(agent->unk60);
     stream->ReadFloat(&agent->State_fCurveDistanceTraveled);
     stream->ReadUInt32(&agent->uiCurPathNodeIndex);

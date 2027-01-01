@@ -67,7 +67,7 @@ namespace hkbInternal {
     int luaL_loadstring(hkbInternal::lua_State * s, char const * str);   // callee 0x141a0fe90
 }
 namespace hkbInternal {
-    void lua_rawget(hkbInternal::lua_State * s, int index);   // callee 0x141a56460
+    void lua_pushvalue(hkbInternal::lua_State * s, int index);   // callee 0x141a56460
 }
 namespace hkbInternal {
     void lua_rawgeti(hkbInternal::lua_State * s, int index, int n);   // callee 0x141a56490
@@ -114,7 +114,7 @@ int hkbLuaBase::callLua(const hkbLuaBase::LuaOptions* options, bool createRef, b
         hkbInternal::luaL_loadstring(L, script);
         if (createRef)
         {
-            hkbInternal::lua_rawget(L, -1);
+            hkbInternal::lua_pushvalue(L, -1);
             ref = hkbInternal_luaL_ref(L, -10000);
         }
     }

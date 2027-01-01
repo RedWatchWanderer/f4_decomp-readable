@@ -1537,7 +1537,7 @@ public:
     virtual void IsNiGeometry();
     virtual void IsNiTriBasedGeom();
     virtual void IsNiTriShape();
-    virtual NiParticleSystem* IsParticleSystem();
+    virtual NiParticleSystem* IsParticlesGeom();
 };
 
 namespace BSVisit
@@ -1580,7 +1580,7 @@ namespace
 // src: PC_PDB_2019 0x14073ce50
 BSVisit::BSVisitControl InstallPhysHandlerFunctor::operator()(BSGeometry* apGeometry)
 {
-    NiParticleSystem* particles = apGeometry->IsParticleSystem();
+    NiParticleSystem* particles = apGeometry->IsParticlesGeom();
     if (particles && particles->GetRTTI() == &NiMeshParticleSystem_ms_RTTI)
     {
         NiPSysModifier* modifier = particles->GetModifierByName(BSPSysHavokUpdateModifier_HavokUpdateModTagS);

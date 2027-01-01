@@ -1349,7 +1349,7 @@ struct NiRTTI
     const NiRTTI* baseRTTI;
 };
 
-class NiObject
+class BGSBaseAlias
 {
 public:
     virtual void Unk00();
@@ -1362,9 +1362,9 @@ extern NiRTTI BGSRefAlias_Type;
 extern NiRTTI BGSRefAlias_CollType;
 
 // Returns the object when its exact runtime type is one of two classes, else null.
-NiObject* BGSRefAlias_IsRefAlias(NiObject* apBase)
+BGSBaseAlias* BGSRefAlias_IsRefAlias(BGSBaseAlias* apBase)
 {
-    NiObject* pretalias = 0;
+    BGSBaseAlias* pretalias = 0;
     if (apBase)
     {
         if (apBase->QType()->name == BGSRefAlias_Type.name || apBase->QType()->name == BGSRefAlias_CollType.name)

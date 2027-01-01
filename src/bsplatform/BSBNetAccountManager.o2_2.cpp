@@ -637,12 +637,12 @@ public:
     int iEntitlementsProductId;
     bnet::UniquePtr<bnet::User> upUser;
 
-    unsigned __int64 LoginPS4Async(std::function<void (BNetResult, unsigned __int64)> aCallback);
+    unsigned __int64 LoginXboxOneAsync(std::function<void (BNetResult, unsigned __int64)> aCallback);
 };
 }  // namespace BSPlatform
 
 // src: PC_PDB_2019 0x1425b3410
-unsigned __int64 BSPlatform::BSBNetAccountManager::LoginPS4Async(std::function<void (BNetResult, unsigned __int64)> aCallback)
+unsigned __int64 BSPlatform::BSBNetAccountManager::LoginXboxOneAsync(std::function<void (BNetResult, unsigned __int64)> aCallback)
 {
     if (upUser.m_deleter) {
         upUser.m_deleter(upUser.m_ptr);

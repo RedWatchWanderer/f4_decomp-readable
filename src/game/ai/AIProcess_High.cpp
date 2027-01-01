@@ -4443,7 +4443,7 @@ struct TESPackage {
 	virtual void GetFilledSlotsImpl();
 	virtual void GetDesirability();
 	virtual void IsActorAtLocation();
-	virtual bool IsInside(Actor* apTarget, Actor* apActor, void* apUnk, float afDistance, bool abFlag);
+	virtual bool IsActorAtSecondLocation(Actor* apTarget, Actor* apActor, void* apUnk, float afDistance, bool abFlag);
 };
 
 class HighProcessData;
@@ -4461,7 +4461,7 @@ bool __fastcall AIProcess_IsActorInsideAmbushArea(AIProcess* thisPtr, Actor* apA
 		TESPackage* pPack = AIProcess_GetPackageThatIsRunning_2(thisPtr);
 		if (!pPack)
 			return false;
-		if (pPack->IsInside(apTarget, apActor, 0, -1.0f, false))
+		if (pPack->IsActorAtSecondLocation(apTarget, apActor, 0, -1.0f, false))
 			return true;
 	}
 	return false;

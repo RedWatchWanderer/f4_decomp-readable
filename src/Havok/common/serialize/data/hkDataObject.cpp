@@ -231,11 +231,11 @@ namespace ns_hkDataWorld_renameClass {
 
 class hkDataWorld {
 public:
-    virtual void setClassVersion(hkDataClass& klass, int newVersion);
+    virtual void renameClass(hkDataClass& klass, int newVersion);
 };
 
 // src: PC_PDB_2019 0x141938700
-void hkDataWorld::setClassVersion(hkDataClass& klass, int newName) {}
+void hkDataWorld::renameClass(hkDataClass& klass, int newName) {}
 }   // namespace ns_hkDataWorld_renameClass
 
 // @f4 0x141938710  Havok/common/serialize/data/hkDataObject.cpp:72
@@ -259,10 +259,10 @@ namespace ns_hkDataWorld_setClassVersion {
 namespace hkTypeManager { struct Type; }
 class hkDataWorld {
 public:
-    virtual void addClassMember(hkDataClass& klass, char const* name, hkTypeManager::Type* type, void const* valuePtr);
+    virtual void setClassVersion(hkDataClass& klass, char const* name, hkTypeManager::Type* type, void const* valuePtr);
 };
 
-void hkDataWorld::addClassMember(hkDataClass& klass, char const* newVersion, hkTypeManager::Type* type, void const* valuePtr) {}
+void hkDataWorld::setClassVersion(hkDataClass& klass, char const* newVersion, hkTypeManager::Type* type, void const* valuePtr) {}
 }   // namespace ns_hkDataWorld_setClassVersion
 
 // @f4 0x141938730  Havok/common/serialize/data/hkDataObject.cpp:75
@@ -285,12 +285,12 @@ namespace ns_hkDataWorld_addClassMember {
 // src: PC_PDB_2019 (hkDataWorld), 16 bytes
 class hkDataWorld {
 public:
-    virtual void renameClassMember(hkDataClass& klass, const char* oldName, const char* newName);
+    virtual void addClassMember(hkDataClass& klass, const char* oldName, const char* newName);
 };
 
 // The base world does not implement this operation.
 // src: PC_PDB_2019 0x141938740
-void hkDataWorld::renameClassMember(hkDataClass& klass, const char* name, const char* type)
+void hkDataWorld::addClassMember(hkDataClass& klass, const char* name, const char* type)
 {
 }
 }   // namespace ns_hkDataWorld_addClassMember
@@ -321,12 +321,12 @@ namespace ns_hkDataWorld_renameClassMember {
 // src: PC_PDB_2019 (hkDataWorld), 16 bytes
 class hkDataWorld {
 public:
-    virtual void findObjectsByBaseClass(const char* baseClassName, hkArray<hkDataObjectImpl*, hkContainerTempAllocator>& objectsOut) const;
+    virtual void renameClassMember(const char* baseClassName, hkArray<hkDataObjectImpl*, hkContainerTempAllocator>& objectsOut) const;
 };
 
 // The base world does not implement this operation.
 // src: PC_PDB_2019 0x141938760
-void hkDataWorld::findObjectsByBaseClass(const char* klass, hkArray<hkDataObjectImpl*, hkContainerTempAllocator>& oldName) const
+void hkDataWorld::renameClassMember(const char* klass, hkArray<hkDataObjectImpl*, hkContainerTempAllocator>& oldName) const
 {
 }
 }   // namespace ns_hkDataWorld_renameClassMember

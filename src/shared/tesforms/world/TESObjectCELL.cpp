@@ -18845,7 +18845,7 @@ public:
     virtual void TryUpdateActorLastSeenTime();                  // 0x5e0 (index 188)
     virtual void Slot189();
     virtual void Slot190();
-    virtual void Detach(uint32_t flags);     // 0x5f8 (index 191)
+    virtual void SetParentCell(uint32_t flags);     // 0x5f8 (index 191)
 };
 
 struct BGSSaveLoadGame
@@ -18875,7 +18875,7 @@ void RefUnloadHelper(TESObjectREFR* object, void* apCell)
     }
     if (!handled && object != TESObjectREFR_pPlayerRefr)
     {
-        object->Detach(0);
+        object->SetParentCell(0);
         char buffer[8];
         DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(object, buffer));
     }

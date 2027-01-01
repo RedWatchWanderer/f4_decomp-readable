@@ -85406,7 +85406,7 @@
 },
 {
 "address":"0x140768e70",
-"symbol":"?Pathing_FindClosePoint@ns_Pathing_FindClosePoint@@YAXPEAVCombatState@@PEBQEAUPositionRecord@1@PEAUPoint3@@@Z",
+"symbol":"?Pathing_FindClosePoint@ns_Pathing_FindClosePoint@@YAXPEAUPathing@1@PEBQEAUPositionRecord@1@PEAUPoint3@@@Z",
 "size":226
 },
 {
@@ -87135,7 +87135,7 @@
 "?Pathing_BuildTeleportDoorPath@ns_Pathing_ComputeTeleportDoorPathLength@@YA_NPEAUPathSearch@1@PEAUPathActor@1@PEBUPoint3@1@PEAUPathResult@1@IMPEBUPathFilter@1@I@Z":"0x14076ab60",
 "?Pathing_BuildTeleportDoorPath@ns_Pathing_ComputeTeleportDoorPathLength@@YA_NPEAUPathSearch@1@PEAUPathActor@1@PEBUPoint3@@PEAUPathResult@1@IMPEBUPathFilter@1@I@Z":"0x14076ab60",
 "?Pathing_FindClosePointViaNavMesh@ns_Pathing_FindClosePoint@@YA_NPEAUCombatState@1@PEBQEAUPositionRecord@1@PEAUPoint3@1@@Z":"0x140768f60",
-"?Pathing_FindClosePointViaNavMesh@ns_Pathing_FindClosePoint@@YA_NPEAVCombatState@@PEBQEAUPositionRecord@1@PEAUPoint3@@@Z":"0x140768f60",
+"?Pathing_FindClosePointViaNavMesh@ns_Pathing_FindClosePoint@@YA_NPEAUPathing@1@PEBQEAUPositionRecord@1@PEAUPoint3@@@Z":"0x140768f60",
 "?Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter@@YAX_K0000@Z":"0x140768b50",
 "?Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter@ns_Pathing_FindClosestPointOnNavmesh_Pathfind@@YAX_K0000@Z":"0x140768b50",
 "?Pathing_GetPathingCell_NiPoint3_TESObjectCELL@ns_Pathing_GetNavMeshZForLocation@@YAX_K000PEAX@Z":"0x14076c2b0",
@@ -137924,12 +137924,12 @@
 },
 {
 "address":"0x1402a1920",
-"symbol":"?BSTObjectArena_QEmpty_BSSubIndexTriShape@NiAVObject@ns_BSTObjectArena_QEmpty_BSSubIndexTriShape@@QEAA_NXZ",
+"symbol":"?BSTObjectArena_QEmpty_BSSubIndexTriShape@BSTObjectArena@ns_BSTObjectArena_QEmpty_BSSubIndexTriShape@@QEAA_NXZ",
 "size":9
 },
 {
 "address":"0x1402a1930",
-"symbol":"?BSTObjectArena_QEmpty_BSDismember@NiAVObject@ns_BSTObjectArena_QEmpty_BSDismember@@QEAA_NXZ",
+"symbol":"?BSTObjectArena_QEmpty_BSDismember@BSTObjectArena@ns_BSTObjectArena_QEmpty_BSDismember@@QEAA_NXZ",
 "size":9
 },
 {
@@ -155164,7 +155164,7 @@
 "functions":[
 {
 "address":"0x140563bb0",
-"symbol":"?BGSEquipSlot_ClearData@ns_BGSEquipSlot_ClearData@@YAXPEAUBGSOutfit@1@@Z",
+"symbol":"?BGSEquipSlot_ClearData@ns_BGSEquipSlot_ClearData@@YAXPEAUBGSEquipSlot@1@@Z",
 "size":94
 },
 {
@@ -162685,7 +162685,7 @@
 },
 {
 "address":"0x140576c80",
-"symbol":"?BGSRefAlias_IsRefAlias@ns_BGSRefAlias_IsRefAlias_BGSQuestInstanceText@@YAPEAVNiObject@1@PEAV21@@Z",
+"symbol":"?BGSRefAlias_IsRefAlias@ns_BGSRefAlias_IsRefAlias_BGSQuestInstanceText@@YAPEAVBGSBaseAlias@1@PEAV21@@Z",
 "size":70
 },
 {
@@ -176186,7 +176186,7 @@
 },
 {
 "address":"0x14059a380",
-"symbol":"?InitLoadGame@BGSSceneActionNPCResponseDialogue@ns_BGSSceneActionDialogue_InitLoadGame@@UEAAXPEAVBGSScene@2@PEAVBGSLoadFormBuffer@@@Z",
+"symbol":"?InitLoadGame@BGSSceneActionDialogue@ns_BGSSceneActionDialogue_InitLoadGame@@UEAAXPEAVBGSScene@2@PEAVBGSLoadFormBuffer@@@Z",
 "size":134
 },
 {
@@ -204954,7 +204954,7 @@
 },
 {
 "address":"0x1405f7d00",
-"symbol":"?TESObjectREFR_SetLocationOnReferenceSimple@@YAXPEAVbhkCharRigidBodyControllerCinfo@@PEBT__m128@@@Z",
+"symbol":"?TESObjectREFR_SetLocationOnReferenceSimple@@YAXPEAVTESObjectREFR@@PEBT__m128@@@Z",
 "size":11
 },
 {
@@ -222982,7 +222982,7 @@
 },
 {
 "address":"0x1402cbab0",
-"symbol":"?BGSStandardSoundDef_DoMultiResolve@ns_BGSAutoWeaponSoundDef_DoMultiResolve@@YA_NPEAUBGSAutoWeaponSoundDef@1@PEAUBSScrapArray_BSISoundDescriptor_Resolution@1@PEAX@Z",
+"symbol":"?BGSAutoWeaponSoundDef_DoMultiResolve@ns_BGSAutoWeaponSoundDef_DoMultiResolve@@YA_NPEAUBGSAutoWeaponSoundDef@1@PEAUBSScrapArray_BSISoundDescriptor_Resolution@1@PEAX@Z",
 "size":72
 },
 {

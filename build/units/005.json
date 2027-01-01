@@ -45474,7 +45474,7 @@
 },
 {
 "address":"0x140f114a0",
-"symbol":"?RemoveTempEffect@ProcessLists@ns_ProcessLists_RemoveTempEffectNow@@QEAAXPEAUBSTempEffect@?A0x@2@@Z",
+"symbol":"?RemoveTempEffectNow@ProcessLists@ns_ProcessLists_RemoveTempEffectNow@@QEAAXPEAUBSTempEffect@?A0x@2@@Z",
 "size":417
 },
 {
@@ -57961,6 +57961,7 @@
 "?QConsoleNativeUIMenu@InterfaceStrings@ns_MenuModeHandler_InitSDM@@YAAEBVBSFixedString@@XZ":"0x14204ab30",
 "?QContainerMenu@InterfaceStrings@ns_MenuModeHandler_InitSDM@@YAAEBVBSFixedString@@XZ":"0x14204ab90",
 "?QCreationClubMenu@InterfaceStrings@ns_MenuModeHandler_InitSDM@@YAAEBVBSFixedString@@XZ":"0x14204acb0",
+"?QDefaultSpeedOfSound@BGSAudio@ns_TESAudioInitialLoadListener_ProcessEvent@@YAMXZ":"0x14082fa60",
 "?QExamineMenu@InterfaceStrings@ns_MenuModeHandler_InitSDM@@YAAEBVBSFixedString@@XZ":"0x14204b130",
 "?QFaderMenu@InterfaceStrings@ns_MenuModeHandler_InitSDM@@YAAEBVBSFixedString@@XZ":"0x14204b1f0",
 "?QInstance@BSAudioManager@ns_MenuModeHandler_MenuModeCounterListener_ProcessEvent@@SAAEAV12@XZ":"0x141ac9a70",
@@ -57973,7 +57974,6 @@
 "?QPauseDuringLoadingMenuCategory@BGSAudio@ns_MenuModeHandler_MenuModeCounterListener_ProcessEvent@@YAPEAVBGSSoundCategory@@XZ":"0x14082fc70",
 "?QPauseMenu@InterfaceStrings@ns_MenuModeHandler_InitSDM@@YAAEBVBSFixedString@@XZ":"0x14204bc10",
 "?QPipboyOpeningSequenceMenu@InterfaceStrings@ns_MenuModeHandler_InitSDM@@YAAEBVBSFixedString@@XZ":"0x14204bd90",
-"?QPipboyRadioMinFrequency@BGSAudio@ns_TESAudioInitialLoadListener_ProcessEvent@@YAMXZ":"0x14082fa60",
 "?QPlayerVoiceHelmetReverb@BGSAudio@ns_TESAudioInitialLoadListener_ProcessEvent@@YAPEAVBGSReverbParameters@2@XZ":"0x14082ff80",
 "?QPlayerVoiceSoundCategory@BGSAudio@ns_MenuModeHandler_MenuModeCounterListener_ProcessEvent@@YAPEAVBGSSoundCategory@2@XZ":"0x14082fb70",
 "?QPlayerVoiceSoundCategory@BGSAudio@ns_MenuModeHandler_MenuModeCounterListener_ProcessEvent@@YAPEAVBGSSoundCategory@@XZ":"0x14082fb70",

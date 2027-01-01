@@ -6962,7 +6962,7 @@
 },
 {
 "address":"0x141e01fb0",
-"symbol":"?getClosestPointVirtual@hclSphereShape@ns_hclSphereShape_getClosestPoint_ushort@@UEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV3@2AEAV4@@Z",
+"symbol":"?getClosestPoint@hclSphereShape@ns_hclSphereShape_getClosestPoint_ushort@@UEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV3@2AEAV4@@Z",
 "size":161
 },
 {
@@ -28933,7 +28933,7 @@
 },
 {
 "address":"0x1419e5d50",
-"symbol":"?collide@hk1AxisSweepT@ns_hk1AxisSweepT_unsigned_int_hkAabb16_collidePadding2_hk1AxisSweep16_2@@SAHPEBUhkAabb16@2@HPEIAUKeyPair@@HAEAUhkPadSpu@2@@Z",
+"symbol":"?collidePadding2@hk1AxisSweepT@ns_hk1AxisSweepT_unsigned_int_hkAabb16_collidePadding2_hk1AxisSweep16_2@@SAHPEBUhkAabb16@2@HPEIAUKeyPair@@HAEAUhkPadSpu@2@@Z",
 "size":343
 },
 {
@@ -28943,7 +28943,7 @@
 },
 {
 "address":"0x1419e6080",
-"symbol":"?collide@hk1AxisSweepT@ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collidePadding2_hk1AxisSweep16_2@@SAHPEBUhkAabb24_16_24_WithKey@2@HPEIAUKeyPair@@HAEAUhkPadSpu@2@@Z",
+"symbol":"?collidePadding2@hk1AxisSweepT@ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collidePadding2_hk1AxisSweep16_2@@SAHPEBUhkAabb24_16_24_WithKey@2@HPEIAUKeyPair@@HAEAUhkPadSpu@2@@Z",
 "size":275
 },
 {
@@ -44802,7 +44802,7 @@
 "functions":[
 {
 "address":"0x141654760",
-"symbol":"?toLower@hkString@ns_hkString_toUpper@@SADD@Z",
+"symbol":"?toUpper@hkString@ns_hkString_toUpper@@SADD@Z",
 "size":15
 },
 {
@@ -55307,7 +55307,7 @@
 },
 {
 "address":"0x141ac36c0",
-"symbol":"?onNewObject@hkDefaultMemoryTracker@ns_hkDefaultMemoryTracker_onNewReferencedObject@@UEAAXPEBD_KPEAX@Z",
+"symbol":"?onNewReferencedObject@hkDefaultMemoryTracker@ns_hkDefaultMemoryTracker_onNewReferencedObject@@UEAAXPEBD_KPEAX@Z",
 "size":22
 },
 {
@@ -68894,7 +68894,7 @@
 },
 {
 "address":"0x1417c5920",
-"symbol":"?write8u@hkOArchive@ns_hkOArchive_write8@@QEAAXC@Z",
+"symbol":"?write8@hkOArchive@ns_hkOArchive_write8@@QEAAXC@Z",
 "size":34
 },
 {
@@ -72507,7 +72507,7 @@
 "functions":[
 {
 "address":"0x1416dc4c0",
-"symbol":"?isBuffered@hkStreamWriter@ns_hkStreamWriter_seekTellSupported@@UEBA?AVhkBool@@XZ",
+"symbol":"?seekTellSupported@hkStreamWriter@ns_hkStreamWriter_seekTellSupported@@UEBA?AVhkBool@@XZ",
 "size":7
 },
 {
@@ -92901,7 +92901,7 @@
 },
 {
 "address":"0x141819940",
-"symbol":"?getMaxWidth@hkgpConvexHull@ns_hkgpConvexHull_getMinWidth@@QEBA?AVhkSimdFloat32@@XZ",
+"symbol":"?getMinWidth@hkgpConvexHull@ns_hkgpConvexHull_getMinWidth@@QEBA?AVhkSimdFloat32@@XZ",
 "size":42
 },
 {

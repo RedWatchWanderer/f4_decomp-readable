@@ -9272,7 +9272,7 @@ public:
 
 namespace AS3 {
 
-AvmInteractiveObj* ToAvmInteractiveObj(InteractiveObject* po)
+AvmInteractiveObj* ToAvmDisplayObjContainer(InteractiveObject* po)
 {
     if (!po)
         return 0;
@@ -11674,14 +11674,14 @@ struct Image {
     virtual void a16();
     virtual void a17();
     virtual void a18();
-    virtual void target();
+    virtual void Update();
 };
 struct ImageDelegate {
     char m_pad[0x28];
     Image* pImage;
 };
 
-void Scaleform_Render_ImageDelegate_Update_ImageUpdate(ImageDelegate* self) { self->pImage->target(); }
+void Scaleform_Render_ImageDelegate_Update_ImageUpdate(ImageDelegate* self) { self->pImage->Update(); }
 }   // namespace ns_Scaleform_Render_ImageDelegate_Update_ImageUpdate
 
 // @f4 0x1420daa50  Scaleform/render/Render_Image.h:1511

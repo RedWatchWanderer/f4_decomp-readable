@@ -729,12 +729,12 @@ struct ObjectKey
 struct MovementArbiter
 {
     virtual ~MovementArbiter();
-    virtual const ObjectKey& GetKey() const;
+    virtual const ObjectKey& GetPipelineStage() const;
 };
 
 bool FindArbiterByStageFunctor(const MovementArbiter* apArbiter, const ObjectKey& arStage)
 {
-    return apArbiter && apArbiter->GetKey().value == arStage.value;
+    return apArbiter && apArbiter->GetPipelineStage().value == arStage.value;
 }
 }   // namespace ns_FindArbiterByStageFunctor
 

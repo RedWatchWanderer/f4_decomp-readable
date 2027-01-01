@@ -66,15 +66,15 @@ void hkpConstraintData::hkpConstraintData_setMaximumAngularImpulse()
 
 // @f4 0x1419c82d0  Havok/physics/constraint/data/hkpConstraintData.cpp:197
 namespace ns_hkpConstraintData_setBreachImpulse {
-// hkpConstraintData::setBodyToNotify - notification hook with no work to do.
+// hkpConstraintData::setBreachImpulse - notification hook with no work to do.
 // src: PC_PDB_2019 0x1419c82d0
 
 class hkpConstraintData {
 public:
-    virtual void setBodyToNotify(int bodyIdx);
+    virtual void setBreachImpulse(int bodyIdx);
 };
 
-void hkpConstraintData::setBodyToNotify(int breachImpulse) {
+void hkpConstraintData::setBreachImpulse(int breachImpulse) {
 }
 }   // namespace ns_hkpConstraintData_setBreachImpulse
 

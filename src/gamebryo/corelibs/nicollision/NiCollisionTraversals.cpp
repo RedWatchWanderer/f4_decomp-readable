@@ -2176,11 +2176,11 @@ inline NiCollisionData* NiGetCollisionData(NiAVObject* pkObj)
 
 namespace NiCollisionTraversals
 {
-    int Find_OBBvsTRI(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1, bool& bCollision);
+    int Find_OBBvsOBB(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1, bool& bCollision);
 }
 
 // src: PC_PDB_2019 0x141bddf30
-int NiCollisionTraversals::Find_OBBvsTRI(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1, bool& bCollision)
+int NiCollisionTraversals::Find_OBBvsOBB(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1, bool& bCollision)
 {
     NiCollisionData* pkCD1 = NiGetCollisionData(pkObj1);
     NiCollisionData* pkCD2 = NiGetCollisionData(pkObj2);

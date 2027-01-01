@@ -1294,7 +1294,7 @@ struct NiInterpolator
     virtual void pad148();
     virtual void pad150();
     virtual void pad158();
-    virtual bool GetValue(float fTime, uint32_t index, float& fValue);
+    virtual bool Update(float fTime, uint32_t index, float& fValue);
 };
 
 class BSProceduralLightningController
@@ -1316,11 +1316,11 @@ public:
 void BSProceduralLightningController::UpdateGenerationParams(float afScaledTime)
 {
     float finterpolatorVal = 0.0f;
-    if (interp0 && interp0->GetValue(afScaledTime, 0, finterpolatorVal))
+    if (interp0 && interp0->Update(afScaledTime, 0, finterpolatorVal))
         GenParams_usSubdivisions = (uint16_t)(int64_t)finterpolatorVal;
-    if (interp1 && interp1->GetValue(afScaledTime, 0, finterpolatorVal))
+    if (interp1 && interp1->Update(afScaledTime, 0, finterpolatorVal))
         GenParams_usNumBranches = (uint16_t)(int64_t)finterpolatorVal;
-    if (interp2 && interp2->GetValue(afScaledTime, 0, finterpolatorVal))
+    if (interp2 && interp2->Update(afScaledTime, 0, finterpolatorVal))
         GenParams_usNumBranchesVar = (uint16_t)(int64_t)finterpolatorVal;
 }
 }   // namespace ns_BSProceduralLightningController_UpdateGenerationParams

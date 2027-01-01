@@ -18643,6 +18643,7 @@
 "?MergeValues@Tracer@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Tracer_InitializeBlock@@AEAA?AVCheckResult@2345@_KAEAVState@TR@2345@AEBV782345@W4MergeSet@82345@@Z":"0x1420b8bb0",
 "?MoveBranchInPlayList@AvmInteractiveObj@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_AvmButton_SwitchStateIntl@@QEAAXXZ":"0x1420b90f0",
 "?MoveBranchInPlayList@AvmInteractiveObj@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_RemoveChild@@QEAAXXZ":"0x1420b90f0",
+"?NaN@NumberUtil@GFx@Scaleform@ns_Scaleform_GFx_AS3_MovieRoot_ASValue2GFxValue@@YANXZ":"0x1421ae900",
 "?ObjectAddRef@ObjectInterface@Value@GFx@Scaleform@ns_Scaleform_GFx_AS3_MovieRoot_ASValue2GFxValue@@QEAAXPEAV2345@PEAX@Z":"0x1420b9c30",
 "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@ns_BSGFxFunctionHandler_InitFunctionHandler@@QEAAXPEAV2345@PEAX@Z":"0x1420b9c80",
 "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@ns_BSGFxObject_GetMemberString@@QEAAXPEAV2345@PEAX@Z":"0x1420b9c80",
@@ -18657,7 +18658,6 @@
 "?OutputAndIgnoreException@VM@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_MovieRoot_ExecuteAbc@@QEAAXXZ":"0x1420bcdf0",
 "?OutputAndIgnoreException@VM@AS3@GFx@Scaleform@ns_Scaleform_GFx_Value_ObjectInterface_GetMember@@QEAAXXZ":"0x1420bcdf0",
 "?OutputError@VM@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Stage_ExecuteFrame0Events@@QEAAXAEBVValue@2345@@Z":"0x1420bce60",
-"?POSITIVE_INFINITY@NumberUtil@GFx@Scaleform@ns_Scaleform_GFx_AS3_MovieRoot_ASValue2GFxValue@@YANXZ":"0x1421ae900",
 "?POSITIVE_INFINITY@NumberUtil@GFx@Scaleform@ns_Scaleform_GFx_AS3_VM_exec_multiply@@YANXZ":"0x1421ae900",
 "?POSITIVE_INFINITY@NumberUtil@GFx@Scaleform@ns_Scaleform_GFx_AS3_VM_exec_subtract@@YANXZ":"0x1421ae900",
 "?POSITIVE_ZERO@NumberUtil@GFx@Scaleform@ns_Scaleform_GFx_AS3_AbstractLessThan@@YANXZ":"0x1421ae940",
@@ -31175,7 +31175,7 @@
 },
 {
 "address":"0x1420b4020",
-"symbol":"?IsMouseMoved@MouseState@ns_Scaleform_GFx_MouseState_IsMouseInsideEntityLast@@QEBA_NXZ",
+"symbol":"?IsMouseInsideEntityLast@MouseState@ns_Scaleform_GFx_MouseState_IsMouseInsideEntityLast@@QEBA_NXZ",
 "size":10
 },
 {
@@ -32235,7 +32235,7 @@
 },
 {
 "address":"0x1420b9510",
-"symbol":"?AllocPage@ValueStack@ns_Scaleform_GFx_AS3_ValueStack_NewPage@@QEAAPEAUScaleform_GFx_AS3_ValueStack_Page@2@G@Z",
+"symbol":"?NewPage@ValueStack@ns_Scaleform_GFx_AS3_ValueStack_NewPage@@QEAAPEAUScaleform_GFx_AS3_ValueStack_Page@2@G@Z",
 "size":181
 },
 {
@@ -36391,7 +36391,7 @@
 },
 {
 "address":"0x1420d8a00",
-"symbol":"?ToAvmInteractiveObj@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_ToAvmDisplayObjContainer@@YAPEAVAvmInteractiveObj@1234@PEAVInteractiveObject@234@@Z",
+"symbol":"?ToAvmDisplayObjContainer@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_ToAvmDisplayObjContainer@@YAPEAVAvmInteractiveObj@1234@PEAVInteractiveObject@234@@Z",
 "size":44
 },
 {
@@ -46312,7 +46312,7 @@
 "?StoreScopeStack@Traits@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Classes_UserDefined_ctor@@AEAAX_KAEBV?$ArrayDH@VValue@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Classes_UserDefined_ctor@@$01UArrayDefaultPolicy@45@@45@@Z":"0x1420d61f0",
 "?StrictEqual@AS3@GFx@Scaleform@ns_Scaleform_HashSetBase_findIndexCore_Value_HashFunctor_AllocatorGH@@YA_NAEBVValue@1234@0@Z":"0x1420d6340",
 "?Swap@Value@AS3@GFx@Scaleform@ns_Scaleform_Alg_ReverseArray_AS3@@QEAAXAEAV12345@@Z":"0x1420d7cb0",
-"?ThrowUninitializedError@VM@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_AS3toString@@QEAAXAEBVError@12345@@Z":"0x1420d8800",
+"?ThrowTypeError@VM@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_AS3toString@@QEAAXAEBVError@12345@@Z":"0x1420d8800",
 "?ThrowUninitializedError@VM@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_AS3valueOf@@QEAAXAEBVError@12345@@Z":"0x1420d8800",
 "?ThrowUninitializedError@VM@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_Object_AS3isPrototypeOf@@QEAAXAEBVError@12345@@Z":"0x1420d8800",
 "?XML_ParserCreate@ns_Scaleform_GFx_AS3_XMLParser_ctor@@YAPEAXHPEAX@Z":"0x14235e760",
@@ -46789,7 +46789,7 @@
 },
 {
 "address":"0x1421579e0",
-"symbol":"?valueOfProto@String@fl@InstanceTraits@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_toStringProto@@SAXAEBUThunkInfo@4567@AEAVVM@4567@AEBVValue@4567@AEAVValue@4567@IPEBVValue@4567@@Z",
+"symbol":"?toStringProto@String@fl@InstanceTraits@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_toStringProto@@SAXAEBUThunkInfo@4567@AEAVVM@4567@AEBVValue@4567@AEAVValue@4567@IPEBVValue@4567@@Z",
 "size":196
 },
 {
@@ -53691,7 +53691,7 @@
 "?SetPtr@?$SPtr@VXML@fl@Instances@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3prependChild@@@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3prependChild@@QEAAAEAV12345@PEAVXML@fl@Instances@2345@@Z":"0x1421a02a0",
 "?SetPtr@?$SPtr@VXML@fl@Instances@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3removeNamespace@@@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3removeNamespace@@QEAAAEAV12345@PEAVXML@fl@Instances@2345@@Z":"0x1421a02a0",
 "?SetPtr@?$SPtr@VXML@fl@Instances@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3setChildren@@@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3setChildren@@QEAAAEAV12345@PEAVXML@fl@Instances@2345@@Z":"0x1421a02a0",
-"?ThrowSecurityError@VM@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_Array_AS3Constructor@@QEAAXAEBVError@12345@@Z":"0x1420d87c0",
+"?ThrowRangeError@VM@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_Array_AS3Constructor@@QEAAXAEBVError@12345@@Z":"0x1420d87c0",
 "?ThrowUninitializedError@VM@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_AS3toString@@QEAAXAEBVError@12345@@Z":"0x1420d8800",
 "?ThrowUninitializedError@VM@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3addNamespace_SPtr@@QEAAXAEBVError@12345@@Z":"0x1420d8800",
 "?ThrowUninitializedError@VM@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3appendChild_AS3_Obj_All@@QEAAXAEBVError@12345@@Z":"0x1420d8800",
@@ -54657,7 +54657,7 @@
 },
 {
 "address":"0x142192740",
-"symbol":"?GetFixedMemSize@GlobalObjectScript@fl@InstanceTraits@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_InstanceTraits_Activation_GetFixedMemSize@@UEBAIXZ",
+"symbol":"?GetFixedMemSize@Activation@fl@InstanceTraits@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_InstanceTraits_Activation_GetFixedMemSize@@UEBAIXZ",
 "size":6
 },
 {
@@ -121309,7 +121309,7 @@
 },
 {
 "address":"0x1422be020",
-"symbol":"?Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3map@ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3slice@@YAXPEAXAEAVValue@AS3@GFx@Scaleform@1@IPEBV23451@@Z",
+"symbol":"?Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3slice@ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3slice@@YAXPEAXAEAVValue@AS3@GFx@Scaleform@1@IPEBV23451@@Z",
 "size":26
 },
 {

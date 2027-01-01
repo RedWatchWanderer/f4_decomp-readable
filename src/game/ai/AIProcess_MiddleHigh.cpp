@@ -1806,7 +1806,7 @@ public:
     virtual void VirtualSlot159();
     virtual void VirtualSlot160();
     virtual void VirtualSlot161();
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetCurrentBiped() const;  // slot 162
+    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped() const;  // slot 162
 
     void InitDefaultWorn(bool abForce, bool abFirstPerson);
 
@@ -1897,7 +1897,7 @@ void AIProcess::ProcessRemoveWorn(Actor* apActor, bool abInterateIndex)
             pData->usUpdate3DModel |= 1;
         }
     } else {
-        ((TESNPC*)pBase)->InitParts(apActor, apActor->GetCurrentBiped(), true);
+        ((TESNPC*)pBase)->InitParts(apActor, apActor->GetBiped(), true);
     }
     if (abInterateIndex) {
         AddToProcedureIndexRunning(apActor, 1);

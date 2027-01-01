@@ -11682,7 +11682,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 struct Traits
@@ -11738,7 +11738,7 @@ void Array::AS3Constructor(unsigned int argc, const Value* argv)
         if (bad)
         {
             VM& vm = *pTraits->pVM;
-            vm.ThrowSecurityError(VM::Error(VM::eArrayIndexNotIntegerError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eArrayIndexNotIntegerError, vm));
             return;
         }
         SA.Resize((unsigned int)(int64_t)num);
@@ -14083,7 +14083,7 @@ namespace Scaleform
 						virtual void Unk18();
 						virtual void Unk19();
 						virtual void Unk1A();
-						virtual Boolean3 EqualsXML(const XML& other) const;  // D8
+						virtual Boolean3 EqualsInternal(const XML& other) const;  // D8
 					};
 
 					class XMLList
@@ -14103,7 +14103,7 @@ namespace Scaleform
 							const XML& other = *reinterpret_cast<XML*>(value.GetObject());
 							const size_t size = List_Data_Size;
 							for (size_t i = 0; i < size && !result; ++i) {
-								if (List_Data_Data[i]->EqualsXML(other) == true3)
+								if (List_Data_Data[i]->EqualsInternal(other) == true3)
 									result = true;
 							}
 						}

@@ -17148,7 +17148,7 @@ public:
     virtual void vf000(); virtual void InitItem(); virtual void Load(); virtual void Copy();
     virtual void Compare(); virtual void Validate(); virtual void RemapInterruptData(); virtual void SaveGame();
     virtual void LoadGame(); virtual void InitLoadGame(); virtual void GetDescription();
-    virtual const BSFixedString& GetTypeName() const;
+    virtual const BSFixedString& QType() const;
 };
 
 // stand-in: the int / float package data (the value follows the base)
@@ -17187,7 +17187,7 @@ bool Cmd_GetNumericPackageData_Eval(ConditionCheckParams& arData, void* apParam1
     if (Script_pScopePackageDataList) {
         BGSPackageDataNumeric* ppackageData = (BGSPackageDataNumeric*)Script_pScopePackageDataList->BGSPackageDataList_GetByUID((uint32_t)(uintptr_t)apParam1);
         if (ppackageData) {
-            const BSFixedString& ctype = ppackageData->GetTypeName();
+            const BSFixedString& ctype = ppackageData->QType();
             if (ctype == kPackageDataIntTypeName)
                 afReturnValue = (float)ppackageData->m_int;
             else if (ctype == kPackageDataFloatTypeName)

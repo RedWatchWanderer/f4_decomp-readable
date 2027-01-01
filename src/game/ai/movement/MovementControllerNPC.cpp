@@ -917,7 +917,7 @@ struct MovementControllerNPC {  // src: reasoned name, processes the refresh aft
     virtual void Reserved2();
     virtual void Reserved3();
     virtual void UnregisterInterface();
-    virtual void Refresh();
+    virtual void FlushIdle();
 };
 
 struct RefreshKey;
@@ -966,7 +966,7 @@ void RefreshableObject::RefreshState()
     }
 
     MovementControllerNPC& refreshHandler = handler;
-    return refreshHandler.Refresh();
+    return refreshHandler.FlushIdle();
 }
 }   // namespace ns_MovementControllerNPC_OnMoveToNotHigh
 
@@ -2674,8 +2674,8 @@ struct ControllerOwner;
 struct MovementControllerNPC
 {
     virtual ~MovementControllerNPC();
-    virtual void Advance();
-    virtual void Restart();
+    virtual void SetAnimationDriven();
+    virtual void SetMotionDriven();
     virtual void Complete();
     virtual bool GetMotionDriven();
     virtual bool GetAnimationDriven();
@@ -2689,13 +2689,13 @@ void MovementControllerNPC_ResetCurrentMovementType(ControllerOwner* owner)
         reinterpret_cast<unsigned char*>(owner) + controllerOffset);
 
     if (controller->GetMotionDriven())
-        return controller->Restart();
+        return controller->SetMotionDriven();
 
     if (controller->GetAnimationDriven())
     {
         if (controller->GetAllowRotation())
             return controller->Complete();
-        return controller->Advance();
+        return controller->SetAnimationDriven();
     }
 }
 }   // namespace ns_MovementControllerNPC_ResetCurrentMovementType
@@ -3214,7 +3214,7 @@ namespace ns_MovementControllerNPC_PostUpdateSmallDelta {
 class MovementControllerStopPart {
 public:
     virtual void Slot00();
-    virtual void RegisterInterface();  // slot 1
+    virtual void SetAnimationDriven();  // slot 1
     virtual void SetMotionDriven();  // slot 2
     virtual void SetAnimationDrivenAllowRotation();  // slot 3
 };
@@ -3243,7 +3243,7 @@ void MovementControllerNPC_PostUpdateSmallDelta(MovementControllerNPC* controlle
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     case ::MovementControllerNPC::QMTC_ANIMATION_DRIVEN:
-        controller->part.RegisterInterface();
+        controller->part.SetAnimationDriven();
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     case ::MovementControllerNPC::QMTC_ANIMATION_DRIVEN_ALLOW_ROTATION:

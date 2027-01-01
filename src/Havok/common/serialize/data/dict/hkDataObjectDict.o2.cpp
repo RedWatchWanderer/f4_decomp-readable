@@ -4569,12 +4569,12 @@ public:
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
 class hkDataArrayImpl {
 public:
-    virtual void setHalf(int index, hkHalf val);
+    virtual void setArray(int index, hkHalf val);
 };
 
 // The base data array stores nothing.
 // src: PC_PDB_2019 0x1417d7670
-void hkDataArrayImpl::setHalf(int index, hkHalf val)
+void hkDataArrayImpl::setArray(int index, hkHalf val)
 {
 }
 }   // namespace ns_hkDataArrayImpl_setArray

@@ -6013,10 +6013,10 @@ public:
     EffectArray InterfaceEffectA;
     BSSpinLock InterfaceEffectsLock;
 
-    void RemoveTempEffect(BSTempEffect* apEffect);
+    void RemoveTempEffectNow(BSTempEffect* apEffect);
 };
 
-void ProcessLists::RemoveTempEffect(BSTempEffect* apEffect) {
+void ProcessLists::RemoveTempEffectNow(BSTempEffect* apEffect) {
     if (!apEffect) {
         return;
     }

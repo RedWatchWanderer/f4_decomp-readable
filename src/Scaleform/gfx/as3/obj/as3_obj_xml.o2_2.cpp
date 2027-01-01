@@ -9189,12 +9189,12 @@ namespace AS3 {
 namespace InstanceTraits {
 namespace fl {
 
-class GlobalObjectScript {
+class Activation {
 public:
     virtual unsigned int GetFixedMemSize() const;
 };
 
-unsigned int GlobalObjectScript::GetFixedMemSize() const
+unsigned int Activation::GetFixedMemSize() const
 {
     return 0x40;
 }

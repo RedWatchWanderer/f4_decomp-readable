@@ -7658,7 +7658,7 @@ void* BSTObjectArenaScrapAlloc_Allocate(PoolAllocator* allocator, uint32_t size)
 
 // A growing pool of 48-byte items, allocated 32 at a time; emptied blocks are kept for reuse.
 struct BSTObjectArena {
-    PoolItem* Allocate();
+    PoolItem* Reserve();
 
     PoolAllocator allocator;
     void* pHead;
@@ -7672,7 +7672,7 @@ struct BSTObjectArena {
 
 // src: reasoned name (hands out the next free item of the arena)
 // Returns the next unused item, starting a new block when the current one is full.
-PoolItem* BSTObjectArena::Allocate()
+PoolItem* BSTObjectArena::Reserve()
 {
     if (!pCurr || pCurrAddPos == pCurr->items + 32) {
         PoolBlock* pallocAddr;

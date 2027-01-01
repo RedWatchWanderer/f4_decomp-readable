@@ -62,7 +62,7 @@ hkBool hkDefaultMemoryTracker::ClassAlloc::operator==(const ClassAlloc& rhs) con
 // @f4 0x141ac36c0  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:239
 namespace ns_hkDefaultMemoryTracker_onNewReferencedObject {
 // src: PC_PDB_2019 0x141ac36c0
-// hkDefaultMemoryTracker::onNewObject
+// hkDefaultMemoryTracker::onNewReferencedObject
 
 class hkDefaultMemoryTracker
 {
@@ -70,13 +70,13 @@ public:
     struct ClassAlloc;
 
     virtual void reservedSlot();
-    virtual void onNewObject(const char* typeName, unsigned __int64 size, void* ptr);
+    virtual void onNewReferencedObject(const char* typeName, unsigned __int64 size, void* ptr);
 
 protected:
     ClassAlloc* _addClassAlloc(const char* typeName, unsigned __int64 size, void* ptr, int state);
 };
 
-void hkDefaultMemoryTracker::onNewObject(const char* typeName, unsigned __int64 size, void* ptr)
+void hkDefaultMemoryTracker::onNewReferencedObject(const char* typeName, unsigned __int64 size, void* ptr)
 {
     _addClassAlloc(typeName, size, ptr, 1);
 }

@@ -78,11 +78,11 @@ namespace ns_hkbLuaBase_initDebugger {
 class hkbLuaBase
 {
 public:
-    static bool isLuaDebuggerConnected(void* vL);
+    static bool initDebugger(void* vL);
 };
 
 // src: PC_PDB_2019 0x141a02b60
-bool hkbLuaBase::isLuaDebuggerConnected(void* vL)
+bool hkbLuaBase::initDebugger(void* vL)
 {
     return false;
 }

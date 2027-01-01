@@ -7558,7 +7558,7 @@ class TESForm
 public:
     virtual void unknown000();
     virtual void GetFormComponentType();
-    virtual void InitializeDataComponent(TESForm* other);
+    virtual void InitItem(TESForm* other);
 };
 
 class Group
@@ -7580,7 +7580,7 @@ uint32_t Group::BGSCharacterTint_Template_Group_ForEachEntry_lambda_dd857c46(Sou
     {
         TESForm* element = *item;
         TESForm** target = arFunctor->apOwnerForm;
-        element->InitializeDataComponent(*target);
+        element->InitItem(*target);
     }
     return BSContainer::Continue;
 }

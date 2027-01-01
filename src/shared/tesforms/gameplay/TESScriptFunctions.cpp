@@ -7769,7 +7769,7 @@ struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptLocals;
 
-struct TESQuest
+struct TESObjectREFR
 {
     bool NeedsUpdate() const
     {
@@ -7780,20 +7780,20 @@ struct TESQuest
 };
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* bytecode, uint32_t* offset,
-                   TESQuest* subject, TESQuest* container, Script* script,
-                   ScriptLocals* locals, TESQuest** target);
+                   TESObjectREFR* subject, TESObjectREFR* container, Script* script,
+                   ScriptLocals* locals, TESObjectREFR** target);
 void TESQuest_SetEnabled(TESQuest* target, bool needsUpdate);
 
 bool Script_StopQuestFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
-                   TESQuest* apRefObject, TESQuest* apContainer, Script* apScript,
+                   TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                    ScriptLocals* apScriptLocals, double*, unsigned int& auiOffset)
 {
-    TESQuest* pQuest = 0;
+    TESObjectREFR* pQuest = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pQuest))
         return false;
 
     if (pQuest && pQuest->NeedsUpdate())
-        TESQuest_SetEnabled(pQuest, false);
+        TESQuest_SetEnabled(reinterpret_cast<TESQuest*>(pQuest), false);
     return true;
 }
 }   // namespace ns_Script_StopQuestFunction
@@ -14832,8 +14832,8 @@ public:
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void RemoveChange(uint32_t changeFlags);  // 13
-    virtual void AddChange(uint32_t changeFlags);     // 14
+    virtual void AddChange(uint32_t changeFlags);  // 13
+    virtual void RemoveChange(uint32_t changeFlags);     // 14
 };
 
 bool TESObjectREFR_GetAction(TESObjectREFR* ref, uint32_t flag);     // whether a reference flag is set
@@ -14868,9 +14868,9 @@ bool Cmd_SetDefaultOpen_Execute(const SCRIPT_PARAMETER* apParameters, const char
         ExtraDataList_RemoveLastFinishedSequence(*reinterpret_cast<ExtraDataList**>(reinterpret_cast<char*>(apRefObject) + 0x100));
         if (bopenByDefault != bnewOpenByDefault) {
             if (BGSSaveLoadGame_GetChange(pSaveLoadGame, apRefObject, 0x400000)) {
-                reinterpret_cast<TESForm*>(apRefObject)->AddChange(0x400000);
-            } else {
                 reinterpret_cast<TESForm*>(apRefObject)->RemoveChange(0x400000);
+            } else {
+                reinterpret_cast<TESForm*>(apRefObject)->AddChange(0x400000);
             }
         }
         BGSOpenCloseForm_SetOpenState(apRefObject, bnewOpenByDefault, true);
@@ -16700,7 +16700,7 @@ public:
     virtual void SetLifeState();
     virtual void HasBeenAttacked();
     virtual void SetBeenAttacked();
-    virtual void Apply(void* object, float amount, void* extra); // 0x840
+    virtual void UseSkill(void* object, float amount, void* extra); // 0x840
 };
 
 extern PlayerCharacter* pPlayer;
@@ -16715,7 +16715,7 @@ bool Script_UseSkillFunction(void* apParameters, void* apCompiledParams, void* a
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pinfo, &fValue))
         return false;
     if (pinfo && fValue > 0.0f)
-        pPlayer->Apply(pinfo, fValue, NULL);
+        pPlayer->UseSkill(pinfo, fValue, NULL);
     return true;
 }
 }   // namespace ns_Script_UseSkillFunction

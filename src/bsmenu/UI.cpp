@@ -2860,7 +2860,7 @@ struct IMenu
 	virtual void AdvanceMovie();
 	virtual void PreDisplay();
 	virtual void PostDisplay();
-	virtual bool Query(uint32_t a_kind, void* a_argument);
+	virtual bool PassesRenderConditionText(uint32_t a_kind, void* a_argument);
 
 	void Scaleform_RefCountImpl_AddRef();
 	void Scaleform_RefCountImpl_Release();
@@ -2950,7 +2950,7 @@ void UI::UI_EnumerateMenuStack_lambda_b9571ee6(QueryContext* apfRenderFunc)
 		if (*it)
 			(*it)->Scaleform_RefCountImpl_AddRef();
 		IMenu* listener = *it;
-		if (listener->Query(3, apfRenderFunc->arCustomRenderName))
+		if (listener->PassesRenderConditionText(3, apfRenderFunc->arCustomRenderName))
 			*apfRenderFunc->bFoundAtLeastOneMovieToRender = true;
 		if (*apfRenderFunc->bFoundAtLeastOneMovieToRender)
 		{
@@ -2992,7 +2992,7 @@ public:
     virtual void CanHandleWhenDisabled();
     virtual void OnButtonEventRelease();
     virtual void CacheShaderFXQuadsForRenderer_Impl();
-    virtual void Notify(void* data);                        // 0x88
+    virtual void TransferCachedShaderFXQuadsForRenderer(void* data);                        // 0x88
 };
 
 struct HeldListener
@@ -3040,7 +3040,7 @@ void UI::UI_EnumerateMenuStack_lambda_cac9fe86(Event* apfRenderFunc)
         if (listener->Accepts(3, apfRenderFunc->arCustomRenderName))
         {
             *apfRenderFunc->bFoundAtLeastOneMovieToRender = true;
-            listener->Notify(apfRenderFunc->arCustomRenderName);
+            listener->TransferCachedShaderFXQuadsForRenderer(apfRenderFunc->arCustomRenderName);
         }
         Scaleform_RefCountImpl_Release(listener);
     }
@@ -3153,7 +3153,7 @@ public:
     virtual void MenuSlot3();
     virtual void MenuSlot4();
     virtual void MenuSlot5();
-    virtual void Render();
+    virtual void PostDisplay();
     virtual bool ShouldRender(int stage, const BSFixedString& name);
     bool IsMenuDisplayEnabled() const;
 };
@@ -3194,7 +3194,7 @@ void UI_EnumerateMenuStack_lambda_fbafdd68(UI* ui)
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         if (item->ShouldRender(6, BSFixedString_QEmptyString_empty) && item->IsMenuDisplayEnabled())
-            item->Render();
+            item->PostDisplay();
         item->Release();
     }
     MenuStackRWLock.UnlockRead();

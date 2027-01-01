@@ -1637,7 +1637,7 @@ public:
     virtual bool operator==(const PathingCellHandle& other) const = 0;
     virtual void GetSpace(BSTSmartPointer<BSPathingSpace>& space) const = 0;
     virtual bhkWorld* GetHavokWorld() const = 0;
-    virtual bool IsValid() const = 0;
+    virtual bool QValid() const = 0;
 
     unsigned int DecRef() { return _InterlockedDecrement(&refCount); }
     long refCount;
@@ -1685,7 +1685,7 @@ void BSPathingLocation::Read(BSPathingStreamRead& aStream)
     aStream.ReadFloat(Location.y);
     aStream.ReadFloat(Location.z);
     BSTPathingFactoryManager<BSPathingCell, BSTSmartPointerIntrusiveRefCount, 64>::Read(aStream, spCell);
-    if (spCell.get() && !spCell->IsValid())
+    if (spCell.get() && !spCell->QValid())
         spCell.reset();
 
     unsigned int formID = 0;

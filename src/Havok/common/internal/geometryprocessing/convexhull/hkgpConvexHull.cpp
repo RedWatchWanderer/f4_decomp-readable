@@ -1427,10 +1427,10 @@ class hkgpConvexHull
 {
 public:
     void getWidthBounds(hkSimdFloat32& minWidth, hkSimdFloat32& maxWidth) const;
-    hkSimdFloat32 getMaxWidth() const;
+    hkSimdFloat32 getMinWidth() const;
 };
 
-hkSimdFloat32 hkgpConvexHull::getMaxWidth() const
+hkSimdFloat32 hkgpConvexHull::getMinWidth() const
 {
     hkSimdFloat32 widths[2];
     getWidthBounds(widths[0], widths[1]);

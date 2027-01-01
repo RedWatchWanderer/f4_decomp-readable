@@ -9402,7 +9402,7 @@ struct MemoryHeap {
     virtual void GetName();
     virtual void Allocate();
     virtual void Deallocate();
-    virtual void* PointerInHeap(uint32_t id, uint32_t flags);
+    virtual void* Alloc(uint32_t id, uint32_t flags);
 };
 
 struct Scaleform_GFx_AS3_MemoryContextImpl {
@@ -9424,7 +9424,7 @@ void* Scaleform_GFx_AS3_MovieRoot_GetTextAllocator(MovieRoot* self)
 {
     if (self->MemContext->TextAllocator == 0)
     {
-        void* created = self->MemContext->Heap->PointerInHeap(0x90, 0);
+        void* created = self->MemContext->Heap->Alloc(0x90, 0);
         void* handle;
         if (created != 0)
             handle = Scaleform_Render_Text_Allocator_ctor(created, self->MemContext->Heap, 0);

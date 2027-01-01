@@ -547,7 +547,7 @@ public:
     virtual void DoRead(bool* value);
     virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18();
-    virtual uint32_t GetVersion();
+    virtual uint32_t GetDynamicDataVersionNumber();
 };
 
 // src: RTTI (.?AVMovementHandlerAgentSprintActionTrigger@@); fields from this function
@@ -567,7 +567,7 @@ void MovementHandlerAgentSprintActionTrigger_LoadGame(SprintActionTriggerLoadVie
         arStream->ReadUInt32(&value);
         agent->eState = value;
         arStream->DoRead(&agent->bWantSprinting);
-        if (arStream->GetVersion() < 0x24) {
+        if (arStream->GetDynamicDataVersionNumber() < 0x24) {
             arStream->DoRead(reinterpret_cast<bool*>(&value));   // the old flag, read into the spent value and dropped
         }
     }

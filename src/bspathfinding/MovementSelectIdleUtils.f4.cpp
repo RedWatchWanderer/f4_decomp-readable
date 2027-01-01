@@ -112,7 +112,7 @@ class IMovementQueryState : public IMovementInterface
 {
 public:
     virtual void UnknownVirtual08();
-    virtual bool IsMoving() const;   // name is a guess
+    virtual bool CanIgnoreFaceTarget() const;   // name is a guess
 };
 
 
@@ -239,7 +239,7 @@ bool MovementSelectIdleUtils::PickAndPlayLargeDeltaWithPathIdle(IMovementState c
             StorePoint(movement, XMVectorScale(LoadPoint(unitMovement), VectorLength(LoadPoint(resultData.kUnknown00))));
 
             MovementCorrection correction;
-            if (!arQueryState.IsMoving())
+            if (!arQueryState.CanIgnoreFaceTarget())
             {
                 correction.SetupCorrectionUpdateToFaceTarget(resultData, idleEndLoc, orientationAngleCorrection, NiPoint3_ZERO, NiPoint3_ZERO);
             }

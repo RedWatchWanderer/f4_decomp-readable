@@ -1296,7 +1296,7 @@ class Inner050
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(uint64_t value, bool flag);
+    virtual bool HasKeyword(uint64_t value, bool flag);
 };
 
 class TESObjectREFR
@@ -1320,7 +1320,7 @@ bool nsWorkshopMenu_ItemCanBeRepaired(TESObjectREFR* apItem)
         if (checked && !Workshop_IsTurret(apItem))
             return false;
         uint64_t value = WorkshopNoRepairKeyword_DO_pForm;
-        if (!value || !apItem->unknown050.GetFormComponentType(value, false))
+        if (!value || !apItem->unknown050.HasKeyword(value, false))
             return true;
     }
     return false;

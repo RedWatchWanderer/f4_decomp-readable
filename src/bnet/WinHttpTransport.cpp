@@ -267,7 +267,7 @@ public:
 class WinHttpTransport {
 public:
     virtual void UnmappedVirtual0();
-    virtual void StartRequest(); // src: checks setup status before dispatching the request
+    virtual void DoStart(); // src: checks setup status before dispatching the request
 
 private:
     int64_t setupError; // src: setup error message
@@ -294,7 +294,7 @@ void bnet_WinHttpTransport_StartRequest(bnet::WinHttpTransport* transport);
 const char* bnet_ToString_BNetError(int64_t error);
 void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int level, const char* format, ...);
 
-void bnet::WinHttpTransport::StartRequest()
+void bnet::WinHttpTransport::DoStart()
 {
     bnet_HttpTransport_DoStart(this);
     if (_InterlockedOr64(&setupError, 0) != 0) {

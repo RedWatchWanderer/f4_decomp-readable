@@ -610,11 +610,11 @@ inline TexturePipelineState &GetRendererShadowState() {
 struct BSDFPrePassShader {
     unsigned char shaderData[0x118];
     unsigned uiCurrentTechniqueID;
-    void SetupMaterial(const MaterialTextures *material);
+    void SetupMaterialSecondary(const MaterialTextures *material);
 };
 
 // src: RTTI BSDFPrePassShader, material texture bindings in virtual slot 6
-void BSDFPrePassShader::SetupMaterial(const MaterialTextures *apMaterial) {
+void BSDFPrePassShader::SetupMaterialSecondary(const MaterialTextures *apMaterial) {
     if ((uiCurrentTechniqueID & (1u << 21)) || (uiCurrentTechniqueID & (1u << 22))) {
         {
             const TextureResource *resource = apMaterial->slot9 ? apMaterial->slot9->resource : 0;

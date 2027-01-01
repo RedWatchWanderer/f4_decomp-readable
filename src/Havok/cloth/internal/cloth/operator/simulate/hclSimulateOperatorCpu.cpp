@@ -294,7 +294,7 @@ public:
     virtual void spuSupported();
     virtual void spuElfsSupported();
     virtual void getBufferUsage();
-    virtual void Apply(void* target);
+    virtual void getTransformSetUsage(void* target);
 };
 
 struct hclSimClothData
@@ -386,13 +386,13 @@ void hclSimulateOperator_getTransformSetUsage(const hclSimulateOperator* self, v
         {
             int32_t index = self->m_constraintExecution_m_data[i];
             if (index >= 0)
-                entry->m_staticConstraintSets_m_data[index]->Apply(tracker);
+                entry->m_staticConstraintSets_m_data[index]->getTransformSetUsage(tracker);
         }
     }
     else
     {
         for (i = 0; i < entry->m_staticConstraintSets_m_size; ++i)
-            entry->m_staticConstraintSets_m_data[i]->Apply(tracker);
+            entry->m_staticConstraintSets_m_data[i]->getTransformSetUsage(tracker);
     }
 
     if (entry->m_collidableTransformMap_m_transformSetIndex > -1)

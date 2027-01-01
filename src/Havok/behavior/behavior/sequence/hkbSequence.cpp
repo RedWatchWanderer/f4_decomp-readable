@@ -948,12 +948,12 @@ class hkbGeneratorOutput;
 // src: PC_PDB_2019 (hkbModifier), 88 bytes
 class hkbModifier {
 public:
-    virtual void predictiveModify(const hkbContext& context, hkbGeneratorOutput& inOut, float timeOffset);
+    virtual void modifyPartitionInfo(const hkbContext& context, hkbGeneratorOutput& inOut, float timeOffset);
 };
 
 // The base modifier does nothing predictively.
 // src: PC_PDB_2019 0x1419cedc0
-void hkbModifier::predictiveModify(const hkbContext& context, hkbGeneratorOutput& partitionInfo, float timeOffset)
+void hkbModifier::modifyPartitionInfo(const hkbContext& context, hkbGeneratorOutput& partitionInfo, float timeOffset)
 {
 }
 }   // namespace ns_hkbModifier_modifyPartitionInfo

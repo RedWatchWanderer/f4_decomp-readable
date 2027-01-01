@@ -3761,7 +3761,7 @@ public:
     virtual void VFunc0B3();
     virtual void VFunc0B4();
     virtual void VFunc0B5();
-    virtual TESObjectREFR* GetActorCause();
+    virtual TESObjectREFR* IsProjectile();
 };
 
 class TESObjectREFR : public TESObjectREFRVirtuals {
@@ -3887,7 +3887,7 @@ void Actor::DoWeaponKillForce(const HitData& arData, bool abRanged)
         NiPointer<TESObjectREFR> spsourceRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hSource, spsourceRef);
         sptarget->DoWeaponKillForce(this, arData.fHealthDamage, 1.0f, arData.ImpactData.kNormal, arData.ImpactData.kLocation,
-                                    (spsourceRef && spsourceRef->GetActorCause()) || abRanged, &arData);
+                                    (spsourceRef && spsourceRef->IsProjectile()) || abRanged, &arData);
     }
 }
 }   // namespace ns_Actor_DoWeaponKillForce_Actor_Combat

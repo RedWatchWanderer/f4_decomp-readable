@@ -1515,14 +1515,14 @@ int hkProcess_getType()
 // @f4 0x1418ea930  Havok/common/visualize/hkProcess.h:82
 namespace ns_hkProcess_init {
 // src: PC_PDB_2019 (hkDebugDisplayHandler), 8 bytes
-class hkDebugDisplayHandler {
+class hkProcess {
 public:
-    virtual void lockForUpdate();
+    virtual void init();
 };
 
 // The base handler needs no update lock.
 // src: PC_PDB_2019 0x1418ea930
-void hkDebugDisplayHandler::lockForUpdate()
+void hkProcess::init()
 {
 }
 }   // namespace ns_hkProcess_init

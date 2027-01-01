@@ -3921,7 +3921,7 @@ struct MagicCaster
     virtual void DeselectSpellImpl() {}
     virtual void SetSkipCheckCast() {}
     virtual void SetCastingTimerForCharge() {}
-    virtual int GetState() { return 0; }
+    virtual int GetCastingSource() { return 0; }
     char pad8[0x28 - 8];
     MagicItem* pCurrentSpell;
 };
@@ -4125,7 +4125,7 @@ bool CombatInventoryItemMagic::CombatInventoryItemMagic_CheckBusy(CombatControll
     pAttacker = spattacker.pObject;
 
     MagicCaster* caster = pAttacker->GetMagicCaster(Actor_GetMagicCastingSource_BGSEquipSlot(pAttacker, Slot_pEquipSlot));
-    bool busy = caster->pCurrentSpell != nullptr || (caster->GetState() == 1 && Actor_GetIsDualCasting(pAttacker));
+    bool busy = caster->pCurrentSpell != nullptr || (caster->GetCastingSource() == 1 && Actor_GetIsDualCasting(pAttacker));
 
     if (held != nullptr)
     {

@@ -5302,10 +5302,10 @@ struct TESWorldSpace {
 
     // Locks the perch table spinlock and iterates occupied perch entries with the perch visitor functor.
     // src: PC_PDB_2019 0x140499130
-    void ForEachPerch(void* functor);
+    void ForEachDragonLandZone(void* functor);
 };
 
-void TESWorldSpace::ForEachPerch(void* aFunc) {
+void TESWorldSpace::ForEachDragonLandZone(void* aFunc) {
     AutoSpinLock guard(&TESWorldSpace_PersistentDataLock);
     void* functor = aFunc;
     PerchIter it(FixedPersistentRefMap_pTable, FixedPersistentRefMap_uiSize);
@@ -7596,22 +7596,22 @@ void* DFALL_NiTMapItem_TESFile_TESWorldSpace_OFFSET_DATA_Allocate()
 
 // @f4 0x14049c690  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

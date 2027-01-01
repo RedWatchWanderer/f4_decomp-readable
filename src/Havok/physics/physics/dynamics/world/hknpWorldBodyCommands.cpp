@@ -4168,7 +4168,7 @@ public:
     virtual void deleteThisReferencedObject();
     virtual void getType();
     virtual void calcSize();
-    virtual void Prepare(void* arg);
+    virtual void calcAabb(void* arg);
 };
 
 struct hknpBody
@@ -4181,7 +4181,7 @@ extern "C" __m128 g_vectorfConstants_18_m128_f32_0;
 
 void hknpMotionUtil_calcStaticBodyAabb(hknpBody* body, const __m128* collisionTolance, __m128* aabbOut)
 {
-    body->m_shape->Prepare(body);
+    body->m_shape->calcAabb(body);
     __m128 delta = _mm_mul_ps(*collisionTolance, g_vectorfConstants_18_m128_f32_0);
     __m128 upper = _mm_add_ps(aabbOut[1], delta);
     __m128 lower = _mm_sub_ps(aabbOut[0], delta);

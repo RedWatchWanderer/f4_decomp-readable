@@ -1446,7 +1446,7 @@ public:
         return StringManagerRef;
     }
 
-    void ThrowUninitializedError(const Error& err) throw();
+    void ThrowTypeError(const Error& err) throw();
 };
 
 struct ThunkInfo;
@@ -1503,7 +1503,7 @@ void Boolean::AS3toString(
     Value const* argv)
 {
     if (_this.GetKind() != Value::kBoolean) {
-        vm.ThrowUninitializedError(VM::Error(Scaleform::GFx::AS3::VM::eInvokeOnIncompatibleObjectError, vm));
+        vm.ThrowTypeError(VM::Error(Scaleform::GFx::AS3::VM::eInvokeOnIncompatibleObjectError, vm));
         return;
     }
 

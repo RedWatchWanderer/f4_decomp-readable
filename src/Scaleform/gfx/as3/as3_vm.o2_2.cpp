@@ -20048,7 +20048,7 @@ struct MemoryHeap
     virtual void GetName();
     virtual void Allocate() throw();
     virtual void Deallocate();
-    virtual MovieDefRootNode* PointerInHeap(unsigned int, unsigned int, unsigned char);
+    virtual MovieDefRootNode* Alloc(unsigned int, unsigned int, unsigned char);
 };
 
 struct MovieDefRootNode
@@ -20071,7 +20071,7 @@ extern uint8_t Scaleform_GFx_AS3_MovieDefRootNode_vftable[];
 
 MovieDefRootNode* Scaleform_GFx_AS3_MovieRoot_CreateMovieDefRootNode(void* apArg1, MemoryHeap* pheap, void* pdefImpl, bool importFlag)
 {
-    MovieDefRootNode* result = pheap->PointerInHeap(0x58, 0, importFlag);
+    MovieDefRootNode* result = pheap->Alloc(0x58, 0, importFlag);
     MovieDefRootNode* ret;
     if (result)
     {

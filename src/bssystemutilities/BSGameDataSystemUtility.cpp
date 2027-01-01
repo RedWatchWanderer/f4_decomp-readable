@@ -235,7 +235,7 @@ public:
     virtual void Unknown04();
     virtual void Unknown05();
     virtual void Unknown06();
-    virtual void Update();
+    virtual void DoCheckSpace();
 
     uint8_t pad[1];
     uint8_t busy;
@@ -246,7 +246,7 @@ void BSGameDataSystemUtility_CheckSpace(BSGameDataSystemUtility_CheckSpace_Objec
 {
     if (!object->busy) {
         object->busy = 1;
-        object->Update();
+        object->DoCheckSpace();
         object->busy = 0;
     }
 }

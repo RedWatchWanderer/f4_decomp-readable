@@ -4449,22 +4449,22 @@ template void BSTArray<BSTriShape*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14054df50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -4475,22 +4475,22 @@ void NiCamera::BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool 
 
 // @f4 0x14054df80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTTuple_float_BSPointerHandle_TESObjectREFR {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_BSTTuple_float(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_BSTTuple_float(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_BSTTuple_float(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -6183,7 +6183,7 @@ float BSGraphics_RenderTargetManager_QDecreaseSpeed(layout::BSGraphics_RenderTar
 
 // @f4 0x14054f960  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_BSInputEnableManager {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool BSTObjectArena_QEmpty_BSInputEnableManager();
 
@@ -6192,7 +6192,7 @@ public:
     uint32_t Size;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_BSInputEnableManager()
+bool BSTObjectArena::BSTObjectArena_QEmpty_BSInputEnableManager()
 {
     return Size == 0;
 }

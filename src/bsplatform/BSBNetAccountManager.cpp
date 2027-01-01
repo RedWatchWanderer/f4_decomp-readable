@@ -13368,7 +13368,7 @@ class std___Func_class {
 public:
     bool std_Func_class_Empty_BSEntitlement();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
@@ -13385,7 +13385,7 @@ class std___Func_class {
 public:
     bool std_Func_class_Empty_BSLegalDocument();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
@@ -13402,7 +13402,7 @@ class std___Func_class {
 public:
     bool std_Func_class_Empty_char();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };

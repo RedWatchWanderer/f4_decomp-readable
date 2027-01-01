@@ -1938,7 +1938,7 @@ namespace hkbInternal
 {
     struct lua_State;
     const char* luaL_checklstring(lua_State*, int, unsigned __int64*);
-    const char* lua_tolstring(lua_State*, int, unsigned __int64*);
+    const char* lua_toboolean(lua_State*, int, unsigned __int64*);
 }
 
 class hkbContext;
@@ -2023,7 +2023,7 @@ int hkbLuaBase::hklua_hkbSetVariable(hkbInternal::lua_State* L)
     if (nArgs == 3)
     {
         typedef int (*CheckFn)(hkbInternal::lua_State*, int);
-        CheckFn check = reinterpret_cast<CheckFn>(&hkbInternal::lua_tolstring);
+        CheckFn check = reinterpret_cast<CheckFn>(&hkbInternal::lua_toboolean);
         hasValue = check(L, 3) != 0;
     }
     setVariableValueInternal(L, variableId, value, 2, hasValue, *behavior);
@@ -2296,7 +2296,7 @@ namespace hkbInternal {
     void lua_getglobal(lua_State* L, const char* name);
     int lua_isnil(lua_State* L, int n);
     void lua_pop(lua_State* L, int n);
-    lua_State* lua_tothread(lua_State* L, int idx);
+    lua_State* lua_topointer(lua_State* L, int idx);
 }
 
 class hkbLuaBase {
@@ -2312,7 +2312,7 @@ private:
 const hkbLuaBase::LuaOptions* hkbLuaBase::getOptions(hkbInternal::lua_State* L) {
     hkbInternal::lua_getglobal(L, "hkbSelf");
     hklua_error(L, !hkbInternal::lua_isnil(L, 1), "The Behavior Context is not available from this callback.");
-    const LuaOptions* options = (const LuaOptions*)hkbInternal::lua_tothread(L, -1);
+    const LuaOptions* options = (const LuaOptions*)hkbInternal::lua_topointer(L, -1);
     hkbInternal::lua_pop(L, 1);
     return options;
 }
@@ -2960,7 +2960,7 @@ namespace ns_hkbLuaBase_checkBoneIndexInternal {
 namespace hkbInternal {
 struct lua_State;
 int lua_isnumber(lua_State* L, int idx);
-int lua_isthread(lua_State* L, int idx);
+int lua_isstring(lua_State* L, int idx);
 int lua_tointeger(lua_State* L, int idx);
 const char* lua_tostring(lua_State* L, int idx);
 int luaL_error(lua_State* L, const char* fmt, ...);
@@ -2987,7 +2987,7 @@ int hkbLuaBase::checkBoneIndexInternal(hkbInternal::lua_State* L, int i, const h
     {
         boneIndex = hkbInternal::lua_tointeger(L, i);
     }
-    else if (hkbInternal::lua_isthread(L, i))
+    else if (hkbInternal::lua_isstring(L, i))
     {
         const char* name = hkbInternal::lua_tostring(L, i);
         boneIndex = getBoneIndexFromNameInternal(skeleton, name);

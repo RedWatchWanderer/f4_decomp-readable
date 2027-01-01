@@ -43,24 +43,24 @@ struct Array {
     BSTArrayBase base;            // 0x10
 };
 
-// The outfit whose array is released.  src: pack owner (BGSOutfit, vtable slot 8)
-struct BGSOutfit {
+// The equip slot whose array is released.  src: pack owner (BGSOutfit, vtable slot 8)
+struct BGSEquipSlot {
     uint8_t pad000[0x20];  // 0x00
-    Array array;           // 0x20
+    Array ParentSlotA;           // 0x20
 };
 
 // Swaps the thread marker and releases the outfit's array block.
-// src: reasoned name (BGSOutfit vtable slot 8)
-// BGSEquipSlot::ClearData in the 2019 PC symbols; placeholder name kept (this parameter type BGSOutfit* is not a stand-in)
-void BGSEquipSlot_ClearData(BGSOutfit* self)
+// src: PDB 1.10.155 (the name)
+// src: PDB 1.10.155 (the name)
+void BGSEquipSlot_ClearData(BGSEquipSlot* self)
 {
     ScopedThreadValue guard(0x62);
 
-    Array* array = &self->array;
-    if (array->alloc.data)
+    Array* ParentSlotA = &self->ParentSlotA;
+    if (ParentSlotA->alloc.data)
     {
-        array->alloc.Deallocate();
-        array->base.size = 0;
+        ParentSlotA->alloc.Deallocate();
+        ParentSlotA->base.size = 0;
     }
 }
 }   // namespace ns_BGSEquipSlot_ClearData

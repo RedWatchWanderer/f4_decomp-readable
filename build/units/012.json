@@ -17132,7 +17132,7 @@
 },
 {
 "address":"0x1416b8d80",
-"symbol":"?resetHintUsingSameBodies@hknpStreamContactSolver@ns_hknpStreamContactSolver_hintUsingSameBodies@@UEAAXPEAUhknpCsContactJacInjector@2@@Z",
+"symbol":"?hintUsingSameBodies@hknpStreamContactSolver@ns_hknpStreamContactSolver_hintUsingSameBodies@@UEAAXPEAUhknpCsContactJacInjector@2@@Z",
 "size":3
 },
 {
@@ -55426,7 +55426,7 @@
 },
 {
 "address":"0x141f92ba0",
-"symbol":"?calcSize@hknpLodShape@ns_hknpLodShape_getType@@UEBAHXZ",
+"symbol":"?getType@hknpLodShape@ns_hknpLodShape_getType@@UEBAHXZ",
 "size":6
 },
 {

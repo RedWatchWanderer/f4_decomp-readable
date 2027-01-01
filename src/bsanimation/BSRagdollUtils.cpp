@@ -157,11 +157,11 @@ namespace ns_hkbnpSerializedRagdollInterface_setPoseWorldSpace {
 class hkbnpSerializedRagdollInterface
 {
 public:
-    virtual void removeFromWorld() const;
+    virtual void setPoseWorldSpace() const;
 };
 
 // src: PC_PDB_2019 0x141734c90
-void hkbnpSerializedRagdollInterface::removeFromWorld() const
+void hkbnpSerializedRagdollInterface::setPoseWorldSpace() const
 {
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_setPoseWorldSpace

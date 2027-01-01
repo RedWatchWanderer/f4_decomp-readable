@@ -423,7 +423,7 @@ public:
     virtual void Slot60();
     virtual void Slot61();
     virtual void Slot62();
-    virtual void RemoveMesh(uint16_t index);
+    virtual void DetachChildAt(uint16_t index);
 };
 
 struct NiParticleMeshesData {
@@ -437,7 +437,7 @@ struct NiParticleMeshesData {
 void NiParticleMeshesData_SetActiveVertexCount(NiParticleMeshesData* data, uint16_t usActive)
 {
     for (uint16_t i = usActive; i < data->m_usActive; ++i)
-        data->m_spParticleMeshes->RemoveMesh(i);
+        data->m_spParticleMeshes->DetachChildAt(i);
 
     const uint16_t capacity = data->m_usVertices;
     data->m_usActive = usActive <= capacity ? usActive : capacity;

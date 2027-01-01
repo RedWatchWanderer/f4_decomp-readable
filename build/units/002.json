@@ -45808,7 +45808,7 @@
 },
 {
 "address":"0x14254b540",
-"symbol":"?Update@MovementPathManagerAgentAvoidBox@ns_MovementPathManagerAgentAvoidBox_SetNewPath@@QEAAXAEBUBSTSmartPointer_BSPathingRequest@2@PEAX@Z",
+"symbol":"?SetNewPath@MovementPathManagerAgentAvoidBox@ns_MovementPathManagerAgentAvoidBox_SetNewPath@@QEAAXAEBUBSTSmartPointer_BSPathingRequest@2@PEAX@Z",
 "size":231
 },
 {
@@ -56995,7 +56995,7 @@
 },
 {
 "address":"0x14254d860",
-"symbol":"?MovementStateFollowPath_RegisterWithController@ns_MovementStateTweener_RegisterWithController@@YAXPEIAUMovementStateTweener@1@AEAUIMovementControllerRegisterInterface@1@@Z",
+"symbol":"?MovementStateTweener_RegisterWithController@ns_MovementStateTweener_RegisterWithController@@YAXPEIAUMovementStateTweener@1@AEAUIMovementControllerRegisterInterface@1@@Z",
 "size":101
 },
 {
@@ -82420,7 +82420,7 @@
 },
 {
 "address":"0x1425b3410",
-"symbol":"?LoginPS4Async@BSBNetAccountManager@BSPlatform@ns_BSPlatform_BSBNetAccountManager_LoginXboxOneAsync@@QEAA_KV?$function@$$A6AXW4BNetResult@BSPlatform@ns_BSPlatform_BSBNetAccountManager_LoginXboxOneAsync@@_K@Z@std@@@Z",
+"symbol":"?LoginXboxOneAsync@BSBNetAccountManager@BSPlatform@ns_BSPlatform_BSBNetAccountManager_LoginXboxOneAsync@@QEAA_KV?$function@$$A6AXW4BNetResult@BSPlatform@ns_BSPlatform_BSBNetAccountManager_LoginXboxOneAsync@@_K@Z@std@@@Z",
 "size":126
 },
 {

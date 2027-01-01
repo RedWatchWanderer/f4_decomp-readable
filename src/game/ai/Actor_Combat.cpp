@@ -2827,13 +2827,13 @@ void AIProcess_SetLastHitData(Part* part, void* argument) throw();
 
 struct Actor
 {
-    void Update(void* argument);
+    void SetLastHitData(void* argument);
 
     char unk000[0x300];
     Part* pCurrentProcess;   // 300
 };
 
-void Actor::Update(void* arData)
+void Actor::SetLastHitData(void* arData)
 {
     MemoryContextScope scope(0x71);
     if (pCurrentProcess)
@@ -2863,13 +2863,13 @@ void AIProcess_ClearLastHitData(Part* part) throw();
 
 struct Actor
 {
-    void Update();
+    void ClearLastHitData();
 
     char unk000[0x300];
     Part* pCurrentProcess;   // 300
 };
 
-void Actor::Update()
+void Actor::ClearLastHitData()
 {
     MemoryContextScope scope(0x71);
     if (pCurrentProcess)

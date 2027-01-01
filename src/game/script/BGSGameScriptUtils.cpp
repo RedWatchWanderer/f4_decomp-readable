@@ -7938,7 +7938,7 @@ BSScript::Variable BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptUti
 
 class BGSStoryEvent {
 public:
-    BGSKeyword* QKeyword(uint32_t index) const throw();
+    BGSKeyword* QForm(uint32_t index) const throw();
 };
 
 
@@ -7989,7 +7989,7 @@ struct UIntStoryEventArgConverter {
 struct FormStoryEventArgConverter {
     void ConvertVariable(const BGSStoryEvent& event, BSScript::IVirtualMachine& vm, BSScript::Variable& out) const {
         BSScript::Variable var = BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptUtils(
-            event.QKeyword(index), vm);
+            event.QForm(index), vm);
         SwapWords(var.VarType.uData, out.VarType.uData);
         SwapWords(out.uiValue, var.uiValue);
     }

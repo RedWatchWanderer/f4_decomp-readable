@@ -9367,7 +9367,7 @@ protected:
   void ReleaseManagedValue();
 };
 namespace NumberUtil {
-double POSITIVE_INFINITY();
+double NaN();
 }
 class MovieImpl {
 public:
@@ -9504,14 +9504,14 @@ void MovieRoot::ASValue2GFxValue(const Value &value,
     pdestVal->Type = V::Int;
     if (!value.Convert2Int32(pdestVal->mValue.sint)) {
       pAVM->OutputAndIgnoreException();
-      pdestVal->mValue.number = NumberUtil::POSITIVE_INFINITY();
+      pdestVal->mValue.number = NumberUtil::NaN();
     }
     break;
   case V::UInt32:
     pdestVal->Type = V::UInt32;
     if (!value.Convert2UInt32(pdestVal->mValue.uint)) {
       pAVM->OutputAndIgnoreException();
-      pdestVal->mValue.number = NumberUtil::POSITIVE_INFINITY();
+      pdestVal->mValue.number = NumberUtil::NaN();
     }
     break;
   case V::Int64: {
@@ -9521,7 +9521,7 @@ void MovieRoot::ASValue2GFxValue(const Value &value,
       pdestVal->mValue.number = v;
     else {
       pAVM->OutputAndIgnoreException();
-      pdestVal->mValue.number = NumberUtil::POSITIVE_INFINITY();
+      pdestVal->mValue.number = NumberUtil::NaN();
     }
     break;
   }

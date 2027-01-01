@@ -11492,7 +11492,7 @@
 },
 {
 "address":"0x141b1acb0",
-"symbol":"?Allocate@ZeroOverheadHeap@ns_ZeroOverheadHeap_AllocateAlignImpl@@QEAAPEAX_KI@Z",
+"symbol":"?AllocateAlignImpl@ZeroOverheadHeap@ns_ZeroOverheadHeap_AllocateAlignImpl@@QEAAPEAX_KI@Z",
 "size":196
 },
 {
@@ -43225,7 +43225,7 @@
 },
 {
 "address":"0x141dc62a0",
-"symbol":"?RemovePhysicsStepSubscriptionsImpl@bhkCharProxyController@ns_bhkCharProxyController_AddPhysicsStepSubscriptionsImpl@@EEAA_NXZ",
+"symbol":"?AddPhysicsStepSubscriptionsImpl@bhkCharProxyController@ns_bhkCharProxyController_AddPhysicsStepSubscriptionsImpl@@EEAA_NXZ",
 "size":45
 },
 {

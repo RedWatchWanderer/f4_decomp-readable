@@ -1803,11 +1803,11 @@ struct hknpCsContactJacInjector;
 class hknpStreamContactSolver
 {
 public:
-    virtual void resetHintUsingSameBodies(hknpCsContactJacInjector* injector);
+    virtual void hintUsingSameBodies(hknpCsContactJacInjector* injector);
 };
 
 // src: PC_PDB_2019 0x1416b8d80
-void hknpStreamContactSolver::resetHintUsingSameBodies(hknpCsContactJacInjector* injector)
+void hknpStreamContactSolver::hintUsingSameBodies(hknpCsContactJacInjector* injector)
 {
 }
 }   // namespace ns_hknpStreamContactSolver_hintUsingSameBodies

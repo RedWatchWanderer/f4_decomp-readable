@@ -599,7 +599,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t ForEach(uint64_t) = 0;
 };
 
 extern unsigned char ClearPrecomputedPathFlag_vftable[];
@@ -608,7 +608,7 @@ void NavMeshInfoMap_ClearAllPrecomputedPathFlags(uint64_t self)
 {
     uint64_t
     outputValue1 = reinterpret_cast<uintptr_t>(ClearPrecomputedPathFlag_vftable);
-    reinterpret_cast<NavMeshInfoMap*>((self + 0x20))->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<NavMeshInfoMap*>((self + 0x20))->ForEach(reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_NavMeshInfoMap_ClearAllPrecomputedPathFlags
 

@@ -30222,7 +30222,7 @@ unsigned int* CopyExtraData7BValue(void* list, unsigned int* handle);
 
 namespace InteractionUtils {
 BGSKeyword* GetVehicleLinkedRefKeyword();
-const BGSKeyword* GetPassengerSeatKeyword();
+const BGSKeyword* GetPassengerMountKeyword();
 }
 
 extern "C" Actor* TESObjectREFR_pPlayerRefr;
@@ -30281,11 +30281,11 @@ bool Actor::InitiateMountPackage(Actor* requestedMount)
                         BSTSmartPointer<RefrInteraction> spinteraction;
                         CreateAndAssignInteraction(*pmount, spinteraction);
                         Mount(pmount, true);
-                        if (pmount->keywordForm.HasKeyword(InteractionUtils::GetPassengerSeatKeyword(), nullptr))
+                        if (pmount->keywordForm.HasKeyword(InteractionUtils::GetPassengerMountKeyword(), nullptr))
                             initiated = true;
                     } else if (pCurrentProcess->CalculateMountPosition(*this, *pmount, 0.0f, 0.0f, 0.0f)) {
                         if (this == TESObjectREFR_pPlayerRefr) {
-                            if (pmount->keywordForm.HasKeyword(InteractionUtils::GetPassengerSeatKeyword(), nullptr))
+                            if (pmount->keywordForm.HasKeyword(InteractionUtils::GetPassengerMountKeyword(), nullptr))
                                 BSTSingletonSDMBase_pinstanceS_PlayerCamera->StartFurnitureMode(pmount);
                             pPlayer->GetCurrentActorMover()->IsPathingComplete();
                             pPlayer->SetAIControlledToPosition(true);

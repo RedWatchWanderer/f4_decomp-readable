@@ -1844,7 +1844,7 @@ public:
     virtual void Start(CombatPath*);
     virtual void Update(CombatPath*);
     virtual void Fail(CombatPath*);
-    virtual void Finish(CombatPath*); // src: PC_PDB_2019 0x141012880. Slot inferred from the removal callback.
+    virtual void Shutdown(CombatPath*); // src: PC_PDB_2019 0x141012880. Slot inferred from the removal callback.
 
     NiPointer<CombatPathController> spNextController;
 };
@@ -1905,7 +1905,7 @@ void CombatPath::RemovePathController(CombatPathController* apPathController)
             previous->spNextController = apPathController->spNextController;
     }
     apPathController->spNextController = nullptr;
-    apPathController->Finish(this);
+    apPathController->Shutdown(this);
     apPathController->DecRefCount();
 }
 }   // namespace ns_CombatPath_RemovePathController

@@ -17116,7 +17116,7 @@ void Scaleform_GFx_AS3_VectorBase_Slice_Ptr(void* pVectorBase, Scaleform::GFx::A
                    const Scaleform::GFx::AS3::Value* argv, void* pVector);
 
 // src: PC_PDB_2019 0x1422be020
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3map(void* pVector, Scaleform::GFx::AS3::Value& result, unsigned int argc,
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3slice(void* pVector, Scaleform::GFx::AS3::Value& result, unsigned int argc,
                    const Scaleform::GFx::AS3::Value* argv)
 {
     Scaleform_GFx_AS3_VectorBase_Slice_Ptr((char*)pVector + 0x40, result, argc, argv, pVector);

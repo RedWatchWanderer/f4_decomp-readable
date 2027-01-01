@@ -1797,7 +1797,7 @@ class std___Func_class {
 public:
     bool std_Func_class_Local_ExtraDataList();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };

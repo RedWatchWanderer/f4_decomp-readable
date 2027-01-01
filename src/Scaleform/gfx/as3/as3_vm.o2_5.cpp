@@ -2409,7 +2409,7 @@ namespace ns_Scaleform_GFx_MouseState_IsMouseInsideEntityLast {
 class MouseState
 {
 public:
-    bool IsMouseMoved() const;
+    bool IsMouseInsideEntityLast() const;
 
     unsigned char m_unk000[0x4c];  // 0x00
 
@@ -2418,7 +2418,7 @@ public:
     unsigned char m_rest : 5;         // 0x4c
 };
 
-bool MouseState::IsMouseMoved() const
+bool MouseState::IsMouseInsideEntityLast() const
 {
     return m_mouseMoved;
 }
@@ -10917,10 +10917,10 @@ struct ValueStack {
     char pad00[0x18];
     Scaleform_GFx_AS3_ValueStack_Page* pReserved; // +0x18
 
-    Scaleform_GFx_AS3_ValueStack_Page* AllocPage(unsigned short reqSize);
+    Scaleform_GFx_AS3_ValueStack_Page* NewPage(unsigned short reqSize);
 };
 
-Scaleform_GFx_AS3_ValueStack_Page* ValueStack::AllocPage(unsigned short pageSize) {
+Scaleform_GFx_AS3_ValueStack_Page* ValueStack::NewPage(unsigned short pageSize) {
     Scaleform_GFx_AS3_ValueStack_Page* p = pReserved;
     while (p) {
         if (p->PageSize >= pageSize) {

@@ -3026,16 +3026,16 @@ void std_Func_impl_Do_call_SetPapyrusVarFunctor(void* rcx, void* _V0)
 
 // @f4 0x140553230  VC/functional:514
 namespace ns_std_Func_class_Empty_TESScriptFunctions_Console {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_TESScriptFunctions_Console();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_TESScriptFunctions_Console()
+bool std___Func_class::std_Func_class_Empty_TESScriptFunctions_Console()
 {
     return _Impl == 0;
 }

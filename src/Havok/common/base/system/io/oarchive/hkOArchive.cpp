@@ -110,13 +110,13 @@ hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* arr, unsigned char
 namespace ns_hkOArchive_write8 {
 class hkOArchive : public hkReferencedObject {
 public:
-    void write8u(signed char u);
+    void write8(signed char u);
     hkRefPtr<hkStreamWriter> m_writer;   // 10
     bool m_byteSwap;                     // 18
 };
 
 // src: PC_PDB_2019 0x1417c5920
-void hkOArchive::write8u(signed char c) {
+void hkOArchive::write8(signed char c) {
     m_writer->write(&c, 1);
 }
 }   // namespace ns_hkOArchive_write8
