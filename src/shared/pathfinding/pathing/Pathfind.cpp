@@ -84,6 +84,8 @@
 #include "layout/PathingRequestClosePoint.h"
 #include "layout/PathingRequestSafeStraightLine.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140767ed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Pathfind_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -3508,7 +3510,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_Pathfind(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_Pathfind(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSNavmeshInfo const*,BSNavmeshInfo const*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3654,7 +3657,8 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* val
 }
 
 // @f4 0x14076e340  bscore/bstarrayalg.h:197
-int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> >& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -3675,7 +3679,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> >& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

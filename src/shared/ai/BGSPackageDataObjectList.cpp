@@ -41,6 +41,8 @@
 #include "layout/OBJ_REFR.h"
 #include "layout/TESObjectREFR.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1406ae3c0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -1740,7 +1742,8 @@ struct BSTArray_ObjectListItem {
 bool ObjectListItem_operator_eq(const ObjectListItem* a, const ObjectListItem* b);
 
 // CompareArrays<ObjectListItem,ArrayEqualFunctor<...>,BSTArrayHeapAllocator,BSTArrayHeapAllocator> // src: PDB 1.10.155
-bool CompareArrays_ObjectListItem(const BSTArray_ObjectListItem* arArray, const BSTArray_ObjectListItem* arOtherArray) {
+bool CompareArrays_ObjectListItem(const BSTArray_ObjectListItem* arArray, const BSTArray_ObjectListItem* arOtherArray,
+    const ArrayEqualFunctor<ObjectListItem,ObjectListItem>& arFunctor) {
     uint32_t isize = arArray->iSize;
     bool bsame = false;
     if (arOtherArray->iSize == isize) {

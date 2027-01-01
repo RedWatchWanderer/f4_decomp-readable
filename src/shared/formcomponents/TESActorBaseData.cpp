@@ -39,6 +39,8 @@
 #include "types/TESActorBase.h"
 #include "layout/TESActorBaseData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140147d40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESActorBaseData_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2523,7 +2525,7 @@ bool BSTArray_CopyTo_FACTION_RANK(const Unknown_Array* source, Unknown_Array* ar
 }   // namespace ns_BSTArray_CopyTo_FACTION_RANK
 
 // @f4 0x14014ab00  bscore/bstarrayalg.h:197
-uint32_t Find_TESFaction(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_TESFaction(uint8_t* arr, const uint64_t* key, uint32_t start, const ArrayEqualFunctor<TESFaction*,TESFaction*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 0x408);
     uint32_t idx = static_cast<uint32_t>(-1);
@@ -2664,7 +2666,7 @@ bool TESForm_InitItemTT_TESGlobal_TESForm_DefaultFormIDResolver_TESGlobal(FormRe
 #pragma pop_macro("F4_FORM_REFERENCE_TESGlobal_DEFINED")
 
 // @f4 0x14014acc0  bscore/bstarrayalg.h:305
-bool IsInArray_TESFaction(uint8_t* arr, const uint64_t* key)
+bool IsInArray_TESFaction(uint8_t* arr, const uint64_t* key, const ArrayEqualFunctor<TESFaction*,TESFaction*>& arFunctor)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 0x408);
     uint32_t idx = static_cast<uint32_t>(-1);

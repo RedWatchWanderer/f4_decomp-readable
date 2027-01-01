@@ -70,6 +70,9 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 
+class hkbCharacter;
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14080bea0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSynchronizedAnimationManager_lambda_3917b636_operator_call {
 class RegistryItem;
@@ -990,10 +993,10 @@ struct BGSSynchronizedAnimationInstance
 
     CharacterData* begin() const { return CurSceneCharactersA_iSize == 0 ? 0 : CurSceneCharactersA_pBuffer; }
     CharacterData* end() const { return CurSceneCharactersA_iSize == 0 ? 0 : CurSceneCharactersA_pBuffer + CurSceneCharactersA_iSize; }
-    void BGSSynchronizedAnimationInstance_characterFailedSceneImpl();
+    void BGSSynchronizedAnimationInstance_characterFailedSceneImpl(const hkbCharacter* apCharacter);
 };
 
-void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_characterFailedSceneImpl()
+void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_characterFailedSceneImpl(const hkbCharacter* apCharacter)
 {
     BSAutoWriteLock guard(&CharacterALock);
     CharacterData* it = begin();
@@ -2948,7 +2951,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BSTransformDeltaEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_BSTransformDeltaEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTransformDeltaEvent>*,BSTEventSink<BSTransformDeltaEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -3754,7 +3758,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTransformDeltaEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_BSTransformDeltaEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTransformDeltaEvent>*,BSTEventSink<BSTransformDeltaEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
@@ -3799,7 +3804,8 @@ struct KeyCollection
     uint32_t count;
 };
 
-bool IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSScrapArrayAllocator(const KeyCollection* collection, const int32_t& key)
+bool IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSScrapArrayAllocator(const KeyCollection* collection, const int32_t& key,
+    const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     const uint32_t count = collection->count;
     int32_t foundIndex = -1;

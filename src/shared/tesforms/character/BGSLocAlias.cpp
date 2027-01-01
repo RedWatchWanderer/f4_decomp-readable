@@ -22,6 +22,8 @@
 #include "types/TESConditionItem.h"
 #include "enums/BSContainer.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14056a660  shared/tesforms/character/BGSBaseAlias.h:166
 namespace ns_BGSLocAlias_lambda_95457f20_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -759,7 +761,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSBaseAlias(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSBaseAlias(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSBaseAlias*,BGSBaseAlias*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

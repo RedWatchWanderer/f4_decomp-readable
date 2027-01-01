@@ -17,6 +17,9 @@
 #include "enums/BSContainer.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0, class T1> struct BSTTuple;
+
 // @f4 0x14004a130  shared/formcomponents/BGSMod_Container.cpp:53
 namespace ns_BGSMod_Attachment_Instance_Init {
 extern "C" uint64_t TESForm_GetFile(void*, int32_t);
@@ -1534,7 +1537,8 @@ struct SearchValue
     uint32_t key;
 };
 
-int Find_BSTTuple_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* object, SearchValue* target, uint32_t startIndex)
+int Find_BSTTuple_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* object, SearchValue* target, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTTuple<BGSKeyword const*,unsigned int>,BSTTuple<BGSKeyword const*,unsigned int> >& arFunctor)
 {
     uint32_t isize = object->count;
     int result = -1;
@@ -2907,10 +2911,11 @@ struct ResourceArray
         }
     }
 
-    bool RemoveFirstEqual_BGSMod_Container(Resource* const& resource);
+    bool RemoveFirstEqual_BGSMod_Container(Resource* const& resource, const ArrayEqualFunctor<BGSKeyword const*,BGSKeyword const*>& arFunctor);
 };
 
-bool ResourceArray::RemoveFirstEqual_BGSMod_Container(Resource* const& arValue)
+bool ResourceArray::RemoveFirstEqual_BGSMod_Container(Resource* const& arValue,
+    const ArrayEqualFunctor<BGSKeyword const*,BGSKeyword const*>& arFunctor)
 {
     const int32_t found = Find(arValue);
     if (found != -1)

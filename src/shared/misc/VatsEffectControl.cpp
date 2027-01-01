@@ -49,6 +49,8 @@
 #include "layout/NiTPrimitiveArray_ImageSpaceEffect.h"
 #include "layout/VatsEffectTarget.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1401e7d70  shared/misc/VatsEffectControl.cpp:233
 namespace ns_VatsEffectTarget_ctor {
 class BSFixedString {
@@ -2522,7 +2524,8 @@ namespace ns_Find_uint_ArrayEqualFunctor {
 
 struct Arr : BSTArrayHeapAllocator, BSTArrayBase {};
 
-int Find_uint_ArrayEqualFunctor(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex)
+int Find_uint_ArrayEqualFunctor(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor)
 {
     int index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {

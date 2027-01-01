@@ -33,6 +33,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14069af40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -2412,7 +2414,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ActorValueInfo(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ActorValueInfo(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<ActorValueInfo*,ActorValueInfo*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -4371,7 +4374,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_ActorValueOwner(void*, void* _Ptr)
+void std_allocator_deallocate_ActorValueOwner(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4390,7 +4393,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Actor(void*, void* _Ptr)
+void std_allocator_deallocate_Actor(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

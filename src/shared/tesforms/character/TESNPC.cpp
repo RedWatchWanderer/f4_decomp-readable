@@ -114,6 +114,9 @@
 #include "layout/BSTArray_BGSHeadPart.h"
 #include "layout/TESNPC.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class MenuOpenCloseEvent;
+
 // @f4 0x1405ae4c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESNPC_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -13497,7 +13500,8 @@ struct ObjectArray
     uint32_t count;
 };
 
-int32_t Find_MenuOpenCloseEvent_ArrayEqualFunctor(const ObjectArray* arArray, Object* const& arValue, uint32_t aiStartIndex)
+int32_t Find_MenuOpenCloseEvent_ArrayEqualFunctor(const ObjectArray* arArray, Object* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<MenuOpenCloseEvent>*,BSTEventSink<MenuOpenCloseEvent>*>& arFunctor)
 {
     const uint32_t isize = arArray->count;
     int32_t found = -1;
@@ -13531,7 +13535,8 @@ int32_t Find_BSTEventSink_MenuOpenCloseEvent(BSTArray_BSTEventSink_MenuOpenClose
 }   // namespace ns_Find_BSTEventSink_MenuOpenCloseEvent
 
 // @f4 0x1405c5600  bscore/bstarrayalg.h:197
-int32_t Find_BGSHeadPart_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BGSHeadPart_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<BGSHeadPart*,BGSHeadPart*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -13552,7 +13557,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSHeadPart_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSHeadPart_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSHeadPart*,BGSHeadPart*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -13644,7 +13650,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSRelationship(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSRelationship(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSRelationship*,BGSRelationship*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -13814,7 +13821,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESNPC(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_TESNPC(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<TESBoundObject*,TESBoundObject*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -17444,7 +17452,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_MenuOpenCloseEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_MenuOpenCloseEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<MenuOpenCloseEvent>*,BSTEventSink<MenuOpenCloseEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -17949,7 +17958,8 @@ struct BSTArray_TESBoundObject_ptr
 };
 
 // Removes the first occurrence of the item, keeping the order; true when it was found.
-bool RemoveFirstEqual_TESBoundObject(BSTArray_TESBoundObject_ptr* arArray, void* const* arValue)
+bool RemoveFirstEqual_TESBoundObject(BSTArray_TESBoundObject_ptr* arArray, void* const* arValue,
+    const ArrayEqualFunctor<TESBoundObject*,TESBoundObject*>& arFunctor)
 {
     uint32_t count = arArray->base.size;
     int index = -1;

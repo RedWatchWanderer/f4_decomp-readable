@@ -1265,7 +1265,7 @@ float CombatFormulas_GetGrenadeBounceTime()
 
 // @f4 0x140660bd0  shared/formulas/CombatFormulas.cpp:1078
 // Does nothing (an empty override or callback).
-void CombatFormulas_GetBaseChanceToHitFromSize()
+void CombatFormulas_GetBaseChanceToHitFromSize(float afScreenPercentage)
 {
 }
 

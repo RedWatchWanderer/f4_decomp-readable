@@ -22145,7 +22145,7 @@
 },
 {
 "address":"0x141baf220",
-"symbol":"?CreateTextures@NiGeometryData@ns_NiGeometryData_CreateTextures@@QEAAX_N@Z",
+"symbol":"?CreateTextures@NiGeometryData@ns_NiGeometryData_CreateTextures@@QEAAX_NG@Z",
 "size":142
 },
 {
@@ -35568,7 +35568,7 @@
 },
 {
 "address":"0x141bba6e0",
-"symbol":"?NiStream_GetNextSearchPath@@YAE_K0@Z",
+"symbol":"?NiStream_GetNextSearchPath@@YAE_K0I@Z",
 "size":62
 },
 {
@@ -37730,7 +37730,7 @@
 },
 {
 "address":"0x142975130",
-"symbol":"?NiString_DecRefCount@ns_NiString_DecRefCount@@YAXPEAUHolder@1@@Z",
+"symbol":"?NiString_DecRefCount@ns_NiString_DecRefCount@@YAXPEAUHolder@1@_N@Z",
 "size":66
 },
 {
@@ -86527,7 +86527,7 @@
 "functions":[
 {
 "address":"0x142971780",
-"symbol":"?NiMessageBox_DefaultMessageBox@@YAHPEBD0@Z",
+"symbol":"?NiMessageBox_DefaultMessageBox@@YAHPEBD0PEAX@Z",
 "size":31
 }
 ],

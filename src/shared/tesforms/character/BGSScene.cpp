@@ -67,6 +67,8 @@
 #include "layout/BSTArray_unsigned_int.h"
 #include "layout/TESQuest.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14058a4a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSScene_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -646,7 +648,7 @@ struct ListOwner_140058af40 {
     BSTArrayBase array;
 };
 
-void BGSScene_RemoveAction(ListOwner_140058af40* owner, void* value)
+void BGSScene_RemoveAction(ListOwner_140058af40* owner, void* value, bool abMarkAllChildrenDeleted)
 {
     BSTArrayBase* array = &owner->array;
     uint32_t count = array->size;
@@ -5817,7 +5819,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSSceneAction_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSSceneAction_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSSceneAction*,BGSSceneAction*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5855,7 +5858,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSScenePhase(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSScenePhase(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSScenePhase*,BGSScenePhase*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

@@ -30,6 +30,9 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct PositionPlayerEvent;
+
 // @f4 0x14073a900  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTerrainEffect_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -985,7 +988,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PositionPlayerEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_PositionPlayerEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent>*,BSTEventSink<PositionPlayerEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1089,7 +1093,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_PositionPlayerEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_PositionPlayerEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent>*,BSTEventSink<PositionPlayerEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

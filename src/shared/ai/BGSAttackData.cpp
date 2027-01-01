@@ -191,10 +191,10 @@ struct BGSAttackData
     BGSEquipSlot* pWeaponEquipSlot;
     BGSEquipSlot* pRequiredEquipSlot;
 
-    void BGSAttackData_Copy(const BGSAttackData& source);
+    void BGSAttackData_Copy(const BGSAttackData& source, TESForm* apOwner);
 };
 
-void BGSAttackData::BGSAttackData_Copy(const BGSAttackData& apCopy)
+void BGSAttackData::BGSAttackData_Copy(const BGSAttackData& apCopy, TESForm* apOwner)
 {
     BSFixedString_operator_assign(&Event, &apCopy.Event);
     memcpy_s(Data, sizeof(Data), apCopy.Data, sizeof(apCopy.Data));

@@ -7,6 +7,9 @@
 #include "MemoryManager.h"
 #include "shared/IFormFactory.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class BGSStoryManagerNodeBase;
+
 // @f4 0x1407f1170  shared/radiant story/BGSStoryManagerBranchNode.cpp:25
 namespace ns_BGSStoryManagerBranchNode_AddChild {
 struct T1170Node;
@@ -219,7 +222,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSStoryManagerNodeBase_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BGSStoryManagerNodeBase_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BGSStoryManagerNodeBase*,BGSStoryManagerNodeBase*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

@@ -46,6 +46,8 @@
 #include "layout/BSTScatterTableBase_unsigned_short_unsigned_short.h"
 #include "layout/BSTSmartPointer_NavMesh.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14073d9d0  shared/pathfinding/navmesh/NavMesh.cpp:111
 namespace ns_NavMesh_ctor {
 extern "C" void TESForm_ctor(void* self);
@@ -3420,10 +3422,12 @@ struct ShortIndexArray
     uint32_t allocatorFlags;
     uint32_t count;
 
-    uint32_t Find_ushort_ArrayEqualFunctor_BSTArray_uint(const uint16_t& value, uint32_t first) const;
+    uint32_t Find_ushort_ArrayEqualFunctor_BSTArray_uint(const uint16_t& value, uint32_t first,
+    const ArrayEqualFunctor<unsigned short,unsigned short>& arFunctor) const;
 };
 
-uint32_t ShortIndexArray::Find_ushort_ArrayEqualFunctor_BSTArray_uint(const uint16_t& value, uint32_t first) const
+uint32_t ShortIndexArray::Find_ushort_ArrayEqualFunctor_BSTArray_uint(const uint16_t& value, uint32_t first,
+    const ArrayEqualFunctor<unsigned short,unsigned short>& arFunctor) const
 {
     uint32_t found = uint32_t(-1);
     for (uint32_t index = first; index < count && found == uint32_t(-1); ++index)
@@ -3447,7 +3451,8 @@ struct SearchObject
     uint32_t count;
 };
 
-int Find_ushort_ArrayEqualFunctor_uint_BSTArray(SearchObject* object, SearchKey* target, uint32_t startIndex)
+int Find_ushort_ArrayEqualFunctor_uint_BSTArray(SearchObject* object, SearchKey* target, uint32_t startIndex,
+    const ArrayEqualFunctor<unsigned short,unsigned int>& arFunctor)
 {
     uint32_t isize = object->count;
     int result = -1;

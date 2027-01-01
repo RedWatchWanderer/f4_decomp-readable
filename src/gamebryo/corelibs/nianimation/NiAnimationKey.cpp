@@ -52,7 +52,7 @@ void NiAnimationKey_SaveBinary(NiStream& stream, NiAnimationKey* pkKey)
 
 // @f4 0x141c2c060  gamebryo/corelibs/nianimation/NiAnimationKey.cpp:122
 // Does nothing (an empty override or callback).
-void NiAnimationKey_FillDerivedVals()
+void NiAnimationKey_FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
 

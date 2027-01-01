@@ -13128,7 +13128,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_054c0f92(void* apArg1, void* _Ptr)
+void std_allocator_deallocate_lambda_054c0f92(void* apArg1, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -13145,7 +13145,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_0fbe6c20(void* apArg1, void* _Ptr)
+void std_allocator_deallocate_lambda_0fbe6c20(void* apArg1, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -13161,7 +13161,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_1e2e2f32(void* apArg1, void* apArg2)
+void std_allocator_deallocate_lambda_1e2e2f32(void* apArg1, void* apArg2, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -13177,7 +13177,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_8ecb0e8b(void* apArg1, void* _Ptr)
+void std_allocator_deallocate_lambda_8ecb0e8b(void* apArg1, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -13194,7 +13194,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_929d9fe2(void* apArg1, void* _Ptr)
+void std_allocator_deallocate_lambda_929d9fe2(void* apArg1, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -13211,7 +13211,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_9656ec23(void* apArg1, void* _Ptr)
+void std_allocator_deallocate_lambda_9656ec23(void* apArg1, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -13228,7 +13228,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_99b9e662(void* apArg1, void* _Ptr)
+void std_allocator_deallocate_lambda_99b9e662(void* apArg1, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -13245,7 +13245,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_a3113fde(void* apArg1, void* _Ptr)
+void std_allocator_deallocate_lambda_a3113fde(void* apArg1, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -13262,7 +13262,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_ad2bacf6(void* apArg1, void* _Ptr)
+void std_allocator_deallocate_lambda_ad2bacf6(void* apArg1, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -13279,7 +13279,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_c29ad068(void* apArg1, void* _Ptr)
+void std_allocator_deallocate_lambda_c29ad068(void* apArg1, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -13296,7 +13296,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_e0e04721(void* apArg1, void* _Ptr)
+void std_allocator_deallocate_lambda_e0e04721(void* apArg1, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {

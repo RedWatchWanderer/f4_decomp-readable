@@ -40,6 +40,8 @@
 #include "shared/GridArray.h"
 #include "enums/BSResource.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1400f52e0  shared/fileio/TES.cpp:942
 namespace ns_TES_InitVars {
 struct TES
@@ -8816,7 +8818,8 @@ uint32_t Find_BSTEventSink_LoadingStatusChanged_Event(BSTEventSinkLoadingStatusC
 
 // @f4 0x1401024d0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESBoundObject_BSScrapArrayAllocator {
-int32_t Find_TESBoundObject_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex) {
+int32_t Find_TESBoundObject_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<TESBoundObject*,TESBoundObject*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;

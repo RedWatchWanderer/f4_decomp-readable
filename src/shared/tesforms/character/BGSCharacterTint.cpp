@@ -41,6 +41,8 @@
 #include "enums/BGSCharacterTint_EntryType.h"
 #include "types/ScrapHeap.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1402a44c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCharacterTint_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -3777,7 +3779,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_Entry(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_Entry(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BGSCharacterTint::Entry*,BGSCharacterTint::Entry*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

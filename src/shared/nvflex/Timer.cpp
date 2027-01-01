@@ -392,7 +392,8 @@ struct compCharStar
 extern "C" void std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* begin, int64_t start, int64_t count, void* cmp, uint8_t flag);
 
 // Copies the first element to the output and sorts the range.  src: reasoned name
-void std_Pop_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* _First, uint64_t* _Last, uint64_t* _Dest, void* _Val, compCharStar _Pred)
+void std_Pop_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* _First, uint64_t* _Last, uint64_t* _Dest, void* _Val, compCharStar _Pred,
+    __int64*)
 {
     *_Dest = *_First;
     std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(_First, 0, _Last - _First, _Val, _Pred.v);
@@ -403,7 +404,7 @@ void std_Pop_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t*
 namespace ns_std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar {
 extern void std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(void*, int, int64_t, void*, uint8_t);
 
-void std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* _First, uint64_t* _Last, uint8_t _Pred)
+void std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* _First, uint64_t* _Last, uint8_t _Pred, const char**)
 {
     uint64_t _Val = _Last[-1];
     _Last[-1] = _First[0];
@@ -1769,7 +1770,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_char_deallocate_Timer(void*, void* _Ptr)
+void std_Wrap_alloc_std_allocator_char_deallocate_Timer(void*, void* _Ptr, unsigned __int64 _Count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1788,7 +1789,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_char_deallocate_Timer(void*, void* _Ptr)
+void std_allocator_char_deallocate_Timer(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

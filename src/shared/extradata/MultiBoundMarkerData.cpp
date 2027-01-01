@@ -59,7 +59,7 @@ void MultiBoundMarkerData_Copy(Point* destination, const Point* apCopy)
 
 // @f4 0x1400deeb0  shared/extradata/MultiBoundMarkerData.cpp:123
 // Returns zero.
-int MultiBoundMarkerData_DrawMultiBound()
+int MultiBoundMarkerData_DrawMultiBound(MultiBoundMarkerData* apBound)
 {
     return 0;
 }

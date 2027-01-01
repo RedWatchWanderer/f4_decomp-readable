@@ -2888,7 +2888,7 @@ extern "C" {
     void hknpThreadSafetyCheck_releaseReadAccess(void* p);
 }
 
-void hknpWorld_checkNotInSimulation(char* self)
+void hknpWorld_checkNotInSimulation(char* self, int allowedStates)
 {
     char* p = self + 0x690;
     hknpThreadSafetyCheck_acquireReadAccess(p);

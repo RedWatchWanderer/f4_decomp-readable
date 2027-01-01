@@ -77,6 +77,9 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiPointer_BSNavmeshObstacleData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class ObstacleTaskData;
+
 // @f4 0x140756860  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:323
 namespace ns_NavMeshObstacleManager_ctor {
 struct NavMeshObstacleManager;
@@ -5007,7 +5010,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_NavMeshObstacleManager(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_NavMeshObstacleManager(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSNavmeshInfo*,BSNavmeshInfo const*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5053,7 +5057,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ObstacleTaskData(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ObstacleTaskData(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<ObstacleTaskData*,ObstacleTaskData*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5091,7 +5096,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_NiPointer_BSNavmeshObstacleData_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_NiPointer_BSNavmeshObstacleData_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<BSNavmeshObstacleData>,NiPointer<BSNavmeshObstacleData> >& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -6582,7 +6588,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_TESObjectREFR_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_TESObjectREFR_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<TESObjectREFR*,TESObjectREFR*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -6967,7 +6974,7 @@ struct ArrayStub {
 
 // Removes the first element equal to *value by moving the last element into
 // its slot, then shrinking the array. Returns whether a match was removed.
-bool RemoveFirstEqualFast_uint(ArrayStub* arr, const uint32_t* value)
+bool RemoveFirstEqualFast_uint(ArrayStub* arr, const uint32_t* value, const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor)
 {
     uint32_t count = arr->base.size;
     BSTArrayBase* base = &arr->base;
@@ -7025,7 +7032,8 @@ struct ObjectArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqualFast_TESObjectREFR(ObjectArray* arArray, ListedObject** arValue)
+bool RemoveFirstEqualFast_TESObjectREFR(ObjectArray* arArray, ListedObject** arValue,
+    const ArrayEqualFunctor<TESObjectREFR*,TESObjectREFR*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
@@ -7089,7 +7097,8 @@ struct PointerArray {
 
 void BSTArray_RemoveFast_BSNavmeshObstacleData(PointerArray* array, uint32_t index, uint32_t count);
 
-bool RemoveFirstEqualFast_NiPointer_BSNavmeshObstacleData_ArrayEqualFunctor(PointerArray* arArray, void* const* arValue)
+bool RemoveFirstEqualFast_NiPointer_BSNavmeshObstacleData_ArrayEqualFunctor(PointerArray* arArray, void* const* arValue,
+    const ArrayEqualFunctor<NiPointer<BSNavmeshObstacleData>,NiPointer<BSNavmeshObstacleData> >& arFunctor)
 {
     uint32_t found = 0xFFFFFFFF;
     uint32_t count = arArray->base.size;

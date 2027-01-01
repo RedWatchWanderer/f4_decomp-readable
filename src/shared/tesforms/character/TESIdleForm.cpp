@@ -1329,13 +1329,13 @@ uint32_t NiFormArray_GetFormAt(TESIdleForm_GetChildByIndex_2_Object* object);
 // Reasoned: NiFormArray_GetFormAt of the object at 0x30, or 0.
 struct TESIdleForm
 {
-    uint32_t TESIdleForm_GetChildByIndex_2() const;
+    uint32_t TESIdleForm_GetChildByIndex_2(unsigned int auiIndex) const;
 
     uint8_t         unk00[0x30];
     TESIdleForm_GetChildByIndex_2_Object* pChildIdles; // 0x30
 };
 
-uint32_t TESIdleForm::TESIdleForm_GetChildByIndex_2() const
+uint32_t TESIdleForm::TESIdleForm_GetChildByIndex_2(unsigned int auiIndex) const
 {
     return pChildIdles ? NiFormArray_GetFormAt(pChildIdles) : 0;
 }
@@ -1349,13 +1349,13 @@ int32_t NiFormArray_GetIndexForForm(TESIdleForm_GetIndexForChild_Object* object)
 // Reasoned: NiFormArray_GetIndexForForm of the object at 0x30, or -1.
 struct TESIdleForm
 {
-    int32_t TESIdleForm_GetIndexForChild() const;
+    int32_t TESIdleForm_GetIndexForChild(TESIdleForm* apChild) const;
 
     uint8_t               unk00[0x30];
     TESIdleForm_GetIndexForChild_Object* pChildIdles; // 0x30
 };
 
-int32_t TESIdleForm::TESIdleForm_GetIndexForChild() const
+int32_t TESIdleForm::TESIdleForm_GetIndexForChild(TESIdleForm* apChild) const
 {
     return pChildIdles ? NiFormArray_GetIndexForForm(pChildIdles) : -1;
 }

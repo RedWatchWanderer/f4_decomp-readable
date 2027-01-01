@@ -62,6 +62,9 @@
 #include "layout/BSTSmartPointer_TBO_InstanceData.h"
 #include "layout/NiPointer_NiAVObject.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace BGSMod { namespace Attachment { class Mod; } }
+
 // @f4 0x14003b520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSObjectInstanceExtra_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -3816,7 +3819,8 @@ struct BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator {
     uint32_t iSize;
 };
 
-int Find_BGSKeyword_BGSObjectInstanceExtra(BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator* arArray, void** arValue, uint32_t aiStartIndex)
+int Find_BGSKeyword_BGSObjectInstanceExtra(BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator* arArray, void** arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSKeyword const*,BGSKeyword*>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -3871,7 +3875,8 @@ struct BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator {
     uint32_t iSize;
 };
 
-int Find_BGSMod_BGSObjectInstanceExtra(BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator* arArray, void** arValue, uint32_t aiStartIndex)
+int Find_BGSMod_BGSObjectInstanceExtra(BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator* arArray, void** arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSMod::Attachment::Mod const*,BGSMod::Attachment::Mod const*>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -6236,7 +6241,7 @@ struct PointerList {
     BSTArrayBase base;                // 0x18 size
 };
 
-bool RemoveFirstEqual_BGSObjectInstanceExtra(PointerList* arArray, void** arValue)
+bool RemoveFirstEqual_BGSObjectInstanceExtra(PointerList* arArray, void** arValue, const ArrayEqualFunctor<BGSKeyword const*,BGSKeyword*>& arFunctor)
 {
     uint32_t count = arArray->base.size;
     uint32_t index = ~0u;
