@@ -3806,12 +3806,12 @@ Iterator* BSTObjectArena_Iterator_operator_inc_BSFixedString_32(Iterator* self)
     if (reinterpret_cast<uint64_t>(self->pCurrPos) < (reinterpret_cast<uint64_t>(oldCurrPage) + 0x100)) {
         return self;
     }
-    Page* next = oldCurrPage->pNext;
-    self->pCurrPage = next;
-    if (next == 0) {
+    Page* oldCurrPageNext = oldCurrPage->pNext;
+    self->pCurrPage = oldCurrPageNext;
+    if (oldCurrPageNext == 0) {
         return self;
     }
-    self->pCurrPos = reinterpret_cast<BSFixedString*>(next);
+    self->pCurrPos = reinterpret_cast<BSFixedString*>(oldCurrPageNext);
     return self;
 }
 }   // namespace ns_BSTObjectArena_Iterator_operator_inc_BSFixedString_32

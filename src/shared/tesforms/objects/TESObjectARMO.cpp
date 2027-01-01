@@ -3939,8 +3939,8 @@ float BGSMod_Property_Mod_StepValue_float(uint64_t, float, float);
 
 float BGSMod_Property_Mod_Apply_float(uint64_t self, uint64_t arData, uint64_t arBaseData)
 {
-    const float oldBaseData = *reinterpret_cast<const float*>(arData);
-    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, oldBaseData, *reinterpret_cast<const float*>(arBaseData));
+    const float value2 = *reinterpret_cast<const float*>(arData);
+    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, value2, *reinterpret_cast<const float*>(arBaseData));
     *reinterpret_cast<float*>(arData) = callResult1;
     return callResult1;
 }

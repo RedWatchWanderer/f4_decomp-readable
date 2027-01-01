@@ -25855,12 +25855,12 @@ uint64_t Actor_ForceUpdateCachedMovementType(uint64_t);
 
 uint32_t PlayerCharacter_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint32_t owningThread = *reinterpret_cast<const uint32_t*>(arEvent);
-    if ((static_cast<uint8_t>((owningThread >> 8)) & 1) == 0) {
+    const uint32_t newOtherEventFlag = *reinterpret_cast<const uint32_t*>(arEvent);
+    if ((static_cast<uint8_t>((newOtherEventFlag >> 8)) & 1) == 0) {
         return Continue;
     }
-    const uint32_t lockCount = *reinterpret_cast<const uint32_t*>(arEvent + 0x4);
-    if ((static_cast<uint8_t>((lockCount >> 8)) & 1) != 0) {
+    const uint32_t oldOtherEventFlag = *reinterpret_cast<const uint32_t*>(arEvent + 0x4);
+    if ((static_cast<uint8_t>((oldOtherEventFlag >> 8)) & 1) != 0) {
         return Continue;
     }
     Actor_ForceUpdateCachedMovementType((self + 0xfffffffffffffb58ULL));

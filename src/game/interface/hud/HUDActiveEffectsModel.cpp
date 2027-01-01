@@ -405,8 +405,8 @@ uint64_t HUDActiveEffectsModel_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HUDActiveEffectsModel_vftable_PlayerActiveEffectChanged);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(HUDActiveEffectsModel_vftable_EndLoadGameEvent);
-    const uint64_t endLoadGameEvent = BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;
-    if (endLoadGameEvent == 0) {
+    const uint64_t endLoadGameEventSource = BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;
+    if (endLoadGameEventSource == 0) {
         const uint64_t callResult1 = PlayerActiveEffectChanged_UnregisterSink(self);
         const uint64_t callResult2 = BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor(self + 0x428);
         const uint64_t callResult3 = BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_dtor(self + 0x10);
@@ -414,7 +414,7 @@ uint64_t HUDActiveEffectsModel_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_PlayerActiveEffectChanged_Event_vftable);
         return reinterpret_cast<uintptr_t>(BSTEventSink_PlayerActiveEffectChanged_Event_vftable);
     }
-    const uint64_t callResult1 = BSTEventSource_EndLoadGameEvent_UnregisterSink((endLoadGameEvent + 16), self + 0x8);
+    const uint64_t callResult1 = BSTEventSource_EndLoadGameEvent_UnregisterSink((endLoadGameEventSource + 16), self + 0x8);
     const uint64_t callResult2 = PlayerActiveEffectChanged_UnregisterSink(self);
     const uint64_t callResult3 = BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor(self + 0x428);
     BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_dtor(self + 0x10);

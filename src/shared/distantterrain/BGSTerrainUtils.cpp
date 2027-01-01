@@ -65,11 +65,11 @@ void* BGSTerrainUtils_GetLandDetailNormalTextureFileName()
 // @f4 0x1407cabc0  shared/distantterrain/BGSTerrainUtils.cpp:332
 uint32_t BGSTerrainUtils_QObjectDetailLevelForDimension(uint64_t auiDimension)
 {
-    const uint32_t dimension = *reinterpret_cast<const uint32_t*>(auiDimension);
-    if (!(dimension == 4)) {
-        if (!(dimension == 8)) {
-            if (!(dimension == 16)) {
-                return (dimension != 0x20) ? 0 : 3;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(auiDimension);
+    if (!(value1 == 4)) {
+        if (!(value1 == 8)) {
+            if (!(value1 == 16)) {
+                return (value1 != 0x20) ? 0 : 3;
             }
             return 2;
         }

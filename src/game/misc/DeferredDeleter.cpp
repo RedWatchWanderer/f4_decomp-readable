@@ -563,9 +563,9 @@ extern char* BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void DeferredDeleter_DeleteTempEffects()
 {
-    char* tempEffectQueuePolicy = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
+    char* tempEffectQueue = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
     for (;;) {
-        uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(tempEffectQueuePolicy))[1](tempEffectQueuePolicy);
+        uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(tempEffectQueue))[1](tempEffectQueue);
         if (result3 == 0) {
             break;
         }
@@ -740,54 +740,54 @@ extern char* BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void DeferredDeleter_Shutdown()
 {
-    char* animationQueuePolicy = BSTSingletonSDMBase_pinstanceS_AnimationQueuePolicy;
-    if (animationQueuePolicy != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(animationQueuePolicy))[0](animationQueuePolicy, 0);
+    char* animationQueue = BSTSingletonSDMBase_pinstanceS_AnimationQueuePolicy;
+    if (animationQueue != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(animationQueue))[0](animationQueue, 0);
         BSTSingletonSDMBase_pinstanceS_AnimationQueuePolicy = 0;
     }
-    char* baseObjectQueuePolicy = BSTSingletonSDMBase_pinstanceS_BaseObjectQueuePolicy;
-    if (baseObjectQueuePolicy != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(baseObjectQueuePolicy))[0](baseObjectQueuePolicy, 0);
+    char* baseObjectQueue = BSTSingletonSDMBase_pinstanceS_BaseObjectQueuePolicy;
+    if (baseObjectQueue != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(baseObjectQueue))[0](baseObjectQueue, 0);
         BSTSingletonSDMBase_pinstanceS_BaseObjectQueuePolicy = 0;
     }
-    char* referenceQueuePolicy = BSTSingletonSDMBase_pinstanceS_ReferenceQueuePolicy;
-    if (referenceQueuePolicy != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(referenceQueuePolicy))[0](referenceQueuePolicy, 0);
+    char* referenceQueue = BSTSingletonSDMBase_pinstanceS_ReferenceQueuePolicy;
+    if (referenceQueue != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(referenceQueue))[0](referenceQueue, 0);
         BSTSingletonSDMBase_pinstanceS_ReferenceQueuePolicy = 0;
     }
-    char* actor3DQueuePolicy = BSTSingletonSDMBase_pinstanceS_Actor3DQueuePolicy;
-    if (actor3DQueuePolicy != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(actor3DQueuePolicy))[0](actor3DQueuePolicy, 0);
+    char* actor3DQueue = BSTSingletonSDMBase_pinstanceS_Actor3DQueuePolicy;
+    if (actor3DQueue != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(actor3DQueue))[0](actor3DQueue, 0);
         BSTSingletonSDMBase_pinstanceS_Actor3DQueuePolicy = 0;
     }
-    char* bipedAnimQueuePolicy = BSTSingletonSDMBase_pinstanceS_BipedAnimQueuePolicy;
-    if (bipedAnimQueuePolicy != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(bipedAnimQueuePolicy))[0](bipedAnimQueuePolicy, 0);
+    char* bipedAnimQueue = BSTSingletonSDMBase_pinstanceS_BipedAnimQueuePolicy;
+    if (bipedAnimQueue != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(bipedAnimQueue))[0](bipedAnimQueue, 0);
         BSTSingletonSDMBase_pinstanceS_BipedAnimQueuePolicy = 0;
     }
-    char* tempEffectQueuePolicy = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
-    if (tempEffectQueuePolicy != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(tempEffectQueuePolicy))[0](tempEffectQueuePolicy, 0);
+    char* tempEffectQueue = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
+    if (tempEffectQueue != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(tempEffectQueue))[0](tempEffectQueue, 0);
         BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy = 0;
     }
-    char* queuedFileQueuePolicy = BSTSingletonSDMBase_pinstanceS_QueuedFileQueuePolicy;
-    if (queuedFileQueuePolicy != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(queuedFileQueuePolicy))[0](queuedFileQueuePolicy, 0);
+    char* queuedFileQueue = BSTSingletonSDMBase_pinstanceS_QueuedFileQueuePolicy;
+    if (queuedFileQueue != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(queuedFileQueue))[0](queuedFileQueue, 0);
         BSTSingletonSDMBase_pinstanceS_QueuedFileQueuePolicy = 0;
     }
-    char* cloneReserverQueuePolicy = BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy;
-    if (cloneReserverQueuePolicy != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(cloneReserverQueuePolicy))[0](cloneReserverQueuePolicy, 0);
+    char* cloneReserverQueue = BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy;
+    if (cloneReserverQueue != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(cloneReserverQueue))[0](cloneReserverQueue, 0);
         BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy = 0;
     }
-    char* muzzleFlashQueuePolicy = BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy;
-    if (muzzleFlashQueuePolicy != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(muzzleFlashQueuePolicy))[0](muzzleFlashQueuePolicy, 0);
+    char* muzzleFlashQueue = BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy;
+    if (muzzleFlashQueue != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(muzzleFlashQueue))[0](muzzleFlashQueue, 0);
         BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy = 0;
     }
-    char* movieResourceQueuePolicy = BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy;
-    if (movieResourceQueuePolicy != 0) {
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(movieResourceQueuePolicy))[0](movieResourceQueuePolicy, 0);
+    char* movieResourceQueue = BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy;
+    if (movieResourceQueue != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(movieResourceQueue))[0](movieResourceQueue, 0);
         BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy = 0;
     }
     char* ddQueueCollection = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
@@ -1083,9 +1083,9 @@ extern char* BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void DDQueueCollection_DeleteAllTempEffects()
 {
-    char* tempEffectQueuePolicy = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
+    char* tempEffectQueue = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
     for (;;) {
-        uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(tempEffectQueuePolicy))[1](tempEffectQueuePolicy);
+        uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(tempEffectQueue))[1](tempEffectQueue);
         if (result3 == 0) {
             break;
         }

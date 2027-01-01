@@ -39,14 +39,14 @@ uint64_t UIBlurManager_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(UIBlurManager_vftable_DefaultObjectsReadyEvent);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(UIBlurManager_vftable_BlurEvent);
     DefaultObjectsReadyEvent_UnregisterSink();
-    const uint64_t blurEvent = BSTSingletonSDMBase_pinstanceS_BlurEvent;
-    if (blurEvent == 0) {
+    const uint64_t blurEventSource = BSTSingletonSDMBase_pinstanceS_BlurEvent;
+    if (blurEventSource == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_BlurEvent_vftable);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_DefaultObjectsReadyEvent_Event_vftable);
         BSTSingletonSDMBase_pinstanceS_UIBlurManager = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_DefaultObjectsReadyEvent_Event_vftable);
     }
-    BSTEventSource_BlurEvent_UnregisterSink((blurEvent + 16), self + 0x8);
+    BSTEventSource_BlurEvent_UnregisterSink((blurEventSource + 16), self + 0x8);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_BlurEvent_vftable);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_DefaultObjectsReadyEvent_Event_vftable);
     BSTSingletonSDMBase_pinstanceS_UIBlurManager = 0;

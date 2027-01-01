@@ -1390,8 +1390,8 @@ extern uint32_t hPlayer;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyInventoryData_ProcessEvent_PerkEntryUpdatedEvent(char* self, char* arEvent)
 {
-    uint32_t owningThread = *reinterpret_cast<uint32_t*>(arEvent);
-    if (owningThread == hPlayer) {
+    uint32_t value2 = *reinterpret_cast<uint32_t*>(arEvent);
+    if (value2 == hPlayer) {
         char* value3 = *reinterpret_cast<char**>((arEvent + 0x8));
         if (value3 != 0) {
             uint32_t type = reinterpret_cast<BGSPerkEntry*>(value3)->GetType();
@@ -1414,8 +1414,8 @@ extern uint32_t hPlayer;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyInventoryData_ProcessEvent_PerkValueChangedEvent(char* self, char* arEvent)
 {
-    uint32_t lockCount = *reinterpret_cast<uint32_t*>((arEvent + 0x4));
-    if (lockCount == hPlayer) {
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((arEvent + 0x4));
+    if (value2 == hPlayer) {
         PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), WEAP_ID);
         PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), ARMO_ID);
         PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), ALCH_ID);

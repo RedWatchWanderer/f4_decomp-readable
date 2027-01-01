@@ -1208,9 +1208,9 @@ void GameVM_ForceReleaseObject(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t GameVM_ProcessEvent_InputEnableLayerDestroyedEvent(char* self, char* arEvt)
 {
-    uint32_t owningThread = *reinterpret_cast<uint32_t*>(arEvt);
-    if (owningThread != 0xFFFFFFFF) {
-        char* result2 = GameScript_HandlePolicy_GetHandleForInputEnableLayerID(owningThread);
+    uint32_t layerID = *reinterpret_cast<uint32_t*>(arEvt);
+    if (layerID != 0xFFFFFFFF) {
+        char* result2 = GameScript_HandlePolicy_GetHandleForInputEnableLayerID(layerID);
         GameVM_ForceReleaseObject((self - 0x18), result2);
     }
     return Continue;
@@ -1223,11 +1223,11 @@ uint64_t GameVM_ForceReleaseObject(uint64_t, uint64_t);
 
 uint32_t GameVM_ProcessEvent_TESFormDeleteEvent(uint64_t self, uint64_t arEvt)
 {
-    const uint32_t owningThread = *reinterpret_cast<const uint32_t*>(arEvt);
-    if (owningThread == 0) {
+    const uint32_t formID = *reinterpret_cast<const uint32_t*>(arEvt);
+    if (formID == 0) {
         return Continue;
     }
-    const uint64_t callResult1 = GameScript_HandlePolicy_GetHandleForFormID(owningThread);
+    const uint64_t callResult1 = GameScript_HandlePolicy_GetHandleForFormID(formID);
     GameVM_ForceReleaseObject(self - 0x28, callResult1);
     return Continue;
 }

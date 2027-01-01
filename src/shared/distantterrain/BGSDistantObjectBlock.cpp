@@ -719,10 +719,10 @@ public:
 uint64_t BGSDistantObjectBlock_GetMesh(uint64_t self, uint64_t auiMesh)
 {
     const uint64_t node = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint32_t mesh = *reinterpret_cast<const uint32_t*>(auiMesh);
-    if (!(mesh >= static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(node + 0x134)))) {
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(auiMesh);
+    if (!(value2 >= static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(node + 0x134)))) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(node + 0x128);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(mesh) * 8));
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(value2) * 8));
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value5)->IsNode(auiMesh, node);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(callResult1 + 0x128));
         return reinterpret_cast<DispatchInterface_38*>(value9)->IsSubIndexTriShape();

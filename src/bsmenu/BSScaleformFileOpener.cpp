@@ -224,13 +224,13 @@ extern uint64_t BSResource_ID_ctor_char_BSResourceID(uint64_t, uint64_t);
 
 void BSScaleformFileOpener_ExistsIn(uint64_t apFilePath)
 {
-  uint64_t scaleformFile;
+  uint64_t scaleformFileDB;
   uint64_t bSResourceID;
   uint8_t buffer18 [16];
 
-  scaleformFile = BSTSingletonSDMBase_pinstanceS_ScaleformFile;
+  scaleformFileDB = BSTSingletonSDMBase_pinstanceS_ScaleformFile;
   bSResourceID = BSResource_ID_ctor_char_BSResourceID((uint64_t)(buffer18), (uint64_t)(apFilePath));
-  BSResource_IEntryDB_ExistsIn((uint64_t)(scaleformFile), (uint64_t)(bSResourceID));
+  BSResource_IEntryDB_ExistsIn((uint64_t)(scaleformFileDB), (uint64_t)(bSResourceID));
   return;
 }
 }   // namespace ns_BSScaleformFileOpener_ExistsIn

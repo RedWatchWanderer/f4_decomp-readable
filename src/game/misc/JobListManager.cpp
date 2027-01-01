@@ -176,12 +176,12 @@ extern void* imp_SetEvent;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_StartThreads()
 {
-    char* jobListManager = BSTSingletonSDMBase_pinstanceS_JobListManager;
-    if (jobListManager != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((jobListManager + 0x68));
+    char* servingThread = BSTSingletonSDMBase_pinstanceS_JobListManager;
+    if (servingThread != 0) {
+        uint32_t value2 = *reinterpret_cast<uint32_t*>((servingThread + 0x68));
         if (value2 == 0) {
-            *reinterpret_cast<uint32_t*>((jobListManager + 0x68)) = 1;
-            reinterpret_cast<void (*)(char*)>(imp_SetEvent)(*reinterpret_cast<char**>((jobListManager + 0x58)));
+            *reinterpret_cast<uint32_t*>((servingThread + 0x68)) = 1;
+            reinterpret_cast<void (*)(char*)>(imp_SetEvent)(*reinterpret_cast<char**>((servingThread + 0x58)));
         }
         return;
     }
@@ -196,12 +196,12 @@ extern void* imp_WaitForSingleObjectEx;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_WaitForThreads(char* arg0, uint32_t arg1)
 {
-    char* jobListManager = BSTSingletonSDMBase_pinstanceS_JobListManager;
-    if (jobListManager != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((jobListManager + 0x68));
+    char* servingThread = BSTSingletonSDMBase_pinstanceS_JobListManager;
+    if (servingThread != 0) {
+        uint32_t value2 = *reinterpret_cast<uint32_t*>((servingThread + 0x68));
         if (value2 == 1) {
-            *reinterpret_cast<uint32_t*>((jobListManager + 0x68)) = 0;
-            char* value3 = *reinterpret_cast<char**>((jobListManager + 0x60));
+            *reinterpret_cast<uint32_t*>((servingThread + 0x68)) = 0;
+            char* value3 = *reinterpret_cast<char**>((servingThread + 0x60));
             reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value3, arg1 | 0xffffffff, 0);
         }
         return;

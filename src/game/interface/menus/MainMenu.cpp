@@ -882,8 +882,8 @@ extern char MainMenu_LoadSaveListFinishedFS[];
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MainMenu_LoadSavesCB(bool abOperationResult)
 {
-    char* mainMenuString = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIStringBoolMessage(mainMenuString, UIMT_USER_EVENT, MainMenu_LoadSaveListFinishedFS, abOperationResult);
+    char* mainMenuName = InterfaceStrings_QMainMenu();
+    BSUIMessageData_SendUIStringBoolMessage(mainMenuName, UIMT_USER_EVENT, MainMenu_LoadSaveListFinishedFS, abOperationResult);
 }
 }   // namespace ns_MainMenu_LoadSavesCB
 

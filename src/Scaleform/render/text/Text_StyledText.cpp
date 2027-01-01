@@ -12201,10 +12201,10 @@ void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(layout::Text_Sty
 {
   int *value1;
   layout::Text_ParagraphFormat* oldDefaultParagraphFormat;
-  uint64_t newDefaultParagraphFormat;
+  uint64_t value3;
 
-  newDefaultParagraphFormat = Scaleform_Render_Text_StyledText_GetAllocator();
-  newDefaultParagraphFormat = Scaleform_Render_Text_Allocator_AllocateParagraphFormat((uint64_t)(newDefaultParagraphFormat), (uint64_t)(defaultParagraphFmt));
+  value3 = Scaleform_Render_Text_StyledText_GetAllocator();
+  value3 = Scaleform_Render_Text_Allocator_AllocateParagraphFormat((uint64_t)(value3), (uint64_t)(defaultParagraphFmt));
   oldDefaultParagraphFormat = self->pDefaultParagraphFormat.pObject;
   if (oldDefaultParagraphFormat != 0) {
     value1 = (int *)(reinterpret_cast<int64_t>(oldDefaultParagraphFormat) + 8);
@@ -12212,11 +12212,11 @@ void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(layout::Text_Sty
     if (*value1 == 0) {
       Scaleform_Render_Text_ParagraphFormat_dtor((uint64_t)(oldDefaultParagraphFormat));
       ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)oldDefaultParagraphFormat);
-      self->pDefaultParagraphFormat.pObject = reinterpret_cast<layout::Text_ParagraphFormat*>(newDefaultParagraphFormat);
+      self->pDefaultParagraphFormat.pObject = reinterpret_cast<layout::Text_ParagraphFormat*>(value3);
       return;
     }
   }
-  self->pDefaultParagraphFormat.pObject = reinterpret_cast<layout::Text_ParagraphFormat*>(newDefaultParagraphFormat);
+  self->pDefaultParagraphFormat.pObject = reinterpret_cast<layout::Text_ParagraphFormat*>(value3);
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat

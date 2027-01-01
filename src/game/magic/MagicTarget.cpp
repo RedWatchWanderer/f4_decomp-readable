@@ -4667,8 +4667,8 @@ uint64_t MagicTarget_lambda_fcde67ea_operator_call(lambda_fcde67ea* self, layout
     if (!(activeEffect == 0)) {
         const uint64_t value271 = *reinterpret_cast<const uint64_t*>(self->apSpell);
         if (!(reinterpret_cast<uint64_t>(activeEffect->pSpell) != value271)) {
-            const uint32_t flags = activeEffect->uiFlags;
-            if (!((static_cast<uint8_t>(((static_cast<uint64_t>((flags >> 15)) & 0xffffffffffffff00ULL) | (~static_cast<uint8_t>((flags >> 15))))) & 1) == 0)) {
+            const uint32_t activeEffectFlags = activeEffect->uiFlags;
+            if (!((static_cast<uint8_t>(((static_cast<uint64_t>((activeEffectFlags >> 15)) & 0xffffffffffffff00ULL) | (~static_cast<uint8_t>((activeEffectFlags >> 15))))) & 1) == 0)) {
                 EffectItem* value511 = activeEffect->pEffect;
                 const uint64_t callResult551 = EffectItem_IsUsageMonitorEffect(reinterpret_cast<uint64_t>(value511), reinterpret_cast<uint64_t>(arspActiveEffect), value271);
                 if (!(static_cast<uint8_t>(callResult551) != 0)) {

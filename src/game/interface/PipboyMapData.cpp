@@ -1094,9 +1094,9 @@ void PipboyMapData_UpdateQuestAndDoorMarkers(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyMapData_ProcessEvent_TESQuestEvent(char* self, char* evt)
 {
-    uint32_t owningThread = *reinterpret_cast<uint32_t*>(evt);
-    if (owningThread != 0) {
-        if (owningThread == 3) {
+    uint32_t value1 = *reinterpret_cast<uint32_t*>(evt);
+    if (value1 != 0) {
+        if (value1 == 3) {
             PipboyMapData_UpdateQuestAndDoorMarkers((self - 0xB0));
         }
         return Continue;

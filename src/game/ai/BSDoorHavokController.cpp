@@ -162,7 +162,7 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
     __int64 v1116;
     unsigned int v1118;
     __int64 allocate;
-    __int64 doorsToReenable;
+    __int64 oldDoorsToReenable;
     __int64 v1132;
     __int64 v1134;
     __int64 v1135;
@@ -222,9 +222,9 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
                                     allocate = (__int64)MemoryManager_Allocate((__int64)(v1116), (int)((int)(v1118)), (int)((int)(0)), (int)((int)(v1115)));
                                     v1132 = (__int64)(allocate);
                                     if (allocate != (__int64)0) {
-                                        doorsToReenable = (__int64)((__int64)(*(__int64*)DoorsToReenable));
+                                        oldDoorsToReenable = (__int64)((__int64)(*(__int64*)DoorsToReenable));
                                         *(__int64*)((char*)(allocate) + 8) = (__int64)((__int64)0);
-                                        *(__int64*)((char*)(allocate)) = (__int64)(doorsToReenable);
+                                        *(__int64*)((char*)(allocate)) = (__int64)(oldDoorsToReenable);
                                     } else {
                                         v1132 = (unsigned int)((unsigned int)0);
                                     }

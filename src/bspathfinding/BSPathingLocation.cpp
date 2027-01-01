@@ -826,12 +826,12 @@ void* BSPathingLocation::SetLocationAndCell(const NiPoint3& arLocation, BSTSmart
     pNavMeshes = potentialNavMeshInfo;
     if (potentialNavMeshInfo != 0 && potentialNavMeshInfo->iSize == 1)
     {
-        void* buffer = potentialNavMeshInfo->pBuffer;
+        void* potentialNavMeshInfoBuffer = potentialNavMeshInfo->pBuffer;
         void* value8 = potentialNavMeshInfo->pBuffer->m0;
         uiFlags |= 1;
         pNavMeshes = 0;
         pNavMesh = value8;
-        return buffer;
+        return potentialNavMeshInfoBuffer;
     }
     uiFlags &= -2;
     pNavMesh = 0;

@@ -530,8 +530,8 @@ uint32_t CreationClubMenu_ProcessEvent(char* self, char* arEvent)
     char* value1 = *reinterpret_cast<char**>((self - 0xA0));
     if (value1 != 0) {
         char* value3 = *reinterpret_cast<char**>(InterfaceStrings_QConsoleNativeUIMenu());
-        char* lock = *reinterpret_cast<char**>(arEvent);
-        if (lock == value3) {
+        char* menuName = *reinterpret_cast<char**>(arEvent);
+        if (menuName == value3) {
             uint8_t value5 = *((arEvent + 0x8));
             if (value5 == 0) {
                 CreationClub_HandleStorePurchasesComplete(value3);

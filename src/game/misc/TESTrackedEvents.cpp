@@ -4367,8 +4367,8 @@ extern unsigned char TESTrackedEvents_strPocketsPicked[];
 
 uint32_t ItemsPickpocketedToMiscStatHandler_ProcessEvent(uint64_t self, uint64_t arEvt)
 {
-    const uint64_t sinksBuffer = *reinterpret_cast<const uint64_t*>(arEvt + 0x8);
-    if (!(sinksBuffer == 0)) {
+    const uint64_t victim = *reinterpret_cast<const uint64_t*>(arEvt + 0x8);
+    if (!(victim == 0)) {
         const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arEvt);
         if (!(value111 == 0)) {
             if (!(value111 != TESObjectREFR_pPlayerRefr)) {
@@ -4421,8 +4421,8 @@ extern unsigned char TESTrackedEvents_strJunkCollected[];
 
 uint32_t JunkItemFoundStatHandler_ProcessEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint32_t owningThread = *reinterpret_cast<const uint32_t*>(arEvent);
-    MiscStatManager_ModVal(reinterpret_cast<uintptr_t>(TESTrackedEvents_strJunkCollected), owningThread, 1);
+    const uint32_t amount = *reinterpret_cast<const uint32_t*>(arEvent);
+    MiscStatManager_ModVal(reinterpret_cast<uintptr_t>(TESTrackedEvents_strJunkCollected), amount, 1);
     return Continue;
 }
 }   // namespace ns_JunkItemFoundStatHandler_ProcessEvent
