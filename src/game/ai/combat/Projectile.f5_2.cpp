@@ -9,7 +9,7 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_Projectile_fMostCommonRadius2S();
 extern "C" uint8_t Projectile_fMostCommonRadius2S[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
@@ -17,7 +17,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&Projectile_fMostCommonRadius2S);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&Projectile_fMostCommonRadius2S);
     etMemContextS = prev;
     atexit_atonexit(atexit_Projectile_fMostCommonRadius2S);
 }
@@ -29,7 +29,7 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_Projectile_fMostCommonRadius3S();
 extern "C" uint8_t Projectile_fMostCommonRadius3S[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
@@ -37,7 +37,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&Projectile_fMostCommonRadius3S);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&Projectile_fMostCommonRadius3S);
     etMemContextS = prev;
     atexit_atonexit(atexit_Projectile_fMostCommonRadius3S);
 }

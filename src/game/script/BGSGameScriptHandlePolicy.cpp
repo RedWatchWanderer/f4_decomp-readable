@@ -1,4 +1,8 @@
 // Functions of game/script/BGSGameScriptHandlePolicy in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
@@ -55,6 +59,7 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/ContainerObject.h"
+#include "BSTArray.inl"
 
 // @f4 0x1412e1cc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptHandlePolicy_lambda_3917b636_operator_call {
@@ -1793,7 +1798,7 @@ struct Object {
     void* pCurrentObj;   // +0x08
 };
 
-// The source argument whose first pointer is stored.  src: reasoned name
+// The source argument whose first pointer is stored.  src: PDB 1.10.155 (name)
 struct BGSInventoryItem {
     void* pObject;   // +0x00
 };
@@ -3563,26 +3568,7 @@ bool BSTScatterTableBase::SetAtImpl(unsigned __int64* aKey, bool* aValue, void* 
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableKernel
 
 // @f4 0x1412e6a50  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer
+template BSTArray<BSTSmartPointer<BSInputEnableLayer,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1412e6d20  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint64_bool {
@@ -5577,7 +5563,7 @@ void atexit_GameScript_kPersistedInputLayers()
 
 // @f4 0x142bf7080
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptHandlePolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptHandlePolicy;
 void BSFixedString_dtor(void *object);
@@ -5587,7 +5573,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptHandlePolicy() { BS
 
 // @f4 0x142bf7090
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptHandlePolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptHandlePolicy;
 void BSFixedString_dtor(void *object);
@@ -5597,7 +5583,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptHandlePolicy() { BS
 
 // @f4 0x142bf70a0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptHandlePolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptHandlePolicy;
 void BSFixedString_dtor(void *object);
@@ -5606,7 +5592,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptHandlePolicy() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptHandlePolicy
 
 // @f4 0x142bf70b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptHandlePolicy;
 void BSFixedString_dtor(void *object);
@@ -5615,7 +5601,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptHandlePolicy() { BSFi
 
 // @f4 0x142bf70c0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptHandlePolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptHandlePolicy;
 void BSFixedString_dtor(void *object);
@@ -5625,7 +5611,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptHandleP
 
 // @f4 0x142bf70d0
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameScriptHandlePolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSGameScriptHandlePolicy;
 void BSFixedString_dtor(void *object);

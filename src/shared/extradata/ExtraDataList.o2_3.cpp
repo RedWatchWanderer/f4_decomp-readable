@@ -23,6 +23,7 @@
 #include "types/RoomRefData.h"
 #include "types/CollisionData.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "BSTArray.inl"
 
 // @f4 0x1400b5a30  bscore/BSTScatterTable.h:370
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
@@ -383,8 +384,8 @@ void BSCurrent_Velocities_SetLinear3(char* rcx, char* arVel)
 }
 
 // @f4 0x1400b5f00  bsmain/BSOcclusionPlane.h:115
-// src: reasoned - assigns a 64-bit slot after thirty-four leading slots.
-void SetIndexedSlot34(unsigned __int64* values, int akConnection, unsigned __int64 apPlane)
+// src: PDB 1.10.155 name BSOcclusionPlane::SetLinkedPlane; description (ours): assigns a 64-bit slot after thirty-four leading slots.
+void BSOcclusionPlane_SetLinkedPlane(unsigned __int64* values, int akConnection, unsigned __int64 apPlane)
 {
     values[static_cast<__int64>(akConnection) + 34] = apPlane;
 }
@@ -457,7 +458,7 @@ void BGSLoadFormData::SetOldChangeFlags(int aiChangeFlags) { iOldChangeFlags = a
 }   // namespace ns_BGSLoadFormData_SetOldChangeFlags
 
 // @f4 0x1400b5f70  shared/extradata/ExtraDataObjects.h:872
-// ExtraReferenceHandles_SetOrigReference: copy int from source pointer into field at 0x18.
+// ExtraReferenceHandles::SetOrigReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraReferenceHandles {
     void* f00; void* pNext; void* f10;
@@ -555,7 +556,7 @@ void BGSLoadFormData::SetReconstructedForm(bool abValue)
 }
 
 // @f4 0x1400b5ff0  shared/extradata/ExtraDataObjects.h:548
-// ExtraOriginalReference_SetReference: copy int from source pointer into field at 0x18.
+// ExtraOriginalReference::SetReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraOriginalReference {
     void* f00; void* pNext; void* f10;
@@ -584,112 +585,14 @@ void ExtraRoomRefData::SetRoomLinkedRefData(RoomRefData* apData) {
 }
 
 // @f4 0x1400b6020  bscore/BSTArray.inl:380
-namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_DismemberedLimb_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_SetSize
+class DismemberedLimb;
+template bool BSTArray<DismemberedLimb*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1400b60b0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_ExtraDataList {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_ExtraDataList(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_ExtraDataList
+template bool BSTArray<NiAVObject*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1400b6140  bscore/BSTArray.inl:380
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount,
-                   uint32_t backCount, uint32_t itemSize);
-
-// BSTArray of 8-byte elements.
-struct PointerSizedArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    bool BSTArray_TESForm_BSTArrayHeapAllocator_SetSize(uint32_t newSize);
-};
-
-// Sets the element count, growing the block first when needed; returns false when the allocation fails.
-bool PointerSizedArray::BSTArray_TESForm_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0)
-    {
-        if (data)
-            size = 0;
-    }
-    else if (aiNewSize == size)
-    {
-        bres = true;  // already the right size
-    }
-    else if (aiNewSize > capacity)
-    {
-        if (capacity == 0)
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 8);
-        else
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8);
-    }
-    if (bres)
-        size = aiNewSize;
-    return bres;
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<TESForm*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1400b61d0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetSize {
@@ -826,41 +729,11 @@ bool BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_SetSize(EntryArra
 
 // @f4 0x1400b63b0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_SetSize {
-struct ExtraGuardedRefData_GuardInfo;  // ExtraGuardedRefData::GuardInfo
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<ExtraGuardedRefData::GuardInfo, BSTArrayHeapAllocator>
-struct ExtraGuardedRefData_GuardInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct GuardInfo {
+    uint64_t f[3];   // size 0x18
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool ExtraGuardedRefData_GuardInfoArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(ExtraGuardedRefData::GuardInfo) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(ExtraGuardedRefData::GuardInfo) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_SetSize::GuardInfo, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1400b6440  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_SetSize {
@@ -1247,7 +1120,7 @@ void BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTable
 }
 
 // @f4 0x1400b6830  shared/extradata/ExtraDataObjects.h:1839
-// ExtraHeadingTarget_SetTarget: copy int from source pointer into field at 0x18.
+// ExtraHeadingTarget::SetTarget: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraHeadingTarget {
     void* f00; void* pNext; void* f10;
@@ -1681,49 +1554,49 @@ void ReleaseObjectHandleTable()
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraDataList
 
 // @f4 0x142b54380
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList()
 {
 }
 
 // @f4 0x142b54390
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList()
 {
 }
 
 // @f4 0x142b543a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList()
 {
 }
 
 // @f4 0x142b543b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList()
 {
 }
 
 // @f4 0x142b543c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList()
 {
 }
 
 // @f4 0x142b543d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList()
 {
 }
 
 // @f4 0x142b543e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocalizedString::QEmptyString::empty'
 
 extern char BGSLocalizedString_QEmptyString_empty;
 void BSFixedStringCS_dtor(void *object);
@@ -1731,7 +1604,7 @@ void BSFixedStringCS_dtor(void *object);
 void atexit_BGSLocalizedString_QEmptyString_empty() { BSFixedStringCS_dtor(&BGSLocalizedString_QEmptyString_empty); }
 
 // @f4 0x142b543f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFixedStringCS::QEmptyString::empty'
 
 extern char BSFixedStringCS_QEmptyString_empty;
 void BSFixedStringCS_dtor(void *object);

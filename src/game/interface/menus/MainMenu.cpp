@@ -1527,7 +1527,7 @@ struct AuthResult
 struct AuthProviderVtable
 {
     void* unk00;
-    void (__fastcall *GetAuth)(void* provider, AuthResult** result, uint64_t* size);
+    void (__fastcall *GetAuthenticationInfo)(void* provider, AuthResult** result, uint64_t* size);
 };
 
 struct AuthProvider
@@ -1572,7 +1572,7 @@ void LoginFunctions::SteamAuthLinkCallback(int)
     AuthResult* strAuthID;
     uint64_t AuthIDSize;
 
-    provider->vtable->GetAuth(provider, &strAuthID, &AuthIDSize);
+    provider->vtable->GetAuthenticationInfo(provider, &strAuthID, &AuthIDSize);
 
     if (strAuthID && strAuthID->valid)
     {
@@ -5301,7 +5301,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf4820
 namespace ns_atexit_MainMenu_LaunchDurangoUserSignIn {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::LaunchDurangoUserSignIn'
 
 extern char MainMenu_LaunchDurangoUserSignIn;
 void BSFixedString_dtor(void *object);
@@ -5311,7 +5311,7 @@ void atexit_MainMenu_LaunchDurangoUserSignIn() { BSFixedString_dtor(&MainMenu_La
 
 // @f4 0x142bf4830
 namespace ns_atexit_MainMenu_LoadSaveListFinishedFS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::LoadSaveListFinishedFS'
 
 extern char MainMenu_LoadSaveListFinishedFS;
 void BSFixedString_dtor(void *object);
@@ -5321,7 +5321,7 @@ void atexit_MainMenu_LoadSaveListFinishedFS() { BSFixedString_dtor(&MainMenu_Loa
 
 // @f4 0x142bf4870
 namespace ns_atexit_MainMenu_RefreshUserNameAndIconFS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::RefreshUserNameAndIconFS'
 
 extern char MainMenu_RefreshUserNameAndIconFS;
 void BSFixedString_dtor(void *object);
@@ -5331,7 +5331,7 @@ void atexit_MainMenu_RefreshUserNameAndIconFS() { BSFixedString_dtor(&MainMenu_R
 
 // @f4 0x142bf4880
 namespace ns_atexit_MainMenu_UserSignEventFS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::UserSignEventFS'
 
 extern char MainMenu_UserSignEventFS;
 void BSFixedString_dtor(void *object);
@@ -5341,7 +5341,7 @@ void atexit_MainMenu_UserSignEventFS() { BSFixedString_dtor(&MainMenu_UserSignEv
 
 // @f4 0x142bf4890
 namespace ns_atexit_MainMenu_ValidateUserFinishedFS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::ValidateUserFinishedFS'
 
 extern char MainMenu_ValidateUserFinishedFS;
 void BSFixedString_dtor(void *object);
@@ -5536,7 +5536,7 @@ void atexit_LoginFunctions_strLastUsername()
 }   // namespace ns_atexit_LoginFunctions_strLastUsername
 
 // @f4 0x142bf4e10
-// Same code as 0x142b43e00 (matched). Original name unknown.
+// Same code as 0x142b43e00 (matched). Original: dynamic atexit destructor for 'nsMainMenu::strMainMenuMusicFilename'
 
 extern uint64_t nsMainMenu_strMainMenuMusicFilename_pString;
 

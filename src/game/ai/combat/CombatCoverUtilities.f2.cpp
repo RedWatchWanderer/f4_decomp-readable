@@ -442,16 +442,6 @@ float CombatCoverSearchData::GetAttackOffset(void* arActor, int aeStance, BGSEqu
 
 // @f4 0x14100a000  game/ai/combat/CombatCoverUtilities.cpp:790
 namespace ns_CombatCoverSearchData_CheckRange {
-// Three-component point.
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // Ring around a centre: inner radius at +0x10, outer radius at +0x14, centre at +0x3c.
 struct CombatCoverSearchData {
@@ -1038,7 +1028,7 @@ public:
     static float CalculateCoverAttackOffset(const CombatCoverEdge& arCoverEdge, const CombatCoverEdgeSegment& arCoverEdgeSegment, const NiPoint3& arCoverLocation, float afCoverOffset, unsigned int auiDirection, float afActorAttackOffset, float afActorRadius, const NiPoint3& arTargetLocation);
 };
 
-float MapRangeClamped(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
+float CombatAIFormulas_Interpolate(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
 
 extern const float TWOPI_CombatCoverUtilities;  // TWOPI
 extern const float DEG_1_CombatCoverUtilities;  // DEG_1
@@ -1086,7 +1076,7 @@ float CombatCoverUtilities::CalculateCoverAttackOffset(const CombatCoverEdge& ar
         fAngle = fabsf(fAngle);
 
         float fMaxAngle = ((fSign > 0.0f) != (auiDirection == 0)) ? fCombatCoverAttackOffsetOuterAngle_uValue_str : fCombatCoverAttackOffsetInnerAngle_uValue_str;
-        fattackOffset = afCoverOffset - MapRangeClamped(fAngle, 0.0f, DEG_1_CombatCoverUtilities * fMaxAngle, 0.0f, afActorRadius) * fSign;
+        fattackOffset = afCoverOffset - CombatAIFormulas_Interpolate(fAngle, 0.0f, DEG_1_CombatCoverUtilities * fMaxAngle, 0.0f, afActorRadius) * fSign;
     }
     else
     {
@@ -1147,11 +1137,6 @@ struct BSNavmeshEdgeHandle
 {
     BSNavmeshInfo* pNavMeshInfo;
     char pad08[0x18 - 8];
-};
-
-struct NiPoint3
-{
-    float x, y, z;
 };
 
 extern "C" const BSNavmeshCoverEdge& BSNavmesh_QCoverEdge(const BSNavmesh* apNavmesh, uint16_t ausIndex) throw();

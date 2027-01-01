@@ -124,7 +124,7 @@ struct Holder {
 // Reports entry 43 as "Weapon".  src: STRING "Weapon"
 void GameScript_BindTESObjectWEAPTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(43, "Weapon");
+    holder->pPtr->RegisterObjectType(43, "Weapon");
 }
 
 // @f4 0x141446c70  bsmain/BSQueuedResourceCollection.h:216
@@ -749,7 +749,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x2cu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x2cu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -758,7 +758,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x2cu, handle);
             }
         }
@@ -785,7 +785,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x2bu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x2bu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -794,7 +794,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x2bu, handle);
             }
         }
@@ -1324,7 +1324,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bfade0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectWEAPBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESObjectWEAPBindings;
 void BSFixedString_dtor(void *object);
@@ -1334,7 +1334,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectWEAPBindings() { BSF
 
 // @f4 0x142bfadf0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectWEAPBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESObjectWEAPBindings;
 void BSFixedString_dtor(void *object);
@@ -1344,7 +1344,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectWEAPBindings() { BSF
 
 // @f4 0x142bfae00
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectWEAPBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESObjectWEAPBindings;
 void BSFixedString_dtor(void *object);
@@ -1353,7 +1353,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectWEAPBindings() { BSFixe
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectWEAPBindings
 
 // @f4 0x142bfae10
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESObjectWEAPBindings;
 void BSFixedString_dtor(void *object);
@@ -1362,7 +1362,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectWEAPBindings() { BSFix
 
 // @f4 0x142bfae20
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectWEAPBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESObjectWEAPBindings;
 void BSFixedString_dtor(void *object);

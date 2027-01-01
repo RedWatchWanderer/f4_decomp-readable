@@ -477,7 +477,7 @@ class BSPathingDoor : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingDoor();
     virtual uint32_t GetType() = 0;
-    virtual uint32_t GetDoorID() const = 0;
+    virtual uint32_t GetNumericID() const = 0;
 };
 
 template <class T>
@@ -623,8 +623,8 @@ bool BSNavmesh::AddClosedDoor(const BSTSmartPointer<BSPathingDoor>& aspDoor,
         for (uint32_t doorIndex = 0; doorIndex < doorCount && found == kInvalidArrayIndex; ++doorIndex) {
             const BSNavmeshClosedDoorInfo& existing = doors[doorIndex];
             const BSPathingDoor* existingDoor = existing.spDoor.get();
-            const uint32_t doorID = doorInfo.spDoor->GetDoorID();
-            if (doorID == existingDoor->GetDoorID() && doorInfo.iTriangleIndex == existing.iTriangleIndex) {
+            const uint32_t doorID = doorInfo.spDoor->GetNumericID();
+            if (doorID == existingDoor->GetNumericID() && doorInfo.iTriangleIndex == existing.iTriangleIndex) {
                 found = doorIndex;
             }
         }

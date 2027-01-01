@@ -108,7 +108,7 @@ extern void hkbFootIkDriver_setTimestep(hkbFootIkDriver *, float) throw();
 class BShkbAnimationGraph {
     struct RagdollDispatch {
         void *driverMethods[19];
-        bool (*hasRagdoll)(BShkbAnimationGraph *);
+        bool (*IsPhysicsDrivenImpl)(BShkbAnimationGraph *);
     } *dispatch;
     char eventSources[0x1c0];
     hkbCharacter CharacterInstance;
@@ -190,7 +190,7 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
             }
         }
     }
-    if (dispatch->hasRagdoll(this) && !bIsInLoad) {
+    if (dispatch->IsPhysicsDrivenImpl(this) && !bIsInLoad) {
         hkbContext context(&CharacterInstance, pPhysicsWorld->spBehaviorInterface, 0);
         hkbRagdollDriver_preGenerate(CharacterInstance.m_ragdollDriver, context, bhkWorld_fPrevFramePhysicsUpdateReminderS);
         GraphPhysicsStepListener_AddGraphToUpdate(&s_stepListener, this);

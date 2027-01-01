@@ -1289,7 +1289,7 @@ void finishLoadedObjecthknpStaticCompoundShapeInternals(uint64_t *p)
 
 // @f4 0x141e102e0  Havok/physics/internal/classes/reflections/InternalhknpStaticCompoundShapeInternalsReflection.cpp:73
 namespace ns_cleanupLoadedObjecthknpStaticCompoundShapeInternals {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpStaticCompoundShapeInternals;
 
@@ -1331,7 +1331,7 @@ void* getVtablehknpStaticCompoundShapeInternals()
 
 // @f4 0x141e10320  Havok/physics/internal/classes/reflections/InternalhknpStaticCompoundShapeInternalsReflection.cpp:132
 namespace ns_finishLoadedObjecthknpStaticCompoundShapeKeyMask {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpStaticCompoundShapeKeyMask_vftable;
 
@@ -1346,7 +1346,7 @@ void finishLoadedObjecthknpStaticCompoundShapeKeyMask(void* p)
 
 // @f4 0x141e10340  Havok/physics/internal/classes/reflections/InternalhknpStaticCompoundShapeInternalsReflection.cpp:138
 namespace ns_cleanupLoadedObjecthknpStaticCompoundShapeKeyMask {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpStaticCompoundShapeKeyMask;
 
@@ -1565,7 +1565,7 @@ void hknpStaticCompoundShapeInternals_operator_delete(GameObject* object, uint64
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)nbytes);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141e105a0

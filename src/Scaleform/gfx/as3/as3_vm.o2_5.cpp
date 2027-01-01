@@ -3749,7 +3749,7 @@ struct VM {
     bool IsNumericType(Traits* ref);
 };
 
-// Whether the ref is one of the holder's three slots (or their refs).  src: reasoned name
+// Whether the ref is one of the holder's three slots (or their refs).  src: PDB 1.10.155 (name)
 bool VM::IsNumericType(Traits* tr)
 {
     bool indirect = !((tr->flags >> 5) & 1);

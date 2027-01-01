@@ -29,7 +29,7 @@ public:
 
 struct MovementParameters {
   virtual ~MovementParameters();
-  virtual float speed() const;
+  virtual float GetMaxSpeed() const;
   long uiRefCount;
 };
 struct ParameterRef {
@@ -216,7 +216,7 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
   else if (arData.spPath->CurrentPathingNodes.iSize > 0) {
     PathVector movementDirection;
     if (ComputeCurrentMovementDirection(arData, bActorVectorToPathContributing, movementDirection)) {
-      float fnormalizedMaxSpeed = arData.spRequest->spDefaultParameters.pPtr->speed();
+      float fnormalizedMaxSpeed = arData.spRequest->spDefaultParameters.pPtr->GetMaxSpeed();
       MovementVector desired;
       desired.speed = fnormalizedMaxSpeed;
       desired.EulerAngles.x = -atan2f(movementDirection.z, sqrtf(movementDirection.x * movementDirection.x +

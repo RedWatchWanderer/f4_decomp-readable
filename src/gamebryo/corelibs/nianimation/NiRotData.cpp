@@ -12,24 +12,6 @@
 
 // @f4 0x141c44600  gamebryo/corelibs/nianimation/NiRotData.cpp:111
 namespace ns_NiRotData_LoadBinary {
-class NiBinaryStream {
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     uint64_t unk000[115];
@@ -124,7 +106,7 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>
@@ -270,6 +252,7 @@ NiRotData::~NiRotData() throw()
 }   // namespace ns_NiRotData_dtor
 
 // @f4 0x141c44990  gamebryo/corelibs/nianimation/NiRotData.cpp:41
+// src: PDB 1.10.155 name NiRotData::ReplaceAnim.
 extern "C" unsigned char __ImageBase[];
 
 typedef void (*Handler)(void*);
@@ -284,11 +267,11 @@ struct TypedValue {
     int m_eType;           // 0x20
     uint8_t m_ucKeySize;       // 0x24
 
-    void assign(void* a_data, int a_count, int a_type);
+    void ReplaceAnim(void* a_data, int a_count, int a_type);
 };
 
-// src: reasoned name (fields 0x10/0x18/0x20/0x24 and a type-indexed handler table)
-void TypedValue::assign(void* a_data, int a_count, int a_type) {
+// description (ours): (fields 0x10/0x18/0x20/0x24 and a type-indexed handler table)
+void TypedValue::ReplaceAnim(void* a_data, int a_count, int a_type) {
     unsigned char* base = __ImageBase;
     if (m_pkKeys)
         ((Handler*)(void*)&base[0x5c0b3c0])[m_eType](m_pkKeys);
@@ -328,7 +311,7 @@ private:
     KeyType m_eType;
 };
 
-// src: reasoned name, forwards the rotation keys and time interval to the key adjustment routine.
+// src: PDB 1.10.155 (name), forwards the rotation keys and time interval to the key adjustment routine.
 void NiRotData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
     if (m_uiNumKeys > 0) {
         NiAnimationKey* pkKeys = m_pkKeys;
@@ -446,7 +429,7 @@ void NiRotData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiRo
 }   // namespace ns_NiRotData_GetSequenceData
 
 // @f4 0x141c44be0  gamebryo/corelibs/nianimation/NiRotData.cpp:108
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiRotData::Create
 void NiRotData_CreateObject();
 
 void CreateNS_NiRotData_Create(void)

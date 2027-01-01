@@ -4632,13 +4632,13 @@ struct ResourceVTable {
     void* unk00;
     void* unk08;
     void* unk10;
-    void (*unk18)(hkObjectResource* resource);
+    void (*deleteThisReferencedObject)(hkObjectResource* resource);
     void* unk20;
     void* unk28;
     void* unk30;
     void* unk38;
     void* unk40;
-    LocalFrame* (*unk48)(hkObjectResource* resource, const char* name, void* context);
+    LocalFrame* (*stealContentsPointer)(hkObjectResource* resource, const char* name, void* context);
 };
 
 struct RefCount {
@@ -4658,7 +4658,7 @@ struct GlobalVTable {
     void* unk08;
     void* unk10;
     void* unk18;
-    void* (*unk20)(GlobalObject* global);
+    void* (*getTypeInfoRegistry)(GlobalObject* global);
 };
 
 struct GlobalObject {
@@ -4683,10 +4683,10 @@ LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(StreamReader* reader, ErrorD
     hkObjectResource* resource = hkSerializeUtil_loadOnHeap_hkStreamReader(reader, errorOut, options);
     if (resource != 0) {
         GlobalObject* global = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-        void* context = global->vtable->unk20(global);
+        void* context = global->vtable->getTypeInfoRegistry(global);
         ResourceVTable* vtable = resource->vtable;
         char const* name = hkClass_getName(&hkLocalFrame_staticClass());
-        object = vtable->unk48(resource, name, context);
+        object = vtable->stealContentsPointer(resource, name, context);
 
         if (resource->refCount.flags != 0) {
             uint32_t oldCount;
@@ -4697,7 +4697,7 @@ LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(StreamReader* reader, ErrorD
             } while (_InterlockedCompareExchange((long*)&resource->refCount, (long)newCount, (long)oldCount) != (long)oldCount);
 
             if ((uint16_t)newCount == 0)
-                resource->vtable->unk18(resource);
+                resource->vtable->deleteThisReferencedObject(resource);
         }
     }
     return object;
@@ -5621,7 +5621,7 @@ void hkSignal2_MemberSlot_operator_new_hknpBodyId_hkbnpPhysicsInterface(void)
 
 // @f4 0x1418d9910  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:29
 namespace ns_hkbnpRefCountedId_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5651,7 +5651,7 @@ void hkbnpRefCountedId_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d9940  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:29
 namespace ns_hkbnpRefCountedId_hknpBodyId_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5681,7 +5681,7 @@ void hkbnpRefCountedId_hknpBodyId_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d9970  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.h:21
 namespace ns_hkFixedBlockStreamAllocator_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5711,7 +5711,7 @@ void hkFixedBlockStreamAllocator_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d99a0  Havok/behavior/physicsbridge/charactercontroller/proxy/hkbnpCharacterProxyController.h:20
 namespace ns_hkbnpCharacterProxyController_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5741,7 +5741,7 @@ void hkbnpCharacterProxyController_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d99d0  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.h:20
 namespace ns_hkbnpCharacterRigidBodyController_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5771,7 +5771,7 @@ void hkbnpCharacterRigidBodyController_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d9a00  Havok/behavior/physicsbridge/ragdollcontroller/powered/hkbnpRagdollPoweredConstraintController.h:25
 namespace ns_hkbnpRagdollPoweredConstraintController_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5801,7 +5801,7 @@ void hkbnpRagdollPoweredConstraintController_operator_new(unsigned long long nby
 
 // @f4 0x1418d9a30  Havok/behavior/physicsbridge/ragdollcontroller/rigidbody/hkbnpRagdollRigidBodyController.h:23
 namespace ns_hkbnpRagdollRigidBodyController_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5831,7 +5831,7 @@ void hkbnpRagdollRigidBodyController_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d9a60  Havok/physics/physics/collide/filter/group/hknpGroupCollisionFilter.h:162
 namespace ns_hknpGroupCollisionFilter_operator_new_hkbnpPhysicsInterface {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5861,7 +5861,7 @@ void hknpGroupCollisionFilter_operator_new_hkbnpPhysicsInterface(unsigned long l
 
 // @f4 0x1418d9a90  Havok/physics/physics/dynamics/world/hknpWorld.h:137
 namespace ns_hknpWorld_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5964,7 +5964,7 @@ void hkbnpRefCountedId_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d9bd0  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:29
@@ -5980,7 +5980,7 @@ void hkbnpRefCountedId_hknpBodyId_operator_delete(GameObject* p, uint64_t nbytes
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbnpRefCountedId_hknpBodyId_operator_delete
 
@@ -5997,7 +5997,7 @@ void hknpGroupCollisionFilterBase_operator_delete(GameObject* p, uint64_t nbytes
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpGroupCollisionFilterBase_operator_delete
 
@@ -6032,7 +6032,7 @@ void hkbPhysicsInterface_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d9d00  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:54
@@ -6048,7 +6048,7 @@ void hkbnpPhysicsInterface_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbnpPhysicsInterface_operator_delete
 
@@ -6065,7 +6065,7 @@ void hknpCharacterProxyCinfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpCharacterProxyCinfo_operator_delete
 
@@ -6082,7 +6082,7 @@ void hknpCharacterRigidBodyCinfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpCharacterRigidBodyCinfo_operator_delete
 
@@ -6098,7 +6098,7 @@ void hknpGroupCollisionFilter_operator_delete(GameObject* object, uint64_t index
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d9e40  Havok/common/base/types/hkrefptr.inl:109
@@ -6598,74 +6598,13 @@ void HavokPointerArray::hkArrayBase_clearAndDeallocate_hkbnpRefCountedId(HavokAl
 }
 
 // @f4 0x1418da5b0  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hkbnpRefCountedId_hknpBodyId_clearAndDeallocate {
-
-// Havok array of pointers (hkArray<T*>).
-struct hkArrayBase_hkbnpRefCountedId_hknpBodyId__ptr
-{
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    void** m_data;
-    int m_size;               // 0x08
-    int m_capacityAndFlags;   // 0x0c
-
-    void hkArrayBase_hkbnpRefCountedId_hknpBodyId_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-
-// Empties the array and returns its buffer to the allocator unless the buffer is not owned.
-void hkArrayBase_hkbnpRefCountedId_hknpBodyId__ptr::hkArrayBase_hkbnpRefCountedId_hknpBodyId_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * (int)sizeof(void*));
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-}   // namespace ns_hkArrayBase_hkbnpRefCountedId_hknpBodyId_clearAndDeallocate
+template void hkArrayBase<hkbnpRefCountedId<hknpBodyId>*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418da670  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_pushBack_hkbnpRefCountedId {
-// src: New Vegas reference; FO4 target uses its address-specific name.
-typedef void* Element;
-template<class T> inline void ConstructWithCopy(T* destination, int count, const T& value) {
- for(int i=0; i<count; ++i) destination[i]=value;
-}
-struct Allocator;
-extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct hkArrayBase {
- Element* m_data; int m_size; int m_capacityAndFlags;
- void hkArrayBase_pushBack_hkbnpRefCountedId(Allocator& allocator, const Element& value);
-};
-void hkArrayBase::hkArrayBase_pushBack_hkbnpRefCountedId(Allocator& alloc, const Element& t) {
- if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(m_data+m_size,1,t);
- ++m_size;
-}
-}   // namespace ns_hkArrayBase_pushBack_hkbnpRefCountedId
+template void hkArrayBase<hkbnpRefCountedId<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>>*>::_pushBack(hkMemoryAllocator&, hkbnpRefCountedId<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>>* const&);
 
 // @f4 0x1418da6c0  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hkbnpRefCountedId_hknpBodyId_pushBack {
-// src: New Vegas reference; FO4 target uses its address-specific name.
-typedef void* Element;
-template<class T> inline void ConstructWithCopy(T* destination, int count, const T& value) {
- for(int i=0; i<count; ++i) destination[i]=value;
-}
-struct Allocator;
-extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct hkArrayBase_hkbnpRefCountedId_hknpBodyId__ptr {
- Element* m_data; int m_size; int m_capacityAndFlags;
- void hkArrayBase_hkbnpRefCountedId_hknpBodyId_pushBack(Allocator& allocator, const Element& value);
-};
-void hkArrayBase_hkbnpRefCountedId_hknpBodyId__ptr::hkArrayBase_hkbnpRefCountedId_hknpBodyId_pushBack(Allocator& alloc, const Element& t) {
- if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(m_data+m_size,1,t);
- ++m_size;
-}
-}   // namespace ns_hkArrayBase_hkbnpRefCountedId_hknpBodyId_pushBack
+template void hkArrayBase<hkbnpRefCountedId<hknpBodyId>*>::_pushBack(hkMemoryAllocator&, hkbnpRefCountedId<hknpBodyId>* const&);
 
 // @f4 0x1418da730  Havok/physics/physics/dynamics/world/hknpStepInput.inl:19
 class DispatchInterface_14 {
@@ -6892,86 +6831,10 @@ void hkPhysicsBodySlot2::hkSignal2_MemberSlot_call_hknpBodyId_hkbnpPhysicsInterf
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpBodyId_hkbnpPhysicsInterface
 
 // @f4 0x1418da7f0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_clearAndDeallocate_hkbnpRefCountedId_2147483647 {
-struct hkMemoryAllocator
-{
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void *block, unsigned int bytes);
-};
-
-extern "C" char hkContainerHeapAllocator_s_alloc;
-
-struct hkArray
-{
-    void *m_data;
-    unsigned int m_size;
-    unsigned int m_capacityAndFlags;
-
-    // src: reasoned name - frees the block through the shared allocator and marks the buffer unallocated.
-    void hkArray_clearAndDeallocate_hknpConstraintIdDiscriminant();
-};
-
-void hkArray::hkArray_clearAndDeallocate_hknpConstraintIdDiscriminant()
-{
-    unsigned int cap = this->m_capacityAndFlags;
-    this->m_size = 0;
-
-    if ((int)cap >= 0) {
-        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(this->m_data, (cap & 0x3fffffff) * 8);
-        this->m_data = 0;
-        this->m_capacityAndFlags = 0x80000000;
-        return;
-    }
-
-    this->m_data = 0;
-    this->m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArray_clearAndDeallocate_hkbnpRefCountedId_2147483647
+template void hkArray<hkbnpRefCountedId<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>>*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418da850  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_clearAndDeallocate_hknpBodyId {
-struct hkMemoryAllocator
-{
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void *block, unsigned int bytes);
-};
-
-extern "C" char hkContainerHeapAllocator_s_alloc;
-
-struct hkArray_hkbnpRefCountedId_hknpBodyId__ptr
-{
-    void *m_data;
-    unsigned int m_size;
-    unsigned int m_capacityAndFlags;
-
-    // src: reasoned name - frees the block through the shared allocator and marks the buffer unallocated.
-    void hkArray_clearAndDeallocate_hknpBodyId();
-};
-
-void hkArray_hkbnpRefCountedId_hknpBodyId__ptr::hkArray_clearAndDeallocate_hknpBodyId()
-{
-    unsigned int cap = this->m_capacityAndFlags;
-    this->m_size = 0;
-
-    if ((int)cap >= 0) {
-        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(this->m_data, (cap & 0x3fffffff) * 8);
-        this->m_data = 0;
-        this->m_capacityAndFlags = 0x80000000;
-        return;
-    }
-
-    this->m_data = 0;
-    this->m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArray_clearAndDeallocate_hknpBodyId
+template void hkArray<hkbnpRefCountedId<hknpBodyId>*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418da910  Havok/behavior/utilities/physics/interface/hkbPhysicsInterface.h:86
 namespace ns_hkbPhysicsInterface_endFrame {
@@ -7030,36 +6893,10 @@ const hkLocalFrame* hkbPhysicsInterface::getRigidBodyLocalFrameImpl(hkReferenced
 }
 
 // @f4 0x1418dab20  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_getSize_hkbnpRefCountedId {
-// src: PC_PDB_2019 0x1418dab20  int hkArrayBase<hkbnpRefCountedId<hknpBodyId>*>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
-};
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_getSize_hkbnpRefCountedId
+template int hkArrayBase<hkbnpRefCountedId<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>>*>::getSize() const;
 
 // @f4 0x1418dab30  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkbnpRefCountedId_hknpBodyId_getSize {
-// src: PC_PDB_2019 0x1418dab30  int hkArrayBase<hkbnpRefCountedId<hknpBodyId>*>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
-};
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_hkbnpRefCountedId_hknpBodyId_getSize
+template int hkArrayBase<hkbnpRefCountedId<hknpBodyId>*>::getSize() const;
 
 // @f4 0x1418dacc0  Havok/physics/physics/collide/filter/group/hknpGroupCollisionFilter.inl:59
 // The grouped collision filter defers to the type-specific filter.
@@ -7256,132 +7093,10 @@ extern "C" bool hkTaskQueue_open(hkTaskQueue* self)
 }   // namespace ns_hkTaskQueue_open
 
 // @f4 0x1418daea0  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_pushBack_hkbnpRefCountedId {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_pushBack_hkbnpRefCountedId
+template void hkArray<hkbnpRefCountedId<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>>*, hkContainerHeapAllocator>::pushBack(hkbnpRefCountedId<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>>* const&);
 
 // @f4 0x1418daf00  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkbnpRefCountedId_hknpBodyId_hkContainerHeapAllocator_pushBack {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_hkbnpRefCountedId_hknpBodyId_hkContainerHeapAllocator_pushBack
+template void hkArray<hkbnpRefCountedId<hknpBodyId>*, hkContainerHeapAllocator>::pushBack(hkbnpRefCountedId<hknpBodyId>* const&);
 
 // @f4 0x1418dafc0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hknpShape_setAndDontIncrementRefCount_hkbnpPhysicsInterface {

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/loaded_cells.h"
 #include <stdint.h>
@@ -564,7 +565,7 @@ struct SceneObject;
 
 struct SceneReferenceDispatch {
     void (*otherMethods[140])();
-    SceneObject* (*getObject)(SceneReference*);
+    SceneObject* (*Get3D)(SceneReference*);
 };
 
 struct SceneReference {
@@ -573,7 +574,7 @@ struct SceneReference {
 
 struct SceneObjectDispatch {
     void (*otherMethods[6])();
-    SceneNode* (*getNode)(SceneObject*);
+    SceneNode* (*IsFadeNode)(SceneObject*);
 };
 
 struct SceneObject {
@@ -592,9 +593,9 @@ extern SceneNode* BSShaderProperty_pIsolateFadeNode;
 bool Script_IsolateRenderingFunction(void*, void*, SceneReference* apRefObject)
 {
     if (apRefObject) {
-        SceneObject* pav = apRefObject->dispatch->getObject(apRefObject);
+        SceneObject* pav = apRefObject->dispatch->Get3D(apRefObject);
         if (pav && pav->IsPreviewable()) {
-            BSShaderProperty_pIsolateFadeNode = pav->dispatch->getNode(pav);
+            BSShaderProperty_pIsolateFadeNode = pav->dispatch->IsFadeNode(pav);
             if (BSShaderProperty_pIsolateFadeNode) {
                 return true;
             }
@@ -625,14 +626,6 @@ bool Script_ExportInventoryItemInfoFunction(const SCRIPT_PARAMETER* apParameters
 namespace ns_Script_StopPapyrusScriptProfile {
 void* memset_2(void* dest, int value, unsigned __int64 count) throw();
 
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString) throw();
-    ~BSFixedString() throw();
-    const char* data;
-};
 
 namespace GameScript
 {
@@ -2244,10 +2237,11 @@ bool Cmd_ToggleVBlankOptim_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }   // namespace ns_Script_ToggleVBlankOptim
 
 // @f4 0x1405326c0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:24852
+// src: PDB 1.10.155 name Script::ProcessValidDismemberments.
 extern void BSDismember_CalculateValidDismembermentLocations_bool(void *actor, bool enabled);
 // src: reasoned — enables a state on an optional actor and acknowledges the
 // request.
-bool EnableOptionalActorState(void *context, void *argument, void *reference, TESObjectREFR* apContainer, Script* apScript,
+bool Script_ProcessValidDismemberments(void *context, void *argument, void *reference, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset) {
   (void)context;
   (void)argument;
@@ -2271,7 +2265,7 @@ struct TESObjectREFR;
 struct ReferenceDispatch
 {
     void* priorMethods[139];
-    SceneNode* (*getSceneNode)(TESObjectREFR* reference, bool firstPerson);
+    SceneNode* (*Get3D)(TESObjectREFR* reference, bool firstPerson);
 };
 
 class TESFileArray;
@@ -2312,7 +2306,7 @@ bool Script_ToggleSegmentVisibility(const ScriptParameter* apParameters, const u
             apScript, apScriptLocals, &color, &subsegment))
     {
         const TintUpdate update = { &color, &subsegment };
-        SceneNode* node = subject->dispatch->getSceneNode(subject, false);
+        SceneNode* node = subject->dispatch->Get3D(subject, false);
         BSVisit_TraverseScenegraphGeometries_lambda_81119e01(node, &update);
     }
     return true;
@@ -2617,18 +2611,6 @@ void SplitString(const char* asStringToSplit, char asSplitChar, FixedString* ars
 // @f4 0x140532d60  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:645
 namespace ns_MakeSubstringMatch {
 // src: PC_PDB_2019 0x140532d60
-
-
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-    const char* QString() const;
-    BSFixedString& operator=(const char* apString);
-
-private:
-    void* pData;                            // 0x00
-};
 
 
 template <class T, unsigned int Size, class Policy>
@@ -3642,74 +3624,6 @@ namespace ns_TESScriptFunctions_Console_lambda_8698aa50_operator_call {
 // Closure body: the first time it runs, prints "<index> - <name> (<form id>)" for the captured form to the console,
 // using the form's full name when it has one and its editor name otherwise.
 
-class TESForm  // src: RTTI
-{
-public:
-	virtual void Unk00();
-	virtual void GetFormComponentType();
-	virtual void InitializeDataComponent();
-	virtual void ClearDataComponent();
-	virtual void InitComponent();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void InitializeData();
-	virtual void ClearData();
-	virtual void Load();
-	virtual void LoadPartial();
-	virtual void LoadEdit();
-	virtual void CreateDuplicateForm();
-	virtual void AddChange();
-	virtual void RemoveChange();
-	virtual void FindInFileFast();
-	virtual void CheckSaveGame();
-	virtual void SaveGame();
-	virtual void LoadGame();
-	virtual void InitLoadGame();
-	virtual void FinishLoadGame();
-	virtual void Revert();
-	virtual void InitItemImpl();
-	virtual void GetRevertFile();
-	virtual void GetDescriptionOwnerFile();
-	virtual void GetSavedFormType();
-	virtual void GetFormDetailedString();
-	virtual void GetKnown();
-	virtual void GetRandomAnim();
-	virtual void GetPlayable();
-	virtual void IsHeadingMarker();
-	virtual void IsHeadtrackMarker();
-	virtual void GetDangerous();
-	virtual void QHasCurrents();
-	virtual void GetObstacle();
-	virtual void QIsLODLandObject();
-	virtual void GetOnLocalMap();
-	virtual void GetMustUpdate();
-	virtual void SetOnLocalMap();
-	virtual void GetIgnoredBySandbox();
-	virtual void SetDelete();
-	virtual void SetAltered();
-	virtual void SaveObjectBound();
-	virtual void LoadObjectBound();
-	virtual void SavePreviewTransform();
-	virtual void LoadPreviewTransform();
-	virtual void IsBoundObject();
-	virtual void IsObject();
-	virtual void IsMagicItem();
-	virtual void IsWater();
-	virtual void Unk32();
-	virtual void Unk33();
-	virtual void GetRefCount();
-	virtual void GetTextForParsedSubTag();
-	virtual void Copy();
-	virtual void BelongsInGroup();
-	virtual void CreateGroupData();
-	virtual uint32_t GetFullNameLength();   // slot 57
-	virtual const char* GetFullName();      // slot 58
-
-	uint64_t SourceFiles_pArray;   // 08
-	uint32_t iFormFlags;   // 10
-	uint32_t iFormID;  // 14
-};
-
 const char* TESFullName_GetFullName_TESForm(TESForm* a_form);  // editor name
 
 
@@ -3739,8 +3653,8 @@ void PrintFormOnce::TESScriptFunctions_Console_lambda_8698aa50_operator_call()
 		return;
 	*headerPrinted = true;
 	const char* name;
-	if ((*pbaseObject)->GetFullNameLength())
-		name = (*pbaseObject)->GetFullName();
+	if ((*pbaseObject)->GetFormEditorIDLength())
+		name = (*pbaseObject)->GetFormEditorID();
 	else
 		name = TESFullName_GetFullName_TESForm(*pbaseObject);
 	BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u - %s (%08X)", arStack->uiCount, name, (*pbaseObject)->iFormID);
@@ -4530,7 +4444,7 @@ struct Object {
 
 struct Vtbl {
     uint8_t unk00[0x168];
-    void (*unk168)(void* self, uint8_t flag);
+    void (*SetAppCulled)(void* self, uint8_t flag);
 };
 
 void SetDebugData(int aeMode)
@@ -4550,7 +4464,7 @@ void SetDebugData(int aeMode)
         if (pm != 0 && BGSTerrainManager_spLODLandRoot != 0)
         {
             Vtbl* vtbl = *(Vtbl**)BGSTerrainManager_spLODLandRoot;
-            vtbl->unk168(BGSTerrainManager_spLODLandRoot, bdebugSetS);
+            vtbl->SetAppCulled(BGSTerrainManager_spLODLandRoot, bdebugSetS);
         }
     }
 
@@ -4597,7 +4511,7 @@ uint32_t call_v460_v168(FlagObj* self, FormV460* apRef) {
 
 // @f4 0x140535000  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:8603
 namespace ns_ConsoleShaderError {
-// Same code as 0x1400e33f0 (matched). Original name unknown.
+// Same code as 0x1400e33f0 (matched).
 
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_PrintLine(void*, void*);
@@ -4613,7 +4527,7 @@ namespace ns_TESScriptFunctions_Console_lambda_093af637_operator_call {
 struct BSGeometry;
 struct SceneDispatch {
     void (*otherMethods[45])();
-    void (*setVisible)(BSGeometry*, bool);
+    void (*SetAppCulled)(BSGeometry*, bool);
 };
 
 struct BSGeometry {
@@ -4646,13 +4560,13 @@ void MarkerVisitor::TESScriptFunctions_Console_lambda_093af637_operator_call(BSG
         return;
     }
 
-    apGeom->dispatch->setVisible(apGeom, false);
+    apGeom->dispatch->SetAppCulled(apGeom, false);
     switch (icull->mode) {
     case 2:
         return BSShaderUtil_TintGeometry(apGeom, partialtint, true);
     case 1:
         BSShaderUtil_TintGeometry(apGeom, fulltint, false);
-        return apGeom->dispatch->setVisible(apGeom, true);
+        return apGeom->dispatch->SetAppCulled(apGeom, true);
     case 0:
         BSShaderUtil_UndoTintGeometry(apGeom);
         break;
@@ -4985,9 +4899,9 @@ struct TESObjectREFR
 struct ActorOperations
 {
     void* referenceOperations[130];
-    NiAVObject* (*GetAttachment)(Actor* actor);
+    NiAVObject* (*GetFaceNode)(Actor* actor);
     void* actorOperations[9];
-    NiAVObject* (*GetSceneRoot)(Actor* actor);
+    NiAVObject* (*Get3D)(Actor* actor);
 };
 
 struct Actor
@@ -5006,7 +4920,7 @@ struct SceneObjectOperations
 struct SceneOwnerOperations
 {
     void* ownerOperations[61];
-    void (*RemoveAttachment)(SceneOwner* owner, NiAVObject* object);
+    void (*DetachChild)(SceneOwner* owner, NiAVObject* object);
 };
 
 struct SceneOwner
@@ -5055,15 +4969,15 @@ void ReplaceHeadTask::PostProcess()
         {
             Actor* actor = reference->AsActor();
             ActorProcess* process = actor->process;
-            NiAVObject* root = actor->operations->GetSceneRoot(actor);
+            NiAVObject* root = actor->operations->Get3D(actor);
             if (root && root->operations->GetSceneNode(root))
             {
-                NiAVObject* attachment = actor->operations->GetAttachment(actor);
+                NiAVObject* attachment = actor->operations->GetFaceNode(actor);
                 if (attachment && attachment->m_pkParent)
                 {
                     RecurseAndRemoveObjectsFromPalette(attachment, 0);
                     AIProcess_SetFaceSkinnedNode(process, 0);
-                    attachment->m_pkParent->operations->RemoveAttachment(attachment->m_pkParent, attachment);
+                    attachment->m_pkParent->operations->DetachChild(attachment->m_pkParent, attachment);
                 }
             }
 
@@ -5236,7 +5150,7 @@ extern "C" void ConsoleLog_PrintLine(void* logger, const char* format, ...);
 // src: reasoned name
 struct FormVtbl {
     void* unused[0x1a];
-    void (*getDisplayName)(void* self, char* buffer, uint32_t size);
+    void (*GetFormDetailedString)(void* self, char* buffer, uint32_t size);
 };
 
 // Emits one debug line describing a form.  src: reasoned name
@@ -5247,7 +5161,7 @@ int TESScriptFunctions_Console_lambda_b95d244f_operator_call(void* unused, uint3
 
     if (apForm != NULL) {
         FormVtbl* vtbl = *(FormVtbl**)apForm;
-        vtbl->getDisplayName(apForm, ptemp, 0x104);
+        vtbl->GetFormDetailedString(apForm, ptemp, 0x104);
     } else {
         FormatTextBuffer(ptemp, 0x104, "<UNKNOWN TEMP FORM>");
     }
@@ -5259,16 +5173,6 @@ int TESScriptFunctions_Console_lambda_b95d244f_operator_call(void* unused, uint3
 
 // @f4 0x140536060  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:18848
 namespace ns_TESScriptFunctions_Console_lambda_20265e55_operator_call {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    uint32_t QLength() const;
-    const char* QString() const;
-
-    const char* pData;
-};
 
 
 template <class T, class Allocator, uint32_t PAGE_SIZE>
@@ -6314,7 +6218,7 @@ struct BehaviorProvider;
 struct BehaviorProviderOperations
 {
     void (*formOperations[59])();
-    BehaviorGraph* (*getGraph)(BehaviorProvider* provider);
+    BehaviorGraph* (*GetSegmentData)(BehaviorProvider* provider);
 };
 
 struct BehaviorProvider
@@ -6334,7 +6238,7 @@ void BSGeometrySegmentData_EnableSegment(BehaviorGraph* graph, uint32_t state, u
 
 uint32_t TESScriptFunctions_Console_lambda_81119e01_operator_call(const BehaviorSelection* selection, BehaviorProvider* apGeometry)
 {
-    BehaviorGraph* psegdata = apGeometry->operations->getGraph(apGeometry);
+    BehaviorGraph* psegdata = apGeometry->operations->GetSegmentData(apGeometry);
     if (psegdata)
     {
         if (BSGeometrySegmentData_GetSegmentEnabled(psegdata, *selection->segment, *selection->subsegment))
@@ -6664,14 +6568,14 @@ struct Record {
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(DispatchSink* sink, Record* record);
 
 bool TESScriptFunctions_Console_lambda_a428b3aa_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(&dispatcher->sink, record);
         record->Ctrl;
     }
     return true;
@@ -6682,7 +6586,7 @@ bool TESScriptFunctions_Console_lambda_a428b3aa_operator_call(void* unused, Reco
 namespace ns_TESScriptFunctions_Console_lambda_a428b3aa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESScriptFunctions_Console_lambda_a428b3aa_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -6691,7 +6595,7 @@ bool TESScriptFunctions_Console_lambda_a428b3aa_helper_func_cdecl(ManagedObject*
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -10172,17 +10076,6 @@ int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_1b052bf3(FixedSt
 
 // @f4 0x14053dd80  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_BSInputEnableManager {
-// src: PC_PDB_2019 callee symbols
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* QString() const;
-    unsigned int QLength() const;
-
-private:
-    const char* data;  // src: reasoned name for the interned string pointer
-};
 
 // src: PC_PDB_2019 callee symbols
 
@@ -10513,7 +10406,7 @@ public:
     void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bef55f28(TableKeyVisitor& visitor) throw();  // the same walk with a visitor that holds a key
 };
 
-// src: reasoned name. An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
+// src: PDB 1.10.155 (name). An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
 // at +0x78 (the same layout as the locked entry list of the 0x140510000 block).
 class BGSInventoryList {
 public:
@@ -10569,13 +10462,6 @@ namespace BSContainer
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-class BSFixedString
-{
-public:
-    const char* BSFixedString_QString() const;   // QString
-    void* pData;
-};
-
 const char* BSstristr_BGSModelMaterialSwap(const char* apString, const char* apSubString);   // BSstristr
 
 struct NiNode
@@ -10591,7 +10477,7 @@ struct FindNodeLambda
 
     BSContainer::ForEachResult operator()(NiNode* const& arpNode) const
     {
-        if (BSstristr_BGSModelMaterialSwap(arpNode->name.BSFixedString_QString(), pName))
+        if (BSstristr_BGSModelMaterialSwap(arpNode->name.QString(), pName))
             rpFound = arpNode;
         return rpFound == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
@@ -11197,7 +11083,7 @@ public:
     void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bef55f28(TableKeyVisitor& visitor) throw();  // the same walk with a visitor that holds a key
 };
 
-// src: reasoned name. An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
+// src: PDB 1.10.155 (name). An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
 // at +0x78 (the same layout as the locked entry list of the 0x140510000 block).
 class BGSInventoryList {
 public:
@@ -13229,7 +13115,7 @@ public:
     ListedObject** Items() const { return static_cast<ListedObject**>(data); }
 };
 
-// src: reasoned name. An owner with an object list at +0x100.
+// src: PDB 1.10.155 (name). An owner with an object list at +0x100.
 class TESQuest {
 public:
     void TESQuest_ForEachStage_lambda_d9673309(ObjectTarget* const& target);
@@ -14081,7 +13967,7 @@ struct NiStream
 void NiStreamSaveBinary_unsigned_int(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_int_TESScriptFunctions_Console
@@ -14101,9 +13987,9 @@ public:
     virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t auiType, uint64_t auiHandle) const;
     virtual bool GetHandleType(uint64_t auiHandle, uint32_t& auiType) const;
-    virtual bool IsHandleObjectAvailable(uint64_t auiHandle) const;
     virtual bool IsHandleLoaded(uint64_t auiHandle) const;
-    virtual uint64_t EmptyHandle() const;
+    virtual bool IsHandleObjectAvailable(uint64_t auiHandle) const;
+    virtual uint64_t ShouldAttemptToCleanHandle() const;
     virtual uint64_t GetInvalidHandle() const;
     virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject) const;
 };
@@ -16275,11 +16161,6 @@ struct ObjectRef {
     }
 };
 
-struct BSFixedString {
-    void* pData;
-    BSFixedString(const BSFixedString& other) throw() { BSFixedString_ctor_2(this, &other); }
-};
-
 namespace {
 struct SetPapyrusVarFunctor {
     ObjectRef object;
@@ -17031,11 +16912,6 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x140548690  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BSFixedString_BSTSetKeyValuePolicy {
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &source);
-  const char *pData;
-};
 // src: reasoned — constructs a copied fixed-string name and associated pointer.
 struct NamedPointerRecord {
   BSFixedString name;
@@ -17375,13 +17251,22 @@ extern "C" SetPapyrusVarFunctor* SetPapyrusVarFunctor_ctor(SetPapyrusVarFunctor*
 
 // @f4 0x140549a60  bsscript/BSScriptVariable.h:59
 namespace ns_BSScript_Variable_ctor {
+namespace BSScript
+{
+    struct Variable
+    {
+        char pad0[0x8];
+        uintptr_t uiValue; // +0x8
+    };
+}
+
 void BSScript_Variable_Assign(void*, const BSScript::Variable&);
 
 void* BSScript_Variable_ctor(void* apArg1, const BSScript::Variable& arOther)
 {
     *(uintptr_t*)apArg1 = 0;
     *(int*)apArg1 = 0;
-    *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
+    ((BSScript::Variable*)apArg1)->uiValue = 0;
     BSScript_Variable_Assign(apArg1, arOther);
     return apArg1;
 }

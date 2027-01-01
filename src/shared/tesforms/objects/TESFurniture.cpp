@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/objects/TESFurniture in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -45,6 +47,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "TESObjectREFR.h"
+#include "NiPoint3.h"
+#include "BSTArray.inl"
 
 // @f4 0x140314140  bsmain/BSModelDB.h:365
 namespace ns_TESFurniture_lambda_3763db3e_ctor {
@@ -350,7 +354,7 @@ void TESForm_LoadForm(TESFurniture* form);
 void TESForm_SetInitialized(TESFurniture* form, bool flag);
 void TESFurniture_LoadFurnitureData(TESFurniture* form, TESFile* file);
 
-// src: reasoned name (reads every subrecord of the furniture record)
+// src: PDB 1.10.155 (name) (reads every subrecord of the furniture record)
 bool TESFurniture::Load(TESFile* apFile)
 {
     TESForm_LoadForm(this);
@@ -567,8 +571,8 @@ bool TESFurniture::GetMarkerEnabled(uint32_t aiMarkerIndex)
 }   // namespace ns_TESFurniture_GetMarkerEnabled
 
 // @f4 0x1403151a0  shared/tesforms/objects/TESFurniture.cpp:862
-// src: reasoned — updates one of the object's 22 category bits.
-void SetObjectCategoryBit(void *object, uint32_t category, bool enabled) {
+// src: PDB 1.10.155 name TESFurniture::SetMarkerEnabled; description (ours): — updates one of the object's 22 category bits.
+void TESFurniture_SetMarkerEnabled(void *object, uint32_t category, bool enabled) {
   if (category < 22) {
     uint32_t iflag = 1u << category;
     uint32_t *flags =
@@ -1054,7 +1058,7 @@ public:
     uint64_t pSoundActivate;
     uint64_t pWaterForm;
     uint64_t unk140;
-    FurnitureEntryPointArray EntryPointDataArray;  // src: reasoned name
+    FurnitureEntryPointArray EntryPointDataArray;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x1403154a0
@@ -1426,8 +1430,8 @@ void TESFurniture::ClearContainer()
 }   // namespace ns_TESFurniture_ClearContainer
 
 // @f4 0x140316cc0  shared/tesforms/objects/TESFurniture.cpp:767
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt17CMask40000000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESFurniture::SetCanSitOn; description (ours): sets or clears one field bit according to the requested state.
+void TESFurniture_SetCanSitOn(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[95] |= 0x40000000;
     } else {
@@ -1436,8 +1440,8 @@ void SetDwordBitAt17CMask40000000(uint32_t* fields, bool enabled) {
 }
 
 // @f4 0x140316ce0  shared/tesforms/objects/TESFurniture.cpp:783
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt17CMask80000000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESFurniture::SetCanSleepOn; description (ours): sets or clears one field bit according to the requested state.
+void TESFurniture_SetCanSleepOn(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[95] |= 0x80000000;
     } else {
@@ -1509,7 +1513,7 @@ public:
 extern "C" TESForm* TESForm_GetFormByEditorID_BSFixedString(BSFixedString& aName);
 
 // Looks up the named record and keeps it only when it has the wanted type.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 TESForm* LookupKeyword(const char* apKeywordName)
 {
     TESForm* result = NULL;
@@ -3785,24 +3789,7 @@ void* TESFurniture_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESFurniture_scalar_deleting_dtor
 
 // @f4 0x140319490  bscore/BSTArray.inl:602
-namespace ns_BSTArray_char_BSScrapArrayAllocator_Add_TESFurniture {
-class ScrapHeap;
-
-// BSTArray<char, BSScrapArrayAllocator>
-struct CharArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(char&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t CharArrayScrap::Add(char&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(char));
-    new (&static_cast<char*>(data)[iindex]) char(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_char_BSScrapArrayAllocator_Add_TESFurniture
+template unsigned int BSTArray<char, BSScrapArrayAllocator>::Add(char&&);
 
 // @f4 0x1403194f0  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
@@ -3826,40 +3813,15 @@ uint32_t BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_Add(PointerA
 }
 
 // @f4 0x140319550  bscore/BSTArray.inl:731
-namespace ns_BSTArray_char_BSScrapArrayAllocator_AddUninitialized_TESFurniture {
-class ScrapHeap;
-
-// BSTArray<char, BSScrapArrayAllocator>
-struct CharArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CharArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 1  /* sizeof(char) */);
-}
-}   // namespace ns_BSTArray_char_BSScrapArrayAllocator_AddUninitialized_TESFurniture
+template unsigned int BSTArray<char, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140319590  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESFurniture {
-struct TESFurniture_EntryPointData;  // TESFurniture::EntryPointData
-
-// BSTArray<TESFurniture::EntryPointData, BSTArrayHeapAllocator>
-struct TESFurniture_EntryPointDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct EntryPointData {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESFurniture_EntryPointDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(TESFurniture::EntryPointData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_TESFurniture
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_TESFurniture::EntryPointData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1403195d0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESFurniture {
@@ -4006,56 +3968,15 @@ void BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_Mod(void* unused
 }   // namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_Mod
 
 // @f4 0x1403197c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_char_BSScrapArrayAllocator_Clear_TESFurniture {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_char_BSScrapArrayAllocator_Clear_TESFurniture(bool enable);
-};
-
-void NiCamera::BSTArray_char_BSScrapArrayAllocator_Clear_TESFurniture(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_char_BSScrapArrayAllocator_Clear_TESFurniture
+template void BSTArray<char, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1403197f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct BSFurnitureMarkerSaveStruct {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_Clear::BSFurnitureMarkerSaveStruct, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140319820  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSFurnitureMarkerSaveStruct_BeforeVersion125 {
@@ -4085,52 +4006,17 @@ void NiCamera::BSTArray_Clear_BSFurnitureMarkerSaveStruct_BeforeVersion125(bool 
 
 // @f4 0x140319850  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_Clear {
-struct TESFurniture_EntryPointData;  // TESFurniture::EntryPointData
-
-// BSTArray<TESFurniture::EntryPointData, BSTArrayHeapAllocator>
-struct TESFurniture_EntryPointDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct EntryPointData {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESFurniture_EntryPointDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_Clear::EntryPointData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140319880  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_Clear {
-struct BSFurnitureMarker;  // BSFurnitureMarker
-
-// BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>
-struct BSFurnitureMarkerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSFurnitureMarkerArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1403198d0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_ConstructDefaultItems {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -4661,12 +4547,12 @@ class BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_O
 public:
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
-    virtual BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* unknown010() = 0;
+    virtual BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* GetPropertyName() = 0;
 };
 
 BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName(BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Object* object)
 {
-    BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* result = object->unknown010();
+    BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* result = object->GetPropertyName();
     uint8_t code = result->unknown000;
     if (code == 0x65 || code == 0x70 || code == 0x76)
         return result + 2;
@@ -4695,46 +4581,15 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESFurniture_Hash(Context* context, Ke
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESFurniture_Hash
 
 // @f4 0x140319e60  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_char_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_char_BSScrapArrayAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_char_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 1);
-}
-}   // namespace ns_BSTArray_char_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<char, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140319ea0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct(uint32_t count);
+struct BSFurnitureMarkerSaveStruct {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
 }   // namespace ns_BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct
+template bool BSTArray<ns_BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct::BSFurnitureMarkerSaveStruct, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140319ee0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct_BeforeVersion125 {
@@ -4759,46 +4614,11 @@ void Array::BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct_BeforeVersion125
 
 // @f4 0x140319f20  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_InitialSetup {
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vftable, addressed directly
-// (the checker compares resolved addresses).
-extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-
-// Stand-ins (Q5 flagged until include/ has the classes).
-struct Base {
-    uint32_t iSize;          // +0x00
+struct BSFurnitureMarkerSaveStruct {
+    uint64_t f[3];   // size 0x18
 };
-
-class Cls {
-public:
-    void* pScrapHeap;            // +0x00
-    void* pBuffer;            // +0x08
-    void* unk10;            // +0x10
-    Base f18;      // +0x18
-
-    bool BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_InitialSetup(uint32_t a2, uint32_t a3);
-};
-
-struct FunctorF {
-    void* vtbl;
-    void* owner;
-};
-
-extern bool BSTArrayBase_InitialReserve(Base*, FunctorF*, uint32_t, uint32_t);
-
-bool Cls::BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_InitialSetup(uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    FunctorF functor;
-    functor.owner = this;
-    f18.iSize = 0;
-    functor.vtbl = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t m = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    bool bres = BSTArrayBase_InitialReserve(&f18, &functor, m, 0x18);
-    if (bres && aiInitialSize != 0) {
-        f18.iSize = aiInitialSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_InitialSetup
+template bool BSTArray<ns_BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_InitialSetup::BSFurnitureMarkerSaveStruct, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x140319f80  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_InitialSetup_BSFurnitureMarkerSaveStruct_BeforeVersion125 {
@@ -4818,76 +4638,18 @@ void ResetAndReserveScrapArrayFor14ByteEntries(uint8_t* fields, uint32_t aiReser
 }   // namespace ns_BSTArray_InitialSetup_BSFurnitureMarkerSaveStruct_BeforeVersion125
 
 // @f4 0x14031a000  bscore/BSTArray.inl:745
-namespace ns_BSTArray_char_BSScrapArrayAllocator_Insert {
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* scrapHeap;
-    void* items;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapArrayAllocatorFunctor;
-
-class ByteArray : public BSScrapArrayAllocator {
-public:
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void** items,
-                   uint32_t capacity, uint32_t position, uint32_t itemSize);
-
-bool BSTArray_char_BSScrapArrayAllocator_Insert(ByteArray* array, uint32_t aiIndex, const uint8_t* aValue)
-{
-    ScrapArrayAllocatorFunctor allocator(array);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, allocator, static_cast<void**>(array->items),
-                                  array->capacity, aiIndex, 1);
-    if (bres)
-    {
-        uint8_t* slot = static_cast<uint8_t*>(array->items) + aiIndex;
-        if (slot)
-            *slot = *aValue;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_char_BSScrapArrayAllocator_Insert
+template bool BSTArray<char, BSScrapArrayAllocator>::Insert(unsigned int, const char&);
 
 // @f4 0x14031a070  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_char_BSScrapArrayAllocator_InsertUninitialized {
-uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-uint64_t BSTArray_char_BSScrapArrayAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    localState1.value2 = self;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 1);
-    return callResult1;
-}
-}   // namespace ns_BSTArray_char_BSScrapArrayAllocator_InsertUninitialized
+template bool BSTArray<char, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x14031a0b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_MoveItems {
-struct TESFurniture_EntryPointData;  // TESFurniture::EntryPointData
-
-// BSTArray<TESFurniture::EntryPointData, BSTArrayHeapAllocator>
-struct TESFurniture_EntryPointDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct EntryPointData {
+    uint64_t f[1];   // size 0x8
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESFurniture_EntryPointDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(TESFurniture::EntryPointData) */);
-}
 }   // namespace ns_BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_MoveItems::EntryPointData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14031a0e0  bscore/BSTScatterTable.h:148
 void BSTScatterTableKernel_NoOpFunctor_TESFurniture()
@@ -5396,9 +5158,23 @@ uint32_t MaskByteAt17FBy1(const uint8_t* fields) {
 // @f4 0x14031a1d0  shared/tesforms/objects/BGSMod_Object.h:276
 // movzx eax, byte ptr [rcx + 0xc5]. // src: reasoned name
 
+namespace BGSMod
+{
+    namespace Attachment
+    {
+        struct Mod
+        {
+            char pad0[0xC2];
+            unsigned char cTargetFormType; // +0xC2
+            char padC3[0x2];
+            char cPriority; // +0xC5
+        };
+    }
+}
+
 unsigned char BGSMod_Attachment_Mod_QPriority(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xc5);
+    return ((BGSMod::Attachment::Mod*)self)->cPriority;
 }
 
 // @f4 0x14031a1e0  shared/tesforms/objects/BGSMod_Object.h:270
@@ -5406,7 +5182,7 @@ unsigned char BGSMod_Attachment_Mod_QPriority(void* self, void* a2)
 
 unsigned char BGSMod_Attachment_Mod_QTarget(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xc2);
+    return ((BGSMod::Attachment::Mod*)self)->cTargetFormType;
 }
 
 // @f4 0x14031a1f0  bscore/BSTScatterTable.h:163
@@ -6214,7 +5990,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b63e40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture()
 {
@@ -6223,7 +5999,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurnitur
 
 // @f4 0x142b63e50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFurniture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFurniture()
 {
@@ -6232,7 +6008,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFu
 
 // @f4 0x142b63e60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFurniture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFurniture()
 {
@@ -6241,7 +6017,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFurniture
 
 // @f4 0x142b63e70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESFurniture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESFurniture()
 {
@@ -6250,7 +6026,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESFurniture()
 
 // @f4 0x142b63e80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFurniture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFurniture()
 {
@@ -6259,7 +6035,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFurniture()
 
 // @f4 0x142b63e90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESFurniture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESFurniture()
 {
@@ -6268,7 +6044,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESFurniture()
 
 // @f4 0x142b63ea0
 namespace ns_atexit_AllFurnitureContainersMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllFurnitureContainersMap'
 
 extern char AllFurnitureContainersMap_at_8;
 void BSTScatterTableBase_dtor_TESFurniture(void *object);
@@ -6278,7 +6054,7 @@ void atexit_AllFurnitureContainersMap() { BSTScatterTableBase_dtor_TESFurniture(
 
 // @f4 0x142b63eb0
 namespace ns_atexit_CantWaitKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CantWaitKeyword_DO'
 
 extern char CantWaitKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -6288,7 +6064,7 @@ void atexit_CantWaitKeyword_DO() { BGSDefaultObject_dtor(&CantWaitKeyword_DO); }
 
 // @f4 0x142b63ec0
 namespace ns_atexit_DetectWhileSleepingKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DetectWhileSleepingKeywordDO_SC'
 
 extern char DetectWhileSleepingKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6298,7 +6074,7 @@ void atexit_DetectWhileSleepingKeywordDO_SC() { BGSDefaultObject_dtor(&DetectWhi
 
 // @f4 0x142b63ed0
 namespace ns_atexit_FurnitureAllowPerspectiveSwitchAfterSitting_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FurnitureAllowPerspectiveSwitchAfterSitting_DO'
 
 extern char FurnitureAllowPerspectiveSwitchAfterSitting_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -6308,7 +6084,7 @@ void atexit_FurnitureAllowPerspectiveSwitchAfterSitting_DO() { BGSDefaultObject_
 
 // @f4 0x142b63ee0
 namespace ns_atexit_FurnitureFullAction {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FurnitureFullAction'
 
 extern char FurnitureFullAction;
 void BGSDefaultObject_dtor(void *object);
@@ -6318,7 +6094,7 @@ void atexit_FurnitureFullAction() { BGSDefaultObject_dtor(&FurnitureFullAction);
 
 // @f4 0x142b63ef0
 namespace ns_atexit_FurnitureNoLongerFullAction {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FurnitureNoLongerFullAction'
 
 extern char FurnitureNoLongerFullAction;
 void BGSDefaultObject_dtor(void *object);
@@ -6328,7 +6104,7 @@ void atexit_FurnitureNoLongerFullAction() { BGSDefaultObject_dtor(&FurnitureNoLo
 
 // @f4 0x142b63f00
 namespace ns_atexit_IgnoreWorkbenchData_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IgnoreWorkbenchData_DO'
 
 extern char IgnoreWorkbenchData_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -6338,7 +6114,7 @@ void atexit_IgnoreWorkbenchData_DO() { BGSDefaultObject_dtor(&IgnoreWorkbenchDat
 
 // @f4 0x142b63f10
 namespace ns_atexit_IsSleepFurnitureKeyword_S {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IsSleepFurnitureKeyword_S'
 
 extern char IsSleepFurnitureKeyword_S;
 void BGSDefaultObject_dtor(void *object);
@@ -6348,7 +6124,7 @@ void atexit_IsSleepFurnitureKeyword_S() { BGSDefaultObject_dtor(&IsSleepFurnitur
 
 // @f4 0x142b63f20
 namespace ns_atexit_KeywordCanUseThisFurnitureForCombatDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KeywordCanUseThisFurnitureForCombatDO_SC'
 
 extern char KeywordCanUseThisFurnitureForCombatDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6357,7 +6133,7 @@ void atexit_KeywordCanUseThisFurnitureForCombatDO_SC() { BGSDefaultObject_dtor(&
 }   // namespace ns_atexit_KeywordCanUseThisFurnitureForCombatDO_SC
 
 // @f4 0x142b63f30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KeywordFurnitureThirdPersonOnlyDO_SC'
 
 extern char KeywordFurnitureThirdPersonOnlyDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6366,7 +6142,7 @@ void atexit_KeywordFurnitureThirdPersonOnlyDO_SC() { BGSDefaultObject_dtor(&Keyw
 
 // @f4 0x142b63f40
 namespace ns_atexit_KeywordPlayerShouldPathToFurnitureDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KeywordPlayerShouldPathToFurnitureDO_SC'
 
 extern char KeywordPlayerShouldPathToFurnitureDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6376,7 +6152,7 @@ void atexit_KeywordPlayerShouldPathToFurnitureDO_SC() { BGSDefaultObject_dtor(&K
 
 // @f4 0x142b63f50
 namespace ns_atexit_LinkedWorkbenchContainer_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LinkedWorkbenchContainer_DO'
 
 extern char LinkedWorkbenchContainer_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -6386,7 +6162,7 @@ void atexit_LinkedWorkbenchContainer_DO() { BGSDefaultObject_dtor(&LinkedWorkben
 
 // @f4 0x142b63f60
 namespace ns_atexit_WorkbenchChemlabKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkbenchChemlabKeyword_DO'
 
 extern char WorkbenchChemlabKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -6396,7 +6172,7 @@ void atexit_WorkbenchChemlabKeyword_DO() { BGSDefaultObject_dtor(&WorkbenchCheml
 
 // @f4 0x142b63f70
 namespace ns_atexit_WorkbenchCookingKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkbenchCookingKeyword_DO'
 
 extern char WorkbenchCookingKeyword_DO;
 void BGSDefaultObject_dtor(void *object);

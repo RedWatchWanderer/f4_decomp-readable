@@ -387,6 +387,7 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BGSGamebryoSequenceGenerator_cloneNode
 
 // @f4 0x14171e100  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:235
+// src: PDB 1.10.155 name BGSGamebryoSequenceGenerator::GetBlendPercentage.
 struct FadeState {
     char pad[0x90];
     int8_t m_eBlendModeFunction;
@@ -399,8 +400,8 @@ inline float ClampFloat(float value, float lo, float hi)
     return _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_load_ss(&value), _mm_load_ss(&lo)), _mm_load_ss(&hi)));
 }
 
-// src: reasoned name (fade alpha from the direction and progress, clamped to [0,1])
-float GetFadeAlpha(const FadeState* state)
+// description (ours): (fade alpha from the direction and progress, clamped to [0,1])
+float BGSGamebryoSequenceGenerator_GetBlendPercentage(const FadeState* state)
 {
     float alpha = 1.0f;
     switch (state->m_eBlendModeFunction) {
@@ -824,18 +825,6 @@ unsigned char IGamebryoSequenceGeneratorHolderSingleton_ActivateSequence(unsigne
 
 // @f4 0x14171e6b0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clearAndDeallocate {
-// src: PC_PDB_2019 0x14171e6b0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-
 class BGSGamebryoSequenceTrigger
 {
 public:
@@ -849,34 +838,8 @@ public:
 		m_pSequence = 0;
 	}
 };
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x14171e6b0
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template class hkArrayBase<BGSGamebryoSequenceTrigger>;
 }   // namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_BGSGamebryoSequenceTrigger_clearAndDeallocate::BGSGamebryoSequenceTrigger>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14171e790  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.h:115
 class BGSGamebryoSequenceGenerator;
@@ -888,110 +851,31 @@ bool BGSGamebryoSequenceGenerator_canRecycleOutput(const BGSGamebryoSequenceGene
 
 // @f4 0x14171e7a0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clear {
-
-
-
-
 // class key unknown (no RTTI)
 class BGSGamebryoSequenceTrigger {
 public:
     uint8_t pad00[0x10];  // src: reasoned (the pointer's offset)
     hkRefPtr<hkReferencedObject> m_object;  // src: reasoned (the one member with a destructor)
 };
-
-// Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
-namespace hkTrait {
-template <int VALUE>
-struct TraitBool {
-};
-}
-
-
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void clear();
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Destroys every item; keeps the block.  src: modding community (Buffout 4 PDB)
-template <>
-void hkArrayBase<BGSGamebryoSequenceTrigger>::clear()
-{
-    BGSGamebryoSequenceTrigger* elements = m_data;
-    for (int i = m_size - 1; i >= 0; i--) {
-        elements[i].~BGSGamebryoSequenceTrigger();
-    }
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clear
+template void hkArrayBase<ns_hkArrayBase_BGSGamebryoSequenceTrigger_clear::BGSGamebryoSequenceTrigger>::clear();
 
 // @f4 0x14171e850  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BGSGamebryoSequenceTrigger {
-// src: PC_PDB_2019 0x14171e850
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-struct Elem
+struct BGSGamebryoSequenceTrigger
 {
 	char m_head[16];
 	hkReferencedObject* m_ref;
 
-	~Elem()
+	~BGSGamebryoSequenceTrigger()
 	{
 		if (m_ref != 0)
 			m_ref->removeReference();
 		m_ref = 0;
 	}
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-};
-
-// src: PC_PDB_2019 0x14171e850
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_BGSGamebryoSequenceTrigger
+template void hkArray<ns_hkArray_clearAndDeallocate_BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14171e920  Havok/behavior/behavior/generator/hkbGeneratorOutput.inl:440
 namespace ns_hkbGeneratorOutput_clearPoseData {

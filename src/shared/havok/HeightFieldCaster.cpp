@@ -5532,86 +5532,20 @@ template class BSTBTreePolicy<TESObjectREFR*, TESObjectREFR*, BSTScrapSet<TESObj
 
 // @f4 0x1400678f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCollisionResult_clearAndDeallocate {
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
-// Common/Base/Memory/Allocator/hkMemoryAllocator.h
-// src: PC_PDB_2019 0x1400678f0 (void hkArrayBase<struct hknpCollisionResult>::_clearAndDeallocate(class hkMemoryAllocator &))
-
 struct hknpCollisionResult
 {
     uint8_t unknown000[0x60];
 };
-
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = int(0x3FFFFFFF), DONT_DEALLOCATE_FLAG = int(0x80000000) };
-
-    int getCapacity() const { return (m_capacityAndFlags & static_cast<int>(CAPACITY_MASK)); }
-    void clear() { m_size = 0; }
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-    {
-        const int SIZE_ELEM = sizeof(T);
-        int numBytes = getCapacity() * SIZE_ELEM;
-        void* dataPtr = m_data;
-        alloc.bufFree(dataPtr, numBytes);
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
-template void hkArrayBase<hknpCollisionResult>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hknpCollisionResult_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hknpCollisionResult_clearAndDeallocate::hknpCollisionResult>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x140067da0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x1400653a0 (twin 0x140067da0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct hknpCollisionResult {
     uint64_t f[12];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_clearAndDeallocate::hknpCollisionResult, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x140067ee0  Havok/physics/physics/dynamics/world/hknpWorld.inl:107
 namespace ns_hknpWorld_getBody {
@@ -6542,18 +6476,11 @@ int hkArrayBase::getSize() const
 
 // @f4 0x140069070  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hknpCollisionResult_getSize {
-// src: PC_PDB_2019 0x140069070  hkArrayBase::getSize
-struct hkArrayBase
-{
-    int m_size;                 // 0x00
-    virtual int getSize() const;
+struct hknpCollisionResult {
+    uint64_t f[12];   // size 0x60
 };
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hknpCollisionResult_getSize
+template int hkArrayBase<ns_hkArrayBase_hknpCollisionResult_getSize::hknpCollisionResult>::getSize() const;
 
 // @f4 0x140069080  Havok/common/base/container/relarray/hkrelarray.inl:42
 namespace ns_hkRelArray_hkcdVertex_getSize {
@@ -6810,8 +6737,8 @@ void Vector4::hkVector4f_setAdd(const Vector4& first, const Vector4& second)
 }
 
 // @f4 0x1400696e0  Havok/common/base/math/vector/sse/hkssevector4.inl:161
-// src: reasoned — component-wise multiplication followed by vector addition.
-void AddVectorProductSIMD(__m128* result, const __m128* base,
+// src: PDB 1.10.155 name hkVector4f::setAddMul; description (ours): — component-wise multiplication followed by vector addition.
+void hkVector4f_setAddMul(__m128* result, const __m128* base,
                           const __m128* left, const __m128* right)
 {
     *result = _mm_add_ps(_mm_mul_ps(*left, *right), *base);
@@ -6984,7 +6911,7 @@ void init_bhkConvert_vHk2BSScaleSC_HeightFieldCaster()
 
 // @f4 0x142b52a10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster()
 {
@@ -6993,7 +6920,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightField
 
 // @f4 0x142b52a20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster()
 {
@@ -7001,7 +6928,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Heigh
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster
 
 // @f4 0x142b52a30
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldCaster()
 {
@@ -7009,7 +6936,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldC
 
 // @f4 0x142b52a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster()
 {
@@ -7018,7 +6945,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCas
 
 // @f4 0x142b52a50
 namespace ns_atexit_CellsWithHiRes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CellsWithHiRes'
 
 extern char CellsWithHiRes_at_8;
 void BSTScatterTableBase_dtor_TESObjectCELL_BSTSetKeyValuePolicy(void *object);

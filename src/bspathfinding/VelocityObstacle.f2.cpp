@@ -12,7 +12,6 @@
 #include "types/BSNavmeshMath.h"
 #include "BSPathingLocation.h"
 #include "types/ScrapHeap.h"
-inline float NiPoint3::SqrLength() const { return x * x + y * y + z * z; }
 
 // @f4 0x142563480  bspathfinding/VelocityObstacle.cpp:125
 namespace ns_VelocityObstacle_Polygon_AddVertex {

@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/BSFlattenedBoneTree in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "BSReadWriteLock.h"
@@ -399,12 +400,6 @@ inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecreme
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* text;
-};
 
 struct NiRefObject {
     virtual ~NiRefObject() throw();
@@ -1151,6 +1146,11 @@ struct FlattenedBone {
     uint64_t unk90[2];
 };
 
+struct NiNode {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void BSFlattenedBoneTree_FlattenedBone_dtor(FlattenedBone* self)
 {
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x90);
@@ -1158,8 +1158,7 @@ extern "C" void BSFlattenedBoneTree_FlattenedBone_dtor(FlattenedBone* self)
     if (ref != nullptr) {
         long* count = reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8);
         if (_InterlockedDecrement(count) == 0) {
-            void** vtable = *reinterpret_cast<void***>(ref);
-            reinterpret_cast<void(*)(void*)>(vtable[1])(ref);
+            reinterpret_cast<NiNode*>(ref)->DeleteThis();
         }
     }
 }
@@ -1513,12 +1512,6 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFi
 namespace ns_BSTHashMapBase_CopyTo_int {
 // BSTHashMapBase<BSTHashMapTraits<BSFixedString,int,BSTDefaultScatterTable<BSFixedString,int> > >::CopyTo<...>
 // src: PC_PDB_2019 0x141ba2af0
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    void* pData;
-};
 
 struct Entry
 {
@@ -1863,14 +1856,6 @@ class NiNode : public NiRefObject
 };
 
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& src);
-
-    const char* pData;
-};
-
 class NiPoint4
 {
 public:
@@ -2068,11 +2053,6 @@ namespace ns_CanBeCollapsed {
 class NiNode;
 
 // src: RTTI for the object classes. Field names are reasoned from their roles.
-template <class T>
-class NiPointer {
-public:
-    T* object;
-};
 
 
 // src: PC_PDB_2019, NiExtraDataContainer member symbols.
@@ -2122,7 +2102,7 @@ namespace {
 // src: PC_PDB_2019 0x141ba33b0
 bool CanBeCollapsed(const NiNode& arNode)
 {
-    return !arNode.controllers.object && !arNode.collisionObject.object &&
+    return !arNode.controllers && !arNode.collisionObject &&
            arNode.GetExtraDataSize() == 0;
 }
 

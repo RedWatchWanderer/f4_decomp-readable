@@ -181,54 +181,6 @@ void TESObject_ClearRequesterHandle(void* unused, Owner* owner)
 
 // @f4 0x140323650  shared/tesforms/objects/TESObject.cpp:2135
 namespace ns_TESObject_IsMarker {
-class TESForm
-{
-public:
-    virtual void Unk00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual bool QIsLODLandObject();
-
-    uint64_t SourceFiles_pArray;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t unk1B;
-    uint32_t unk1C;
-};
 
 class TESObject : public TESForm
 {
@@ -962,7 +914,7 @@ struct BoundsProviderOperations
     ReservedOperation reservedSlot77;
     ReservedOperation reservedSlot78;
     ReservedOperation reservedSlot79;
-    bool (*IncludeNamedGeometry)(BoundsProvider* provider);
+    bool (*IsMarker)(BoundsProvider* provider);
     ReservedOperation reservedSlot81;
     ReservedOperation reservedSlot82;
     ReservedOperation reservedSlot83;
@@ -970,8 +922,8 @@ struct BoundsProviderOperations
     ReservedOperation reservedSlot85;
     ReservedOperation reservedSlot86;
     ReservedOperation reservedSlot87;
-    bool (*CanToggleGeometry)(BoundsProvider* provider);
-    void (*SetGeometryEnabled)(BoundsProvider* provider, SceneObject* root, bool enabled);
+    bool (*GetAttachedMarkersVisible)(BoundsProvider* provider);
+    void (*SetAttachedMarkersVisible)(BoundsProvider* provider, SceneObject* root, bool enabled);
 };
 
 struct BoundsProvider
@@ -986,13 +938,13 @@ void TESBoundObject_CalcBoundingBoxRecursive(SceneObject* root, Point3& minimum,
 bool TESBoundObject_CalcBoundingBox(BoundsProvider* provider, SceneObject* root, Point3& minimum, Point3& maximum,
                   const Point3& translation, const RotationMatrix& rotation, const float& scale)
 {
-    const bool badditionalMarkersVisible = provider->operations->CanToggleGeometry(provider);
+    const bool badditionalMarkersVisible = provider->operations->GetAttachedMarkersVisible(provider);
     if (badditionalMarkersVisible)
-        provider->operations->SetGeometryEnabled(provider, root, false);
+        provider->operations->SetAttachedMarkersVisible(provider, root, false);
 
     bool btri = false;
     bool bpart = false;
-    const bool bincludemarkers = provider->operations->IncludeNamedGeometry(provider);
+    const bool bincludemarkers = provider->operations->IsMarker(provider);
     TESBoundObject_CalcBoundingBoxRecursive(root, minimum, maximum, btri, bpart, translation, rotation, scale,
                  bincludemarkers);
     if (!btri && bpart)
@@ -1011,7 +963,7 @@ bool TESBoundObject_CalcBoundingBox(BoundsProvider* provider, SceneObject* root,
     }
 
     if (badditionalMarkersVisible)
-        provider->operations->SetGeometryEnabled(provider, root, true);
+        provider->operations->SetAttachedMarkersVisible(provider, root, true);
 
     return btri || bpart;
 }
@@ -1105,6 +1057,7 @@ void TESBoundObject_LoadObjectBound(uint64_t self, uint64_t apFile)
 }
 
 // @f4 0x140325270  shared/tesforms/objects/TESObject.cpp:1146
+// src: PDB 1.10.155 name TESBoundObject::LoadPreviewTransform.
 struct Record
 {
     unsigned __int64 field00, SourceFiles, field10, field18, field20, field28, field30, ObjectTemplate_ItemA_pBuffer, field40, field48;
@@ -1113,7 +1066,7 @@ struct Record
 extern void BGSPreviewTransform_Load(void* member, void* source);
 
 // src: reasoned - forwards a nonnull source to the embedded member's loader.
-void LoadMemberIfSourcePresent(Record* record, void* source)
+void TESBoundObject_LoadPreviewTransform(Record* record, void* source)
 {
     if (source)
         BGSPreviewTransform_Load(record->PreviewTransform, source);
@@ -2379,7 +2332,7 @@ struct IFormFactory {
     FormVtbl* m_pVtable;   // +0x00
 };
 
-// The object whose type byte is looked up.  src: reasoned name
+// The object whose type byte is looked up.  src: PDB 1.10.155 (name)
 struct TESBoundObject {
     uint8_t m_pad00[0x1a];
     uint8_t cFormType;   // +0x1a
@@ -2389,7 +2342,7 @@ struct TESBoundObject {
 // Looks the form up by type.  src: traced callee
 extern "C" IFormFactory* IFormFactory_GetFormFactory(uint8_t ucType);
 
-// Runs the form's handler.  src: reasoned name
+// Runs the form's handler.  src: PDB 1.10.155 (name)
 void TESBoundObject::GetPropertyBridge()
 {
     IFormFactory* pForm = IFormFactory_GetFormFactory(cFormType);
@@ -2621,7 +2574,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b64740
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObject()
 {
@@ -2629,7 +2582,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObject()
 
 // @f4 0x142b64750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObject {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObject()
 {
@@ -2638,7 +2591,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESOb
 
 // @f4 0x142b64760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObject {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObject()
 {
@@ -2647,7 +2600,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObject()
 
 // @f4 0x142b64770
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObject {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObject()
 {
@@ -2656,7 +2609,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObject()
 
 // @f4 0x142b64780
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObject {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObject()
 {
@@ -2665,7 +2618,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObject()
 
 // @f4 0x142b64790
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObject {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObject()
 {

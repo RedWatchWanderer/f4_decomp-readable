@@ -298,23 +298,7 @@ class HandleManager;
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-class Actor : public TESObjectREFR
 {
 };
 
@@ -534,9 +518,9 @@ public:
 class CombatArea : public NiRefObject
 {
 public:
-    CombatController* pCombatController;  // name inferred
-    TESForm* pOwner;                       // name inferred
-    AITimer UpdateTimer;                        // name inferred
+    CombatController* pCombatController;  // src: PDB 1.10.155 (name)
+    TESForm* pOwner;                       // src: PDB 1.10.155 (name)
+    AITimer UpdateTimer;                        // src: PDB 1.10.155 (name)
     unsigned ePriority;       // meaning unknown
     unsigned char bEnabled;  // meaning unknown
     unsigned char bActive;  // meaning unknown
@@ -580,23 +564,7 @@ class HandleManager;
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-class Actor : public TESObjectREFR
 {
 };
 
@@ -817,9 +785,9 @@ public:
 class CombatArea : public NiRefObject
 {
 public:
-    CombatController* pCombatController;  // name inferred
-    TESForm* pOwner;                       // name inferred
-    AITimer UpdateTimer;                        // name inferred
+    CombatController* pCombatController;  // src: PDB 1.10.155 (name)
+    TESForm* pOwner;                       // src: PDB 1.10.155 (name)
+    AITimer UpdateTimer;                        // src: PDB 1.10.155 (name)
     unsigned ePriority;       // meaning unknown
     unsigned char bEnabled;  // meaning unknown
     unsigned char bActive;  // meaning unknown
@@ -1594,9 +1562,9 @@ public:
 	AITimeStamp GetUnknownTimeStamp() const { return fLastAttackedTimeStamp; }  // name guessed
 
 	uint8_t pad00[0x27];
-	bool bTarget360LOS;               // 27 name guessed
+	bool bTarget360LOS;               // 27 src: PDB 1.10.155 (name)
 	uint8_t pad28[0x5c - 0x28];
-	AITimeStamp fLastAttackedTimeStamp;  // 5C name guessed
+	AITimeStamp fLastAttackedTimeStamp;  // 5C src: PDB 1.10.155 (name)
 };
 
 class CombatInventory
@@ -1673,7 +1641,7 @@ public:
 	uint8_t pad18[0xe8 - 0x18];
 	Area* HoldAreaArray_pBuffer;                         // E8
 	uint8_t padF0[0x100 - 0xf0];
-	AITimer InvalidateAreaTimer;              // 100 name guessed
+	AITimer InvalidateAreaTimer;              // 100 src: PDB 1.10.155 (name)
 	uint32_t iActiveAreaIndex;                 // 108
 };
 
@@ -1731,27 +1699,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 struct BSPointerHandle_TESObjectREFR {
   BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> handle;
 };
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      T *pOld = m_pObject;
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
-};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -1770,15 +1717,15 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<Actor *>(rEntry.spPointer.m_pObject);
+    spSmartPointerOut = static_cast<Actor *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
       spSmartPointerOut = 0;
     }
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut != 0;
 }
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 struct ActorSource {
@@ -2228,38 +2175,6 @@ float CombatAreaHoldPosition::CalculateInvalidateAreaTime() {
 
 // @f4 0x140ffe210  game/ai/combat/CombatBlackboard.inl:403
 namespace ns_CombatArea_lambda_7ac1b119_operator_call {
-// A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int I, int J>
@@ -2305,15 +2220,15 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = rEntry.spPointer.m_pObject;
+        spSmartPointerOut = rEntry.spPointer;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
         spSmartPointerOut = nullptr;
     }
-    return spSmartPointerOut.m_pObject != nullptr;
+    return spSmartPointerOut != nullptr;
 }
 
 // Points the smart pointer at the handle's object; a stale handle is cleared.
@@ -2326,16 +2241,16 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
     } else {
         spSmartPointerOut = nullptr;
     }
-    return spSmartPointerOut.m_pObject != nullptr;
+    return spSmartPointerOut != nullptr;
 }
 
 

@@ -454,7 +454,7 @@ struct CombatBehaviorAccessors
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
 
-// A combat state machine; state 6 ends it, 1..4 are running.  src: reasoned name
+// A combat state machine; state 6 ends it, 1..4 are running.  src: PDB 1.10.155 (name)
 class CombatPath {
 public:
     virtual void Unknown00();
@@ -471,7 +471,7 @@ public:
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorSearchWander {
     CombatPath* spPath;
 
@@ -587,7 +587,7 @@ struct CombatBehaviorAccessors
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
 
-// A combat state machine; state 6 ends it, 1..4 are running.  src: reasoned name
+// A combat state machine; state 6 ends it, 1..4 are running.  src: PDB 1.10.155 (name)
 class CombatPath {
 public:
     virtual void Unknown00();
@@ -604,7 +604,7 @@ public:
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorSearchCenter {
     CombatPath* spPath;
 
@@ -677,6 +677,11 @@ struct CombatBehaviorSearchInvestigateDoor {
     uint8_t unk0c[0x14];
 };
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void CombatBehaviorSearchInvestigateDoor_SaveGame(CombatBehaviorSearchInvestigateDoor* self, void* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, self->spPath);
@@ -694,8 +699,7 @@ extern "C" void CombatBehaviorSearchInvestigateDoor_SaveGame(CombatBehaviorSearc
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long v = old - 1;
         if ((v & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
 }
@@ -789,29 +793,6 @@ struct BSHandleRefObject {
   long uiRefCount;
 };
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle() : iBits(0) {}
@@ -846,12 +827,12 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut->uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut.getPtr() != 0;
 }
 
 struct ActorMovementState {
@@ -4452,7 +4433,7 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearch(void* 
 
 // @f4 0x14119e670  game/ai/combat/CombatPathUtilities.inl:19
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone {
-// A reference-counted object (count at +8).  src: reasoned name
+// A reference-counted object (count at +8).  src: PDB 1.10.155 (name)
 struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     volatile long uiRefCount;
@@ -5295,7 +5276,7 @@ void CombatBehaviorStack::CombatBehaviorStack_Deallocate_CombatBehaviorSearchCen
 
 // @f4 0x14119ed90  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearchInvestigateDoor {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -5304,7 +5285,7 @@ public:
     long m_uiRefCount;  // 08
 };
 
-// src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
+// src: PDB 1.10.155 (name). A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
@@ -5326,7 +5307,7 @@ struct ObjectStackEntry {
     NiRefObject* object;  // 00
 };
 
-// src: reasoned name (one instance of a template). Destroys the top 0x18-byte entry, which releases the object it
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the top 0x18-byte entry, which releases the object it
 // holds, then pops it.
 void CombatBehaviorStack::Deallocate()
 {
@@ -12374,12 +12355,6 @@ namespace ns_CombatBehaviorContextSearch_ctor {
 // CombatBehaviorContextSearch::CombatBehaviorContextSearch(): the static blackboard base, then no cover location,
 // the investigate location at the default point, and the interrupt timer / search timestamp cleared to -FLT_MAX.
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    float x, y, z;
-};
-
 extern const NiPoint3 NiPoint3_ZERO;   // default point
 
 class TESWorldSpace;
@@ -13424,7 +13399,7 @@ void CombatBehaviorContext_CombatBehaviorContextSearch_dtor(void* object) {
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -14716,7 +14691,7 @@ void CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyInvestigateLocation
 // @f4 0x1411a4e50
 namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearch {
 // CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearch: runs CombatPathingGoalPolicySearch_dtor on its part at +0x168, then CombatPathingRequest_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct CombatPathingGoalPolicySearch {
     uint64_t pSearch;  // 00
 
@@ -14785,7 +14760,7 @@ void Object::CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearch()
 // @f4 0x1411a4e80
 namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearchWander {
 // CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearchWander: runs CombatPathingGoalPolicySearchWander_dtor on its part at +0x168, then CombatPathingRequest_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct CombatPathingGoalPolicySearchWander {
     uint64_t pSearch;  // 00
 

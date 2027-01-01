@@ -119,7 +119,7 @@ void MovementArbiter_dtor(void* obj);
 
 struct VTable {
     void* slots[4];
-    void (*invoke)(void* self, void* arg);
+    void (*UnregisterInterface)(void* self, void* arg);
 };
 
 struct Polymorphic {
@@ -144,9 +144,9 @@ void MovementPostUpdateArbiter_teardown(Arbiter* self) {
 
     if (self->pRegisterInterface) {
         Polymorphic* observer = self->pRegisterInterface;
-        observer->vtable->invoke(observer, IMovementQueryDeltas_TypeString);
+        observer->vtable->UnregisterInterface(observer, IMovementQueryDeltas_TypeString);
         observer = self->pRegisterInterface;
-        observer->vtable->invoke(observer, IMovementDeltaStore_TypeString);
+        observer->vtable->UnregisterInterface(observer, IMovementDeltaStore_TypeString);
         self->pRegisterInterface = NULL;
     }
 
@@ -467,7 +467,7 @@ class BSPathingStreamWrite
 
 public:
 	virtual void V0();
-	virtual unsigned __int64 V1(float);
+	virtual unsigned __int64 DoWrite(float);
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
@@ -481,28 +481,28 @@ public:
 
 void MovementPostUpdateArbiter_SaveGame(const MovementPostUpdateArbiter* apThis, BSPathingStreamWrite& arStream)
 {
-	arStream.V1(apThis->State_LastOutputData_MovementRotation_x);
-	arStream.V1(apThis->State_LastOutputData_MovementRotation_y);
-	arStream.V1(apThis->State_LastOutputData_MovementRotation_z);
-	arStream.V1(apThis->State_LastOutputData_fMovementSpeed);
-	arStream.V1(apThis->State_LastOutputData_RotationSpeed_x);
-	arStream.V1(apThis->State_LastOutputData_RotationSpeed_y);
-	arStream.V1(apThis->State_LastOutputData_RotationSpeed_z);
-	arStream.V1(apThis->State_LastLocation_x);
-	arStream.V1(apThis->State_LastLocation_y);
-	arStream.V1(apThis->State_LastLocation_z);
-	arStream.V1(apThis->State_LastOrientation_x);
-	arStream.V1(apThis->State_LastOrientation_y);
-	arStream.V1(apThis->State_LastOrientation_z);
-	arStream.V1(apThis->State_fLastFrameDelta);
+	arStream.DoWrite(apThis->State_LastOutputData_MovementRotation_x);
+	arStream.DoWrite(apThis->State_LastOutputData_MovementRotation_y);
+	arStream.DoWrite(apThis->State_LastOutputData_MovementRotation_z);
+	arStream.DoWrite(apThis->State_LastOutputData_fMovementSpeed);
+	arStream.DoWrite(apThis->State_LastOutputData_RotationSpeed_x);
+	arStream.DoWrite(apThis->State_LastOutputData_RotationSpeed_y);
+	arStream.DoWrite(apThis->State_LastOutputData_RotationSpeed_z);
+	arStream.DoWrite(apThis->State_LastLocation_x);
+	arStream.DoWrite(apThis->State_LastLocation_y);
+	arStream.DoWrite(apThis->State_LastLocation_z);
+	arStream.DoWrite(apThis->State_LastOrientation_x);
+	arStream.DoWrite(apThis->State_LastOrientation_y);
+	arStream.DoWrite(apThis->State_LastOrientation_z);
+	arStream.DoWrite(apThis->State_fLastFrameDelta);
 	unsigned __int64 u9c2 = arStream.V10(apThis->bLastDeltaRequestedStored);
 	unsigned __int64 v0;
 	v0 = u9c2;
 	if (apThis->bLastDeltaRequestedStored)
 	{
-	arStream.V1(apThis->LastDeltaRequested_x);
-	arStream.V1(apThis->LastDeltaRequested_y);
-	unsigned __int64 f982 = arStream.V1(apThis->LastDeltaRequested_z);
+	arStream.DoWrite(apThis->LastDeltaRequested_x);
+	arStream.DoWrite(apThis->LastDeltaRequested_y);
+	unsigned __int64 f982 = arStream.DoWrite(apThis->LastDeltaRequested_z);
 	v0 = f982;
 	}
 }
@@ -516,11 +516,11 @@ struct NiPoint3 {
 };
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void Read(float&);
     virtual void Slot2(); virtual void Slot3(); virtual void Slot4(); virtual void Slot5();
     virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9();
-    virtual void ReadFlag(bool&);
+    virtual void DoRead(bool&);
     void ReadPoint(NiPoint3& p) { Read(p.x); Read(p.y); Read(p.z); }
 };
 struct __declspec(align(16)) MovementVector { NiPoint3 value; };
@@ -556,7 +556,7 @@ void MovementPostUpdateArbiter::LoadGame(BSPathingStreamRead& arStream) {
     arStream.Read(State.LastOrientation_x);
     arStream.ReadPoint(State.previousAngle);
     LastDeltaRequested = NiPoint3_ZERO;
-    arStream.ReadFlag(bLastDeltaRequestedStored);
+    arStream.DoRead(bLastDeltaRequestedStored);
     if (bLastDeltaRequestedStored) arStream.ReadPoint(LastDeltaRequested);
 }
 }   // namespace ns_MovementPostUpdateArbiter_LoadGame
@@ -701,8 +701,8 @@ void MovementPostUpdateArbiter::GetPredictedLocation(NiPoint3 &arRetLocation) co
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x142539c30  bspathfinding/MovementPostUpdateArbiter.cpp:263
-// src: REASONED copies three fields and sets the accompanying marker.
-void CopyThreeDwordsAndSetMarkerAt7C(uint8_t* fields, const uint32_t* arRequestedDeltaC) {
+// src: PDB 1.10.155 name MovementPostUpdateArbiter::StoreLastRequestedDelta; description (ours): copies three fields and sets the accompanying marker.
+void MovementPostUpdateArbiter_StoreLastRequestedDelta(uint8_t* fields, const uint32_t* arRequestedDeltaC) {
     *reinterpret_cast<uint32_t*>(fields + 112) = arRequestedDeltaC[0];
     *reinterpret_cast<uint32_t*>(fields + 116) = arRequestedDeltaC[1];
     *reinterpret_cast<uint32_t*>(fields + 120) = arRequestedDeltaC[2];
@@ -1325,7 +1325,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPostUpdateArbiter()
 
 // @f4 0x142c03250
 namespace ns_atexit_IMovementDeltaStore_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementDeltaStore::TypeString'
 
 extern char IMovementDeltaStore_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1334,7 +1334,7 @@ void atexit_IMovementDeltaStore_TypeString() { BSFixedString_dtor(&IMovementDelt
 }   // namespace ns_atexit_IMovementDeltaStore_TypeString
 
 // @f4 0x142c03260
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryDeltas::TypeString'
 
 extern char IMovementQueryDeltas_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1343,7 +1343,7 @@ void atexit_IMovementQueryDeltas_TypeString() { BSFixedString_dtor(&IMovementQue
 
 // @f4 0x142c03270
 namespace ns_atexit_autoRegisterMovementPostUpdateArbiter {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementPostUpdateArbiter'
 
 extern char IBSTCreator_MovementArbiter_vftable;
 extern void* autoRegisterMovementPostUpdateArbiter;
@@ -1356,7 +1356,7 @@ void atexit_autoRegisterMovementPostUpdateArbiter()
 
 // @f4 0x142c03280
 namespace ns_atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPostUpdateArbiter::QClassArbiterType::typeString'
 
 extern char typeString_MovementPostUpdateArbiter;
 void BSFixedString_dtor(void *object);

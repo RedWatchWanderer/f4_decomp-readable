@@ -1,4 +1,5 @@
 // Functions of game/misc/DeferredDeleter in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <type_traits>
@@ -59,6 +60,7 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/NiPointer_QueuedFile.h"
 #include "layout/QueuedFile.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace DeferredDeleter { class QueueStatusEvent; }
@@ -6913,7 +6915,7 @@ OwnedRef** NiPointer_BSCloneReserver_operator_assign_DeferredDeleter(OwnedRef** 
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -7307,27 +7309,8 @@ void* MuzzleFlash_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_MuzzleFlash_scalar_deleting_dtor
 
 // @f4 0x140d2b690  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_DeferredDeleter {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_DeferredDeleter(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_DeferredDeleter
+namespace DeferredDeleter { class QueueStatusEvent; }
+template unsigned int BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DeferredDeleter::QueueStatusEvent>* const&);
 
 // @f4 0x140d2b6f0  bscore/BSTObjectArena.h:176
 char* BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Reserve();
@@ -8873,24 +8856,8 @@ void BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0::BSTLocklessQu
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Add
 
 // @f4 0x140d2c580  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_DeferredDeleter {
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_DeferredDeleter(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_DeferredDeleter
+namespace DeferredDeleter { class QueueStatusEvent; }
+template unsigned int BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140d2c5c0  bscore/bstlocklessqueue.h:358
 namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESBoundObject {
@@ -9824,46 +9791,11 @@ void MuzzleFlashCleanupQueue::CleanupQueue_CleanupNow_MuzzleFlashQueuePolicy(con
 }   // namespace ns_CleanupQueue_CleanupNow_MuzzleFlashQueuePolicy
 
 // @f4 0x140d2d6a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_DeferredDeleter {
-struct BSTEventSinkDeferredDeleter_QueueStatusEvent;  // BSTEventSink<DeferredDeleter::QueueStatusEvent>
-
-// BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_DeferredDeleter
+namespace DeferredDeleter { class QueueStatusEvent; }
+template void BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d2d6d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_Clear {
-struct IGCQueue;  // IGCQueue
-
-// BSTArray<IGCQueue*, BSTArrayHeapAllocator>
-struct IGCQueuePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IGCQueuePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_Clear
+template void BSTArray<IGCQueue*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d2d700  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Clear {
@@ -11589,8 +11521,8 @@ int MeasureRingDistance128At400And500(const layout::BSTLocklessQueue_PtrMultiPro
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_GetNumElements
 
 // @f4 0x140d2ef60  bscore/bstlocklessqueue.h:211
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance64At200And300(const layout::BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash* fields) {
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::GetNumElements; description (ours): returns the forward distance between two masked ring indices.
+int BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_ptr_64_GetNumElements(const layout::BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash* fields) {
     const int to = fields->uiQueueEnd;
     const int from = fields->uiQueueStart;
     if ((to & 63) >= (from & 63)) {
@@ -11600,8 +11532,8 @@ int MeasureRingDistance64At200And300(const layout::BSTLocklessQueue_PtrMultiProd
 }
 
 // @f4 0x140d2ef80  bscore/bstlocklessqueue.h:211
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance8At80And180(const layout::BSTLocklessQueue_PtrMultiProdCons_MovieResource* fields) {
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::GetNumElements; description (ours): returns the forward distance between two masked ring indices.
+int BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_GetNumElements(const layout::BSTLocklessQueue_PtrMultiProdCons_MovieResource* fields) {
     const int to = fields->uiQueueEnd;
     const int from = fields->uiQueueStart;
     if ((to & 7) >= (from & 7)) {
@@ -11765,8 +11697,8 @@ int MeasureRingDistance64At300And400(const int* fields) {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_MuzzleFlash
 
 // @f4 0x140d2f120  bscore/bstlocklessqueue.h:373
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance8At100And200(const int* fields) {
+// src: PDB 1.10.155 name BSTLocklessQueue::ObjQueueBase::GetNumQueuedElements; description (ours): returns the forward distance between two masked ring indices.
+int BSTLocklessQueue_ObjQueueBase_PtrMultiProdCons_MovieResource_MovieResource_GetNumQueuedElements(const int* fields) {
     const int to = fields[128];
     const int from = fields[64];
     if ((to & 7) >= (from & 7)) {
@@ -11815,8 +11747,8 @@ int MeasureRingDistance128At600And700(const int* fields) {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSAnimationGraphManager
 
 // @f4 0x140d2f1b0  bscore/bstlocklessqueue.h:373
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance128At600And700(const int* fields) {
+// src: PDB 1.10.155 name BSTLocklessQueue::ObjQueueBase::GetNumQueuedElements; description (ours): returns the forward distance between two masked ring indices.
+int BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements(const int* fields) {
     const int to = fields[448];
     const int from = fields[384];
     if ((to & 127) >= (from & 127)) {
@@ -11852,8 +11784,8 @@ int MeasureRingDistance4096AtC000AndC100(const int* fields) {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSTempEffect_4096
 
 // @f4 0x140d2f220  bscore/bstlocklessqueue.h:373
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance32At180And280(const int* fields) {
+// src: PDB 1.10.155 name BSTLocklessQueue::ObjQueueBase::GetNumQueuedElements; description (ours): returns the forward distance between two masked ring indices.
+int BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_2(const int* fields) {
     const int to = fields[160];
     const int from = fields[96];
     if ((to & 31) >= (from & 31)) {
@@ -12398,8 +12330,8 @@ bool HasRingEntries4096WithPendingAt144B8(const int* fields) {
 }   // namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_HasItems
 
 // @f4 0x140d2f680  bssystem/IDeferredDeleter.h:326
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries128WithPendingAtE38(const int* fields) {
+// src: PDB 1.10.155 name QueueWithOverflow::HasItems; description (ours): reports whether either the ring or deferred storage has pending entries.
+bool QueueWithOverflow_TESBoundObject_ptr_HasItems(const int* fields) {
     const int to = fields[448];
     const int from = fields[384];
     const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
@@ -12441,8 +12373,8 @@ bool HasRingEntries8WithPendingAt5B8(const int* fields) {
 }   // namespace ns_QueueWithOverflow_MovieResource_4_HasItems
 
 // @f4 0x140d2f740  bssystem/IDeferredDeleter.h:326
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries128WithPendingAtD38(const int* fields) {
+// src: PDB 1.10.155 name QueueWithOverflow::HasItems; description (ours): reports whether either the ring or deferred storage has pending entries.
+bool QueueWithOverflow_BSPointerHandle_TESObjectREFR_HasItems(const int* fields) {
     const int to = fields[384];
     const int from = fields[320];
     const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
@@ -12514,8 +12446,8 @@ bool HasRingEntries128WithPendingAtE38(const int* fields) {
 }   // namespace ns_QueueWithOverflow_NiPointer_BSCloneReserver_64_HasItems
 
 // @f4 0x140d2f880  bssystem/IDeferredDeleter.h:326
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries32WithPendingAt6B8(const int* fields) {
+// src: PDB 1.10.155 name QueueWithOverflow::HasItems; description (ours): reports whether either the ring or deferred storage has pending entries.
+bool QueueWithOverflow_NiPointer_BSTempEffect_HasItems(const int* fields) {
     const int to = fields[160];
     const int from = fields[96];
     const int count = (to & 31) >= (from & 31) ? ((to & 31) - (from & 31)) : ((to & 31) - (from & 31) + 32);

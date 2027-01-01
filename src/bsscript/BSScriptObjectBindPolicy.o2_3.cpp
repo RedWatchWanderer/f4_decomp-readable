@@ -1280,7 +1280,7 @@ void bnet_Allocator_ctor_caller_helper()
 }
 
 // @f4 0x142c07170
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -1288,7 +1288,7 @@ void BSFixedString_dtor(void *object);
 void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptObjectBindPolicy() { BSFixedString_dtor(&sBaseObjectNameC_BSScriptObjectBindPolicy); }
 
 // @f4 0x142c07180
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -1296,7 +1296,7 @@ void BSFixedString_dtor(void *object);
 void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptObjectBindPolicy() { BSFixedString_dtor(&sEmptyStateNameC_BSScriptObjectBindPolicy); }
 
 // @f4 0x142c07190
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -1304,7 +1304,7 @@ void BSFixedString_dtor(void *object);
 void atexit_BSScript_Constants_sSelfVarNameC_BSScriptObjectBindPolicy() { BSFixedString_dtor(&sSelfVarNameC_BSScriptObjectBindPolicy); }
 
 // @f4 0x142c071a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -1312,7 +1312,7 @@ void BSFixedString_dtor(void *object);
 void atexit_BSScript_Constants_sStateVarNameC_BSScriptObjectBindPolicy() { BSFixedString_dtor(&sStateVarNameC_BSScriptObjectBindPolicy); }
 
 // @f4 0x142c071b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);

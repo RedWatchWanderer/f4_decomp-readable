@@ -276,7 +276,7 @@ void* hkResource_getContents_hkMemoryMeshBody(Target* self)
 
 // @f4 0x141a95ac0  Havok/common/visualize/shape/hkDisplayAABB.h:17
 namespace ns_hkDisplayAABB_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -306,7 +306,7 @@ void hkDisplayAABB_operator_new(unsigned long long nbytes)
 
 // @f4 0x141a95af0  Havok/common/visualize/shape/hkDisplayBox.h:17
 namespace ns_hkDisplayBox_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -336,7 +336,7 @@ void hkDisplayBox_operator_new(unsigned long long nbytes)
 
 // @f4 0x141a95b20  Havok/common/visualize/shape/hkDisplayCone.h:17
 namespace ns_hkDisplayCone_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -366,7 +366,7 @@ void hkDisplayCone_operator_new(unsigned long long nbytes)
 
 // @f4 0x141a95b50  Havok/common/visualize/shape/hkDisplayCylinder.h:17
 namespace ns_hkDisplayCylinder_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -396,7 +396,7 @@ void hkDisplayCylinder_operator_new(unsigned long long nbytes)
 
 // @f4 0x141a95b80  Havok/common/visualize/shape/hkDisplayMesh.h:21
 namespace ns_hkDisplayMesh_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -426,7 +426,7 @@ void hkDisplayMesh_operator_new(unsigned long long nbytes)
 
 // @f4 0x141a95bb0  Havok/common/visualize/shape/hkDisplayPlane.h:17
 namespace ns_hkDisplayPlane_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -456,7 +456,7 @@ void hkDisplayPlane_operator_new(unsigned long long nbytes)
 
 // @f4 0x141a95be0  Havok/common/visualize/shape/hkDisplaySemiCircle.h:16
 namespace ns_hkDisplaySemiCircle_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -486,7 +486,7 @@ void hkDisplaySemiCircle_operator_new(unsigned long long nbytes)
 
 // @f4 0x141a95c10  Havok/common/visualize/shape/hkDisplayTaperedCapsule.h:17
 namespace ns_hkDisplayTaperedCapsule_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -526,7 +526,7 @@ void hkDisplaySerializeIStream_operator_delete(GameObject* object, uint64_t inde
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141a95c90

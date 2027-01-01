@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/HUDFlashObjects in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <math.h>
@@ -31,6 +32,7 @@
 #include "types/ManualCountdownTimer.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "BSTEventSource.inl"
 
 // @f4 0x140b346f0  game/interface/menus/HUDFlashObjects.cpp:39
 namespace ns_FlashHitIndicator_ProcessHUDMessage {
@@ -80,7 +82,7 @@ void FlashHitIndicator::ShowHitIndicator()
 
 // @f4 0x140b34760  game/interface/menus/HUDFlashObjects.cpp:60
 namespace ns_FlashHitIndicator_onAnimationComplete {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: FlashHitIndicator::onAnimationComplete
 void HUDComponentBase_DisableWidgetDisplay();
 
 void FlashHitIndicator_onAnimationComplete(void)
@@ -2256,201 +2258,12 @@ int BSTValueEventSink_ConditionBoyEvent_ProcessEvent()
 }
 
 // @f4 0x140b37720  bscore/bstevent.h:131
-namespace ns_BSTEventSource_ConditionBoyEvent_RegisterSink {
-extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = (tailCount < removeCount) ? tailCount : removeCount;
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
-    void RegisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingRegistersA.Push(pSink);
-        }
-    } else {
-        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pSinksA.Push(pSink);
-        }
-    }
-
-    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
-    if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingUnregistersA.RemoveFast(unregIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_ConditionBoyEvent_RegisterSink
+class ConditionBoyEvent;
+template void BSTEventSource<ConditionBoyEvent>::RegisterSink(BSTEventSink<ConditionBoyEvent>*);
 
 // @f4 0x140b378e0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_ConditionBoyEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_RemoveFast(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_RemoveFast(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_ConditionBoyEvent_UnregisterSink
+class ConditionBoyEvent;
+template void BSTEventSource<ConditionBoyEvent>::UnregisterSink(BSTEventSink<ConditionBoyEvent>*);
 
 // @f4 0x142a841a0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFlashObjects {
@@ -2600,7 +2413,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 
 // @f4 0x142bcc4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects()
 {
@@ -2609,7 +2422,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObj
 
 // @f4 0x142bcc500
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects()
 {

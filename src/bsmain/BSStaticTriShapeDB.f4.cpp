@@ -3846,7 +3846,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 namespace ns_BSResource_Streamer_Request_BSStaticTriShapeDB {
 
 struct RingQueue;
-void* RingQueuePop(RingQueue* apQueue);
+void* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_32768_Next(RingQueue* apQueue);
 
 namespace BSStaticTriShapeDB {
 struct CpuBuffer;
@@ -3938,7 +3938,7 @@ bool BSResource::Streamer<BSResource::TargetHandle, 16384>::Request(
     BSResource::TargetEntry* apEntry, uint32_t aPriority, const BSResource::TargetArgs& arArgs)
 {
     typedef BSResource::StreamerTraits<BSResource::TargetHandle, 16384>::StreamRequest ReqT;
-    ReqT* pReq = static_cast<ReqT*>(RingQueuePop(reinterpret_cast<RingQueue*>(&Queue_Free)));
+    ReqT* pReq = static_cast<ReqT*>(BSTLocklessQueue_PtrMultiProdCons_StreamRequest_32768_Next(reinterpret_cast<RingQueue*>(&Queue_Free)));
     if (!pReq) {
         return false;
     }

@@ -53,13 +53,14 @@ extern "C" void TESClimate_dtor(TESClimate* self)
 }   // namespace ns_TESClimate_dtor
 
 // @f4 0x140398980  shared/tesforms/world/TESClimate.cpp:94
+// src: PDB 1.10.155 name TESClimate::InitializeData.
 struct ClimateMoonFlags {
   uint8_t moons : 2;
   uint8_t phaseLength : 4;
   uint8_t extraFlags : 2;
 };
 // src: RTTI for TESClimate, reasoned reset of packed timing and moon settings.
-void ResetClimateTiming(void *climate) {
+void TESClimate_InitializeData(void *climate) {
   uint8_t *data = static_cast<uint8_t *>(climate);
   *reinterpret_cast<uint32_t *>(data + 0x80) = 0;
   *reinterpret_cast<uint16_t *>(data + 0x84) = 0;
@@ -935,7 +936,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b68820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate()
 {
@@ -944,7 +945,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate(
 
 // @f4 0x142b68830
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate()
 {

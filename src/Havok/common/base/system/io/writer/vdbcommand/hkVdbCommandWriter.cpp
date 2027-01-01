@@ -154,16 +154,16 @@ extern hkMemoryAllocator hkContainerDebugAllocator_s_alloc;
 
 void hkArray_char_hkContainerDebugAllocator_dtor(ByteBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         hkMemoryAllocator* allocator = &hkContainerDebugAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_char_hkContainerDebugAllocator_dtor
 
@@ -179,7 +179,7 @@ void hkVdbCommandWriter_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141a9e320
@@ -229,15 +229,15 @@ extern hkMemoryAllocator hkContainerDebugAllocator_s_alloc;
 
 void hkArray_char_hkContainerDebugAllocator_clearAndDeallocate(ByteBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         hkMemoryAllocator* allocator = &hkContainerDebugAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_char_hkContainerDebugAllocator_clearAndDeallocate

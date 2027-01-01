@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptFragmentEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <functional>
@@ -20,16 +21,10 @@
 #include "types/TESTopicInfoEvent.h"
 #include "types/TESPerkEntryRunEvent.h"
 #include "enums/TESSceneEvent_SceneEventType.h"
+#include "BSFixedString.h"
 
 // @f4 0x141307f50  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:262
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESPerkEntryRunEvent {
-class BSFixedString {
-  const char *pData;
-
-public:
-  BSFixedString();
-  ~BSFixedString();
-};
 struct TESPerkEntryRunEvent {
   void *pTargetRef, *pPerkOwner;
   unsigned uiPerkFormID;
@@ -249,14 +244,6 @@ FragmentEventHandler::ProcessEvent(const TESPerkEntryRunEvent &aEvt,
 
 // @f4 0x1413081b0  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:308
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESQuestStageEvent {
-class BSFixedString {
-  const char *pData;
-
-public:
-  BSFixedString();
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &);
-};
 struct TESQuestStageEvent {
   void *pCallback;
   unsigned uiQuestFormID;
@@ -457,13 +444,6 @@ FragmentEventHandler::ProcessEvent(const TESQuestStageEvent &aEvt,
 
 // @f4 0x1413083a0  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:336
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneActionEvent {
-class BSFixedString {
-  const char *pData;
-
-public:
-  BSFixedString();
-  ~BSFixedString();
-};
 struct TESSceneActionEvent {
   unsigned uiSceneFormID, uiActionID, uiQuestFormID, uiRefAliasID;
   unsigned short usQuestStageID;
@@ -690,14 +670,6 @@ FragmentEventHandler::ProcessEvent(const TESSceneActionEvent &aEvt,
 
 // @f4 0x141308610  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:402
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneEvent {
-class BSFixedString {
-  const char *pData;
-
-public:
-  BSFixedString();
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &);
-};
 struct TESSceneEvent {
   unsigned uiSceneFormID;
   unsigned eType;
@@ -981,13 +953,6 @@ public:
 typedef std::function<bool(BSScrapArray<BSScript::Variable> &)>
     ArgumentFunction;
 
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString();
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &);
-};
 struct TESForm {
   char state[26];
   unsigned char cFormType;

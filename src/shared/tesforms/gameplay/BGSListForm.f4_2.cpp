@@ -123,9 +123,9 @@ class TESForm {
 public:
   struct Dispatch {
     void *beforeMark[13];
-    void (*MarkAsModified)(TESForm *, unsigned);
+    void (*AddChange)(TESForm *, unsigned);
     void *beforeReference[37];
-    class TESObjectREFR *(*AsReference)(TESForm *);
+    class TESObjectREFR *(*IsReference)(TESForm *);
   };
   Dispatch *vtable;
   TESFileArray* SourceFiles;
@@ -178,12 +178,12 @@ void BGSListForm::AddScriptAddedForm(TESForm *apAddedForm) {
   TESForm *form = apAddedForm;
   if (!form)
     return;
-  if (!form->vtable->AsReference(form) && !TESForm_IsCreated(form)) {
+  if (!form->vtable->IsReference(form) && !TESForm_IsCreated(form)) {
     if (ArrayOfForms.Find(form) != ~0u)
       return;
     BSTArray_TESForm_BSTArrayHeapAllocator_Add_ExtraDataList(&ArrayOfForms, apAddedForm);
     ++iScriptAddedFormCount;
-    vtable->MarkAsModified(this, 0x80000000);
+    vtable->AddChange(this, 0x80000000);
     return;
   } else {
     if (pScriptAddedTempFormA) {
@@ -196,7 +196,7 @@ void BGSListForm::AddScriptAddedForm(TESForm *apAddedForm) {
     pScriptAddedTempFormA->Add(form->iFormID);
   }
   ++iScriptAddedFormCount;
-  vtable->MarkAsModified(this, 0x80000000);
+  vtable->AddChange(this, 0x80000000);
 }
 }   // namespace ns_BGSListForm_AddScriptAddedForm
 

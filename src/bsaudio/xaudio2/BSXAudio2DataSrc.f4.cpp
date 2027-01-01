@@ -890,7 +890,7 @@ class AsyncStream {
         void* streamMethods[7];
         int (*startRead)(AsyncStream*, PacketAlignedBuffer*, unsigned __int64, unsigned __int64);
         void* writeMethods[3];
-        int (*wait)(AsyncStream*, unsigned __int64&, bool);
+        int (*DoWait)(AsyncStream*, unsigned __int64&, bool);
     }* methods;
     unsigned uiTotalSize, uiFlags, uiMinPacketSize;
 };
@@ -1059,7 +1059,7 @@ struct BSExternalAudioIO_LipVoiceHeader {
 // src: PC_PDB_2019 0x141af6570
 bool BSXAudio2DataSrc::DoTestAsyncOpenReady() {
     unsigned __int64 uiread;
-    if (spAsyncStream && !spAsyncStream->methods->wait(spAsyncStream, uiread, false)) {
+    if (spAsyncStream && !spAsyncStream->methods->DoWait(spAsyncStream, uiread, false)) {
         switch (eAsyncState) {
         case ReadHead: {
             if (AsyncBuffer.uiDataRequestSize < spAsyncStream->uiTotalSize) {

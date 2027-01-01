@@ -6,7 +6,7 @@
 
 // @f4 0x1419b4400  Havok/behavior/behavior/classes/reflections/hkbVariableValueSetReflection.cpp:72
 namespace ns_finishLoadedObjecthkbVariableValueSet {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbVariableValueSet_vftable;
 
@@ -20,7 +20,7 @@ void finishLoadedObjecthkbVariableValueSet(void* p)
 }   // namespace ns_finishLoadedObjecthkbVariableValueSet
 
 // @f4 0x1419b4420  Havok/behavior/behavior/classes/reflections/hkbVariableValueSetReflection.cpp:78
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct Object;
 

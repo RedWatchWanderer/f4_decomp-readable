@@ -9223,8 +9223,8 @@ uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_5_1_2(uintptr_t rcx, ui
 }
 
 // @f4 0x142694810
-// src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
-uintptr_t LastSlotAddressStride448(const uintptr_t* fields) {
+// src: PDB 1.10.155 name bnet::_impl::FixedVector::back; description (ours): returns the last slot address using external storage or the buffer embedded in the object.
+uintptr_t bnet_impl_FixedVector_Message_StdAllocator_Message_back(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x448;
     const uintptr_t base = fields[0];
     if (base != fields[1]) {

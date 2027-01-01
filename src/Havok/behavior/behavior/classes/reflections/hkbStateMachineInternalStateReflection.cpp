@@ -5,7 +5,7 @@
 
 // @f4 0x141de7600  Havok/behavior/behavior/classes/reflections/hkbStateMachineInternalStateReflection.cpp:81
 namespace ns_finishLoadedObjecthkbStateMachineInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbStateMachineInternalState_vftable;
 
@@ -20,7 +20,7 @@ void finishLoadedObjecthkbStateMachineInternalState(void* p)
 
 // @f4 0x141de7620  Havok/behavior/behavior/classes/reflections/hkbStateMachineInternalStateReflection.cpp:87
 namespace ns_cleanupLoadedObjecthkbStateMachineInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbStateMachineInternalState;
 

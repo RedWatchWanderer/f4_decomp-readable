@@ -410,12 +410,6 @@ extern "C" void* TESBipedModelForm_GetWorldModel(void* apObj, void* apRef)
 
 // @f4 0x14014dad0  shared/formcomponents/TESBipedModelForm.cpp:294
 namespace ns_TESBipedModelForm_GetWorldTESModel_TESForm {
-struct BSFixedString
-{
-    const void* pData;
-
-    uint32_t BSFixedString_QLength() const;
-};
 
 // One 0x40-byte model entry: the model path at +0x08.
 class BGSMaterialSwap;
@@ -461,7 +455,7 @@ BGSModelMaterialSwap* TESBipedModelForm_GetWorldTESModel_TESForm(TESForm* apObj,
         return &pbipedModel->worldModel[0];
     TESNPC* pownerNPC = apRef->TESObjectREFR_GetOwnerAsNPC();
     int esex = pownerNPC ? pownerNPC->TESActorBase_GetSex() : SEX_MALE;
-    if (pbipedModel->worldModel[esex].cModel.BSFixedString_QLength() == 0 && esex == SEX_FEMALE)
+    if (pbipedModel->worldModel[esex].cModel.QLength() == 0 && esex == SEX_FEMALE)
         esex = SEX_MALE;
     return &pbipedModel->worldModel[esex];
 }
@@ -513,6 +507,7 @@ const char* TESBipedModelForm::TESBipedModelForm_GetIcon_SEX( int32_t aeSex ) co
 }   // namespace ns_TESBipedModelForm_GetIcon_SEX
 
 // @f4 0x14014dc30  shared/formcomponents/TESBipedModelForm.cpp:360
+// src: PDB 1.10.155 name TESBipedModelForm::GetMessageIcon.
 extern uint32_t BSFixedString_QLength(const void *string);
 extern const char *BSFixedString_QString(const void *string);
 inline const void *PreferredTextSlot(const void *object, int32_t index) {
@@ -521,7 +516,7 @@ inline const void *PreferredTextSlot(const void *object, int32_t index) {
 }
 // src: reasoned — selects the preferred text slot with a fallback for an empty
 // alternate.
-const char *GetPreferredSlotText(const void *object, int32_t aeSex) {
+const char *TESBipedModelForm_GetMessageIcon(const void *object, int32_t aeSex) {
   if (!BSFixedString_QLength(PreferredTextSlot(object, aeSex)) && aeSex == SEX_FEMALE)
     aeSex = SEX_MALE;
   return BSFixedString_QString(PreferredTextSlot(object, aeSex));

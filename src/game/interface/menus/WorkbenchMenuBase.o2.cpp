@@ -146,7 +146,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd1c30
 namespace ns_atexit_InterfaceStrings_QRobotModMenu_RobotModMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QRobotModMenu::RobotModMenuStr'
 
 extern char InterfaceStrings_QRobotModMenu_RobotModMenuStr;
 void BSFixedString_dtor(void *object);
@@ -155,7 +155,7 @@ void atexit_InterfaceStrings_QRobotModMenu_RobotModMenuStr() { BSFixedString_dto
 }   // namespace ns_atexit_InterfaceStrings_QRobotModMenu_RobotModMenuStr
 
 // @f4 0x142bd1d40
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strWorkbenchItem3D'
 
 extern char strWorkbenchItem3D;
 void BSFixedString_dtor(void *object);

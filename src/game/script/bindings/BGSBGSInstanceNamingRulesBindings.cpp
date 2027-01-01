@@ -452,7 +452,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x93u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x93u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -461,7 +461,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x93u, handle);
             }
         }
@@ -488,7 +488,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x93u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x93u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -497,7 +497,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x93u, handle);
             }
         }
@@ -795,7 +795,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRu
 
 // @f4 0x142bf6d50
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings;
 void BSFixedString_dtor(void *object);
@@ -805,7 +805,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBinding
 
 // @f4 0x142bf6d60
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings;
 void BSFixedString_dtor(void *object);
@@ -814,7 +814,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBinding
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings
 
 // @f4 0x142bf6d70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSInstanceNamingRulesBindings;
 void BSFixedString_dtor(void *object);
@@ -823,7 +823,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings()
 
 // @f4 0x142bf6d80
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSInstanceNamingRulesBindings;
 void BSFixedString_dtor(void *object);
@@ -833,7 +833,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings(
 
 // @f4 0x142bf6d90
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings;
 void BSFixedString_dtor(void *object);

@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathingSearchRayCast in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -17,6 +18,7 @@
 #include "types/BSPathingRequest.h"
 #include "types/BSPathingSearchRayCast.h"
 #include "layout/BSPrecisionTimer.h"
+#include "BSTArray.inl"
 #include "types/BSPathingCell.h"
 
 // @f4 0x142555620  bspathfinding/BSPathingSearchRayCast.cpp:53
@@ -396,6 +398,71 @@ struct Obj {
     void* unk28;
 };
 
+struct NiNode {
+    virtual void Unk00();
+    virtual void DeleteThis();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void DetachChild(void*);
+};
+
 extern "C" void BSPathingSearchRayCast_CreateDebugGeometryRoot()
 {
     void* rcx = BSPathingSearchRayCast_spRootDrawNode;
@@ -403,7 +470,7 @@ extern "C" void BSPathingSearchRayCast_CreateDebugGeometryRoot()
         void* r8 = reinterpret_cast<Obj*>(rcx)->unk28;
         if (r8 != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(r8);
-            reinterpret_cast<void(*)(void*, void*)>(vtbl[0x3d])(r8, rcx);
+            reinterpret_cast<NiNode*>(r8)->DetachChild(rcx);
             rcx = BSPathingSearchRayCast_spRootDrawNode;
         }
         if (rcx != nullptr) {
@@ -411,7 +478,7 @@ extern "C" void BSPathingSearchRayCast_CreateDebugGeometryRoot()
             RefCounted* rc = reinterpret_cast<RefCounted*>(rcx);
             if (_InterlockedDecrement(&rc->refCount) == 0) {
                 void** vtbl = *reinterpret_cast<void***>(rc);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+                reinterpret_cast<NiNode*>(rc)->DeleteThis();
             }
         }
     }
@@ -436,7 +503,7 @@ extern "C" void BSPathingSearchRayCast_CreateDebugGeometryRoot()
             RefCounted* rc = reinterpret_cast<RefCounted*>(old);
             if (_InterlockedDecrement(&rc->refCount) == 0) {
                 void** vtbl = *reinterpret_cast<void***>(rc);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+                reinterpret_cast<NiNode*>(rc)->DeleteThis();
             }
         }
     }
@@ -1213,19 +1280,11 @@ void SmallElementArray::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_De
 
 // @f4 0x142557910  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems {
-struct BSNavmeshEdgeLocation;  // BSNavmeshEdgeLocation
-
-// BSTArray<BSNavmeshEdgeLocation, BSTArrayHeapAllocator>
-struct BSNavmeshEdgeLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshEdgeLocation {
+    uint64_t f[5];   // size 0x28
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSNavmeshEdgeLocationArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(BSNavmeshEdgeLocation) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems::BSNavmeshEdgeLocation, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142557990  bscore/BSTArray.h:844
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate {

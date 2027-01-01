@@ -12,8 +12,8 @@ uint32_t BSResource_Archive2_ReaderStream_CreatePlatformContext()
 }
 
 // @f4 0x141b8ce80  bsresource/win32/BSResourceArchive_Win32.cpp:43
-// src: REASONED clears the output field and returns the constant result.
-uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, uint64_t* arRead) {
+// src: PDB 1.10.155 name BSResource::Archive2::ReaderStream::PlatformRead; description (ours): clears the output field and returns the constant result.
+uint32_t BSResource_Archive2_ReaderStream_PlatformRead(const void*, const void*, const void*, uint64_t* arRead) {
     arRead[0] = 0;
     return BSResource::EC_UNSUPPORTED;
 }

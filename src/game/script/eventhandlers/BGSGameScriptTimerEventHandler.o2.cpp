@@ -26,7 +26,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }
 
 // @f4 0x142bfbaf0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptTimerEventHandler;
 void BSFixedString_dtor(void *object);
@@ -34,7 +34,7 @@ void BSFixedString_dtor(void *object);
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTimerEventHandler() { BSFixedString_dtor(&sBaseObjectNameC_BGSGameScriptTimerEventHandler); }
 
 // @f4 0x142bfbb00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptTimerEventHandler;
 void BSFixedString_dtor(void *object);
@@ -42,7 +42,7 @@ void BSFixedString_dtor(void *object);
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTimerEventHandler() { BSFixedString_dtor(&sEmptyStateNameC_BGSGameScriptTimerEventHandler); }
 
 // @f4 0x142bfbb10
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnTimerEventC'
 
 extern char sOnTimerEventC;
 void BSFixedString_dtor(void *object);
@@ -50,7 +50,7 @@ void BSFixedString_dtor(void *object);
 void atexit_sOnTimerEventC() { BSFixedString_dtor(&sOnTimerEventC); }
 
 // @f4 0x142bfbb20
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnTimerGameTimeEventC'
 
 extern char sOnTimerGameTimeEventC;
 void BSFixedString_dtor(void *object);
@@ -58,7 +58,7 @@ void BSFixedString_dtor(void *object);
 void atexit_sOnTimerGameTimeEventC() { BSFixedString_dtor(&sOnTimerGameTimeEventC); }
 
 // @f4 0x142bfbb30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptTimerEventHandler;
 void BSFixedString_dtor(void *object);
@@ -66,7 +66,7 @@ void BSFixedString_dtor(void *object);
 void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptTimerEventHandler() { BSFixedString_dtor(&sSelfVarNameC_BGSGameScriptTimerEventHandler); }
 
 // @f4 0x142bfbb40
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptTimerEventHandler;
 void BSFixedString_dtor(void *object);
@@ -74,7 +74,7 @@ void BSFixedString_dtor(void *object);
 void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptTimerEventHandler() { BSFixedString_dtor(&sStateVarNameC_BGSGameScriptTimerEventHandler); }
 
 // @f4 0x142bfbb50
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptTimerEventHandler;
 void BSFixedString_dtor(void *object);

@@ -1,4 +1,5 @@
 // Functions of bshavok/bhkWorld in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -72,6 +73,7 @@
 #include "layout/BSAutoLock_BSReadWriteLock.h"
 #include "layout/bhkWorld.h"
 #include "layout/hkRefPtr_hknpBSWorld.h"
+#include "BSTArray.inl"
 
 namespace bhkWorldNS { struct ObjectRecData; }
 template <class L, class R> struct ArrayEqualFunctor;
@@ -1766,7 +1768,7 @@ struct bhkWorld {
     void FinishClothStep() const;
 };
 
-// src: reasoned; hclWorld_firePostSimulateCallback on the target with 0.016 (one 60 Hz frame), when there is one. Name unknown.
+// src: reasoned; hclWorld_firePostSimulateCallback on the target with 0.016 (one 60 Hz frame), when there is one.
 void bhkWorld::FinishClothStep() const
 {
     void* target = spClothWorld;
@@ -2789,7 +2791,7 @@ struct NiNode {
 };
 
 // One node of the tree.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiAVObject {
     virtual void V0();
     virtual void V1();
@@ -3070,7 +3072,7 @@ struct bhkNPCollisionObject;
 struct PhysicsDispatch
 {
     void* inheritedMethods[48];
-    void (*setFlags)(bhkNPCollisionObject* object, uint32_t flags);
+    void (*SetCollisionFilterInfo)(bhkNPCollisionObject* object, uint32_t flags);
 };
 
 struct bhkNPCollisionObject
@@ -3098,7 +3100,7 @@ void bhkWorld_DoEnableCollision(bhkNPCollisionObject* object, const ObjectRecDat
             flags |= inactiveFlag;
         else
             flags &= ~inactiveFlag;
-        object->dispatch->setFlags(object, flags);
+        object->dispatch->SetCollisionFilterInfo(object, flags);
     }
 }
 }   // namespace ns_bhkWorld_DoEnableCollision
@@ -4022,7 +4024,7 @@ struct bhkPickData {
     void* GetAllCollectorRayHitSize() const;
 };
 
-// src: reasoned; slot 5 of the target unless disabled (then null). Name unknown.
+// src: reasoned; slot 5 of the target unless disabled (then null).
 void* bhkPickData::GetAllCollectorRayHitSize() const
 {
     if (eCollectorType == bhkPickData_COLLECTOR_TYPE::ALL_HIT) {
@@ -4109,7 +4111,7 @@ struct bhkPickData {
     void SortAllCollectorHits() const;
 };
 
-// src: reasoned; hknpAllHitsCollector_sortHits on the target unless disabled. Name unknown.
+// src: reasoned; hknpAllHitsCollector_sortHits on the target unless disabled.
 void bhkPickData::SortAllCollectorHits() const
 {
     if (eCollectorType == bhkPickData_COLLECTOR_TYPE::ALL_HIT) {
@@ -4135,7 +4137,7 @@ struct bhkPickData {
     void AddAllCollectorRayHit() const;
 };
 
-// src: reasoned; slot 3 of the target unless disabled or missing. Name unknown.
+// src: reasoned; slot 3 of the target unless disabled or missing.
 void bhkPickData::AddAllCollectorRayHit() const
 {
     if (eCollectorType == bhkPickData_COLLECTOR_TYPE::ALL_HIT) {
@@ -4428,7 +4430,7 @@ bool bhkPickData::IsMotionDynamic(hknpRayCastQueryResult const& arResult) const
 
 // @f4 0x141d73190  bshavok/bhkWorld.cpp:183
 namespace ns_onBodyBufferFullSignal {
-// The record the query runs against.  src: reasoned name
+// The record the query runs against.  src: PDB 1.10.155 (name)
 struct hknpBodyManager
 {
     char pad0[0x58];
@@ -4438,7 +4440,7 @@ struct hknpBodyManager
 // Runs the query for the record.  src: reasoned name
 void hknpBodyManager_relocateBodyBuffer(hknpBodyManager* aRecord, int* aOut, unsigned int aFlags, int aLimit);
 
-// Starts the query for the record with the raised limit.  src: reasoned name
+// Starts the query for the record with the raised limit.  src: PDB 1.10.155 (name)
 void onBodyBufferFullSignal(void* aUnused, hknpBodyManager* apBodyManager)
 {
     int out;
@@ -4511,7 +4513,7 @@ void onBreakableConstraintForceExceeded(hknpWorld** arInput, const ConstraintEnt
 
 // @f4 0x141d73240  bshavok/bhkWorld.cpp:469
 namespace ns_ProcessTaskScheduleFn {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched).
 void bhkTaskSchedule_Process();
 
 void ProcessTaskScheduleFn(void)
@@ -6499,9 +6501,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    NiAVObject* (*getOwner)(NiAVObject* self);
+    NiAVObject* (*IsNode)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(NiAVObject* self);
+    void* (*IsbhkNPCollisionObject)(NiAVObject* self);
 };
 
 struct NiAVObject {
@@ -6523,13 +6525,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16(NiAVObject* apAVObject
     int result = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = bhkWorld_lambda_298d2b16_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -7092,7 +7094,7 @@ extern unsigned hkMemoryRouter_s_memoryRouter;              // hkMemoryRouter::s
 struct AllocatorVtable
 {
     void* reserved;
-    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
+    void* (__fastcall* blockAlloc)(void* allocator, unsigned __int64 size);
 };
 
 struct Allocator
@@ -7118,7 +7120,7 @@ void* hkSignal2_subscribe_hkHandle_hknpBSWorld(hkSignal2* signal, void* object, 
     (void)name;
     void** router = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = (Allocator*)router[11];
-    void* memory = allocator->vtable->allocate(allocator, 32);
+    void* memory = allocator->vtable->blockAlloc(allocator, 32);
     SignalSlot* slot = (SignalSlot*)memory;
     if (slot != nullptr)
     {
@@ -9567,7 +9569,7 @@ struct hknpScaledConvexShape;
 struct RefThingVtable
 {
     void* m_pUnused[3];
-    void (*m_pDeleteThis)(hknpScaledConvexShape* aSelf);
+    void (*deleteThisReferencedObject)(hknpScaledConvexShape* aSelf);
 };
 
 // The reference-counted thing the owner holds.  src: reasoned name
@@ -9607,7 +9609,7 @@ void DeferredPhysicsWorld_hknpBSScaleConvexShapeCommand_dtor(hknpBSScaleConvexSh
     {
         long value = DecRef16(&thing->m_memSizeAndRefCount);
         if ((value & 0xFFFF) == 0)
-            thing->m_pVtable->m_pDeleteThis(thing);
+            thing->m_pVtable->deleteThisReferencedObject(thing);
     }
     self->spScaledConvexShape = NULL;
 }
@@ -11679,27 +11681,7 @@ uint64_t * hknpBackfaceCollisionModifier_scalar_deleting_dtor(uint64_t *argument
 }   // namespace ns_hknpBackfaceCollisionModifier_scalar_deleting_dtor
 
 // @f4 0x141d7a280  bscore/BSTArray.inl:602
-namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Add {
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& amValue)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>::Add(bhkIWorldStepListener*&&);
 
 // @f4 0x141d7a360  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_hknpSetBodyMassCommand {
@@ -11993,22 +11975,7 @@ void BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0::BSTLockle
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Add
 
 // @f4 0x141d7a650  bscore/BSTArray.inl:731
-namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_AddUninitialized {
-struct BhkIWorldStepListener;  // bhkIWorldStepListener
-
-// BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>
-struct BhkIWorldStepListenerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BhkIWorldStepListenerPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BhkIWorldStepListener*));
-}
-}   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141d7a690  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_hknpBSScaleConvexShapeCommand {
@@ -12120,67 +12087,15 @@ void* BSTScatterTableHeapAllocator_Allocate_hknpBSWorld(ArrayAllocator*, uint32_
 }
 
 // @f4 0x141d7a970  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_Clear {
-struct BhkCharProxyController;  // bhkCharProxyController
-
-// BSTArray<bhkCharProxyController*, BSTArrayHeapAllocator>
-struct BhkCharProxyControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BhkCharProxyControllerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_Clear
+class bhkCharProxyController;
+template void BSTArray<bhkCharProxyController*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141d7a9a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_Clear {
-struct BhkCharRigidBodyController;  // bhkCharRigidBodyController
-
-// BSTArray<bhkCharRigidBodyController*, BSTArrayHeapAllocator>
-struct BhkCharRigidBodyControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BhkCharRigidBodyControllerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_Clear
+class bhkCharRigidBodyController;
+template void BSTArray<bhkCharRigidBodyController*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141d7a9d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Clear {
-struct BhkIWorldStepListener;  // bhkIWorldStepListener
-
-// BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>
-struct BhkIWorldStepListenerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BhkIWorldStepListenerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Clear
+template void BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141d7aa00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_hknpBSScaleConvexShapeCommand {
@@ -12993,7 +12908,7 @@ public:
 
 struct bhkNPCollisionObject {
     virtual void unknownVirtual();
-    virtual void decRef();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -13024,7 +12939,7 @@ void BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, 
                         {
                             uint32_t newRefCount = _InterlockedDecrement(&object->refCount);
                             if (newRefCount == 0)
-                                object->decRef();
+                                object->DeleteThis();
                         }
                         ++items;
                     } while (--n != 0);
@@ -13041,14 +12956,15 @@ void BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, 
 }   // namespace ns_BSTArray_DestructItems_bhkWorld
 
 // @f4 0x141d7b690  bscore/BSTArray.inl:1452
+// src: PDB 1.10.155 name BSTArray::DestructItems.
 
 // An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
 struct hkRefPtrArray {
     hkReferencedObject** pBuffer;
 };
 
-// src: reasoned name (drops the references of count pointers from start and clears them)
-void ClearReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
+// description (ours): (drops the references of count pointers from start and clears them)
+void BSTArray_hkRefPtr_hclBSClothParameterizedWindAction_BSTArrayHeapAllocator_DestructItems(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
     hkReferencedObject** pointers = array->pBuffer + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; i++) {
@@ -13512,20 +13428,7 @@ void HknpBackfaceCollisionModifierSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_hknpBackfaceCollisionModifier
 
 // @f4 0x141d7bc80  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_MoveItems {
-struct BhkIWorldStepListener;  // bhkIWorldStepListener
-
-// BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>
-struct BhkIWorldStepListenerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BhkIWorldStepListenerPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BhkIWorldStepListener*));
-}
-}   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141d7bcb0  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Next {
@@ -13850,25 +13753,7 @@ void BSTScatterTableBase_Rehash_hknpBSWorld(Table_BSTScatterTableBase_Rehash_hkn
 }   // namespace ns_BSTScatterTableBase_Rehash_hknpBSWorld
 
 // @f4 0x141d7c320  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove {
-void BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 8);
-        array->elements.size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove
+template void BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x141d7c380  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_hknpBSWorld {
@@ -14095,7 +13980,7 @@ void BSTArrayBase_dtor(void* base);
 void operator_delete_array(void* ptr);
 }
 
-extern "C" void BSTArray_DestructItems_hkRefPtr(void* arr, uint32_t startIndex, uint32_t count);
+extern "C" void BSTArray_hkRefPtr_hclBSClothParameterizedWindAction_BSTArrayHeapAllocator_DestructItems(void* arr, uint32_t startIndex, uint32_t count);
 
 class HeapAlloc : public BSTArrayHeapAllocator {
 public:
@@ -14185,7 +14070,7 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
             ConstructDefaultItemsInline(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
-        BSTArray_DestructItems_hkRefPtr(this, aiNewSize, size - aiNewSize);
+        BSTArray_hkRefPtr_hclBSClothParameterizedWindAction_BSTArrayHeapAllocator_DestructItems(this, aiNewSize, size - aiNewSize);
     } else {
         ConstructDefaultItemsInline(size, aiNewSize - size);
     }
@@ -14280,7 +14165,7 @@ struct bhkMultithreadedSystem {
     void WaitJobsComplete() const;
 };
 
-// src: Windows import (WaitForSingleObjectEx); waits forever on the handle, not alertable. Name unknown.
+// src: Windows import (WaitForSingleObjectEx); waits forever on the handle, not alertable.
 void bhkMultithreadedSystem::WaitJobsComplete() const
 {
     WaitForSingleObjectEx(JobsComplete, 0xffffffff, 0);
@@ -14290,62 +14175,14 @@ void bhkMultithreadedSystem::WaitJobsComplete() const
 // @f4 0x141d7ca90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate {
 struct ObjectInteraction { unsigned int values[12]; };
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hknpCharacterProxy_ObjectInteraction
-{
-    ObjectInteraction* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-
-// src: New Vegas Havok array release reference.
-void hkArrayBase_hknpCharacterProxy_ObjectInteraction::hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(ObjectInteraction));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate::ObjectInteraction>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141d7cae0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclFullClothJob_clearAndDeallocate {
 struct hclFullClothJob { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hclFullClothJob
-{
-    hclFullClothJob* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclFullClothJob_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hclFullClothJob::hkArrayBase_hclFullClothJob_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(hclFullClothJob));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclFullClothJob_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclFullClothJob_clearAndDeallocate::hclFullClothJob>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141d7cb40  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal1_hknpBodyQualityId_fire {
@@ -14699,46 +14536,19 @@ void hkTaskGraph::clear()
 
 // @f4 0x141d7d310  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ObjectInteraction {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hknpCharacterProxy_ObjectInteraction {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct ObjectInteraction {
+    uint64_t f[6];   // size 0x30
 };
-
-void hkArray_clearAndDeallocate_ObjectInteraction(hkArray_hknpCharacterProxy_ObjectInteraction* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 48);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_ObjectInteraction
+template void hkArray<ns_hkArray_clearAndDeallocate_ObjectInteraction::ObjectInteraction, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141d7d370  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_clearAndDeallocate {
-struct hkArray_hclFullClothJob {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hclFullClothJob {
+    uint64_t f[8];   // size 0x40
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclFullClothJob_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hclFullClothJob* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 64);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_clearAndDeallocate::hclFullClothJob, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141d7d7f0  bshavok/bhkMemory.h:315
 namespace ns_bhkBlockStreamAllocator_2048_getBytesUsed {
@@ -14765,16 +14575,11 @@ int bhkBlockStreamAllocator_2048_getBytesUsed(const bhkBlockStreamAllocator_2048
 
 // @f4 0x141d7d850  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hclFullClothJob_getCapacity {
-struct hkArrayBase_hclFullClothJob {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
+struct hclFullClothJob {
+    uint64_t f[8];   // size 0x40
 };
-
-uint32_t hkArrayBase_hclFullClothJob_getCapacity(hkArrayBase_hclFullClothJob* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
 }   // namespace ns_hkArrayBase_hclFullClothJob_getCapacity
+template int hkArrayBase<ns_hkArrayBase_hclFullClothJob_getCapacity::hclFullClothJob>::getCapacity() const;
 
 // @f4 0x141d7d860  Havok/cloth/cloth/cloth/hclClothData.inl:87
 namespace ns_hclClothData_getClothState {

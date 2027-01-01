@@ -8,7 +8,7 @@
 
 // @f4 0x141de1c00  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorInternalStateReflection.cpp:69
 namespace ns_finishLoadedObjecthkbDockingGeneratorInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbDockingGeneratorInternalState_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbDockingGeneratorInternalState(void* p)
 
 // @f4 0x141de1c20  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorInternalStateReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkbDockingGeneratorInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbDockingGeneratorInternalState;
 
@@ -106,7 +106,7 @@ void hkbDockingGeneratorInternalState_operator_delete(GameObject* p, uint64_t nb
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbDockingGeneratorInternalState_operator_delete
 

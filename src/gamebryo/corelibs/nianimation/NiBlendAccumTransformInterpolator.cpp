@@ -316,7 +316,7 @@ bool NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_Interp
 }   // namespace ns_NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c29680  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:646
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendAccumTransformInterpolator::Create
 void NiBlendAccumTransformInterpolator_CreateObject();
 
 void CreateNS_NiBlendAccumTransformInterpolator_Create(void)

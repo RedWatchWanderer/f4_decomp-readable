@@ -19,6 +19,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "Actor.h"
 
 // @f4 0x140c57f40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CommandEffect_lambda_3917b636_operator_call {
@@ -104,14 +105,6 @@ public:
     BSPointerHandle() {}
     H handle;
 };
-
-class Actor
-{
-public:
-    char pad0[0x28];
-    uint32_t m_uiRefCount;
-};
-
 
 template <class T, class M> class BSPointerHandleManagerInterface
 {
@@ -670,7 +663,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd4b40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandEffect()
 {
@@ -679,7 +672,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandEffe
 
 // @f4 0x142bd4b50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandEffect()
 {
@@ -687,7 +680,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandEffec
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandEffect
 
 // @f4 0x142bd4b60
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandEffect()
 {

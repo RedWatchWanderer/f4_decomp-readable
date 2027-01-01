@@ -69,46 +69,6 @@ template <class TMapKey, class TMapValue> struct BSTDefaultScatterTable;
 template <class TMapKey, class TMapValue, template <class, class> class TMapPolicy> class BSTHashMap;
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the assignment from a pointer, the dereference, getPtr, the comparison with a pointer and the conversion, Acquire and Release); the bodies as the game's own copies of the reference instance (0x14001ee60, 0x14000a2c0, 0x14000a3b0, 0x14000a860, 0x14000b0e0) have them
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!=(TObject* pObject) const { return m_pObject != pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low ten bits
 // of the count are the references, the bits from eleven up the object's handle entry; a private stand-in because the
@@ -635,7 +595,7 @@ public:
         {
             arSmartPointer = (T*)0;
         }
-        return arSmartPointer.getPtr() != 0;
+        return arSmartPointer != 0;
     }
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer);
 };
@@ -717,7 +677,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BGSProcedureFleeE
             AvoidRefsA.Remove(uiIndex, 1);
             break;
         }
-        float fDistSq = spref->GetDistanceSqFromReference(spfromref.getPtr(), false, false, true);
+        float fDistSq = spref->GetDistanceSqFromReference(spfromref, false, false, true);
         if (fClosestDistSq > fDistSq)
         {
             ahReturn = href;

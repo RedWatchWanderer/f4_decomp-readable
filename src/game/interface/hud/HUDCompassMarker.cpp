@@ -66,7 +66,7 @@ bool HUDCompassMarker_lambda_4b841932_operator_call(void* context, ManagedObject
 
 void BSGFxShaderFXTarget_SetToHUDColor(HUDCompassMarkerBase* object, uint8_t value);  // takes the object and the byte
 
-// src: reasoned name (one instance of a forwarding template). Calls 0x1420f1d40 with the object and its byte at +0xb0.
+// src: PDB 1.10.155 (name) (one instance of a forwarding template). Calls 0x1420f1d40 with the object and its byte at +0xb0.
 void HUDCompassMarkerBase::SetCompassMarkerColor()
 {
     BSGFxShaderFXTarget_SetToHUDColor(this, bShowHUDWarningColor);
@@ -862,7 +862,7 @@ bool HUDCompassMarker_IsDirectionMarker(const HUDCompassMarker*)
 // @f4 0x140a225b0  game/interface/hud/HUDMarkerData.h:112
 namespace ns_HUDMarkerData_IsTargetTypeValid {
 // HUDMarkerData_IsTargetTypeValid: whether the 32-bit value at +0x24 is not zero.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct HUDMarkerData {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1324,7 +1324,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc8320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker()
 {
@@ -1333,7 +1333,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassM
 
 // @f4 0x142bc8330
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMarker {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMarker()
 {
@@ -1342,7 +1342,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMa
 
 // @f4 0x142bc8340
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker()
 {

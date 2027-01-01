@@ -231,7 +231,7 @@ NiBlendFloatInterpolator* NiBlendFloatInterpolator_ctor(NiBlendFloatInterpolator
 }
 
 // @f4 0x141c254b0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:43
-// NiBlendFloatInterpolator_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
+// NiBlendFloatInterpolator_InterpolatorIsCorrectType: calls IsFloatValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
 public:
@@ -297,7 +297,7 @@ bool Object::NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner* a_object)
 }
 
 // @f4 0x141c256d0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:155
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendFloatInterpolator::Create
 void NiBlendFloatInterpolator_CreateObject();
 
 void CreateNS_NiBlendFloatInterpolator_Create(void)

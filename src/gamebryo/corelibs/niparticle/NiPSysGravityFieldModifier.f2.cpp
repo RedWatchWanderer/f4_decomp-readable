@@ -245,26 +245,6 @@ extern const __m128 DirectX_g_XMOne;
 extern const __m128 DirectX_g_XMMask3;
 extern const __m128 DirectX_g_XMMaskW;
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3 &operator=(const NiPoint3 &rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-    void operator*=(float scale) {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-    }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    float lengthSquared() const { return x * x + y * y + z * z; }
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3(const NiPoint3 &v) : x(v.x), y(v.y), z(v.z) {}
-};
-
 struct __declspec(align(16)) PackedVector {
     float cells[4];
     PackedVector(__m128 v) { _mm_store_ps(cells, v); }
@@ -446,7 +426,7 @@ void ApplyUniformParticleGravity(const NiPSysGravityFieldModifier &modifier, flo
                        rotation.row[2].cells[1] * axis.z,
                    rotation.row[0].cells[2] * axis.x + rotation.row[1].cells[2] * axis.y +
                        rotation.row[2].cells[2] * axis.z);
-    const float length = sqrtf(force.lengthSquared());
+    const float length = sqrtf(force.SqrLength());
     if (length > 1e-6f) {
         force *= 1.0f / length;
     } else {

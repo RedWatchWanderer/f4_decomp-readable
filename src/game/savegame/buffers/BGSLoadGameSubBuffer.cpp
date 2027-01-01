@@ -152,9 +152,9 @@ struct TESForm;
 struct FormVTable
 {
     void* unk00[51];
-    TESObjectREFR* (*unk198)(TESForm* form);
+    TESObjectREFR* (*IsReference)(TESForm* form);
     void* unk1a0[6];
-    const char* (*unk1d0)(TESForm* form);
+    const char* (*GetFormEditorID)(TESForm* form);
 };
 
 struct TESForm
@@ -210,7 +210,7 @@ void BGSLoadGameSubBuffer::LoadHavokData(TESForm* apForm)
 
     BGSLoadGameSubBuffer_CreateLoadFormData(this, &lfb, apForm);
 
-    TESObjectREFR* pref = apForm->vptr->unk198(apForm);
+    TESObjectREFR* pref = apForm->vptr->IsReference(apForm);
     if (pref)
     {
         if (FlagsEnabled(pref->pLoadedData))
@@ -221,7 +221,7 @@ void BGSLoadGameSubBuffer::LoadHavokData(TESForm* apForm)
     else
     {
         uint32_t formId = apForm->iFormID;
-        const char* name = apForm->vptr->unk1d0(apForm);
+        const char* name = apForm->vptr->GetFormEditorID(apForm);
         SaveGameWarning_char("Form '%s' %08X with queued havok data is not a reference", name, formId);
     }
 
@@ -240,7 +240,7 @@ public:
     void* pForm;
 };
 
-struct Target { };
+struct TESObjectREFR { };
 
 struct TESForm
 {
@@ -295,7 +295,7 @@ struct TESForm
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void v50();
-    virtual Target* IsReference();
+    virtual TESObjectREFR* IsReference();
     virtual void w52();
     virtual void w53();
     virtual void w54();
@@ -325,7 +325,7 @@ extern BGSSaveLoadManager* pSaveLoadManager;
 
 void BGSLoadGameSubBuffer::BGSLoadGameSubBuffer_SaveAnimation(TESForm* apForm)
 {
-    Target* pref = apForm->IsReference();
+    TESObjectREFR* pref = apForm->IsReference();
     if (pref)
     {
         char saveFormBuffer[0x30];
@@ -468,7 +468,7 @@ extern "C" void BGSLoadGameSubBuffer_LoadGame(BGSLoadGameSubBuffer* out, BGSLoad
 namespace ns_BGSLoadGameSubBuffer_CopyBuffer {
 extern __declspec(thread) uint32_t etMemContextS;
 
-int GetPackedUIntSize(unsigned int value);
+int GetVariableSizedValueSize(unsigned int value);
 
 struct BGSLoadGameSubBuffer {
     uint8_t* Buffer;
@@ -496,7 +496,7 @@ void BGSLoadGameSubBuffer_CopyBuffer(BGSLoadGameSubBuffer* buffer, BGSSaveFormBu
     ContextSave context(0x58);
     uint32_t isubBufferSize = apSaveGameBuffer->iBufferPosition;
     if (isubBufferSize) {
-        uint32_t packed = GetPackedUIntSize(isubBufferSize);
+        uint32_t packed = GetVariableSizedValueSize(isubBufferSize);
         BGSSaveLoadBuffer_AllocateBuffer(buffer, isubBufferSize + 1 + packed);
         uint8_t* p = buffer->Buffer;
         *p = apSaveGameBuffer->Header_cVersion;
@@ -2141,7 +2141,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bd8ac0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer()
 {
@@ -2149,7 +2149,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGame
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer
 
 // @f4 0x142bd8ad0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadGameSubBuffer()
 {
@@ -2157,7 +2157,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadGameS
 
 // @f4 0x142bd8ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLoadGameSubBuffer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLoadGameSubBuffer()
 {
@@ -2166,7 +2166,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLoadGameSubBuf
 
 // @f4 0x142bd8af0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLoadGameSubBuffer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLoadGameSubBuffer()
 {

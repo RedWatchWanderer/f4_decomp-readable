@@ -201,7 +201,7 @@ struct ScriptValueHost;
 
 struct ScriptValueHostVtable {
     unsigned char unused[0x38];
-    void* (*GetValue)(ScriptValueHost* self, uint32_t kind, void* arg);   // 0x38
+    void* (*GetHandleForObject)(ScriptValueHost* self, uint32_t kind, void* arg);   // 0x38
 };
 
 struct ScriptValueHost {
@@ -214,9 +214,9 @@ struct VirtualMachine;
 
 struct VirtualMachineVtable {
     unsigned char unused0[0x198];
-    ScriptValueHost* (*GetValueHost)(VirtualMachine* self);               // 0x198
+    ScriptValueHost* (*GetObjectHandlePolicy)(VirtualMachine* self);               // 0x198
     unsigned char unused1[0x1e0 - 0x1a0];
-    void (*ReportError)(VirtualMachine* self, void* error, uint32_t arg, uint32_t mode);  // 0x1e0
+    void (*PostCachedErrorToLogger)(VirtualMachine* self, void* error, uint32_t arg, uint32_t mode);  // 0x1e0
 };
 
 struct VirtualMachine {
@@ -248,8 +248,8 @@ void GameScript_mem_ActiveMagicEffect_StopObjectProfiling(VirtualMachine* apVM, 
     void* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 
     if (pprofiler) {
-        ScriptValueHost* host = apVM->vtable->GetValueHost(apVM);
-        GameScript_Profiler_UnregisterObjectForProfile(pprofiler, host->vtable->GetValue(host, 0xa3, apSelf));
+        ScriptValueHost* host = apVM->vtable->GetObjectHandlePolicy(apVM);
+        GameScript_Profiler_UnregisterObjectForProfile(pprofiler, host->vtable->GetHandleForObject(host, 0xa3, apSelf));
     } else {
         CachedErrorMessage error;
         BSScript_ICachedErrorMessage_ctor(&error);
@@ -257,7 +257,7 @@ void GameScript_mem_ActiveMagicEffect_StopObjectProfiling(VirtualMachine* apVM, 
         error.message = "Script profiling is disabled - profiling request ignored";
         BSFixedString_ctor(&error.text);
 
-        apVM->vtable->ReportError(apVM, &error, auiStackID, 1);
+        apVM->vtable->PostCachedErrorToLogger(apVM, &error, auiStackID, 1);
 
         BSFixedString_dtor(&error.text);
         BSScript_ICachedErrorMessage_dtor(&error);
@@ -286,9 +286,9 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
     void (*precedingMethods[27])();
-    void (*bindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
+    void (*BindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
     void (*nextMethod)();
-    void (*setCallableFromTasklets)(PapyrusVM*, const char*, const char*, bool);
+    void (*SetCallableFromTasklets)(PapyrusVM*, const char*, const char*, bool);
 };
 struct PapyrusVM {
     const VMDispatch* methods;
@@ -397,26 +397,26 @@ void GameScript_BindActiveEffectToScript(PapyrusVM** apVM)
     typedef BSScript::NativeFunction0<ActiveEffect, void> Command;
     const char* object = "ActiveMagicEffect";
     MemoryContext registration(NativeRegistration);
-    (*apVM)->methods->bindNativeMethod(*apVM, new Command("Dispel", object, GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagicEffect_Dispel, BSScript_NativeFunction0_ActiveEffect_void_vftable));
+    (*apVM)->methods->BindNativeMethod(*apVM, new Command("Dispel", object, GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagicEffect_Dispel, BSScript_NativeFunction0_ActiveEffect_void_vftable));
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction0_ActiveEffect_EffectSetting_ctor(storage, "GetBaseObject", object, GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_GetBaseObject_ActiveMagicEffect_GetBaseObject, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction0_ActiveEffect_Actor_ctor(storage, "GetCasterActor", object, GameScript_mem_ActiveMagicEffect_GetCasterActor, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction0_ActiveEffect_Actor_ctor(storage, "GetTargetActor", object, GameScript_mem_ActiveMagicEffect_GetTargetActor, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
-    (*apVM)->methods->bindNativeMethod(*apVM, new Command("StartObjectProfiling", object, GameScript_mem_ActiveMagicEffect_StartObjectProfiling, BSScript_NativeFunction0_ActiveEffect_void_vftable));
-    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "StartObjectProfiling", true);
-    (*apVM)->methods->bindNativeMethod(*apVM, new Command("StopObjectProfiling", object, GameScript_mem_ActiveMagicEffect_StopObjectProfiling, BSScript_NativeFunction0_ActiveEffect_void_vftable));
-    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "StopObjectProfiling", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, new Command("StartObjectProfiling", object, GameScript_mem_ActiveMagicEffect_StartObjectProfiling, BSScript_NativeFunction0_ActiveEffect_void_vftable));
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "StartObjectProfiling", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, new Command("StopObjectProfiling", object, GameScript_mem_ActiveMagicEffect_StopObjectProfiling, BSScript_NativeFunction0_ActiveEffect_void_vftable));
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "StopObjectProfiling", true);
     registration.restore();
 }
 }   // namespace ns_GameScript_BindActiveEffectToScript
@@ -433,7 +433,7 @@ void GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagi
 // @f4 0x141384de0  game/script/bindings/BGSActiveEffectBindings.cpp:104
 namespace ns_GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_GetBaseObject_ActiveMagicEffect_GetBaseObject {
 class ActiveEffect;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActiveEffectToScript::mem_ActiveMagicEffect_GetBaseObject::ActiveMagicEffect_GetBaseObject
 
 void ActiveEffect_QEffectSetting(void*, void*, void*);
 
@@ -935,7 +935,7 @@ struct SinkVTable {
     void* slot_20;
     void* slot_28;
     void* (*current)(IObjectHandlePolicy* self);
-    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
+    void* (*GetHandleForObject)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
 struct IObjectHandlePolicy {
     SinkVTable* vtable;
@@ -955,7 +955,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
+    bool (*GetTypeIDForScriptObject)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -996,7 +996,7 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(IVirtualMachine* self);
+    void* (*GetObjectBindPolicy)(IVirtualMachine* self);
 };
 struct IVirtualMachine {
     SourceVTable* vtable;
@@ -1013,10 +1013,10 @@ void BSScript_Internal_BindCObject_Actor_BGSActiveEffectBindings(BSTSmartPointer
         held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
-        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+    if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
         }
     }
     if (held) {
@@ -1199,7 +1199,7 @@ struct LocalVariable
 ActiveEffect* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(const LocalVariable& arVariable, IVirtualMachine& arVM);
 
 // Wraps a native object pointer in a script variable bound through the virtual machine.
-LocalVariable BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings(Actor* apValue, BSScript::Internal::VirtualMachine* apVM);
+LocalVariable BSScript_Internal_CreateVarFromValue_Actor(Actor* apValue, BSScript::Internal::VirtualMachine* apVM);
 
 namespace BSScript
 {
@@ -1235,7 +1235,7 @@ namespace BSScript
 		bool bSuccess = false;
 		if (self) {
 			bSuccess = true;
-			LocalVariable kResult(BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self), apVM));
+			LocalVariable kResult(BSScript_Internal_CreateVarFromValue_Actor(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self), apVM));
 			arRetValue = std::move(kResult);
 		}
 		return bSuccess;
@@ -1306,11 +1306,11 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(const Variable
 
 // @f4 0x141385da0  bsscript/bsscripttypetraitsobject.inl:349
 namespace ns_BSScript_TypeTraits_Actor_CreateVarFromValue_BGSActiveEffectBindings {
-void BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings(void* apThis);
+void BSScript_Internal_CreateVarFromValue_Actor(void* apThis);
 
 void* BSScript_TypeTraits_Actor_CreateVarFromValue_BGSActiveEffectBindings(void* apThis)
 {
-	BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings(apThis);
+	BSScript_Internal_CreateVarFromValue_Actor(apThis);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_Actor_CreateVarFromValue_BGSActiveEffectBindings
@@ -1344,7 +1344,7 @@ void* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xa3u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0xa3u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -1353,7 +1353,7 @@ void* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0xa3u, handle);
             }
         }
@@ -1989,7 +1989,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bf8310
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings()
 {
@@ -1998,7 +1998,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEf
 
 // @f4 0x142bf8320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEffectBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEffectBindings()
 {
@@ -2007,7 +2007,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEff
 
 // @f4 0x142bf8330
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSActiveEffectBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSActiveEffectBindings()
 {
@@ -2016,7 +2016,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSActiveEffectBindi
 
 // @f4 0x142bf8340
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSActiveEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSActiveEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -2026,7 +2026,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSActiveEffectBindings() { BSFi
 
 // @f4 0x142bf8350
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSActiveEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSActiveEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -2035,7 +2035,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSActiveEffectBindings() { BSFi
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSActiveEffectBindings
 
 // @f4 0x142bf8360
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSActiveEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -2044,7 +2044,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSActiveEffectBindings() { BSFixed
 
 // @f4 0x142bf8370
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSActiveEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSActiveEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -2054,7 +2054,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSActiveEffectBindings() { BSFixe
 
 // @f4 0x142bf8380
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActiveEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSActiveEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -2064,7 +2064,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActiveEffectBindi
 
 // @f4 0x142bf8390
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSActiveEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSActiveEffectBindings;
 void BSFixedString_dtor(void *object);

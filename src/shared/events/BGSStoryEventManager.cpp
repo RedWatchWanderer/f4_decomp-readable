@@ -1,4 +1,7 @@
 // Functions of shared/events/BGSStoryEventManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -26,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
+#include "BSTArray.inl"
 
 // @f4 0x1407ecf10  shared/events/BGSStoryEventManager.cpp:34
 namespace ns_BGSRegisteredStoryEvent_ctor_char {
@@ -39,7 +43,7 @@ struct BSStringT_char_1
     unsigned int m_u8;    // 0x08
 };
 
-// The object being constructed.  src: reasoned name
+// The object being constructed.  src: PDB 1.10.155 (name)
 struct BGSRegisteredStoryEvent
 {
     unsigned int uiUniqueID;    // 0x00
@@ -335,7 +339,7 @@ struct BGSStoryEventManager {
     BGSRegisteredStoryEvent* GetEventData(uint32_t index);
 };
 
-// BGSStoryEventManager_GetEventData: returns the address of the record at an index.  src: reasoned name (placeholder kept)
+// BGSStoryEventManager::GetEventData: returns the address of the record at an index.  src: PDB 1.10.155 (name)
 BGSRegisteredStoryEvent* BGSStoryEventManager::GetEventData(uint32_t auiIndex)
 {
     return &RegisteredEventArray_pBuffer[auiIndex];
@@ -734,7 +738,7 @@ void BGSLoadGameBuffer_LoadDataEndian(void* stream, const char* tag, uint32_t a,
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream);
 void BGSStoryEvent_LoadGame(BGSStoryEvent* entry, void* stream);
 
-// BGSStoryEventManager_LoadGame: reads the event count and then each event entry from the stream.
+// BGSStoryEventManager::LoadGame: reads the event count and then each event entry from the stream.
 void BGSStoryEventManager::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, BGSStoryEvent_uiNextID, 4, 4);
@@ -985,31 +989,14 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager(l
 
 // @f4 0x1407edc80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct BGSRegisteredStoryEvent {
+    uint64_t f[5];   // size 0x28
+};
 }   // namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_ctor::BGSRegisteredStoryEvent, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1407edca0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ctor
+template BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1407edcd0
 namespace ns_BGSRegisteredStoryEvent_ctor_BGSStoryEventManager {
@@ -1072,29 +1059,7 @@ void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_dtor(void* apArg1)
 }
 
 // @f4 0x1407edd60  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_dtor {
-struct BGSStoryEvent;  // BGSStoryEvent
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>
-struct BGSStoryEventArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSStoryEventArray::BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_dtor
+template BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1407eddb0
 namespace ns_BGSRegisteredStoryEvent_dtor {
@@ -1209,25 +1174,7 @@ void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear(BSTArray_BGSRe
 }   // namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1407ee0d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Clear {
-struct BGSStoryEvent;  // BGSStoryEvent
-
-// BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>
-struct BGSStoryEventArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSStoryEventArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407ee100  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -1414,7 +1361,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc1f20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager()
 {
@@ -1422,7 +1369,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEve
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager
 
 // @f4 0x142bc1f30
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager()
 {

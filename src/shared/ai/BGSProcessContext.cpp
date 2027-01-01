@@ -271,6 +271,7 @@ void BGSVisitProceduresInitActorLocation::SetInitialLocation(IAIWorldLocation co
 }   // namespace ns_BGSVisitProceduresInitActorLocation_SetInitialLocation
 
 // @f4 0x140716f70  shared/ai/BGSProcessContext.cpp:99
+// src: PDB 1.10.155 name BGSVisitProceduresInitActorLocation::SetInitialTarget.
 struct Record
 {
     unsigned __int64 field00, pInitialLocation;
@@ -281,7 +282,7 @@ struct Record
 };
 
 // src: reasoned - stores a nonnull object pointer and marks the record as assigned.
-void AssignNonnullObject(Record* record, void* apTarg)
+void BGSVisitProceduresInitActorLocation_SetInitialTarget(Record* record, void* apTarg)
 {
     if (apTarg)
     {
@@ -484,6 +485,7 @@ BGSProcessParams::BGSProcessParams(
 }
 
 // @f4 0x1407170e0  shared/ai/BGSProcessContext.cpp:180
+// src: PDB 1.10.155 name BGSProcessContext::SetNodeSucceeded.
 struct OwnerState
 {
     char reserved[0x30];
@@ -499,8 +501,8 @@ struct StateFlags
     bool bSuccessCompletesPackage;
 };
 
-// src: reasoned name (sets both flags; marks the owner dirty when notification is on)
-void StateFlags_SetBoth(StateFlags* state)
+// description (ours): (sets both flags; marks the owner dirty when notification is on)
+void BGSProcessContext_SetNodeSucceeded(StateFlags* state)
 {
     state->bNodeDone = true;
     state->bNodeSucceeded = true;
@@ -917,7 +919,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bbc780
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcessContext {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcessContext()
 {
@@ -926,7 +928,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcessC
 
 // @f4 0x142bbc790
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcessContext {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcessContext()
 {
@@ -935,7 +937,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcessCo
 
 // @f4 0x142bbc7a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcessContext {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcessContext()
 {

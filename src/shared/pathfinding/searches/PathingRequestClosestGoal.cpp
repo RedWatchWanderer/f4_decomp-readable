@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/searches/PathingRequestClosestGoal in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -15,6 +16,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "types/BSPathingSolution.h"
 #include "enums/BSCRC32.h"
+#include "BSTArray.inl"
 
 // @f4 0x14078ef20  shared/pathfinding/searches/PathingRequestClosestGoal.cpp:41
 namespace ns_PathingRequestClosestGoal_ctor {
@@ -1058,22 +1060,7 @@ void* PathingRequestClosestGoal_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_PathingRequestClosestGoal_scalar_deleting_dtor
 
 // @f4 0x1407904e0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_AddUninitialized {
-struct BSPathingLocation;  // BSPathingLocation
-
-// BSTArray<BSPathingLocation, BSTArrayHeapAllocator>
-struct BSPathingLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathingLocationArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 48  /* sizeof(BSPathingLocation) */);
-}
-}   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140790520  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal {
@@ -1343,25 +1330,7 @@ void BSTArray_BSPathingSolution_BSScrapArrayAllocator_DestructItems(BSTArray_BSP
 }   // namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x1407908f0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 176);
-}
-}   // namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BSPathingSolution, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140790a00  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_Read_BSPathingLocation {
@@ -1405,23 +1374,7 @@ bool BSPathingStream_Trait_Read_BSPathingLocation(BSPathingStreamRead* pSource, 
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingLocation
 
 // @f4 0x140790ad0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 48);
-}
-}   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140790b10  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize {
@@ -1614,7 +1567,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathingRequestClosestGoal()
 
 // @f4 0x142bbe350
 namespace ns_atexit_autoRegisterPathBuilderClosestGoal {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderClosestGoal'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderClosestGoal;
@@ -1626,7 +1579,7 @@ void atexit_autoRegisterPathBuilderClosestGoal()
 }   // namespace ns_atexit_autoRegisterPathBuilderClosestGoal
 
 // @f4 0x142bbe360
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestClosestGoal'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestClosestGoal;

@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSBGSMessageBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -30,17 +31,6 @@ namespace ns_GameScript_latentMem_Message_Show {
 
 namespace BSStringPool { class Entry; }
 
-// Private stand-in (the shared header's class is incomplete): layout and
-// members from the recorded class layout.
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* text);
-    const char* QString() const;
-    unsigned int QLength() const;
-    BSStringPool::Entry* pData;
-};
 
 template <class T, int N, class P>
 class BSStringT {
@@ -461,7 +451,7 @@ void* BSScript_TypeTraits_IngredientItem_ExtractFromVariable(const BSScript::Var
 void* BSScript_TypeTraits_TESGlobal_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
 void* BSScript_TypeTraits_TESNPC_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
 void* BSScript_TypeTraits_TESObjectMISC_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
-void* BSScript_TypeTraits_TESWeather_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
+void* BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
 
 }
 
@@ -640,7 +630,7 @@ template <> struct TypeTraits<BGSSoundDescriptorForm*> { static __forceinline BG
 template <> struct TypeTraits<IngredientItem*> { static __forceinline IngredientItem* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<IngredientItem*>(BSScript_TypeTraits_IngredientItem_ExtractFromVariable(arVar, arVM)); } };
 template <> struct TypeTraits<TESGlobal*> { static __forceinline TESGlobal* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<TESGlobal*>(BSScript_TypeTraits_TESGlobal_ExtractFromVariable(arVar, arVM)); } };
 template <> struct TypeTraits<TESObjectMISC*> { static __forceinline TESObjectMISC* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<TESObjectMISC*>(BSScript_TypeTraits_TESObjectMISC_ExtractFromVariable(arVar, arVM)); } };
-template <> struct TypeTraits<TESWeather*> { static __forceinline TESWeather* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<TESWeather*>(BSScript_TypeTraits_TESWeather_ExtractFromVariable(arVar, arVM)); } };
+template <> struct TypeTraits<TESWeather*> { static __forceinline TESWeather* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<TESWeather*>(BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(arVar, arVM)); } };
 
 struct StaticFunctionTag {};
 

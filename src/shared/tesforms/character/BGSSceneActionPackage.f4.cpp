@@ -236,7 +236,7 @@ public:
 template <class T> NiPointer<T>::NiPointer(const ObjectHandle &h) : m_pObject(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 class BGSScene {
 public:
   char header[0xa8];
@@ -350,36 +350,6 @@ public:
 // src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
 // slot number)
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();                     // 00
-    virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void InitializeData(); virtual void ClearData();
-    virtual void Load(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void CheckSaveGame();
-    virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame();
-    virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
-    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void GetDangerous();
-    virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap();
-    virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete();
-    virtual void SetAltered(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
-    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void IsMagicItem();
-    virtual void IsWater(); virtual void Virtual32(); virtual void Virtual33(); virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup(); virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
-    virtual void Virtual3d(); virtual void Virtual3e(); virtual void Virtual3f(); virtual void Activate();
-    virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-
-    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its further members are not used here)
 // src: modding-community layout (its own virtual functions fill slots 4a and up of the primary virtual table;
@@ -730,7 +700,7 @@ void BGSSceneActionPackage::UpdateAction(BGSScene* apParentScene)
         return;
 
     // Only an actor runs packages.
-    Actor* pActor = spref->formType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
+    Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
     if (!pActor)
         return;
 
@@ -745,7 +715,7 @@ void BGSSceneActionPackage::UpdateAction(BGSScene* apParentScene)
             // the action and the actor.
             // Q14: the disabled flag (bit 11 of the form flags) is shifted down and cut to a byte before the bit
             // test; the plain shift and mask compiles to a different test.
-            if (!pActor->IsDead(true) && !((uint8_t)(pActor->formFlags >> 11) & 1)) {
+            if (!pActor->IsDead(true) && !((uint8_t)(pActor->iFormFlags >> 11) & 1)) {
                 PACKAGE_PROCEDURE_TYPE eType = pPackage->ePROCEDURE_TYPE;
                 if (Procedure_Action[eType][pproc->GetProcedureIndexRunning()] != 0x37)
                     return;

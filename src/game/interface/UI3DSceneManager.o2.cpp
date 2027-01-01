@@ -1,4 +1,5 @@
 // Functions of game/interface/UI3DSceneManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -13,6 +14,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "types/ImageSpaceModifierInstance.h"
+#include "BSTArray.inl"
 
 // @f4 0x1412b5fd0  game/interface/UI3DSceneManager.cpp:571
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
@@ -88,27 +90,7 @@ UI3DSceneManager::UI3DSceneManager()
 }
 
 // @f4 0x1412b7bf0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add {
-
-
-
-// BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>
-struct ImageSpaceModifierInstanceNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const NiPointer<ImageSpaceModifierInstance>& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t ImageSpaceModifierInstanceNiPtrArray::Add(const NiPointer<ImageSpaceModifierInstance>& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<ImageSpaceModifierInstance>));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiPointer<ImageSpaceModifierInstance>*>(data)[iindex]) NiPointer<ImageSpaceModifierInstance>(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>::Add(const NiPointer<ImageSpaceModifierInstance>&);
 
 // @f4 0x1412b7c60  bscore/BSTArray.inl:584
 struct UInt32Array
@@ -133,22 +115,7 @@ uint32_t BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Add(UInt32Array* 
 }
 
 // @f4 0x1412b7cc0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ImageSpaceModifierInstance {
-struct NiPointerImageSpaceModifierInstance;  // NiPointer<ImageSpaceModifierInstance>
-
-// BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>
-struct NiPointerImageSpaceModifierInstanceArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerImageSpaceModifierInstanceArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<ImageSpaceModifierInstance>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_ImageSpaceModifierInstance
+template unsigned int BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1412b7d00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_AddUninitialized {

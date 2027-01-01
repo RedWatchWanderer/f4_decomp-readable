@@ -1,4 +1,5 @@
 // Functions of game/ai/VATSEmotions in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
@@ -31,6 +32,8 @@
 #include "types/ProjectileBeginUpdateEvent.h"
 #include "types/Projectile.h"
 #include "types/TESDeathEvent.h"
+#include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1409dd880  game/ai/VATSEmotions.cpp:42
 namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSCommand {
@@ -52,15 +55,6 @@ enum Action {
 
 class BSStringPool { public: class Entry; };
 
-class BSFixedString {
-public:
-    explicit BSFixedString(const char* apString);
-    ~BSFixedString();
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
-
 int BSsprintf(char* apBuffer, size_t aBufferSize, const char* apFormat, ...);
 
 
@@ -75,16 +69,6 @@ public:
 
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // Member name inferred.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};

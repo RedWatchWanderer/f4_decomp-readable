@@ -1,4 +1,9 @@
 // Functions of bsmain/BSGeometryConstructor in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -24,6 +29,9 @@
 #include "types/BSNiLinesConstructor.h"
 #include "types/BSGeometryConstructor.h"
 #include "NiRefObject.h"
+#include "BSScrapArray.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x141ce1f20  bsmain/BSGeometryConstructor.cpp:23
 uint64_t BSNiTriShapeConstructor_ctor();
@@ -309,15 +317,7 @@ extern "C" void BSGeometryConstructor_AddWireCapsule(BSCapsuleConstructor* self,
 
 // @f4 0x141ce28e0  bsmain/BSGeometryConstructor.cpp:195
 namespace ns_BSGeometryConstructor_AddBox {
-struct NiPoint3;
 struct BSBoxConstructor;
-
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
 struct BSBoxConstructor
 {
@@ -373,15 +373,7 @@ void BSGeometryConstructor_AddWireBox(BSGeometryConstructor* self, const float* 
 
 // @f4 0x141ce29a0  bsmain/BSGeometryConstructor.cpp:219
 namespace ns_BSGeometryConstructor_AddOrientedBox {
-struct NiPoint3;
 struct Object2;
-
-struct NiPoint3
-{
-    float x; // +0x0
-    float y; // +0x4
-    float z; // +0x8
-};
 
 struct Object2
 {
@@ -915,93 +907,16 @@ void BSGeometryConstructor_FillColorArray(uint64_t self,int64_t arColorArray,uin
 }
 
 // @f4 0x141ce45e0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_NiColorA_ctor {
-void BSTArrayBase_ctor(void* child);
-
-InitializedOwner* BSScrapArray_NiColorA_ctor(InitializedOwner* self)
-{
-    self->first = nullptr;
-    self->second = nullptr;
-    self->count = 0;
-    BSTArrayBase_ctor(&self->childStorage);
-    return self;
-}
-}   // namespace ns_BSScrapArray_NiColorA_ctor
+template BSScrapArray<NiColorA>::BSScrapArray();
 
 // @f4 0x141ce4630  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_ctor {
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
-
-struct BSTArray_NiColorA_BSScrapArrayAllocator {
-    void* pScrapHeap;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
-};
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-BSTArray_NiColorA_BSScrapArrayAllocator* BSTArray_NiColorA_BSScrapArrayAllocator_ctor(BSTArray_NiColorA_BSScrapArrayAllocator* self)
-{
-    self->pScrapHeap = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_ctor
+template BSTArray<NiColorA, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x141ce4850
-namespace ns_BSScrapArray_NiColorA_dtor {
-struct BSScrapArray_NiColorA {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_NiColorA_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_NiColorA* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_NiColorA::BSScrapArray_NiColorA_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_NiColorA_dtor
+template BSScrapArray<NiColorA>::~BSScrapArray();
 
 // @f4 0x141ce4890  bscore/BSTArray.inl:155
-namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_dtor {
-struct BSTArray_NiColorA_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_NiColorA_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_NiColorA_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_NiColorA_BSScrapArrayAllocator::BSTArray_NiColorA_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_dtor
+template BSTArray<NiColorA, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x141ce4970
 namespace ns_BSSupportedShapeConstructor_scalar_deleting_dtor {
@@ -1306,30 +1221,7 @@ void BSNiLinesConstructor_AddLine_BSGeometryConstructor(unsigned __int64 auiArg0
 }   // namespace ns_BSNiLinesConstructor_AddLine_BSGeometryConstructor
 
 // @f4 0x141ce4e10  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_NiColorA_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_NiColorA_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_Clear
+template void BSTArray<NiColorA, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141ce4e70  bsmain/BSShapeConstructor.h:234
 namespace ns_BSSupportedShapeConstructor_CreateTriangleData {

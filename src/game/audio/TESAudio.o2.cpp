@@ -1,4 +1,5 @@
 // Functions of game/audio/TESAudio in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -21,6 +22,8 @@
 #include "shared/ScatterEntry.h"
 #include "BSTSingletonImplicit.h"
 #include "BSSoundHandle.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 // @f4 0x140c9e080  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release {
@@ -79,8 +82,8 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_Release_TESAudio(SpeechEntry* a
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_TESAudio
 
 // @f4 0x140c9e140  bscore/BSTArray.inl:1040
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseOrderedInlineRangeOfItemSize8(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::Remove; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
     uint32_t oldCount = entries->size;
     if (count == oldCount) {
@@ -614,21 +617,8 @@ bool BSTSetBase_RemoveElement_TESAudio(UnkOwner* a_this, const uint32_t* arElem)
 }   // namespace ns_BSTSetBase_RemoveElement_TESAudio
 
 // @f4 0x140c9e710  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_MenuModeCounterChangedEvent {
-void BSTArray_RemoveFast_MenuModeCounterChangedEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_MenuModeCounterChangedEvent
+class MenuModeCounterChangedEvent;
+template void BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140c9e770  bscore/BSTArray.inl:1121
 // addr: 0x140fdee10
@@ -817,13 +807,13 @@ void* BSTScatterTableBase_RemoveImpl_CategoryDuckingType(BSTScatterTableBase* ma
 
 // @f4 0x140c9ea30  bscore/bsstring.h:813
 // BSStringT_char_128_FixedLengthMemoryManagementPol_SPrintF: variadic wrapper that forwards its arguments as a va_list.
-void BSStringT_char_128_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list args);
+void VSPrintF(void* target, const char* format, va_list args);
 
 void BSStringT_char_128_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* apFormat, ...)
 {
     va_list args;
     va_start(args, apFormat);
-    BSStringT_char_128_FixedLengthMemoryManagementPol_VSPrintF(target, apFormat, args);
+    VSPrintF(target, apFormat, args);
 }
 
 // @f4 0x140c9ea80  bscore/bsstring.h:717
@@ -1783,208 +1773,12 @@ void BSTArrayInternal_SwapItems_TESAudio_SnapshotEntry_16_Swap(Arg* apItem1, Arg
 }   // namespace ns_BSTArrayInternal_SwapItems_TESAudio_SnapshotEntry_16_Swap
 
 // @f4 0x140c9fed0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_BGSHotloadCompletedEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BGSHotloadCompletedEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink
+struct BGSHotloadCompletedEvent;
+template void BSTEventSource<BGSHotloadCompletedEvent>::UnregisterSink(BSTEventSink<BGSHotloadCompletedEvent>*);
 
 // @f4 0x140ca0070  bscore/bstevent.h:166
-namespace ns_BSTEventSource_MenuModeCounterChangedEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_MenuModeCounterChangedEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_MenuModeCounterChangedEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_MenuModeCounterChangedEvent_UnregisterSink
+class MenuModeCounterChangedEvent;
+template void BSTEventSource<MenuModeCounterChangedEvent>::UnregisterSink(BSTEventSink<MenuModeCounterChangedEvent>*);
 
 // @f4 0x140ca0210  game/audio/TESAudio.cpp:2138
 namespace ns_TESAudio_VoiceCategoryMgmt_DuckingModeManager_Update {
@@ -2164,6 +1958,7 @@ void UpdateHeartbeatSound(float afHealthRatio, BSSoundHandle& arHandle)
 } // namespace
 
 // @f4 0x140ca0490  bscore/bsstring.h:779
+// src: PDB 1.10.155 name BSStringT::VSPrintF.
 struct BSString {
     uint8_t pMemberString[0x80];
     char* pString;
@@ -2171,11 +1966,10 @@ struct BSString {
     uint16_t sMaxLen;
 
     // Formats into a stack buffer, truncating oversized format strings, and assigns into inline or heap storage.
-    // src: reasoned name
-    int Format(char* fmt, va_list args);
+    int VSPrintF(char* fmt, va_list args);
 };
 
-int BSString::Format(char* fmt, va_list args) {
+int BSString::VSPrintF(char* fmt, va_list args) {
     char buf[0x1000];
     if (strlen(fmt) > 0x1000) {
         fmt[0xfff] = '\0';
@@ -3185,7 +2979,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd6580
 namespace ns_atexit_TESAudio_DuckingMgmt_InstancedIni_IILookupMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESAudio::DuckingMgmt::InstancedIni::IILookupMap'
 
 extern char TESAudio_DuckingMgmt_InstancedIni_IILookupMap_at_8;
 void BSTScatterTableBase_dtor_DuckingMgmt(void *object);
@@ -3195,7 +2989,7 @@ void atexit_TESAudio_DuckingMgmt_InstancedIni_IILookupMap() { BSTScatterTableBas
 
 // @f4 0x142bd6590
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAudio()
 {
@@ -3204,7 +2998,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAudio()
 
 // @f4 0x142bd65a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESAudio()
 {
@@ -3213,7 +3007,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESAu
 
 // @f4 0x142bd65b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAudio()
 {
@@ -3222,7 +3016,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAudio()
 
 // @f4 0x142bd65c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAudio()
 {
@@ -3231,7 +3025,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAudio()
 
 // @f4 0x142bd65d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESAudio()
 {
@@ -3240,7 +3034,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESAudio()
 
 // @f4 0x142bd65e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESAudio()
 {
@@ -3263,7 +3057,7 @@ void atexit_AcousticChildMarkerMap()
 
 // @f4 0x142bd6620
 namespace ns_atexit_TESAudio_DuckingMgmt_ActiveDuckingTypes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESAudio::DuckingMgmt::ActiveDuckingTypes'
 
 extern char TESAudio_DuckingMgmt_ActiveDuckingTypes_at_8;
 void BSTScatterTableBase_dtor_CategoryDuckingType(void *object);
@@ -3273,7 +3067,7 @@ void atexit_TESAudio_DuckingMgmt_ActiveDuckingTypes() { BSTScatterTableBase_dtor
 
 // @f4 0x142bd6630
 namespace ns_atexit_MenuModeHandler_AudioIgnoresMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MenuModeHandler::AudioIgnoresMenu'
 
 extern char MenuModeHandler_AudioIgnoresMenu_at_8;
 void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);
@@ -3359,7 +3153,7 @@ void atexit_AudioVolumeSettings()
 
 // @f4 0x142bd67c0
 namespace ns_atexit_CatPrefApplier {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CatPrefApplier'
 
 extern char BSTEventSink_vftable_BGSSoundCategoryUtils;
 extern void* CatPrefApplier;
@@ -3372,7 +3166,7 @@ void atexit_CatPrefApplier()
 
 // @f4 0x142bd67d0
 namespace ns_atexit_CellSpaceListener {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CellSpaceListener'
 
 extern char BSTEventSink_BGSActorCellEvent_vftable;
 extern void* CellSpaceListener;
@@ -3385,7 +3179,7 @@ void atexit_CellSpaceListener()
 
 // @f4 0x142bd67e0
 namespace ns_atexit_CurrentRegionSounds {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CurrentRegionSounds'
 
 extern char CurrentRegionSounds_at_8;
 void BSTScatterTableBase_dtor_uint_BSSoundHandle(void *object);
@@ -3395,7 +3189,7 @@ void atexit_CurrentRegionSounds() { BSTScatterTableBase_dtor_uint_BSSoundHandle(
 
 // @f4 0x142bd67f0
 namespace ns_atexit_TESAudio_DuckingMgmt_DialogueAttenSettings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESAudio::DuckingMgmt::DialogueAttenSettings'
 
 extern char TESAudio_DuckingMgmt_DialogueAttenSettings;
 void TESAudio_DuckingMgmt_DuckingAttenSettings_dtor(void *object);
@@ -3405,7 +3199,7 @@ void atexit_TESAudio_DuckingMgmt_DialogueAttenSettings() { TESAudio_DuckingMgmt_
 
 // @f4 0x142bd6800
 namespace ns_atexit_TESAudio_DuckingMgmt_HighlightAttenSettings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESAudio::DuckingMgmt::HighlightAttenSettings'
 
 extern char TESAudio_DuckingMgmt_HighlightAttenSettings;
 void TESAudio_DuckingMgmt_DuckingAttenSettings_dtor(void *object);
@@ -3415,7 +3209,7 @@ void atexit_TESAudio_DuckingMgmt_HighlightAttenSettings() { TESAudio_DuckingMgmt
 
 // @f4 0x142bd6810
 namespace ns_atexit_HighlightSpeech {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HighlightSpeech'
 
 extern char BSISoundCategory_vftable;
 extern void* HighlightSpeech;
@@ -3428,7 +3222,7 @@ void atexit_HighlightSpeech()
 
 // @f4 0x142bd6820
 namespace ns_atexit_TESAudio_DuckingMgmt_HolotapeAttenSettings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESAudio::DuckingMgmt::HolotapeAttenSettings'
 
 extern char TESAudio_DuckingMgmt_HolotapeAttenSettings;
 void TESAudio_DuckingMgmt_DuckingAttenSettings_dtor(void *object);
@@ -3438,7 +3232,7 @@ void atexit_TESAudio_DuckingMgmt_HolotapeAttenSettings() { TESAudio_DuckingMgmt_
 
 // @f4 0x142bd6830
 namespace ns_atexit_InitialLoadListener {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::InitialLoadListener'
 
 extern char BSTEventSink_MainStatus_StageEvent_vftable;
 extern void* InitialLoadListener;
@@ -3451,7 +3245,7 @@ void atexit_InitialLoadListener()
 
 // @f4 0x142bd6840
 namespace ns_atexit_TESAudio_DuckingMgmt_InterestingAttenSettings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESAudio::DuckingMgmt::InterestingAttenSettings'
 
 extern char TESAudio_DuckingMgmt_InterestingAttenSettings;
 void TESAudio_DuckingMgmt_DuckingAttenSettings_dtor(void *object);
@@ -3461,7 +3255,7 @@ void atexit_TESAudio_DuckingMgmt_InterestingAttenSettings() { TESAudio_DuckingMg
 
 // @f4 0x142bd6850
 namespace ns_atexit_MenuModeHandler_MenuListener {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MenuModeHandler::MenuListener'
 
 extern char BSTEventSink_MenuModeCounterChangedEvent_vftable;
 extern void* MenuModeHandler_MenuListener;
@@ -3474,7 +3268,7 @@ void atexit_MenuModeHandler_MenuListener()
 
 // @f4 0x142bd6860
 namespace ns_atexit_NonHighlightSpeech {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::NonHighlightSpeech'
 
 extern char BSISoundCategory_vftable;
 extern void* NonHighlightSpeech;
@@ -3514,7 +3308,7 @@ void atexit_PlayerOPMMgr_OPMArray()
 
 // @f4 0x142bd68d0
 namespace ns_atexit_MenuModeHandler_PausableUICats {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MenuModeHandler::PausableUICats'
 
 extern char MenuModeHandler_PausableUICats_at_8;
 void BSTScatterTableBase_dtor_BGSSoundCategory_BSTSetKeyValuePolicy(void *object);
@@ -3524,7 +3318,7 @@ void atexit_MenuModeHandler_PausableUICats() { BSTScatterTableBase_dtor_BGSSound
 
 // @f4 0x142bd68e0
 namespace ns_atexit_MenuModeHandler_PausesRadio {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MenuModeHandler::PausesRadio'
 
 extern char MenuModeHandler_PausesRadio_at_8;
 void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);
@@ -3534,7 +3328,7 @@ void atexit_MenuModeHandler_PausesRadio() { BSTScatterTableBase_dtor_BSFixedStri
 
 // @f4 0x142bd68f0
 namespace ns_atexit_MenuModeHandler_PlayerIgnoresMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MenuModeHandler::PlayerIgnoresMenu'
 
 extern char MenuModeHandler_PlayerIgnoresMenu_at_8;
 void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);
@@ -3585,7 +3379,7 @@ void atexit_TESAudio_SnapQueue()
 
 // @f4 0x142bd6990
 namespace ns_atexit_TESAudio_SnapTransitionM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESAudio::(anonymous namespace)::SnapTransitionM'
 
 extern char lambda_b8533e12_operator_call_data;
 void BSTScatterTableBase_dtor_SnapTransitionData(void *object);
@@ -3664,7 +3458,7 @@ void atexit_TESAudio_VoiceCategoryMgmt_SpeakingA()
 
 // @f4 0x142bd6a60
 namespace ns_atexit_PlayerOPMMgr_TheHotloadRefresher {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlayerOPMMgr::TheHotloadRefresher'
 
 extern char BSTEventSink_BGSHotloadCompletedEvent_vftable;
 extern void* PlayerOPMMgr_TheHotloadRefresher;
@@ -4428,7 +4222,7 @@ struct IniSettingCollection;
 struct IniSettingCollectionDispatch
 {
     void (*otherMethods[2])();
-    void (*remove)(IniSettingCollection* collection, IniSetting* setting);
+    void (*Remove)(IniSettingCollection* collection, IniSetting* setting);
 };
 
 struct IniSettingCollection
@@ -4448,7 +4242,7 @@ void atexit_uAudioThreadSleepTimeMenuMode()
     uAudioThreadSleepTimeMenuMode.dispatch = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection();
     IniSettingCollection* collection = SettingT_INISettingCollection_pCollection;
-    collection->dispatch->remove(collection, &uAudioThreadSleepTimeMenuMode);
+    collection->dispatch->Remove(collection, &uAudioThreadSleepTimeMenuMode);
     Setting_dtor(&uAudioThreadSleepTimeMenuMode);
 }
 }   // namespace ns_atexit_uAudioThreadSleepTimeMenuMode

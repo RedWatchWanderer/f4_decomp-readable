@@ -374,12 +374,6 @@ bool BSScript_ObjectTypeInfo_HasVariableRecurse(layout::BSScript_ObjectTypeInfo*
 
 // @f4 0x1426f33d0  bsscript/BSScriptObjectTypeInfo.cpp:944
 namespace ns_BSScript_ObjectTypeInfo_GetVariable {
-struct BSFixedString
-{
-	const void* BSFixedString_QString() const;  // the interned string key
-
-	const char* pData;  // 00
-};
 
 namespace BSScript
 {
@@ -429,7 +423,7 @@ namespace BSScript
 		TypeInfo result;
 		uint32_t state = linkState;
 		if (state == 3 || (!abCheckValid && state == 2)) {
-			const void* key = asName.BSFixedString_QString();
+			const void* key = asName.QString();
 			void** first = pData + firstEntry;
 			uint32_t count = entryCount;
 			NamedTypeEntry* pvar = BSScript_ObjectTypeInfo_BinarySearch_VariableInfo(first, count, key);
@@ -1157,18 +1151,12 @@ bool BSScript::ObjectTypeInfo::StaticFunctionHasUserFlag(BSFixedString const& as
 // @f4 0x1426f3e50  bsscript/BSScriptObjectTypeInfo.cpp:1170
 namespace ns_BSScript_ObjectTypeInfo_HasState {
 struct ObjectTypeInfo;
-struct BSFixedString;
 
 struct ObjectTypeInfo
 {
     uint8_t pad0[0x40];
     int m40; // +0x40
     bool HasState(BSFixedString* apArg2, bool apArg3);
-};
-
-struct BSFixedString
-{
-    void* pData; // +0x0
 };
 
 extern void* sEmptyStateNameC_BSScriptObjectTypeInfo;
@@ -1855,7 +1843,7 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t sName;
-    ObjectTypeInfo* pParentTypeInfo;            // src: reasoned name
+    ObjectTypeInfo* pParentTypeInfo;            // src: PDB 1.10.155 (name)
     uint64_t sDocString;
     BSTArrayHeapAllocator propertyGroups;      // src: reasoned name
     BSTArrayBase propertyGroupCount;           // src: reasoned name
@@ -2276,10 +2264,6 @@ void SwapNamedStateInfo(NamedStateInfo& at1, NamedStateInfo& at2) {
 
 // @f4 0x1426f8270  bscore/BSCoreUtils.h:112
 namespace ns_BSSwap_BSScript_ObjectTypeInfo_VariableInfo {
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct VariableInfo
 {
@@ -5431,7 +5415,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo
 
 // @f4 0x142c073a0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptObjectTypeInfo {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptObjectTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -5441,7 +5425,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptObjectTypeInfo() { BSFix
 
 // @f4 0x142c073b0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptObjectTypeInfo {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptObjectTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -5451,7 +5435,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptObjectTypeInfo() { BSFix
 
 // @f4 0x142c073c0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptObjectTypeInfo {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptObjectTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -5461,7 +5445,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptObjectTypeInfo() { BSFixedS
 
 // @f4 0x142c073d0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptObjectTypeInfo {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptObjectTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -5471,7 +5455,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptObjectTypeInfo() { BSFixed
 
 // @f4 0x142c073e0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo;
 void BSFixedString_dtor(void *object);

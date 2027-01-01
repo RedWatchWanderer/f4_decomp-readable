@@ -859,7 +859,7 @@ void BSSimpleList_GROUP_REACTION_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 
 // @f4 0x140166190

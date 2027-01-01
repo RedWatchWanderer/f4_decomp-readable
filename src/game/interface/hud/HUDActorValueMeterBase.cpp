@@ -106,6 +106,22 @@ extern uint64_t BSFixedString_QString(uint64_t);
 extern uint64_t BSFixedString_QLength(uint64_t);
 extern void BSGFxDisplayObject_GotoAndPlay(uint64_t, uint64_t);
 
+struct HUDActorValueMeterBase {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void OnBeginFlashingMeter();
+};
+
 void HUDActorValueMeterBase_BeginFlashingMeterBar(int64_t *self)
 {
   char value1;
@@ -120,7 +136,7 @@ void HUDActorValueMeterBase_BeginFlashingMeterBar(int64_t *self)
   if ((char)self[0x80] == '\0') {
     BSGFxDisplayObject_GotoAndPlay((uint64_t)(self + 0x66), (uint64_t)("Start"));
   }
-                     ((Callback1V)(*(uint64_t *)(*self + 0x60)))((uint64_t)(self));
+                     reinterpret_cast<HUDActorValueMeterBase*>(self)->OnBeginFlashingMeter();
   return;
 }
 }   // namespace ns_HUDActorValueMeterBase_BeginFlashingMeterBar
@@ -143,8 +159,8 @@ void HUDActorValueMeterBase::HUDActorValueMeterBase_OnBeginFlashingMeter()
 }   // namespace ns_HUDActorValueMeterBase_OnBeginFlashingMeter
 
 // @f4 0x140a0dda0  game/interface/hud/HUDActorValueMeterBase.cpp:86
-// src: REASONED sets the field to the observed constant.
-void SetByteAt400To0(HUDActorValueMeterBase* fields) {
+// src: PDB 1.10.155 name HUDActorValueMeterBase::OnFinishedFlashingMeter; description (ours): sets the field to the observed constant.
+void HUDActorValueMeterBase_OnFinishedFlashingMeter(HUDActorValueMeterBase* fields) {
     fields->MeterBarFlashing = false;
 }
 
@@ -229,7 +245,7 @@ void HUDActorValueMeterBase::HUDActorValueMeterBase_onBarFlashedBright()
 
 // @f4 0x140a0de50  game/interface/hud/HUDActorValueMeterBase.cpp:117
 namespace ns_HUDActorValueMeterBase_onBarFlashingDone {
-// Same code as 0x140024db0 (matched). Original name unknown.
+// Same code as 0x140024db0 (matched). Original: HUDActorValueMeterBase::onBarFlashingDone
 struct HUDActorValueMeterBase {
     virtual void s0();
     virtual void s1();
@@ -892,7 +908,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc8000
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActorValueMeterBase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActorValueMeterBase()
 {
@@ -901,7 +917,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActorVal
 
 // @f4 0x142bc8010
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActorValueMeterBase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActorValueMeterBase()
 {
@@ -909,7 +925,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActorValu
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActorValueMeterBase
 
 // @f4 0x142bc8020
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActorValueMeterBase()
 {

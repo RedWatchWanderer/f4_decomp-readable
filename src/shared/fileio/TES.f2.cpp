@@ -815,7 +815,7 @@ extern float BSFadeNode_pfFadeOutMultiplierA_8;
 extern float BSFadeNode_pfFadeOutMultiplierA_10;
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
-extern void* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
+extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 
 
 struct FadeOutMultiplierSource
@@ -861,7 +861,7 @@ void TES::InitFadeOutMultipliers()
     BSFadeNode_pfFadeOutMultiplierA_5 = common;
     BSFadeNode_pfFadeOutMultiplierA_8 = common;
     BSFadeNode_pfFadeOutMultiplierA_10 = fLODFadeOutMultSkyCell_uValue_str;
-    ((BGSGrassManager*)BSTSingletonSDMBase_pinstanceS_BGSGrassManager)->UpdateGrassRadius();
+    BSTSingletonSDMBase_pinstanceS_BGSGrassManager->UpdateGrassRadius();
 }
 }   // namespace ns_TES_InitFadeOutMultipliers
 
@@ -2266,21 +2266,6 @@ public:
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
 };
-template<class T> class NiPointer {
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-    NiPointer& operator=(const NiPointer& rhs) {
-        T* old = m_pObject;
-        T* p = rhs.m_pObject;
-        if (old != p) {
-            if (p) p->IncRefCount();
-            m_pObject = p;
-            if (old) old->DecRefCount();
-        }
-        return *this;
-    }
-};
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 namespace {
 struct FindClosestReference {
@@ -2288,7 +2273,7 @@ struct FindClosestReference {
     float fClosestDistSqr;
     NiPointer<TESObjectREFR>* pClosest;
     BSContainer::ForEachResult operator()(const NiPointer<TESObjectREFR>& aspRef) const {
-        float distance = (aspRef.m_pObject->data.Location - Center).SqrLength();
+        float distance = (aspRef->data.Location - Center).SqrLength();
         if (distance < fClosestDistSqr) {
             const_cast<FindClosestReference*>(this)->fClosestDistSqr = distance;
             *pClosest = aspRef;
@@ -2307,7 +2292,7 @@ template<class T> struct FilterReferencesForAllKeywordsOfSet {
 template<> BSContainer::ForEachResult FilterReferencesForAllKeywordsOfSet<FindClosestReference>::operator()(NiPointer<TESObjectREFR>& aspRef) const
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    if (aspRef.m_pObject)
+    if (aspRef)
     {
         bool bhasall = true;
         for (unsigned int i = 0; i < rKeywords.QSize() && bhasall; ++i)

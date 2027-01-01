@@ -6,7 +6,7 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141de09f0  Havok/behavior/behavior/classes/reflections/hkbCharacterControllerModifierReflection.cpp:219
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbCharacterControllerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthkbCharacterControllerModifier(void* apThis)
 
 // @f4 0x141de0a10  Havok/behavior/behavior/classes/reflections/hkbCharacterControllerModifierReflection.cpp:225
 namespace ns_cleanupLoadedObjecthkbCharacterControllerModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCharacterControllerModifier;
 

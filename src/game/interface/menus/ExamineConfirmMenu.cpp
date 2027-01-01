@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/ExamineConfirmMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -1587,12 +1588,6 @@ void ExamineConfirmMenu_InitData_dtor(char* self)
 
 // @f4 0x140b16e30
 namespace ns_ExamineConfirmMenu_InitDataBuild_dtor {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-    void* pData;
-};
 
 class BSFixedStringCS
 {
@@ -2185,7 +2180,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Exa
 
 // @f4 0x142bcbf70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu()
 {
@@ -2193,7 +2188,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConf
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu
 
 // @f4 0x142bcbf80
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu()
 {
@@ -2201,7 +2196,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfi
 
 // @f4 0x142bcbf90
 namespace ns_atexit_UserEvents_QAccept_AcceptStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QAccept::AcceptStr'
 
 extern char UserEvents_QAccept_AcceptStr;
 void BSFixedString_dtor(void *object);
@@ -2211,7 +2206,7 @@ void atexit_UserEvents_QAccept_AcceptStr() { BSFixedString_dtor(&UserEvents_QAcc
 
 // @f4 0x142bcbfa0
 namespace ns_atexit_UserEvents_QLeftStick_LeftStickStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QLeftStick::LeftStickStr'
 
 extern char UserEvents_QLeftStick_LeftStickStr;
 void BSFixedString_dtor(void *object);

@@ -667,13 +667,13 @@ void Scaleform_GFx_AS3_Abc_File_dtor(File* apArg1)
 // @f4 0x1421a8b70  Scaleform/gfx/as3/abc/AS3_Abc.cpp:602
 namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_dtor {
 extern uint8_t Scaleform_GFx_AS3_Abc_Code_vftable[];
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_AS3_Abc_MethodBodyInfo_dtor(uint64_t *self)
 {
-  ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)self[8]);
+  Scaleform_Memory_pGlobalHeap->Free((void *)self[8]);
   self[6] = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Abc_Code_vftable);
-                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*self);
+                     Scaleform_Memory_pGlobalHeap->Free((void *)*self);
   return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_dtor
@@ -681,7 +681,7 @@ void Scaleform_GFx_AS3_Abc_MethodBodyInfo_dtor(uint64_t *self)
 // @f4 0x1421a8bb0  Scaleform/gfx/as3/abc/AS3_Abc.cpp:660
 namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor {
 extern uint8_t Scaleform_GFx_AS3_Abc_Code_vftable[];
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(layout::Abc_MethodBodyTable* self)
 {
@@ -692,13 +692,13 @@ void Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(layout::Abc_MethodBodyTable* sel
   for (uint64_t index = 0; index < value1; ++index) {
     value2 = *(uint64_t **)(reinterpret_cast<int64_t>(self->Info.Data.Data) + index * 8);
     if (value2 != (uint64_t *)0x0) {
-      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value2[8]);
+      Scaleform_Memory_pGlobalHeap->Free((void *)value2[8]);
       value2[6] = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Abc_Code_vftable);
-      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*value2);
-      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value2);
+      Scaleform_Memory_pGlobalHeap->Free((void *)*value2);
+      Scaleform_Memory_pGlobalHeap->Free((void *)value2);
     }
   }
-                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)self->Info.Data.Data);
+                     Scaleform_Memory_pGlobalHeap->Free((void *)self->Info.Data.Data);
   return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor
@@ -1899,11 +1899,12 @@ bool IsValidValueKind(unsigned char vk) {
 
 // @f4 0x1421a9b40  Scaleform/kernel/sf_allocator.h:158
 namespace ns_Scaleform_AllocatorBaseLH_339_Realloc {
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_AllocatorBaseLH_339_Realloc(uint64_t p,uint64_t newSize, const char*, unsigned int)
 {
-                     return ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Realloc((void *)p, (uint64_t)(newSize));
+                     return Scaleform_Memory_pGlobalHeap->Realloc((void *)p, (uint64_t)(newSize));
+  return;
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_339_Realloc
 

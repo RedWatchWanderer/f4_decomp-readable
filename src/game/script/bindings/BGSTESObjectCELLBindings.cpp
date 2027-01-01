@@ -453,7 +453,7 @@ void GameScript_BindTESObjectCELLToScript_mem_Cell_SetFactionOwner_Cell_SetFacti
 // @f4 0x1413f85d0  game/script/bindings/BGSTESObjectCELLBindings.cpp:166
 namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_SetFogPower_Cell_SetFogPower {
 class TESObjectCELL;
-// Same code as 0x1413f1340 (matched). Original name unknown.
+// Same code as 0x1413f1340 (matched). Original: GameScript::BindTESObjectCELLToScript::mem_Cell_SetFogPower::Cell_SetFogPower
 
 void TESObjectCELL_SetDataFogPower(void* a_target, float a_value);
 
@@ -3149,7 +3149,7 @@ void init_ScriptShared_sUserFlagConditional_BGSTESObjectCELLBindings()
 
 // @f4 0x142bfa550
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectCELLBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESObjectCELLBindings;
 void BSFixedString_dtor(void *object);
@@ -3158,7 +3158,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectCELLBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectCELLBindings
 
 // @f4 0x142bfa560
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESObjectCELLBindings;
 void BSFixedString_dtor(void *object);
@@ -3167,7 +3167,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectCELLBindings() { BSF
 
 // @f4 0x142bfa570
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectCELLBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESObjectCELLBindings;
 void BSFixedString_dtor(void *object);
@@ -3177,7 +3177,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectCELLBindings() { BSFixe
 
 // @f4 0x142bfa580
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectCELLBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESObjectCELLBindings;
 void BSFixedString_dtor(void *object);
@@ -3187,7 +3187,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectCELLBindings() { BSFix
 
 // @f4 0x142bfa590
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings;
 void BSFixedString_dtor(void *object);
@@ -3196,7 +3196,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBind
 }   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings
 
 // @f4 0x142bfa5a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSTESObjectCELLBindings;
 void BSFixedString_dtor(void *object);

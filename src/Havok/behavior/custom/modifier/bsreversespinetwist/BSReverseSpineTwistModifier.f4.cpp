@@ -21,12 +21,12 @@ public:
     hkbModifier(hkbNodeType type) : hkbNode(type), m_enable(true) {}
 };
 
-unsigned char* InitializeFields0And8And10(unsigned char* p);
+unsigned char* BSSpringState_ctor(unsigned char* p);
 
 struct BSSpringState {
     unsigned char m_data[0x18];
     BSSpringState() {
-        InitializeFields0And8And10(m_data);
+        BSSpringState_ctor(m_data);
     }
 };
 

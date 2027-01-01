@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSIntrusiveRefCounted.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
@@ -7,12 +8,8 @@
 #include "TESForm.h"
 #include <stddef.h>
 #include "shared/IAIWorldLocation.h"
+#include "BSFixedString.h"
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* pData;
-};
 class BSFixedStringCS {
 public:
     ~BSFixedStringCS();

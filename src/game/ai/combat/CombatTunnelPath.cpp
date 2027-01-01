@@ -257,7 +257,7 @@ extern SettingT<GameSettingCollection> fCombatPathingTunnelRestrictedSearchCost;
 extern SettingT<GameSettingCollection> fCombatPathingTunnelExitSearchCost;
 extern SettingT<GameSettingCollection> fCombatPathingTunnelSearchCurvedPathDistanceMin;
 
-float MapRangeClamped(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
+float CombatAIFormulas_Interpolate(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
 
 class BSPathingRequest {
 public:
@@ -332,7 +332,7 @@ float CombatTunnelPathController::CalculateTunnelCost(const CombatPathingRequest
     if (!(static_cast<uint8_t>(static_cast<unsigned int>(iFlags) >> 16) & 1) || fgoalDistanceSquared >= fCombatPathingTunnelSearchCurvedPathDistanceMin.uValue.f * fCombatPathingTunnelSearchCurvedPathDistanceMin.uValue.f) {
         int iSearchType = (iFlags >> CombatPathingRequest::kSearchTypeShift) & CombatPathingRequest::kSearchTypeMask;
         if (iSearchType == 1) {
-            fCost = MapRangeClamped(fgoalDistanceSquared,
+            fCost = CombatAIFormulas_Interpolate(fgoalDistanceSquared,
                                     fCombatPathingTunnelSearchCostDistanceMin.uValue.f *
                                         fCombatPathingTunnelSearchCostDistanceMin.uValue.f,
                                     fCombatPathingTunnelSearchCostDistanceMax.uValue.f *
@@ -440,7 +440,7 @@ class BSTSmartPointer
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
 
     bool Write(const BSTSmartPointer<BSPathingSolution>& solution)
     {
@@ -586,7 +586,7 @@ inline bool HasFlag2(FoundRecord7C* record)
     return (record->uiFlags >> 2) & 1;
 }
 
-// src: reasoned name. Whether the key's record exists and has flag bit 2.
+// src: PDB 1.10.155 (name). Whether the key's record exists and has flag bit 2.
 bool CanTunnel(void* key)
 {
     FoundRecord7C* pmaterial = TES_GetMaterial(tes, key);
@@ -1981,7 +1981,7 @@ void CombatPathController_Finish()
 
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
-// src: reasoned name (one instance of a template). Looks the name up and returns the id it gives.
+// src: PDB 1.10.155 (name) (one instance of a template). Looks the name up and returns the id it gives.
 uint32_t CombatEvent::GenerateClassType(const char* apClassName)
 {
     uint32_t id;
@@ -2223,7 +2223,7 @@ void FlaggedObject144::CombatPathingRequest_SetFlag(uint32_t mask, bool set)
 
 // @f4 0x1409bbc90  game/ai/combat/CombatTunnelPath.h:64
 namespace ns_CombatTunnelPathController_SetFlag {
-// An object with 32-bit flags at +0x40.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatTunnelPathController {
     char unknown000[0x40];
     uint32_t Flags;
@@ -2512,7 +2512,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc5ed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath()
 {
@@ -2521,7 +2521,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunne
 
 // @f4 0x142bc5ee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath()
 {
@@ -2530,7 +2530,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnel
 
 // @f4 0x142bc5ef0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath()
 {
@@ -2538,7 +2538,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath
 
 // @f4 0x142bc5f00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatTunnelPathRestrictTimerKey'
 
 extern char CombatTunnelPathRestrictTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -2547,7 +2547,7 @@ void atexit_CombatTunnelPathRestrictTimerKey() { CombatBlackboardMemberBase_dtor
 
 // @f4 0x142bc5f10
 namespace ns_atexit_registerCombatTunnelPathController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTunnelPathController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTunnelPathController;

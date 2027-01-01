@@ -940,7 +940,7 @@ void hkbAttachmentFixupSceneModifier_operator_delete(GameObject* object, uint64_
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1419b8860  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:45
@@ -955,7 +955,7 @@ void hkbAttachmentSceneModifier_operator_delete(GameObject* object, uint64_t ind
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1419b88b0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:94
@@ -970,7 +970,7 @@ void hkbCharacterControllerSceneModifier_operator_delete(GameObject* object, uin
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1419b8900  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:76
@@ -985,7 +985,7 @@ void hkbRagdollSceneModifier_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1419b8950

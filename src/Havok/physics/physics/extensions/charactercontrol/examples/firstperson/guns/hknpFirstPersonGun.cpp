@@ -229,14 +229,14 @@ struct vc0 {
     virtual void s6();
     virtual void s7();
     virtual void s8();
-    virtual void s9();
+    virtual void reset();
 };
 
 
 void hknpFirstPersonGun_quitGun(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s9();
+    ((vc0*)((__int64)(self)))->reset();
     return;
 }
 
@@ -355,7 +355,7 @@ void hknpFirstPersonGun_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f8c220
@@ -403,15 +403,15 @@ public:
 
 void hkArrayBase_hknpFirstPersonGunBulletListener_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hknpFirstPersonGunBulletListener_clearAndDeallocate
 

@@ -145,7 +145,7 @@ void GameScript_mem_Message_ShowAsHelpMessage(void* apVM, void* auiStackID, void
 
 // @f4 0x1413af620  game/script/bindings/BGSBGSMessageBindings.cpp:138
 namespace ns_GameScript_mem_Message_UnshowAsHelpMessage {
-// Same code as 0x1413b11e0 (matched). Original name unknown.
+// Same code as 0x1413b11e0 (matched). Original: GameScript::(anonymous namespace)::mem_Message_UnshowAsHelpMessage
 
 extern void* BSTSingletonSDMBase_pinstanceS_HelpMessageManager;
 void HelpMessageManager_DeactivateHelpMessage(void*, void*, void*);
@@ -196,7 +196,7 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
     void (*precedingMethods[27])();
-    void (*bindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
+    void (*BindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
 };
 struct PapyrusVM {
     const VMDispatch* methods;
@@ -332,17 +332,17 @@ void GameScript_BindBGSMessageToScript(PapyrusVM** apVM)
     using namespace BSScript;
     MemoryContext registration(NativeRegistration);
     const char* object = "Message";
-    (*apVM)->methods->bindNativeMethod(*apVM, new ShowMessageFunction(apVM));
+    (*apVM)->methods->BindNativeMethod(*apVM, new ShowMessageFunction(apVM));
     {
         void* storage = NativeFunctionBase::operator new(sizeof(ShowMessageFunction));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction6_ctor_BGSMessage(storage, "ShowAsHelpMessage", object, GameScript_mem_Message_ShowAsHelpMessage, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
-    (*apVM)->methods->bindNativeMethod(*apVM,
+    (*apVM)->methods->BindNativeMethod(*apVM,
         new NativeFunction0<BGSMessage, void>("UnshowAsHelpMessage", object, GameScript_mem_Message_UnshowAsHelpMessage, false, BSScript_NativeFunction0_BGSMessage_void_vftable));
-    (*apVM)->methods->bindNativeMethod(*apVM,
+    (*apVM)->methods->BindNativeMethod(*apVM,
         new NativeFunction0<StaticFunctionTag, void>("ClearHelpMessages", object, GameScript_BindBGSMessageToScript_st_Message_ClearHelpMessages_Message_ClearHelpMessages, true, BSScript_NativeFunction0_BSScript_StaticFunctionTag_void_vftable));
-    (*apVM)->methods->bindNativeMethod(*apVM,
+    (*apVM)->methods->BindNativeMethod(*apVM,
         new NativeFunction1<StaticFunctionTag, void, const BSFixedString&>("ResetHelpMessage", object, GameScript_BindBGSMessageToScript_st_Message_ResetHelpMessage_Message_ResetHelpMessage, true, BSScript_NativeFunction1_vftable_StaticFunctionTag_BSFixedString));
     registration.restore();
 }
@@ -350,7 +350,7 @@ void GameScript_BindBGSMessageToScript(PapyrusVM** apVM)
 
 // @f4 0x1413af9b0  game/script/bindings/BGSBGSMessageBindings.cpp:162
 namespace ns_GameScript_BindBGSMessageToScript_st_Message_ClearHelpMessages_Message_ClearHelpMessages {
-// Same code as 0x140181c00 (matched). Original name unknown.
+// Same code as 0x140181c00 (matched). Original: GameScript::BindBGSMessageToScript::st_Message_ClearHelpMessages::Message_ClearHelpMessages
 
 extern void* BSTSingletonSDMBase_pinstanceS_HelpMessageManager;
 void HelpMessageManager_ClearHelpMessages(void*);
@@ -1445,7 +1445,7 @@ void* BSScript_TypeTraits_BGSMessage_ExtractFromVariable(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x6cu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x6cu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -1454,7 +1454,7 @@ void* BSScript_TypeTraits_BGSMessage_ExtractFromVariable(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x6cu, handle);
             }
         }
@@ -2065,7 +2065,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf8b70
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSMessageBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSMessageBindings;
 void BSFixedString_dtor(void *object);
@@ -2075,7 +2075,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSMessageBindings() { BSFixe
 
 // @f4 0x142bf8b80
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSMessageBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSMessageBindings;
 void BSFixedString_dtor(void *object);
@@ -2085,7 +2085,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSMessageBindings() { BSFixe
 
 // @f4 0x142bf8b90
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSMessageBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSMessageBindings;
 void BSFixedString_dtor(void *object);
@@ -2095,7 +2095,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSMessageBindings() { BSFixedSt
 
 // @f4 0x142bf8ba0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSMessageBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSMessageBindings;
 void BSFixedString_dtor(void *object);
@@ -2104,7 +2104,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSMessageBindings() { BSFixedS
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSMessageBindings
 
 // @f4 0x142bf8bb0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSMessageBindings;
 void BSFixedString_dtor(void *object);
@@ -2113,7 +2113,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMessageBinding
 
 // @f4 0x142bf8bc0
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSBGSMessageBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSBGSMessageBindings;
 void BSFixedString_dtor(void *object);

@@ -40,7 +40,7 @@ void finishLoadedObjecthkcdPlanarEntity(void* p, int finishing)
 
 // @f4 0x141de9450  Havok/geometry/collide/classes/reflections/hkcdPlanarEntityReflection.cpp:76
 namespace ns_cleanupLoadedObjecthkcdPlanarEntity {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkcdPlanarEntity;
 
@@ -211,7 +211,7 @@ void hkcdPlanarEntity_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141de95c0

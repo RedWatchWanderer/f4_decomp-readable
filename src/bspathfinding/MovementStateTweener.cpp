@@ -601,7 +601,7 @@ struct MovementSource;
 struct MovementSourceDispatch
 {
     void (*sourceOperations[8])();
-    void (*getVelocity)(MovementSource*, NiPoint3&);
+    void (*DoGetRotationSpeed)(MovementSource*, NiPoint3&);
 };
 
 struct MovementSource
@@ -636,10 +636,10 @@ void MovementStateTweener_DoGetRotationSpeed(MovementStateTweener* tweener, NiPo
         float ftweenRotSpeed = 0.0f;
         pqueryTweener->GetVelocity(dummy, ftweenRotSpeed);
         NiPoint3 rotationSpeed;
-        owner->source->dispatch->getVelocity(owner->source, rotationSpeed);
+        owner->source->dispatch->DoGetRotationSpeed(owner->source, rotationSpeed);
         arOutRotationSpeed = rotationSpeed;
     } else {
-        owner->source->dispatch->getVelocity(owner->source, arOutRotationSpeed);
+        owner->source->dispatch->DoGetRotationSpeed(owner->source, arOutRotationSpeed);
     }
 }
 }   // namespace ns_MovementStateTweener_DoGetRotationSpeed
@@ -1189,7 +1189,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementStateTweener()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementStateTweener
 
 // @f4 0x142c03c20
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementStateTweener'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementStateTweener;
@@ -1200,7 +1200,7 @@ void atexit_autoRegisterMovementStateTweener()
 }
 
 // @f4 0x142c03c30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementStateTweener::QClassAgentType::typeString'
 
 extern char typeString_MovementStateTweener;
 void BSFixedString_dtor(void *object);

@@ -429,7 +429,7 @@ namespace ns_AiFormulas_CalcBleedoutHealth {
 struct ActorValue
 {
     char pad0[0xD8];
-    void* pHEALTH; // +0xD8
+    ActorValueInfo* pHEALTH; // +0xD8
 };
 
 struct TESActorBase {
@@ -555,9 +555,9 @@ ActorValueInfo* AiFormulas_DetermineStimpakTarget(void* arTarget)
 struct ActorValue
 {
     char pad0[0xD8];
-    void* pHEALTH; // +0xD8
+    ActorValueInfo* pHEALTH; // +0xD8
     char padE0[0xF0];
-    void* pRADS; // +0x1D0
+    ActorValueInfo* pRADS; // +0x1D0
 };
 
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();

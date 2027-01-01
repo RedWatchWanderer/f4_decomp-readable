@@ -1,4 +1,5 @@
 // Functions of bsaudio/BSGameSound in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
@@ -14,6 +15,7 @@
 #include "shared/BSIAudioEffectChain.h"
 #include "shared/BSISoundCategory.h"
 #include "types/BSGameSound.h"
+#include "BSTArray.inl"
 
 // @f4 0x141aeeaf0  bsaudio/BSGameSound.cpp:257
 namespace ns_BSGameSound_OpenResult {
@@ -842,7 +844,7 @@ public:
     void Stop();
 };
 
-// src: reasoned; clears flag 0x2000 and calls vtable slot 20. Name unknown.
+// src: reasoned; clears flag 0x2000 and calls vtable slot 20.
 void BSGameSound::Stop()
 {
     uiStateFlags &= ~0x2000u;
@@ -1080,7 +1082,7 @@ public:
     void SetEmitterPosition(const NiPoint3& position);
 };
 
-// src: reasoned; stores the position and calls vtable slot 27 to apply it. Name unknown.
+// src: reasoned; stores the position and calls vtable slot 27 to apply it.
 void BSGameSound::SetEmitterPosition(const NiPoint3& arPosition)
 {
     BackupPosition = arPosition;
@@ -1690,20 +1692,7 @@ unsigned short BSISoundOutputModel::GetStaticAttenuation() const
 }   // namespace ns_BSISoundOutputModel_GetHasSpeakerBias
 
 // @f4 0x141aefd10  bscore/BSTArray.inl:537
-// Reasoned: a BSTArray of 32-bit values; its last entry.
-struct BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast_Array
-{
-    uint32_t* BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast();
-
-    uint32_t* pBuffer;     // 0x00
-    uint64_t  capacity; // 0x08
-    uint32_t  size;     // 0x10
-};
-
-uint32_t* BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast_Array::BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast()
-{
-    return &pBuffer[size - 1];
-}
+template const unsigned int& BSTArray<unsigned int, BSTArrayHeapAllocator>::GetLast() const;
 
 // @f4 0x141aefd20  bsaudio/BSISoundOutputModel.h:72
 namespace ns_BSISoundOutputModel_GetStaticAttenuation {
@@ -1873,16 +1862,16 @@ void BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release(BSAudioDataSrcB
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release
 
 // @f4 0x141aefde0  bsaudio/BSGameSound.h:366
-// src: REASONED copies the observed fields in order.
-void CopyDword0To3CAnd4To40And8To44(uint32_t* dest, const uint32_t* arPosition) {
+// src: PDB 1.10.155 name BSGameSound::SaveBackupPosition; description (ours): copies the observed fields in order.
+void BSGameSound_SaveBackupPosition(uint32_t* dest, const uint32_t* arPosition) {
     dest[15] = arPosition[0];
     dest[16] = arPosition[1];
     dest[17] = arPosition[2];
 }
 
 // @f4 0x141aefe00  bsaudio/BSGameSound.h:193
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt98Mask2000(uint32_t* fields, bool abIn) {
+// src: PDB 1.10.155 name BSGameSound::SetInaudible; description (ours): sets or clears one field bit according to the requested state.
+void BSGameSound_SetInaudible(uint32_t* fields, bool abIn) {
     if (abIn) {
         fields[38] |= 0x2000;
     } else {
@@ -1891,8 +1880,8 @@ void SetDwordBitAt98Mask2000(uint32_t* fields, bool abIn) {
 }
 
 // @f4 0x141aefe20  bsaudio/BSGameSound.h:154
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt98Mask4(uint32_t* fields, bool abIn) {
+// src: PDB 1.10.155 name BSGameSound::SetOpened; description (ours): sets or clears one field bit according to the requested state.
+void BSGameSound_SetOpened(uint32_t* fields, bool abIn) {
     if (abIn) {
         fields[38] |= 0x4;
     } else {
@@ -1901,8 +1890,8 @@ void SetDwordBitAt98Mask4(uint32_t* fields, bool abIn) {
 }
 
 // @f4 0x141aefe40  bsaudio/BSGameSound.h:169
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt98Mask8(uint32_t* fields, bool abIn) {
+// src: PDB 1.10.155 name BSGameSound::SetValid; description (ours): sets or clears one field bit according to the requested state.
+void BSGameSound_SetValid(uint32_t* fields, bool abIn) {
     if (abIn) {
         fields[38] |= 0x8;
     } else {

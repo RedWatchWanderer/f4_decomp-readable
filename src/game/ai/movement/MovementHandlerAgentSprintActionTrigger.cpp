@@ -435,7 +435,7 @@ void MovementHandlerAgentSprintActionTrigger_SetCrippled(MovementHandlerAgentSpr
 
 // @f4 0x140f39dd0  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:305
 namespace ns_MovementHandlerAgentSprintActionTrigger_GetIsSprinting {
-// MovementHandlerAgentSprintActionTrigger_GetIsSprinting: calls virtual function 31 of the object held at +0x10.
+// MovementHandlerAgentSprintActionTrigger_GetIsSprinting: calls DoGetSprinting of the object held at +0x10.
 // src: reasoned (name unknown)
 class IMovementState {
 public:
@@ -509,7 +509,7 @@ bool MovementHandlerAgentSprintActionTrigger_CanSprint(Self* self)
 // @f4 0x140f39e00  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:251
 struct VTable {
     uint64_t unk_field_1[4];
-    void (*func20)(void* self, uint32_t value);
+    void (*DoWrite)(void* self, uint32_t value);
     uint64_t unk_field_2[5];
     void (*func50)(void* self, uint8_t value);
 };
@@ -524,7 +524,7 @@ struct Obj {
 extern "C" void MovementHandlerAgentSprintActionTrigger_SaveGame(Obj* self, void* arStream)
 {
     VTable* vtbl = *reinterpret_cast<VTable**>(arStream);
-    vtbl->func20(arStream, self->eState);
+    vtbl->DoWrite(arStream, self->eState);
     VTable* vtbl2 = *reinterpret_cast<VTable**>(arStream);
     vtbl2->func50(arStream, self->bWantSprinting);
     VTable* vtbl3 = *reinterpret_cast<VTable**>(arStream);
@@ -545,7 +545,7 @@ public:
     virtual void v07();
     virtual void v08();
     virtual void v09();
-    virtual void ReadBool(bool* value);
+    virtual void DoRead(bool* value);
     virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18();
     virtual uint32_t GetVersion();
@@ -567,12 +567,12 @@ void MovementHandlerAgentSprintActionTrigger_LoadGame(SprintActionTriggerLoadVie
         uint32_t value;
         arStream->ReadUInt32(&value);
         agent->eState = value;
-        arStream->ReadBool(&agent->bWantSprinting);
+        arStream->DoRead(&agent->bWantSprinting);
         if (arStream->GetVersion() < 0x24) {
-            arStream->ReadBool(reinterpret_cast<bool*>(&value));   // the old flag, read into the spent value and dropped
+            arStream->DoRead(reinterpret_cast<bool*>(&value));   // the old flag, read into the spent value and dropped
         }
     }
-    arStream->ReadBool(&agent->bCrippled);
+    arStream->DoRead(&agent->bCrippled);
 }
 
 // @f4 0x140f39ec0  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:319
@@ -1523,7 +1523,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be52b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentSprintActionTrigger {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentSprintActionTrigger()
 {
@@ -1532,7 +1532,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHan
 
 // @f4 0x142be52c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentSprintActionTrigger {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentSprintActionTrigger()
 {
@@ -1541,7 +1541,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHand
 
 // @f4 0x142be52d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentSprintActionTrigger {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentSprintActionTrigger()
 {
@@ -1550,7 +1550,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgent
 
 // @f4 0x142be52e0
 namespace ns_atexit_autoRegisterMovementHandlerAgentSprintActionTrigger {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentSprintActionTrigger'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentSprintActionTrigger;
@@ -1563,7 +1563,7 @@ void atexit_autoRegisterMovementHandlerAgentSprintActionTrigger()
 
 // @f4 0x142be53b0
 namespace ns_atexit_MovementHandlerAgentSprintActionTrigger_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentSprintActionTrigger::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentSprintActionTrigger;
 void BSFixedString_dtor(void *object);

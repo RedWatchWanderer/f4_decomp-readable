@@ -2,10 +2,10 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "types/PackageLocation.h"
+#include "Actor.h"
 typedef uint64_t vfunc_t(...);
 
 class AIProcess;
-class Actor;
 enum COMMAND_TYPE {};
 enum PACK_TARG_TYPE {};
 enum PTYPE {};
@@ -23,10 +23,6 @@ public:
     void SetCommandType(::COMMAND_TYPE);
     void ClearActionHeadTrackTarget(::Actor *, bool);
     void ClearRunOncePackage(::Actor &);
-};
-class Actor {
-public:
-    void InitiateStealWarning(::TESForm * apOwner);
 };
 class PackageTarget {
 public:

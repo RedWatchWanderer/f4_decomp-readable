@@ -1800,30 +1800,6 @@ namespace BSVisit {
 enum BSVisitControl { BSVISIT_CONTINUE = 0, BSVISIT_STOP = 1 };
 }
 
-// A smart pointer that holds a reference on a NiRefObject.  src: Gamebryo
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = nullptr) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& aPtr) : m_pObject(aPtr.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // A Gamebryo array: the item buffer, its allocated size and the used slots.  src: Gamebryo (NiTArray)
 template <class T>
@@ -2449,13 +2425,6 @@ class NiObjectNET;
 class BSPlayerDistanceCheckController;
 class TESBoundObject;
 
-template<class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 class TESForm
 {
 public:
@@ -2578,10 +2547,10 @@ void TESObjectDOOR::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
 
     TESBoundObject::Clone3D(apRequester, arsp3d);
 
-    if (arsp3d.m_pObject)
+    if (arsp3d.getPtr())
     {
         float scale = apRequester ? apRequester->GetScale() : 1.0f;
-        NiTimeController* controller = ((NiObjectNET*)arsp3d.m_pObject)->GetController(&BSPlayerDistanceCheckController_ms_RTTI);
+        NiTimeController* controller = ((NiObjectNET*)arsp3d.getPtr())->GetController(&BSPlayerDistanceCheckController_ms_RTTI);
 
         if ((*(uint8_t*)((uint8_t*)this + 0x130) & 2) != 0 &&
             (!apRequester || !apRequester->GetFlagBit23()))
@@ -2593,7 +2562,7 @@ void TESObjectDOOR::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
                 distanceController->SetCheckDistance(fAutoDoorDisplayDistance_uValue_str - fAutoDoorActivateDistance_uValue_str + fAutoDoorActivateDistance_uValue_str * scale, 0u);
                 distanceController->SetCheckDistance(fAutoDoorActivateDistance_uValue_str * scale, 1u);
                 BSPlayerDistanceCheckController_SetCallback(distanceController, &TESObjectDOOR::AutoDoorCallback);
-                controller->Attach(arsp3d.m_pObject);
+                controller->Attach(arsp3d.getPtr());
             }
             else
             {
@@ -2602,12 +2571,12 @@ void TESObjectDOOR::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
             }
 
             DispatchArg arg;
-            DispatchResult* pflags = (DispatchResult*)NiObjectNET_GetOrCreateExtraData_lambda_8cce1953(arsp3d.m_pObject, &BSXFlags_TagS, &arg);
+            DispatchResult* pflags = (DispatchResult*)NiObjectNET_GetOrCreateExtraData_lambda_8cce1953(arsp3d.getPtr(), &BSXFlags_TagS, &arg);
             pflags->flags |= 1;
         }
         else if (controller)
         {
-            ((NiObjectNET*)arsp3d.m_pObject)->RemoveController(controller);
+            ((NiObjectNET*)arsp3d.getPtr())->RemoveController(controller);
         }
     }
 }
@@ -3277,6 +3246,7 @@ template void ConcreteFormFactory<TESObjectDOOR, 32>::ConcreteObjectFormFactory_
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_dtor
 
 // @f4 0x140342c20  bscore/BSTOptional.h:348
+// src: PDB 1.10.155 name BSTOptional::Create.
 extern void BSFixedStringCS_ctor_2(void *destination, const void *source);
 struct CopiedPayload {
   uint32_t identifier;
@@ -3291,7 +3261,7 @@ struct PayloadResult {
 };
 // src: reasoned — constructs a result payload in place and marks the result
 // ready.
-void CopyConstructPayloadResult(PayloadResult *destination,
+void BSTOptional_AutoLoadDoorRolloverData_Create(PayloadResult *destination,
                                 const PayloadResult *source) {
   new (&destination->payload) CopiedPayload(source->payload);
   destination->ready = true;

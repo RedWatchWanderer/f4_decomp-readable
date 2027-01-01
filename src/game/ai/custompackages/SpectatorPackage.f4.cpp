@@ -21,6 +21,7 @@
 #include "types/BGSTopicSubtypeUnion.h"
 #include "types/PackageEventAction.h"
 #include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140f59490  game/ai/custompackages/SpectatorPackage.cpp:545
 namespace ns_SpectatorPackage_Update {
@@ -29,28 +30,6 @@ extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern float fAISpectatorRememberThreatTimer_uValue_str;
 
-
-template <class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer &aOther) : m_pObject(aOther.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer &operator=(T *apObject) {
-        if (m_pObject != apObject) {
-            T *pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T *() const { return m_pObject; }
-    T *operator->() const { return m_pObject; }
-    T &operator*() const { return *m_pObject; }
-    T *m_pObject;
-};
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:
@@ -81,9 +60,9 @@ public:
             const unsigned int iIndex = iBits & 0x1fffff;
             const unsigned int iAge = iBits & 0x3e00000;
             BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-            spResult = static_cast<T *>(rEntry.spPointer.m_pObject);
+            spResult = static_cast<T *>(rEntry.spPointer.getPtr());
             if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-                (spResult.m_pObject->m_uiRefCount >> 11) != iIndex) {
+                (spResult->m_uiRefCount >> 11) != iIndex) {
                 spResult = 0;
             }
         }
@@ -98,15 +77,15 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+            (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = 0;
         }
     } else {
         spSmartPointerOut = 0;
     }
-    return spSmartPointerOut.m_pObject != 0;
+    return spSmartPointerOut != 0;
 }
 
 template <class T> class BSPointerHandleSmartPointer : public NiPointer<T> {
@@ -274,7 +253,7 @@ public:
     BSPointerHandle<Actor> GetTarget() const { return hTarget; }
     void Update();
     ~SpectatorThreatInfo() {
-        NiAVObject *pGeometry = spDebugGeometry.m_pObject;
+        NiAVObject *pGeometry = spDebugGeometry;
         if (pGeometry) {
             NiNode *pParent = pGeometry->m_pkParent;
             if (pParent)
@@ -395,17 +374,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
-            DeleteThis();
-    }
-};
 template <class T> class NiPointer {
 public:
     T* pObject;
@@ -453,7 +421,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >> 11) != iIndex) {
+            || (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex) {
             spSmartPointerOut = 0;
         }
     } else {
@@ -487,7 +455,7 @@ public:
 
 static inline BSPointerHandle<Actor> GetHandle(Actor* apObject)
 {
-    if (apObject && !(apObject->uiRefCount & 0x3ff))
+    if (apObject && !(apObject->m_uiRefCount & 0x3ff))
         return BSPointerHandle<Actor>();
     return BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(apObject);
 }
@@ -621,8 +589,8 @@ public:
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorHandleManager;
 class SpectatorThreatInfo {
 public:
-    ActorHandle hSource;   // 00  src: reasoned name (the actor making the threat)
-    ActorHandle hTarget;   // 04  src: reasoned name (the actor it threatens)
+    ActorHandle hSource;   // 00  src: PDB 1.10.155 (name) (the actor making the threat)
+    ActorHandle hTarget;   // 04  src: PDB 1.10.155 (name) (the actor it threatens)
     int32_t eThreatLevel; // meaning unknown
     uint64_t iLastPerceivedTime; // meaning unknown
     float fRadius; // meaning unknown

@@ -1077,7 +1077,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // src: string literals in the executable
 
 // The engine's interned string; its text assignment lives in the shared map.
-// src: reasoned name (shared symbol map)
+// src: PDB 1.10.155 (name) (shared symbol map)
 class BSFixedString {
 public:
     void* pData;  // +0x00
@@ -5877,9 +5877,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSScriptLinkerProcessor(BSTScatte
 
 // @f4 0x1427a3520  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptLinkerProcessor_2 {
-struct BSFixedString {
-    const void* pData;
-};
 
 extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
@@ -5989,9 +5986,6 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
 
 // @f4 0x1427a36d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptLinkerProcessor_3 {
-struct BSFixedString {
-    const void* pData;
-};
 
 extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
@@ -6859,7 +6853,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_uchar(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_uchar_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6886,7 +6880,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_B
     self->vtable = &BSTScatterTableKernel_deadbeef_ObjStruct;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6913,7 +6907,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BS
     self->vtable = &BSTScatterTableKernel_deadbeef_Property;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6940,7 +6934,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptLinkerProc
     self->vtable = &BSTScatterTableKernel_deadbeef_BSTScrapHashMap_Function;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7017,7 +7011,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptL
     self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_IFunction;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7044,7 +7038,7 @@ InitObject* BSTHashMapBase_ctor_PropertyTypeInfo(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_PropertyTypeInfo;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7070,7 +7064,7 @@ InitObject* BSTHashMapBase_ctor_TypeInfo(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_TypeInfo;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7720,7 +7714,7 @@ InitObject* BSTScrapHashMap_BSFixedString_unsigned_char_ctor(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_uchar_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7747,7 +7741,7 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_ctor_
     self->vtable = &BSTScatterTableKernel_deadbeef_ObjStruct;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7774,7 +7768,7 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_Property_ctor_B
     self->vtable = &BSTScatterTableKernel_deadbeef_Property;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7801,7 +7795,7 @@ InitObject* BSTScrapHashMap_ctor_BSFixedString_UnlinkedTypes_Function(InitObject
     self->vtable = &BSTScatterTableKernel_deadbeef_BSTScrapHashMap_Function;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7828,7 +7822,7 @@ InitObject* BSTScrapHashMap_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScript
     self->vtable = &BSTScatterTableKernel_deadbeef_BSTScrapHashMap_IFunction;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7867,7 +7861,7 @@ InitObject* BSTScrapHashMap_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScript
     self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_IFunction;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7894,7 +7888,7 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_PropertyTypeInfo_ctor(InitObj
     self->vtable = &BSTScatterTableKernel_deadbeef_PropertyTypeInfo;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7921,7 +7915,7 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_TypeInfo_ctor(InitObject* sel
     self->vtable = &BSTScatterTableKernel_deadbeef_TypeInfo;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -9804,7 +9798,7 @@ class CallableImpl {
 public:
     virtual void _Copy();
     virtual void _Move();
-    virtual CallResult DoCall();
+    virtual CallResult _Do_call();
 };
 
 // A std::function<CallResult()> layout stand-in: small-buffer space, then the callable.
@@ -9823,7 +9817,7 @@ CallResult std__Func_class::std_Func_class_operator_call_BSScriptLinkerProcessor
     if (!_Impl) {
         std::_Xbad_function_call();
     }
-    return _Impl->DoCall();
+    return _Impl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_BSScriptLinkerProcessor
 
@@ -11651,7 +11645,7 @@ void BSTScatterTableKernel_ConstructEntry_BSTScrapHashMap_IFunction(ChainTarget*
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSTScrapHashMap_IFunction
 
@@ -13734,7 +13728,7 @@ static inline BSTScatterTableEntry_BSFixedString_BSScript_PropertyTypeInfo* Allo
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;

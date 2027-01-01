@@ -1,4 +1,5 @@
 // Functions of game/magic/ModelReferenceEffect in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -51,6 +52,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c747f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ModelReferenceEffect_lambda_3917b636_operator_call {
@@ -295,15 +297,6 @@ NiAVObject* ModelReferenceEffect_Get3D(const ModelReferenceEffect* self) { retur
 // @f4 0x140c74c00  game/magic/ModelReferenceEffect.cpp:259
 #pragma push_macro("RESERVED_VIRTUAL")
 namespace ns_ModelReferenceEffect_Update {
-// src: PC_PDB_2019 for symbol names, with reasoned names for the partial layouts.
-class BSFixedString {
-public:
-    explicit BSFixedString(const char* text) throw();
-    ~BSFixedString() throw();
-
-private:
-    const char* pData;
-};
 
 class TESFile;
 class BGSArtObject;
@@ -968,8 +961,8 @@ extern "C" int32_t ModelReferenceEffect_ProcessEvent(ModelReferenceEffect* self,
 }   // namespace ns_ModelReferenceEffect_ProcessEvent
 
 // @f4 0x140c75ad0  game/magic/ModelReferenceEffect.cpp:688
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAtD0By1(const ModelReferenceEffect* fields) {
+// src: PDB 1.10.155 name ModelReferenceEffect::GetAttached; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t ModelReferenceEffect_GetAttached(const ModelReferenceEffect* fields) {
     return static_cast<uint32_t>(fields->uiFlags) & 0x1;
 }
 
@@ -1079,172 +1072,6 @@ public:
 };
 
 extern IOManager* pIOManager;
-
-class Actor
-{
-public:
-    virtual void Unk00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void Unk4C();
-    virtual void Unk4D();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC();
-    virtual void GetPreviousDynamicIdleCRCS();
-    virtual void GetFullLODRef();
-    virtual void SetFullLODRef();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void GetCurrentScene();
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetActorWidthOrRefDiameter();
-    virtual void GetActorHeightOrRefBound();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void AddWornOutfitImpl();
-    virtual void AddWornItem();
-    virtual void Unk70();
-    virtual void Unk71();
-    virtual void SetEquipStateLocked();
-    virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject();
-    virtual void Set3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer();
-    virtual void GetLookingAtLocation();
-    virtual void GetMagicCaster();
-    virtual void GetMagicTarget();
-    virtual void IsChild();
-    virtual void GetTemplateActorBase();
-    virtual void SetTemplateActorBase();
-    virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode();
-    virtual void ClampToGround();
-    virtual void DetachHavok();
-    virtual void InitHavok();
-    virtual void Load3D();
-    virtual void Release3DRelatedData();
-    virtual void Set3D();
-    virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach();
-    virtual void Unk8B();
-    virtual void Unk8C();
-    virtual void GetFullyLoaded3D();
-    virtual void Is3rdPersonVisible();
-    virtual void PopulateGraphProjectsToLoad();
-    virtual void GetTESModel();
-    virtual void GetVisualsRace();
-    virtual void GetPhysicsTransform();
-    virtual void GetBoundMin();
-    virtual void GetBoundMax();
-    virtual void GetBehaviorRootNameOverrides();
-    virtual void GetBehaviorRootNameReplacement();
-    virtual void GetBehaviorRootData();
-    virtual void OnHeadInitialized();
-    virtual void InitNonNPCAnimation();
-    virtual void CheckAndFixSkinAndBoneOrder();
-    virtual void ModifyAnimationUpdateData();
-    virtual void ShouldSaveAnimationOnUnloading();
-    virtual void ShouldSaveAnimationOnSaving();
-    virtual void ShouldPerformRevert();
-    virtual void UpdateAnimation();
-    virtual void CollectPickNodes();
-};
 
 struct RefAttachTechniqueInput
 {
@@ -2064,7 +1891,7 @@ struct Vtable {
     void* unk08;
     void* unk10;
     void* unk18;
-    Node* (*unk20)(NiAVObject*);
+    Node* (*IsNode)(NiAVObject*);
 };
 
 struct NiAVObject {
@@ -2089,7 +1916,7 @@ int BSVisit_TraverseScenegraphAVObjects_SetAlwaysDrawFunctor(NiAVObject* apAVObj
         apAVObject->m_uFlags |= 0x800;
         Vtable* vtable = (&apAVObject->vtable)[0];
         apAVObject->m_kWorldBound_m_fRadius = 1.0f;
-        Node* pnode = vtable->unk20(apAVObject);
+        Node* pnode = vtable->IsNode(apAVObject);
         if (pnode) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
@@ -2314,8 +2141,8 @@ unsigned int ModelReferenceEffect_GetType(const ModelReferenceEffect*)
 }   // namespace ns_ModelReferenceEffect_GetType
 
 // @f4 0x140c76d10  game/magic/ModelReferenceEffect.h:97
-// src: REASONED tests whether any selected bits of the field are set.
-bool DwordAtD0HasMaskBits(const ModelReferenceEffect* fields, uint32_t aeFlag) {
+// src: PDB 1.10.155 name ModelReferenceEffect::IsFlagSet; description (ours): tests whether any selected bits of the field are set.
+bool ModelReferenceEffect_IsFlagSet(const ModelReferenceEffect* fields, uint32_t aeFlag) {
     return (fields->uiFlags & aeFlag) != 0;
 }
 
@@ -2382,7 +2209,7 @@ Handle ReferenceEffect::ReferenceEffect_QTarget()
 
 // @f4 0x140c76d50  shared/tesforms/objects/BGSArtObject.h:105
 namespace ns_BGSArtObjectCloneTask_SetFlag {
-// An object with 32-bit flags at +0xc8.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSArtObjectCloneTask {
     char unknown000[0xc8];
     uint32_t uiFlags;
@@ -2402,7 +2229,7 @@ void BGSArtObjectCloneTask::BGSArtObjectCloneTask_SetFlag(uint32_t aeFlag, bool 
 
 // @f4 0x140c76d70  game/magic/ModelReferenceEffect.h:98
 namespace ns_ModelReferenceEffect_SetFlag {
-// An object with 32-bit flags at +0xd0.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ModelReferenceEffect {
     char unknown000[0xd0];
     uint32_t uiFlags;
@@ -2667,7 +2494,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelReferenceEffect()
 {
@@ -2675,7 +2502,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelRefere
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelReferenceEffect
 
 // @f4 0x142bd5830
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelReferenceEffect()
 {
@@ -2683,7 +2510,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Model
 
 // @f4 0x142bd5840
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelReferenceEffect()
 {
@@ -2692,7 +2519,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelReferen
 
 // @f4 0x142bd5850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ModelReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ModelReferenceEffect()
 {
@@ -2701,7 +2528,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ModelReference
 
 // @f4 0x142bd5860
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect()
 {
@@ -2709,7 +2536,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect
 
 // @f4 0x142bd5870
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_ModelReferenceEffect;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -2718,7 +2545,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_ModelReferenceEffect() { BSTScat
 
 // @f4 0x142bd5880
 namespace ns_atexit_ModelReferenceEffect_Update_name {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ModelReferenceEffect::Update::name'
 
 extern char name_ModelReferenceEffect_2;
 void BSFixedString_dtor(void *object);
@@ -2728,7 +2555,7 @@ void atexit_ModelReferenceEffect_Update_name() { BSFixedString_dtor(&name_ModelR
 
 // @f4 0x142bd5890
 namespace ns_atexit_ModelReferenceEffect_CheckArtReady_name {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ModelReferenceEffect::CheckArtReady::name'
 
 extern char name_ModelReferenceEffect;
 void BSFixedString_dtor(void *object);

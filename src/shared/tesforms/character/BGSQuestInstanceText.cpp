@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSQuestInstanceText in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -32,6 +33,7 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/OBJ_REFR.h"
 #include "layout/TESObjectREFR.h"
+#include "BSTArray.inl"
 
 // @f4 0x1405746c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSQuestInstanceText_lambda_3917b636_operator_call {
@@ -1231,9 +1233,6 @@ void InstanceDataParserFunc_dtor(InstanceDataParserFunc* object)
 
 // @f4 0x140576270  shared/tesforms/character/BGSQuestInstanceText.cpp:571
 namespace ns_InstanceDataParserFunc_operator_call {
-struct BSFixedString {
-    void* pData;
-};
 
 extern "C" void* AliasTag;
 extern "C" void* GlobalTag;
@@ -1294,28 +1293,11 @@ uint32_t QuestInstanceTextFindFunc_operator_call(QuestInstanceTextFindFunc* arg1
 
 // @f4 0x140576560  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add {
-// One element of the array: two words.  src: reasoned name
-struct GlobalValueData
-{
-    void* pGlobal;
-    void* second;
+struct GlobalValueData {
+    uint64_t f[2];   // size 0x10
 };
-
-// BSTArray<PairEntry, BSTArrayHeapAllocator>
-struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add(PairEntryArray* array, const GlobalValueData& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-        ::new (static_cast<GlobalValueData*>(array->data) + iindex) GlobalValueData(aValue);
-    return iindex;
-}
 }   // namespace ns_BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add::GlobalValueData, BSTArrayHeapAllocator>::Add(const ns_BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add::GlobalValueData&);
 
 // @f4 0x1405765d0  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
@@ -1340,81 +1322,35 @@ uint32_t BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_Add(Poin
 
 // @f4 0x140576630  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_GlobalValueData {
-struct BGSQuestInstanceText_GlobalValueData;  // BGSQuestInstanceText::GlobalValueData
-
-// BSTArray<BGSQuestInstanceText::GlobalValueData, BSTArrayHeapAllocator>
-struct BGSQuestInstanceText_GlobalValueDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct GlobalValueData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSQuestInstanceText_GlobalValueDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSQuestInstanceText::GlobalValueData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_GlobalValueData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_GlobalValueData::GlobalValueData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140576670  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_StringData {
-struct BGSQuestInstanceText_StringData;  // BGSQuestInstanceText::StringData
-
-// BSTArray<BGSQuestInstanceText::StringData, BSTArrayHeapAllocator>
-struct BGSQuestInstanceText_StringDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct StringData {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSQuestInstanceText_StringDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BGSQuestInstanceText::StringData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_StringData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_StringData::StringData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405766b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSQuestInstanceText {
-struct BGSQuestInstanceText_GlobalValueData;  // BGSQuestInstanceText::GlobalValueData
-
-// BSTArray<BGSQuestInstanceText::GlobalValueData, BSTArrayHeapAllocator>
-struct BGSQuestInstanceText_GlobalValueDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct GlobalValueData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSQuestInstanceText_GlobalValueDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_BGSQuestInstanceText
+template void BSTArray<ns_BSTArray_Clear_BGSQuestInstanceText::GlobalValueData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405766e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_Clear {
-struct BGSQuestInstanceText_StringData;  // BGSQuestInstanceText::StringData
-
-// BSTArray<BGSQuestInstanceText::StringData, BSTArrayHeapAllocator>
-struct BGSQuestInstanceText_StringDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct StringData {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSQuestInstanceText_StringDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_Clear::StringData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140576c80  shared/tesforms/character/BGSRefAlias.h:109
 namespace ns_BGSRefAlias_IsRefAlias_BGSQuestInstanceText {
@@ -1907,7 +1843,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6d810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText()
 {
@@ -1915,7 +1851,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestIns
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText
 
 // @f4 0x142b6d820
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText()
 {
@@ -1923,7 +1859,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInst
 
 // @f4 0x142b6d830
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText()
 {
@@ -1932,7 +1868,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceT
 
 // @f4 0x142b6d840
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText()
 {
@@ -1941,7 +1877,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText
 
 // @f4 0x142b6d850
 namespace ns_atexit_AliasTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AliasTag'
 
 extern char AliasTag;
 void BSFixedString_dtor(void *object);
@@ -1950,7 +1886,7 @@ void atexit_AliasTag() { BSFixedString_dtor(&AliasTag); }
 }   // namespace ns_atexit_AliasTag
 
 // @f4 0x142b6d860
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CurrentNameSubTag'
 
 extern char CurrentNameSubTag;
 void BSFixedString_dtor(void *object);
@@ -1959,7 +1895,7 @@ void atexit_CurrentNameSubTag() { BSFixedString_dtor(&CurrentNameSubTag); }
 
 // @f4 0x142b6d870
 namespace ns_atexit_GlobalTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::GlobalTag'
 
 extern char GlobalTag;
 void BSFixedString_dtor(void *object);
@@ -1969,7 +1905,7 @@ void atexit_GlobalTag() { BSFixedString_dtor(&GlobalTag); }
 
 // @f4 0x142b6d880
 namespace ns_atexit_PlayerLabel {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlayerLabel'
 
 extern char PlayerLabel;
 void BSFixedString_dtor(void *object);
@@ -1979,7 +1915,7 @@ void atexit_PlayerLabel() { BSFixedString_dtor(&PlayerLabel); }
 
 // @f4 0x142b6d890
 namespace ns_atexit_RelationshipTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RelationshipTag'
 
 extern char RelationshipTag;
 void BSFixedString_dtor(void *object);

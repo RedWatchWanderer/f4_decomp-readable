@@ -1317,7 +1317,7 @@ void hknpScaledConvexShape_operator_delete(GameObject* object, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)nbytes);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1416e2fa0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.h:35
@@ -1332,7 +1332,7 @@ void hknpScaledConvexShapeBase_operator_delete(GameObject* object, uint64_t inde
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1416e2ff0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:32

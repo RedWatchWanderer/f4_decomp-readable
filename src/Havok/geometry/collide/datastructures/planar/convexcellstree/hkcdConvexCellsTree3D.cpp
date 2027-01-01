@@ -376,8 +376,8 @@ public:
         uint32_t isLeaf() const { return m_flags & LEAF_FLAG; }  // src: reasoned name
         uint8_t getLabel() const { return uint8_t(m_flags >> SOLID_BIT); }  // src: reasoned name
 
-        uint32_t m_userData;  // src: reasoned name
-        uint32_t m_flags;   // src: reasoned name
+        uint32_t m_userData;  // src: PDB 1.10.155 (name)
+        uint32_t m_flags;   // src: PDB 1.10.155 (name)
     };
 
     // src: reasoned name
@@ -913,16 +913,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_dtor_hkHandle(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkInplaceArray_dtor_PolygonIdDiscriminant
 
@@ -1178,7 +1178,7 @@ void hkcdConvexCellsTree3D_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141fdbac0
@@ -1365,39 +1365,7 @@ template PolygonId* hkArrayBase<PolygonId>::_expandBy(hkMemoryAllocator& alloc, 
 }   // namespace ns_hkArrayBase_expandBy_hkcdPlanarGeometryPolygonCollection
 
 // @f4 0x141fdbc70  Havok/common/base/container/array/hkarray.inl:351
-namespace ns_hkArrayBase_hkIntVector_expandBy {
-
-class hkIntVector
-{
-public:
-    __m128i m_quad;
-};
-
-template <class T> struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    T* _expandBy(hkMemoryAllocator& alloc, int n);
-};
-
-struct hkResult { int m_enum; hkResult() : m_enum(0) {} ~hkResult() throw() {} };
-struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator& a, void* arr, int n, int sz); };
-
-// src: PC_PDB_2019 0x141fdbc70
-template <>
-hkIntVector* hkArrayBase<hkIntVector>::_expandBy(hkMemoryAllocator& alloc, int n)
-{
-    int oldSize = m_size;
-    int newSize = oldSize + n;
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int grown = cap * 2;
-        hkResult r = hkArrayUtil::_reserve(alloc, this, newSize < grown ? grown : newSize, 0x10);
-    }
-    m_size += n;
-    return m_data + oldSize;
-}
-}   // namespace ns_hkArrayBase_hkIntVector_expandBy
+template hkIntVector* hkArrayBase<hkIntVector>::_expandBy(hkMemoryAllocator&, int);
 
 // @f4 0x141fdbce0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_hkcdConvexCellsCollection {
@@ -1818,38 +1786,7 @@ void call(hkArrayBase* a, hkMemoryAllocator& alloc, int n) {
 }   // namespace ns_hkArrayBase_setSize_hkcdConvexCellsCollection
 
 // @f4 0x141fdbf40  Havok/common/base/container/array/hkarray.inl:310
-namespace ns_hkArrayBase_hkIntVector_setSize_hkcdConvexCellsTree3D {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
-    uint8_t unk00[16];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141fdbf40
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
-}   // namespace ns_hkArrayBase_hkIntVector_setSize_hkcdConvexCellsTree3D
+template void hkArrayBase<hkIntVector>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141fdc4e0  Havok/geometry/collide/datastructures/planar/memory/hkcdConvexCellsCollection.inl:136
 namespace ns_hkcdConvexCellsCollection_allocCell {
@@ -1893,206 +1830,16 @@ hkcdConvexCellsCollection::CellId hkcdConvexCellsCollection::allocCell(int numBo
 
 // @f4 0x141fdc980  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_expandBy_hkcdPlanarGeometryPolygonCollection {
-
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Appends n uninitialized elements and returns the first (POD). (Havok declares this HK_FORCE_INLINE.)
-    __forceinline T* _expandBy(hkMemoryAllocator& alloc, int n)
-    {
-        int oldsize = m_size;
-        _reserve(alloc, oldsize + n);
-        m_size += n;
-        return m_data + oldsize;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // src: PC_PDB_2019 0x141fdc980
-    T* expandBy(int n)
-    {
-        return this->_expandBy(Allocator::get(this), n);
-    }
-};
-
-
 class hkcdPlanarGeometryPolygonCollection
 {
 public:
     struct PolygonIdDiscriminant;
 };
-
-typedef hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> PolygonId;
-
-template PolygonId* hkArray<PolygonId, hkContainerHeapAllocator>::expandBy(int n);
 }   // namespace ns_hkArray_expandBy_hkcdPlanarGeometryPolygonCollection
+template hkHandle<unsigned int,0,ns_hkArray_expandBy_hkcdPlanarGeometryPolygonCollection::hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>* hkArray<hkHandle<unsigned int,0,ns_hkArray_expandBy_hkcdPlanarGeometryPolygonCollection::hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>::expandBy(int);
 
 // @f4 0x141fdc9f0  Havok/common/base/container/array/hkarray.h:352
-namespace ns_hkArray_hkIntVector_hkContainerHeapAllocator_expandBy {
-
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Appends n uninitialized elements and returns the first (POD). (Havok declares this HK_FORCE_INLINE.)
-    __forceinline T* _expandBy(hkMemoryAllocator& alloc, int n)
-    {
-        int oldsize = m_size;
-        _reserve(alloc, oldsize + n);
-        m_size += n;
-        return m_data + oldsize;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-class hkIntVector
-{
-public:
-    __m128i m_quad;
-};
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // src: PC_PDB_2019 0x141fdc9f0
-    T* expandBy(int n)
-    {
-        return this->_expandBy(Allocator::get(this), n);
-    }
-};
-
-template hkIntVector* hkArray<hkIntVector, hkContainerHeapAllocator>::expandBy(int n);
-}   // namespace ns_hkArray_hkIntVector_hkContainerHeapAllocator_expandBy
+template hkIntVector* hkArray<hkIntVector, hkContainerHeapAllocator>::expandBy(int);
 
 // @f4 0x141fdca60  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_CellIdDiscriminant {
@@ -2231,67 +1978,15 @@ void hkcdConvexCellsCollection::freeCell(CellId cellId)
 
 // @f4 0x141fdce20  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkcdConvexCellsCollection {
-// src: PC_PDB_2019 0x141fdce20
-class hkMemoryAllocator;
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
 class hkcdConvexCellsCollection { public: struct CellIdDiscriminant; };
-
-
-
-template<class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    void pushBack(const T& item);
-};
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-template<>
-void hkArray<hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>& e)
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>));
-    }
-    std::copy_n(&e, 1, m_data + m_size);
-    ++m_size;
-}
 }   // namespace ns_hkArray_pushBack_hkcdConvexCellsCollection
+template void hkArray<hkHandle<unsigned int,0,ns_hkArray_pushBack_hkcdConvexCellsCollection::hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int,0,ns_hkArray_pushBack_hkcdConvexCellsCollection::hkcdConvexCellsCollection::CellIdDiscriminant>&);
 
 // @f4 0x141fdce70  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkcdPlanarSolid {
-// src: PC_PDB_2019 0x141fdce70
-class hkMemoryAllocator;
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
 class hkcdPlanarSolid { public: struct NodeIdDiscriminant; };
-
-
-
-template<class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    void pushBack(const T& item);
-};
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-template<>
-void hkArray<hkHandle<unsigned int, 4294967295u, hkcdPlanarSolid::NodeIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int, 4294967295u, hkcdPlanarSolid::NodeIdDiscriminant>& e)
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkHandle<unsigned int, 4294967295u, hkcdPlanarSolid::NodeIdDiscriminant>));
-    }
-    std::copy_n(&e, 1, m_data + m_size);
-    ++m_size;
-}
 }   // namespace ns_hkArray_pushBack_hkcdPlanarSolid
+template void hkArray<hkHandle<unsigned int,4294967295,ns_hkArray_pushBack_hkcdPlanarSolid::hkcdPlanarSolid::NodeIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int,4294967295,ns_hkArray_pushBack_hkcdPlanarSolid::hkcdPlanarSolid::NodeIdDiscriminant>&);
 
 // @f4 0x141fdcf00  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_hkcdConvexCellsCollection {
@@ -2330,36 +2025,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }   // namespace ns_hkArray_reserve_hkcdConvexCellsCollection
 
 // @f4 0x141fdd0e0  Havok/common/base/container/array/hkarray.h:348
-namespace ns_hkArray_hkIntVector_hkContainerHeapAllocator_setSize_hkcdConvexCellsTree3D {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
-    uint8_t unk00[16];
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141fdd0e0
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
-}   // namespace ns_hkArray_hkIntVector_hkContainerHeapAllocator_setSize_hkcdConvexCellsTree3D
+template void hkArray<hkIntVector, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x141fdd1c0  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.cpp:531
 struct hkIntVectorData

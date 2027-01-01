@@ -118,7 +118,7 @@ class NiAVObject : public NiRefObject
     virtual void* IsKindOf();
     virtual NiNode* AsNode();
     virtual void* AsSwitchNode();
-    virtual BSFadeNode* AsFadeNode();
+    virtual BSFadeNode* IsFadeNode();
     char netFields[0x18];
     NiNode* m_pkParent;
     NiTransform m_kLocal;
@@ -323,7 +323,7 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* apModel, BIPED_OBJECT aeAtta
         TESObjectREFR_AddMasterParticleAddonNodes(clone, false);
         if (clone)
         {
-            BSFadeNode* fade = clone->AsFadeNode();
+            BSFadeNode* fade = clone->IsFadeNode();
             if (fade)
                 BSFadeNode_SetLODMultType(fade, LOD_MULT_ACTOR_BODY_PART);
             SetTransform(clone->m_kLocal, NiTransform_IDENTITY);
@@ -332,7 +332,7 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* apModel, BIPED_OBJECT aeAtta
                 (*reinterpret_cast<NodeMethods**>(root))->AttachChild(root, clone, true);
             if (static_cast<unsigned char>(root->m_uFlags >> 14) & 1)
             {
-                BSFadeNode* parentFade = root->AsFadeNode();
+                BSFadeNode* parentFade = root->IsFadeNode();
                 if (parentFade)
                     parentFade->m_uFlags |= 0x20000000;
             }

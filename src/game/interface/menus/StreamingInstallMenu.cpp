@@ -520,10 +520,11 @@ void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float afTimeD
 }   // namespace ns_StreamingInstallMenu_AdvanceMovie
 
 // @f4 0x140bc5e90  game/interface/menus/StreamingInstallMenu.cpp:325
+// src: PDB 1.10.155 name StreamingInstallMenu::MapCodeObjectFunctions.
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "RequestRefreshInstallProgress" and 0.  src: STRING "RequestRefreshInstallProgress"
-void CallRequestRefreshInstallProgress(void* target)
+void StreamingInstallMenu_MapCodeObjectFunctions(void* target)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "RequestRefreshInstallProgress", 0);
 }
@@ -1015,7 +1016,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd0bb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StreamingInstallMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StreamingInstallMenu()
 {
@@ -1024,7 +1025,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StreamingIn
 
 // @f4 0x142bd0bc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StreamingInstallMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StreamingInstallMenu()
 {
@@ -1032,7 +1033,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StreamingIns
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StreamingInstallMenu
 
 // @f4 0x142bd0bd0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'StreamingInstallMenu::MsgThreadHasFinishedPreLoadingVideo'
 
 extern char StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo;
 void BSFixedString_dtor(void *object);

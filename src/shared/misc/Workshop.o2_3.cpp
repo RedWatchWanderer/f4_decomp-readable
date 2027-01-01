@@ -2540,7 +2540,7 @@ void atexit_Workshop_AllWorkshopsA()
 
 // @f4 0x142b5ea50
 namespace ns_atexit_Workshop_BuildableItemsMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::BuildableItemsMap'
 
 extern char Workshop_BuildableItemsMap_at_8;
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void *object);
@@ -2550,7 +2550,7 @@ void atexit_Workshop_BuildableItemsMap() { BSTScatterTableBase_dtor_BGSAnimation
 
 // @f4 0x142b5ea60
 namespace ns_atexit_CanBePowered {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CanBePowered'
 
 extern char CanBePowered;
 void BGSDefaultObject_dtor(void *object);
@@ -2560,7 +2560,7 @@ void atexit_CanBePowered() { BGSDefaultObject_dtor(&CanBePowered); }
 
 // @f4 0x142b5ea70
 namespace ns_atexit_CanBePoweredAV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CanBePoweredAV'
 
 extern char CanBePoweredAV;
 void BGSDefaultObject_dtor(void *object);
@@ -2570,7 +2570,7 @@ void atexit_CanBePoweredAV() { BGSDefaultObject_dtor(&CanBePoweredAV); }
 
 // @f4 0x142b5ea80
 namespace ns_atexit_Workshop_ConnectPointArt {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::ConnectPointArt'
 
 extern char Workshop_ConnectPointArt;
 void BGSDefaultObject_dtor(void *object);
@@ -2640,7 +2640,7 @@ void atexit_Workshop_CreatedPhysicsA()
 }   // namespace ns_atexit_Workshop_CreatedPhysicsA
 
 // @f4 0x142b5eb10
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::CurrentPlacementItemData'
 
 extern char Workshop_CurrentPlacementItemData;
 void Workshop_PlacementItemData_dtor(void *object);
@@ -2675,7 +2675,7 @@ void DestroyGlobalArray()
 
 // @f4 0x142b5eb80
 namespace ns_atexit_PowerUtils_GeneratesPower {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::GeneratesPower'
 
 extern char PowerUtils_GeneratesPower;
 void BGSDefaultObject_dtor(void *object);
@@ -2685,7 +2685,7 @@ void atexit_PowerUtils_GeneratesPower() { BGSDefaultObject_dtor(&PowerUtils_Gene
 
 // @f4 0x142b5eb90
 namespace ns_atexit_Workshop_MaterialTypeTerrain {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::MaterialTypeTerrain'
 
 extern char Workshop_MaterialTypeTerrain;
 void BGSDefaultObject_dtor(void *object);
@@ -2740,7 +2740,7 @@ void atexit_Workshop_MovingStackedWiresA()
 
 // @f4 0x142b5ec60
 namespace ns_atexit_MustSnapAVObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MustSnapAVObject'
 
 extern char MustSnapAVObject;
 void BGSDefaultObject_dtor(void *object);
@@ -2750,7 +2750,7 @@ void atexit_MustSnapAVObject() { BGSDefaultObject_dtor(&MustSnapAVObject); }
 
 // @f4 0x142b5ec70
 namespace ns_atexit_MustSnapObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MustSnapObject'
 
 extern char MustSnapObject;
 void BGSDefaultObject_dtor(void *object);
@@ -2759,7 +2759,7 @@ void atexit_MustSnapObject() { BGSDefaultObject_dtor(&MustSnapObject); }
 }   // namespace ns_atexit_MustSnapObject
 
 // @f4 0x142b5ec80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::ObjectTypeWaterKeyword_DO'
 
 extern char Workshop_ObjectTypeWaterKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2768,7 +2768,7 @@ void atexit_Workshop_ObjectTypeWaterKeyword_DO() { BGSDefaultObject_dtor(&Worksh
 
 // @f4 0x142b5ec90
 namespace ns_atexit_PowerUtils_PowerConnectionKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::PowerConnectionKeyword'
 
 extern char PowerUtils_PowerConnectionKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -2778,7 +2778,7 @@ void atexit_PowerUtils_PowerConnectionKeyword() { BGSDefaultObject_dtor(&PowerUt
 
 // @f4 0x142b5eca0
 namespace ns_atexit_PowerUtils_PowerLineCableStartSound {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::PowerLineCableStartSound'
 
 extern char PowerUtils_PowerLineCableStartSound;
 void BGSDefaultObject_dtor(void *object);
@@ -2788,7 +2788,7 @@ void atexit_PowerUtils_PowerLineCableStartSound() { BGSDefaultObject_dtor(&Power
 
 // @f4 0x142b5ecb0
 namespace ns_atexit_PowerUtils_PowerLineCableStopSound {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::PowerLineCableStopSound'
 
 extern char PowerUtils_PowerLineCableStopSound;
 void BGSDefaultObject_dtor(void *object);
@@ -2798,7 +2798,7 @@ void atexit_PowerUtils_PowerLineCableStopSound() { BGSDefaultObject_dtor(&PowerU
 
 // @f4 0x142b5ecc0
 namespace ns_atexit_PowerUtils_PowerSparks {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::PowerSparks'
 
 extern char PowerUtils_PowerSparks;
 void BGSDefaultObject_dtor(void *object);
@@ -2808,7 +2808,7 @@ void atexit_PowerUtils_PowerSparks() { BGSDefaultObject_dtor(&PowerUtils_PowerSp
 
 // @f4 0x142b5ecd0
 namespace ns_atexit_PowerUtils_RadiatesPower {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::RadiatesPower'
 
 extern char PowerUtils_RadiatesPower;
 void BGSDefaultObject_dtor(void *object);
@@ -2843,7 +2843,7 @@ void atexit_Workshop_RecalculateResourcesA()
 
 // @f4 0x142b5edd0
 namespace ns_atexit_Workshop_ScrappableItemsMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::ScrappableItemsMap'
 
 extern char Workshop_ScrappableItemsMap_at_8;
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void *object);
@@ -2853,7 +2853,7 @@ void atexit_Workshop_ScrappableItemsMap() { BSTScatterTableBase_dtor_BGSAnimatio
 
 // @f4 0x142b5ede0
 namespace ns_atexit_PowerUtils_SendPoweredOffC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::SendPoweredOffC'
 
 extern char SendPoweredOffC;
 void BSFixedString_dtor(void *object);
@@ -2863,7 +2863,7 @@ void atexit_PowerUtils_SendPoweredOffC() { BSFixedString_dtor(&SendPoweredOffC);
 
 // @f4 0x142b5edf0
 namespace ns_atexit_PowerUtils_SendPoweredOnC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::SendPoweredOnC'
 
 extern char SendPoweredOnC;
 void BSFixedString_dtor(void *object);
@@ -2936,7 +2936,7 @@ void atexit_Workshop_UpdatePositionItemsA()
 
 // @f4 0x142b5ef90
 namespace ns_atexit_WorkshopAcousticSpaceAV_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopAcousticSpaceAV_DO'
 
 extern char WorkshopAcousticSpaceAV_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2946,7 +2946,7 @@ void atexit_WorkshopAcousticSpaceAV_DO() { BGSDefaultObject_dtor(&WorkshopAcoust
 
 // @f4 0x142b5efa0
 namespace ns_atexit_WorkshopAcousticSpaceKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopAcousticSpaceKeyword_DO'
 
 extern char WorkshopAcousticSpaceKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2956,7 +2956,7 @@ void atexit_WorkshopAcousticSpaceKeyword_DO() { BGSDefaultObject_dtor(&WorkshopA
 
 // @f4 0x142b5efb0
 namespace ns_atexit_WorkshopAcousticSpace_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopAcousticSpace_DO'
 
 extern char WorkshopAcousticSpace_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2966,7 +2966,7 @@ void atexit_WorkshopAcousticSpace_DO() { BGSDefaultObject_dtor(&WorkshopAcoustic
 
 // @f4 0x142b5efc0
 namespace ns_atexit_Workshop_WorkshopAllowFreeBuild_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopAllowFreeBuild_DO'
 
 extern char Workshop_WorkshopAllowFreeBuild_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2976,7 +2976,7 @@ void atexit_Workshop_WorkshopAllowFreeBuild_DO() { BGSDefaultObject_dtor(&Worksh
 
 // @f4 0x142b5efd0
 namespace ns_atexit_WorkshopAlwaysShowIcon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::WorkshopAlwaysShowIcon'
 
 extern char WorkshopAlwaysShowIcon;
 void BGSDefaultObject_dtor(void *object);
@@ -2986,7 +2986,7 @@ void atexit_WorkshopAlwaysShowIcon() { BGSDefaultObject_dtor(&WorkshopAlwaysShow
 
 // @f4 0x142b5efe0
 namespace ns_atexit_WorkshopArmorRackKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopArmorRackKeyword_DO'
 
 extern char WorkshopArmorRackKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2996,7 +2996,7 @@ void atexit_WorkshopArmorRackKeyword_DO() { BGSDefaultObject_dtor(&WorkshopArmor
 
 // @f4 0x142b5eff0
 namespace ns_atexit_Workshop_WorkshopBlockInteractionKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopBlockInteractionKeyword'
 
 extern char Workshop_WorkshopBlockInteractionKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3006,7 +3006,7 @@ void atexit_Workshop_WorkshopBlockInteractionKeyword() { BGSDefaultObject_dtor(&
 
 // @f4 0x142b5f000
 namespace ns_atexit_Workshop_WorkshopContainerLinkKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopContainerLinkKeyword'
 
 extern char Workshop_WorkshopContainerLinkKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3015,7 +3015,7 @@ void atexit_Workshop_WorkshopContainerLinkKeyword() { BGSDefaultObject_dtor(&Wor
 }   // namespace ns_atexit_Workshop_WorkshopContainerLinkKeyword
 
 // @f4 0x142b5f010
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopEditorPowerGridKeywordObject'
 
 extern char WorkshopEditorPowerGridKeywordObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3024,7 +3024,7 @@ void atexit_WorkshopEditorPowerGridKeywordObject() { BGSDefaultObject_dtor(&Work
 
 // @f4 0x142b5f020
 namespace ns_atexit_Workshop_WorkshopHideHappinessBarAVObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopHideHappinessBarAVObject'
 
 extern char Workshop_WorkshopHideHappinessBarAVObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3034,7 +3034,7 @@ void atexit_Workshop_WorkshopHideHappinessBarAVObject() { BGSDefaultObject_dtor(
 
 // @f4 0x142b5f030
 namespace ns_atexit_WorkshopIconWire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopIconWire'
 
 extern char WorkshopIconWire;
 void BGSDefaultObject_dtor(void *object);
@@ -3044,7 +3044,7 @@ void atexit_WorkshopIconWire() { BGSDefaultObject_dtor(&WorkshopIconWire); }
 
 // @f4 0x142b5f040
 namespace ns_atexit_WorkshopIgnoreNonRefOccupiedSnapPoint {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopIgnoreNonRefOccupiedSnapPoint'
 
 extern char WorkshopIgnoreNonRefOccupiedSnapPoint;
 void BGSDefaultObject_dtor(void *object);
@@ -3054,7 +3054,7 @@ void atexit_WorkshopIgnoreNonRefOccupiedSnapPoint() { BGSDefaultObject_dtor(&Wor
 
 // @f4 0x142b5f050
 namespace ns_atexit_Workshop_WorkshopItemDeleteOnlyList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopItemDeleteOnlyList'
 
 extern char Workshop_WorkshopItemDeleteOnlyList;
 void BGSDefaultObject_dtor(void *object);
@@ -3064,7 +3064,7 @@ void atexit_Workshop_WorkshopItemDeleteOnlyList() { BGSDefaultObject_dtor(&Works
 
 // @f4 0x142b5f060
 namespace ns_atexit_Workshop_WorkshopItemKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopItemKeyword'
 
 extern char Workshop_WorkshopItemKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3074,7 +3074,7 @@ void atexit_Workshop_WorkshopItemKeyword() { BGSDefaultObject_dtor(&Workshop_Wor
 
 // @f4 0x142b5f070
 namespace ns_atexit_Workshop_WorkshopItemPlaceFailSound {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopItemPlaceFailSound'
 
 extern char Workshop_WorkshopItemPlaceFailSound;
 void BGSDefaultObject_dtor(void *object);
@@ -3084,7 +3084,7 @@ void atexit_Workshop_WorkshopItemPlaceFailSound() { BGSDefaultObject_dtor(&Works
 
 // @f4 0x142b5f080
 namespace ns_atexit_Workshop_WorkshopKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopKeyword'
 
 extern char Workshop_WorkshopKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3094,7 +3094,7 @@ void atexit_Workshop_WorkshopKeyword() { BGSDefaultObject_dtor(&Workshop_Worksho
 
 // @f4 0x142b5f090
 namespace ns_atexit_Workshop_WorkshopLinkedBuildAreaEdgeKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopLinkedBuildAreaEdgeKeyword'
 
 extern char Workshop_WorkshopLinkedBuildAreaEdgeKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3104,7 +3104,7 @@ void atexit_Workshop_WorkshopLinkedBuildAreaEdgeKeyword() { BGSDefaultObject_dto
 
 // @f4 0x142b5f0a0
 namespace ns_atexit_Workshop_WorkshopLinkedPrimitiveKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopLinkedPrimitiveKeyword'
 
 extern char Workshop_WorkshopLinkedPrimitiveKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3114,7 +3114,7 @@ void atexit_Workshop_WorkshopLinkedPrimitiveKeyword() { BGSDefaultObject_dtor(&W
 
 // @f4 0x142b5f0b0
 namespace ns_atexit_Workshop_WorkshopLocationLinkKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopLocationLinkKeyword'
 
 extern char Workshop_WorkshopLocationLinkKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3124,7 +3124,7 @@ void atexit_Workshop_WorkshopLocationLinkKeyword() { BGSDefaultObject_dtor(&Work
 
 // @f4 0x142b5f0c0
 namespace ns_atexit_Workshop_WorkshopLocationShareResourcesKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopLocationShareResourcesKeyword'
 
 extern char Workshop_WorkshopLocationShareResourcesKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3134,7 +3134,7 @@ void atexit_Workshop_WorkshopLocationShareResourcesKeyword() { BGSDefaultObject_
 
 // @f4 0x142b5f0d0
 namespace ns_atexit_Workshop_WorkshopMenuRootFormList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopMenuRootFormList'
 
 extern char Workshop_WorkshopMenuRootFormList;
 void BGSDefaultObject_dtor(void *object);
@@ -3144,7 +3144,7 @@ void atexit_Workshop_WorkshopMenuRootFormList() { BGSDefaultObject_dtor(&Worksho
 
 // @f4 0x142b5f0e0
 namespace ns_atexit_Workshop_WorkshopMissingFoodAVObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopMissingFoodAVObject'
 
 extern char Workshop_WorkshopMissingFoodAVObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3154,7 +3154,7 @@ void atexit_Workshop_WorkshopMissingFoodAVObject() { BGSDefaultObject_dtor(&Work
 
 // @f4 0x142b5f0f0
 namespace ns_atexit_Workshop_WorkshopMissingSafetyAVObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopMissingSafetyAVObject'
 
 extern char Workshop_WorkshopMissingSafetyAVObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3164,7 +3164,7 @@ void atexit_Workshop_WorkshopMissingSafetyAVObject() { BGSDefaultObject_dtor(&Wo
 
 // @f4 0x142b5f100
 namespace ns_atexit_Workshop_WorkshopMissingWaterAVObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopMissingWaterAVObject'
 
 extern char Workshop_WorkshopMissingWaterAVObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3173,7 +3173,7 @@ void atexit_Workshop_WorkshopMissingWaterAVObject() { BGSDefaultObject_dtor(&Wor
 }   // namespace ns_atexit_Workshop_WorkshopMissingWaterAVObject
 
 // @f4 0x142b5f110
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopNewDLC05List'
 
 extern char WorkshopNewDLC05List;
 void BGSDefaultObject_dtor(void *object);
@@ -3182,7 +3182,7 @@ void atexit_WorkshopNewDLC05List() { BGSDefaultObject_dtor(&WorkshopNewDLC05List
 
 // @f4 0x142b5f120
 namespace ns_atexit_WorkshopNoRepairKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopNoRepairKeyword_DO'
 
 extern char WorkshopNoRepairKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3192,7 +3192,7 @@ void atexit_WorkshopNoRepairKeyword_DO() { BGSDefaultObject_dtor(&WorkshopNoRepa
 
 // @f4 0x142b5f130
 namespace ns_atexit_WorkshopNoScrapKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopNoScrapKeyword_DO'
 
 extern char WorkshopNoScrapKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3202,7 +3202,7 @@ void atexit_WorkshopNoScrapKeyword_DO() { BGSDefaultObject_dtor(&WorkshopNoScrap
 
 // @f4 0x142b5f140
 namespace ns_atexit_WorkshopOverrideXBoundMaxAV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopOverrideXBoundMaxAV'
 
 extern char WorkshopOverrideXBoundMaxAV;
 void BGSDefaultObject_dtor(void *object);
@@ -3212,7 +3212,7 @@ void atexit_WorkshopOverrideXBoundMaxAV() { BGSDefaultObject_dtor(&WorkshopOverr
 
 // @f4 0x142b5f150
 namespace ns_atexit_WorkshopOverrideXBoundMinAV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopOverrideXBoundMinAV'
 
 extern char WorkshopOverrideXBoundMinAV;
 void BGSDefaultObject_dtor(void *object);
@@ -3222,7 +3222,7 @@ void atexit_WorkshopOverrideXBoundMinAV() { BGSDefaultObject_dtor(&WorkshopOverr
 
 // @f4 0x142b5f160
 namespace ns_atexit_WorkshopOverrideXYBoundAV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopOverrideXYBoundAV'
 
 extern char WorkshopOverrideXYBoundAV;
 void BGSDefaultObject_dtor(void *object);
@@ -3232,7 +3232,7 @@ void atexit_WorkshopOverrideXYBoundAV() { BGSDefaultObject_dtor(&WorkshopOverrid
 
 // @f4 0x142b5f170
 namespace ns_atexit_WorkshopOverrideYBoundMaxAV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopOverrideYBoundMaxAV'
 
 extern char WorkshopOverrideYBoundMaxAV;
 void BGSDefaultObject_dtor(void *object);
@@ -3242,7 +3242,7 @@ void atexit_WorkshopOverrideYBoundMaxAV() { BGSDefaultObject_dtor(&WorkshopOverr
 
 // @f4 0x142b5f180
 namespace ns_atexit_WorkshopOverrideYBoundMinAV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopOverrideYBoundMinAV'
 
 extern char WorkshopOverrideYBoundMinAV;
 void BGSDefaultObject_dtor(void *object);
@@ -3252,7 +3252,7 @@ void atexit_WorkshopOverrideYBoundMinAV() { BGSDefaultObject_dtor(&WorkshopOverr
 
 // @f4 0x142b5f190
 namespace ns_atexit_WorkshopOverrideZBoundMaxAV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopOverrideZBoundMaxAV'
 
 extern char WorkshopOverrideZBoundMaxAV;
 void BGSDefaultObject_dtor(void *object);
@@ -3262,7 +3262,7 @@ void atexit_WorkshopOverrideZBoundMaxAV() { BGSDefaultObject_dtor(&WorkshopOverr
 
 // @f4 0x142b5f1a0
 namespace ns_atexit_WorkshopOverrideZBoundMinAV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopOverrideZBoundMinAV'
 
 extern char WorkshopOverrideZBoundMinAV;
 void BGSDefaultObject_dtor(void *object);
@@ -3272,7 +3272,7 @@ void atexit_WorkshopOverrideZBoundMinAV() { BGSDefaultObject_dtor(&WorkshopOverr
 
 // @f4 0x142b5f1b0
 namespace ns_atexit_Workshop_WorkshopPenetrationMaterialTypes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopPenetrationMaterialTypes'
 
 extern char Workshop_WorkshopPenetrationMaterialTypes;
 void BGSDefaultObject_dtor(void *object);
@@ -3282,7 +3282,7 @@ void atexit_Workshop_WorkshopPenetrationMaterialTypes() { BGSDefaultObject_dtor(
 
 // @f4 0x142b5f1c0
 namespace ns_atexit_Workshop_WorkshopPlacementWaterAllowedAV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopPlacementWaterAllowedAV'
 
 extern char Workshop_WorkshopPlacementWaterAllowedAV;
 void BGSDefaultObject_dtor(void *object);
@@ -3292,7 +3292,7 @@ void atexit_Workshop_WorkshopPlacementWaterAllowedAV() { BGSDefaultObject_dtor(&
 
 // @f4 0x142b5f1d0
 namespace ns_atexit_Workshop_WorkshopPlacementWaterOnlyAV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopPlacementWaterOnlyAV'
 
 extern char Workshop_WorkshopPlacementWaterOnlyAV;
 void BGSDefaultObject_dtor(void *object);
@@ -3302,7 +3302,7 @@ void atexit_Workshop_WorkshopPlacementWaterOnlyAV() { BGSDefaultObject_dtor(&Wor
 
 // @f4 0x142b5f1e0
 namespace ns_atexit_Workshop_WorkshopPlacementWaterOnlyTerrainAV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopPlacementWaterOnlyTerrainAV'
 
 extern char Workshop_WorkshopPlacementWaterOnlyTerrainAV;
 void BGSDefaultObject_dtor(void *object);
@@ -3312,7 +3312,7 @@ void atexit_Workshop_WorkshopPlacementWaterOnlyTerrainAV() { BGSDefaultObject_dt
 
 // @f4 0x142b5f1f0
 namespace ns_atexit_Workshop_WorkshopRatingBeds {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopRatingBeds'
 
 extern char Workshop_WorkshopRatingBeds;
 void BGSDefaultObject_dtor(void *object);
@@ -3322,7 +3322,7 @@ void atexit_Workshop_WorkshopRatingBeds() { BGSDefaultObject_dtor(&Workshop_Work
 
 // @f4 0x142b5f200
 namespace ns_atexit_Workshop_WorkshopRatingFood {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopRatingFood'
 
 extern char Workshop_WorkshopRatingFood;
 void BGSDefaultObject_dtor(void *object);
@@ -3331,7 +3331,7 @@ void atexit_Workshop_WorkshopRatingFood() { BGSDefaultObject_dtor(&Workshop_Work
 }   // namespace ns_atexit_Workshop_WorkshopRatingFood
 
 // @f4 0x142b5f210
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopRatingHappiness'
 
 extern char Workshop_WorkshopRatingHappiness;
 void BGSDefaultObject_dtor(void *object);
@@ -3340,7 +3340,7 @@ void atexit_Workshop_WorkshopRatingHappiness() { BGSDefaultObject_dtor(&Workshop
 
 // @f4 0x142b5f220
 namespace ns_atexit_Workshop_WorkshopRatingPopulation {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopRatingPopulation'
 
 extern char Workshop_WorkshopRatingPopulation;
 void BGSDefaultObject_dtor(void *object);
@@ -3350,7 +3350,7 @@ void atexit_Workshop_WorkshopRatingPopulation() { BGSDefaultObject_dtor(&Worksho
 
 // @f4 0x142b5f230
 namespace ns_atexit_Workshop_WorkshopRatingPower {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopRatingPower'
 
 extern char Workshop_WorkshopRatingPower;
 void BGSDefaultObject_dtor(void *object);
@@ -3360,7 +3360,7 @@ void atexit_Workshop_WorkshopRatingPower() { BGSDefaultObject_dtor(&Workshop_Wor
 
 // @f4 0x142b5f240
 namespace ns_atexit_Workshop_WorkshopRatingSafety {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopRatingSafety'
 
 extern char Workshop_WorkshopRatingSafety;
 void BGSDefaultObject_dtor(void *object);
@@ -3370,7 +3370,7 @@ void atexit_Workshop_WorkshopRatingSafety() { BGSDefaultObject_dtor(&Workshop_Wo
 
 // @f4 0x142b5f250
 namespace ns_atexit_Workshop_WorkshopRatingWater {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopRatingWater'
 
 extern char Workshop_WorkshopRatingWater;
 void BGSDefaultObject_dtor(void *object);
@@ -3380,7 +3380,7 @@ void atexit_Workshop_WorkshopRatingWater() { BGSDefaultObject_dtor(&Workshop_Wor
 
 // @f4 0x142b5f260
 namespace ns_atexit_Workshop_WorkshopResourceObjectAV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopResourceObjectAV'
 
 extern char Workshop_WorkshopResourceObjectAV;
 void BGSDefaultObject_dtor(void *object);
@@ -3390,7 +3390,7 @@ void atexit_Workshop_WorkshopResourceObjectAV() { BGSDefaultObject_dtor(&Worksho
 
 // @f4 0x142b5f270
 namespace ns_atexit_Workshop_WorkshopResourceProvisionerAVObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopResourceProvisionerAVObject'
 
 extern char Workshop_WorkshopResourceProvisionerAVObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3400,7 +3400,7 @@ void atexit_Workshop_WorkshopResourceProvisionerAVObject() { BGSDefaultObject_dt
 
 // @f4 0x142b5f280
 namespace ns_atexit_Workshop_WorkshopResourceScavengerAVObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopResourceScavengerAVObject'
 
 extern char Workshop_WorkshopResourceScavengerAVObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3410,7 +3410,7 @@ void atexit_Workshop_WorkshopResourceScavengerAVObject() { BGSDefaultObject_dtor
 
 // @f4 0x142b5f290
 namespace ns_atexit_Workshop_WorkshopResourceVendorArmorAVObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopResourceVendorArmorAVObject'
 
 extern char Workshop_WorkshopResourceVendorArmorAVObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3420,7 +3420,7 @@ void atexit_Workshop_WorkshopResourceVendorArmorAVObject() { BGSDefaultObject_dt
 
 // @f4 0x142b5f2a0
 namespace ns_atexit_Workshop_WorkshopResourceVendorBarAVObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopResourceVendorBarAVObject'
 
 extern char Workshop_WorkshopResourceVendorBarAVObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3430,7 +3430,7 @@ void atexit_Workshop_WorkshopResourceVendorBarAVObject() { BGSDefaultObject_dtor
 
 // @f4 0x142b5f2b0
 namespace ns_atexit_Workshop_WorkshopResourceVendorClinicAVObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopResourceVendorClinicAVObject'
 
 extern char Workshop_WorkshopResourceVendorClinicAVObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3440,7 +3440,7 @@ void atexit_Workshop_WorkshopResourceVendorClinicAVObject() { BGSDefaultObject_d
 
 // @f4 0x142b5f2c0
 namespace ns_atexit_Workshop_WorkshopResourceVendorClothingAVObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopResourceVendorClothingAVObject'
 
 extern char Workshop_WorkshopResourceVendorClothingAVObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3450,7 +3450,7 @@ void atexit_Workshop_WorkshopResourceVendorClothingAVObject() { BGSDefaultObject
 
 // @f4 0x142b5f2d0
 namespace ns_atexit_Workshop_WorkshopResourceVendorGeneralAVObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopResourceVendorGeneralAVObject'
 
 extern char Workshop_WorkshopResourceVendorGeneralAVObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3460,7 +3460,7 @@ void atexit_Workshop_WorkshopResourceVendorGeneralAVObject() { BGSDefaultObject_
 
 // @f4 0x142b5f2e0
 namespace ns_atexit_Workshop_WorkshopResourceVendorWeaponsAVObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopResourceVendorWeaponsAVObject'
 
 extern char Workshop_WorkshopResourceVendorWeaponsAVObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3470,7 +3470,7 @@ void atexit_Workshop_WorkshopResourceVendorWeaponsAVObject() { BGSDefaultObject_
 
 // @f4 0x142b5f2f0
 namespace ns_atexit_WorkshopScrappableKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopScrappableKeyword'
 
 extern char WorkshopScrappableKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3480,7 +3480,7 @@ void atexit_WorkshopScrappableKeyword() { BGSDefaultObject_dtor(&WorkshopScrappa
 
 // @f4 0x142b5f300
 namespace ns_atexit_Workshop_WorkshopSplineObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopSplineObject'
 
 extern char Workshop_WorkshopSplineObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3489,7 +3489,7 @@ void atexit_Workshop_WorkshopSplineObject() { BGSDefaultObject_dtor(&Workshop_Wo
 }   // namespace ns_atexit_Workshop_WorkshopSplineObject
 
 // @f4 0x142b5f310
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopStackedItemParentObject'
 
 extern char WorkshopStackedItemParentObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3498,7 +3498,7 @@ void atexit_WorkshopStackedItemParentObject() { BGSDefaultObject_dtor(&WorkshopS
 
 // @f4 0x142b5f320
 namespace ns_atexit_WorkshopStacksWhenSnappedAV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopStacksWhenSnappedAV'
 
 extern char WorkshopStacksWhenSnappedAV;
 void BGSDefaultObject_dtor(void *object);
@@ -3508,7 +3508,7 @@ void atexit_WorkshopStacksWhenSnappedAV() { BGSDefaultObject_dtor(&WorkshopStack
 
 // @f4 0x142b5f330
 namespace ns_atexit_PowerUtils_WorkshopStartPoweredOffObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::WorkshopStartPoweredOffObject'
 
 extern char PowerUtils_WorkshopStartPoweredOffObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3518,7 +3518,7 @@ void atexit_PowerUtils_WorkshopStartPoweredOffObject() { BGSDefaultObject_dtor(&
 
 // @f4 0x142b5f340
 namespace ns_atexit_PowerUtils_WorkshopStartPoweredOnObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::WorkshopStartPoweredOnObject'
 
 extern char PowerUtils_WorkshopStartPoweredOnObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3528,7 +3528,7 @@ void atexit_PowerUtils_WorkshopStartPoweredOnObject() { BGSDefaultObject_dtor(&P
 
 // @f4 0x142b5f350
 namespace ns_atexit_Workshop_WorkshopUseMinimumBuildRadiusKW {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopUseMinimumBuildRadiusKW'
 
 extern char Workshop_WorkshopUseMinimumBuildRadiusKW;
 void BGSDefaultObject_dtor(void *object);
@@ -3538,7 +3538,7 @@ void atexit_Workshop_WorkshopUseMinimumBuildRadiusKW() { BGSDefaultObject_dtor(&
 
 // @f4 0x142b5f360
 namespace ns_atexit_Workshop_WorkshopWallMaterialTypes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::WorkshopWallMaterialTypes'
 
 extern char Workshop_WorkshopWallMaterialTypes;
 void BGSDefaultObject_dtor(void *object);
@@ -3835,7 +3835,7 @@ void DestroyINISetting_bWorkshopShowItemsUsedMessage_Workshop()
 }   // namespace ns_atexit_Workshop_bWorkshopShowItemsUsedMessage
 
 // @f4 0x142b5f570
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::QSource<Workshop::BuildableAreaEvent>::eventSource'
 
 extern char Workshop_QSource_Workshop_BuildableAreaEvent_eventSource;
 void BSTEventSource_Workshop_BuildableAreaEvent_dtor(void *object);
@@ -3843,7 +3843,7 @@ void BSTEventSource_Workshop_BuildableAreaEvent_dtor(void *object);
 void atexit_Workshop_QSource_eventSource_BuildableAreaEvent() { BSTEventSource_Workshop_BuildableAreaEvent_dtor(&Workshop_QSource_Workshop_BuildableAreaEvent_eventSource); }
 
 // @f4 0x142b5f580
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::QSource<Workshop::ItemDestroyedEvent>::eventSource'
 
 extern char Workshop_QSource_Workshop_ItemDestroyedEvent_eventSource;
 void BSTEventSource_Workshop_ItemDestroyedEvent_dtor(void *object);
@@ -3851,7 +3851,7 @@ void BSTEventSource_Workshop_ItemDestroyedEvent_dtor(void *object);
 void atexit_Workshop_QSource_eventSource_ItemDestroyedEvent() { BSTEventSource_Workshop_ItemDestroyedEvent_dtor(&Workshop_QSource_Workshop_ItemDestroyedEvent_eventSource); }
 
 // @f4 0x142b5f590
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::QSource<Workshop::ItemGrabbedEvent>::eventSource'
 
 extern char Workshop_QSource_Workshop_ItemGrabbedEvent_eventSource;
 void BSTEventSource_Workshop_ItemGrabbedEvent_dtor(void *object);
@@ -3859,7 +3859,7 @@ void BSTEventSource_Workshop_ItemGrabbedEvent_dtor(void *object);
 void atexit_Workshop_QSource_eventSource_ItemGrabbedEvent() { BSTEventSource_Workshop_ItemGrabbedEvent_dtor(&Workshop_QSource_Workshop_ItemGrabbedEvent_eventSource); }
 
 // @f4 0x142b5f5a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::QSource<Workshop::ItemMovedEvent>::eventSource'
 
 extern char Workshop_QSource_Workshop_ItemMovedEvent_eventSource;
 void BSTEventSource_Workshop_ItemMovedEvent_dtor(void *object);
@@ -3867,7 +3867,7 @@ void BSTEventSource_Workshop_ItemMovedEvent_dtor(void *object);
 void atexit_Workshop_QSource_eventSource_ItemMovedEvent() { BSTEventSource_Workshop_ItemMovedEvent_dtor(&Workshop_QSource_Workshop_ItemMovedEvent_eventSource); }
 
 // @f4 0x142b5f5b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::QSource<Workshop::ItemPlacedEvent>::eventSource'
 
 extern char Workshop_QSource_Workshop_ItemPlacedEvent_eventSource;
 void BSTEventSource_Workshop_ItemPlacedEvent_dtor(void *object);
@@ -3875,7 +3875,7 @@ void BSTEventSource_Workshop_ItemPlacedEvent_dtor(void *object);
 void atexit_Workshop_QSource_eventSource_ItemPlacedEvent() { BSTEventSource_Workshop_ItemPlacedEvent_dtor(&Workshop_QSource_Workshop_ItemPlacedEvent_eventSource); }
 
 // @f4 0x142b5f5c0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::QSource<Workshop::ItemRepairedEvent>::eventSource'
 
 extern char Workshop_QSource_Workshop_ItemRepairedEvent_eventSource;
 void BSTEventSource_Workshop_ItemRepairedEvent_dtor(void *object);
@@ -3883,7 +3883,7 @@ void BSTEventSource_Workshop_ItemRepairedEvent_dtor(void *object);
 void atexit_Workshop_QSource_eventSource_ItemRepairedEvent() { BSTEventSource_Workshop_ItemRepairedEvent_dtor(&Workshop_QSource_Workshop_ItemRepairedEvent_eventSource); }
 
 // @f4 0x142b5f5d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::QSource<Workshop::ItemScrappedEvent>::eventSource'
 
 extern char Workshop_QSource_Workshop_ItemScrappedEvent_eventSource;
 void BSTEventSource_Workshop_ItemScrappedEvent_dtor(void *object);
@@ -3891,7 +3891,7 @@ void BSTEventSource_Workshop_ItemScrappedEvent_dtor(void *object);
 void atexit_Workshop_QSource_eventSource_ItemScrappedEvent() { BSTEventSource_Workshop_ItemScrappedEvent_dtor(&Workshop_QSource_Workshop_ItemScrappedEvent_eventSource); }
 
 // @f4 0x142b5f5e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::QSource<PickRefUpdateEvent>::eventSource'
 
 extern char Workshop_QSource_PickRefUpdateEvent_eventSource;
 void BSTEventSource_PickRefUpdateEvent_dtor(void *object);
@@ -3899,7 +3899,7 @@ void BSTEventSource_PickRefUpdateEvent_dtor(void *object);
 void atexit_Workshop_QSource_eventSource_PickRefUpdateEvent() { BSTEventSource_PickRefUpdateEvent_dtor(&Workshop_QSource_PickRefUpdateEvent_eventSource); }
 
 // @f4 0x142b5f5f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::QSource<Workshop::PlacementStatusEvent>::eventSource'
 
 extern char Workshop_QSource_Workshop_PlacementStatusEvent_eventSource;
 void BSTEventSource_Workshop_PlacementStatusEvent_dtor(void *object);
@@ -3907,7 +3907,7 @@ void BSTEventSource_Workshop_PlacementStatusEvent_dtor(void *object);
 void atexit_Workshop_QSource_eventSource_PlacementStatusEvent() { BSTEventSource_Workshop_PlacementStatusEvent_dtor(&Workshop_QSource_Workshop_PlacementStatusEvent_eventSource); }
 
 // @f4 0x142b5f600
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::QSource<Workshop::PowerOffEvent>::eventSource'
 
 extern char Workshop_QSource_Workshop_PowerOffEvent_eventSource;
 void BSTEventSource_Workshop_PowerOffEvent_dtor(void *object);
@@ -3915,7 +3915,7 @@ void BSTEventSource_Workshop_PowerOffEvent_dtor(void *object);
 void atexit_Workshop_QSource_eventSource_PowerOffEvent() { BSTEventSource_Workshop_PowerOffEvent_dtor(&Workshop_QSource_Workshop_PowerOffEvent_eventSource); }
 
 // @f4 0x142b5f610
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::QSource<Workshop::PowerOnEvent>::eventSource'
 
 extern char Workshop_QSource_Workshop_PowerOnEvent_eventSource;
 void BSTEventSource_Workshop_PowerOnEvent_dtor(void *object);
@@ -3923,7 +3923,7 @@ void BSTEventSource_Workshop_PowerOnEvent_dtor(void *object);
 void atexit_Workshop_QSource_eventSource_PowerOnEvent() { BSTEventSource_Workshop_PowerOnEvent_dtor(&Workshop_QSource_Workshop_PowerOnEvent_eventSource); }
 
 // @f4 0x142b5f620
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Workshop::QSource<Workshop::WorkshopModeEvent>::eventSource'
 
 extern char Workshop_QSource_Workshop_WorkshopModeEvent_eventSource;
 void BSTEventSource_Workshop_WorkshopModeEvent_dtor(void *object);
@@ -5672,7 +5672,7 @@ void DestroyINISetting_fWorkshopThinItemCeilingCheckHeight_Workshop()
 
 // @f4 0x142b60170
 namespace ns_atexit_PowerUtils_PowerGrid_GatherPowered_inputIsFalse {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::PowerGrid::GatherPowered::inputIsFalse'
 
 extern char PowerUtils_PowerGrid_GatherPowered_inputIsFalse;
 void BSFixedString_dtor(void *object);
@@ -5682,7 +5682,7 @@ void atexit_PowerUtils_PowerGrid_GatherPowered_inputIsFalse() { BSFixedString_dt
 
 // @f4 0x142b60180
 namespace ns_atexit_PowerUtils_PowerGrid_GatherPowered_inputIsTrue {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::PowerGrid::GatherPowered::inputIsTrue'
 
 extern char PowerUtils_PowerGrid_GatherPowered_inputIsTrue;
 void BSFixedString_dtor(void *object);
@@ -5751,7 +5751,7 @@ void atexit_Workshop_kReferenceEventSink()
 
 // @f4 0x142b60240
 namespace ns_atexit_PowerUtils_PowerGrid_GatherPowered_outputIsFalse {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::PowerGrid::GatherPowered::outputIsFalse'
 
 extern char PowerUtils_PowerGrid_GatherPowered_outputIsFalse;
 void BSFixedString_dtor(void *object);
@@ -5761,7 +5761,7 @@ void atexit_PowerUtils_PowerGrid_GatherPowered_outputIsFalse() { BSFixedString_d
 
 // @f4 0x142b60250
 namespace ns_atexit_PowerUtils_PowerGrid_GatherPowered_outputIsTrue {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::PowerGrid::GatherPowered::outputIsTrue'
 
 extern char PowerUtils_PowerGrid_GatherPowered_outputIsTrue;
 void BSFixedString_dtor(void *object);
@@ -5771,7 +5771,7 @@ void atexit_PowerUtils_PowerGrid_GatherPowered_outputIsTrue() { BSFixedString_dt
 
 // @f4 0x142b60260
 namespace ns_atexit_PowerUtils_PowerGrid_GatherPowered_outputIsUndetermined {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerUtils::PowerGrid::GatherPowered::outputIsUndetermined'
 
 extern char PowerUtils_PowerGrid_GatherPowered_outputIsUndetermined;
 void BSFixedString_dtor(void *object);
@@ -5781,7 +5781,7 @@ void atexit_PowerUtils_PowerGrid_GatherPowered_outputIsUndetermined() { BSFixedS
 
 // @f4 0x142b60270
 namespace ns_atexit_anonymous_namespace_IsValidSnapPoint_parentNameStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IsValidSnapPoint::parentNameStr'
 
 extern char parentNameStr;
 void BSFixedString_dtor(void *object);
@@ -5791,7 +5791,7 @@ void atexit_anonymous_namespace_IsValidSnapPoint_parentNameStr() { BSFixedString
 
 // @f4 0x142b60280
 namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_09033b36 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ForEachConnectPoint<<lambda> >::parentNameStr'
 
 extern char anonymous_namespace_ForEachConnectPoint_lambda_09033b36_parentNameStr;
 void BSFixedString_dtor(void *object);
@@ -5801,7 +5801,7 @@ void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_09033b3
 
 // @f4 0x142b60290
 namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_4b299c8a {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ForEachConnectPoint<<lambda> >::parentNameStr'
 
 extern char anonymous_namespace_ForEachConnectPoint_lambda_4b299c8a_parentNameStr;
 void BSFixedString_dtor(void *object);
@@ -5811,7 +5811,7 @@ void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_4b299c8
 
 // @f4 0x142b602a0
 namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_9dace970 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ForEachConnectPoint<<lambda> >::parentNameStr'
 
 extern char anonymous_namespace_ForEachConnectPoint_lambda_9dace970_parentNameStr;
 void BSFixedString_dtor(void *object);
@@ -5821,7 +5821,7 @@ void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_9dace97
 
 // @f4 0x142b602b0
 namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_711f7a2c {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ForEachConnectPoint<<lambda> >::parentNameStr'
 
 extern char anonymous_namespace_ForEachConnectPoint_lambda_711f7a2c_parentNameStr;
 void BSFixedString_dtor(void *object);
@@ -5831,7 +5831,7 @@ void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_711f7a2
 
 // @f4 0x142b602c0
 namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_7cb17451 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ForEachConnectPoint<<lambda> >::parentNameStr'
 
 extern char anonymous_namespace_ForEachConnectPoint_lambda_7cb17451_parentNameStr;
 void BSFixedString_dtor(void *object);
@@ -5861,7 +5861,7 @@ void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_5a6045c
 
 // @f4 0x142b602f0
 namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_e75324c6 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ForEachConnectPoint<<lambda> >::parentNameStr'
 
 extern char anonymous_namespace_ForEachConnectPoint_lambda_e75324c6_parentNameStr;
 void BSFixedString_dtor(void *object);

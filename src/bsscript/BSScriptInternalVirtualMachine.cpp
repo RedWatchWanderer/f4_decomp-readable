@@ -1,4 +1,6 @@
 // Functions of bsscript/BSScriptInternalVirtualMachine in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -31,6 +33,7 @@
 #include "layout/BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc.h"
 #include "layout/BSTScatterTableEntry_BSFixedString_Variable.h"
 #include "layout/BSTSmartPointer_Object.h"
+#include "BSTArray.inl"
 
 // @f4 0x14275a040  bsscript/BSScriptInternalVirtualMachine.h:126
 namespace ns_BSScript_Internal_AttachedScript_ctor_BSTSmartPointer {
@@ -3673,7 +3676,7 @@ struct Callable
 {
     virtual void unk00();
     virtual void unk01();
-    virtual void Invoke(void*& argument); // slot 2
+    virtual void _Do_call(void*& argument); // slot 2
 };
 
 struct Function
@@ -3691,7 +3694,7 @@ void Function::std_Func_class_operator_call_BSContainer_ForEachResult(void* argu
     {
         std::_Xbad_function_call();
     }
-    _Impl->Invoke(argument);
+    _Impl->_Do_call(argument);
 }
 
 // @f4 0x14275dea0  VC/functional:515
@@ -4397,17 +4400,6 @@ public:
     ~MemoryContextScope() { etMemContextS = uiSaved; }
 
     uint32_t uiSaved;
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
-    const char* QString() const;
-
-    const char* pData;
 };
 
 namespace BSStorageDefs
@@ -7487,84 +7479,16 @@ void* BSScript_Internal_VirtualMachine_scalar_deleting_dtor(void* apArg1, int ap
 }   // namespace ns_BSScript_Internal_VirtualMachine_scalar_deleting_dtor
 
 // @f4 0x142761790  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BSScript_StatsEvent_BSTArrayHeapAllocator_Add {
-typedef BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> HeapAllocatorFunctor;
-
-// The engine's heap-backed array of pointers.  src: reasoned name
-class EntryArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;    // 0x10
-};
-
-uint32_t BSTArray_BSTEventSink_BSScript_StatsEvent_BSTArrayHeapAllocator_Add(EntryArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    HeapAllocatorFunctor allocator(array);
-    uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (iindex != UINT32_MAX)
-    {
-        void** slot = static_cast<void**>(array->data) + iindex;
-        if (slot)
-            *slot = aValue;
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSScript_StatsEvent_BSTArrayHeapAllocator_Add
+namespace BSScript { struct StatsEvent; }
+template unsigned int BSTArray<BSTEventSink<BSScript::StatsEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSScript::StatsEvent>* const&);
 
 // @f4 0x1427617f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_Add
+namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_Add { class CodeTasklet; }   // BSScript::Internal::CodeTasklet
+template unsigned int BSTArray<ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_Add::CodeTasklet*, BSScrapArrayAllocator>::Add(ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_Add::CodeTasklet* const&);
 
 // @f4 0x142761850  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSScript_Internal_CodeTasklet_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSScript_Internal_CodeTasklet_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSTArrayHeapAllocator_Add { class CodeTasklet; }   // BSScript::Internal::CodeTasklet
+template unsigned int BSTArray<ns_BSTArray_BSScript_Internal_CodeTasklet_BSTArrayHeapAllocator_Add::CodeTasklet*, BSTArrayHeapAllocator>::Add(ns_BSTArray_BSScript_Internal_CodeTasklet_BSTArrayHeapAllocator_Add::CodeTasklet* const&);
 
 // @f4 0x1427618b0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine {
@@ -8362,132 +8286,48 @@ void BuildReloadListFunctor::BSScript_Internal_BuildReloadListFunctor_AddScriptT
 }   // namespace ns_BSScript_Internal_BuildReloadListFunctor_AddScriptToList
 
 // @f4 0x142762060  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSScript_StatsEvent {
-struct BSTEventSinkBSScript_StatsEvent;  // BSTEventSink<BSScript::StatsEvent>
-
-// BSTArray<BSTEventSink<BSScript::StatsEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSScript_StatsEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSScript_StatsEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSScript_StatsEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSScript_StatsEvent
+namespace BSScript { struct StatsEvent; }
+template unsigned int BSTArray<BSTEventSink<BSScript::StatsEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1427620a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator {
-struct BSScript_Internal_CodeTasklet;  // BSScript::Internal::CodeTasklet
-class ScrapHeap;
-
-// BSTArray<BSScript::Internal::CodeTasklet*, BSScrapArrayAllocator>
-struct BSScript_Internal_CodeTaskletPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScript_Internal_CodeTaskletPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSScript_Internal_CodeTasklet*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator
+namespace ns_BSTArray_AddUninitialized_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator { class CodeTasklet; }   // BSScript::Internal::CodeTasklet
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator::CodeTasklet*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1427620e0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSScript_Internal_CodeTasklet {
-struct BSScript_Internal_CodeTasklet;  // BSScript::Internal::CodeTasklet
-
-// BSTArray<BSScript::Internal::CodeTasklet*, BSTArrayHeapAllocator>
-struct BSScript_Internal_CodeTaskletPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScript_Internal_CodeTaskletPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSScript_Internal_CodeTasklet*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSScript_Internal_CodeTasklet
+namespace ns_BSTArray_AddUninitialized_BSScript_Internal_CodeTasklet { class CodeTasklet; }   // BSScript::Internal::CodeTasklet
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSScript_Internal_CodeTasklet::CodeTasklet*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142762120  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_FunctionMessage {
-struct BSScript_Internal_FunctionMessage;  // BSScript::Internal::FunctionMessage
-
-// BSTArray<BSScript::Internal::FunctionMessage, BSTArrayHeapAllocator>
-struct BSScript_Internal_FunctionMessageArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct FunctionMessage {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScript_Internal_FunctionMessageArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BSScript::Internal::FunctionMessage) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_FunctionMessage
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_FunctionMessage::FunctionMessage, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142762160  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_QueuedUnbindRefs {
-struct BSScript_Internal_VirtualMachine_QueuedUnbindRefs;  // BSScript::Internal::VirtualMachine::QueuedUnbindRefs
-
-// BSTArray<BSScript::Internal::VirtualMachine::QueuedUnbindRefs, BSTArrayHeapAllocator>
-struct BSScript_Internal_VirtualMachine_QueuedUnbindRefsArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct QueuedUnbindRefs {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScript_Internal_VirtualMachine_QueuedUnbindRefsArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSScript::Internal::VirtualMachine::QueuedUnbindRefs) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_QueuedUnbindRefs
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_QueuedUnbindRefs::QueuedUnbindRefs, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1427621a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator {
-struct BSScript_Internal_SuspendedStack;  // BSScript::Internal::SuspendedStack
-class ScrapHeap;
-
-// BSTArray<BSScript::Internal::SuspendedStack, BSScrapArrayAllocator>
-struct BSScript_Internal_SuspendedStackArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct SuspendedStack {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScript_Internal_SuspendedStackArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSScript::Internal::SuspendedStack) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator::SuspendedStack, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1427621e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSScript_Internal_SuspendedStack {
-struct BSScript_Internal_SuspendedStack;  // BSScript::Internal::SuspendedStack
-
-// BSTArray<BSScript::Internal::SuspendedStack, BSTArrayHeapAllocator>
-struct BSScript_Internal_SuspendedStackArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct SuspendedStack {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScript_Internal_SuspendedStackArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSScript::Internal::SuspendedStack) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BSScript_Internal_SuspendedStack
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSScript_Internal_SuspendedStack::SuspendedStack, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142762220  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Array {
@@ -8805,8 +8645,8 @@ void* BSTScatterTableHeapAllocator_Allocate_BSScriptInternalVirtualMachine(Array
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScriptInternalVirtualMachine
 
 // @f4 0x1427627c0  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_FunctionMessage_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -8832,72 +8672,16 @@ uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* res
 }
 
 // @f4 0x142762ba0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BSScript_StatsEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkBSScript_StatsEvent;  // BSTEventSink<BSScript::StatsEvent>
-
-// BSTArray<BSTEventSink<BSScript::StatsEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSScript_StatsEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSScript_StatsEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSScript_StatsEvent_BSTArrayHeapAllocator_Clear
+namespace BSScript { struct StatsEvent; }
+template void BSTArray<BSTEventSink<BSScript::StatsEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142762bd0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_Clear
+namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_Clear { class CodeTasklet; }   // BSScript::Internal::CodeTasklet
+template void BSTArray<ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_Clear::CodeTasklet*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142762c00  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSTArrayHeapAllocator_Clear {
-struct BSScript_Internal_CodeTasklet;  // BSScript::Internal::CodeTasklet
-
-// BSTArray<BSScript::Internal::CodeTasklet*, BSTArrayHeapAllocator>
-struct BSScript_Internal_CodeTaskletPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSScript_Internal_CodeTaskletPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSTArrayHeapAllocator_Clear { class CodeTasklet; }   // BSScript::Internal::CodeTasklet
+template void BSTArray<ns_BSTArray_BSScript_Internal_CodeTasklet_BSTArrayHeapAllocator_Clear::CodeTasklet*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142762c30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Clear {
@@ -10728,8 +10512,8 @@ BSTScatterTableBase_Iterator* BSTHashMapBase_End_uint64(BSTHashMapBase* object, 
 }   // namespace ns_BSTHashMapBase_End_uint64
 
 // @f4 0x142764610  bscore/BSTObjectArena.h:535
-// src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary300(const uintptr_t* fields, uintptr_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::End; description (ours): builds the current iterator state, following the next chunk when needed.
+uintptr_t* BSTObjectArena_FunctionMessage_BSTObjectArenaScrapAlloc_End(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
     uintptr_t pcurrPos = fields[5];
     if (chunk && pcurrPos >= chunk + 0x300) {
@@ -12144,7 +11928,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_1bea699f_GetErrorMsg(Messag
 
 // @f4 0x1427658e0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_305d2cc5_GetErrorMsg {
-// The interned string this unit builds and returns.  src: reasoned name (BSFixedString)
+// The interned string this unit builds and returns.  src: PDB 1.10.155 (name) (BSFixedString)
 struct BSFixedString {
     const char* pData;  // +0x00
 };
@@ -12734,10 +12518,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_7aa398cd_GetErrorMsg(Messag
 
 // @f4 0x142766210  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7ae6587c_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -12787,10 +12567,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_7ae6587c_GetErrorMsg(Cached
 
 // @f4 0x1427662e0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7d3df9f8_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -12933,10 +12709,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_86ddea8a_GetErrorMsg(Object
 
 // @f4 0x142766500  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_897dc3f8_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -13301,10 +13073,6 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 
 // @f4 0x142766ac0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d3213256_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;

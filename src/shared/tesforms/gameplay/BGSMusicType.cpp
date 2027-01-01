@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSMusicType in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -15,6 +16,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "layout/BSIMusicType.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -736,7 +738,7 @@ private:
     uint8_t cFormType;
 };
 
-void SetDwordBitAt10Mask8(uint32_t* form, bool initialized);
+void TESForm_SetInitialized(uint32_t* form, bool initialized);
 
 class BGSMusicTrackFormWrapper : public TESForm, public BSIMusicTrack {};
 
@@ -812,7 +814,7 @@ void BGSMusicType::InitItemImpl() {
         }
         if (uibadTracks)
             tracks.Remove(retained, uibadTracks);
-        SetDwordBitAt10Mask8(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
+        TESForm_SetInitialized(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
     }
 }
 }   // namespace ns_BGSMusicType_InitItemImpl
@@ -1286,10 +1288,11 @@ void* ConcreteFormFactory_BGSMusicType_113_GetFormName(ConcreteFormFactory_BGSMu
 }   // namespace ns_ConcreteFormFactory_BGSMusicType_113_GetFormName
 
 // @f4 0x1404bc4b0  bscore/BSTArray.inl:865
+// src: PDB 1.10.155 name BSTArray::GetIndex.
 typedef uint8_t Entry[4];
 
 // src: REASONED counts the entries between the two referenced pointers.
-ptrdiff_t Count4ByteEntriesFrom0To0(const Entry* const* start, const Entry* const* finish) {
+ptrdiff_t BSTArray_unsigned_int_BSTArrayHeapAllocator_GetIndex(const Entry* const* start, const Entry* const* finish) {
     return finish[0] - start[0];
 }
 
@@ -1352,20 +1355,20 @@ unsigned char BSIMusicType::QCycleTracks() const
 }   // namespace ns_BSIMusicType_QCycleTracks
 
 // @f4 0x1404bc500  bsmusic/BSIMusicType.h:111
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool DwordAt48EqualsWith4(const layout::BSIMusicType* fields) {
+// src: PDB 1.10.155 name BSIMusicType::QFinished; description (ours): compares an unsigned field with the requested or fixed value.
+bool BSIMusicType_QFinished(const layout::BSIMusicType* fields) {
     return fields->eTypeStatus == 0x4;
 }
 
 // @f4 0x1404bc510  bsmusic/BSIMusicType.h:110
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool DwordAt48EqualsWith3(const layout::BSIMusicType* fields) {
+// src: PDB 1.10.155 name BSIMusicType::QFinishing; description (ours): compares an unsigned field with the requested or fixed value.
+bool BSIMusicType_QFinishing(const layout::BSIMusicType* fields) {
     return fields->eTypeStatus == 0x3;
 }
 
 // @f4 0x1404bc520  bsmusic/BSIMusicType.h:109
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool DwordAt48EqualsWith2(const layout::BSIMusicType* fields) {
+// src: PDB 1.10.155 name BSIMusicType::QPaused; description (ours): compares an unsigned field with the requested or fixed value.
+bool BSIMusicType_QPaused(const layout::BSIMusicType* fields) {
     return fields->eTypeStatus == 0x2;
 }
 
@@ -1404,39 +1407,7 @@ unsigned char BSIMusicType::QUseTrackOrder() const
 }
 
 // @f4 0x1404bc610  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1429d0660  shared/tesforms/gameplay/BGSMusicType.cpp:31
 extern uint8_t sMusicTypeFactory[];

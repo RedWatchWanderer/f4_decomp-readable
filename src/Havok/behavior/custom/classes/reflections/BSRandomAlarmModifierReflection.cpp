@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141df2130  Havok/behavior/custom/classes/reflections/BSRandomAlarmModifierReflection.cpp:146
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -14,7 +14,7 @@ void finishLoadedObjectBSRandomAlarmModifier(void* apThis)
 
 // @f4 0x141df2150  Havok/behavior/custom/classes/reflections/BSRandomAlarmModifierReflection.cpp:152
 namespace ns_cleanupLoadedObjectBSRandomAlarmModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSRandomAlarmModifier;
 

@@ -1,4 +1,5 @@
 // Functions of game/ai/AIProcess_High in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
@@ -131,6 +132,8 @@
 #include "layout/NiTFlags_unsigned_int.h"
 #include "layout/NonMorphFaceManagement_InstanceData.h"
 #include "layout/TESRace.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 #include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140e5ca00  game/ai/AIProcess_High.cpp:11139
@@ -1518,7 +1521,7 @@ extern "C" void* pPlayer;
 struct RefObjectVtbl
 {
     void* m_pad000;                    // +0x00
-    void (*m_pDestroy)(void* aSelf);   // +0x08
+    void (*DeleteThis)(void* aSelf);   // +0x08
 };
 
 // A reference-counted object.  src: reasoned name
@@ -1538,14 +1541,14 @@ struct NiPointer_NiAVObject
 struct SelfVtbl
 {
     char pad000[0x460];
-    void* (*m_pfn460)(void* aSelf);  // +0x460
+    void* (*Get3D)(void* aSelf);  // +0x460
 };
 
 // The part of the global player's virtual table this routine reaches.  src: reasoned name
 struct GlobalVtbl
 {
     char pad000[0x590];
-    void* (*m_pfn590)(void* aSelf);  // +0x590
+    void* (*GetCurrent3D)(void* aSelf);  // +0x590
 };
 
 // The reference object.  src: reasoned name
@@ -1557,7 +1560,7 @@ struct Self
 };
 
 // Resolves the scene-graph node for the reference's extra data.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void FindActorEyeObject(Self* self, NiPointer_NiAVObject* arNode)
 {
     if (self == NULL)
@@ -1570,9 +1573,9 @@ void FindActorEyeObject(Self* self, NiPointer_NiAVObject* arNode)
 
     void* owner;
     if (self == pPlayer)
-        owner = ((GlobalVtbl*)((Self*)pPlayer)->m_pVtbl)->m_pfn590(pPlayer);
+        owner = ((GlobalVtbl*)((Self*)pPlayer)->m_pVtbl)->GetCurrent3D(pPlayer);
     else
-        owner = self->m_pVtbl->m_pfn460(self);
+        owner = self->m_pVtbl->Get3D(self);
 
     bool flag = true;
     NiAVObject* result = (NiAVObject*)BSUtilities_GetObjectByName(owner, (void*)((char*)pheadpart + 0x170), flag, flag);
@@ -1587,7 +1590,7 @@ void FindActorEyeObject(Self* self, NiPointer_NiAVObject* arNode)
         {
             long refs = _InterlockedDecrement(&old->m_uiRefCount);
             if (refs == 0)
-                old->m_pVtbl->m_pDestroy(old);
+                old->m_pVtbl->DeleteThis(old);
         }
     }
 }
@@ -1936,7 +1939,7 @@ struct NiRefObject {
 };
 struct vc4 {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern unsigned char pPlayer[];
@@ -2019,7 +2022,7 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
         if (t31 == (int)0) {
             (*(__int64*)((char*)(v1005)));
             v1115 = (__int64)(v1005);
-            ((vc4*)(v1115))->s1();
+            ((vc4*)(v1115))->DeleteThis();
         }
     }
     return;
@@ -2324,7 +2327,7 @@ struct BSResource_Entry
     void* Data;         // 0x20
 };
 
-// The owner.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData
 {
     char pad000[0x4a0];
@@ -2332,7 +2335,7 @@ struct HighProcessData
 };
 
 // Returns the object's payload when its state is valid.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void* GetLipAnim_Util(HighProcessData* arData)
 {
     if (arData->hLipSynchAnim != NULL)
@@ -2867,14 +2870,6 @@ class ClipGeneratorData;
 class BoundAnimationData;
 
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return pObject; }
-    T* pObject;
-};
-
 template <class M>
 class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR> {};
 
@@ -2914,7 +2909,7 @@ void SendAnimObjectEnterEvents(Actor& arActor, BSPointerHandleSmartPointer<BSPoi
 {
     BSScrapArray<InteractionUtils::InteractionData> actionIdlesA;
     actionIdlesA.Reserve(9);
-    InteractionUtils::CollectActionIdlesAndInteractionData((const TESObjectREFR&)arActor, arspFurniture.get(), 0x8a, false, actionIdlesA);
+    InteractionUtils::CollectActionIdlesAndInteractionData((const TESObjectREFR&)arActor, arspFurniture.getPtr(), 0x8a, false, actionIdlesA);
     if (actionIdlesA.size)
     {
         BSScrapArray<AnimationSystemUtils::UtilsClipData>& kClipsA = actionIdlesA[0].kClipsA;
@@ -3515,12 +3510,6 @@ struct HighProcessData
     uint64_t KnowledgeLock;
 };
 
-struct Actor
-{
-    uint8_t unk00[0x14];
-    uint32_t iFormID;
-};
-
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
@@ -4112,8 +4101,8 @@ public:
     virtual void PrecacheData(); virtual void WornArmorChanged(); virtual void ProcessTracking(); virtual void CreateActorMover();
     virtual void DestroyActorMover(); virtual void ShouldRespondToActorCollision(); virtual void CheckClampDamageModifier(); virtual void ValidateNewPath();
     virtual void InitiateSpectator();
-    virtual uint32_t GetViolentCrimeGold(const TESFaction* apFaction) const;      // slot 0x134 (guessed name)
-    virtual uint32_t GetNonViolentCrimeGold(const TESFaction* apFaction) const;   // slot 0x135 (guessed name)
+    virtual uint32_t GetViolentCrimeGoldValue(const TESFaction* apFaction) const;      // slot 0x134 (guessed name)
+    virtual uint32_t GetNonViolentCrimeGoldValue(const TESFaction* apFaction) const;   // slot 0x135 (guessed name)
 
     bool IsFightingOrAlarmed() const;
     bool IsPlayerResistingArrest();
@@ -4233,8 +4222,8 @@ bool CheckShouldArrest(Actor* apOwner, Actor* apTarget)
                 if (pfaction->GetPCAnEnemy() && pPlayer->GetCrimeGoldValue(pfaction) != 0) {
                     bflag = true;
                 } else {
-                    uint32_t iviolent = pPlayer->GetViolentCrimeGold(pfaction);
-                    uint32_t inonviolent = pPlayer->GetNonViolentCrimeGold(pfaction);
+                    uint32_t iviolent = pPlayer->GetViolentCrimeGoldValue(pfaction);
+                    uint32_t inonviolent = pPlayer->GetNonViolentCrimeGoldValue(pfaction);
                     if (iArrestOnSightNonViolent.uValue.i > 0 &&
                         inonviolent > (uint32_t)iArrestOnSightNonViolent.uValue.i) {
                         bflag = true;
@@ -4266,34 +4255,6 @@ bool Actor_ShouldSkipFallOutBehavior(void *owner, int state);
 uint32_t *Actor_GetActorHandle(void *target, uint32_t *outHandle);
 bool AIProcess_GetReactedToDeadBody(void *map, uint32_t *handle);
 
-// The owner of the lookup table this check runs against.
-struct Actor {
-    uint64_t unk000, SourceFiles, unk010, unk018;
-    uint64_t unk020, unk028, unk030, unk038;
-    uint64_t unk040, unk048, unk050, unk058;
-    uint64_t unk060, unk068, unk070, unk078;
-    uint64_t unk080, unk088, unk090, unk098;
-    uint64_t unk0a0, unk0a8, unk0b0, pParentCell;
-    uint64_t unk0c0, unk0c8, unk0d0, unk0d8;
-    uint64_t data_pObjectReference, unk0e8, pLoadedData, pInventoryList;
-    uint64_t spExtraList, unk108, unk110, pPostUpdateDispelList;
-    uint64_t unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158;
-    uint64_t unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198;
-    uint64_t unk1a0, unk1a8, unk1b0, unk1b8;
-    uint64_t unk1c0, unk1c8, unk1d0, unk1d8;
-    uint64_t unk1e0, unk1e8, unk1f0, unk1f8;
-    uint64_t unk200, unk208, unk210, unk218;
-    uint64_t unk220, unk228, unk230, unk238;
-    uint64_t unk240, unk248, unk250, unk258;
-    uint64_t unk260, unk268, unk270, unk278;
-    uint64_t unk280, unk288, unk290, unk298;
-    uint64_t unk2a0, unk2a8, unk2b0, unk2b8;
-    uint64_t unk2c0, unk2c8, unk2d0, unk2d8;
-    uint64_t unk2e0, unk2e8, pEditorLocForm, pEditorLocation;
-    void *pCurrentProcess;
-};
 
 // The object being checked.
 struct LookupTarget {
@@ -6795,10 +6756,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_4fd4d345(void* object, FlagValue a
 
 // @f4 0x140e67610  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_953a2414 {
-struct TESForm {
-    char field_00[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem {
     TESForm* Item_pObject;
@@ -8667,7 +8624,7 @@ namespace ns_NiPointer_ActorKnowledge_operator_assign_AIProcess_High {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -8688,7 +8645,7 @@ NiPointer_ActorKnowledge* NiPointer_ActorKnowledge_operator_assign_AIProcess_Hig
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -9798,10 +9755,11 @@ uint32_t Array::BSTArray_AddUninitialized_SubgraphIdentifier()
 }   // namespace ns_BSTArray_AddUninitialized_SubgraphIdentifier
 
 // @f4 0x140e6bdc0  bscore/BSTArray.inl:731
+// src: PDB 1.10.155 name BSTArray::AddUninitialized.
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
+uint32_t BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable, fields};
     return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
@@ -9833,7 +9791,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSKeyword_AITimeStamp(ArrayAllocato
 namespace ns_BSTObjectArena_Begin_AnimationSpeedInformationTypes {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -9849,13 +9807,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_AnimationSpeedInformationTypes(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_Begin_AnimationSpeedInformationTypes
@@ -10105,7 +10063,7 @@ struct BSTObjectArena {
 };
 
 // Destroys queued string items and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item_140e6c0d0();
@@ -10242,31 +10200,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSKeyword_AITimeStamp(void*, void*
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSKeyword_AITimeStamp
 
 // @f4 0x140e6c410  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_ActorKnowledge {
-extern "C" long _InterlockedDecrement(long volatile* value);
-
-
-
-template <class First, class Second> struct BSTTuple {
-    First first;
-    Second second;
-};
-
-template <class T, class Allocator> class BSTArray;
-template <> class BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge> >, BSTArrayHeapAllocator>
-    : public BSTArrayHeapAllocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
-
-// src: PC_PDB_2019 0x140e6c410
-void BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge> >, BSTArrayHeapAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
-{
-    typedef BSTTuple<unsigned int, NiPointer<ActorKnowledge> > Element;
-    Element* ploc = static_cast<Element*>(data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i)
-        ploc[i].~Element();
-}
-}   // namespace ns_BSTArray_DestructItems_ActorKnowledge
+template void BSTArray<BSTTuple<unsigned int,NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140e6c460  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_AnimationSpeedInformationTypes {
@@ -10463,18 +10397,7 @@ bool Object_140e6c5f0::TESPackage_FlyGetUseHeightOffset() const
 }
 
 // @f4 0x140e6c600  bscore/BSTArray.inl:481
-// BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct Object_140e6c600 {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
-};
-
-uint64_t* Object_140e6c600::BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_GetAt(uint32_t a_index)
-{
-    return &pBuffer[a_index];
-}
+template QueuedDialogueType* const& BSTArray<QueuedDialogueType*, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x140e6c610  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BGSKeyword_AITimeStamp {
@@ -10771,97 +10694,17 @@ void Array::BSTArray_AttractData_BSScrapArrayAllocator_InitialReserve(uint32_t a
 
 // @f4 0x140e6cb40  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_MarkerData {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_MarkerData(uint32_t count);
+struct MarkerData {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_MarkerData(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 40);
-}
 }   // namespace ns_BSTArray_InitialReserve_MarkerData
+template bool BSTArray<ns_BSTArray_InitialReserve_MarkerData::MarkerData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140e6cba0  bscore/BSTArray.inl:745
-namespace ns_BSTArray_Insert_ActorKnowledge {
-// addr: 0x140e6cba0
-// src: PC_PDB_2019 0x140e6cba0
-// src: public symbol name BSTArray<BSTTuple<unsigned int,NiPointer<ActorKnowledge> > >::Insert
-
-// BSTArrayBase::InsertUninitialized
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& allocator, void* items, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-
-struct ActorKnowledgePtr_140e6cba0
-{
-    ActorKnowledgePtr_140e6cba0(const ActorKnowledgePtr_140e6cba0& rhs)
-    {
-        ptr = rhs.ptr;
-        ActorKnowledge* p = rhs.ptr;
-        if (p)
-            _InterlockedIncrement(&p->m_uiRefCount);
-        ptr = p;
-    }
-
-    ActorKnowledge* ptr;
-};
-
-struct ActorKnowledgeTuple_140e6cba0
-{
-    uint32_t First;
-    ActorKnowledgePtr_140e6cba0 Second;
-};
-
-// inline forwarder for the uninitialized-slot insert
-inline bool InsertUninit_140e6cba0(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& f, void* d, uint32_t c, uint32_t i, uint32_t sz)
-{
-    return BSTArrayBase_InsertUninitialized(self, f, d, c, i, sz);
-}
-
-struct ActorKnowledgeArray_140e6cba0
-{
-    bool BSTArray_Insert_ActorKnowledge(uint32_t aiIndex, const ActorKnowledgeTuple_140e6cba0& aValue);
-
-    BSTArrayHeapAllocator alloc;
-    BSTArrayBase base;
-};
-
-bool ActorKnowledgeArray_140e6cba0::BSTArray_Insert_ActorKnowledge(uint32_t aiIndex, const ActorKnowledgeTuple_140e6cba0& aValue)
-{
-    bool bres = InsertUninit_140e6cba0(&base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&alloc), alloc.data, alloc.capacity, aiIndex, sizeof(ActorKnowledgeTuple_140e6cba0));
-    if (bres)
-        new (&((ActorKnowledgeTuple_140e6cba0*)alloc.data)[aiIndex]) ActorKnowledgeTuple_140e6cba0(aValue);
-    return bres;
-}
-}   // namespace ns_BSTArray_Insert_ActorKnowledge
+template bool BSTArray<BSTTuple<unsigned int,NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::Insert(unsigned int, const BSTTuple<unsigned int,NiPointer<ActorKnowledge>>&);
 
 // @f4 0x140e6cc30  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_InsertUninitialized_ActorKnowledge {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InsertUninitialized_ActorKnowledge(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_ActorKnowledge(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 16);
-}
-}   // namespace ns_BSTArray_InsertUninitialized_ActorKnowledge
+template bool BSTArray<BSTTuple<unsigned int,NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140e6ccb0  bspathfinding/BSPathingLocation.h:137
 namespace ns_BSPathingLocation_IsLoaded {
@@ -10880,7 +10723,7 @@ struct BSPathingCell {
     virtual bool QLoaded() = 0;  // vtable +0x50
 };
 
-// An object with an optional part at +0x20.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPathingLocation {
     char unknown000[0x20];
     BSPathingCell* spCell;
@@ -10896,36 +10739,10 @@ bool BSPathingLocation::BSPathingLocation_IsLoaded() const
 }   // namespace ns_BSPathingLocation_IsLoaded
 
 // @f4 0x140e6cd90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_MoveItems {
-struct QueuedDialogueType;  // QueuedDialogueType
-
-// BSTArray<QueuedDialogueType*, BSTArrayHeapAllocator>
-struct QueuedDialogueTypePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void QueuedDialogueTypePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(QueuedDialogueType*));
-}
-}   // namespace ns_BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<QueuedDialogueType*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e6cdc0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ActorKnowledge {
-struct BSTTupleUintNiPointerActorKnowledge;  // BSTTuple<uint,NiPointer<ActorKnowledge>>
-
-// BSTArray<BSTTuple<uint,NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>
-struct BSTTupleUintNiPointerActorKnowledgeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTTupleUintNiPointerActorKnowledgeArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSTTuple<uint,NiPointer<ActorKnowledge>>) */);
-}
-}   // namespace ns_BSTArray_MoveItems_ActorKnowledge
+template void BSTArray<BSTTuple<unsigned int,NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e6cdf0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSKeyword_AITimeStamp {
@@ -10974,10 +10791,11 @@ uint32_t RandomDialogueStoryEventProcessor_ProcessEvent(uint64_t self, uint64_t 
 }
 
 // @f4 0x140e6d370  shared/ai/ActorValue.h:221
+// src: PDB 1.10.155 name ActorValue::QIDLE_CHATTER_TIME_MAX.
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: REASONED reads the requested slot from the shared object.
-uint64_t ReadSharedQwordSlotF0() {
+uint64_t ActorValue_QIDLE_CHATTER_TIME_MAX() {
     return BSTSingletonImplicit_ActorValue_QInstance()[30];
 }
 
@@ -11343,7 +11161,7 @@ void BSTObjectArena_RemoveHeadPage_AnimationSpeedInformationTypes(NodeQueue* que
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -11961,7 +11779,7 @@ void BSTArrayInternal_SwapItems_Swap_uint(Arg* apItem1, Arg* apItem2)
 namespace ns_BSTObjectArena_begin_AnimationSpeedInformationTypes {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -11977,13 +11795,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_begin_AnimationSpeedInformationTypes(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_begin_AnimationSpeedInformationTypes
@@ -12558,7 +12376,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bdf4d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess_High {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess_High()
 {
@@ -12566,7 +12384,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess_H
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess_High
 
 // @f4 0x142bdf4e0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIProcess_High()
 {
@@ -12574,7 +12392,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIPro
 
 // @f4 0x142bdf4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess_High {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess_High()
 {
@@ -12583,7 +12401,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess_Hi
 
 // @f4 0x142bdf500
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AIProcess_High {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AIProcess_High()
 {
@@ -12592,7 +12410,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AIProcess_High()
 
 // @f4 0x142bdf510
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AIProcess_High {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AIProcess_High()
 {
@@ -12601,7 +12419,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AIProcess_High
 
 // @f4 0x142bdf520
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess_High {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess_High()
 {
@@ -12610,7 +12428,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess_High()
 
 // @f4 0x142bdf530
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_High {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
@@ -12620,7 +12438,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProce
 
 // @f4 0x142bdf540
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_High {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes;
 void BSFixedString_dtor(void *object);
@@ -12630,7 +12448,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIPr
 
 // @f4 0x142bdf550
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_AIProcess_High {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
@@ -12640,7 +12458,7 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 
 // @f4 0x142bdf560
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureSandboxExecState_AIProcess_High {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureSandboxExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureSandboxExecState;
 void BSFixedString_dtor(void *object);
@@ -12650,7 +12468,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureSandboxExecState_AIProcess_High() 
 
 // @f4 0x142bdf570
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_AIProcess_High {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
@@ -12660,7 +12478,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_AIProcess_High() { B
 
 // @f4 0x142bdf580
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_AIProcess_High {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandom,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -12670,7 +12488,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 
 // @f4 0x142bdf590
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_AIProcess_High {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandomExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
@@ -12680,7 +12498,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_AIProcess_High
 
 // @f4 0x142bdf5a0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_AIProcess_High {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequence,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -12690,7 +12508,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 
 // @f4 0x142bdf5b0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_AIProcess_High {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequenceExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
 void BSFixedString_dtor(void *object);
@@ -12700,7 +12518,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_AIProcess_Hi
 
 // @f4 0x142bdf5c0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_AIProcess_High {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void BSFixedString_dtor(void *object);
@@ -12710,7 +12528,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_AIProcess_High() 
 
 // @f4 0x142bdf5d0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_AIProcess_High {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
@@ -12719,7 +12537,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_AIProces
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_AIProcess_High
 
 // @f4 0x142bdf5e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStacked,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -12728,7 +12546,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 
 // @f4 0x142bdf5f0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_High {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStackedExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);
@@ -12738,7 +12556,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_Hig
 
 // @f4 0x142bdf600
 namespace ns_atexit_AttractionKeywordDelayMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AttractionKeywordDelayMap'
 
 extern char AttractionKeywordDelayMap_at_8;
 void BSTScatterTableBase_dtor_BGSKeyword_AITimeStamp(void *object);
@@ -12748,7 +12566,7 @@ void atexit_AttractionKeywordDelayMap() { BSTScatterTableBase_dtor_BGSKeyword_AI
 
 // @f4 0x142bdf610
 namespace ns_atexit_PlayerPerspectiveHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlayerPerspectiveHandler'
 
 extern char BSTEventSink_FirstThirdPersonSwitch_Event_vftable;
 extern void* PlayerPerspectiveHandler;
@@ -12761,7 +12579,7 @@ void atexit_PlayerPerspectiveHandler()
 
 // @f4 0x142bdf660
 namespace ns_atexit_eventProcessor {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::eventProcessor'
 
 extern char BSTEventSink_BGSEventProcessedEvent_vftable;
 extern void* eventProcessor;
@@ -12962,7 +12780,7 @@ void atexit_hNullLipHandleC()
 
 // @f4 0x142bdf950
 namespace ns_atexit_strLookupHead {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strLookupHead'
 
 extern char strLookupHead;
 void BSFixedString_dtor(void *object);

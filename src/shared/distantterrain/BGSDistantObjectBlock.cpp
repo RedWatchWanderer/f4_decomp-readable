@@ -698,7 +698,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
+    virtual uint64_t IsNode(uint64_t, uint64_t) = 0;
 };
 class DispatchInterface_38 {
 public:
@@ -715,7 +715,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsSubIndexTriShape() = 0;
 };
 
 uint64_t BGSDistantObjectBlock_GetMesh(uint64_t self, uint64_t auiMesh)
@@ -727,11 +727,11 @@ uint64_t BGSDistantObjectBlock_GetMesh(uint64_t self, uint64_t auiMesh)
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(value2) * 8));
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value5)->Invoke(auiMesh, value1);
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value5)->IsNode(auiMesh, value1);
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x128);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8);
         const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value9);
-        return reinterpret_cast<DispatchInterface_38*>(value9)->Invoke();
+        return reinterpret_cast<DispatchInterface_38*>(value9)->IsSubIndexTriShape();
     }
     return static_cast<uint64_t>(0);
 }
@@ -1666,7 +1666,7 @@ struct REntryCache {
     uint32_t uiGrowThreshold;
     uint32_t uiTotalAllocated;
 
-    void LockRead(uint32_t& spins) {
+    void AcquireReadCtrl(uint32_t& spins) {
         int32_t cur = lock & 0x7FFFFFFF;
         VolInt expected(cur);
         VolInt desired(cur + 1);
@@ -1737,7 +1737,7 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
     struct { uint32_t n; } uiSpins = { 0 };
 
     do {
-        LockRead(uiSpins.n);
+        AcquireReadCtrl(uiSpins.n);
         Entry** ppresult = BSResource_REntryCache_Search_BGSDistantObjectBlock(this, arID, &BSResource_REntryCache_deadbeef_BGSDistantObjectBlock);
         if (ppresult) {
             Entry* pFound = *ppresult;
@@ -2466,7 +2466,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -2492,7 +2492,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_361d5998(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -2514,7 +2514,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -2540,7 +2540,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_3ad60681(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -2562,7 +2562,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -2588,7 +2588,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_149f6884(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -2610,7 +2610,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -2636,7 +2636,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_bd2eb0f3(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -2658,7 +2658,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -2684,7 +2684,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_56806a34(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -2987,8 +2987,8 @@ void VisitAcquiredStatefulObjects(BSResource_REntryCache* objects, VisitContext*
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_lambda_56806a34
 
 // @f4 0x1407a9d20  bscore/bstintrusiverbtree.h:45
-// src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
-const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
+// src: PDB 1.10.155 name BSTIntrusiveRBTree::Iterate; description (ours): finds the neighboring node in tree order, ignoring the tagged parent color.
+const uintptr_t* BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
     if (node) {
         const uintptr_t* branch = reinterpret_cast<const uintptr_t*>(node[3]);
@@ -4597,7 +4597,7 @@ struct NiObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf3();
-    virtual Object6* vf4(BGSDistantObjectBlock*, void*);
+    virtual Object6* IsNode(BGSDistantObjectBlock*, void*);
 };
 
 struct Object6
@@ -4729,7 +4729,7 @@ unsigned int BGSBtoDB_EnableBlockVisibilityFunctor_operator_call(void* apArg1, v
             if (i < cur2->spNode->m_kChildren_m_usESize)
             {
                 NiObject* sub = (NiObject*)(((void**)cur2->spNode->m_kChildren_m_pBase)[i]);
-                Object6* result = sub->vf4(cur2, cur2->spNode);
+                Object6* result = sub->IsNode(cur2, cur2->spNode);
                 value9 = result->m128->m0->IsSubIndexTriShape();
             }
             else
@@ -5023,7 +5023,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -5049,7 +5049,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arID) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_BGSDistantObjectBlock(this, arID);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -5261,7 +5261,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BG
 // @f4 0x1407abdf0  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x400;
         if (begin >= limit) {
@@ -5277,13 +5277,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_BGSDistantObjectBlock(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 
@@ -6425,7 +6425,7 @@ extern "C" {
 void __fastcall BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(void* streamer, BSResource::StreamRequest** appDeadHead);
 BSResource::StreamRequest* __fastcall BSResource_Streamer_TableFind_BGSDistantObjectBlock(void* streamer, const BSResource::Entry* entry);
 BSResource::Entry* __fastcall BSResource_Streamer_AcquireEntry_BGSDistantObjectBlock(void* streamer, BSResource::StreamRequest* req, BSResource::CArgs* dst);
-BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_Iterate_BGSDistantObjectBlock(BSResource::StreamRequest* node);
+BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(BSResource::StreamRequest* node);
 void __fastcall BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(BSResource::StreamRequest* node);
 void __fastcall BSResource_Streamer_ReleaseRequestList_BGSDistantObjectBlock(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 }
@@ -6455,7 +6455,7 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
         if (preq) {
             pentry = BSResource_Streamer_AcquireEntry_BGSDistantObjectBlock(this, preq, &arArgsResult);
             if (preq == pLowest) {
-                pLowest = BSTIntrusiveRBTree_Iterate_BGSDistantObjectBlock(preq);
+                pLowest = BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(preq);
             }
             BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(preq);
             StreamRequest** ppSlot = preq->ppTableSlot;
@@ -7742,7 +7742,7 @@ struct Streamer {
     void UnscheduleRequest(StreamRequest* apReq);
 };
 
-StreamRequest* BSTIntrusiveRBTree_Iterate_BGSDistantObjectBlock(StreamRequest* apReq);
+StreamRequest* BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(StreamRequest* apReq);
 void BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(StreamRequest* apReq);
 
 // BSResource::Streamer::UnscheduleRequest  src: PDB 1.10.155
@@ -7751,7 +7751,7 @@ void BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(StreamRequest* apReq);
 void Streamer::UnscheduleRequest(StreamRequest* apReq)
 {
     if (apReq == pLowest)
-        pLowest = BSTIntrusiveRBTree_Iterate_BGSDistantObjectBlock(apReq);
+        pLowest = BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(apReq);
     BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(apReq);
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_BGSDistantObjectBlock
@@ -7902,7 +7902,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSDistantObjectBlock()
 
 // @f4 0x142bbe820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDistantObjectBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDistantObjectBlock()
 {
@@ -7911,7 +7911,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDistantO
 
 // @f4 0x142bbe830
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSDistantObjectBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTrait...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSDistantObjectBlock()
 {
@@ -7919,7 +7919,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSDista
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSDistantObjectBlock
 
 // @f4 0x142bbe840
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSDistantObjectBlock()
 {
@@ -7927,7 +7927,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSDistant
 
 // @f4 0x142bbe850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantObjectBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSB...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantObjectBlock()
 {
@@ -7936,7 +7936,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantObje
 
 // @f4 0x142bbe860
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDistantObjectBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDistantObjectBlock()
 {
@@ -7945,7 +7945,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDi
 
 // @f4 0x142bbe870
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantObjectBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantObjectBlock()
 {
@@ -7954,7 +7954,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantOb
 
 // @f4 0x142bbe880
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDistantObjectBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDistantObjectBlock()
 {

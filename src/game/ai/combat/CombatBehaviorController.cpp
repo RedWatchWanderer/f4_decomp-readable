@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorController in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -39,6 +40,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -980,7 +982,7 @@ extern "C" bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource
 // Grows the table.  src: traced callee
 extern "C" void BSTScatterTableBase_Rehash_CombatBehaviorResource(void* pMap);
 
-// The key/value entry the map stores.  src: reasoned name
+// The key/value entry the map stores.  src: PDB 1.10.155 (name)
 struct CombatBehaviorResource {
     uint8_t m_pad00[0x18];
     uint64_t ResourceID;   // +0x18
@@ -1000,7 +1002,7 @@ struct CombatBehaviorController {
 };
 
 // Registers the entry in the table, growing it until the insert succeeds.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void CombatBehaviorController::AddResource(CombatBehaviorResource* apResource)
 {
     Map* pMap = (Map*)((char*)this + 8);
@@ -2205,6 +2207,7 @@ void BSTScatterTableBase_ForEachImpl_CombatBehaviorResource(BSTScatterTableBase*
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_CombatBehaviorResource
 
 // @f4 0x1410c1410  bscore/BSTScatterTable.h:342
+// src: PDB 1.10.155 name BSTScatterTableKernel::GetAt.
 struct ScatterLookupEntry {
     uintptr_t Key;
     void* Value;
@@ -2219,8 +2222,8 @@ struct ScatterLookupTable {
     ScatterLookupEntry* pTerminator;
 };
 
-// src: reasoned name from the masked hash lookup and collision chain.
-bool FindScatterValue(const ScatterLookupTable* table, const ScatterLookupEntry* entries,
+// description (ours): from the masked hash lookup and collision chain.
+bool BSTScatterTableKernel_BSFixedString_CombatBehaviorResource_ptr_GetAt_CombatBehaviorResource_ptr(const ScatterLookupTable* table, const ScatterLookupEntry* entries,
                       uint32_t hash, const uintptr_t& key, void*& value)
 {
     const ScatterLookupEntry* match = nullptr;
@@ -2714,7 +2717,7 @@ InitObject* BSTHashMapBase_ctor_CombatBehaviorThread(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2821,7 +2824,7 @@ InitObject* BSTScrapHashMap_unsigned_int_CombatBehaviorThread_ctor(InitObject* s
     self->vtable = &BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3030,7 +3033,7 @@ void BSTScatterTableBase_dtor_CombatBehaviorResource(BSTScatterTableBase* table)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3051,7 +3054,7 @@ RefCell42a* NiPointer_CombatBehaviorResource_operator_assign(RefCell42a* self, R
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3107,36 +3110,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorResource(void* apA
 }
 
 // @f4 0x1410c2310  bscore/BSTArray.inl:584
-namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<CombatBehaviorThread*, BSScrapArrayAllocator>::Add(CombatBehaviorThread* const&);
 
 // @f4 0x1410c2370  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Add {
@@ -3160,23 +3134,7 @@ uint32_t CombatBehaviorThreadPtrArray::Add(CombatBehaviorThread* const& aValue)
 }   // namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Add
 
 // @f4 0x1410c23d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_AddUninitialized {
-struct CombatBehaviorThread;  // CombatBehaviorThread
-class ScrapHeap;
-
-// BSTArray<CombatBehaviorThread*, BSScrapArrayAllocator>
-struct CombatBehaviorThreadPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatBehaviorThreadPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatBehaviorThread*));
-}
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<CombatBehaviorThread*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1410c2410  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_AddUninitialized {
@@ -3217,30 +3175,7 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatBehaviorResource(ArrayAllocato
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatBehaviorResource
 
 // @f4 0x1410c2500  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Clear
+template void BSTArray<CombatBehaviorThread*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1410c2530  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Clear {
@@ -3992,7 +3927,7 @@ static inline BSTScatterTableEntry_unsigned_int_CombatBehaviorThread_ptr* AllocE
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;
@@ -4558,7 +4493,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142beb3a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorController()
 {
@@ -4567,7 +4502,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142beb3b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorController()
 {
@@ -4576,7 +4511,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142beb3c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorController()
 {

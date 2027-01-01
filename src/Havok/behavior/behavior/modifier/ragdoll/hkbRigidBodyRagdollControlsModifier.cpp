@@ -272,7 +272,7 @@ hkbRigidBodyRagdollControlsModifier::hkbRigidBodyRagdollControlsModifier(hkFinis
 
 // @f4 0x141ef25d0  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlsModifier.h:27
 namespace ns_hkbRigidBodyRagdollControlsModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -312,7 +312,7 @@ void hkbRigidBodyRagdollControlsModifier_operator_delete(GameObject* object, uin
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ef2650

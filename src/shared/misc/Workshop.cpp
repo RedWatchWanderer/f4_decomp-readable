@@ -4394,7 +4394,7 @@ struct BSTSetBase {
     BSTScatterTableEntry* pTable;      // +0x28
 };
 
-// The object whose key is looked up.  src: reasoned name
+// The object whose key is looked up.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char pad00[0x14];
     uint32_t iFormID;     // +0x14
@@ -14509,9 +14509,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -14533,13 +14533,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_a927b49a(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Workshop_lambda_a927b49a_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -14650,9 +14650,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -14674,13 +14674,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_4a399da0(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Workshop_lambda_4a399da0_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -14701,9 +14701,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -14725,13 +14725,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Workshop_lambda_c99006e5_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -14955,9 +14955,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    NiAVObject* (*getOwner)(NiAVObject* self);
+    NiAVObject* (*IsNode)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(NiAVObject* self);
+    void* (*IsbhkNPCollisionObject)(NiAVObject* self);
 };
 
 struct NiAVObject {
@@ -14979,13 +14979,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(NiAVObject* apAVObject
     int econtrol = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             econtrol = Workshop_lambda_e42b014b_operator_call(visitor, child);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int icount = owner->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -15006,9 +15006,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    NiAVObject* (*getOwner)(NiAVObject* self);
+    NiAVObject* (*IsNode)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(NiAVObject* self);
+    void* (*IsbhkNPCollisionObject)(NiAVObject* self);
 };
 
 struct NiAVObject {
@@ -15030,13 +15030,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7(NiAVObject* apAVObject
     int econtrol = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             econtrol = Workshop_lambda_f4853aa7_operator_call(visitor, child);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int icount = owner->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -15539,7 +15539,7 @@ namespace ns_std_Callable_obj_ApplyX_GridAdjacencyMapNode {
 struct ActorValue
 {
     char pad0[0x410];
-    void* pLOGIC_OUTPUT; // +0x410
+    ActorValueInfo* pLOGIC_OUTPUT; // +0x410
 };
 
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);

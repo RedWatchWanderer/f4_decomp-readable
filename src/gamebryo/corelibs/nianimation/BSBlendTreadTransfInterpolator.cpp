@@ -166,7 +166,7 @@ bool BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator_Interpolator
 }   // namespace ns_BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c2bbe0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:40
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSBlendTreadTransfInterpolator::Create
 void BSBlendTreadTransfInterpolator_CreateObject();
 
 void CreateNS_BSBlendTreadTransfInterpolator_Create(void)

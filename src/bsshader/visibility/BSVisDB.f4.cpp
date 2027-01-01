@@ -1,9 +1,11 @@
 // Functions of bsshader/visibility/BSVisDB in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "BSFixedString.h"
 
 // @f4 0x1427b6750  bsshader/visibility/BSVisDB.cpp:76
 namespace ns_BSPrecomputedVisibility_BSVisDB_InitSDM {
@@ -100,7 +102,7 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(void* queue);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_128_Next(void* queue);
 extern void BSResource_Streamer_ScheduleRequest_BSPrecomputedVisibility(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
@@ -123,7 +125,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(SchedProtect);
     bool bScheduled = false;
 
-    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(kQueue)) {
+    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_128_Next(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_128_Next(kQueue)) {
         _mm_mfence();
         Entry* pEntry = preq->pEntry;
         if (pEntry) {
@@ -165,13 +167,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 // @f4 0x1427b9410  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSPrecomputedVisibility {
 // src: PDB 1.10.155
-
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer { public: T* p; };
@@ -257,13 +252,6 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSPrecomputedVisibility::
 
 // @f4 0x1427b98d0  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSPrecomputedVisibility {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {

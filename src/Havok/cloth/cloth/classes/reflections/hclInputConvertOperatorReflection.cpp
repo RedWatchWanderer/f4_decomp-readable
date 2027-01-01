@@ -8,7 +8,7 @@
 
 // @f4 0x141dfbe40  Havok/cloth/cloth/classes/reflections/hclInputConvertOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclInputConvertOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclInputConvertOperator;
 

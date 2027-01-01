@@ -3576,7 +3576,7 @@ int Scaleform_Render_Hairliner_cmpEdges(const FanEdgeType* a, const FanEdgeType*
 
 // @f4 0x142392c10  Scaleform/render/Render_Hairliner.cpp:127
 namespace ns_Scaleform_Render_Hairliner_cmpHorizontalEdges {
-// Same code as 0x142377440 (matched). Original name unknown.
+// Same code as 0x142377440 (matched). Original: Scaleform::Render::Hairliner::cmpHorizontalEdges
 
 struct HorizontalEdgeType
 {
@@ -3594,7 +3594,7 @@ bool HorizontalEdgeType::Scaleform_Render_Hairliner_cmpHorizontalEdges(const Hor
 
 // @f4 0x142392c20  Scaleform/render/Render_Hairliner.cpp:103
 namespace ns_Scaleform_Render_Hairliner_cmpMonoChains {
-// Same code as 0x142377450 (matched). Original name unknown.
+// Same code as 0x142377450 (matched). Original: Scaleform::Render::Hairliner::cmpMonoChains
 
 struct MonoChainType
 {

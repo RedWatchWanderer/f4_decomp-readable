@@ -1208,7 +1208,7 @@ struct BSPathingStreamRead {
     virtual void Unused7();
     virtual void Unused8();
     virtual void Unused9();
-    virtual void ReadFlag(bool* value);
+    virtual void DoRead(bool* value);
 };
 
 // src: RTTI (slot 12 of the anonymous-namespace MovementHandlerAgentTranslationControllerLoadScrapper's vtable); the
@@ -1216,7 +1216,7 @@ struct BSPathingStreamRead {
 void MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame(MovementHandlerAgentTranslationControllerLoadScrapper* object, BSPathingStreamRead& arStream)
 {
     bool btoScrap = false;
-    arStream.ReadFlag(&btoScrap);
+    arStream.DoRead(&btoScrap);
     uint32_t value;
     arStream.ReadValue(&value);
 }
@@ -1282,7 +1282,7 @@ void* MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType()
 
 // @f4 0x142c03040
 namespace ns_atexit_MovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementHandlerAgentAngleControllerLoadScrapper {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'MovementAgentSaveLoadCompatibility::InitSDM::autoRegisterMovementHandlerAgentAngleControllerLoadScrapper'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentAngleControllerLoadScrapper;
@@ -1294,7 +1294,7 @@ void atexit_MovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementHandl
 }   // namespace ns_atexit_MovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementHandlerAgentAngleControllerLoadScrapper
 
 // @f4 0x142c03050
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'MovementAgentSaveLoadCompatibility::InitSDM::autoRegisterMovementHandlerAgentLargeDeltaLoadScrapper'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentLargeDeltaLoadScrapper;
@@ -1306,7 +1306,7 @@ void atexit_MovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementHandl
 
 // @f4 0x142c03060
 namespace ns_atexit_MovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementHandlerAgentTranslationControllerLoadScrapper {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'MovementAgentSaveLoadCompatibility::InitSDM::autoRegisterMovementHandlerAgentTranslationControllerLoadScrapper'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentTranslationControllerLoadScrapper;
@@ -1319,7 +1319,7 @@ void atexit_MovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementHandl
 
 // @f4 0x142c03070
 namespace ns_atexit_anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MovementHandlerAgentAngleControllerLoadScrapper::QClassAgentType::typeString'
 
 extern char anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString;
 void BSFixedString_dtor(void *object);
@@ -1329,7 +1329,7 @@ void atexit_anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_
 
 // @f4 0x142c03080
 namespace ns_atexit_anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MovementHandlerAgentLargeDeltaLoadScrapper::QClassAgentType::typeString'
 
 extern char anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString;
 void BSFixedString_dtor(void *object);
@@ -1338,7 +1338,7 @@ void atexit_anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClas
 }   // namespace ns_atexit_anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString
 
 // @f4 0x142c03090
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MovementHandlerAgentTranslationControllerLoadScrapper::QClassAgentType::typeString'
 
 extern char anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_typeString;
 void BSFixedString_dtor(void *object);

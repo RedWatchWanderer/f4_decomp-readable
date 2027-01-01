@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESQuest in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -62,6 +63,9 @@
 #include "layout/BGSRefAlias_GenericFillData.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSTArray_unsigned_int.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1405edcf0  bscore/bstscrapset.h:48
 namespace ns_BSTScrapSet_TESQuest_ctor {
@@ -2711,7 +2715,7 @@ struct AliasVtable {
     void* unk00;
     void* unk08;
     void* unk10;
-    Validated* (*unk18)(BGSBaseAlias* alias);
+    Validated* (*QType)(BGSBaseAlias* alias);
 };
 
 struct BGSBaseAlias {
@@ -2744,8 +2748,8 @@ extern uint32_t hPlayer;
 
 void* BGSRefAlias_QDisplayName(BGSBaseAlias* alias);
 bool ResolveHandle(const uint32_t* handle, BSPointerHandleSmartPointer& out);
-BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* list);
-void AssignStaticFixedString(void* data);
+BSExtraData* ExtraDataList_GetTextData(const ExtraDataList* list);
+void ExtraTextDisplayData_ClearCachedName(void* data);
 
 struct TextDataClearFunc {
     int operator()(BGSBaseAlias* apAlias);
@@ -2756,9 +2760,9 @@ int TextDataClearFunc::operator()(BGSBaseAlias* apAlias)
     if (apAlias == 0)
         return 1;
 
-    Validated* validated = apAlias->vtable->unk18(apAlias);
+    Validated* validated = apAlias->vtable->QType(apAlias);
     if (validated->unk00 != BGSRefAlias_Type) {
-        validated = apAlias->vtable->unk18(apAlias);
+        validated = apAlias->vtable->QType(apAlias);
         if (validated->unk00 != BGSRefAlias_CollType)
             return 1;
     }
@@ -2797,9 +2801,9 @@ int TextDataClearFunc::operator()(BGSBaseAlias* apAlias)
     if (found == 0)
         return 1;
 
-    BSExtraData* textData = GetTextDisplayDataExtraData(found->spExtraList);
+    BSExtraData* textData = ExtraDataList_GetTextData(found->spExtraList);
     if (textData != 0)
-        AssignStaticFixedString(textData);
+        ExtraTextDisplayData_ClearCachedName(textData);
 
     BSHandleRefObject* counter = &found->counter;
     long remaining = _InterlockedExchangeAdd(&counter->m_uiRefCount, -1) - 1;
@@ -3362,258 +3366,39 @@ uint32_t BSTArray_SharedConditionCache_BSTArrayHeapAllocator_Add(PointerArray* a
 }   // namespace ns_BSTArray_SharedConditionCache_BSTArrayHeapAllocator_Add
 
 // @f4 0x1405f1470  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_QuestStatus_Event_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_QuestStatus_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_QuestStatus_Event_BSTArrayHeapAllocator_Add
+namespace QuestStatus { struct Event; }
+template unsigned int BSTArray<BSTEventSink<QuestStatus::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<QuestStatus::Event>* const&);
 
 // @f4 0x1405f14d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_TESQuestEvent_Event_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_TESQuestEvent_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_TESQuestEvent_Event_BSTArrayHeapAllocator_Add
+namespace TESQuestEvent { struct Event; }
+template unsigned int BSTArray<BSTEventSink<TESQuestEvent::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<TESQuestEvent::Event>* const&);
 
 // @f4 0x1405f1530  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add
+class BGSBaseAlias;
+template unsigned int BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::Add(BGSBaseAlias* const&);
 
 // @f4 0x1405f1590  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSLocation_BSScrapArrayAllocator_Add_TESQuest {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BGSLocation_BSScrapArrayAllocator_Add_TESQuest(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSLocation_BSScrapArrayAllocator_Add_TESQuest
+template unsigned int BSTArray<BGSLocation*, BSScrapArrayAllocator>::Add(BGSLocation* const&);
 
 // @f4 0x1405f15f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_Add {
-// BGSQuestInstanceText  // src: PDB 1.10.155
-struct BGSQuestInstanceText;
-
-// BSTArray<BGSQuestInstanceText *,BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct BSTArray_BGSQuestInstanceText_ptr
-{
-    BGSQuestInstanceText** pBuffer; // +0x00
-    uint32_t iAllocSize;            // +0x08
-    uint32_t pad;                   // +0x0c
-    BSTArrayBase base;              // +0x10
-};
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct HeapAllocatorFunctor
-{
-    const void* vftable;
-    BSTArray_BGSQuestInstanceText_ptr* owner;
-};
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::`vftable'  // src: PDB 1.10.155
-extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-// BSTArrayBase::AddUninitialized  // src: PDB 1.10.155
-uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, HeapAllocatorFunctor* functor, uint32_t allocSize, uint32_t itemSize);
-
-// BSTArray<BGSQuestInstanceText *,BSTArrayHeapAllocator>::Add  // src: PDB 1.10.155
-uint32_t BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_Add(BSTArray_BGSQuestInstanceText_ptr* array, BGSQuestInstanceText** aValue)
-{
-    HeapAllocatorFunctor functor;
-    functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.owner = array;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
-    if (iindex != 0xFFFFFFFFu)
-    {
-        BGSQuestInstanceText** dest = &array->pBuffer[iindex];
-        if (dest != nullptr)
-            *dest = *aValue;
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_Add
+class BGSQuestInstanceText;
+template unsigned int BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator>::Add(BGSQuestInstanceText* const&);
 
 // @f4 0x1405f1650  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSScene_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BGSScene*, BSTArrayHeapAllocator>::Add(BGSScene* const&);
 
 // @f4 0x1405f16b0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_TESGlobal_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<TESGlobal*, BSTArrayHeapAllocator>::Add(TESGlobal*&&);
 
 // @f4 0x1405f1710  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_Add {
-// A scrap-heap array of pointers, laid out as the engine's dynamic array.
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t BSTArray_TESQuest_BSScrapArrayAllocator_Add(void* const& item);
-};
-
-// Appends the item and returns its index, or -1 when the array could not grow.
-uint32_t ScrapPointerArray::BSTArray_TESQuest_BSScrapArrayAllocator_Add(void* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t iindex = AddUninitialized(functor, capacity, sizeof(void*));
-    if (iindex != 0xFFFFFFFF) {
-        new (&static_cast<void**>(data)[iindex]) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<TESQuest*, BSScrapArrayAllocator>::Add(TESQuest* const&);
 
 // @f4 0x1405f1770  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESQuestStage_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESQuestStage_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESQuestStage_BSTArrayHeapAllocator_Add
+class TESQuestStage;
+template unsigned int BSTArray<TESQuestStage*, BSTArrayHeapAllocator>::Add(TESQuestStage* const&);
 
 // @f4 0x1405f17d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESTopic_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<TESTopic*, BSTArrayHeapAllocator>::Add(TESTopic* const&);
 
 // @f4 0x1405f1830  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Add {
@@ -3868,222 +3653,50 @@ uint32_t BSTArray_SharedConditionCache_BSTArrayHeapAllocator_AddUninitialized(Bh
 }   // namespace ns_BSTArray_SharedConditionCache_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1405f1db0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_QuestStatus {
-struct BSTEventSinkQuestStatus_Event;  // BSTEventSink<QuestStatus::Event>
-
-// BSTArray<BSTEventSink<QuestStatus::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkQuestStatus_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkQuestStatus_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkQuestStatus_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_QuestStatus
+namespace QuestStatus { struct Event; }
+template unsigned int BSTArray<BSTEventSink<QuestStatus::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405f1df0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TESQuestEvent {
-struct BSTEventSinkTESQuestEvent_Event;  // BSTEventSink<TESQuestEvent::Event>
-
-// BSTArray<BSTEventSink<TESQuestEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTESQuestEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkTESQuestEvent_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESQuestEvent_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_TESQuestEvent
+namespace TESQuestEvent { struct Event; }
+template unsigned int BSTArray<BSTEventSink<TESQuestEvent::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405f1e30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSBaseAlias;  // BGSBaseAlias
-
-// BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>
-struct BGSBaseAliasPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSBaseAliasPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSBaseAlias*));
-}
-}   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_AddUninitialized
+class BGSBaseAlias;
+template unsigned int BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405f1e70  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSQuestInstanceText;  // BGSQuestInstanceText
-
-// BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator>
-struct BGSQuestInstanceTextPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSQuestInstanceTextPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSQuestInstanceText*));
-}
-}   // namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_AddUninitialized
+class BGSQuestInstanceText;
+template unsigned int BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405f1eb0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSScene;  // BGSScene
-
-// BSTArray<BGSScene*, BSTArrayHeapAllocator>
-struct BGSScenePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSScenePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSScene*));
-}
-}   // namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSScene*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405f1ef0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESGlobal_BSTArrayHeapAllocator_AddUninitialized {
-struct TESGlobal;  // TESGlobal
-
-// BSTArray<TESGlobal*, BSTArrayHeapAllocator>
-struct TESGlobalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESGlobalPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESGlobal*));
-}
-}   // namespace ns_BSTArray_TESGlobal_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESGlobal*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405f1f30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_AddUninitialized {
-struct TESQuest;  // TESQuest
-class ScrapHeap;
-
-// BSTArray<TESQuest*, BSScrapArrayAllocator>
-struct TESQuestPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESQuestPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESQuest*));
-}
-}   // namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<TESQuest*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1405f1f70  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESQuestStage_BSTArrayHeapAllocator_AddUninitialized {
-struct TESQuestStage;  // TESQuestStage
-
-// BSTArray<TESQuestStage*, BSTArrayHeapAllocator>
-struct TESQuestStagePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESQuestStagePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESQuestStage*));
-}
-}   // namespace ns_BSTArray_TESQuestStage_BSTArrayHeapAllocator_AddUninitialized
+class TESQuestStage;
+template unsigned int BSTArray<TESQuestStage*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405f1fb0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_AddUninitialized {
-struct TESTopic;  // TESTopic
-
-// BSTArray<TESTopic*, BSTArrayHeapAllocator>
-struct TESTopicPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESTopicPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESTopic*));
-}
-}   // namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESTopic*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405f1ff0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESCondition_BSScrapArrayAllocator_AddUninitialized {
-struct TESCondition;  // TESCondition
-class ScrapHeap;
-
-// BSTArray<TESCondition*, BSScrapArrayAllocator>
-struct TESConditionPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESConditionPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESCondition*));
-}
-}   // namespace ns_BSTArray_TESCondition_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<TESCondition const*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1405f2030  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TESFile_uint {
-struct BSTTupleTESFileUint;  // BSTTuple<TESFile*,uint>
-
-// BSTArray<BSTTuple<TESFile*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleTESFileUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleTESFileUintArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<TESFile*,uint>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_TESFile_uint
+template unsigned int BSTArray<BSTTuple<TESFile*,unsigned int>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405f2070  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSLocationReferenceIDArray {
-struct BGSLocationReferenceIDArray;  // BGSLocationReferenceIDArray
-
-// BSTArray<BGSLocationReferenceIDArray, BSTArrayHeapAllocator>
-struct BGSLocationReferenceIDArrayArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BGSLocationReferenceIDArray {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSLocationReferenceIDArrayArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BGSLocationReferenceIDArray) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BGSLocationReferenceIDArray
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSLocationReferenceIDArray::BGSLocationReferenceIDArray, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405f20b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_AddUninitialized {
@@ -4104,10 +3717,11 @@ uint32_t Anonymous_namespace_UNLOADED_NPC_DATAArray::AddUninitialized()
 }   // namespace ns_BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1405f20f0  bscore/BSTArray.inl:731
+// src: PDB 1.10.155 name BSTArray::AddUninitialized.
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
+uint32_t BSTArray_BSPointerHandle_TESObjectREFR_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable, fields};
     return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
@@ -4663,7 +4277,7 @@ template bool StageScatterTable::BaseInsert(unsigned int, const BSTArray<TESQues
 namespace ns_BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x400;
         if (begin >= limit) {
@@ -4679,13 +4293,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_Begin
@@ -4740,271 +4354,44 @@ void BSTArray_SharedConditionCache_BSTArrayHeapAllocator_Clear(BGSKeywordPtrArra
 }   // namespace ns_BSTArray_SharedConditionCache_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1405f2910  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_QuestStatus_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkQuestStatus_Event;  // BSTEventSink<QuestStatus::Event>
-
-// BSTArray<BSTEventSink<QuestStatus::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkQuestStatus_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkQuestStatus_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_QuestStatus_Event_BSTArrayHeapAllocator_Clear
+namespace QuestStatus { struct Event; }
+template void BSTArray<BSTEventSink<QuestStatus::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405f2940  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_TESQuestEvent_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkTESQuestEvent_Event;  // BSTEventSink<TESQuestEvent::Event>
-
-// BSTArray<BSTEventSink<TESQuestEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTESQuestEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESQuestEvent_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_TESQuestEvent_Event_BSTArrayHeapAllocator_Clear
+namespace TESQuestEvent { struct Event; }
+template void BSTArray<BSTEventSink<TESQuestEvent::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405f2970  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_Clear {
-struct BGSQuestInstanceText;  // BGSQuestInstanceText
-
-// BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator>
-struct BGSQuestInstanceTextPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSQuestInstanceTextPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_Clear
+class BGSQuestInstanceText;
+template void BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405f29a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_Clear {
-struct BGSQuestObjective;  // BGSQuestObjective
-
-// BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator>
-struct BGSQuestObjectivePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSQuestObjectivePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405f29d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_Clear {
-struct BGSScene;  // BGSScene
-
-// BSTArray<BGSScene*, BSTArrayHeapAllocator>
-struct BGSScenePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSScenePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSScene*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405f2a00  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESGlobal_BSTArrayHeapAllocator_Clear {
-struct TESGlobal;  // TESGlobal
-
-// BSTArray<TESGlobal*, BSTArrayHeapAllocator>
-struct TESGlobalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESGlobalPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESGlobal_BSTArrayHeapAllocator_Clear
+template void BSTArray<TESGlobal*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405f2a30  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESQuest_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_TESQuest_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_Clear
+template void BSTArray<TESQuest*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1405f2a60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESQuestStage_BSTArrayHeapAllocator_Clear {
-struct TESQuestStage;  // TESQuestStage
-
-// BSTArray<TESQuestStage*, BSTArrayHeapAllocator>
-struct TESQuestStagePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESQuestStagePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESQuestStage_BSTArrayHeapAllocator_Clear
+class TESQuestStage;
+template void BSTArray<TESQuestStage*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405f2a90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESQuestTarget_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_TESQuestTarget_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_Clear
+template void BSTArray<TESQuestTarget*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1405f2ac0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_Clear {
-struct TESTopic;  // TESTopic
-
-// BSTArray<TESTopic*, BSTArrayHeapAllocator>
-struct TESTopicPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESTopicPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_Clear
+template void BSTArray<TESTopic*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405f2af0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESCondition_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESCondition_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_TESCondition_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESCondition_BSScrapArrayAllocator_Clear
+template void BSTArray<TESCondition const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1405f2b20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_TESFile_unsigned_int_BSTArrayHeapAllocator_Clear {
-struct BSTTupleTESFileUint;  // BSTTuple<TESFile*,uint>
-
-// BSTArray<BSTTuple<TESFile*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleTESFileUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleTESFileUintArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_TESFile_unsigned_int_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTTuple<TESFile*,unsigned int>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405f2b50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear {
@@ -5914,77 +5301,51 @@ void BSTArray_SharedConditionCache_BSTArrayHeapAllocator_DestructItems()
 
 // @f4 0x1405f3680  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_QuestStatus()
-{
-}
+namespace QuestStatus { struct Event; }
+template void BSTArray<BSTEventSink<QuestStatus::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405f3690  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_TESQuestEvent {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_TESQuestEvent()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_TESQuestEvent
+namespace TESQuestEvent { struct Event; }
+template void BSTArray<BSTEventSink<TESQuestEvent::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405f36a0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_DestructItems
+class BGSQuestInstanceText;
+template void BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405f36b0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405f36c0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BGSScene_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<BGSScene*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405f36d0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_TESGlobal_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<TESGlobal*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405f36e0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_TESQuest_BSScrapArrayAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_DestructItems
+template void BSTArray<TESQuest*, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405f36f0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_TESQuestStage_BSTArrayHeapAllocator_DestructItems()
-{
-}
+class TESQuestStage;
+template void BSTArray<TESQuestStage*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405f3700  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_TESTopic_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<TESTopic*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405f3710  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_TESCondition_BSScrapArrayAllocator_DestructItems()
-{
-}
+template void BSTArray<TESCondition const*, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405f3720  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_TESFile {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_TESFile()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_TESFile
+template void BSTArray<BSTTuple<TESFile*,unsigned int>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405f3730  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_DestructItems {
@@ -7092,58 +6453,13 @@ template void BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray
 }   // namespace ns_BSTSmallIndexScatterTable_InitFrom_TESQuestStage
 
 // @f4 0x1405f4800  bscore/BSTArray.inl:1486
-extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_BGSLocation_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t index)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 8);
-}
+template bool BSTArray<BGSLocation*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1405f48a0  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (element != nullptr) {
-            *element = *aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_Insert
+template bool BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator>::Insert(unsigned int, BGSQuestObjective* const&);
 
 // @f4 0x1405f4910  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1405f4950  shared/tesforms/character/BGSLocAlias.h:52
 namespace ns_BGSLocAlias_IsLocAlias_TESQuest {
@@ -7153,7 +6469,7 @@ struct VTable {
     void* pTraits;
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
-    void* (*getType)(void*);
+    void* (*QType)(void*);
 };
 
 struct BGSBaseAlias {
@@ -7164,7 +6480,7 @@ extern "C" void* BGSLocAlias_IsLocAlias_TESQuest(BGSBaseAlias* apBase)
 {
     void* pretalias = nullptr;
     if (apBase != nullptr) {
-        void* type = apBase->vtable->getType(apBase);
+        void* type = apBase->vtable->QType(apBase);
         if (*reinterpret_cast<void**>(type) == BGSLocAlias_Type) {
             pretalias = apBase;
         }
@@ -7181,7 +6497,7 @@ struct VTable {
     void* pTraits;
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
-    void* (*getType)(void*);
+    void* (*QType)(void*);
 };
 
 struct BGSBaseAlias {
@@ -7192,7 +6508,7 @@ extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias_TESQuest(BGSBaseAlia
 {
     void* pretalias = nullptr;
     if (apBase != nullptr) {
-        void* type = apBase->vtable->getType(apBase);
+        void* type = apBase->vtable->QType(apBase);
         if (*reinterpret_cast<void**>(type) == BGSRefAlias_CollType) {
             pretalias = apBase;
         }
@@ -7202,127 +6518,28 @@ extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias_TESQuest(BGSBaseAlia
 }   // namespace ns_BGSRefCollectionAlias_IsRefCollectionAlias_TESQuest
 
 // @f4 0x1405f4b60  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_QuestStatus_Event_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkQuestStatus_Event;  // BSTEventSink<QuestStatus::Event>
-
-// BSTArray<BSTEventSink<QuestStatus::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkQuestStatus_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkQuestStatus_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkQuestStatus_Event*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_QuestStatus_Event_BSTArrayHeapAllocator_MoveItems
+namespace QuestStatus { struct Event; }
+template void BSTArray<BSTEventSink<QuestStatus::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1405f4b90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_TESQuestEvent {
-struct BSTEventSinkTESQuestEvent_Event;  // BSTEventSink<TESQuestEvent::Event>
-
-// BSTArray<BSTEventSink<TESQuestEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTESQuestEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESQuestEvent_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESQuestEvent_Event*));
-}
-}   // namespace ns_BSTArray_MoveItems_TESQuestEvent
+namespace TESQuestEvent { struct Event; }
+template void BSTArray<BSTEventSink<TESQuestEvent::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1405f4bc0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSLocation_BSScrapArrayAllocator_MoveItems {
-extern "C" {
-    void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
-}
-
-void BSTArray_BGSLocation_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* param_rax = self;
-    void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
-
-    uint32_t stack_28 = 8;
-    uint32_t stack_20 = aiCount;
-    uint32_t arg_r8 = aiSrcIndex;
-    uint32_t arg_rdx = aiDestIndex;
-
-    BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)self + 0x18),
-        param_rdx_deref,
-        arg_rdx,
-        arg_r8,
-        stack_20,
-        stack_28
-    );
-}
-}   // namespace ns_BSTArray_BGSLocation_BSScrapArrayAllocator_MoveItems
+template void BSTArray<BGSLocation*, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1405f4bf0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_MoveItems {
-struct BGSQuestInstanceText;  // BGSQuestInstanceText
-
-// BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator>
-struct BGSQuestInstanceTextPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSQuestInstanceTextPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSQuestInstanceText*));
-}
-}   // namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_MoveItems
+class BGSQuestInstanceText;
+template void BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1405f4c20  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_MoveItems {
-struct BGSScene;  // BGSScene
-
-// BSTArray<BGSScene*, BSTArrayHeapAllocator>
-struct BGSScenePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSScenePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSScene*));
-}
-}   // namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSScene*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1405f4c50  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESGlobal_BSTArrayHeapAllocator_MoveItems {
-struct TESGlobal;  // TESGlobal
-
-// BSTArray<TESGlobal*, BSTArrayHeapAllocator>
-struct TESGlobalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESGlobalPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESGlobal*));
-}
-}   // namespace ns_BSTArray_TESGlobal_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<TESGlobal*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1405f4c80  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_MoveItems {
-struct TESTopic;  // TESTopic
-
-// BSTArray<TESTopic*, BSTArrayHeapAllocator>
-struct TESTopicPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESTopicPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESTopic*));
-}
-}   // namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<TESTopic*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1405f4cb0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_MoveItems {
@@ -7988,8 +7205,8 @@ unsigned int BSTSmallArrayHeapAllocator_4_QAllocSize(const unsigned int* value)
 }
 
 // @f4 0x1405f56b0  shared/tesforms/character/BGSBaseAlias.h:98
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt1EBy1(const uint16_t* fields) {
+// src: PDB 1.10.155 name BGSBaseAlias::QAllowCleared; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BGSBaseAlias_QAllowCleared(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[15]) & 0x1;
 }
 
@@ -8477,7 +7694,7 @@ struct TESForm;
 struct TESObjectREFR;
 struct FormMethods {
     void* baseMethods[51];
-    TESObjectREFR* (*AsReference)(TESForm*);
+    TESObjectREFR* (*IsReference)(TESForm*);
 };
 struct TESForm {
     const FormMethods* methods;
@@ -8514,7 +7731,7 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 void CheckRefAgainstConditionsFunc::CheckRefAgainstConditionsFunc_ReGetTimedOutRef(NiPointer_TESObjectREFR& arspOutRef)
 {
     TESForm* form = TESForm_GetFormByNumericID(uiTimeOutID);
-    TESObjectREFR* resolved = form ? form->methods->AsReference(form) : 0;
+    TESObjectREFR* resolved = form ? form->methods->IsReference(form) : 0;
     arspOutRef.Reset(resolved);
     pTimeOutRef = arspOutRef.m_pObject;
 }
@@ -8545,144 +7762,12 @@ bool BSTSmallArrayHeapAllocator<4>::Reallocate(uint32_t auiMinNewSizeInItems, ui
 }   // namespace ns_BSTSmallArrayHeapAllocator_4_Reallocate
 
 // @f4 0x1405f5e80  bscore/bstevent.h:131
-namespace ns_BSTEventSource_QuestStatus_Event_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_QuestStatus_Event
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_QuestStatus_Event_RegisterSink(BSTEventSource_QuestStatus_Event* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	lists->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_QuestStatus_Event_RegisterSink
+namespace QuestStatus { struct Event; }
+template void BSTEventSource<QuestStatus::Event>::RegisterSink(BSTEventSink<QuestStatus::Event>*);
 
 // @f4 0x1405f6030  bscore/bstevent.h:131
-namespace ns_BSTEventSource_TESQuestEvent_Event_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_TESQuestEvent_Event
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_TESQuestEvent_Event_RegisterSink(BSTEventSource_TESQuestEvent_Event* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	lists->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_TESQuestEvent_Event_RegisterSink
+namespace TESQuestEvent { struct Event; }
+template void BSTEventSource<TESQuestEvent::Event>::RegisterSink(BSTEventSink<TESQuestEvent::Event>*);
 
 // @f4 0x1405f61e0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSDialogueBranch {
@@ -8953,82 +8038,17 @@ void BSTScatterTableBase_Rehash_TESQuest_TESFile(BSTScatterTableBase* self)
 }   // namespace ns_BSTScatterTableBase_Rehash_TESQuest_TESFile
 
 // @f4 0x1405f6530  bscore/BSTArray.inl:1040
-void BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+class BGSQuestInstanceText;
+template void BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1405f6590  bscore/BSTArray.inl:1040
-void BSTArray_BGSScene_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BGSScene*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1405f65f0  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_TESGlobal_BSTArrayHeapAllocator_Remove {
-void BSTArray_TESGlobal_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 8);
-        array->elements.size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_TESGlobal_BSTArrayHeapAllocator_Remove
+template void BSTArray<TESGlobal*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1405f6650  bscore/BSTArray.inl:1040
-void BSTArray_TESTopic_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<TESTopic*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1405f66b0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_BSPointerHandle_4 {
@@ -9101,13 +8121,13 @@ bool BSTHashMapBase_Remove_uint_BSTDefaultScatterTable(UnkOwner* a_this, const u
 
 // @f4 0x1405f6780  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_TESFile {
-void BSTScatterTableKernel_ConditionalRemoveAt_TESFile(void* apThis, void* apA, unsigned int auiB, unsigned __int64* apC, void** apOut);
+void BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(void* apThis, void* apA, unsigned int auiB, unsigned __int64* apC, void** apOut);
 
 void BSTHashMapBase_Remove_TESFile(char* apThis, unsigned __int64* aKey)
 {
 	void* pOut;
 	char* pBase = apThis + 8;
-	BSTScatterTableKernel_ConditionalRemoveAt_TESFile(pBase, *reinterpret_cast<void**>(pBase + 0x20), static_cast<unsigned int>(*aKey >> 3), aKey, &pOut);
+	BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(pBase, *reinterpret_cast<void**>(pBase + 0x20), static_cast<unsigned int>(*aKey >> 3), aKey, &pOut);
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESFile
 
@@ -9124,12 +8144,12 @@ uintptr_t BSTScatterTableKernel_Remove_BSTScatterTableDefaultKVStorage_BSTScatte
 
 // @f4 0x1405f67d0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESFile {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESFile(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_TESFile(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESFile(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESFile
 
@@ -9217,7 +8237,7 @@ struct TESQuest {
 };
 
 // Checks one element and decrements the counter by the result.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 //
 // Returning the same bool that is subtracted keeps the result in eax for the
 // return and makes cl zero-extend it into edx for the subtraction.
@@ -9469,64 +8489,19 @@ void Table::BSTScatterTableBase_RemoveAtImpl_BGSDialogueBranch(void* const& aKey
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSDialogueBranch
 
 // @f4 0x1405f6b70  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_QuestStatus_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_QuestStatus_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_QuestStatus_Event_BSTArrayHeapAllocator_RemoveFast
+namespace QuestStatus { struct Event; }
+template void BSTArray<BSTEventSink<QuestStatus::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1405f6bd0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_TESQuestEvent {
-void BSTArray_RemoveFast_TESQuestEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_TESQuestEvent
+namespace TESQuestEvent { struct Event; }
+template void BSTArray<BSTEventSink<TESQuestEvent::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1405f6c30  bscore/BSTArray.inl:1146
-void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+class BGSBaseAlias;
+template void BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1405f6c90  bscore/BSTArray.inl:1146
-void BSTArray_BGSLocation_BSScrapArrayAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
-{
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
-    uint32_t tail = base->size - index - count;
-    uint32_t moveCount = (tail < count) ? tail : count;
-    base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x8);
-    base->size -= count;
-}
+template void BSTArray<BGSLocation*, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1405f6cf0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
@@ -9565,21 +8540,7 @@ BSTArrayIterator_BGSScene_ptr PointerArray::BSTArray_BGSScene_BSTArrayHeapAlloca
 }   // namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x1405f6d80  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_RemoveFast_uint {
-void BSTArray_BGSScene_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_RemoveFast_uint
+template void BSTArray<BGSScene*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1405f6de0  bscore/BSTArray.inl:1146
 void BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
@@ -9597,8 +8558,8 @@ void BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_RemoveFast(void* storage, 
 }
 
 // @f4 0x1405f6e40  bscore/BSTArray.inl:1146
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseInlineRangeByMovingTailOfItemSize4(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_BSPointerHandle_TESObjectREFR_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t oldCount = entries->size;
     uint32_t remaining = oldCount - first - count;
@@ -9611,15 +8572,7 @@ void EraseInlineRangeByMovingTailOfItemSize4(uint8_t* fields, uint32_t first, ui
 }
 
 // @f4 0x1405f6ea0  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(void* self, uint32_t index, uint32_t count)
-{
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
-    uint32_t tail = base->size - index - count;
-    uint32_t moveCount = (tail < count) ? tail : count;
-    base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x4);
-    base->size -= count;
-}
+template void BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1405f6f00  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_RemoveHeadPage {
@@ -9699,12 +8652,12 @@ void* BSTScatterTableBase_RemoveImpl_uint_BSTScatterTableDefaultKVStorage(BSTSca
 
 // @f4 0x1405f6fd0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_TESFile {
-void BSTScatterTableKernel_ConditionalRemoveAt_TESFile(void* apThis, void* apA, unsigned int auiB, unsigned __int64* apC, void** apOut);
+void BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(void* apThis, void* apA, unsigned int auiB, unsigned __int64* apC, void** apOut);
 
 void BSTScatterTableBase_RemoveImpl_TESFile(char* apThis, unsigned __int64* aKey)
 {
 	void* pOut;
-	BSTScatterTableKernel_ConditionalRemoveAt_TESFile(apThis, *reinterpret_cast<void**>(apThis + 0x20), static_cast<unsigned int>(*aKey >> 3), aKey, &pOut);
+	BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(apThis, *reinterpret_cast<void**>(apThis + 0x20), static_cast<unsigned int>(*aKey >> 3), aKey, &pOut);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESFile
 
@@ -10320,8 +9273,8 @@ void Unk_Array::BSTBTreePolicy_Node_SetLeftEntryNode_TESQuest(uint32_t index, ui
 }
 
 // @f4 0x1405f7ce0  shared/tesforms/world/TESObjectREFR.h:1867
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToD0And4ToD4And8ToD8(uint32_t* dest, const uint32_t* src) {
+// src: PDB 1.10.155 name TESObjectREFR::SetLocationOnReferenceSimple; description (ours): copies the observed fields in order.
+void TESObjectREFR_SetLocationOnReferenceSimple(uint32_t* dest, const uint32_t* src) {
     dest[52] = src[0];
     dest[53] = src[1];
     dest[54] = src[2];
@@ -10507,39 +9460,8 @@ void TESQuest::TESQuest_SetRunOnce(bool abVal)
 }   // namespace ns_TESQuest_SetRunOnce
 
 // @f4 0x1405f7d90  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_SetSize
+class BGSQuestInstanceText;
+template bool BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1405f7e20  bscore/BSTArray.inl:380
 namespace ns_BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_SetSize {
@@ -10655,178 +9577,12 @@ void TESQuest::SwapAliasedRefsAt(unsigned int auiAliasIndex, const ObjectRefHand
 }   // namespace ns_TESQuest_SwapAliasedRefsAt
 
 // @f4 0x1405f8240  bscore/bstevent.h:166
-namespace ns_BSTEventSource_QuestStatus_Event_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_QuestStatus_Event {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_BSTEventSink_QuestStatus_Event_BSTArrayHeapAllocator_RemoveFast(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_QuestStatus_Event_UnregisterSink(BSTEventSource_QuestStatus_Event* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_BSTEventSink_QuestStatus_Event_BSTArrayHeapAllocator_RemoveFast(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_QuestStatus_Event_UnregisterSink
+namespace QuestStatus { struct Event; }
+template void BSTEventSource<QuestStatus::Event>::UnregisterSink(BSTEventSink<QuestStatus::Event>*);
 
 // @f4 0x1405f83e0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_TESQuestEvent_Event_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_TESQuestEvent_Event {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESQuestEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_TESQuestEvent_Event_UnregisterSink(BSTEventSource_TESQuestEvent_Event* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESQuestEvent(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_TESQuestEvent_Event_UnregisterSink
+namespace TESQuestEvent { struct Event; }
+template void BSTEventSource<TESQuestEvent::Event>::UnregisterSink(BSTEventSink<TESQuestEvent::Event>*);
 
 // @f4 0x1405f8580  shared/tesforms/character/BGSBaseAlias.h:160
 namespace ns_BGSBaseAlias_UpdateLinkedAliases {
@@ -10988,7 +9744,7 @@ void BGSBaseAlias::UpdateLinkedAliases() const
 namespace ns_BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x400;
         if (begin >= limit) {
@@ -11004,13 +9760,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_begin
@@ -11457,7 +10213,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6eea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest()
 {
@@ -11466,7 +10222,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest()
 
 // @f4 0x142b6eeb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest()
 {
@@ -11475,7 +10231,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQu
 
 // @f4 0x142b6eec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest()
 {
@@ -11484,7 +10240,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest()
 
 // @f4 0x142b6eed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest()
 {
@@ -11493,7 +10249,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest()
 
 // @f4 0x142b6eee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest()
 {
@@ -11502,7 +10258,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest()
 
 // @f4 0x142b6eef0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest()
 {
@@ -11510,7 +10266,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest
 
 // @f4 0x142b6ef00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESQuest::ReservedFormMap'
 
 extern char TESQuest_ReservedFormMap_at_8;
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void *object);
@@ -11568,7 +10324,7 @@ void atexit_ConditionCacheA()
 
 // @f4 0x142b6efa0
 namespace ns_atexit_HelloTopicSubtypeKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HelloTopicSubtypeKeyword_DO'
 
 extern char HelloTopicSubtypeKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -11578,7 +10334,7 @@ void atexit_HelloTopicSubtypeKeyword_DO() { BGSDefaultObject_dtor(&HelloTopicSub
 
 // @f4 0x142b6efb0
 namespace ns_atexit_IdleSubtypeKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IdleSubtypeKeyword_DO'
 
 extern char IdleSubtypeKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -11588,7 +10344,7 @@ void atexit_IdleSubtypeKeyword_DO() { BGSDefaultObject_dtor(&IdleSubtypeKeyword_
 
 // @f4 0x142b6efc0
 namespace ns_atexit_LocalStateData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::LocalStateData'
 
 extern char LocalStateData;
 void FindRefConditionalStateData_dtor(void *object);
@@ -11598,7 +10354,7 @@ void atexit_LocalStateData() { FindRefConditionalStateData_dtor(&LocalStateData)
 
 // @f4 0x142b6efd0
 namespace ns_atexit_PartialQuestDataFileMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PartialQuestDataFileMap'
 
 extern char PartialQuestDataFileMap_at_8;
 void BSTScatterTableBase_dtor_TESQuest_TESFile(void *object);
@@ -11608,7 +10364,7 @@ void atexit_PartialQuestDataFileMap() { BSTScatterTableBase_dtor_TESQuest_TESFil
 
 // @f4 0x142b6efe0
 namespace ns_atexit_TimedStateData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TimedStateData'
 
 extern char TimedStateData;
 void FindRefConditionalStateData_dtor(void *object);

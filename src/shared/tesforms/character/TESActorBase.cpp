@@ -866,7 +866,7 @@ void* ActorValue_QASSISTANCE() { return *(void**)((char*)BSTSingletonImplicit_Ac
 // @f4 0x1405a30a0  shared/ai/ActorValue.h:290
 namespace ns_ActorValue_QENERGY {
 // ActorValue_QENERGY: the pointer at +0x310 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08

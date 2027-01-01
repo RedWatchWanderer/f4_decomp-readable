@@ -320,7 +320,7 @@ void init_BSByteBuffer_DEFAULT_NAME()
 }   // namespace ns_init_BSByteBuffer_DEFAULT_NAME
 
 // @f4 0x142bfd150
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSByteBuffer::DEFAULT_NAME'
 
 extern char BSByteBuffer_DEFAULT_NAME;
 void BSFixedString_dtor(void *object);

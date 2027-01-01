@@ -181,14 +181,14 @@ struct Listener
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20();
+    virtual void Alloc();
 };
 
 void Scaleform_HeapPT_SysAllocWrapper_Alloc(Counter* self, uint64_t amount)
 {
     self->counter += amount;
     Listener* listener = (Listener*)self->listener;
-    listener->unk20();
+    listener->Alloc();
 }
 
 // @f4 0x1422f3a40  Scaleform/kernel/heappt/HeapPT_Root.cpp:127

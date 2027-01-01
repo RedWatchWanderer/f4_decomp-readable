@@ -347,6 +347,15 @@ void* ScalarDeletingDestructor(std::_System_error_category* object, unsigned int
 
 // @f4 0x140d0cae0  VC/system_error:641
 namespace ns_std_System_error_category_default_error_condition {
+namespace std
+{
+    struct error_condition
+    {
+        char pad0[0x8];
+        const char* _Mycat; // +0x8
+    };
+}
+
 extern const char* (__cdecl *imp_Syserror_map_std_YAPEBDH_Z)(int);
 extern "C" const char std_Error_objects_int_Generic_object[];
 extern "C" const char std_Error_objects_int_System_object[];
@@ -361,7 +370,7 @@ void* std_System_error_category_default_error_condition(void* apArg1, void* apAr
     else
     {
         *(int*)apArg2 = _Errval;
-        *(const char**)((char*)apArg2 + 8) = std_Error_objects_int_System_object;
+        ((std::error_condition*)apArg2)->_Mycat = std_Error_objects_int_System_object;
     }
     return apArg2;
 }
@@ -641,7 +650,7 @@ void init_DEG_90_AppPCH()
 
 // @f4 0x142bd8be0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH()
 {
@@ -650,7 +659,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH()
 
 // @f4 0x142bd8bf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH()
 {
@@ -659,7 +668,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH()
 
 // @f4 0x142bd8c00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH()
 {
@@ -668,7 +677,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH()
 
 // @f4 0x142bd8c10
 namespace ns_atexit_std_Error_objects_int_Generic_object_AppPCH {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Generic_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Generic_object;
@@ -680,7 +689,7 @@ void atexit_std_Error_objects_int_Generic_object_AppPCH()
 }   // namespace ns_atexit_std_Error_objects_int_Generic_object_AppPCH
 
 // @f4 0x142bd8c20
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -692,7 +701,7 @@ void atexit_std_Error_objects_int_Iostream_object_AppPCH()
 
 // @f4 0x142bd8c30
 namespace ns_atexit_std_Error_objects_int_System_object_AppPCH {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_System_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_System_object;

@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiTransformController in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -228,15 +230,6 @@ public:
     unsigned int m_uiRefCount;  // 08 (NiRefObject)
 };
 
-// src: Gamebryo (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    float x;
-    float y;
-    float z;
-};
 
 
 // src: Gamebryo (NiQuaternion)
@@ -780,7 +773,7 @@ struct NiTransformInterpolator {
     void SetPoseRotate(const uint32_t* words);
 };
 
-// Copies the four words and refreshes the target when one is set.  src: reasoned name
+// Copies the four words and refreshes the target when one is set.  src: PDB 1.10.155 (name)
 void NiTransformInterpolator::SetPoseRotate(const uint32_t* words)
 {
     m_kTransformValue_m_kRotate_m_fW = words[0];

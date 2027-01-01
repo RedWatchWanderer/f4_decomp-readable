@@ -1,4 +1,6 @@
 // Functions of game/interface/Inventory3DManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -260,19 +262,6 @@ inline __m128 ComposeMatrixColumn(const __m128& a,const __m128& b,const __m128& 
         _mm_mul_ps(_mm_shuffle_ps(column,column,0x55),b)),
         _mm_mul_ps(_mm_shuffle_ps(column,column,0xaa),c));
 }
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float a,float b,float c) : x(a),y(b),z(c) {}
-    NiPoint3(const NiPoint3& p) : x(p.x),y(p.y),z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) { x=p.x;y=p.y;z=p.z;return *this; }
-    NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x-p.x,y-p.y,z-p.z); }
-    NiPoint3 operator+(const NiPoint3& p) const { return NiPoint3(x+p.x,y+p.y,z+p.z); }
-    NiPoint3 operator-() const { return NiPoint3(-x,-y,-z); }
-    NiPoint3& operator+=(const NiPoint3& p) { x+=p.x;y+=p.y;z+=p.z;return *this; }
-    float x,y,z;
-};
 extern const NiPoint3 NiPoint3_ZERO;
 class NiPoint2 { public: NiPoint2(const NiPoint2& p) : x(p.x),y(p.y) {} float x,y; };
 // Sixteen-byte ABI alignment is required by the native transform helpers' aligned accesses.
@@ -392,14 +381,6 @@ public:
 };
 class TESFileArray;
 class TESFileContainer { public: const TESFileArray* pArray; };
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags,iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class TESBoundObject;
 class BGSCreatedObjectManager { public: class BSTCreatedObjectSmartPointerPolicy; };
 template<class T,class Policy> class BSTSmartPointer { public: T* pPtr;T* operator->() const { return pPtr; } };
@@ -1425,13 +1406,6 @@ public:
     void QueueMe();
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 class BSQueuedResourceCollection : public QueuedFile
 {
 public:
@@ -1551,8 +1525,8 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
                     void* pTexMem = operator_new(0xd8);
                     NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(&spMaterialSwapTextureTask, pTexMem ? new (pTexMem) NewInventoryMenuItemMaterialSwapTextureLoadTask(this) : 0);
                     void* pMatMem = operator_new(0xd0);
-                    NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.m_pObject) : 0);
-                    collector1.__this = spMaterialSwapMaterialTask.m_pObject;
+                    NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.getPtr()) : 0);
+                    collector1.__this = spMaterialSwapMaterialTask.getPtr();
                     BSTScatterTableBase_ForEachImpl_lambda_08ce4627(&pswap->materialSwapTable, collector1);
                 }
             }
@@ -1580,8 +1554,8 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
                     void* pTexMem = operator_new(0xd8);
                     NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(&spMaterialSwapTextureTask, pTexMem ? new (pTexMem) NewInventoryMenuItemMaterialSwapTextureLoadTask(this) : 0);
                     void* pMatMem = operator_new(0xd0);
-                    NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.m_pObject) : 0);
-                    collector2.__this = spMaterialSwapMaterialTask.m_pObject;
+                    NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.getPtr()) : 0);
+                    collector2.__this = spMaterialSwapMaterialTask.getPtr();
                     BSTScatterTableBase_ForEachImpl_lambda_08ce4627(&pswap->materialSwapTable, collector2);
                 }
             }
@@ -1595,8 +1569,8 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
                 void* pTexMem = operator_new(0xd8);
                 NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(&spMaterialSwapTextureTask, pTexMem ? new (pTexMem) NewInventoryMenuItemMaterialSwapTextureLoadTask(this) : 0);
                 void* pMatMem = operator_new(0xd0);
-                NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.m_pObject) : 0);
-                collector3.__this = spMaterialSwapMaterialTask.m_pObject;
+                NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.getPtr()) : 0);
+                collector3.__this = spMaterialSwapMaterialTask.getPtr();
                     BSTScatterTableBase_ForEachImpl_lambda_08ce4627(&pSwap->materialSwapTable, collector3);
             }
         }
@@ -1634,8 +1608,8 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
             }
         }
     }
-    if (spMaterialSwapMaterialTask.m_pObject)
-        spMaterialSwapMaterialTask.m_pObject->QueueMe();
+    if (spMaterialSwapMaterialTask.getPtr())
+        spMaterialSwapMaterialTask->QueueMe();
 }
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_DoRequestHandles
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

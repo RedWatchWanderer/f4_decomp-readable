@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorFlee in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AITimer.h"
@@ -71,11 +72,6 @@ namespace ns_CombatBehaviorContextFlee_CheckShouldFlee {
 
 
 enum PROCESS_TYPE { kHigh }; // high process level is zero
-class Actor : public TESObjectREFR
-{
-public:
-    PROCESS_TYPE GetCurrentProcessType() const;
-};
 
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -3106,15 +3102,6 @@ public:
 	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	uint8_t pad08[0x18];
-};
-
-class TESForm;
-
 class BGSWorldLocation
 {
 public:
@@ -3447,11 +3434,6 @@ int CombatBehaviorFlee_lambda_6f261b38_operator_call(Closure_14070dfe0* apThis, 
 
 // @f4 0x14113f590  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorMemberFunc_Actor {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct Node {
     char header[8];
@@ -4795,7 +4777,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -4819,7 +4801,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlee(RefPtr* destination)
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlee

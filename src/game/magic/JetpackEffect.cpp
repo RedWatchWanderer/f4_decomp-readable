@@ -1,4 +1,5 @@
 // Functions of game/magic/JetpackEffect in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "MemoryManager.h"
@@ -20,6 +21,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c60640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_JetpackEffect_lambda_3917b636_operator_call {
@@ -203,12 +205,6 @@ uint32_t JetpackEffect_ProcessEvent(uint64_t self, const MenuModeChangeEvent* ar
 
 // @f4 0x140c60d10  game/magic/JetpackEffect.cpp:257
 namespace ns_JetpackEffect_JetpackStop {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-};
 
 class ActionInput {
 public:
@@ -843,7 +839,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JetpackEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JetpackEffect()
 {
@@ -852,7 +848,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JetpackEffe
 
 // @f4 0x142bd5330
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JetpackEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JetpackEffect()
 {
@@ -861,7 +857,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JetpackEffec
 
 // @f4 0x142bd5340
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_JetpackEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_JetpackEffect()
 {

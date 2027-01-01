@@ -21,6 +21,15 @@ protected:
 extern uint8_t Scaleform_Render_DICommand_Compare_vftable;
 uint8_t Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(uint8_t *, uint8_t *);
 
+namespace Scaleform {
+namespace Render {
+struct DrawableImage {
+    virtual void Unk00();
+    virtual void AddRef();
+};
+}
+}
+
 bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Compare(uint8_t *self,uint8_t *src)
 {
     struct { uint8_t *v; } w_this_00;
@@ -30,7 +39,7 @@ bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Compare(uint8_t *s
         Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(w_this_00.v,src);
         *(uint8_t ***)w_this_00.v = (uint8_t **)(&Scaleform_Render_DICommand_Compare_vftable);
         if (*(int64_t **)(src + 0x30) != (int64_t *)0x0) {
-            (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(src + 0x30) + 8)))(*(int64_t **)(src + 0x30));
+            reinterpret_cast<Scaleform::Render::DrawableImage*>(*(int64_t **)(src + 0x30))->AddRef();
         }
         *(uint64_t *)(w_this_00.v + 0x30) = *(uint64_t *)(src + 0x30);
         return true;

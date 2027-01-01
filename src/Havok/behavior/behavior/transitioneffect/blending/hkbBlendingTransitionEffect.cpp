@@ -657,7 +657,7 @@ hkbBlendingTransitionEffect* hkbBlendingTransitionEffect_ctor_hkFinishLoadedObje
 
 // @f4 0x141ecd950  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.h:25
 namespace ns_hkbBlendingTransitionEffect_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -697,7 +697,7 @@ void hkbBlendingTransitionEffect_operator_delete(GameObject* object, uint64_t in
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ecd9e0

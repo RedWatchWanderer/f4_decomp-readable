@@ -214,7 +214,7 @@ class DynArray {
 public:
     size_t size() const { return uiCount; }
     size_t capacity() const { return pFirst != pLast ? static_cast<size_t>(pEnd - pFirst) : 25; }
-    LocalItem* bnet_impl_FixedVector_back_UgcContent();
+    LocalItem* bnet_impl_FixedVector_UgcContent_StdAllocator_UgcContent_back();
 
     void reserve(size_t auiCount)
     {
@@ -255,7 +255,7 @@ void bnet_UgcConverter_ConvertContentArray(const bnet::ElementNode& arRoot, bool
     arContents.reserve(requiredCapacity);
     for (ElementNodeArray::const_iterator pNode = kNodes.begin(), pEnd = kNodes.end(); pNode != pEnd; ++pNode) {
         arContents.push_back(BNetPayload());
-        bnet_UgcConverter_ConvertContent(*pNode, abParseDetails, arContents.bnet_impl_FixedVector_back_UgcContent(), arError, arErrorText);
+        bnet_UgcConverter_ConvertContent(*pNode, abParseDetails, arContents.bnet_impl_FixedVector_UgcContent_StdAllocator_UgcContent_back(), arError, arErrorText);
         if (arError != bnet::BNET_OK) {
             break;
         }

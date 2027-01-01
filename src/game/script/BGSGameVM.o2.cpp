@@ -31,7 +31,7 @@ void BSTObjectArena_RemoveHeadPage_Object(NodeQueue* queue, bool abFreeMemory)
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -899,7 +899,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_f3f42e8e(ScrapAllocator*, size_
 namespace ns_BSTObjectArena_begin_Object {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -915,13 +915,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_begin_BSScript(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_begin_Object
@@ -1368,7 +1368,7 @@ void ReleaseAllSlotLocks()
 
 // @f4 0x142bf7f20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameVM {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameVM()
 {
@@ -1377,7 +1377,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameVM()
 
 // @f4 0x142bf7f30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGameVM {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGameVM()
 {
@@ -1386,7 +1386,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGa
 
 // @f4 0x142bf7f40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameVM {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameVM()
 {
@@ -1395,7 +1395,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameVM()
 
 // @f4 0x142bf7f50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGameVM {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGameVM()
 {
@@ -1404,7 +1404,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGameVM()
 
 // @f4 0x142bf7f60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameVM {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameVM()
 {
@@ -1429,7 +1429,7 @@ extern "C" void atexit_BSTSingletonImplicit_instance_ScriptFoundCallback()
 
 // @f4 0x142bf8230
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameVM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameVM;
 void BSFixedString_dtor(void *object);
@@ -1439,7 +1439,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameVM() { BSFixedString_dtor
 
 // @f4 0x142bf8240
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameVM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameVM;
 void BSFixedString_dtor(void *object);
@@ -1449,7 +1449,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameVM() { BSFixedString_dtor
 
 // @f4 0x142bf8250
 namespace ns_atexit_sQuestScriptC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sQuestScriptC'
 
 extern char sQuestScriptC;
 void BSFixedString_dtor(void *object);
@@ -1459,7 +1459,7 @@ void atexit_sQuestScriptC() { BSFixedString_dtor(&sQuestScriptC); }
 
 // @f4 0x142bf8260
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameVM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameVM;
 void BSFixedString_dtor(void *object);
@@ -1469,7 +1469,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameVM() { BSFixedString_dtor(&s
 
 // @f4 0x142bf8270
 namespace ns_atexit_sSetStageFuncC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sSetStageFuncC'
 
 extern char sSetStageFuncC;
 void BSFixedString_dtor(void *object);
@@ -1479,7 +1479,7 @@ void atexit_sSetStageFuncC() { BSFixedString_dtor(&sSetStageFuncC); }
 
 // @f4 0x142bf8280
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameVM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameVM;
 void BSFixedString_dtor(void *object);
@@ -1489,7 +1489,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameVM() { BSFixedString_dtor(&
 
 // @f4 0x142bf8290
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameVM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameVM;
 void BSFixedString_dtor(void *object);
@@ -1499,7 +1499,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameVM() { BSFixe
 
 // @f4 0x142bf82a0
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameVM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSGameVM;
 void BSFixedString_dtor(void *object);

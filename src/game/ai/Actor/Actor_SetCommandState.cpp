@@ -11,7 +11,7 @@ class AIProcess;
 enum DIALOGUE_SUBTYPE {};
 enum DIALOGUE_TYPE {};
 class PlayerCharacter;
-bool HasOptionalByteAt10Offset576(unsigned char const *const *);
+bool AIProcess_GetCommandWorkShopState(unsigned char const *const *);
 namespace InterfaceStrings { ::BSFixedString const & QTerminalMenu(); }
 void Actor_SetCommandState(uint8_t *self,bool a1,bool a2);
 class AIProcess {
@@ -54,7 +54,7 @@ void Actor_SetCommandState(uint8_t *self,bool abFlag,bool abWorkShopCommandMode)
     if (*(uint8_t ** *)&((fields::Actor *)self)->pCurrentProcess == (uint8_t **)0x0) {
         return;
     }
-    v3 = ::HasOptionalByteAt10Offset576((unsigned char const *const *)(*(uint8_t ** *)&((fields::Actor *)self)->pCurrentProcess));
+    v3 = ::AIProcess_GetCommandWorkShopState((unsigned char const *const *)(*(uint8_t ** *)&((fields::Actor *)self)->pCurrentProcess));
     ((::AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->SetCommandState(abFlag, abWorkShopCommandMode, (::Actor *)(self));
     if (abFlag) {
         ((::AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->StopCurrentIdle(*(::Actor *)(self), false, true);

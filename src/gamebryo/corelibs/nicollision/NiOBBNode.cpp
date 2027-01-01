@@ -46,6 +46,7 @@ uint64_t NiOBBNode_dtor(NiOBBNode* self)
 }
 
 // @f4 0x141c035d0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:450
+// src: PDB 1.10.155 name NiOBBNode::TestCollision.
 struct SceneData
 {
     uintptr_t unk00;
@@ -107,7 +108,7 @@ struct OBBNode
 {
     virtual void Slot00();
     virtual bool IsLeaf();
-    virtual bool CompareTreeRecursive(OBBNode* other, SceneData* a2, SceneData* a3, int depthA, int depthB, int idA, int idB);
+    virtual bool TestCollision(OBBNode* other, SceneData* a2, SceneData* a3, int depthA, int depthB, int idA, int idB);
 
     OBBContext context;
     OBBNode* m_pLeft;
@@ -117,7 +118,7 @@ struct OBBNode
 
 // Recursively compares this node's context with another node's, refreshing cached ids, and descends into child nodes up to the given depths.
 // src: New Vegas NiOBBNode recursive comparison twin.
-bool OBBNode::CompareTreeRecursive(OBBNode* pTestNode, SceneData* pkObj0, SceneData* pkObj1, int iMaxDepth, int iTestMaxDepth, int uiChangeStamp0,
+bool OBBNode::TestCollision(OBBNode* pTestNode, SceneData* pkObj0, SceneData* pkObj1, int iMaxDepth, int iTestMaxDepth, int uiChangeStamp0,
                                   int uiChangeStamp1)
 {
     if (!pTestNode)
@@ -149,8 +150,8 @@ bool OBBNode::CompareTreeRecursive(OBBNode* pTestNode, SceneData* pkObj0, SceneD
         if ((!pTestNode->m_pLeft && !pTestNode->m_pRight))
             return true;
 
-        return this->CompareTreeRecursive(pTestNode->m_pLeft, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1) ||
-               this->CompareTreeRecursive(pTestNode->m_pRight, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1);
+        return this->TestCollision(pTestNode->m_pLeft, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1) ||
+               this->TestCollision(pTestNode->m_pRight, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1);
     }
 
     if (pTestNode->IsLeaf())
@@ -158,8 +159,8 @@ bool OBBNode::CompareTreeRecursive(OBBNode* pTestNode, SceneData* pkObj0, SceneD
         if (!this->m_pLeft || !this->m_pRight)
             return true;
 
-        return this->m_pLeft->CompareTreeRecursive(pTestNode, pkObj0, pkObj1, iMaxDepth - 1, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1) ||
-               this->m_pRight->CompareTreeRecursive(pTestNode, pkObj0, pkObj1, iMaxDepth - 1, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1);
+        return this->m_pLeft->TestCollision(pTestNode, pkObj0, pkObj1, iMaxDepth - 1, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1) ||
+               this->m_pRight->TestCollision(pTestNode, pkObj0, pkObj1, iMaxDepth - 1, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1);
     }
 
     if (!this->m_pLeft || !this->m_pRight)
@@ -167,13 +168,13 @@ bool OBBNode::CompareTreeRecursive(OBBNode* pTestNode, SceneData* pkObj0, SceneD
 
     int iMDm1 = iMaxDepth - 1;
     int iTMDm1 = iTestMaxDepth - 1;
-    return this->m_pLeft->CompareTreeRecursive(pTestNode->m_pLeft, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
+    return this->m_pLeft->TestCollision(pTestNode->m_pLeft, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
                                               uiChangeStamp1) ||
-           this->m_pLeft->CompareTreeRecursive(pTestNode->m_pRight, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
+           this->m_pLeft->TestCollision(pTestNode->m_pRight, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
                                               uiChangeStamp1) ||
-           this->m_pRight->CompareTreeRecursive(pTestNode->m_pLeft, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
+           this->m_pRight->TestCollision(pTestNode->m_pLeft, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
                                               uiChangeStamp1) ||
-           this->m_pRight->CompareTreeRecursive(pTestNode->m_pRight, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
+           this->m_pRight->TestCollision(pTestNode->m_pRight, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
                                               uiChangeStamp1);
 }
 

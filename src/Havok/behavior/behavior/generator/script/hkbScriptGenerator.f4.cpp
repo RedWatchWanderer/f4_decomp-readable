@@ -47,16 +47,16 @@ class hkbScriptGenerator : public hkbGenerator {
 public:
     hkbScriptGenerator(const hkbScriptGenerator& other);
 
-    hkRefPtr<hkbGenerator> m_child;    // 88 // src: reasoned name
-    hkStringPtr m_onActivateScript;    // 90 // src: reasoned name
-    hkStringPtr m_onPreUpdateScript;   // 98 // src: reasoned name
-    hkStringPtr m_onGenerateScript;    // a0 // src: reasoned name
-    hkStringPtr m_onHandleEventScript; // a8 // src: reasoned name
-    hkStringPtr m_onDeactivateScript;  // b0 // src: reasoned name
+    hkRefPtr<hkbGenerator> m_child;    // 88 // src: PDB 1.10.155 (name)
+    hkStringPtr m_onActivateScript;    // 90 // src: PDB 1.10.155 (name)
+    hkStringPtr m_onPreUpdateScript;   // 98 // src: PDB 1.10.155 (name)
+    hkStringPtr m_onGenerateScript;    // a0 // src: PDB 1.10.155 (name)
+    hkStringPtr m_onHandleEventScript; // a8 // src: PDB 1.10.155 (name)
+    hkStringPtr m_onDeactivateScript;  // b0 // src: PDB 1.10.155 (name)
     int64_t m_state1;                  // b8 // src: reasoned name
     int64_t m_state2;                  // c0 // src: reasoned name
-    int32_t m_refOnDeactivate;                  // c8 // src: reasoned name
-    float m_timeStep;                  // cc // src: reasoned name
+    int32_t m_refOnDeactivate;                  // c8 // src: PDB 1.10.155 (name)
+    float m_timeStep;                  // cc // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141ef2b70

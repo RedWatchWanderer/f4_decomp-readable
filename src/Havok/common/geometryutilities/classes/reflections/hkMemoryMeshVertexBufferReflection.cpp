@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // @f4 0x141df0a30  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshVertexBufferReflection.cpp:77
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkMemoryMeshVertexBuffer_ctor(void* apThis);
 
@@ -16,7 +16,7 @@ void finishLoadedObjecthkMemoryMeshVertexBuffer(void* apThis)
 
 // @f4 0x141df0a50  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshVertexBufferReflection.cpp:83
 namespace ns_cleanupLoadedObjecthkMemoryMeshVertexBuffer {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkMemoryMeshVertexBuffer;
 

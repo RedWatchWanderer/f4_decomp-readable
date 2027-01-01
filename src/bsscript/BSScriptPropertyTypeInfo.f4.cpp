@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptPropertyTypeInfo in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdlib.h>
@@ -208,15 +209,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
@@ -486,15 +478,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 

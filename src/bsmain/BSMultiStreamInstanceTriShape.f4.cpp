@@ -1,4 +1,5 @@
 // Functions of bsmain/BSMultiStreamInstanceTriShape in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include <float.h>
@@ -140,10 +141,6 @@ public:
     CloneMap(const unsigned int* sentinel) : BSTScatterTableBase<typename CloneMapTraits<V>::Type>(sentinel) {}
 };
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 extern "C" const NiPoint3 NiPoint3_UNIT_ALL;
 
 class NiCloningProcess {

@@ -397,7 +397,7 @@ public:
     virtual void GetFaceNode();
     virtual void ClampToGround();
     virtual void DetachHavok();
-    virtual void Reenable();
+    virtual void InitHavok();
 };
 
 extern BSSimpleList<TESObjectREFR*> DoorsToReenable;   // DoorsToReenable
@@ -415,7 +415,7 @@ void BSDoorHavokController::ReenableDoors()
     TESObjectREFR* pref = DoorsToReenable.m_item;
     while (node || pref)
     {
-        pref->Reenable();
+        pref->InitHavok();
         node = DoorsToReenable.m_pkNext;
         if (node)
         {
@@ -664,7 +664,7 @@ void atexit_BSDoorHavokController_ListCritSection()
 }   // namespace ns_atexit_BSDoorHavokController_ListCritSection
 
 // @f4 0x142bdffc0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DoorsToReenable'
 
 extern char DoorsToReenable;
 void BSSimpleList_TESObjectREFR_dtor(void *object);

@@ -1,4 +1,5 @@
 // Functions of game/misc/DeferredDeleter in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -35,6 +36,7 @@
 #include "types/BaseExtraList.h"
 #include "enums/MODEL_STATE.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "BSFixedString.h"
 
 // @f4 0x140d24b50  game/misc/DeferredDeleter.cpp:614
 namespace ns_DDQueueCollection_Add_MuzzleFlash {
@@ -123,15 +125,6 @@ void DDQueueCollection::Add(MuzzleFlash const* apFlash) {
 
 // @f4 0x140d24e80  game/misc/DeferredDeleter.cpp:645
 namespace ns_DDQueueCollection_SendQueueUpdates {
-class BSFixedString
-{
-public:
-	BSFixedString(const char* apString);
-	BSFixedString(const BSFixedString& arString);
-	~BSFixedString();
-
-	void* pData;
-};
 
 namespace DeferredDeleter
 {

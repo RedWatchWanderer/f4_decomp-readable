@@ -87,6 +87,7 @@ void PipboyValue::PipboyValue_SerializeChanges(Stream** arSerializer)
 }   // namespace ns_PipboyValue_SerializeChanges
 
 // @f4 0x140c47b80  game/interface/PipboyValue.cpp:50
+// src: PDB 1.10.155 name PipboyValue::SetDirty.
 // name: tail-called by 16 functions
 
 // src: reasoned name (walks a linked list of nodes, initializing each node's two flags to 1 and
@@ -99,7 +100,7 @@ struct FlagNode {
     FlagNode* pParentValue; // here a list link: next
 };
 
-void MarkNodeChainDone(FlagNode* node)
+void PipboyValue_SetDirty(FlagNode* node)
 {
     for (;;) {
         if (node->IsDirtyToGame && node->IsDirtyToCompanion)

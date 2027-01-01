@@ -15,122 +15,14 @@
 #include "shared/StaticDispatchReceiver_Target.h"
 #include "shared/RefObject.h"
 #include "shared/ASStringNode.h"
+#include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
 
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x1422a7250  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_IME_2 {
-// Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Classes::fl_system::IME,2,bool>::Func
-// Unboxes no arguments, calls the native method at its thunk offset and
-// stores the returned bool into the result value. // src: PC_PDB_2019 0x1422a7250
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-
-struct ThunkInfo;
-
-// src: PC_PDB_2019 0x1422a7250
-union VU1
-{
-    bool VBool;
-    int VInt;
-    unsigned int VUInt;
-    char* VStr;
-    void* VObj;
-    double VNumber;
-};
-
-// src: PC_PDB_2019 0x1422a7250
-struct VSUnion
-{
-    VU1 _1;
-    void* _2;
-};
-
-// src: PC_PDB_2019 0x1422a7250
-union VU
-{
-    VSUnion VS;
-};
-
-// ActionScript value: type flags followed by a 16-byte union. // src: PC_PDB_2019 0x1422a7250
-class Value
-{
-public:
-    unsigned long Flags;   // +0x00
-    unsigned int m_pad04;  // +0x04
-    void* m_pad08;         // +0x08
-    VU value;              // +0x10
-};
-
-// src: PC_PDB_2019 0x1422a7250
-class VM
-{
-public:
-    char pad[0xa8];
-    bool HandleException; // +0xa8
-};
-
-// Argument collector of the thunk: the VM and result so the callee can be
-// checked for a thrown exception, plus the native result storage. // src: PC_PDB_2019 0x1422a7250
-template <class R>
-struct UnboxArgV0
-{
-    VM* Vm;        // +0x00
-    Value* Result; // +0x08
-    R r;           // +0x10
-};
-
-namespace Classes
-{
-namespace fl_system
-{
-class IME;
-}
-}
-
-template <class T, int N, class R>
-struct ThunkFunc0
-{
-    static void Func(const ThunkInfo& __formal, VM& vm, const Value& obj, Value& result, unsigned int args,
-                     const Value* argValues);
-};
-
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_2)(char* instance, bool* result);
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_2_at_8;
-
-template <>
-void ThunkFunc0<Classes::fl_system::IME, 2, bool>::Func(const ThunkInfo& __formal, VM& vm, const Value& obj,
-                                                       Value& result, unsigned int args, const Value* argValues)
-{
-    UnboxArgV0<bool> callArgs;
-
-    callArgs.Vm = &vm;
-    char* instance = obj.value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_2_at_8;
-    callArgs.Result = &result;
-    callArgs.r = false;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_2(instance, &callArgs.r);
-    if (!callArgs.Vm->HandleException)
-    {
-        bool bValue = callArgs.r;
-        VU returned;
-        Value* pResult = callArgs.Result;
-        pResult->Flags = pResult->Flags & 0xFFFFFFE0 | 1;
-        returned.VS._1.VBool = bValue;
-        pResult->value = returned;
-    }
-}
-
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_IME_2
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Classes::fl_system::IME, 2, bool>; }}}
 
 // @f4 0x1422a72c0  Scaleform/gfx/as3/obj/system/as3_obj_system_capabilities.cpp:431
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_Capabilities_MakeClassTraits {
@@ -227,42 +119,10 @@ Scaleform::GFx::AS3::ClassTraits::fl_system::Capabilities::MakeClassTraits(VM& v
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_Capabilities_MakeClassTraits
 
 // @f4 0x1422a73b0  Scaleform/gfx/as3/as3_marshalling.h:2636
-struct Holder
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(void* buffer);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_3_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_3)(uint64_t target, void* context, uint32_t flag);
-
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_system_IME(void* object, Condition* condition, Holder* holder, void* context, uint32_t count, void* buffer)
-{
-    uint64_t target = holder->unknown010;
-    bool flag = false;
-    if (count > 0)
-        flag = Scaleform_GFx_AS3_Value_Convert2Boolean(buffer);
-    if (condition->unknown0a8 == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_3(target + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_3_at_8, context, flag);
-}
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Classes::fl_system::IME, 3, const Value, bool>; }}}
 
 // @f4 0x1422a7480  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_IME_4 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t value_VNumber;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_IME(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4_at_8 + obj->value_VNumber, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_IME_4
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Classes::fl_system::IME, 4, const Value>; }}}
 
 // @f4 0x1422a7610  Scaleform/gfx/as3/obj/system/as3_obj_system_applicationdomain.cpp:187
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_ApplicationDomain_MakeClassTraits {
@@ -556,128 +416,10 @@ Pickable<ClassTraits::fl_system::System> ClassTraits::fl_system::System::MakeCla
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_System_MakeClassTraits
 
 // @f4 0x1422a7da0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_system_System {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t value_VNumber;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_0(int32_t first, void* vm, Value* obj, void* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System(Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System_at_8 + obj->value_VNumber, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_system_System
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Classes::fl_system::System, 0, Value>; }}}
 
 // @f4 0x1422a7f10  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_System_2 {
-// Scaleform GFx AS3 method thunk: converts the first argument to an unsigned integer and, unless that
-// raised an exception, calls the native method, which writes the result value itself.
-
-namespace Scaleform { namespace GFx { namespace AS3 {
-
-struct ThunkInfo;
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
-
-class CheckResult
-{
-public:
-    CheckResult(bool result) : Result(result) {}
-
-    bool Result;
-};
-
-class Value
-{
-public:
-    void* GetObject() const { return value; }
-    CheckResult Convert2Int32(long& result) const;
-    CheckResult Convert2UInt32(unsigned long& result) const;
-
-    unsigned Flags;
-    void* Bonus;
-    void* value;
-    void* value2;
-};
-
-class GASRefCountBase
-{
-public:
-    void* vtable;
-    unsigned RefCount;
-};
-
-class Traceable
-{
-public:
-    void* traits;
-};
-
-class Object : public GASRefCountBase, public Traceable
-{
-};
-
-inline void Coerce(const Value& v, long& result) { v.Convert2Int32(result); }
-inline void Coerce(const Value& v, unsigned long& result) { v.Convert2UInt32(result); }
-
-// Converted arguments of a one-argument native method that writes its result value directly.
-template <class A0>
-struct UnboxArgV1
-{
-    UnboxArgV1(VM& vm, Value& result, unsigned argc, const Value* argv) : _vm(vm), Result(result), a0(0)
-    {
-        if (argc > 0)
-            Coerce(argv[0], a0);
-    }
-
-    VM& _vm;
-    Value& Result;
-    A0 a0;
-};
-
-// The native-method thunk for method N of T, returning R and taking A0.
-template <class T, size_t N, class R, class A0>
-struct ThunkFunc1
-{
-    static void Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result, unsigned argc, const Value* argv);
-};
-
-namespace Classes { namespace fl_system {
-class System : public AS3::Object
-{
-};
-}}
-
-}}}
-
-using namespace Scaleform::GFx::AS3;
-
-extern void (Classes::fl_system::System::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_System_2)(Value& result, unsigned long a0);
-
-// src: PC_PDB_2019 0x1422a7f10
-template <>
-void ThunkFunc1<Classes::fl_system::System, 2, const Value, unsigned long>::Func(const ThunkInfo& ti, VM& vm,
-    const Value& _this, Value& result, unsigned argc, const Value* argv)
-{
-    Classes::fl_system::System* obj = static_cast<Classes::fl_system::System*>(_this.GetObject());
-    UnboxArgV1<unsigned long> args(vm, result, argc, argv);
-    if (vm.IsException())
-        return;
-    (obj->*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_System_2)(args.Result, args.a0);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_System_2
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Classes::fl_system::System, 2, const Value, unsigned long>; }}}
 
 // @f4 0x1422a7ff0  Scaleform/gfx/as3/obj/system/as3_obj_system_securitydomain.cpp:114
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityDomain_MakeClassTraits {
@@ -781,58 +523,13 @@ Pickable<ClassTraits::fl_system::SecurityDomain> ClassTraits::fl_system::Securit
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityDomain_MakeClassTraits
 
 // @f4 0x1422a80e0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_3 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_3(int32_t first, void* vm, Value* obj, void* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3_at_8 + obj->unknown010, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_3
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Classes::fl_system::System, 3, const Value>; }}}
 
 // @f4 0x1422a8170  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_4 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_4(int32_t first, void* vm, Value* obj, void* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4_at_8 + obj->unknown010, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_4
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Classes::fl_system::System, 4, const Value>; }}}
 
 // @f4 0x1422a8200  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_System_5 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_System_5_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_System_5)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_5(int32_t first, void* vm, Value* obj, void* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_System_5(Scaleform_GFx_AS3_ThunkFunc0_Method_System_5_at_8 + obj->unknown010, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_System_5
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Classes::fl_system::System, 5, const Value>; }}}
 
 // @f4 0x1422a8630  Scaleform/gfx/as3/obj/system/as3_obj_system_loadercontext.cpp:107
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_LoaderContext_MakeClassTraits {
@@ -3442,9 +3139,10 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeObject(void* 
 }
 
 // @f4 0x1422aa900  Scaleform/gfx/as3/abc/as3_abc_type.h:265
+// src: PDB 1.10.155 name Scaleform::GFx::AS3::SPtr::Set.
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
-RCntPtr** target(RCntPtr** self, RCntPtr** other) {
+RCntPtr** Scaleform_GFx_AS3_SPtr_ApplicationDomain_Set(RCntPtr** self, RCntPtr** other) {
     if (other != self) {
         RCntPtr* p = *other;
         if (p) {
@@ -3568,6 +3266,12 @@ void Capabilities::avHardwareDisableGet(bool&)
 // @f4 0x1422aaba0  Scaleform/gfx/as3/obj/system/as3_obj_system_applicationdomain.cpp:150
 // src: PC_PDB_2019 0x1422aaba0 (declaration types; members are read and written at byte offsets)
 
+struct Instances_fl_system_ApplicationDomain
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_vftable[];
 uint8_t* Scaleform_GFx_AS3_Traits_Alloc(uint8_t*);
 uint8_t* Scaleform_GFx_AS3_VM_GetFrameAppDomain(uint8_t*);
@@ -3619,7 +3323,7 @@ void Scaleform_GFx_AS3_Classes_fl_system_ApplicationDomain_currentDomainGet(uint
             if (((uint8_t)((uint8_t)t6 & (uint8_t)0x1) != (uint8_t)0x0)) {
                 *(uint64_t*)(result) = (t6 + 0xffffffffffffffffull);
             } else {
-                if (((*(uint32_t*)((uint8_t*)(uint8_t*)t6 + 0x20) & 0x3fffff) != 0)) {
+                if (((((Instances_fl_system_ApplicationDomain*)t6)->RefCount & 0x3fffff) != 0)) {
                     *(uint32_t*)((uint8_t*)(uint8_t*)t6 + 0x20) = (*(uint32_t*)((uint8_t*)(uint8_t*)t6 + 0x20) - 1);
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(t6);
                 }
@@ -4431,6 +4135,12 @@ void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_osGet(void*, Scaleform::GF
 // @f4 0x1422ab480  Scaleform/gfx/as3/obj/system/as3_obj_system_applicationdomain.cpp:51
 namespace ns_Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_parentDomainGet {
 // rewrite: vol (insights L0646)
+struct Instances_fl_system_ApplicationDomain
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+
 
 // src: PC_PDB_2019 0x1422ab480 (declaration types; members are read and written at byte offsets)
 
@@ -4471,7 +4181,7 @@ void Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_parentDomainGet(uin
                 *(uint64_t*)(result) = (uint64_t)0;
                 return;
             } else {
-                if (((*(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) & 0x3fffff) != 0)) {
+                if (((((Instances_fl_system_ApplicationDomain*)t2)->RefCount & 0x3fffff) != 0)) {
                     *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) = (*(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) - 1);
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint8_t*)t2);
                 }
@@ -4509,7 +4219,7 @@ void Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_parentDomainGet(uin
                 if (((uint8_t)((uint8_t)t8 & (uint8_t)0x1) != (uint8_t)0x0)) {
                     *(uint64_t*)(result) = (t8 + 0xffffffffffffffffull);
                 } else {
-                    if (((*(uint32_t*)((uint8_t*)(uint8_t*)t8 + 0x20) & 0x3fffff) != 0)) {
+                    if (((((Instances_fl_system_ApplicationDomain*)t8)->RefCount & 0x3fffff) != 0)) {
                         *(uint32_t*)((uint8_t*)(uint8_t*)t8 + 0x20) = (*(uint32_t*)((uint8_t*)(uint8_t*)t8 + 0x20) - 1);
                         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint8_t*)t8);
                     }

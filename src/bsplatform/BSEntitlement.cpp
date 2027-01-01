@@ -3938,21 +3938,21 @@ struct Table : TableBase
 	}
 };
 
-struct Record
+struct MediaImage
 {
 	Vec data;
 	char head[0x68 - sizeof(RawVec)];
 	Table table;
 	char tail[0x4f0 - 0x68 - sizeof(Table)];
-	__forceinline ~Record() {}
+	__forceinline ~MediaImage() {}
 };
 
 // src: PC_PDB_2019 0x142621120
-void std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_MediaImage(Record* first, Record* last)
+void std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_MediaImage(MediaImage* first, MediaImage* last)
 {
 	for (; first != last; ++first) {
 		if (first)
-			first->~Record();
+			first->~MediaImage();
 	}
 }
 }   // namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_MediaImage

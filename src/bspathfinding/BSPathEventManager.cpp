@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathEventManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -20,6 +21,7 @@
 #include "shared/TableEntry.h"
 #include "shared/BSPathingRequest.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1425329c0  bspathfinding/BSPathEventManager.cpp:30
 namespace ns_BSPathEventManager_ctor {
@@ -272,6 +274,7 @@ uint32_t BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathEventManager(Key** aData
 }   // namespace ns_BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathEventManager
 
 // @f4 0x142532fe0  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -288,8 +291,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_BSPathingRequest_ptr_BSTArray_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -862,25 +865,8 @@ void* BSTScatterTableHeapAllocator_Allocate_BSPathingRequest_BSTArray(ArrayAlloc
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPathingRequest_BSTArray
 
 // @f4 0x142533b70  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkBSPathEvent;  // BSTEventSink<BSPathEvent>
-
-// BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSPathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSPathEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_Clear
+struct BSPathEvent;
+template void BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142533bc0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPathingRequest_BSTArray {
@@ -1285,7 +1271,7 @@ struct PathingRequestHashMap
 };
 
 void BSCRC32_GenerateCRC_uint64(unsigned int* apCRC, unsigned __int64 aData, unsigned int aSeed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(BSTDefaultScatterTable* apKernel, void* apEntries, unsigned int aCRC,
+bool BSTScatterTableKernel_BSPathingRequest_ptr_BSTArray_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(BSTDefaultScatterTable* apKernel, void* apEntries, unsigned int aCRC,
                    const PathingRequest** apKey, const AlwaysMatchFunctor& aFunctor);
 
 bool BSTHashMapBase_Remove_BSPathingRequest_BSTArray(PathingRequestHashMap* apThis, const PathingRequest** aKey)
@@ -1295,32 +1281,32 @@ bool BSTHashMapBase_Remove_BSPathingRequest_BSTArray(PathingRequestHashMap* apTh
     BSTDefaultScatterTable* kernel = &apThis->ScatterTable;
 
     BSCRC32_GenerateCRC_uint64(&aiCRC, (unsigned __int64)*aKey, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(kernel, kernel->pTable, aiCRC, aKey, functor);
+    return BSTScatterTableKernel_BSPathingRequest_ptr_BSTArray_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(kernel, kernel->pTable, aiCRC, aKey, functor);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BSPathingRequest_BSTArray
 
 // @f4 0x1425342d0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BSPathingRequest_BSTArray {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_BSPathingRequest_ptr_BSTArray_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_BSPathingRequest_BSTArray(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_BSPathingRequest_ptr_BSTArray_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSPathingRequest_BSTArray
 
 // @f4 0x1425342f0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BSPathingRequest_BSTArray {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+bool BSTScatterTableKernel_BSPathingRequest_ptr_BSTArray_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
 bool BSTScatterTableBase_RemoveImpl_BSPathingRequest_BSTArray(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
 	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(a_map, a_map->entries, hash, aKey, &result);
+	return BSTScatterTableKernel_BSPathingRequest_ptr_BSTArray_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSPathingRequest_BSTArray
 

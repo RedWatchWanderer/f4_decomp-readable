@@ -160,7 +160,7 @@ extern "C" float IMovementState_NormalizeSpeed(void* target, float parameter);
 // The value reported when the form is missing.  src: reasoned name
 
 // The reference header every form carries at +0x20: the deleting virtual and the
-// reference count.  src: reasoned name (shared release code)
+// reference count.  src: PDB 1.10.155 (name) (shared release code)
 struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
@@ -226,8 +226,8 @@ float MovementParametersFixed_GetDeceleration()
 }
 
 // @f4 0x1409c3dd0  game/ai/movement/MovementParametersFixed.cpp:85
-// src: REASONED copies the observed fields in order.
-void CopyDword10To0And14To4And18To8(const uint32_t* src, uint32_t* arOutMaxRotationSpeed) {
+// src: PDB 1.10.155 name MovementParametersFixed::GetRotationSpeedMult; description (ours): copies the observed fields in order.
+void MovementParametersFixed_GetRotationSpeedMult(const uint32_t* src, uint32_t* arOutMaxRotationSpeed) {
     arOutMaxRotationSpeed[0] = src[4];
     arOutMaxRotationSpeed[1] = src[5];
     arOutMaxRotationSpeed[2] = src[6];
@@ -627,7 +627,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bc6220
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed()
 {
@@ -635,7 +635,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPar
 
 // @f4 0x142bc6230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed()
 {
@@ -643,7 +643,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPara
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed
 
 // @f4 0x142bc6240
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed()
 {

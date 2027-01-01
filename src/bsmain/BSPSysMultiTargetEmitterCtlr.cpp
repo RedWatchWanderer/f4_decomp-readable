@@ -156,7 +156,7 @@ struct EmitterNode {
     virtual void v3() = 0;
     virtual void v4() = 0;
     virtual void v5() = 0;
-    virtual __int64 v6(void* p, int n) = 0;
+    virtual __int64 DoWrite(void* p, int n) = 0;
     __int64 m_uiAbsoluteCurrentPos;
 };
 
@@ -181,7 +181,7 @@ void BSPSysMultiTargetEmitterCtlr_SaveBinary(TgtCtlrArg* self, MultiTargetCtlr* 
 {
     NiPSysEmitterCtlr_SaveBinary(self, kStream);
     EmitterNode* node = kStream->m_pkOstr;
-    __int64 r = node->v6(&self->field_88, 2);
+    __int64 r = node->DoWrite(&self->field_88, 2);
     node->m_uiAbsoluteCurrentPos += r;
     kStream->SaveLinkID(self->pMasterParticleSystem);
 }
@@ -414,7 +414,7 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_ctor(BSPSysMultiTarge
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_ctor
 
 // @f4 0x141ce5af0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:338
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysMultiTargetEmitterCtlr::Create
 void BSPSysMultiTargetEmitterCtlr_CreateObject();
 
 void CreateNS_BSPSysMultiTargetEmitterCtlr_Create(void)

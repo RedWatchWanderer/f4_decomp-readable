@@ -8,7 +8,7 @@
 
 // @f4 0x141de13e0  Havok/behavior/behavior/classes/reflections/hkbComputeRotationFromAxisAngleModifierInternalStateReflection.cpp:66
 namespace ns_finishLoadedObjecthkbComputeRotationFromAxisAngleModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbComputeRotationFromAxisAngleModifierInternalState_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbComputeRotationFromAxisAngleModifierInternalState(void
 
 // @f4 0x141de1400  Havok/behavior/behavior/classes/reflections/hkbComputeRotationFromAxisAngleModifierInternalStateReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbComputeRotationFromAxisAngleModifierInternalState;
 
@@ -103,7 +103,7 @@ void hkbComputeRotationFromAxisAngleModifierInternalState_operator_delete(GameOb
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141de14a0

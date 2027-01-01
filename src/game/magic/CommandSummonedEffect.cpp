@@ -66,6 +66,7 @@ ConstructedObject* CommandSummonedEffect_ctor(ConstructedObject* object, Actor* 
 }   // namespace ns_CommandSummonedEffect_ctor
 
 // @f4 0x140c58a40  game/magic/CommandSummonedEffect.cpp:86
+// src: PDB 1.10.155 name CommandSummonedEffect::Instantiate.
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -87,8 +88,7 @@ struct Obj {
 };
 
 // Allocates and constructs an active effect instance under guarded TLS state.
-// src: reasoned name
-void* CreateEffect(void* a, void* b, void* c) {
+void* CommandSummonedEffect_Instantiate(void* a, void* b, void* c) {
     Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -502,7 +502,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bd4bd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandSummonedEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandSummonedEffect()
 {
@@ -511,7 +511,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandSumm
 
 // @f4 0x142bd4be0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandSummonedEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandSummonedEffect()
 {
@@ -520,7 +520,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandSummo
 
 // @f4 0x142bd4bf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandSummonedEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandSummonedEffect()
 {

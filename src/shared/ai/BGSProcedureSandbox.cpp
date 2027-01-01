@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureSandbox in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -55,6 +56,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1406f2fd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -927,7 +930,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(BGSProcessContext& arCo
 
 // BGSProcedureSandboxExecState::IsActivityFinished  // src: PDB 1.10.155
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern const float real_c1c00000;  // -24.0f
 
 uint32_t Calendar_GetMidnightsPassed(Calendar* calendar);
@@ -936,8 +939,8 @@ float Calendar_GetHour(Calendar* calendar);
 
 bool BGSProcedureSandboxExecState::IsActivityFinished(bool* abJustEndedTodayOut)
 {
-    unsigned int ithisDay = Calendar_GetMidnightsPassed(reinterpret_cast<Calendar*>(BSTSingletonSDMBase_pinstanceS_Calendar));
-    float fthisHour = Calendar_GetHour(reinterpret_cast<Calendar*>(BSTSingletonSDMBase_pinstanceS_Calendar));
+    unsigned int ithisDay = Calendar_GetMidnightsPassed(BSTSingletonSDMBase_pinstanceS_Calendar);
+    float fthisHour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     bool justEndedToday = false;
 
     if (eActivity == BGSSandbox::ACTIVITY_NONE)
@@ -1548,7 +1551,7 @@ struct ProcedureMethods {
 struct Procedure { ProcedureMethods* methods; };
 struct PathMethods {
     void* inherited[13];
-    void (*readPath)(PathReader*, void*);
+    void (*DoReadPathingRequest)(PathReader*, void*);
 };
 
 void BGSProcedureSandboxExecState_LoadGame(BGSProcedureSandboxExecState* state, SaveReader* apLoadGameBuffer, LoadContext* apCustomData)
@@ -1617,7 +1620,7 @@ void BGSProcedureSandboxExecState_LoadGame(BGSProcedureSandboxExecState* state, 
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &member<unsigned>(state, 0x64), 4, 4);
     PathReader stream;
     PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
-    reinterpret_cast<PathMethods*>(stream.methods)->readPath(&stream, &member<char>(state, 0x50));
+    reinterpret_cast<PathMethods*>(stream.methods)->DoReadPathingRequest(&stream, &member<char>(state, 0x50));
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &member<unsigned>(state, 0xd4), 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &member<unsigned char>(state, 0xe9), 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &member<unsigned char>(state, 0xeb), 1, 1);
@@ -3065,56 +3068,10 @@ SandboxFurnitureInfo* SandboxFurnitureInfo::SandboxFurnitureInfo_scalar_deleting
 }   // namespace ns_SandboxFurnitureInfo_scalar_deleting_dtor
 
 // @f4 0x1406fca80  bscore/BSTArray.inl:602
-namespace ns_BSTArray_int_BSScrapArrayAllocator_Add {
-class ScrapHeap;
-
-// BSTArray<int, BSScrapArrayAllocator>
-struct IntArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(int&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t IntArrayScrap::Add(int&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(int));
-    new (&static_cast<int*>(data)[iindex]) int(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_int_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<int, BSScrapArrayAllocator>::Add(int&&);
 
 // @f4 0x1406fcae0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Add {
-// BSTTuple<uint,float>
-struct BSTTuple_unsigned_int_float {
-    BSTTuple_unsigned_int_float(const BSTTuple_unsigned_int_float& other)
-    {
-        First = other.First;
-        Second = other.Second;
-    }
-
-    uint32_t First;
-    float Second;
-};
-
-// BSTArray<BSTTuple<uint,float>, BSTArrayHeapAllocator>
-struct BSTTupleUintFloatArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTuple_unsigned_int_float& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleUintFloatArray::Add(const BSTTuple_unsigned_int_float& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_unsigned_int_float));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTuple_unsigned_int_float*>(data)[iindex]) BSTTuple_unsigned_int_float(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTTuple<unsigned int,float>, BSTArrayHeapAllocator>::Add(const BSTTuple<unsigned int,float>&);
 
 // @f4 0x1406fcb50  bscore/BSTArray.inl:584
 namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_Add {
@@ -3188,144 +3145,25 @@ uint32_t BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Add(BSTArray_Sandbo
 }   // namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Add
 
 // @f4 0x1406fcc50  bscore/BSTArray.inl:731
-namespace ns_BSTArray_int_BSScrapArrayAllocator_AddUninitialized {
-class ScrapHeap;
-
-// BSTArray<int, BSScrapArrayAllocator>
-struct IntArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IntArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(int) */);
-}
-}   // namespace ns_BSTArray_int_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<int, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1406fcc90  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTTuple_uint_float {
-struct BSTTupleUintFloat;  // BSTTuple<uint,float>
-
-// BSTArray<BSTTuple<uint,float>, BSTArrayHeapAllocator>
-struct BSTTupleUintFloatArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleUintFloatArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTTuple<uint,float>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTTuple_uint_float
+template unsigned int BSTArray<BSTTuple<unsigned int,float>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1406fccd0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_AddUninitialized {
-struct SandBoxTarget;  // SandBoxTarget
-
-// BSTArray<SandBoxTarget, BSTArrayHeapAllocator>
-struct SandBoxTargetArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t SandBoxTargetArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 20  /* sizeof(SandBoxTarget) */);
-}
-}   // namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<SandBoxTarget, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1406fcd10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_AddUninitialized {
-struct SandboxFurnitureInfo;  // SandboxFurnitureInfo
-
-// BSTArray<SandboxFurnitureInfo, BSTArrayHeapAllocator>
-struct SandboxFurnitureInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t SandboxFurnitureInfoArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 80  /* sizeof(SandboxFurnitureInfo) */);
-}
-}   // namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<SandboxFurnitureInfo, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1406fcd50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_int_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_int_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_int_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_int_BSScrapArrayAllocator_Clear
+template void BSTArray<int, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1406fcd80  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Clear {
-struct BSTTupleUintFloat;  // BSTTuple<uint,float>
-
-// BSTArray<BSTTuple<uint,float>, BSTArrayHeapAllocator>
-struct BSTTupleUintFloatArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleUintFloatArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTTuple<unsigned int,float>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1406fcdb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_Clear {
-struct SandBoxTarget;  // SandBoxTarget
-
-// BSTArray<SandBoxTarget, BSTArrayHeapAllocator>
-struct SandBoxTargetArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void SandBoxTargetArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_Clear
+template void BSTArray<SandBoxTarget, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1406fcde0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Clear {
@@ -3471,21 +3309,15 @@ void BSTDerivedCreator_BGSProcedureSandbox_IProcedure_Destroy(void*, IProcedure*
 
 // @f4 0x1406fcfc0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_int_BSScrapArrayAllocator_DestructItems()
-{
-}
+template void BSTArray<int, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1406fcfd0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<BSTTuple<unsigned int,float>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1406fcfe0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_SandBoxTarget_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<SandBoxTarget, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1406fcff0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_DestructItems {
@@ -3686,37 +3518,10 @@ unsigned int SandboxFurnitureInfo::HasWalkingEnter() {
 }
 
 // @f4 0x1406fd210  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_int_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_int_BSScrapArrayAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_int_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 4);
-}
-}   // namespace ns_BSTArray_int_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<int, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1406fd250  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BGSProcedureSandbox {
-extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_InitialReserve_BGSProcedureSandbox(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_InitialReserve_BGSProcedureSandbox
+template bool BSTArray<BSTTuple<unsigned int,float>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1406fd290  game/ai/Actor.h:1148
 extern "C" float Actor_GetFloatHeight();
@@ -3779,36 +3584,10 @@ uint32_t PriorityHeap::SiftDown(uint32_t aiIndex)
 }   // namespace ns_BSTBinaryHeap_MoveDown_BSTTuple
 
 // @f4 0x1406fd3d0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_MoveItems {
-struct BSTTupleUintFloat;  // BSTTuple<uint,float>
-
-// BSTArray<BSTTuple<uint,float>, BSTArrayHeapAllocator>
-struct BSTTupleUintFloatArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTTupleUintFloatArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(BSTTuple<uint,float>) */);
-}
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTTuple<unsigned int,float>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1406fd400  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_MoveItems {
-struct SandBoxTarget;  // SandBoxTarget
-
-// BSTArray<SandBoxTarget, BSTArrayHeapAllocator>
-struct SandBoxTargetArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void SandBoxTargetArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 20  /* sizeof(SandBoxTarget) */);
-}
-}   // namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<SandBoxTarget, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1406fd430  bscore/bstbinaryheap.inl:313
 // addr: 0x1406fd430
@@ -4091,7 +3870,7 @@ void* GetIndexedObjectRecord(void* context, unsigned int iparamIndex)
 
 // @f4 0x1406fd720  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSandboxParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureSandboxParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureSandboxParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureSandboxParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureSandboxParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:
@@ -4280,34 +4059,10 @@ uint8_t BGSProcedureSandboxExecState_QUseOwnedOnly(BGSProcedureSandboxExecState*
 }
 
 // @f4 0x1406fd810  bscore/BSTArray.inl:1146
-void BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BGSProcedureSandbox(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BSTTuple<unsigned int,float>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1406fd870  bscore/BSTArray.inl:1146
-void BSTArray_SandBoxTarget_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 20);
-    array->elements.size -= count;
-}
+template void BSTArray<SandBoxTarget, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1406fda10  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_SetSize {
@@ -5151,7 +4906,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bbb5a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureSandbox {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureSandbox()
 {
@@ -5160,7 +4915,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 
 // @f4 0x142bbb5b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureSandbox {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureSandbox()
 {
@@ -5169,7 +4924,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPr
 
 // @f4 0x142bbb5c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureSandbox {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureSandbox()
 {
@@ -5178,7 +4933,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedure
 
 // @f4 0x142bbb5d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureSandbox {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureSandbox()
 {
@@ -5187,7 +4942,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureSandb
 
 // @f4 0x142bbb5e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureSandbox {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureSandbox()
 {
@@ -5196,7 +4951,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureSa
 
 // @f4 0x142bbb5f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureSandbox {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureSandbox()
 {
@@ -5205,7 +4960,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureSandbox(
 
 // @f4 0x142bbb600
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
@@ -5215,7 +4970,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProc
 
 // @f4 0x142bbb610
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureEatParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes;
 void BSFixedString_dtor(void *object);
@@ -5225,7 +4980,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSProce
 
 // @f4 0x142bbb620
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes;
 void BSFixedString_dtor(void *object);
@@ -5235,7 +4990,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_BGSP
 
 // @f4 0x142bbb630
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSitParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes;
 void BSFixedString_dtor(void *object);
@@ -5245,7 +5000,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes_BGSProce
 
 // @f4 0x142bbb640
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSleepParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes;
 void BSFixedString_dtor(void *object);
@@ -5255,7 +5010,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes_BGSPro
 
 // @f4 0x142bbb650
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureUseIdleMarkerParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes;
 void BSFixedString_dtor(void *object);
@@ -5265,7 +5020,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamType
 
 // @f4 0x142bbb660
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureWanderParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes;
 void BSFixedString_dtor(void *object);
@@ -5275,7 +5030,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes_BGSPr
 
 // @f4 0x142bbb670
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -5285,7 +5040,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName
 
 // @f4 0x142bbb680
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -5295,7 +5050,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName
 
 // @f4 0x142bbb690
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
@@ -5305,7 +5060,7 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 
 // @f4 0x142bbb6a0
 namespace ns_atexit_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureEatExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
@@ -5315,7 +5070,7 @@ void atexit_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeNa
 
 // @f4 0x142bbb6b0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureSandboxExecState_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureSandboxExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureSandboxExecState;
 void BSFixedString_dtor(void *object);
@@ -5325,7 +5080,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureSandboxExecState_BGSProcedureSandb
 
 // @f4 0x142bbb6c0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureSitSleepExecState_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureSitSleepExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 void BSFixedString_dtor(void *object);
@@ -5335,7 +5090,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureSitSleepExecState_BGSProcedureSand
 
 // @f4 0x142bbb6d0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
@@ -5344,7 +5099,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureSandbox(
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureSandbox
 
 // @f4 0x142bbb6e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandom,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -5353,7 +5108,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 
 // @f4 0x142bbb6f0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandomExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
@@ -5363,7 +5118,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureSa
 
 // @f4 0x142bbb700
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequence,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -5373,7 +5128,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 
 // @f4 0x142bbb710
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequenceExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
 void BSFixedString_dtor(void *object);
@@ -5383,7 +5138,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedure
 
 // @f4 0x142bbb720
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void BSFixedString_dtor(void *object);
@@ -5393,7 +5148,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureSandb
 
 // @f4 0x142bbb730
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
@@ -5403,7 +5158,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProce
 
 // @f4 0x142bbb740
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStacked,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -5413,7 +5168,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 
 // @f4 0x142bbb750
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStackedExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);
@@ -5423,7 +5178,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureS
 
 // @f4 0x142bbb760
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureUseIdleMarkerExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState;
 void BSFixedString_dtor(void *object);
@@ -5433,7 +5188,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedur
 
 // @f4 0x142bbb770
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureSandbox {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureWanderExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureWanderExecState;
 void BSFixedString_dtor(void *object);
@@ -5443,7 +5198,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureSandbo
 
 // @f4 0x142bbb780
 namespace ns_atexit_BGSProcedureSandbox_InitSDM_autoRegBGSProcedureSandbox {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureSandbox::InitSDM::autoRegBGSProcedureSandbox'
 
 extern char IBSTCreator_IProcedure_vftable;
 extern void* autoRegBGSProcedureSandbox;

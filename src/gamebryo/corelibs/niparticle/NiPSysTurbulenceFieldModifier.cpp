@@ -19,6 +19,7 @@
 #include "types/NiPSysFieldModifier.h"
 #include "types/NiRTTI.h"
 #include "types/NiPSysTurbulenceFieldModifier.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c7ad10  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:197
 namespace ns_NiPSysTurbulenceFieldModifier_CreateClone {
@@ -90,23 +91,6 @@ namespace ns_NiPSysTurbulenceFieldModifier_LoadBinary {
 // NiPSysTurbulenceFieldModifier::LoadBinary (vtable slot 27): reads the base
 // field-modifier data, then the frequency, and works out the frequency timer.
 
-struct NiBinaryStream
-{
-    virtual void v00();
-    virtual void v01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
     char pad000[0x398];
@@ -161,25 +145,6 @@ void NiPSysTurbulenceFieldModifier_RegisterStreamables(void)
 
 // @f4 0x141c7af30  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:268
 namespace ns_NiPSysTurbulenceFieldModifier_SaveBinary {
-struct NiBinaryStream
-{
-    virtual void Destroy();
-    virtual bool IsValid() const;
-    virtual void Seek(int32_t distance);
-    virtual size_t Position() const;
-    virtual void SetEndianSwap(bool enabled);
-    virtual size_t Read(void* data, size_t size);
-    virtual size_t DoWrite(const void* data, size_t size);
-
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Write(const void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
     NiBinaryStream* Output() const
@@ -671,7 +636,7 @@ void ApplyTurbulenceWithinRadius(const NiPSysTurbulenceFieldModifier &modifier,
 }   // namespace ns_NiPSysTurbulenceFieldModifier_UpateNoAttenuation
 
 // @f4 0x141c7ba30  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:236
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysTurbulenceFieldModifier::Create
 void NiPSysTurbulenceFieldModifier_CreateObject();
 
 void CreateNS_NiPSysTurbulenceFieldModifier_Create(void)

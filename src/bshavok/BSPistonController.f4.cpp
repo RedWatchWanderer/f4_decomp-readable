@@ -9,6 +9,7 @@
 #include "NiTransform.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiExtraDataContainer.h"
+#include "NiPointer.h"
 
 // @f4 0x141dcebb0  bshavok/BSPistonController.cpp:111
 namespace ns_BSPistonController_AttachPiston {
@@ -46,25 +47,6 @@ public:
     uint64_t uiUserData;
     float fFadeAmount;
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    bool operator!=(const NiPointer& aPointer) const { return m_pObject != aPointer.m_pObject; }
-
-    T* m_pObject;
 };
 
 template <class T, class TAlloc>
@@ -149,7 +131,7 @@ bool BSPistonController::AttachPiston(const BSConnectPoint::Parent& arTargetCP, 
             ppiston->m_kChildren.UpdateSize();
             if (ppiston->m_kChildren.m_usESize)
             {
-                NiAVObject* plowerMount = ppiston->m_kChildren.m_pBase[0].m_pObject;
+                NiAVObject* plowerMount = ppiston->m_kChildren.m_pBase[0];
                 if (plowerMount)
                 {
                     new BSPistonController(plowerMount, ptargetAV, arTargetCP);

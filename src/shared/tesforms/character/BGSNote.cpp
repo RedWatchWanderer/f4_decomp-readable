@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSNote in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -17,6 +18,7 @@
 #include "enums/NOTE_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x14056e290  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSNote_lambda_3917b636_operator_call {
@@ -175,14 +177,6 @@ enum NOTE_TYPE
     NT_VOICE = 1,
     NT_PROGRAM = 2,
     NT_TERMINAL = 3
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-
-    const char* pData;
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -350,7 +344,7 @@ public:
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t RemoveChange(uint32_t) = 0;
 };
 class DispatchInterface_1a {
 public:
@@ -367,7 +361,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t AddChange(uint32_t) = 0;
 };
 
 void BGSNote_SetHasBeenRead(uint64_t self, uint64_t abRead)
@@ -377,10 +371,10 @@ void BGSNote_SetHasBeenRead(uint64_t self, uint64_t abRead)
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         *reinterpret_cast<uint8_t*>(self + 0x101) = static_cast<uint8_t>(abRead);
         if (!(static_cast<uint8_t>(abRead) == 0)) {
-            reinterpret_cast<DispatchInterface_1a*>(self)->Invoke(0x80000000u);
+            reinterpret_cast<DispatchInterface_1a*>(self)->AddChange(0x80000000u);
             return;
         }
-        reinterpret_cast<DispatchInterface_1e*>(self)->Invoke(0x80000000u);
+        reinterpret_cast<DispatchInterface_1e*>(self)->RemoveChange(0x80000000u);
         return;
     }
     return;
@@ -1010,7 +1004,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b6d550
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FutureRetroHolotapes_DO'
 
 extern char FutureRetroHolotapes_DO;
 void BGSDefaultObject_dtor(void *object);

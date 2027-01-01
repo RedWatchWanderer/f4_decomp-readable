@@ -1954,14 +1954,6 @@ struct RenderTargetManager {
 struct GraphicsState;
 struct GraphicsRenderer;
 
-template <class T>
-class NiPointer {
-public:
-    operator T *() const { return pObject; }
-    T *operator->() const { return pObject; }
-    T *pObject;
-};
-
 extern void BSShaderManager_SetShadowSceneNode(int aiIndex, ShadowSceneNode *apSSN);
 extern void BSGraphics_State_CacheCameraData(GraphicsState *self, const NiCamera *apCamera, bool aAddJitter);
 extern void BSGraphics_State_SetCameraData(GraphicsState *self, const NiCamera *apCamera, bool aAddJitter, float aDepthNear, float aDepthFar);
@@ -2084,7 +2076,7 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
 
     BSCullingProcess culler(0);
     culler.kCullMode = BSGraphics::RASTER_STATE_CULL_MODE_NONE;
-    BSCullingProcess_SetAccumulator(&culler, reinterpret_cast<NiAccumulator *>(spAccum.pObject));
+    BSCullingProcess_SetAccumulator(&culler, reinterpret_cast<NiAccumulator *>(spAccum.getPtr()));
     culler.m_pkCamera = apCamera;
     spAccum->pActiveShadowSceneNode = apSSN;
     spAccum->EyePosition = apCamera->m_kWorld_m_Translate;

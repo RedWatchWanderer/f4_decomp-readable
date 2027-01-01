@@ -156,7 +156,7 @@ namespace EventLog
 {
 
 // src: reasoned name 0x14260dea0, the checked front of SubmitLogBatch (0x14260e520): same connection check as CollectLogData
-RequestHandle SubmitLogBatchChecked(uint32_t uiChannel, const BatchRange& kBatch, const LogCallback& kCallback)
+RequestHandle bnet_EventLog_CollectLogDataBatch(uint32_t uiChannel, const BatchRange& kBatch, const LogCallback& kCallback)
 {
     if (!bnet_g_bnet->CanConnect(14))
     {

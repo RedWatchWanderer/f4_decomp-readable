@@ -215,6 +215,7 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyFindFlankCover_
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1411d0170  bssystem/bstcreatefactory.h:111
+// src: PDB 1.10.155 name BSTDerivedCreator::Destroy.
 // An object owned through a pointer and destroyed through its virtual destructor.
 class OwnedObject
 {
@@ -222,8 +223,8 @@ public:
     virtual ~OwnedObject();
 };
 
-// src: reasoned name (deletes the object it is given through its virtual destructor)
-void DeleteOwnedObject(void* owner, OwnedObject* apCreatedObject)
+// description (ours): (deletes the object it is given through its virtual destructor)
+void BSTDerivedCreator_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindFlankCover_BSPathingRequest_Destroy(void* owner, OwnedObject* apCreatedObject)
 {
     delete apCreatedObject;
 }
@@ -2521,6 +2522,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorWaitBehindCove
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorWaitBehindCover
 
 // @f4 0x1411d1ba0  game/ai/combat/CombatPath.h:488
+// src: PDB 1.10.155 name CombatPathRequestGeneric::GetClassType.
 extern void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* string, int unk1, int unk2);
 extern uint32_t CombatObjectBase_GenerateClassType(const char* name);
 extern uint32_t CombatPathRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindFlankCover;
@@ -2531,7 +2533,7 @@ extern uint32_t CombatPathingSearchPolicyStandard_GetClassType_local_static_guar
 extern uint32_t CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
 
 // src: STRING "CombatPathRequestGeneric" (type id of CombatPathRequestGeneric combined with its goal and search policy name hashes: CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard)
-uint32_t GetCombatPathRequestGenericTypeId()
+uint32_t CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType()
 {
     if (!(CombatPathRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindFlankCover & 1)) {
         CombatPathRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindFlankCover |= 1;
@@ -2564,7 +2566,7 @@ extern uint32_t CombatPathDestinationNone_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationNone_GetClassType_uiclassType;
 
 uint32_t CombatObjectBase_GenerateClassType(const char* name);
-uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover();
+uint32_t CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType();
 uint32_t CombatSharedPathT_CombatCoveredPath_GetClassType();
 
 // Lazily computes and caches a combined identifier.
@@ -2577,7 +2579,7 @@ uint32_t CombatPathT_GetClassType_CombatBehaviorUseCover()
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
         uint32_t base = CombatPathDestinationNone_GetClassType_uiclassType;
-        uint32_t id = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover() ^ CombatSharedPathT_CombatCoveredPath_GetClassType() ^ base;
+        uint32_t id = CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType() ^ CombatSharedPathT_CombatCoveredPath_GetClassType() ^ base;
         CombatPathT_uiclassType_6 = id;
         return id;
     }
@@ -2593,7 +2595,7 @@ extern uint32_t CombatPathDestinationNone_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationNone_GetClassType_uiclassType;
 
 uint32_t CombatObjectBase_GenerateClassType(const char* name);
-uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover();
+uint32_t CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType();
 uint32_t CombatSharedPathT_CombatPath_GetClassType();
 
 // Lazily computes and caches a combined identifier.
@@ -2606,7 +2608,7 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
         uint32_t base = CombatPathDestinationNone_GetClassType_uiclassType;
-        uint32_t id = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover() ^ CombatSharedPathT_CombatPath_GetClassType() ^ base;
+        uint32_t id = CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType() ^ CombatSharedPathT_CombatPath_GetClassType() ^ base;
         CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover = id;
         return id;
     }
@@ -2623,7 +2625,7 @@ extern uint32_t CombatCoveredPath_GetClassType_local_static_guard;
 extern uint32_t CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
 extern uint32_t CombatPathT_local_static_guard_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
 
-uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover();
+uint32_t CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType();
 uint32_t CombatObjectBase_GenerateClassType(const char*);
 
 uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover()
@@ -2640,7 +2642,7 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
         uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover() ^ value2 ^ value;
+        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover = CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType() ^ value2 ^ value;
     }
     return CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
 }
@@ -2655,7 +2657,7 @@ extern uint32_t CombatPath_GetClassType_local_static_guard;
 extern uint32_t CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
 extern uint32_t CombatPathT_local_static_guard_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
 
-uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover();
+uint32_t CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType();
 uint32_t CombatObjectBase_GenerateClassType(const char*);
 
 uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover()
@@ -2672,7 +2674,7 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
         uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover() ^ value2 ^ value;
+        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover = CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType() ^ value2 ^ value;
     }
     return CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
 }
@@ -3154,12 +3156,12 @@ struct SomeObject
     SubObject target;  // D0
 };
 
-uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover(SomeObject* object);
+uint32_t CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType(SomeObject* object);
 
 // Hands out the sub-object when the object reports the wanted kind.
 SubObject* CombatPathT_GetPathRequest_CombatBehaviorUseCover(SomeObject* object, uint32_t auiType)
 {
-    if (CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover(object) == auiType && object != 0)
+    if (CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType(object) == auiType && object != 0)
         return &object->target;
     return 0;
 }
@@ -3167,11 +3169,11 @@ SubObject* CombatPathT_GetPathRequest_CombatBehaviorUseCover(SomeObject* object,
 
 // @f4 0x1411d3160  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover(void* a1);
+int CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType(void* a1);
 
 void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(void* self, int auiType)
 {
-    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover(self);
+    int result = CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType(self);
     if (result == auiType && self != nullptr)
     {
         return static_cast<char*>(self) + 0x98;
@@ -3182,11 +3184,11 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestG
 
 // @f4 0x1411d31a0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover(void* a1);
+int CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType(void* a1);
 
 void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(void* self, int auiType)
 {
-    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover(self);
+    int result = CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType(self);
     if (result == auiType && self != nullptr)
     {
         return static_cast<char*>(self) + 0x78;
@@ -3197,11 +3199,11 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_Comb
 
 // @f4 0x1411d31e0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover(void* a1);
+int CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType(void* a1);
 
 void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(void* self, int auiType)
 {
-    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover(self);
+    int result = CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType(self);
     if (result == auiType && self != nullptr)
     {
         return static_cast<char*>(self) + 0x40;
@@ -3412,44 +3414,44 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGo
 
 // @f4 0x1411d3360  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatBehaviorUseCover {
-void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover();
+void CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType();
 
 void CombatPathT_GetRequestType_CombatBehaviorUseCover(void)
 {
-    CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover();
+    CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType();
     return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatBehaviorUseCover
 
 // @f4 0x1411d3370  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover();
+void CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType();
 
 void CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(void)
 {
-    CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover();
+    CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType();
     return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
 
 // @f4 0x1411d3380  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover();
+void CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType();
 
 void CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(void)
 {
-    CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover();
+    CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType();
     return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
 
 // @f4 0x1411d3390  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover();
+void CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType();
 
 void CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(void)
 {
-    CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover();
+    CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType();
     return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
@@ -6502,7 +6504,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -6525,7 +6527,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindFlankCover(Holder* ho
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -6829,7 +6831,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -6864,7 +6866,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextCover(Owner* owner, BG
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }
@@ -9195,7 +9197,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bed440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorUseCover {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorUseCover()
 {
@@ -9204,7 +9206,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bed450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorUseCover {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorUseCover()
 {
@@ -9213,7 +9215,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bed460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorUseCover {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorUseCover()
 {
@@ -9222,7 +9224,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorUse
 
 // @f4 0x142bed470
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorUseCover {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorUseCover()
 {
@@ -9231,7 +9233,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorUseCov
 
 // @f4 0x142bed480
 namespace ns_atexit_CoverFlankRestrictionTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CoverFlankRestrictionTimerKey'
 
 extern char CoverFlankRestrictionTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -9241,7 +9243,7 @@ void atexit_CoverFlankRestrictionTimerKey() { CombatBlackboardMemberBase_dtor(&C
 
 // @f4 0x142bed490
 namespace ns_atexit_CoverSearchFailedTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CoverSearchFailedTimerKey'
 
 extern char CoverSearchFailedTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -9251,7 +9253,7 @@ void atexit_CoverSearchFailedTimerKey() { CombatBlackboardMemberBase_dtor(&Cover
 
 // @f4 0x142bed4a0
 namespace ns_atexit_MoveInCoverTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MoveInCoverTree'
 
 extern char MoveInCoverTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -9261,7 +9263,7 @@ void atexit_MoveInCoverTree() { CombatBehaviorTree_dtor(&MoveInCoverTree); }
 
 // @f4 0x142bed4b0
 namespace ns_atexit_UseCoverTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UseCoverTree'
 
 extern char UseCoverTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -9271,7 +9273,7 @@ void atexit_UseCoverTree() { CombatBehaviorTree_dtor(&UseCoverTree); }
 
 // @f4 0x142bed4c0
 namespace ns_atexit_autoRegisterCombatChangePositionPathController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'autoRegisterCombatChangePositionPathController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* autoRegisterCombatChangePositionPathController;
@@ -9336,7 +9338,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextCover()
 
 // @f4 0x142bed570
 namespace ns_atexit_registerCombatFindCoverPathSpeedController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerCombatFindCoverPathSpeedController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatFindCoverPathSpeedController;
@@ -9349,7 +9351,7 @@ void atexit_registerCombatFindCoverPathSpeedController()
 
 // @f4 0x142bed580
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_OpLessThan {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Co...'
 
 extern char CombatBehaviorTreeConditionalNode_type_OpLessThan;
 void BSFixedString_dtor(void *object);
@@ -9359,7 +9361,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_OpLessThan() { BSFixedString_
 
 // @f4 0x142bed590
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorMemberFunc_CombatBehaviorContextCover {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover,bool (...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorMemberFunc_CombatBehaviorContextCover;
 void BSFixedString_dtor(void *object);
@@ -9368,7 +9370,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorMemberFunc_Comb
 }   // namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorMemberFunc_CombatBehaviorContextCover
 
 // @f4 0x142bed5a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<Com...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorUnaryExpression_CombatBehaviorContextCover;
 void BSFixedString_dtor(void *object);
@@ -9377,7 +9379,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorUnaryExpression
 
 // @f4 0x142bed5b0
 namespace ns_atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextCover {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover,b...'
 
 extern char CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextCover;
 void BSFixedString_dtor(void *object);
@@ -9387,7 +9389,7 @@ void atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextCov
 
 // @f4 0x142bed5c0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_RandomChoiceChildSelector {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomChoiceChildSelector> >::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_RandomChoiceChildSelector;
 void BSFixedString_dtor(void *object);
@@ -9397,7 +9399,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_RandomChoiceChildSelector() { 
 
 // @f4 0x142bed5d0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFallbackSelector {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<RandomChanceChildSelector> >::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFallbackSelector_RandomChanceChildSelector;
 void BSFixedString_dtor(void *object);
@@ -9407,7 +9409,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFallbackSelector
 
 // @f4 0x142bed5e0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackFromCover {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackFromCover;
 void BSFixedString_dtor(void *object);
@@ -9417,7 +9419,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackFromCover(
 
 // @f4 0x142bed5f0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlindFireFromCover {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlindFireFromCover;
 void BSFixedString_dtor(void *object);
@@ -9427,7 +9429,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlindFireFromCov
 
 // @f4 0x142bed600
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeCoverDirection {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeCoverDirection;
 void BSFixedString_dtor(void *object);
@@ -9437,7 +9439,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeCoverDirec
 
 // @f4 0x142bed610
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeCoverPosition {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverPosition>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeCoverPosition;
 void BSFixedString_dtor(void *object);
@@ -9447,7 +9449,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeCoverPosit
 
 // @f4 0x142bed620
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeCoverStance {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverStance>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeCoverStance;
 void BSFixedString_dtor(void *object);
@@ -9457,7 +9459,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeCoverStanc
 
 // @f4 0x142bed630
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCoverAdvance {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverAdvance>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCoverAdvance;
 void BSFixedString_dtor(void *object);
@@ -9467,7 +9469,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCoverAdvance() {
 
 // @f4 0x142bed640
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCoverFlank {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverFlank>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCoverFlank;
 void BSFixedString_dtor(void *object);
@@ -9477,7 +9479,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCoverFlank() { B
 
 // @f4 0x142bed650
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCoverPairedRush {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCoverPairedRush;
 void BSFixedString_dtor(void *object);
@@ -9487,7 +9489,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCoverPairedRush(
 
 // @f4 0x142bed660
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCoverRush {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCoverRush;
 void BSFixedString_dtor(void *object);
@@ -9497,7 +9499,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCoverRush() { BS
 
 // @f4 0x142bed670
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindCover {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindCover>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindCover;
 void BSFixedString_dtor(void *object);
@@ -9507,7 +9509,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindCover() { BS
 
 // @f4 0x142bed680
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorIgnoreFailure {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorIgnoreFailure;
 void BSFixedString_dtor(void *object);
@@ -9517,7 +9519,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorIgnoreFailure() 
 
 // @f4 0x142bed690
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoop {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_GetClassType_type;
 void BSFixedString_dtor(void *object);
@@ -9526,7 +9528,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoop() { BSFixed
 }   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoop
 
 // @f4 0x142bed6a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitBehindCover;
 void BSFixedString_dtor(void *object);

@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptBoundScript in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSScrapArray.h"
@@ -330,19 +331,6 @@ void BSScript::BoundScript::SimpleValue::FromArray(const BSScrapArray<SimpleValu
 // @f4 0x1426fdad0  bsscript/BSScriptBoundScript.cpp:404
 namespace ns_BSScript_BoundScript_SimpleValue_FromStruct {
 namespace BSStringPool { class Entry; }
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString&);
-    BSFixedString(BSFixedString&&);
-    BSFixedString& operator=(BSFixedString&&);
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
-
 
 template <class T>
 void BSSwap(T& a, T& b);
@@ -712,14 +700,6 @@ namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript {
 
 namespace BSStringPool { class Entry; }
 
-// src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    BSFixedString() throw();
-    BSFixedString(const BSFixedString& arOther) throw();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 (class name)
 class BSIntrusiveRefCounted {
@@ -881,14 +861,6 @@ struct Unknown_ContextScope {
     uint32_t saved;
 };
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -1181,18 +1153,6 @@ bool StringScrapTree::InsertEntry(
 
 // @f4 0x142700560  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_BSTScrapSet {
-// Inserts a key into a B-tree; when the root splits, a new root holding the promoted entry is made.
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
-
 
 template <class Key>
 struct BSTScrapSet
@@ -1295,14 +1255,6 @@ template bool FixedStringTreePolicy::InsertEntry<FixedStringTreePolicy::NoOpFunc
 
 // @f4 0x1427011f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSScript_BoundScript_PropertySetting_BSScrapArrayAllocator_Add {
-// The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];

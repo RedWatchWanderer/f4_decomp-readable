@@ -1,4 +1,5 @@
 // Functions of shared/misc/BGSInteractionUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -540,15 +541,6 @@ bool GetFurnitureExitTranslation(const TESObjectREFR& arInteractingRef, const TE
 
 // @f4 0x14019c380  shared/misc/BGSInteractionUtils.cpp:246
 namespace ns_CreateIdleRootArray {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString constructors and destructor)
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 // src: f4decomp_symbols.json (BehaviorNameRemappingSingleton::GetRemappedBehaviorName)
 namespace BehaviorNameRemappingSingleton {
@@ -660,16 +652,6 @@ namespace ns_CollectQualifyingIdlesForBehaviors {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 // The engine's interned string handle, with the members this needs.  src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    void* pData;
-};
 
 // The engine array template, with the members this needs.  src: PC_PDB_2019 (BSTArray)
 template <class T, class Allocator>
@@ -881,14 +863,6 @@ namespace BSStringPool {
 struct Entry;
 }
 
-// A pooled string.  src: PC_PDB_2019 (layout), f4decomp_symbols.json
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 
 // A behavior root to load.  src: PC_PDB_2019 (layout), f4decomp_symbols.json
@@ -946,13 +920,6 @@ struct Unknown_Functor {
     BSScrapArrayAllocator* allocator;
 };
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& aRHS);
-
-    const char* pData;
-};
 
 namespace AnimationClipDataSingleton {
 
@@ -1118,11 +1085,6 @@ uint32_t Unknown_Array::BSTArray_Add_BGSInteractionUtils_2(const BSFixedString& 
 
 // @f4 0x14019eb30  bscore/BSTArray.inl:1394
 namespace ns_BSTArray_ConstructItems_InteractionCombatData {
-class BSFixedString {
-    const void* pData;
-public:
-    BSFixedString(const BSFixedString&);
-};
 class AnimationClipDataSingleton {
 public:
     class AnimationClipData {
@@ -1172,11 +1134,6 @@ void BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>::C
 // @f4 0x14019ee20  bscore/BSTArray.inl:1394
 namespace ns_BSTArray_ConstructItems_CollectQualifyingIdlesHelperData {
 class TESIdleForm;
-class BSFixedString {
-    const void* pData;
-public:
-    BSFixedString(const BSFixedString&);
-};
 struct CollectQualifyingIdlesHelperData {
     SubgraphIdentifier identifier;
     BSFixedString graph, event;

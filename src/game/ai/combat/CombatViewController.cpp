@@ -717,7 +717,7 @@ namespace ns_CombatViewControllerPath_SaveGame {
 struct Arg;
 
 
-// An object with a member at +0x30.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatViewControllerPath {
     char unknown000[0x30];
     AITimer Timer;
@@ -2693,7 +2693,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc5f80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewController()
 {
@@ -2702,7 +2702,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewC
 
 // @f4 0x142bc5f90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatViewController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatViewController()
 {
@@ -2711,7 +2711,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatViewCo
 
 // @f4 0x142bc5fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatViewController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatViewController()
 {
@@ -2719,7 +2719,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatViewController
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatViewController
 
 // @f4 0x142bc5fb0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatViewControllerGlance'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatViewControllerGlance;
@@ -2731,7 +2731,7 @@ void atexit_registerCombatViewControllerGlance()
 
 // @f4 0x142bc5fc0
 namespace ns_atexit_registerCombatViewControllerPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatViewControllerPath'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatViewControllerPath;
@@ -2744,7 +2744,7 @@ void atexit_registerCombatViewControllerPath()
 
 // @f4 0x142bc5fd0
 namespace ns_atexit_registerCombatViewControllerStandard {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatViewControllerStandard'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatViewControllerStandard;

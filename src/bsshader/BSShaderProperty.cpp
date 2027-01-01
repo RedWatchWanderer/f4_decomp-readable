@@ -28,6 +28,7 @@
 #include "NiAVObject.h"
 #include "types/BSLight.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "NiPointer.h"
 
 // @f4 0x1427bb720  bsshader/BSShaderProperty.cpp:462
 namespace ns_BSShaderProperty_CreateClone {
@@ -1072,14 +1073,6 @@ public:
     virtual BSGeometry* AsGeometry();
 };
 
-template <class T> class NiPointer {
-public:
-    T* get() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
-
 class NiObjectNET : public NiObject {
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
@@ -1122,7 +1115,7 @@ template <class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>>
 class NiNode : public NiAVObject {
 public:
     unsigned int GetArrayCount() const { return m_kChildren.GetSize(); }
-    NiAVObject* GetAt(unsigned int index) const { return m_kChildren[index].get(); }
+    NiAVObject* GetAt(unsigned int index) const { return m_kChildren[index]; }
 
 private:
     NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
@@ -1147,7 +1140,7 @@ private:
 
 class BSGeometry : public NiAVObject {
 public:
-    BSShaderProperty* GetShaderProperty() const { return shaderProperty.get(); }
+    BSShaderProperty* GetShaderProperty() const { return shaderProperty; }
 
 private:
     NiBound modelBound;
@@ -1501,8 +1494,8 @@ bool RenderPassArray::BSShaderProperty_RenderPassArray_IsEmpty() const
 }   // namespace ns_BSShaderProperty_RenderPassArray_IsEmpty
 
 // @f4 0x1427bcc90  bsshader/BSShaderProperty.h:674
-// src: REASONED combines the inputs with a left shift of eight bits.
-uint32_t CombineDwordsWithByteShift(uint32_t low, uint32_t high) {
+// src: PDB 1.10.155 name BSShaderProperty::MakePassState; description (ours): combines the inputs with a left shift of eight bits.
+uint32_t BSShaderProperty_MakePassState(uint32_t low, uint32_t high) {
     return (high << 8) | low;
 }
 
@@ -1665,7 +1658,7 @@ void init_BSShaderProperty_ms_RTTI()
 
 // @f4 0x142c07fb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderProperty {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderProperty()
 {
@@ -1673,7 +1666,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderProperty()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderProperty
 
 // @f4 0x142c07fc0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSShaderProperty::GetRootName::sNullRootName'
 
 extern char sNullRootName;
 void BSFixedString_dtor(void *object);

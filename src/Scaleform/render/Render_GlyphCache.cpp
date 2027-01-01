@@ -1889,7 +1889,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 class DispatchInterface_32 {
 public:
@@ -1943,7 +1943,7 @@ uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* type
         } else {
             const uint64_t value761 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value761);
-            return reinterpret_cast<MemoryHeap*>(value761)->Invoke(value621);
+            return reinterpret_cast<MemoryHeap*>(value761)->Free(value621);
         }
     }
 }
@@ -3116,7 +3116,7 @@ void Scaleform_HashsetCachedEntry_Clear_VectorGlyphShape(Scaleform_HashsetCached
 {
     VectorGlyphShape* child = holder->Value;
     if (child != NULL)
-        child->virtualObject.unknown010();
+        child->virtualObject.Release();
     holder->NextInChain = (VirtualObject*)-2;
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_Clear_VectorGlyphShape
@@ -3141,8 +3141,8 @@ void Scaleform_Render_StrokeScaler_Clear()
 }
 
 // @f4 0x142433b00  Scaleform/render/Render_GlyphCache.h:201
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields8And10(uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::TextureUpdatePacker::Clear; description (ours): initializes the selected object fields to their observed default values.
+void Scaleform_Render_TextureUpdatePacker_Clear(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;
 }
@@ -3294,9 +3294,10 @@ void Scaleform_ConstructorPOD_ConstructArray_Render(void*, unsigned __int64)
 }
 
 // @f4 0x142433c90  Scaleform/render/Render_GlyphCache.cpp:1259
+// src: PDB 1.10.155 name Scaleform::Render::ImgBlurWrapperX::CopySpanTo.
 struct PixelCopyRegion { unsigned char* Img; unsigned int Pitch; unsigned int Sx; unsigned int Sy; };
-// src: reasoned name; copies bytes into a pitched region at a relative pixel offset.
-void CopyPitchedRegionBytes(PixelCopyRegion* region, unsigned int x, unsigned int y,
+// description (ours): copies bytes into a pitched region at a relative pixel offset.
+void Scaleform_Render_ImgBlurWrapperX_CopySpanTo(PixelCopyRegion* region, unsigned int x, unsigned int y,
     unsigned int count, const void* source)
 {
     unsigned __int64 offset = (region->Sy + y) * region->Pitch;
@@ -3804,7 +3805,7 @@ void Scaleform_HashsetCachedEntry_Free_VectorGlyphShape(Scaleform_HashsetCachedE
 {
     VectorGlyphShape* child = holder->Value;
     if (child != NULL)
-        child->virtualObject.unknown010();
+        child->virtualObject.Release();
     holder->NextInChain = (VirtualObject*)-2;
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_Free_VectorGlyphShape
@@ -9560,7 +9561,7 @@ void InitIdentityMatrix()
 }
 
 // @f4 0x142c01be0
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::RasterGlyphVertex::Format'
 
 extern void* Scaleform_Render_RasterGlyphVertex_Format_pSysFormat_pObject;
 

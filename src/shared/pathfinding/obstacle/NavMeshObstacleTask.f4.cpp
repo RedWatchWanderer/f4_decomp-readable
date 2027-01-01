@@ -91,42 +91,6 @@ namespace ns_ObstacleTaskData_AddOperation {
 
 
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer(const NiPointer& rhs) : m_pObject(rhs.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-        m_pObject = rhs.m_pObject;
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& rhs)
-    {
-        if (m_pObject != rhs.m_pObject)
-        {
-            T* object = rhs.m_pObject;
-            if (object)
-                object->IncRefCount();
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = object;
-        }
-        return *this;
-    }
-};
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T>
@@ -264,7 +228,7 @@ bool ObstacleTaskData::AddOperation(const NiPointer<BSNavmeshObstacleData>& apOb
         for (unsigned int index = 0; index < Operations.GetSize(); ++index)
         {
             const ObstacleTaskNavMeshOperation& operation = Operations[index];
-            if (operation.spObstacle.m_pObject == apObstacle.m_pObject)
+            if (operation.spObstacle == apObstacle)
             {
                 if ((operation.eType & OBSTACLE_TASK_TYPE_ADD_DOOR) == OBSTACLE_TASK_TYPE_ADD_OBSTACLE)
                 {
@@ -286,7 +250,7 @@ bool ObstacleTaskData::AddOperation(const NiPointer<BSNavmeshObstacleData>& apOb
         for (unsigned int index = 0; index < Operations.GetSize(); ++index)
         {
             const ObstacleTaskNavMeshOperation& operation = Operations[index];
-            if (operation.spObstacle.m_pObject == apObstacle.m_pObject &&
+            if (operation.spObstacle == apObstacle &&
                 (operation.eType & OBSTACLE_TASK_TYPE_ADD_DOOR) == OBSTACLE_TASK_TYPE_ADD_OBSTACLE)
                 return false;
         }
@@ -296,7 +260,7 @@ bool ObstacleTaskData::AddOperation(const NiPointer<BSNavmeshObstacleData>& apOb
         for (unsigned int index = 0; index < Operations.GetSize(); ++index)
         {
             const ObstacleTaskNavMeshOperation& operation = Operations[index];
-            if (operation.spObstacle.m_pObject == apObstacle.m_pObject &&
+            if (operation.spObstacle == apObstacle &&
                 operation.eType == OBSTACLE_TASK_ADD_DOOR)
                 return false;
         }
@@ -306,7 +270,7 @@ bool ObstacleTaskData::AddOperation(const NiPointer<BSNavmeshObstacleData>& apOb
         for (unsigned int index = 0; index < Operations.GetSize(); ++index)
         {
             const ObstacleTaskNavMeshOperation& operation = Operations[index];
-            if (operation.spObstacle.m_pObject == apObstacle.m_pObject &&
+            if (operation.spObstacle == apObstacle &&
                 operation.eType == OBSTACLE_TASK_TYPE_REMOVE_DOOR)
                 return false;
         }

@@ -292,7 +292,7 @@ NiPSysEmitterCtlrData* NiPSysEmitterCtlrData_ctor(NiPSysEmitterCtlrData* apThis)
 }   // namespace ns_NiPSysEmitterCtlrData_ctor
 
 // @f4 0x141c700a0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:81
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysEmitterCtlrData::Create
 void NiPSysEmitterCtlrData_CreateObject();
 
 void CreateNS_NiPSysEmitterCtlrData_Create(void)

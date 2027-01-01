@@ -258,7 +258,7 @@ bool NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator_InterpolatorIs
 }   // namespace ns_NiBlendQuaternionInterpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c33420  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.cpp:184
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendQuaternionInterpolator::Create
 void NiBlendQuaternionInterpolator_CreateObject();
 
 void CreateNS_NiBlendQuaternionInterpolator_Create(void)

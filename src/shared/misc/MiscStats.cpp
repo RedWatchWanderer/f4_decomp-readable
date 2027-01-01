@@ -1,4 +1,5 @@
 // Functions of shared/misc/MiscStats in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -395,11 +396,6 @@ extern "C" Entry* MiscStatsA;
 // The number of live entries.  src: reasoned name
 extern "C" unsigned int MiscStatsA_iSize;
 
-// The object being looked up.  src: reasoned name
-struct BSFixedString
-{
-    void* pData;   // 0x00
-};
 
 // Finds the entry whose pointer matches and copies its value out.
 // src: reasoned name
@@ -658,7 +654,7 @@ NamedEntry* NamedEntry::MiscStat_ctor_MiscStats(const NamedEntry& other)
 // @f4 0x1401e1c10
 namespace ns_MiscStat_ctor_MiscStats_2 {
 // MiscStat_ctor_MiscStats_2: runs BSFixedString_ctor on itself and BSFixedString_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSFixedString {
     uint64_t pData;  // 00
 
@@ -773,13 +769,6 @@ void MiscStatManager_IMiscStatVisitorWrapper_operator_call(Object* apThis, Arg1*
 
 // @f4 0x1401e1d50
 namespace ns_MiscStat_scalar_deleting_dtor {
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* pData;
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1041,7 +1030,7 @@ void init_bhkConvert_vHk2BSScaleSC_MiscStats()
 
 // @f4 0x142b5af70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats()
 {
@@ -1050,7 +1039,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats()
 
 // @f4 0x142b5af80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats()
 {

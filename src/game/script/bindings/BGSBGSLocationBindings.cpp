@@ -697,7 +697,7 @@ bool IsLoaded(BSScript::IVirtualMachine*, unsigned int, BGSLocation* apSelf)
 // @f4 0x1413ab810  game/script/bindings/BGSBGSLocationBindings.cpp:241
 namespace ns_GameScript_BindBGSLocationToScript_mem_Location_Reset_Location_Reset {
 class BGSLocation;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindBGSLocationToScript::mem_Location_Reset::Location_Reset
 
 void BGSLocation_Reset(void*, void*, void*);
 
@@ -935,10 +935,10 @@ class IObjectHandlePolicy {
 public:
     virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t typeId, uint64_t handle);
+    virtual bool GetHandleType(uint64_t handle, uint32_t& typeId);
+    virtual bool IsHandleLoaded(uint64_t handle);
     virtual bool IsHandleObjectAvailable(uint64_t handle);
-    virtual bool Unk03();
-    virtual bool Unk04();
-    virtual bool Unk05();
+    virtual bool ShouldAttemptToCleanHandle(uint64_t handle);
     virtual uint64_t EmptyHandle();
     virtual uint64_t GetHandleForObject(uint32_t typeId, const void* object);
 };
@@ -2544,10 +2544,10 @@ struct BSTSmartPointer_BSScript_Object {
 
 struct IObjectHandlePolicy {
     virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
+    virtual bool HandleIsType(uint32_t typeId, uint64_t handle);
     virtual void GetHandleType();
     virtual bool IsHandleLoaded(uint64_t handle);
-    virtual void Slot4();
+    virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
     virtual void EmptyHandle();
     virtual void GetHandleForObject();
@@ -2574,7 +2574,7 @@ void* UnpackScriptForm_1413ade50(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->pPtr;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x5u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x5u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -2670,13 +2670,14 @@ bool BSTScatterTableBase::BSTScatterTableBase_GetAtImpl_BGSLocation_bool(const u
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSLocation_bool
 
 // @f4 0x1413ae020  bsscript/bsscripttypetraitsobject.inl:340
+// src: PDB 1.10.155 name BSScript::TypeTraits::GetFromStackFrame.
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
 // unpacks one script variable into the native argument; returns the unpacked value
 void* BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable(void* variable, void* out);
 
-// src: reasoned name: fetch native-call argument <index> from the papyrus stack frame and unpack it (null past the end)
-void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint, void* arVM)
+// description (ours): fetch native-call argument <index> from the papyrus stack frame and unpack it (null past the end)
+void* BSScript_TypeTraits_BGSLocationRefType_ptr_GetFromStackFrame(BSScriptStackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint, void* arVM)
 {
     if (auiIndex < akFrame->size) {
         return BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(akFrame->parent, akFrame, auiIndex, auiPageHint), arVM);
@@ -4123,7 +4124,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings
 
 // @f4 0x142bf8a40
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);
@@ -4132,7 +4133,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationBindings() { BSFix
 
 // @f4 0x142bf8a50
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);
@@ -4142,7 +4143,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings() { BSFix
 
 // @f4 0x142bf8a60
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSLocationBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);
@@ -4152,7 +4153,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSLocationBindings() { BSFixedS
 
 // @f4 0x142bf8a70
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocationBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);
@@ -4161,7 +4162,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocationBindings() { BSFixed
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocationBindings
 
 // @f4 0x142bf8a80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);

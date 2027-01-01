@@ -1,4 +1,5 @@
 // Functions of bsshader/BSShaderUtil in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -23,6 +24,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSShaderMaterial.h"
 #include "types/BSShaderManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x14281ade0  bsshader/BSShaderUtil.cpp:1449
 namespace ns_BSShaderUtil_AccumulateScene {
@@ -218,7 +220,7 @@ struct NiProperty;
 struct NiPropertyMethods
 {
     void* destructor;
-    void (*deleteThis)(NiProperty*);
+    void (*DeleteThis)(NiProperty*);
     void* inherited[40];
     void (*attach)(NiProperty*, BSTriShape*);
 };
@@ -263,7 +265,7 @@ extern BSEffectShaderProperty* BSEffectShaderProperty_ctor(void*);
 struct BSTriShapeMethods
 {
     void* inherited[42];
-    void (*attach)(BSTriShape*, NiProperty*);
+    void (*AttachProperty)(BSTriShape*, NiProperty*);
 };
 class BSGeometry
 {
@@ -399,7 +401,7 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
     palph->flags.flags |= 1;
     palph->flags.flags = (palph->flags.flags & ~0x1e) | 12;
     palph->flags.flags = (palph->flags.flags & ~0x1e0) | 0xe0;
-    ptrishape->methods->attach(ptrishape, palph);
+    ptrishape->methods->AttachProperty(ptrishape, palph);
     void* storage = MemoryManager::Instance().Allocate(0x88, 0, false);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     property->SetFlag(3, true);
@@ -417,7 +419,7 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
         {
             long remaining = _InterlockedDecrement(&old->refCount);
             if (!remaining)
-                old->methods->deleteThis(old);
+                old->methods->DeleteThis(old);
         }
     }
     return ptrishape;
@@ -646,19 +648,12 @@ public:
     return result;
   }
 };
-class BSFixedString {
-public:
-  const char *data;
-  BSFixedString(const char *);
-  BSFixedString &operator=(BSFixedString &&);
-  ~BSFixedString();
-};
 class RefObject;
 class BSShaderProperty;
 struct ObjectMethods {
   void *destructor;
   void (*deleteThis)(RefObject *);
-  const void *(*getRTTI)(RefObject *);
+  const void *(*GetRTTI)(RefObject *);
   void *objectMethods[54];
   RefObject *(*getTexture)(BSShaderProperty *);
 };
@@ -757,7 +752,7 @@ extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
 extern void *operator_new(size_t);
 extern void NiExtraData_ctor(NiBinaryExtraData *);
 extern NiBinaryExtraData *NiObjectNET_GetExtraData(BSGeometry *, const BSFixedString &);
-extern bool NiObjectNET_AddExtraData_BSFixedString(BSGeometry *, const BSFixedString &,
+extern bool NiObjectNET_AddExtraData(BSGeometry *, const BSFixedString &,
                           NiBinaryExtraData *);
 extern void BSShaderProperty_SetFlag(BSShaderProperty *, unsigned, bool);
 extern void BSShaderProperty_SetMaterial(BSShaderProperty *, BSShaderMaterial *, bool);
@@ -791,7 +786,7 @@ void BSShaderUtil::TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
       pprop->inc();
     pundoextra = new (allocateObject(sizeof(NiBinaryExtraData)))
         NiBinaryExtraData(pprop);
-    NiObjectNET_AddExtraData_BSFixedString(apGeom, UndoTintExtraTag, pundoextra);
+    NiObjectNET_AddExtraData(apGeom, UndoTintExtraTag, pundoextra);
     BSShaderProperty *pnewprop;
     if (abKeepTexture && pprop) {
       pnewprop = new (operator_new(sizeof(BSEffectShaderProperty)))
@@ -819,7 +814,7 @@ void BSShaderUtil::TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
     }
     apGeom->shader = pnewprop;
   } else if (pprop) {
-    if (pprop->methods->getRTTI(pprop) == BSEffectShaderProperty_ms_RTTI) {
+    if (pprop->methods->GetRTTI(pprop) == BSEffectShaderProperty_ms_RTTI) {
       BSShaderProperty *source = pundoextra->m_pcBinaryData;
       BSEffectShaderMaterial mat;
       mat.kBaseColor = arColor;
@@ -828,7 +823,7 @@ void BSShaderUtil::TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
       BSsprintf_char_uint64(buf, sizeof(buf), "tex%p", mat.spBaseTexture.ptr);
       mat.strTextureFilename = BSFixedString(buf);
       BSShaderProperty_SetMaterial(pprop, &mat, false);
-    } else if (pprop->methods->getRTTI(pprop) == BSLightingShaderProperty_ms_RTTI)
+    } else if (pprop->methods->GetRTTI(pprop) == BSLightingShaderProperty_ms_RTTI)
       *static_cast<BSLightingShaderProperty *>(pprop)->pEmitColor =
           arColor.rgb();
   }

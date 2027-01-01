@@ -65,7 +65,7 @@ private:
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual bool WriteFloat(float value) = 0;
     virtual void UnmappedSlot2() = 0;
     virtual void UnmappedSlot3() = 0;
@@ -75,14 +75,14 @@ public:
     virtual void UnmappedSlot7() = 0;
     virtual void UnmappedSlot8() = 0;
     virtual void UnmappedSlot9() = 0;
-    virtual bool WriteBool(bool value) = 0;
+    virtual bool DoWrite(bool value) = 0;
     virtual bool WriteNumericID(uint32_t formID) = 0;
 
     template <class FormPointer>
     void WriteForm(const FormPointer& form)
     {
         const bool hasForm = form != nullptr;
-        WriteBool(hasForm);
+        DoWrite(hasForm);
         if (hasForm)
             WriteNumericID(form->iFormID);
     }
@@ -130,7 +130,7 @@ void PathingRequestFly::Write(BSPathingStreamWrite& arStream) const
     arStream.WriteForm(pIdle);
 
     arStream.WriteFloat(fIdleTargetSpeed);
-    arStream.WriteBool(bUseHeightOffset);
+    arStream.DoWrite(bUseHeightOffset);
     arStream.WriteFloat(fHeightOffsetMin);
     arStream.WriteFloat(fHeightOffsetMax);
 }

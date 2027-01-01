@@ -5024,6 +5024,17 @@ void hksi_lua_getglobal(lua_State* s, const char* k)
 
 // @f4 0x141a517d0  Havok/script/vm/virtualmachine/lua_impl.inl:1191
 namespace ns_hkbInternal_hksi_lua_getmetatable {
+namespace hkbInternal
+{
+    struct lua_State
+    {
+        char pad0[0x80];
+        uint32_t m_cEnv_t; // +0x80
+        char pad84[0x4];
+        uint64_t m_cEnv_v; // +0x88
+    };
+}
+
 struct HksObject {
     uint64_t a;
     uint64_t v;
@@ -5068,8 +5079,8 @@ int hkbInternal_hksi_lua_getmetatable(lua_State* s, int index)
         uint8_t* slot = s->m_apistack_base;
         uint8_t* up = *(uint8_t**)(slot - 8);
         uint64_t value = *(uint64_t*)(up + 0x18);
-        *(uint32_t*)((uint8_t*)s + 0x80) = 5;
-        *(uint64_t*)((uint8_t*)s + 0x88) = value;
+        ((hkbInternal::lua_State*)s)->m_cEnv_t = 5;
+        ((hkbInternal::lua_State*)s)->m_cEnv_v = value;
         obj = (const HksObject*)((uint8_t*)s + 0x80);
     } else {
         int64_t off = (int64_t)(int)((int)0xffffd8ed - index);
@@ -6853,6 +6864,17 @@ int hksi_lua_cmp(hkbInternal::lua_State* s, int ix1, int ix2) {
 
 // @f4 0x141a52f40  Havok/script/vm/virtualmachine/lua_impl.inl:1275
 namespace ns_hkbInternal_hksi_lua_rawget {
+namespace hkbInternal
+{
+    struct lua_State
+    {
+        char pad0[0x80];
+        uint32_t m_cEnv_t; // +0x80
+        char pad84[0x4];
+        uint64_t m_cEnv_v; // +0x88
+    };
+}
+
 struct HksObject
 {
     uint32_t value;
@@ -6901,8 +6923,8 @@ void hksi_lua_rawget(lua_State* s, int index)
         HksObject* source = s->m_apistack_base;
         void* prior = *(void**)((uint8_t*)source - 8);
         uint64_t value = *(uint64_t*)((uint8_t*)prior + 0x18);
-        *(uint32_t*)((uint8_t*)s + 0x80) = 5;
-        *(uint64_t*)((uint8_t*)s + 0x88) = value;
+        ((hkbInternal::lua_State*)s)->m_cEnv_t = 5;
+        ((hkbInternal::lua_State*)s)->m_cEnv_v = value;
         entry = (const HksObject*)((uint8_t*)s + 0x80);
     }
     else
@@ -7998,7 +8020,7 @@ struct lua_State
     HksObject* base;     // 0x50: first slot of the running function
 };
 
-// src: reasoned name (the same code as hkbInternal::lua_settop, named like its neighbours hksi_lua_settable and hksi_lua_setfield)
+// src: PDB 1.10.155 (name) (the same code as hkbInternal::lua_settop, named like its neighbours hksi_lua_settable and hksi_lua_setfield)
 // Sets the top of the stack like lua_settop of Lua 5.1: new slots become nil, a negative index counts from the top.
 void hksi_lua_settop(lua_State* s, int index)
 {
@@ -19179,7 +19201,7 @@ struct CompilerParseAcceptor;
 struct TargetVTable
 {
     void* unk000[0x87];
-    uint32_t (*unk438)(CompilerParseAcceptor* self, void* arg2, void* arg3);
+    uint32_t (*onForNumericIteratorTyped)(CompilerParseAcceptor* self, void* arg2, void* arg3);
 };
 
 struct CompilerParseAcceptor
@@ -19208,7 +19230,7 @@ void hkbInternal_hks_Preprocessor_onForNumericIteratorTyped(Preprocessor* contex
     if (status != 0)
     {
         CompilerParseAcceptor* target = context->m_nextAcceptor;
-        status = target->vtable->unk438(target, arg1, arg2);
+        status = target->vtable->onForNumericIteratorTyped(target, arg1, arg2);
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericIteratorTyped
@@ -21946,7 +21968,7 @@ struct AcceptorSlots
     struct VTable
     {
         void* slots[137];
-        void (*Callback)(AcceptorSlots* self, InternString* arg1, InternString* arg2); // +0x448
+        void (*onFunctionParamTyped)(AcceptorSlots* self, InternString* arg1, InternString* arg2); // +0x448
     };
     VTable* vtbl;
 };
@@ -21982,7 +22004,7 @@ void Preprocessor::onFunctionParamTyped(InternString* arg1, InternString* arg2)
     t.m_token = 0x400024;
     t.initStringString(ACTION_onFunctionParamTyped, m_state, arg1, arg2);
     if (onIncomingAction(t))
-        m_acceptor->vtbl->Callback(m_acceptor, arg1, arg2);
+        m_acceptor->vtbl->onFunctionParamTyped(m_acceptor, arg1, arg2);
 }
 
 } }
@@ -23828,7 +23850,7 @@ struct AcceptorSlots
     struct VTable
     {
         void* slots[138];
-        void (*Callback)(AcceptorSlots* self, InternString* arg1, InternString* arg2); // +0x450
+        void (*onLocalDefinedTyped)(AcceptorSlots* self, InternString* arg1, InternString* arg2); // +0x450
     };
     VTable* vtbl;
 };
@@ -23864,7 +23886,7 @@ void Preprocessor::onLocalDefinedTyped(InternString* arg1, InternString* arg2)
     t.m_token = 0x400024;
     t.initStringString(ACTION_onLocalDefinedTyped, m_state, arg1, arg2);
     if (onIncomingAction(t))
-        m_acceptor->vtbl->Callback(m_acceptor, arg1, arg2);
+        m_acceptor->vtbl->onLocalDefinedTyped(m_acceptor, arg1, arg2);
 }
 
 } }

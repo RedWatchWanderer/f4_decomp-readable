@@ -1,4 +1,5 @@
 // Functions of bsmenu/UIMessage in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "shared/Member8_Object.h"
@@ -29,13 +30,6 @@ extern "C" UIMessage* UIMessage_ctor_BSFixedString(UIMessage* self, const void* 
 namespace ns_UIMessage_dtor {
 extern void* UIMessage_vftable[]; // ??_7UIMessage@@6B@
 
-// src: Bethesda's BSFixedString (destructor is an import)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    void* pData;
-};
 
 // src: RTTI
 class UIMessage

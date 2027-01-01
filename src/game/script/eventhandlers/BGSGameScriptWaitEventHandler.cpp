@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptWaitEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -182,7 +183,7 @@ struct WaitEventHandler {
     void RegisterForAllGameEvents();
 };
 
-// src: reasoned; TESObjectREFR_Events_RegisterForWaitStartEvent on the object, then TESObjectREFR_Events_RegisterForWaitStopEvent on its +8 base part (null-safe). Name unknown.
+// src: reasoned; TESObjectREFR_Events_RegisterForWaitStartEvent on the object, then TESObjectREFR_Events_RegisterForWaitStopEvent on its +8 base part (null-safe).
 void WaitEventHandler::RegisterForAllGameEvents()
 {
     TESObjectREFR_Events_RegisterForWaitStartEvent(this);
@@ -201,7 +202,7 @@ struct WaitEventHandler {
     void UnregisterForAllGameEvents();
 };
 
-// src: reasoned; TESObjectREFR_Events_UnregisterForWaitStartEvent on the object, then TESObjectREFR_Events_UnregisterForWaitStopEvent on its +8 base part (null-safe). Name unknown.
+// src: reasoned; TESObjectREFR_Events_UnregisterForWaitStartEvent on the object, then TESObjectREFR_Events_UnregisterForWaitStopEvent on its +8 base part (null-safe).
 void WaitEventHandler::UnregisterForAllGameEvents()
 {
     TESObjectREFR_Events_UnregisterForWaitStartEvent(this);
@@ -345,14 +346,6 @@ void GameScript_WaitEventHandler_DumpEventInformationToLog(uint8_t* self, uint8_
 namespace ns_BGSGameScriptWaitEventHandler_lambda_231741e1_operator_call {
 struct lambda_231741e1 { const char* apLinePrefix; };   // the members used here
 
-// src: modding community (shared symbol map)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-
-    const char* pData;
-};
 
 struct BSStaticStringT_1024
 {
@@ -1412,7 +1405,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptWaitEventHandler()
 
 // @f4 0x142bfbd70
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptWaitEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptWaitEventHandler;
 void BSFixedString_dtor(void *object);
@@ -1422,7 +1415,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptWaitEventHandler() 
 
 // @f4 0x142bfbd80
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptWaitEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptWaitEventHandler;
 void BSFixedString_dtor(void *object);
@@ -1432,7 +1425,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptWaitEventHandler() 
 
 // @f4 0x142bfbd90
 namespace ns_atexit_sOnPlayerWaitStartEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnPlayerWaitStartEventC'
 
 extern char sOnPlayerWaitStartEventC;
 void BSFixedString_dtor(void *object);
@@ -1442,7 +1435,7 @@ void atexit_sOnPlayerWaitStartEventC() { BSFixedString_dtor(&sOnPlayerWaitStartE
 
 // @f4 0x142bfbda0
 namespace ns_atexit_sOnPlayerWaitStopEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnPlayerWaitStopEventC'
 
 extern char sOnPlayerWaitStopEventC;
 void BSFixedString_dtor(void *object);
@@ -1452,7 +1445,7 @@ void atexit_sOnPlayerWaitStopEventC() { BSFixedString_dtor(&sOnPlayerWaitStopEve
 
 // @f4 0x142bfbdb0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptWaitEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptWaitEventHandler;
 void BSFixedString_dtor(void *object);
@@ -1462,7 +1455,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptWaitEventHandler() { B
 
 // @f4 0x142bfbdc0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptWaitEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptWaitEventHandler;
 void BSFixedString_dtor(void *object);
@@ -1471,7 +1464,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptWaitEventHandler() { 
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptWaitEventHandler
 
 // @f4 0x142bfbdd0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptWaitEventHandler;
 void BSFixedString_dtor(void *object);

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/BGSMod_Object in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
@@ -67,6 +68,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402f1550  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1926,7 +1928,7 @@ namespace ns_BGSMod_Attachment_Mod_InitItemImpl {
 class TESFile;  // src: RTTI
 class TESObjectMISC;
 
-void SetDwordBitAt10Mask8(uint32_t* a_object, bool a_set);
+void TESForm_SetInitialized(uint32_t* a_object, bool a_set);
 
 class TESForm  // src: RTTI
 {
@@ -2022,7 +2024,7 @@ void BGSMod::Attachment::Mod::InitItemImpl()
 	}
 	if (HasNameFlag() && name.fullName.QLength())
 		name.GetFullName(0);
-	SetDwordBitAt10Mask8(reinterpret_cast<uint32_t*>(this), true);
+	TESForm_SetInitialized(reinterpret_cast<uint32_t*>(this), true);
 }
 }   // namespace ns_BGSMod_Attachment_Mod_InitItemImpl
 
@@ -5459,43 +5461,12 @@ void* BGSMod_Attachment_Mod_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSMod_Attachment_Mod_scalar_deleting_dtor
 
 // @f4 0x1402f5f50  bscore/BSTArray.inl:584
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_BGSMod_Object(ScrapArray* array, void** element)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *element;
-        }
-    }
-    return iindex;
-}
+namespace BGSMod { namespace Attachment { class Mod; } }
+template unsigned int BSTArray<BGSMod::Attachment::Mod*, BSScrapArrayAllocator>::Add(BGSMod::Attachment::Mod* const&);
 
 // @f4 0x1402f6010  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_AddUninitialized_BGSMod_Object {
-
-// An array of 8-byte items grown on demand; the element count lives in its base.
-class ItemArray : public BSScrapArrayAllocator
-{
-public:
-    BSTArrayBase base;  // 0x18
-};
-
-// Adds one uninitialised element and returns its index.
-uint32_t BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_AddUninitialized(ItemArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->base.AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_AddUninitialized_BGSMod_Object
+namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_AddUninitialized_BGSMod_Object { class Mod; }   // BGSMod::Attachment::Mod
+template unsigned int BSTArray<ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_AddUninitialized_BGSMod_Object::Mod*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1402f6050  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSTypedKeywordValueArray {
@@ -7592,7 +7563,7 @@ void RegisterSRankSuffixXX() {
 
 // @f4 0x142b62dc0
 namespace ns_atexit_BGSMod_Attachment_AllLooseModMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMod::Attachment::AllLooseModMap'
 
 extern char BGSMod_Attachment_AllLooseModMap_at_8;
 void BSTScatterTableBase_dtor_TESObjectMISC(void *object);
@@ -7602,7 +7573,7 @@ void atexit_BGSMod_Attachment_AllLooseModMap() { BSTScatterTableBase_dtor_TESObj
 
 // @f4 0x142b62dd0
 namespace ns_atexit_BGSMod_Attachment_AllModAssociationsMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMod::Attachment::AllModAssociationsMap'
 
 extern char BGSMod_Attachment_AllModAssociationsMap_at_8;
 void BSTScatterTableBase_dtor_BGSTypedKeywordValueArray(void *object);
@@ -7612,7 +7583,7 @@ void atexit_BGSMod_Attachment_AllModAssociationsMap() { BSTScatterTableBase_dtor
 
 // @f4 0x142b62de0
 namespace ns_atexit_BGSMod_Attachment_FirstPersonSuffix {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMod::Attachment::FirstPersonSuffix'
 
 extern char BGSMod_Attachment_FirstPersonSuffix;
 void BSFixedString_dtor(void *object);
@@ -7622,7 +7593,7 @@ void atexit_BGSMod_Attachment_FirstPersonSuffix() { BSFixedString_dtor(&BGSMod_A
 
 // @f4 0x142b62df0
 namespace ns_atexit_BGSMod_Attachment_HighResLODSuffix {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMod::Attachment::HighResLODSuffix'
 
 extern char BGSMod_Attachment_HighResLODSuffix;
 void BSFixedString_dtor(void *object);
@@ -7632,7 +7603,7 @@ void atexit_BGSMod_Attachment_HighResLODSuffix() { BSFixedString_dtor(&BGSMod_At
 
 // @f4 0x142b62e00
 namespace ns_atexit_InspectMenu_NullMod {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InspectMenu_NullMod'
 
 extern char InspectMenu_NullMod;
 void BGSDefaultObject_dtor(void *object);
@@ -7642,7 +7613,7 @@ void atexit_InspectMenu_NullMod() { BGSDefaultObject_dtor(&InspectMenu_NullMod);
 
 // @f4 0x142b62e10
 namespace ns_atexit_ModCreationSkillGlobalList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ModCreationSkillGlobalList'
 
 extern char ModCreationSkillGlobalList;
 void BGSDefaultObject_dtor(void *object);
@@ -7652,7 +7623,7 @@ void atexit_ModCreationSkillGlobalList() { BGSDefaultObject_dtor(&ModCreationSki
 
 // @f4 0x142b62e20
 namespace ns_atexit_ModCreationSkillKeywordList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ModCreationSkillKeywordList'
 
 extern char ModCreationSkillKeywordList;
 void BGSDefaultObject_dtor(void *object);

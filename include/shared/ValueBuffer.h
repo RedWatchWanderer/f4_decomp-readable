@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };

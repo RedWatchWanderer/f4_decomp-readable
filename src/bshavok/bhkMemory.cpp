@@ -1222,7 +1222,7 @@ void init_tempAlloc()
 
 // @f4 0x142c008f0
 namespace ns_atexit_AllocNameC_bhkMemory {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllocNameC'
 
 extern char AllocNameC_bhkMemory;
 void BSFixedString_dtor(void *object);

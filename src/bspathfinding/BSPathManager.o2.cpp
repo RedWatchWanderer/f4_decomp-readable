@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -22,6 +23,7 @@
 #include "shared/BSEventFlag.h"
 #include "types/PathManagerMessage.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
 
 class BSPathingRequest;
 
@@ -186,7 +188,7 @@ void BSThread_SetThreadPriority(PathManagerImpl* self, int priority);
 
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
 
-// Starts the pathing server thread and resets its work state.  src: reasoned name
+// Starts the pathing server thread and resets its work state.  src: PDB 1.10.155 (name)
 bool PathManagerImpl::Initialize()
 {
     BSThread_Initialize(this, 0x10000, "Pathing Server");
@@ -230,6 +232,7 @@ extern "C" uint32_t PathManagerImpl_Release(PathManagerImpl* self)
 }   // namespace ns_PathManagerImpl_Release
 
 // @f4 0x1424a6e70  bspathfinding/BSPathManager.cpp:1510
+// src: PDB 1.10.155 name PathManagerImpl::SendMessageTo.
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
 void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(void* sub, void* arg);
@@ -258,12 +261,11 @@ struct LockedUpdater {
     BSSpinLock TaskletsCompleteQueueLock;
     uint8_t TaskletsCompleteQueue_pBuffer[8];
 
-    void UpdateMember(void* arg);
+    void SendMessageTo(void* arg);
 };
 
 // Acquires member spin-lock and updates subobject via BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add.
-// src: reasoned name
-void LockedUpdater::UpdateMember(void* arg) {
+void LockedUpdater::SendMessageTo(void* arg) {
     AutoLock guard(&TaskletsCompleteQueueLock);
     BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(TaskletsCompleteQueue_pBuffer, arg);
 }
@@ -491,8 +493,8 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathManager(vo
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathManager
 
 // @f4 0x1424ab4f0  bscore/BSTArray.inl:1478
-// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize18(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
+void BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x20)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x18);
@@ -1048,7 +1050,7 @@ void BSTObjectArena_RemoveHeadPage_PathingTaskData(NodeQueue* queue, bool releas
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -1115,23 +1117,11 @@ void** BSTObjectArena_Reserve_PathingTaskData(BlockPool* pool)
 
 // @f4 0x1424abdf0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct BSPathingNode {
+    uint64_t f[9];   // size 0x48
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 72);
-}
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize::BSPathingNode, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1424abe40  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSPathManager_2 {

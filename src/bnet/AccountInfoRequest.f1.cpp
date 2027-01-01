@@ -3,6 +3,7 @@
 #include "shared/BNetHttpResponse.h"
 
 // @f4 0x142660a40
+// src: PDB 1.10.155 name bnet::AccountInfoRequest::ApplyResponse.
 struct BNetResponseData;
 
 namespace bnet {
@@ -59,7 +60,7 @@ struct BNetHandler {
     uint8_t pad[0x22648 - 8];
     bnet::UniquePtr<bnet::BaseCallback> result;
 
-    bnet::UniquePtr<bnet::BaseCallback> HandleResponse(BNetHttpResponse* resp);
+    bnet::UniquePtr<bnet::BaseCallback> ApplyResponse(BNetHttpResponse* resp);
 };
 
 extern "C" {
@@ -85,8 +86,7 @@ static inline BNetPayload* AllocPayload() {
 }
 
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
-// src: reasoned name
-bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
+bnet::UniquePtr<bnet::BaseCallback> BNetHandler::ApplyResponse(BNetHttpResponse* resp) {
     bnet_HttpRequest_SetResponseInfo_AccountInfoResult(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);

@@ -10,7 +10,7 @@
 
 // @f4 0x141ab96e0  Havok/common/scenedata/classes/reflections/hkxAnimatedQuaternionReflection.cpp:67
 namespace ns_finishLoadedObjecthkxAnimatedQuaternion {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkxAnimatedQuaternion_vftable;
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkxAnimatedQuaternion(void* p)
 
 // @f4 0x141ab9700  Havok/common/scenedata/classes/reflections/hkxAnimatedQuaternionReflection.cpp:73
 namespace ns_cleanupLoadedObjecthkxAnimatedQuaternion {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkxAnimatedQuaternion;
 
@@ -120,7 +120,7 @@ void hkxAnimatedQuaternion_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkxAnimatedQuaternion_operator_delete
 

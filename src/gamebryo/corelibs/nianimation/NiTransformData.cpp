@@ -793,7 +793,7 @@ void NiTransformData_CleanRotAnim(int64_t self,int64_t pkRotKeys,uint64_t uiRotK
 }   // namespace ns_NiTransformData_CleanRotAnim
 
 // @f4 0x141c2fa70  gamebryo/corelibs/nianimation/NiTransformData.cpp:290
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiTransformData::Create
 void NiTransformData_CreateObject();
 
 void CreateNS_NiTransformData_Create(void)

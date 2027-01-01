@@ -381,7 +381,7 @@ extern "C" void AutoVanityState_GetTranslation_NiMatrix3(void* self, void* arg, 
 
 struct VTable {
     uint64_t unk_field_1[12];
-    void (*func60)(void* self, void* out);
+    void (*GetRotation)(void* self, void* out);
 };
 
 struct Object {
@@ -392,7 +392,7 @@ extern "C" void AutoVanityState_GetTranslation(Object* self, void* arTranslation
 {
     uint8_t rotation[0x10];
     uint8_t rotMatrix[0x30];
-    self->vtable->func60(self, rotation);
+    self->vtable->GetRotation(self, rotation);
     NiQuaternion_ToRotation(rotation, rotMatrix);
     AutoVanityState_GetTranslation_NiMatrix3(self, arTranslation, rotMatrix);
 }
@@ -446,7 +446,7 @@ struct CameraNode {
 struct Actor;
 struct ActorMethods {
   void *formMethods[139];
-  CameraNode *(*getNode)(Actor *, bool);
+  CameraNode *(*Get3D)(Actor *, bool);
 };
 struct Actor {
   ActorMethods *methods;
@@ -486,7 +486,7 @@ void AutoVanityState::GetTranslation(NiPoint3 &arTranslation,
                                      const NiMatrix3 &arRotation) const {
   NiPointer_Actor spTarget;
   if (rCamera->PlayerCamera_GetCameraTarget(spTarget)) {
-    CameraNode *node = spTarget->methods->getNode(spTarget, false);
+    CameraNode *node = spTarget->methods->Get3D(spTarget, false);
     if (node) {
       _InterlockedIncrement(&node->references);
       arTranslation = node->translation;
@@ -791,7 +791,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bee4b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AutoVanityState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AutoVanityState()
 {
@@ -800,7 +800,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AutoVanityS
 
 // @f4 0x142bee4c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AutoVanityState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AutoVanityState()
 {
@@ -809,7 +809,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AutoVanitySt
 
 // @f4 0x142bee4d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AutoVanityState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AutoVanityState()
 {

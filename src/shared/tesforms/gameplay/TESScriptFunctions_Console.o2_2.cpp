@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
@@ -54,6 +56,8 @@
 #include "layout/NiPointer_NiTexture.h"
 #include "layout/ProcessLists.h"
 #include "layout/TESObjectTREE.h"
+#include "NiPointer.h"
+#include "BSTArray.inl"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -119,7 +123,7 @@ void BSSimpleList_TESQuestStageItem_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_TESQuestStageItem_dtor
 
@@ -335,7 +339,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -2236,16 +2240,6 @@ struct Entry
 };
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
-
-
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 
 namespace BSContainer
@@ -2274,10 +2268,10 @@ BSContainer::ForEachResult anonymous_namespace::OutputFaceGenModelsToFile::opera
     BSContainer::ForEachResult eResult = BSContainer::Stop;
     if (pFile)
     {
-        if (aspEntry.m_pObject)
+        if (aspEntry)
         {
             const char* name = aName.QString();
-            FormatTextBuffer(cOutputBuffer, sizeof(cOutputBuffer), "\t%3u\t%s\r\n", aspEntry.m_pObject->spModel->m_uiRefCount - 1, name);
+            FormatTextBuffer(cOutputBuffer, sizeof(cOutputBuffer), "\t%3u\t%s\r\n", aspEntry->spModel->m_uiRefCount - 1, name);
             pFile->PutS(cOutputBuffer);
         }
         eResult = BSContainer::Continue;
@@ -2292,7 +2286,7 @@ struct Setting;
 struct SettingDispatch
 {
     const void* inheritedFormMethods[58];
-    const char* (*GetName)(Setting* setting);
+    const char* (*GetFormEditorID)(Setting* setting);
 };
 
 struct Setting
@@ -2320,11 +2314,11 @@ void ConsoleLog_PrintLine(Console* console, const char* format, ...);
 uint32_t ShowGlobalHelp_operator_call(const SettingFilter* filter, Setting* apForm)
 {
     const char* nameFilter = filter->pHelpSearchString;
-    if (nameFilter && BSstristr_BGSModelMaterialSwap(apForm->dispatch->GetName(apForm), nameFilter))
+    if (nameFilter && BSstristr_BGSModelMaterialSwap(apForm->dispatch->GetFormEditorID(apForm), nameFilter))
     {
         Console* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         const double value = apForm->value;
-        const char* name = apForm->dispatch->GetName(apForm);
+        const char* name = apForm->dispatch->GetFormEditorID(apForm);
         ConsoleLog_PrintLine(console, "%s = %0.2f", name, value);
     }
     return BSContainer::Continue;
@@ -4193,40 +4187,7 @@ void* BSTSmartPointerIntrusiveRefCount_BSScript_Object_Acquire(void* apPtr)
 }
 
 // @f4 0x14054d890  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Add_TESScriptFunctions_Console {
-struct Object;
-struct Arg1;
-struct Elem2_8;
-
-struct Object
-{
-	BSScrapArrayAllocator k0;
-	BSTArrayBase k18;
-};
-
-struct Arg1
-{
-	unsigned __int64 u0;
-};
-
-struct Elem2_8
-{
-	unsigned __int64 u0;
-};
-
-unsigned int BSTArray_BSTriShape_BSScrapArrayAllocator_Add(Object* apThis, Arg1* amValue)
-{
-	unsigned int capacity2 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
-	if (v1)
-	{
-	v1->u0 = amValue->u0;
-	}
-	return iindex;
-}
-}   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Add_TESScriptFunctions_Console
+template unsigned int BSTArray<BSTriShape*, BSScrapArrayAllocator>::Add(BSTriShape*&&);
 
 // @f4 0x14054d8f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Add {
@@ -4476,23 +4437,7 @@ uint32_t BSTArray_BSScript_Variable_BSScrapArrayAllocator_Add(BSTArray_BSScript_
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_Add
 
 // @f4 0x14054dba0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_AddUninitialized {
-struct BSTriShape;  // BSTriShape
-class ScrapHeap;
-
-// BSTArray<BSTriShape*, BSScrapArrayAllocator>
-struct BSTriShapePtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTriShapePtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTriShape*));
-}
-}   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BSTriShape*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14054dbe0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_AddUninitialized {
@@ -4599,22 +4544,11 @@ uint32_t Array::BSTArray_AddUninitialized_UIMessage()
 
 // @f4 0x14054dd20  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_AddUninitialized {
-struct BSScript_Variable;  // BSScript::Variable
-class ScrapHeap;
-
-// BSTArray<BSScript::Variable, BSScrapArrayAllocator>
-struct BSScript_VariableArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Variable {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScript_VariableArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSScript::Variable) */);
-}
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_AddUninitialized::Variable, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14054dd60  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTSetKeyValuePolicy {
@@ -4638,30 +4572,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTSetKeyValuePolicy(A
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x14054df20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTriShape_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTriShape_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTriShape*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14054df50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear {
@@ -4894,7 +4805,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -5221,12 +5132,6 @@ extern "C" void BSResource_REntryCache_Destroy_NiTexture(void* self, BSResource_
 
 // @f4 0x14054e8a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BShkbHkxDB_2 {
-class BSFixedString {
-public:
-    void* pData;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 
 namespace BShkbHkxDB {
@@ -6261,25 +6166,7 @@ void VatsEffectTarget_HighlightPart_TESScriptFunctions_Console(EventRegistration
 }
 
 // @f4 0x14054f3c0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BSTriShape_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSTriShape_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BSTriShape*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14054f400  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_InitialReserve {
@@ -6349,15 +6236,11 @@ void BSTArray_InitialReserve_BSPointerHandleSmartPointer(void* self, uint32_t ai
 
 // @f4 0x14054f500  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve {
-extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 0x10);
-}
+struct Variable {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve::Variable, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14054f5e0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialSetup {
@@ -7080,8 +6963,8 @@ void* BSTSingletonSDMBase_QInstancePtr_UISaveLoadManager()
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_UISaveLoadManager
 
 // @f4 0x14054fcb0  bsscript/BSScriptPropertyTypeInfo.h:115
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool DwordAt30DiffersWithFFFFFFFF(const layout::BSScript_PropertyTypeInfo* fields) {
+// src: PDB 1.10.155 name BSScript::PropertyTypeInfo::QIsAutoProp; description (ours): compares an unsigned field with the requested or fixed value.
+bool BSScript_PropertyTypeInfo_QIsAutoProp(const layout::BSScript_PropertyTypeInfo* fields) {
     return fields->uiAutoVarIndex != 0xffffffff;
 }
 
@@ -7173,9 +7056,9 @@ float TESObjectTREE_QLeafFrequency(layout::TESObjectTREE* object)
 }
 
 // @f4 0x14054fda0  bscore/bsstring.h:514
-// src: reasoned — uses a cached length unless the word contains the scan
+// src: PDB 1.10.155 name BSStringT::QLength; description (ours): — uses a cached length unless the word contains the scan
 // sentinel.
-uint64_t GetCachedTextLength256(const void *buffer) {
+uint64_t BSStringT_char_FixedLengthMemoryManagementPol_QLength(const void *buffer) {
   const uint8_t *data = static_cast<const uint8_t *>(buffer);
   uint16_t length = *reinterpret_cast<const uint16_t *>(data + 0x208);
   if (length == 0xFFFF) {
@@ -7186,9 +7069,9 @@ uint64_t GetCachedTextLength256(const void *buffer) {
 }
 
 // @f4 0x14054fdd0  bscore/bsstring.h:514
-// src: reasoned — uses a cached length unless the word contains the scan
+// src: PDB 1.10.155 name BSStringT::QLength; description (ours): — uses a cached length unless the word contains the scan
 // sentinel.
-uint64_t GetCachedTextLength512(const void *buffer) {
+uint64_t BSStringT_char_FixedLengthMemoryManagementPol_QLength_2(const void *buffer) {
   const uint8_t *data = static_cast<const uint8_t *>(buffer);
   uint16_t length = *reinterpret_cast<const uint16_t *>(data + 0x408);
   if (length == 0xFFFF) {
@@ -7199,14 +7082,14 @@ uint64_t GetCachedTextLength512(const void *buffer) {
 }
 
 // @f4 0x14054fe00  bscore/bsstring.h:516
-// src: REASONED reads an unsigned field at a fixed offset.
-uint16_t ReadWordAt20A(const uint16_t* fields) {
+// src: PDB 1.10.155 name BSStringT::QMaxLength; description (ours): reads an unsigned field at a fixed offset.
+uint16_t BSStringT_char_FixedLengthMemoryManagementPol_QMaxLength_2(const uint16_t* fields) {
     return fields[261];
 }
 
 // @f4 0x14054fe10  bscore/bsstring.h:516
-// src: REASONED reads an unsigned field at a fixed offset.
-uint16_t ReadWordAt40A(const uint16_t* fields) {
+// src: PDB 1.10.155 name BSStringT::QMaxLength; description (ours): reads an unsigned field at a fixed offset.
+uint16_t BSStringT_char_FixedLengthMemoryManagementPol_QMaxLength_3(const uint16_t* fields) {
     return fields[517];
 }
 
@@ -7261,8 +7144,8 @@ unsigned __int64 ObjectTypeInfo::QNamedStates()
 }   // namespace ns_BSScript_ObjectTypeInfo_QNamedStates
 
 // @f4 0x14054fec0  gamebryo/corelibs/nimain/NiAVObject.h:259
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt10EBy1(const uint16_t* fields) {
+// src: PDB 1.10.155 name NiAVObject::QNoOcclusion; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t NiAVObject_QNoOcclusion(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[135]) & 0x1;
 }
 
@@ -7501,10 +7384,11 @@ void* BSTScatterTableKernel_QTerminatorAddr_BSFixedString_BSTSetKeyValuePolicy()
 }
 
 // @f4 0x1405500c0  bsshader/BSMeshCombinerComputeShader.h:62
+// src: PDB 1.10.155 name BSMeshCombinerComputeShader::QThreadsPerGroup.
 extern unsigned int BSMeshCombinerComputeShader_Threads2ExponentS;
 
 // src: reasoned - produces a one-bit mask using the global shift count.
-unsigned int GetGlobalBitMask()
+unsigned int BSMeshCombinerComputeShader_QThreadsPerGroup()
 {
     return 1u << BSMeshCombinerComputeShader_Threads2ExponentS;
 }
@@ -8591,7 +8475,7 @@ struct OutputInfoStream
 };
 
 // Seeks and keeps the high flag bit.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void OutputInfoStream::Seek(int64_t aiNumBytes)
 {
     unsigned __int64 ulscratch;
@@ -8752,25 +8636,11 @@ bool BSStringT<char, 1024, FixedLengthMemoryManagementPol>::Set(const char* apSt
 
 // @f4 0x140550e30  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetAllocSize {
-struct BSScript_Variable;  // BSScript::Variable
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSScript::Variable, BSScrapArrayAllocator>
-struct BSScript_VariableArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct Variable {
+    uint64_t f[2];   // size 0x10
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BSScript_VariableArrayScrap::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 16  /* sizeof(BSScript::Variable) */);
-}
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetAllocSize::Variable, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140550e70  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {

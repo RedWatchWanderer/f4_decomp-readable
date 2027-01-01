@@ -1034,10 +1034,7 @@ struct BGSSoundOutput_DynamicAttenuationCharacteristics_DataType
 	float fFadeOutStart;
 	float fFadeOutEnd;
 	unsigned int ucFadeInCurveA;
-	unsigned char u14;
-	unsigned char u15;
-	unsigned char u16;
-	unsigned char u17;
+	unsigned char ucFadeOutCurveA[4]; // +0x14
 };
 
 void SetupFadeOutOnly(BGSSoundOutput_DynamicAttenuationCharacteristics_DataType* arNewData, float afMin, float afMax, unsigned char aucFadeOut1, unsigned char aucFadeOut2, unsigned char aucFadeOut3, unsigned char aucFadeOut4)
@@ -1046,10 +1043,10 @@ void SetupFadeOutOnly(BGSSoundOutput_DynamicAttenuationCharacteristics_DataType*
 	arNewData->fFadeOutEnd = afMax;
 	arNewData->u0 = 0;
 	arNewData->ucFadeInCurveA = 0;
-	arNewData->u15 = (unsigned char)((unsigned char)aucFadeOut2);
-	arNewData->u14 = (unsigned char)aucFadeOut1;
-	arNewData->u16 = (unsigned char)((unsigned char)aucFadeOut3);
-	arNewData->u17 = (unsigned char)((unsigned char)aucFadeOut4);
+	arNewData->ucFadeOutCurveA[1] = (unsigned char)((unsigned char)aucFadeOut2);
+	arNewData->ucFadeOutCurveA[0] = (unsigned char)aucFadeOut1;
+	arNewData->ucFadeOutCurveA[2] = (unsigned char)((unsigned char)aucFadeOut3);
+	arNewData->ucFadeOutCurveA[3] = (unsigned char)((unsigned char)aucFadeOut4);
 }
 }   // namespace ns_SetupFadeOutOnly
 
@@ -1509,7 +1506,7 @@ void* BGSSoundOutput_DynamicAttenuationCharacteristics_scalar_deleting_dtor(void
 // @f4 0x1404c1310  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -1525,13 +1522,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_BSISoundOutputModel(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 
@@ -1803,11 +1800,12 @@ void* ConcreteFormFactory_BGSSoundOutput_135_GetFormName(ConcreteFormFactory_BGS
 }   // namespace ns_ConcreteFormFactory_BGSSoundOutput_135_GetFormName
 
 // @f4 0x1404c16e0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSSoundOutput factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSSoundOutputFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSSoundOutput_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
@@ -1865,8 +1863,8 @@ uint64_t* BGSSoundOutput_SpeakerArrays_QArrayForChannel(uint64_t* base, uint32_t
 }
 
 // @f4 0x1404c1750  shared/tesforms/gameplay/BGSSoundOutput.h:112
-// src: reasoned - returns the incremented value for selector two, otherwise zero.
-unsigned int IncrementForSelectorTwo(const void*, unsigned int selector, unsigned int value)
+// src: PDB 1.10.155 name BGSSoundOutput::SpeakerArrays::QArrayIndexForChannel; description (ours): returns the incremented value for selector two, otherwise zero.
+unsigned int BGSSoundOutput_SpeakerArrays_QArrayIndexForChannel(const void*, unsigned int selector, unsigned int value)
 {
     if (selector == 2)
         return value + 1;
@@ -2012,7 +2010,7 @@ unsigned int BGSSoundOutput::QUseSoSDelay() const
 // @f4 0x1404c17f0  shared/tesforms/gameplay/BGSSoundOutput.h:208
 namespace ns_BGSSoundOutput_QUsesHRTF {
 // BGSSoundOutput_QUsesHRTF: whether the 32-bit value at +0x44 is zero.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BGSSoundOutput {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08

@@ -177,7 +177,7 @@ struct hkTypeInfoRegistry {
   virtual void getClassType();
   virtual void deleteThisReferencedObject();
   virtual void registerTypeInfo();
-  virtual void finishLoadedObjectWithName(void *object, const char *name);
+  virtual void finishLoadedObject(void *object, const char *name);
 };
 struct hkVtableClassRegistry {
   virtual void slot0();
@@ -298,7 +298,7 @@ void hkbVariableBindingSetUtils::copyVariablesToMembersInternal(hkbSyncVariableS
       hkString_memSet(newObject, 0, size);
       newObject->setMemorySizeFlagsAndReferenceCount(size, 1);
       hkTypeInfoRegistry *typeReg = hkSingleton_hkTypeInfoRegistry_s_instance;
-      typeReg->finishLoadedObjectWithName(newObject, hkClass_getName(memberClass));
+      typeReg->finishLoadedObject(newObject, hkClass_getName(memberClass));
 
       variableValues->setObject(variableIndex, newObject);
       newObject->removeReference();
@@ -860,18 +860,11 @@ void* hkbVariableBindingSetUtils::getPtr() const
 
 // @f4 0x1418d24e0  Havok/common/base/container/array/hkarray.inl:468
 namespace ns_hkArrayBase_hkbVariableInfo_begin {
-// src: PC_PDB_2019 0x1418d24e0  hkbVariableInfo* hkArrayBase<hkbVariableInfo>::begin()
-struct hkArrayBase_hkbVariableInfo
-{
-    void* m_data;                // 0x00
-    void* getPtr() const;
+struct hkbVariableInfo {
+    uint16_t f[3];   // size 0x6
 };
-
-void* hkArrayBase_hkbVariableInfo::getPtr() const
-{
-    return m_data;
-}
 }   // namespace ns_hkArrayBase_hkbVariableInfo_begin
+template ns_hkArrayBase_hkbVariableInfo_begin::hkbVariableInfo* hkArrayBase<ns_hkArrayBase_hkbVariableInfo_begin::hkbVariableInfo>::begin();
 
 // @f4 0x1418d24f0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed {

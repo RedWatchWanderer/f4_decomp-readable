@@ -9,29 +9,10 @@
 #include "NiPoint3.h"
 #include "AITimer.h"
 #include "shared/HandleManager.h"
+#include "NiPointer.h"
 
 class BGSEquipSlot;
 class TESRace;
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    operator T*() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -118,7 +99,7 @@ public:
 class CombatController
 {
 public:
-    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker.getPtr(), hAttacker); }
+    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
 
     unsigned char unk000[0x68];
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAttacker;

@@ -49,7 +49,7 @@ extern "C" void BGSSceneActionTimer_UpdateAction(BGSSceneActionTimer_UpdateActio
 
 // @f4 0x14059d5e0  shared/tesforms/character/BGSSceneActionTimer.cpp:326
 namespace ns_BGSSceneActionTimer_ComputeSeconds {
-// An interpolator keeping its current and target values.  src: reasoned name
+// An interpolator keeping its current and target values.  src: PDB 1.10.155 (name)
 struct BGSSceneActionTimer {
     uint8_t pad00[0x20];
     float   fSeconds;   // +0x20
@@ -63,7 +63,7 @@ struct BGSSceneActionTimer {
 extern "C" float CombatFormulas_GetRandomBetween(float target, float current);
 
 // Seeds the output from the current value and recomputes it when the target
-// differs.  src: reasoned name
+// differs.  src: PDB 1.10.155 (name)
 void BGSSceneActionTimer::ComputeSeconds()
 {
     float current = fSeconds;

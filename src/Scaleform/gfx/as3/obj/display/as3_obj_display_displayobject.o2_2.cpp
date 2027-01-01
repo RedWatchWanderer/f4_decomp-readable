@@ -49,7 +49,7 @@ void* Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All(
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All
 
 // @f4 0x1422566a0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:526
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::addChild
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_SPtr();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_SPtr(void)
@@ -101,7 +101,7 @@ void* Scaleform_GFx_AS3_Instances_fl_display_Stage_addChildAt_AS3_Obj_Display_Al
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChildAt_AS3_Obj_Display_All
 
 // @f4 0x142256870  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:532
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::addChildAt
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_SPtr();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_addChildAt_SPtr(void)
@@ -842,6 +842,27 @@ void Bitmap::Scaleform_GFx_AS3_Instances_fl_display_Bitmap_bitmapDataGet_SPtr(SP
 
 // @f4 0x1422574a0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmap.cpp:67
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Bitmap_bitmapDataSet {
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            namespace Instances
+            {
+                namespace fl_display
+                {
+                    struct BitmapData
+                    {
+                        char pad0[0x50];
+                        void* pDefImpl; // +0x50
+                    };
+                }
+            }
+        }
+    }
+}
+
 struct Bitmap {
     uint64_t unk00;
     uint64_t _pRCC;
@@ -873,7 +894,7 @@ void Bitmap::bitmapDataSet(void* result, void* value)
     if (p60) {
         void* p70 = pBitmapData;
         if (p70)
-            p70 = *(void**)((char*)p70 + 0x50);
+            p70 = ((Scaleform::GFx::AS3::Instances::fl_display::BitmapData*)p70)->pDefImpl;
         Scaleform_GFx_AS3_AvmBitmap_SetResourceMovieDef(p60, p70);
     }
 
@@ -2014,6 +2035,27 @@ void* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_clone_AS3_Obj_Display_Al
 // @f4 0x142257990  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:339
 // src: PC_PDB_2019 0x142257990 (declaration types; members are read and written at byte offsets)
 
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            namespace Instances
+            {
+                namespace fl_display
+                {
+                    struct BitmapData
+                    {
+                        char pad0[0x20];
+                        unsigned long RefCount; // +0x20
+                    };
+                }
+            }
+        }
+    }
+}
+
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_display_BitmapData_vftable[];
 uint8_t* Scaleform_GFx_AS3_Traits_Alloc(uint8_t*);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint8_t*);
@@ -2049,7 +2091,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_clone_SPtr(uint8_t* self,
             if (((uint8_t)((uint8_t)t2 & (uint8_t)0x1) != (uint8_t)0x0)) {
                 *(uint64_t*)(result) = (t2 + 0xffffffffffffffffull);
             } else {
-                if (((*(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) & 0x3fffff) != 0)) {
+                if (((((Scaleform::GFx::AS3::Instances::fl_display::BitmapData*)t2)->RefCount & 0x3fffff) != 0)) {
                     *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) = (*(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) - 1);
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint8_t*)t2);
                 }
@@ -3635,7 +3677,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_curveTo
 
 // @f4 0x142258da0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:556
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::dispatchEvent
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dispatchEvent();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_dispatchEvent(void)
@@ -5093,7 +5135,7 @@ void Stage::focusSet(const Value& result, InteractiveObject* value)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_focusSet
 
 // @f4 0x14225bab0  Scaleform/gfx/as3/obj/display/as3_obj_display_framelabel.cpp:50
-// Same code as 0x1421a5df0 (matched). Original name unknown.
+// Same code as 0x1421a5df0 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::FrameLabel::frameGet
 
 void Scaleform_GFx_AS3_Instances_fl_display_FrameLabel_frameGet(char* self, unsigned long& result)
 {
@@ -6996,7 +7038,7 @@ void Sprite::graphicsGet(Scaleform_GFx_AS3_SPtr* apArg2)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Sprite_graphicsGet_SPtr
 
 // @f4 0x14225ded0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:562
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::hasEventListener
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_hasEventListener();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_hasEventListener(void)
@@ -8160,7 +8202,7 @@ void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_localToGlobal_AS3_Obj
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_localToGlobal_AS3_Obj_Display_All
 
 // @f4 0x142260510  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:768
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::BitmapData::lock
 
 void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_lock()
 {
@@ -8564,7 +8606,7 @@ private:
     GFx::DisplayObjectBase* pDispObj;   // 0x60
 };
 
-// src: reasoned name, the setter of InteractiveObject.mouseEnabled
+// src: PDB 1.10.155 (name), the setter of InteractiveObject.mouseEnabled
 void InteractiveObject::mouseEnabledSet(const Value&, bool value)
 {
     pDispObj->CharToInteractiveObject()->SetMouseEnabled(value);
@@ -11121,7 +11163,7 @@ void* Scaleform_GFx_AS3_Instances_fl_display_Stage_removeChildAt_AS3_Obj_Display
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_removeChildAt_AS3_Obj_Display_All
 
 // @f4 0x142262150  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:583
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::removeChildAt
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt_SPtr();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_removeChildAt_SPtr(void)
@@ -12727,7 +12769,7 @@ void DisplayObjectContainer::setChildIndex(const Value& result, DisplayObject* c
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_setChildIndex
 
 // @f4 0x1422630a0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:601
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::setChildIndex
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_setChildIndex();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_setChildIndex(void)
@@ -14835,7 +14877,7 @@ void DisplayObjectContainer::swapChildrenAt(const Value& result, long index1, lo
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_swapChildrenAt
 
 // @f4 0x142263d20  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:615
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::swapChildrenAt
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_swapChildrenAt();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_swapChildrenAt(void)
@@ -15688,7 +15730,7 @@ void Loader::unloadAndStop(const Value&, bool gc)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Loader_unloadAndStop
 
 // @f4 0x1422649f0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:1084
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::BitmapData::unlock
 
 void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_unlock()
 {
@@ -16095,7 +16137,7 @@ struct DisplayObjectBase
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
-    virtual unsigned char vf59(void*);
+    virtual unsigned char GetVisible(void*);
 };
 
 struct Object3
@@ -16106,7 +16148,7 @@ struct Object3
 
 void DisplayObject::visibleGet(Object3* result)
 {
-    result->m0 = pDispObj->vf59(result);
+    result->m0 = pDispObj->GetVisible(result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_visibleGet
 
@@ -16408,7 +16450,7 @@ void Stage::widthSet(const Value&, double)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_widthSet
 
 // @f4 0x142264f10  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:621
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::Stage::willTrigger
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_willTrigger();
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_willTrigger(void)

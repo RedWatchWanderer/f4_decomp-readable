@@ -159,13 +159,13 @@ int64_t ZeroOverheadHeap_Size(void*, int64_t* p)
 class Object_141b1ab80 {
 public:
     virtual void Slot00();
-    virtual char* Slot01();
+    virtual char* Size();
 };
 
 // src: reasoned; four bytes past what vtable slot 1 returns. Name unknown.
 char* ZeroOverheadHeap_TotalSize(Object_141b1ab80* object)
 {
-    return object->Slot01() + 4;
+    return object->Size() + 4;
 }
 
 // @f4 0x141b1aba0  bscore/ZeroOverheadHeap.cpp:160

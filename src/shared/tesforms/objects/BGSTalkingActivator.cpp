@@ -216,13 +216,14 @@ TESObjectACTI_ClearData();TESObjectACTI_dtor(this);}
 }   // namespace ns_BGSTalkingActivator_dtor
 
 // @f4 0x140305f70  shared/tesforms/objects/BGSTalkingActivator.cpp:75
+// src: PDB 1.10.155 name BGSTalkingActivator::InitializeData.
 // BGSTalkingActivator virtual slot 7: clears a field then delegates. // src: RTTI (owner in pack.json)
 
 extern "C" {
     void TESObjectACTI_InitializeData(void*);
 }
 
-void BGSTalkingActivator_Clear(layout::BGSTalkingActivator* self)
+void BGSTalkingActivator_InitializeData(layout::BGSTalkingActivator* self)
 {
     self->pVoiceType = nullptr;
     TESObjectACTI_InitializeData(self);
@@ -327,9 +328,9 @@ void BGSTalkingActivator_InitItemImpl(TESForm* self)
 }
 
 // @f4 0x140306340  shared/tesforms/objects/BGSTalkingActivator.cpp:196
-// src: reasoned — assigns an optional form of type 65 and updates its change
+// src: PDB 1.10.155 name BGSTalkingActivator::SetTempRef; description (ours): — assigns an optional form of type 65 and updates its change
 // flag.
-void SetOptionalForm65(layout::BGSTalkingActivator* object, layout::TESObjectREFR* form) {
+void BGSTalkingActivator_SetTempRef(layout::BGSTalkingActivator* object, layout::TESObjectREFR* form) {
   if (form) {
     void *typedForm = form->cFormType == 65 ? form : 0;
     if (!typedForm)
@@ -1327,7 +1328,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b63790
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator()
 {
@@ -1336,7 +1337,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingA
 
 // @f4 0x142b637a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator()
 {
@@ -1345,7 +1346,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingAc
 
 // @f4 0x142b637b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator()
 {
@@ -1354,7 +1355,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivat
 
 // @f4 0x142b637c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator()
 {

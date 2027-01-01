@@ -100,6 +100,7 @@ void Scaleform_HashSetBase::Scaleform_HashSetBase_RemoveAlt_MeshCacheItem(MeshCa
 }   // namespace ns_Scaleform_HashSetBase_RemoveAlt_MeshCacheItem
 
 // @f4 0x14243bd40  Scaleform/kernel/sf_hash.h:741
+// src: PDB 1.10.155 name Scaleform::HashSetBase::add.
 // src: PC_PDB_2019 0x14243bd40
 
 extern void Scaleform_HashSetBase_setRawCapacity_MeshCacheItem(void* self, void* out, unsigned long long newCap);
@@ -120,7 +121,7 @@ struct Hash {
     Table* pTable;
 };
 
-void LocalFn(Hash* self, void* out, unsigned long long* val, unsigned long long hash) {
+void Scaleform_HashSetBase_MeshCacheItem_ptr_HashFunctor_add_MeshCacheItem_ptr(Hash* self, void* out, unsigned long long* val, unsigned long long hash) {
     Table* t = self->pTable;
     if (!t) {
         Scaleform_HashSetBase_setRawCapacity_MeshCacheItem(self, out, 8);
@@ -787,7 +788,7 @@ void* Scaleform_Render_MeshCacheItem_MeshBaseContent_operator_index_Array::Scale
 }
 
 // @f4 0x14243c440  Scaleform/render/Render_MeshCache.h:199
-struct Record
+struct MeshCacheItem
 {
     int unk00;
     int unk04;
@@ -803,7 +804,7 @@ struct Record
     int unk2c;
     int HashKey;
 };
-int Scaleform_Render_MeshCacheItem_HashFunctor_operator_call(const void* context, const Record* record)
+int Scaleform_Render_MeshCacheItem_HashFunctor_operator_call(const void* context, const MeshCacheItem* record)
 {
     return record->HashKey;
 }
@@ -1068,6 +1069,21 @@ bool Scaleform::Render::MeshStagingBuffer::AllocateBufferSpace(unsigned __int64*
 
 // @f4 0x14243c710  Scaleform/render/Render_MeshCache.cpp:672
 namespace ns_Scaleform_Render_MeshStagingBuffer_AllocateMesh {
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct Mesh
+        {
+            char pad0[0x30];
+            uint64_t StagingBufferOffset; // +0x30
+            uint64_t StagingBufferIndexOffset; // +0x38
+            char pad40[0x8];
+            uint32_t IndexCount; // +0x48
+        };
+    }
+}
+
 extern "C" bool Scaleform_Render_MeshStagingBuffer_AllocateBufferSpace(void* self, void* out, uint64_t size);
 
 struct Cls {
@@ -1096,9 +1112,9 @@ extern "C" bool Scaleform_Render_MeshStagingBuffer_AllocateMesh(Cls* self, Mesh*
     uint64_t rax = out;
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(pmesh) + 0x28) = rbp;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pmesh) + 0x44) = static_cast<uint32_t>(vertexCount);
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(pmesh) + 0x30) = rax;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pmesh) + 0x48) = static_cast<uint32_t>(align);
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(pmesh) + 0x38) = rax + rsi;
+    ((Scaleform::Render::Mesh*)pmesh)->StagingBufferOffset = rax;
+    ((Scaleform::Render::Mesh*)pmesh)->IndexCount = static_cast<uint32_t>(align);
+    ((Scaleform::Render::Mesh*)pmesh)->StagingBufferIndexOffset = rax + rsi;
     uint64_t head = *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 0x28);
     Mesh* link = reinterpret_cast<Mesh*>(reinterpret_cast<uint8_t*>(pmesh) + 0x10);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(link) + 0x10) = head;
@@ -2138,6 +2154,7 @@ void Scaleform::Render::MeshCacheListSet::EvictAll()
 }   // namespace ns_Scaleform_Render_MeshCacheListSet_EvictAll
 
 // @f4 0x14243d220  Scaleform/render/Render_MeshCache.cpp:228
+// src: PDB 1.10.155 name Scaleform::Render::MeshCacheListSet::EvictLRU.
 // Drains a circular queue: while the queue (sentinel node) is not empty, the handler processes its first node
 // (virtual slot 8; it unlinks what it handles) and the loop stops with true once the handler's result reaches the
 // limit. Returns false when the queue empties first. Real names unknown.
@@ -2164,12 +2181,12 @@ public:
 
 struct Drainer
 {
-    bool Drain(QueueNode* queue, void* context, size_t limit);
+    bool EvictLRU(QueueNode* queue, void* context, size_t limit);
 
     Handler* pCache;   // 00
 };
 
-bool Drainer::Drain(QueueNode* queue, void* context, size_t limit)
+bool Drainer::EvictLRU(QueueNode* queue, void* context, size_t limit)
 {
     while (queue->next != queue) {
         if (pCache->Evict(queue->next, context, 0) >= limit)
@@ -2760,7 +2777,7 @@ extern "C" void Scaleform_Render_MeshStagingBuffer_Reset(void* self);
 struct MemoryHeapVtable
 {
     void* slots[10];
-    unsigned char* (*Alloc_2)(void* self, unsigned __int64 size, int flags);
+    unsigned char* (*Alloc)(void* self, unsigned __int64 size, int flags);
 };
 
 struct MemoryHeap
@@ -2782,7 +2799,7 @@ bool MeshStagingBuffer::Initialize(MemoryHeap* pheap, unsigned __int64 size)
     if (pBuffer != nullptr && size != BufferSize)
         Scaleform_Render_MeshStagingBuffer_Reset(this);
 
-    unsigned char* buffer = pheap->vtable->Alloc_2(pheap, size, 0);
+    unsigned char* buffer = pheap->vtable->Alloc(pheap, size, 0);
     pBuffer = buffer;
     if (buffer == nullptr)
         return false;

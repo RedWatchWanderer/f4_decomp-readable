@@ -9,7 +9,7 @@
 
 // @f4 0x141de0790  Havok/behavior/behavior/classes/reflections/hkbBoneIndexArrayReflection.cpp:79
 namespace ns_finishLoadedObjecthkbBoneIndexArray {
-// Same code as 0x141de4830 (matched). Original name unknown.
+// Same code as 0x141de4830 (matched).
 
 extern uint8_t hkbBoneIndexArray_vftable[];
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthkbBoneIndexArray(uint64_t *p)
 
 // @f4 0x141de07c0  Havok/behavior/behavior/classes/reflections/hkbBoneIndexArrayReflection.cpp:85
 namespace ns_cleanupLoadedObjecthkbBoneIndexArray {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBoneIndexArray;
 
@@ -123,7 +123,7 @@ void hkbBoneIndexArray_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x142afa050  Havok/behavior/behavior/classes/reflections/hkbBoneIndexArrayReflection.cpp:69

@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/FavoritesMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
@@ -59,6 +60,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/PipboyPrimitiveValue_unsigned_int.h"
+#include "BSTArray.inl"
 
 // @f4 0x14126f220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FavoritesMenu_lambda_3917b636_operator_call {
@@ -2545,7 +2547,7 @@ uint32_t FavoritesMenu_lambda_1cbf6be0_operator_call(char* self, void* pForm)
 
 // @f4 0x141272430  game/interface/menus/FavoritesMenu.cpp:541
 namespace ns_FavoritesMenu_lambda_23b11a20_operator_call {
-// A growable byte buffer whose element cursor is a byte offset.  src: reasoned name
+// A growable byte buffer whose element cursor is a byte offset.  src: PDB 1.10.155 (name)
 struct BGSSaveGameBuffer {
     char pad00[0x08];
     char* Buffer;         // +0x08
@@ -4826,25 +4828,8 @@ void BSTArray_int_BSTSmallArrayHeapAllocator_48::Clear(bool abFreeMemory)
 }   // namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_Clear
 
 // @f4 0x141274cb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_FavoriteMgr_Events {
-struct BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEvent;  // BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>
-
-// BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_FavoriteMgr_Events
+namespace FavoriteMgr_Events { struct ComponentFavoriteEvent; }
+template void BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141274e10  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSConstructibleObject_BSTSetKeyValuePolicy {
@@ -6350,7 +6335,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf18f0
 namespace ns_atexit_UserEvents_QQuickkey10_Quickkey10Str {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkey10::Quickkey10Str'
 
 extern char UserEvents_QQuickkey10_Quickkey10Str;
 void BSFixedString_dtor(void *object);
@@ -6360,7 +6345,7 @@ void atexit_UserEvents_QQuickkey10_Quickkey10Str() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bf1900
 namespace ns_atexit_UserEvents_QQuickkey11_Quickkey11Str {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkey11::Quickkey11Str'
 
 extern char UserEvents_QQuickkey11_Quickkey11Str;
 void BSFixedString_dtor(void *object);
@@ -6370,7 +6355,7 @@ void atexit_UserEvents_QQuickkey11_Quickkey11Str() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bf1910
 namespace ns_atexit_UserEvents_QQuickkey12_Quickkey12Str {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkey12::Quickkey12Str'
 
 extern char UserEvents_QQuickkey12_Quickkey12Str;
 void BSFixedString_dtor(void *object);
@@ -6380,7 +6365,7 @@ void atexit_UserEvents_QQuickkey12_Quickkey12Str() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bf1920
 namespace ns_atexit_UserEvents_QQuickkey1_Quickkey1Str {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkey1::Quickkey1Str'
 
 extern char UserEvents_QQuickkey1_Quickkey1Str;
 void BSFixedString_dtor(void *object);
@@ -6390,7 +6375,7 @@ void atexit_UserEvents_QQuickkey1_Quickkey1Str() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bf1930
 namespace ns_atexit_UserEvents_QQuickkey2_Quickkey2Str {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkey2::Quickkey2Str'
 
 extern char UserEvents_QQuickkey2_Quickkey2Str;
 void BSFixedString_dtor(void *object);
@@ -6400,7 +6385,7 @@ void atexit_UserEvents_QQuickkey2_Quickkey2Str() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bf1940
 namespace ns_atexit_UserEvents_QQuickkey3_Quickkey3Str {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkey3::Quickkey3Str'
 
 extern char UserEvents_QQuickkey3_Quickkey3Str;
 void BSFixedString_dtor(void *object);
@@ -6410,7 +6395,7 @@ void atexit_UserEvents_QQuickkey3_Quickkey3Str() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bf1950
 namespace ns_atexit_UserEvents_QQuickkey4_Quickkey4Str {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkey4::Quickkey4Str'
 
 extern char UserEvents_QQuickkey4_Quickkey4Str;
 void BSFixedString_dtor(void *object);
@@ -6420,7 +6405,7 @@ void atexit_UserEvents_QQuickkey4_Quickkey4Str() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bf1960
 namespace ns_atexit_UserEvents_QQuickkey5_Quickkey5Str {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkey5::Quickkey5Str'
 
 extern char UserEvents_QQuickkey5_Quickkey5Str;
 void BSFixedString_dtor(void *object);
@@ -6430,7 +6415,7 @@ void atexit_UserEvents_QQuickkey5_Quickkey5Str() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bf1970
 namespace ns_atexit_UserEvents_QQuickkey6_Quickkey6Str {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkey6::Quickkey6Str'
 
 extern char UserEvents_QQuickkey6_Quickkey6Str;
 void BSFixedString_dtor(void *object);
@@ -6440,7 +6425,7 @@ void atexit_UserEvents_QQuickkey6_Quickkey6Str() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bf1980
 namespace ns_atexit_UserEvents_QQuickkey7_Quickkey7Str {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkey7::Quickkey7Str'
 
 extern char UserEvents_QQuickkey7_Quickkey7Str;
 void BSFixedString_dtor(void *object);
@@ -6450,7 +6435,7 @@ void atexit_UserEvents_QQuickkey7_Quickkey7Str() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bf1990
 namespace ns_atexit_UserEvents_QQuickkey8_Quickkey8Str {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkey8::Quickkey8Str'
 
 extern char UserEvents_QQuickkey8_Quickkey8Str;
 void BSFixedString_dtor(void *object);
@@ -6460,7 +6445,7 @@ void atexit_UserEvents_QQuickkey8_Quickkey8Str() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bf19a0
 namespace ns_atexit_UserEvents_QQuickkey9_Quickkey9Str {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkey9::Quickkey9Str'
 
 extern char UserEvents_QQuickkey9_Quickkey9Str;
 void BSFixedString_dtor(void *object);
@@ -6470,7 +6455,7 @@ void atexit_UserEvents_QQuickkey9_Quickkey9Str() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bf19b0
 namespace ns_atexit_UserEvents_QQuickkeyDown_QuickkeyDownStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkeyDown::QuickkeyDownStr'
 
 extern char UserEvents_QQuickkeyDown_QuickkeyDownStr;
 void BSFixedString_dtor(void *object);
@@ -6480,7 +6465,7 @@ void atexit_UserEvents_QQuickkeyDown_QuickkeyDownStr() { BSFixedString_dtor(&Use
 
 // @f4 0x142bf19c0
 namespace ns_atexit_UserEvents_QQuickkeyLeft_QuickkeyLeftStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkeyLeft::QuickkeyLeftStr'
 
 extern char UserEvents_QQuickkeyLeft_QuickkeyLeftStr;
 void BSFixedString_dtor(void *object);
@@ -6490,7 +6475,7 @@ void atexit_UserEvents_QQuickkeyLeft_QuickkeyLeftStr() { BSFixedString_dtor(&Use
 
 // @f4 0x142bf19d0
 namespace ns_atexit_UserEvents_QQuickkeyRight_QuickkeyRightStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkeyRight::QuickkeyRightStr'
 
 extern char UserEvents_QQuickkeyRight_QuickkeyRightStr;
 void BSFixedString_dtor(void *object);
@@ -6500,7 +6485,7 @@ void atexit_UserEvents_QQuickkeyRight_QuickkeyRightStr() { BSFixedString_dtor(&U
 
 // @f4 0x142bf19e0
 namespace ns_atexit_UserEvents_QQuickkeyUp_QuickkeyUpStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkeyUp::QuickkeyUpStr'
 
 extern char UserEvents_QQuickkeyUp_QuickkeyUpStr;
 void BSFixedString_dtor(void *object);
@@ -6510,7 +6495,7 @@ void atexit_UserEvents_QQuickkeyUp_QuickkeyUpStr() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bf19f0
 namespace ns_atexit_UserEvents_QQuickkeys_QuickkeysStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickkeys::QuickkeysStr'
 
 extern char UserEvents_QQuickkeys_QuickkeysStr;
 void BSFixedString_dtor(void *object);

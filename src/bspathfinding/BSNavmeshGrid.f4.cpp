@@ -143,11 +143,11 @@ public:
 
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool DoReadFloat(float& arValue) = 0;
     virtual void Unk02() = 0;
     virtual void Unk03() = 0;
-    virtual bool DoReadUInt32(unsigned int& arValue) = 0;
+    virtual bool DoRead(unsigned int& arValue) = 0;
     virtual void Unk05() = 0;
     virtual bool DoReadUInt16(unsigned short& arValue) = 0;
 };
@@ -165,7 +165,7 @@ struct BSNavmeshGrid {
 
 // src: PC_PDB_2019 0x14250cc30
 void BSNavmeshGrid::Read(BSPathingStreamRead& arStream) {
-    arStream.DoReadUInt32(iGridSize);
+    arStream.DoRead(iGridSize);
     arStream.DoReadFloat(fColumnSectionLen);
     arStream.DoReadFloat(fRowSectionLen);
     arStream.DoReadFloat(GridBoundsMin.x);
@@ -188,7 +188,7 @@ void BSNavmeshGrid::Read(BSPathingStreamRead& arStream) {
     for (unsigned int i = 0; i < itotal; ++i) {
         BSTArray<unsigned short, BSTArrayHeapAllocator>& rCell = GridData[i];
         unsigned int uiCount;
-        arStream.DoReadUInt32(uiCount);
+        arStream.DoRead(uiCount);
         rCell.SetSize(uiCount);
         for (unsigned int j = 0; j < uiCount; ++j) {
             arStream.DoReadUInt16(rCell[j]);

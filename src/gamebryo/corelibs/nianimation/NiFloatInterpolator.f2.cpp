@@ -175,9 +175,10 @@ bool NiFloatInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float
 }   // namespace ns_NiFloatInterpolator_Update
 
 // @f4 0x141c1e130  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:103
+// src: PDB 1.10.155 name NiFloatInterpolator::GetChannelPosed.
 class ScaleHolder {
 public:
-    bool IsScaleSet();
+    bool GetChannelPosed();
 
     uint8_t pad0[0x18];
     float scale;
@@ -185,7 +186,7 @@ public:
     void* owner;
 };
 
-bool ScaleHolder::IsScaleSet()
+bool ScaleHolder::GetChannelPosed()
 {
     if (owner != nullptr)
     {

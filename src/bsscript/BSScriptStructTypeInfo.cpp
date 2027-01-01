@@ -1,4 +1,6 @@
 // Functions of bsscript/BSScriptStructTypeInfo in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -20,6 +22,7 @@
 #include "shared/StringHandle.h"
 #include "enums/BSContainer.h"
 #include "types/BSScript_ObjectTypeInfo.h"
+#include "BSTArray.inl"
 
 // @f4 0x142719c50  bsscript/BSScriptStructTypeInfo.cpp:17
 namespace ns_BSScript_StructTypeInfo_dtor {
@@ -456,7 +459,7 @@ struct BSScript_StructTypeInfo_StructVar
 };
 
 // Looks the key up and returns the stride field of the record it names.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t StructTypeInfo::GetVariableUserFlags(const uint64_t* asName, bool abCheckValid)
 {
     if (eLinkedValid == 3 || !abCheckValid)
@@ -1378,7 +1381,7 @@ void StructTypeInfo::GetVariableHash()
 
 // @f4 0x14271a3d0  bsscript/BSScriptStructTypeInfo.cpp:212
 namespace ns_BSScript_StructTypeInfo_Clear {
-// The engine's fixed string; only its destructor is used here.  src: reasoned name
+// The engine's fixed string; only its destructor is used here.  src: PDB 1.10.155 (name)
 class BSFixedString {
 public:
     ~BSFixedString();
@@ -2240,7 +2243,6 @@ int BSTHashMapBase_CopyKV_operator_call_BSFixedString_BSTDefaultScrapScatterTabl
 namespace ns_BSScript_StructTypeInfo_scalar_deleting_dtor {
 // Reference: saved FNV nimaterialcolorcontroller.cpp scalar-deleting retained-member teardown; target member sequence independently resolved.
 struct ObjectTypeInfo {virtual ~ObjectTypeInfo();long uiRefCount;};inline void Release(ObjectTypeInfo* p){if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;}
-struct BSFixedString {void* pData;~BSFixedString();};
 struct Member20 {void* VariablesA_pBuffer;void* field8;void* field10;void* field18;void BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor();};
 struct Member40 {void* field0;void BSTScatterTableBase_dtor_BSFixedString_uint();};
 struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char BSScript_StructTypeInfo_vftable[];
@@ -2334,21 +2336,11 @@ uint32_t BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Add(Ar
 
 // @f4 0x14271b2d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_StructTypeInfo {
-struct BSScript_StructTypeInfo_StructVar;  // BSScript::StructTypeInfo::StructVar
-
-// BSTArray<BSScript::StructTypeInfo::StructVar, BSTArrayHeapAllocator>
-struct BSScript_StructTypeInfo_StructVarArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct StructVar {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScript_StructTypeInfo_StructVarArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(BSScript::StructTypeInfo::StructVar) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_StructTypeInfo
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_StructTypeInfo::StructVar, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14271b310  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Clear {
@@ -2619,22 +2611,11 @@ void BSTScatterTableBase::BSTScatterTableBase_ReserveImpl_BSScriptStructTypeInfo
 
 // @f4 0x14271b6b0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_StructTypeInfo {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_StructTypeInfo(uint32_t count);
+struct StructVar {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_StructTypeInfo(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 40);
-}
 }   // namespace ns_BSTArray_SetAllocSize_StructTypeInfo
+template bool BSTArray<ns_BSTArray_SetAllocSize_StructTypeInfo::StructVar, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14271b700  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableHeapAllocator {
@@ -2728,7 +2709,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo
 
 // @f4 0x142c07890
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptStructTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -2737,7 +2718,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptStructTypeInfo() { BSFix
 
 // @f4 0x142c078a0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptStructTypeInfo {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptStructTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -2747,7 +2728,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptStructTypeInfo() { BSFix
 
 // @f4 0x142c078b0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptStructTypeInfo {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptStructTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -2757,7 +2738,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptStructTypeInfo() { BSFixedS
 
 // @f4 0x142c078c0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptStructTypeInfo {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptStructTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -2766,7 +2747,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptStructTypeInfo() { BSFixed
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptStructTypeInfo
 
 // @f4 0x142c078d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo;
 void BSFixedString_dtor(void *object);

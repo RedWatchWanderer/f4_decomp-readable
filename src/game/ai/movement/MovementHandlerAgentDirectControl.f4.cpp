@@ -1,4 +1,7 @@
 // Functions of game/ai/movement/MovementHandlerAgentDirectControl in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -6,6 +9,7 @@
 #include <math.h>
 #include <stdint.h>
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "NiPoint3.h"
 
 // @f4 0x140f37e60  game/ai/movement/MovementHandlerAgentDirectControl.cpp:144
 namespace ns_MovementHandlerAgentDirectControl_UpdateSmallDelta {
@@ -48,7 +52,7 @@ class IMovementState {
 public:
   struct Methods {
     void *base[10];
-    bool (*getMaxSpeeds)(IMovementState *, Movement::MaxSpeeds &);
+    bool (*DoGetCurrentMaxSpeeds)(IMovementState *, Movement::MaxSpeeds &);
   } *methods;
   void GetMaxRotationSpeed(const Movement::MaxSpeeds &, NiPoint3 &) const;
 };
@@ -112,7 +116,7 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(
   Movement::MaxSpeeds maxSpeeds;
   for (unsigned i = 0; i < 28; ++i)
     maxSpeeds.Speeds[i] = 0.0f;
-  if (state->methods->getMaxSpeeds(state, maxSpeeds)) {
+  if (state->methods->DoGetCurrentMaxSpeeds(state, maxSpeeds)) {
     float ftimeDelta = arUpdateData.rUpdateData->fTimeDelta;
     RampValueAndDecrementTimer_NiPoint3(State.MovementDirectionEuler, TargetMovementDirectionEuler,
                   State.fMovementDirectionEulerTimeLeft, ftimeDelta);
@@ -134,24 +138,6 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(
 
 // @f4 0x140f382b0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:253
 namespace ns_MovementHandlerAgentDirectControl_RampToMovementDirection {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3 operator-(const NiPoint3& other) const {
-        NiPoint3 delta = {x - other.x, y - other.y, z - other.z};
-        return delta;
-    }
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-    void operator+=(const NiPoint3& delta) {
-        x += delta.x;
-        y += delta.y;
-        z += delta.z;
-    }
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock*);
 struct WriteGuard {

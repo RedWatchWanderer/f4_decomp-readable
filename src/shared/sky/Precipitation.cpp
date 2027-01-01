@@ -374,6 +374,11 @@ void* BSFixedString_QString(void*);
 int BSFixedString_QLength(void*);
 void* BSTextureDB_Request_char(void*, void*, unsigned char, unsigned char, int, int, unsigned char, unsigned char, unsigned char);
 
+struct NiTexture {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 void Precipitation::SetWetnessEnvMap(BSFixedString* arName)
 {
     if (arName->pData != WaterEnvMapName)
@@ -397,7 +402,7 @@ void Precipitation::SetWetnessEnvMap(BSFixedString* arName)
                 if (count0 == 0)
                 {
                     void* vtable = *(void**)value4;
-                    ((void(*)(void*))(((void**)vtable)[1]))(value4);
+                    reinterpret_cast<NiTexture*>(value4)->DeleteThis();
                 }
             }
         }
@@ -2668,7 +2673,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b70a30
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation()
 {
@@ -2676,7 +2681,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitati
 
 // @f4 0x142b70a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation()
 {
@@ -2685,7 +2690,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Preci
 
 // @f4 0x142b70a50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation()
 {
@@ -2694,7 +2699,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitatio
 
 // @f4 0x142b70a60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation()
 {
@@ -2702,7 +2707,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation
 
 // @f4 0x142b70a70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PrecipLoadArgs'
 
 void atexit_PrecipLoadArgs()
 {

@@ -256,6 +256,18 @@ MeshGenerator::MeshGenerator(MemoryHeap* h) throw()
 
 // @f4 0x142323510  Scaleform/render/Render_MeshKey.h:257
 namespace ns_Scaleform_Render_MeshKeyManager_ctor {
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct MeshKeyManager
+        {
+            char pad0[0x58];
+            __int64 pRenderHeap; // +0x58
+        };
+    }
+}
+
 struct Object
 {
     void* volatile vtable; // +0x0
@@ -291,7 +303,7 @@ __int64 Scaleform_Render_MeshKeyManager_ctor(__int64 selfAddr, __int64 renderHea
     __int64 resultNode = (__int64)((nextNode != (__int64)0) ? prevNode : nullNode);
     *(__int64*)((char*)(nextNode)) = (__int64)(resultNode);
     *(__int64*)((char*)(node) + 24) = (__int64)(resultNode);
-    *(__int64*)((char*)(selfAddr) + 88) = (__int64)(renderHeap);
+    ((Scaleform::Render::MeshKeyManager*)selfAddr)->pRenderHeap = (__int64)(renderHeap);
     return (__int64)(selfAddr);
 }
 }   // namespace ns_Scaleform_Render_MeshKeyManager_ctor
@@ -1525,7 +1537,7 @@ void Renderer2DImpl::EntryFlush(ContextImpl::Entry* p)
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_EntryFlush
 
 // @f4 0x142324ed0  Scaleform/render/Render_Context.h:498
-// Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute: calls virtual function 3 of the object held at +0x10.
+// Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute: calls ServiceQueues of the object held at +0x10.
 // src: reasoned (name unknown)
 class RenderNotify {
 public:
@@ -1550,7 +1562,7 @@ void ServiceCommand::Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Ex
 
 // @f4 0x142324ee0  Scaleform/render/Renderer2DImpl.cpp:99
 namespace ns_Scaleform_Render_Renderer2DImpl_FinishFrame {
-// Scaleform_Render_Renderer2DImpl_FinishFrame: calls virtual function 7 of the object held at +0x50.
+// Scaleform_Render_Renderer2DImpl_FinishFrame: calls FinishFrame of the object held at +0x50.
 // src: reasoned (name unknown)
 class HAL {
 public:

@@ -1032,11 +1032,12 @@ void SpellItem_SetDelivery(SpellItem* self, uint32_t aeDelivery)
 }   // namespace ns_SpellItem_SetDelivery
 
 // @f4 0x14007d7b0  shared/magic/SpellItem.cpp:304
+// src: PDB 1.10.155 name SpellItem::GetAssociatedSkill.
 extern uint8_t *MagicItem_GetCostliestEffect(const void *spell, uint32_t effectKind,
                               uint32_t flags);
 
 // src: RTTI SpellItem; reasoned selection of an associated effect object.
-void *GetSpellEffectAssociation(const void *spell) {
+void *SpellItem_GetAssociatedSkill(const void *spell) {
   uint32_t kind = *reinterpret_cast<const uint32_t *>(
       static_cast<const uint8_t *>(spell) + 0x110);
   void *association = 0;
@@ -1476,12 +1477,12 @@ struct Obj {
 float SpellItem_GetRange(Obj* self) { return self->data_fRange; }
 
 // @f4 0x14007daf0  shared/magic/SpellItem.cpp:326
-struct VT { char pad[0x38]; void* (*fn)(void*, uint32_t); };
+struct VT { char pad[0x38]; void* (*GetEquipSlot)(void*, uint32_t); };
 bool SpellItem_IsTwoHanded(char* self)
 {
     void* o = self + 0xd0;
     VT* vt = *(VT**)o;
-    void* pslot = vt->fn(o, 0);
+    void* pslot = vt->GetEquipSlot(o, 0);
     return pslot && (*(uint8_t*)((char*)pslot + 0x38) & 1);
 }
 
@@ -1528,7 +1529,7 @@ public:
     virtual void v05();
     virtual void CopyComponent(BaseFormComponent* apComponent);
     virtual void* GetEquipType();
-    virtual void SetEquipTypeID(unsigned int auiEquipType);
+    virtual void SetEquipSlot(unsigned int auiEquipType);
 
     BGSEquipSlot* pEquipSlot; // 0x08
 };
@@ -1594,7 +1595,7 @@ void SpellItem::LoadMagicItemChunk(TESFile* apFile, CHUNK_ID apChunkID)
         {
             unsigned int uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            equipType.SetEquipTypeID(uitempint);
+            equipType.SetEquipSlot(uitempint);
         }
         break;
     case DESC_ID:
@@ -2676,7 +2677,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b542c0
 namespace ns_atexit_NukaColaSpell_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NukaColaSpell_DO'
 
 extern char NukaColaSpell_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2685,7 +2686,7 @@ void atexit_NukaColaSpell_DO() { BGSDefaultObject_dtor(&NukaColaSpell_DO); }
 }   // namespace ns_atexit_NukaColaSpell_DO
 
 // @f4 0x142b542d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SpellEquipSlot'
 
 extern char SpellEquipSlot;
 void BGSDefaultObject_dtor(void *object);

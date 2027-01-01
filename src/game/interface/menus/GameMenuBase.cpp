@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/GameMenuBase in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -11,6 +12,7 @@
 #include "types/ButtonHintBar.h"
 #include "enums/HUDColorTypes.h"
 #include "types/BSGFxShaderFXTarget.h"
+#include "BSTArray.inl"
 
 // @f4 0x140b325a0  game/interface/menus/GameMenuBase.cpp:28
 namespace ns_GameMenuBase_dtor {
@@ -640,25 +642,7 @@ void *GameMenuBase::GameMenuBase_scalar_deleting_dtor(unsigned int flag)
 }   // namespace ns_GameMenuBase_scalar_deleting_dtor
 
 // @f4 0x140b32f20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Clear {
-struct BSGFxShaderFXTarget;  // BSGFxShaderFXTarget
-
-// BSTArray<BSGFxShaderFXTarget*, BSTArrayHeapAllocator>
-struct BSGFxShaderFXTargetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSGFxShaderFXTargetPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSGFxShaderFXTarget*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b32f50  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_HUDModeType_ClearValue {

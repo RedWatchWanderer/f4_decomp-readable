@@ -21,6 +21,7 @@
 #include "types/TESContainer.h"
 #include "types/ControlMap.h"
 #include "enums/UserEvents.h"
+#include "NiPointer.h"
 
 // @f4 0x140bea0e0  game/interface/menus/WorkbenchMenuBase.cpp:112
 namespace ns_WorkbenchMenuBase_ctor {
@@ -189,13 +190,6 @@ class BSPointerHandle : public Untyped {
 // The empty handle.  src: reasoned
 extern const BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
-// A counted pointer of the engine's scene objects.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object = 0) : object(object) {}
-    T* object;
-};
 
 // The counting policy of a counted pointer.  src: PC_PDB_2019 (class name)
 struct BSTSmartPointerIntrusiveRefCount {

@@ -38,6 +38,7 @@
 #include "enums/PC_FACTION_FLAG.h"
 #include "types/TESActorBase.h"
 #include "layout/TESActorBaseData.h"
+#include "BSTArray.inl"
 
 class TESLevCharacter;
 
@@ -612,8 +613,8 @@ void TESActorBaseData::InitComponent(TESForm *owner) {
 }   // namespace ns_TESActorBaseData_InitComponent
 
 // @f4 0x1401487f0  shared/formcomponents/TESActorBaseData.cpp:236
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightWordAt16ByF(const layout::TESActorBaseData* fields) {
+// src: PDB 1.10.155 name TESActorBaseData::QCopiedTemplate; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESActorBaseData_QCopiedTemplate(const layout::TESActorBaseData* fields) {
     return static_cast<uint32_t>(fields->actorData.sTemplateUseFlags) >> 0xf;
 }
 
@@ -1447,9 +1448,9 @@ unsigned short TESActorBaseData::GetLevel() const
 }   // namespace ns_TESActorBaseData_GetLevel
 
 // @f4 0x140149870  shared/formcomponents/TESActorBaseData.cpp:1186
-// src: reasoned — updates a component word and marks its containing form
+// src: PDB 1.10.155 name TESActorBaseData::SetLevel; description (ours): — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord7(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetLevel(layout::TESActorBaseData* component, uint16_t value) {
   layout::TESActorBaseData* data = component;
   data->actorData.sLevel = value;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
@@ -1461,9 +1462,9 @@ void SetFormComponentWord7(layout::TESActorBaseData* component, uint16_t value) 
 }
 
 // @f4 0x140149890  shared/formcomponents/TESActorBaseData.cpp:1123
-// src: reasoned — updates a component word and marks its containing form
+// src: PDB 1.10.155 name TESActorBaseData::SetCalcLevelMin; description (ours): — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord8(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetCalcLevelMin(layout::TESActorBaseData* component, uint16_t value) {
   layout::TESActorBaseData* data = component;
   data->actorData.usCalcLevelMin = value;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
@@ -1475,9 +1476,9 @@ void SetFormComponentWord8(layout::TESActorBaseData* component, uint16_t value) 
 }
 
 // @f4 0x1401498b0  shared/formcomponents/TESActorBaseData.cpp:1132
-// src: reasoned — updates a component word and marks its containing form
+// src: PDB 1.10.155 name TESActorBaseData::SetCalcLevelMax; description (ours): — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord9(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetCalcLevelMax(layout::TESActorBaseData* component, uint16_t value) {
   layout::TESActorBaseData* data = component;
   data->actorData.usCalcLevelMax = value;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
@@ -1489,9 +1490,9 @@ void SetFormComponentWord9(layout::TESActorBaseData* component, uint16_t value) 
 }
 
 // @f4 0x1401498d0  shared/formcomponents/TESActorBaseData.cpp:1141
-// src: reasoned — updates a component word and marks its containing form
+// src: PDB 1.10.155 name TESActorBaseData::SetBaseDisposition; description (ours): — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord10(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetBaseDisposition(layout::TESActorBaseData* component, uint16_t value) {
   layout::TESActorBaseData* data = component;
   data->actorData.usBaseDisposition = value;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
@@ -1503,9 +1504,9 @@ void SetFormComponentWord10(layout::TESActorBaseData* component, uint16_t value)
 }
 
 // @f4 0x1401498f0  shared/formcomponents/TESActorBaseData.cpp:1197
-// src: reasoned — updates a component word and marks its containing form
+// src: PDB 1.10.155 name TESActorBaseData::SetXPValueOffset; description (ours): — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord6(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetXPValueOffset(layout::TESActorBaseData* component, uint16_t value) {
   layout::TESActorBaseData* data = component;
   data->actorData.sXPValueOffset = value;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
@@ -4149,24 +4150,11 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESLevCharacter_Hash(Context* context,
 
 // @f4 0x14014c030  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_InitialReserve(uint32_t count);
+struct CALCED_OBJECT {
+    uint64_t f[11];   // size 0x58
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 88);
-}
 }   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_InitialReserve::CALCED_OBJECT, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14014c0a0  gamebryo/corelibs/nimain/nitmapbase.inl:181
 namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_IsKeysEqual {
@@ -4479,8 +4467,8 @@ void __thiscall NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool::NiTMa
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll
 
 // @f4 0x14014c400  bscore/BSTArray.inl:1146
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_TESFaction_ptr_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x408);
     uint32_t oldCount = entries->size;
     uint32_t remaining = oldCount - first - count;
@@ -4493,23 +4481,7 @@ void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t first, ui
 }
 
 // @f4 0x14014c4a0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
-}   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14014c4f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2 {
@@ -4575,6 +4547,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2
 
 // @f4 0x14014c800  gamebryo/corelibs/nimain/nitmapbase.inl:189
+// src: PDB 1.10.155 name NiTMapBase::SetValue.
 // src: RTTI vtable NiTMapBase_VDFALL_VNiTMapItem_PEAVTESForm slot 3
 
 struct NiTMapItemStore
@@ -4584,7 +4557,7 @@ struct NiTMapItemStore
     uint8_t m_val;
 };
 
-void NiTMapBase_VDFALL_VNiTMapItem_PEAVTESForm_vf3(void* self, NiTMapItemStore* pkItem, void* key, bool val)
+void NiTMapBase_DFALL_NiTMapItem_TESForm_ptr_TESForm_ptr_SetValue(void* self, NiTMapItemStore* pkItem, void* key, bool val)
 {
     pkItem->m_key = key;
     pkItem->m_val = val;
@@ -4955,7 +4928,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b575f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActorBaseData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActorBaseData()
 {
@@ -4964,7 +4937,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActorBas
 
 // @f4 0x142b57600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActorBaseData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActorBaseData()
 {
@@ -4973,7 +4946,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActorBase
 
 // @f4 0x142b57610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESActorBaseData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESActorBaseData()
 {
@@ -4982,7 +4955,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESActorBaseData(
 
 // @f4 0x142b57620
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActorBaseData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActorBaseData()
 {
@@ -5213,7 +5186,7 @@ void DestroyGameSetting_iBaseDisposition()
 }   // namespace ns_atexit_TESActorBaseData_iBaseDisposition
 
 // @f4 0x142b57770
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FallBackLeveledActorBase'
 
 extern char FallBackLeveledActorBase;
 void BGSDefaultObject_dtor(void *object);

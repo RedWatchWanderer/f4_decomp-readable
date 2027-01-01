@@ -429,15 +429,6 @@ void BGSPrimitiveSphere::SetColor(const NiColorA& color)
 
 // @f4 0x1401bcb90  shared/misc/BGSPrimitive.cpp:568
 namespace ns_BGSPrimitiveSphere_IsInside {
-// A point in the primitive's local space.
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    float SquaredLength() const { return x * x + y * y + z * z; }
-};
 
 // Sphere-shaped primitive of a placed object.  src: RTTI
 class BGSPrimitiveSphere
@@ -454,7 +445,7 @@ public:
 // True when the local point lies strictly inside the sphere.
 bool BGSPrimitiveSphere::IsInside(const NiPoint3& aPoint) const
 {
-    return Radii_x * Radii_x > aPoint.SquaredLength();
+    return Radii_x * Radii_x > aPoint.SqrLength();
 }
 }   // namespace ns_BGSPrimitiveSphere_IsInside
 
@@ -687,7 +678,7 @@ void BSOcclusionShape_operator_delete(void* ptr)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -708,7 +699,7 @@ RefCell42a* NiPointer_BSPortalSharedNode_operator_assign(RefCell42a* self, RefCo
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

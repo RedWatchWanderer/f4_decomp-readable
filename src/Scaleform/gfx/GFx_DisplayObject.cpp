@@ -260,26 +260,15 @@ DisplayObjectBase* Scaleform_GFx_DisplayObjectBase_ctor(DisplayObjectBase* objec
 namespace ns_Scaleform_GFx_DisplayObjectBase_IndirectTransformDataType_ctor {
 struct IndirectTransformDataType
 {
-    float m00;
-    float m01;
-    float m02;
-    float m03;
-    float m10;
-    float m11;
-    float m12;
-    float m13;
-    float m20;
-    float m21;
-    float m22;
-    float m23;
+    float OrigTransformMatrix_M[3][4]; // +0x0
 };
 
 IndirectTransformDataType* Scaleform_GFx_DisplayObjectBase_IndirectTransformDataType_ctor(IndirectTransformDataType* matrix)
 {
     memset(matrix, 0, 0x30);
-    matrix->m00 = 1.0f;
-    matrix->m11 = 1.0f;
-    matrix->m22 = 1.0f;
+    matrix->OrigTransformMatrix_M[0][0] = 1.0f;
+    matrix->OrigTransformMatrix_M[1][1] = 1.0f;
+    matrix->OrigTransformMatrix_M[2][2] = 1.0f;
     return matrix;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_IndirectTransformDataType_ctor
@@ -293,17 +282,7 @@ struct PerspectiveDataType
     float ProjectionCenter_x;
     float ProjectionCenter_y;
     uint64_t unk18;
-    float f20;
-    uint32_t pad24;
-    uint32_t pad28;
-    uint32_t pad2c;
-    uint32_t pad30;
-    float f34;
-    uint32_t pad38;
-    uint32_t pad3c;
-    uint32_t pad40;
-    uint32_t pad44;
-    float f48;
+    float ViewMatrix3D_M[3][4]; // +0x20
 };
 
 double Scaleform_GFx_NumberUtil_NaN();
@@ -312,10 +291,10 @@ PerspectiveDataType* Scaleform_GFx_DisplayObjectBase_PerspectiveDataType_ctor(Pe
 {
     transform->FieldOfView = 0;
     transform->FocalLength = 0;
-    memset(&transform->f20, 0, 0x30);
-    transform->f20 = 1.0f;
-    transform->f34 = 1.0f;
-    transform->f48 = 1.0f;
+    memset(&transform->ViewMatrix3D_M[0][0], 0, 0x30);
+    transform->ViewMatrix3D_M[0][0] = 1.0f;
+    transform->ViewMatrix3D_M[1][1] = 1.0f;
+    transform->ViewMatrix3D_M[2][2] = 1.0f;
     float x = (float)Scaleform_GFx_NumberUtil_NaN();
     transform->ProjectionCenter_x = x;
     float y = (float)Scaleform_GFx_NumberUtil_NaN();
@@ -712,7 +691,7 @@ struct MemoryHeap {
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void unk60(void* arg) = 0;
+    virtual void Free(void* arg) = 0;
 };
 
 struct TreeNode {
@@ -747,13 +726,13 @@ void Scaleform_GFx_DisplayObjectBase_dtor(DisplayObjectBase* obj)
     obj->unk18 = &Scaleform_GFx_DisplayObjectBase_vftable_LogBase;
 
     if (first)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(first);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(first);
 
     if (obj->pPerspectiveData)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->pPerspectiveData);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(obj->pPerspectiveData);
 
     if (obj->pIndXFormData)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->pIndXFormData);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(obj->pIndXFormData);
 
     uint8_t index = obj->AvmObjOffset;
     if (index)
@@ -1577,13 +1556,13 @@ struct ASMovieRootBase
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual void FindTarget();
 };
 
 
 void MovieImpl::FindTarget()
 {
-    m18->vf8();
+    m18->FindTarget();
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_FindTarget
 
@@ -1609,7 +1588,7 @@ struct ASMovieRootBase
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8(void*, void*);
+    virtual void FindTarget(void*, void*);
 };
 
 struct CharacterHandle
@@ -1622,7 +1601,7 @@ struct CharacterHandle
 
 void CharacterHandle::ForceResolveCharacter(MovieImpl* proot)
 {
-    proot->pASMovieRoot->vf8(&m18, this);
+    proot->pASMovieRoot->FindTarget(&m18, this);
 }
 }   // namespace ns_Scaleform_GFx_CharacterHandle_ForceResolveCharacter
 

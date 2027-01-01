@@ -7,36 +7,9 @@
 #include "types/BGSEquipSlot.h"
 #include "types/EquipSlotData.h"
 #include "AIProcess.h"
+#include "NiPointer.h"
 
 class CombatController;
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pPrevious = m_pObject;
-            m_pObject = apObject;
-            if (pPrevious)
-                pPrevious->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -69,7 +42,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         arSmartPointer = static_cast<T*>(rEntry.pObject);
         unsigned int uiEntryBits = rEntry.uiBits;
         if (!(uiEntryBits & 0x4000000) || (uiEntryBits & 0x3e00000) != uiAge
-            || arSmartPointer.m_pObject->m_uiRefCount >> 11 != uiIndex)
+            || arSmartPointer->m_uiRefCount >> 11 != uiIndex)
             arSmartPointer = 0;
     } else {
         arSmartPointer = 0;

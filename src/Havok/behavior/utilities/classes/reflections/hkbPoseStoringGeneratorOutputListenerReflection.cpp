@@ -14,7 +14,7 @@
 
 // @f4 0x141deeac0  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:73
 namespace ns_finishLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbPoseStoringGeneratorOutputListener_StoredPose_vftable;
 
@@ -29,7 +29,7 @@ void finishLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose(void* p)
 
 // @f4 0x141deeae0  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:79
 namespace ns_cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct StoredPose;
 
@@ -255,7 +255,7 @@ void hkbPoseStoringGeneratorOutputListener_StoredPose_operator_delete(GameObject
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141deed90  Havok/behavior/behavior/generator/hkbGeneratorOutputListener.h:25
@@ -271,7 +271,7 @@ void hkbGeneratorOutputListener_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbGeneratorOutputListener_operator_delete
 
@@ -287,7 +287,7 @@ void hkbPoseStoringGeneratorOutputListener_operator_delete(GameObject* object, u
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141deeed0
@@ -391,15 +391,15 @@ public:
 
 void hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener
 

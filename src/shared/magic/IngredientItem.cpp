@@ -2328,6 +2328,7 @@ IngredientItem* ConcreteFormFactory<IngredientItem, static_cast<ENUM_FORM_ID>(33
 }   // namespace ns_ConcreteFormFactory_IngredientItem_33_Create
 
 // @f4 0x140076da0  bscore/BSTScatterTable.h:1666
+// src: PDB 1.10.155 name BSTScatterTableHeapAllocator::Deallocate.
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2336,7 +2337,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 // src: uses the global memory manager's deallocator with the aligned flag clear.
-void FreeAllocatorEntry(void*, void* apBlock)
+void BSTScatterTableHeapAllocator_BSTScatterTableEntry_unsigned_int64_Deallocate(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2688,11 +2689,11 @@ uint32_t BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash(void*, void** aKey
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash
 
 // @f4 0x1400771c0  shared/magic/IngredientItem.h:84
-struct FakeVtbl { void* pad[128]; void* (*vf)(void*); };
+struct FakeVtbl { void* pad[128]; void* (*GetData)(void*); };
 struct S { FakeVtbl* vtbl; };
 uint32_t IngredientItem_IsFood(S* self)
 {
-    void* p = self->vtbl->vf(self);
+    void* p = self->vtbl->GetData(self);
     return (*(uint8_t*)((char*)p + 4) >> 1) & 1;
 }
 
@@ -3161,7 +3162,7 @@ void DestroyGameSetting_iIngredientWortcraftUses()
 }   // namespace ns_atexit_IngredientItem_iIngredientWortcraftUses
 
 // @f4 0x142b53240
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KnownFailures'
 
 extern char KnownFailures_at_8;
 void BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy(void *object);

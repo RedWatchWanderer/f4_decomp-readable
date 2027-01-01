@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathBuilder in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include <stdarg.h>
@@ -32,6 +33,7 @@
 #include "enums/BSPathing_FIND_CLOSEST_EDGES_RESULT.h"
 #include "enums/BSPathing_UPDATE_DETAILED_PATH_RESULT.h"
 #include "layout/BSTArray_BSPathingNode_BSScrapArrayAllocator.h"
+#include "BSTArray.inl"
 
 // @f4 0x1425203f0  bspathfinding/BSPathBuilder.cpp:2085
 namespace ns_CheckLineOfSightFilterMisc_CanCrossEdge {
@@ -1943,7 +1945,7 @@ bool BSTScatterTableKernel_GetAt_BSNavmesh_NoOpPreviousValueFunctor(HashTable* t
 
 // @f4 0x142528300  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSNavmesh {
-// A shared object released by reference count.  src: reasoned name
+// A shared object released by reference count.  src: PDB 1.10.155 (name)
 struct BSNavmesh
 {
     virtual ~BSNavmesh();
@@ -2859,21 +2861,11 @@ void* BSPathBuilder_ApplyMeanderSettings_NodeLocationData_scalar_deleting_dtor(v
 
 // @f4 0x142528fe0  bscore/BSTArray.inl:616
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_BSPathBuilder {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_BSPathBuilder();
+struct BSFastNavmeshTriLocation {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_BSPathBuilder()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 32);
-}
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_BSPathBuilder
+template unsigned int BSTArray<ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_BSPathBuilder::BSFastNavmeshTriLocation, BSScrapArrayAllocator>::Add();
 
 // @f4 0x142529020  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_NodeData {
@@ -2905,31 +2897,11 @@ uint32_t BSPathBuilder_ApplyMeanderSettingsVoid_5_NodeDataArrayScrap::Add(const 
 
 // @f4 0x1425290a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Add {
-// BSPathBuilder::VirtualNodeSegment
-struct BSPathBuilder_VirtualNodeSegment {
-    uint32_t iFirstVirtualNode;
-    uint32_t iLastVirtualNode;
-    uint32_t value2;
+struct VirtualNodeSegment {
+    uint32_t f[3];   // size 0xc
 };
-class ScrapHeap;
-
-// BSTArray<BSPathBuilder::VirtualNodeSegment, BSScrapArrayAllocator>
-struct BSPathBuilder_VirtualNodeSegmentArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const BSPathBuilder_VirtualNodeSegment& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSPathBuilder_VirtualNodeSegmentArrayScrap::Add(const BSPathBuilder_VirtualNodeSegment& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPathBuilder_VirtualNodeSegment));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSPathBuilder_VirtualNodeSegment*>(data)[iindex]) BSPathBuilder_VirtualNodeSegment(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Add::VirtualNodeSegment, BSScrapArrayAllocator>::Add(const ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Add::VirtualNodeSegment&);
 
 // @f4 0x142529120  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_WaveSettings {
@@ -2960,24 +2932,7 @@ uint32_t BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettingsArrayScrap::Add(co
 }   // namespace ns_BSTArray_Add_WaveSettings
 
 // @f4 0x1425291a0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_bool_BSScrapArrayAllocator_Add_BSPathBuilder {
-class ScrapHeap;
-
-// BSTArray<bool, BSScrapArrayAllocator>
-struct BoolArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(bool&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t BoolArrayScrap::Add(bool&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(bool));
-    new (&static_cast<bool*>(data)[iindex]) bool(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_Add_BSPathBuilder
+template unsigned int BSTArray<bool, BSScrapArrayAllocator>::Add(bool&&);
 
 // @f4 0x142529200  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NodeData {
@@ -3000,22 +2955,11 @@ uint32_t BSPathBuilder_ApplyMeanderSettingsVoid_5_NodeDataArrayScrap::AddUniniti
 
 // @f4 0x142529240  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_VirtualNodeSegment {
-struct BSPathBuilder_VirtualNodeSegment;  // BSPathBuilder::VirtualNodeSegment
-class ScrapHeap;
-
-// BSTArray<BSPathBuilder::VirtualNodeSegment, BSScrapArrayAllocator>
-struct BSPathBuilder_VirtualNodeSegmentArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct VirtualNodeSegment {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathBuilder_VirtualNodeSegmentArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(BSPathBuilder::VirtualNodeSegment) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_VirtualNodeSegment
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_VirtualNodeSegment::VirtualNodeSegment, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x142529280  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_WaveSettings {
@@ -3274,29 +3218,11 @@ void BSTArray_Clear_NodeLocationData(Arr* arr, bool abFreeMemory) {
 
 // @f4 0x1425295d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct VirtualNodeSegment {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Clear::VirtualNodeSegment, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142529600  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_WaveSettings {
@@ -3554,8 +3480,8 @@ uint32_t BSVirtualPathingNode::BSVirtualPathingNode_HasActualLocation() const
 }   // namespace ns_BSVirtualPathingNode_HasActualLocation
 
 // @f4 0x142529ac0  bspathfinding/BSVirtualPathingNode.h:135
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskByteAt2BBy1(const BSVirtualPathingNode* fields) {
+// src: PDB 1.10.155 name BSVirtualPathingNode::HasNavMesh; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BSVirtualPathingNode_HasNavMesh(const BSVirtualPathingNode* fields) {
     return static_cast<uint32_t>(fields->Location.uiClientData) & 0x1;
 }
 
@@ -3585,78 +3511,25 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmesh(BSTScatterTableK
 
 // @f4 0x142529b00  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSPathBuilder {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_BSPathBuilder(uint32_t count);
+struct VirtualNodeSegment {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSPathBuilder(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 12);
-}
 }   // namespace ns_BSTArray_InitialReserve_BSPathBuilder
+template bool BSTArray<ns_BSTArray_InitialReserve_BSPathBuilder::VirtualNodeSegment, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142529b40  bscore/BSTArray.inl:1495
-namespace ns_BSTArray_int_BSScrapArrayAllocator_InitialSetup {
-
-struct ScrapArray
-{
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InitialReserve(BSTArrayBase *base, BSTArrayBase::IAllocatorFunctor *allocator, uint32_t capacity, uint32_t itemSize);
-
-void BSTArray_int_BSScrapArrayAllocator_InitialSetup(ScrapArray *array, uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    array->base.size = 0;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array->allocator);
-    if (BSTArrayBase_InitialReserve(&array->base, &allocator, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 4) && aiInitialSize)
-        array->base.size = aiInitialSize;
-}
-}   // namespace ns_BSTArray_int_BSScrapArrayAllocator_InitialSetup
+template bool BSTArray<int, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x142529ba0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_InitialSetup_BSPathBuilder {
-extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveScrapArrayForCByteEntries(uint8_t* fields, uint32_t aiReserveSize, uint32_t aiInitialSize) {
-    uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
-    entries->size = 0;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0xc) && aiInitialSize) {
-        entries->size = aiInitialSize;
-    }
-}
+struct VirtualNodeSegment {
+    uint32_t f[3];   // size 0xc
+};
 }   // namespace ns_BSTArray_InitialSetup_BSPathBuilder
+template bool BSTArray<ns_BSTArray_InitialSetup_BSPathBuilder::VirtualNodeSegment, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x142529c00  bscore/BSTArray.inl:1495
-namespace ns_BSTArray_bool_BSScrapArrayAllocator_InitialSetup {
-extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveScrapArrayFor1ByteEntries(uint8_t* fields, uint32_t aiReserveSize, uint32_t aiInitialSize) {
-    uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
-    entries->size = 0;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x1) && aiInitialSize) {
-        entries->size = aiInitialSize;
-    }
-}
-}   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_InitialSetup
+template bool BSTArray<bool, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x142529c60  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Insert_BSPathBuilder {
@@ -4165,7 +4038,7 @@ void InitINISetting_uiSmallNavmeshInfoPathSC_Pathfinding()
 
 // @f4 0x142c02cf0
 namespace ns_atexit_autoRegisterPathBuilderBSPathingRequest {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderBSPathingRequest'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderBSPathingRequest;

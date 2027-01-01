@@ -1,4 +1,5 @@
 // Functions of shared/misc/BGSDecalNode in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
@@ -23,6 +24,7 @@
 #include "types/BSTriShape.h"
 #include "types/SkinnedDecalCSData.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x14018a5d0  shared/misc/BGSDecalNode.cpp:239
 namespace ns_BGSDecalNode_CreateClone {
@@ -899,22 +901,7 @@ void* BGSDecalNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x14018b300  bscore/BSTArray.inl:602
-namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Add_BGSDecalNode {
-// BSTArray<uint, BSTArrayHeapAllocator>
-struct UintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(uint32_t&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t UintArray::Add(uint32_t&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint32_t));
-    new (&static_cast<uint32_t*>(data)[iindex]) uint32_t(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Add_BGSDecalNode
+template unsigned int BSTArray<unsigned int, BSTArrayHeapAllocator>::Add(unsigned int&&);
 
 // @f4 0x14018b370  shared/misc/BGSDecalNode.h:47
 namespace ns_BGSDecalNode_GetRTTI {
@@ -997,18 +984,7 @@ unsigned int NiAVObject_IsVisualObjectI(C* self)
 }
 
 // @f4 0x14018b3c0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<uint, BSTArrayHeapAllocator>
-struct UintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void UintArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(uint) */);
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<unsigned int, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14018b460  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_RemoveFast_BGSDecalNode {

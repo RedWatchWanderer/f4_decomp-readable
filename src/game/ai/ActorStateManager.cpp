@@ -1057,12 +1057,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7536d0e8
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 struct EquippedWeapon
 {
     TESForm* Item_pObject;
@@ -1779,7 +1773,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 
 // @f4 0x142bdf2c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateManager()
 {
@@ -1787,7 +1781,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateM
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateManager
 
 // @f4 0x142bdf2d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorStateManager()
 {
@@ -1795,7 +1789,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorStateMa
 
 // @f4 0x142bdf2e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorStateManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorStateManager()
 {
@@ -1804,7 +1798,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorStateManager
 
 // @f4 0x142bdf2f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorStateManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorStateManager()
 {
@@ -1813,7 +1807,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorStateManager
 
 // @f4 0x142bdf300
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorStateManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorStateManager()
 {
@@ -1822,7 +1816,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorStateMan
 
 // @f4 0x142bdf310
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorStateManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorStateManager()
 {
@@ -1831,7 +1825,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorState
 
 // @f4 0x142bdf320
 namespace ns_atexit_fsAttackRelease {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'fsAttackRelease'
 
 extern char fsAttackRelease;
 void BSFixedString_dtor(void *object);
@@ -1841,7 +1835,7 @@ void atexit_fsAttackRelease() { BSFixedString_dtor(&fsAttackRelease); }
 
 // @f4 0x142bdf330
 namespace ns_atexit_fsAttackStartAuto {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'fsAttackStartAuto'
 
 extern char fsAttackStartAuto;
 void BSFixedString_dtor(void *object);
@@ -1851,7 +1845,7 @@ void atexit_fsAttackStartAuto() { BSFixedString_dtor(&fsAttackStartAuto); }
 
 // @f4 0x142bdf340
 namespace ns_atexit_fsAttackStartAutoOver {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'fsAttackStartAutoOver'
 
 extern char fsAttackStartAutoOver;
 void BSFixedString_dtor(void *object);
@@ -1861,7 +1855,7 @@ void atexit_fsAttackStartAutoOver() { BSFixedString_dtor(&fsAttackStartAutoOver)
 
 // @f4 0x142bdf350
 namespace ns_atexit_fsBowAttackStart {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'fsBowAttackStart'
 
 extern char fsBowAttackStart;
 void BSFixedString_dtor(void *object);
@@ -1871,7 +1865,7 @@ void atexit_fsBowAttackStart() { BSFixedString_dtor(&fsBowAttackStart); }
 
 // @f4 0x142bdf360
 namespace ns_atexit_fsReloadStart {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'fsReloadStart'
 
 extern char fsReloadStart;
 void BSFixedString_dtor(void *object);
@@ -1881,7 +1875,7 @@ void atexit_fsReloadStart() { BSFixedString_dtor(&fsReloadStart); }
 
 // @f4 0x142bdf370
 namespace ns_atexit_fsblockStart {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'fsblockStart'
 
 extern char fsblockStart;
 void BSFixedString_dtor(void *object);
@@ -1891,7 +1885,7 @@ void atexit_fsblockStart() { BSFixedString_dtor(&fsblockStart); }
 
 // @f4 0x142bdf380
 namespace ns_atexit_fsblockStop {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'fsblockStop'
 
 extern char fsblockStop;
 void BSFixedString_dtor(void *object);
@@ -1901,7 +1895,7 @@ void atexit_fsblockStop() { BSFixedString_dtor(&fsblockStop); }
 
 // @f4 0x142bdf390
 namespace ns_atexit_fspa_KillingBlow {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'fspa_KillingBlow'
 
 extern char fspa_KillingBlow;
 void BSFixedString_dtor(void *object);

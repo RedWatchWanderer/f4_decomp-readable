@@ -24,7 +24,7 @@ public:
     virtual void setPosition(const hkVector4f& position);
     virtual void getPosition(hkVector4f& position);
     virtual void setVelocity(const hkVector4f& velocity);
-    virtual void getVelocity(hkVector4f& velocity);
+    virtual void getLinearVelocity(hkVector4f& velocity);
 };
 
 class hkbGeneratorOutput {
@@ -137,7 +137,7 @@ void hkbCharacterControllerDriver::drive(float timestep, hkbContext& context, co
             hkVector4f velocity;
             hkVector4f modifiedVelocity;
             hkVector4f desiredVelocity;
-            m_controller->getVelocity(velocity);
+            m_controller->getLinearVelocity(velocity);
             const hkQsTransformf& currentTransform = inOut.getWorldFromModel();
             const hkVector4f& previousPosition = context.m_character->m_generatorOutput->getWorldFromModel().getTranslation();
             hkbCharacterControllerDriverUtils::calculateDesiredVelocity(

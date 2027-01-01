@@ -597,7 +597,7 @@ void init_sMovableStaticFactory()
 
 // @f4 0x142b62d50
 namespace ns_atexit_ExplodableCar_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ExplodableCar_DO'
 
 extern char ExplodableCar_DO;
 void BGSDefaultObject_dtor(void *object);

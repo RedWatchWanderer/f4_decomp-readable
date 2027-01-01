@@ -19,6 +19,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiRTTI.h"
 #include "types/NiSwitchNode.h"
+#include "NiPointer.h"
 
 // @f4 0x140d56250  game/misc/ScenegraphUtils.cpp:109
 namespace ns_ScenegraphUtils_IsRigidBodyActive {
@@ -378,17 +379,10 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
-
-
 class NiNode : public NiAVObject
 {
 public:
-    NiAVObject* GetAt(unsigned int i) const { return m_kChildren.m_pBase[i].m_pObject; }
+    NiAVObject* GetAt(unsigned int i) const { return m_kChildren.m_pBase[i]; }
     unsigned int GetArrayCount() const { return m_kChildren.m_usSize; }
 
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;

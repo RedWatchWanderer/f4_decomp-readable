@@ -1823,20 +1823,6 @@ public:
 };
 
 
-template<class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* object) : m_pObject(object) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
-
 class BGSParticleObjectCloneTask;
 class BSTempEffectParticle : public BSTempEffect {
 public:
@@ -1861,7 +1847,7 @@ struct RemoveDecalsInCell
     TESObjectCELL* const& rpCell;
     BSContainer::ForEachResult operator()(const NiPointer<BSTempEffect>& arEffect, bool& abRemove) const
     {
-        BSTempEffect* pEffect = arEffect.m_pObject;
+        BSTempEffect* pEffect = arEffect;
         if (pEffect && pEffect->GetRTTI() == reinterpret_cast<const NiRTTI*>(BSTempEffectScreenSpaceDecal_ms_RTTI) && pEffect->pCell == rpCell)
             abRemove = true;
         return BSContainer::Continue;
@@ -1958,31 +1944,6 @@ class BGSDecalEmitter;
 class BGSParticleObjectCloneTask;
 
 
-// Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pPrevious = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pPrevious)
-                pPrevious->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 
 
@@ -2057,7 +2018,7 @@ struct DecalEmitterCellTest {
     BSContainer::ForEachResult operator()(BGSDecalEmitter* apEmitter, bool& abRemove) const
     {
         if (apEmitter != 0) {
-            BSTempEffectParticle* pParticle = apEmitter->spParticleData.m_pObject;
+            BSTempEffectParticle* pParticle = apEmitter->spParticleData;
             if (pParticle != 0 && pParticle->pCell == pCell) {
                 pParticle->pDecalEmitter = 0;
                 apEmitter->~BGSDecalEmitter();
@@ -2396,20 +2357,6 @@ public:
 };
 
 
-template<class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* object) : m_pObject(object) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
-
 class BGSParticleObjectCloneTask;
 class BSTempEffectParticle : public BSTempEffect {
 public:
@@ -2434,7 +2381,7 @@ struct RemoveDecalsInCell
     TESObjectCELL* const& rpCell;
     BSContainer::ForEachResult operator()(const NiPointer<BSTempEffect>& arEffect, bool& abRemove) const
     {
-        BSTempEffect* pEffect = arEffect.m_pObject;
+        BSTempEffect* pEffect = arEffect;
         if (pEffect && pEffect->GetRTTI() == reinterpret_cast<const NiRTTI*>(BSTempEffectScreenSpaceDecal_ms_RTTI) && pEffect->pCell == rpCell)
             abRemove = true;
         return BSContainer::Continue;
@@ -2593,21 +2540,6 @@ public:
 };
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
 extern bool BSLoadGameAVObject(BGSLoadGameBuffer *, NiAVObject *&, bool, bool);
-template<class T> class NiPointer {
-public:
-    T *m_pObject;
-    NiPointer(T *p = 0) : m_pObject(p) { if (p) p->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    void operator=(T *p) {
-        T *old = m_pObject;
-        if (old != p) {
-            if (p) p->IncRefCount();
-            m_pObject = p;
-            if (old) old->DecRefCount();
-        }
-    }
-    T *operator->() const { return m_pObject; }
-};
 
 struct BSSafeSleep {
     unsigned uiCount;
@@ -2794,14 +2726,14 @@ void BSTempEffectScreenSpaceDecal::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer)
         apLoadGameBuffer->Read(parallaxOcclusionMaxSteps);
         if (isValidDecalAtLoad) {
             spDecal = new BSDeferredDecal::BSDFDecal(origin,projection,decalWidth,decalHeight,decalDepth,
-                htextureHandles,subTex,stencilRef,spdynamicObject.m_pObject,parallaxOcclusionScale,
+                htextureHandles,subTex,stencilRef,spdynamicObject,parallaxOcclusionScale,
                 parralaxOcclusionShadows,parallaxOcclusionMaxSteps);
             spDecal->fAlpha = alpha;
             spDecal->bMultiplicative = multiplicative;
             spDecal->bUseGBufferNormals = useGBufferNormals;
             spDecal->bIsFirstInstance = isFirstInstance;
             spDecal->bIntersectFrustrum = intersectFrustrum;
-            BSShaderManager_St->AddDecal(spDecal.m_pObject);
+            BSShaderManager_St->AddDecal(spDecal);
         }
     }
 }

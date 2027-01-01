@@ -40,22 +40,6 @@ protected:
 };
 
 
-// src: PC_PDB_2019 (Gamebryo NiPoint3)
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt)
-    {
-        x = kPt.x;
-        y = kPt.y;
-        z = kPt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
@@ -248,26 +232,6 @@ namespace ns_NiSphereBV_UpdateWorldData {
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (members, constructors, assignment)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (base, constructors, the conversion to __m128, operator*, operator+); a point held in one SSE
 // register, 16-byte aligned, as its size and the game's aligned copies show
@@ -358,14 +322,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 
-// src: modding community (NiPoint3)
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
@@ -447,27 +403,6 @@ bool NiSphereBV_operator_ne(VirtualObject *object) { return !object->Check(); }
 
 // @f4 0x141bf0cc0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:77
 namespace ns_NiSphereBV_SphereSphereTestIntersect {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator-(const NiPoint3& point) const
-    {
-        return NiPoint3(x - point.x, y - point.y, z - point.z);
-    }
-
-    float Dot(const NiPoint3& point) const
-    {
-        return x * point.x + y * point.y + z * point.z;
-    }
-
-    float SqrLength() const { return Dot(*this); }
-};
 
 class NiSphereBV : public NiBoundingVolume
 {

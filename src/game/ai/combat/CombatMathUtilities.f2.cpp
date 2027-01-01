@@ -67,18 +67,6 @@ namespace ns_CombatMathUtilities_CheckIntersection_Plane {
 class CombatMathUtilities
 {
 public:
-    class NiPoint3
-    {
-    public:
-        float x;
-        float y;
-        float z;
-
-        float Dot(const NiPoint3& arOther) const
-        {
-            return x * arOther.x + y * arOther.y + z * arOther.z;
-        }
-    };
 
     class LineSegment
     {
@@ -230,19 +218,6 @@ float CombatMathUtilities_CalculateDistance_Capsule(CapsuleShape* arCapsule1, Ca
 
 // @f4 0x1408c5a80  game/ai/combat/CombatMathUtilities.cpp:426
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule {
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3& operator=(const NiPoint3& arRhs) {
-        x = arRhs.x;
-        y = arRhs.y;
-        z = arRhs.z;
-        return *this;
-    }
-};
 
 namespace CombatMathUtilities {
     template<class T>
@@ -321,22 +296,22 @@ float CombatMathUtilities_CalculateDistance_Cone_Sphere(const void* arCone, Sphe
 }
 
 // @f4 0x1408c5bb0  game/ai/combat/CombatMathUtilities.cpp:459
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
 float CombatMathUtilities_CalculateDistance_AABB_Point(const void* arAABB, PointShape* arPoint)
 {
-    float fdistanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arAABB, arPoint->point);
+    float fdistanceSquared = CombatMathUtilities_CalculateDistanceSquared(arAABB, arPoint->point);
     return !(fdistanceSquared > 0.0f) ? 0.0f : sqrtf(fdistanceSquared);
 }
 
 // @f4 0x1408c5be0  game/ai/combat/CombatMathUtilities.cpp:469
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
 float CombatMathUtilities_CalculateDistance_AABB_Sphere(const void* arAABB, SphereShape* arSphere)
 {
-    float fdistanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arAABB, arSphere->center);
+    float fdistanceSquared = CombatMathUtilities_CalculateDistanceSquared(arAABB, arSphere->center);
     float radius = arSphere->radius;
     if (!(fdistanceSquared > radius * radius)) {
         return 0.0f;
@@ -380,27 +355,6 @@ float CombatMathUtilities_CalculateDistance_Box_Sphere(const void* arBox, Sphere
 
 // @f4 0x1408c5f50  game/ai/combat/CombatMathUtilities.cpp:571
 namespace ns_CombatMathUtilities_CalculateDistanceSquared_LineSegment {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-
-    NiPoint3 operator*(float scale) const {
-        return NiPoint3(x * scale, y * scale, z * scale);
-    }
-
-    float Dot(const NiPoint3& other) const {
-        return x * other.x + y * other.y + z * other.z;
-    }
-};
 
 struct LineSegment {
     NiPoint3 Start, Vector;
@@ -1116,31 +1070,6 @@ void CombatMathUtilities::CreateCapsule(Actor* apActor, CombatMathUtilities::Cap
 
 // @f4 0x1408c8c20  game/ai/combat/CombatMathUtilities.cpp:1382
 namespace ns_CombatMathUtilities_CreateCapsule_NiPoint3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 class Actor;
 struct ActorMethods {
   void *methods[199];
@@ -1176,7 +1105,7 @@ struct Segment {
   Segment(const NiPoint3 &from, const NiPoint3 &to) {
     start = from;
     direction = to - from;
-    lengthSquared = direction.LengthSquared();
+    lengthSquared = direction.SqrLength();
   }
 };
 class Capsule {
@@ -1283,37 +1212,6 @@ NiPoint3 CombatMathUtilities::CalculateSupport(const Sphere& arSphere, const NiP
 
 // @f4 0x1408cb980  game/ai/combat/CombatMathUtilities.cpp:1533
 namespace ns_CombatMathUtilities_CalculateSupport_Cone {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    return NiPoint3(x * scale, y * scale, z * scale);
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z, x * rhs.y - y * rhs.x);
-  }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 
 struct LineSegment {
   NiPoint3 Start;
@@ -1329,33 +1227,16 @@ struct Cone {
 };
 
 NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const Cone &arCone, const NiPoint3 &arDirection) {
-  NiPoint3 radial = arCone.segment.Vector.cross(arDirection).cross(arCone.segment.Vector);
-  radial.normalize();
+  NiPoint3 radial = arCone.segment.Vector.Cross(arDirection).Cross(arCone.segment.Vector);
+  radial.Unitize();
   const NiPoint3 point1 = arCone.segment.Start + radial * arCone.fRadius1;
   const NiPoint3 point2 = radial * arCone.fRadius2 + arCone.segment.end();
-  return arDirection.dot(point2 - point1) < 0.0f ? point1 : point2;
+  return arDirection.Dot(point2 - point1) < 0.0f ? point1 : point2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone
 
 // @f4 0x1408cbc50  game/ai/combat/CombatMathUtilities.cpp:1554
 namespace ns_CombatMathUtilities_CalculateSupport_Box {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3 operator*(float scale) const {
-    return NiPoint3(x * scale, y * scale, z * scale);
-  }
-  NiPoint3 &operator+=(const NiPoint3 &rhs) {
-    x += rhs.x;
-    y += rhs.y;
-    z += rhs.z;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-};
 struct NiMatrix3 {
   float x, y, z;
   float w;
@@ -1372,7 +1253,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &arBox, const NiPoin
   NiPoint3 result = arBox.Center;
   for (unsigned i = 0; i < 3; ++i) {
     const NiPoint3 axis = arBox.Orientation[i];
-    const float projection = arDirection.dot(axis);
+    const float projection = arDirection.Dot(axis);
     const float sign =
         projection > 0.0f ? 1.0f : (projection < 0.0f ? -1.0f : 0.0f);
     result += axis * arBox.HalfExtents[i] * sign;

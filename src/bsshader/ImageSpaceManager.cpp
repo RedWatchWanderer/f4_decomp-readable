@@ -1,4 +1,6 @@
 // Functions of bsshader/ImageSpaceManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -37,6 +39,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/ImageSpaceManager.h"
 #include "layout/NiPointer_BSTriShape.h"
+#include "BSTArray.inl"
+#include "BSFixedString.h"
 
 // @f4 0x1427d9950  bsshader/ImageSpaceManager.cpp:152
 namespace ns_ImageSpaceManager_ctor {
@@ -839,11 +843,6 @@ namespace ns_ImageSpaceManager_SetOverrideLUTData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct NiTexture
 {
@@ -2227,9 +2226,6 @@ void ImageSpaceManager::UpdateLUTData(ImageSpaceLUTData& arDest, const ImageSpac
 
 // @f4 0x1427e16d0  bsshader/ImageSpaceManager.cpp:714
 namespace ns_ImageSpaceManager_lambda_f7114b51_operator_call {
-struct BSFixedString {
-    const char* pData;
-};
 
 struct NiTexture {
     virtual void LocalUnk00() = 0;
@@ -18088,23 +18084,7 @@ void* ImageSpaceLUTData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_ImageSpaceLUTData_scalar_deleting_dtor
 
 // @f4 0x1428019f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_ImageSpaceManager {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(char* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t CharPtrArray::Add(char* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(char*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<char**>(data)[iindex]) char*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_ImageSpaceManager
+template unsigned int BSTArray<char const*, BSTArrayHeapAllocator>::Add(const char* const&);
 
 // @f4 0x142801a70  bsgraphics/win32/BSGraphicsRenderer.inl:1731
 namespace ns_BSGraphics_Renderer_ApplyConstantGroupPS {
@@ -19800,11 +19780,12 @@ Descriptor* BSImagespaceShaderGreyScale_GetImagespaceFXMacros(Describer* describ
 }   // namespace ns_BSImagespaceShaderGreyScale_GetImagespaceFXMacros
 
 // @f4 0x142802d20  bsshader/shaders/bsimagespaceshaderblurcs.h:111
+// src: PDB 1.10.155 name BSImagespaceShaderHDRBlurX15_1024CS::GetImagespaceFXMacros.
 extern const char str_15[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** apMacros) {
+const char** BSImagespaceShaderHDRBlurX15_1024CS_GetImagespaceFXMacros(const void*, const char** apMacros) {
     apMacros[0] = "TEXTAP";
     apMacros[1] = "15";
     apMacros[2] = "GRIDSIZE_X";

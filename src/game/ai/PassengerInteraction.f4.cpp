@@ -1,4 +1,5 @@
 // Functions of game/ai/PassengerInteraction in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
@@ -285,17 +286,6 @@ void PassengerInteraction::InitHavok()
 
 // @f4 0x1409c5b30  game/ai/PassengerInteraction.cpp:281
 namespace ns_PassengerInteraction_BeginInteractionImpl {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    volatile long uiRefCount;
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T> class NiPointer {
 public:
@@ -358,7 +348,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >> 11) != iIndex) {
+            || (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex) {
             aHandle.uiHandle = 0;
             spSmartPointerOut = 0;
         }
@@ -477,17 +467,6 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction::BeginInteractionImpl(TESActionDa
 
 // @f4 0x1409c5d10  game/ai/PassengerInteraction.cpp:331
 namespace ns_PassengerInteraction_EndInteractionImpl {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    volatile long uiRefCount;
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T> class NiPointer {
 public:
@@ -560,7 +539,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >> 11) != iIndex) {
+            || (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex) {
             aHandle.uiHandle = 0;
             spSmartPointerOut = 0;
         }
@@ -1349,14 +1328,6 @@ void PassengerInteraction::EndMountState()
 namespace ns_PassengerInteraction_lambda_1f95e83f_operator_call {
 
 
-
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace BSConnectPoint {
 NiNode* FindOrCreateNode(NiNode* apParent, const BSFixedString& arName, const char* apPrefix, NiNode* apSource,

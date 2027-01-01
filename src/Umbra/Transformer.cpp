@@ -381,12 +381,12 @@ bool ImpShadowCuller::Umbra_Transformer_frustumTestBounds(__m128 lowArg, __m128 
 }   // namespace ns_Umbra_Transformer_frustumTestBounds
 
 // @f4 0x1428acef0
-void Umbra_Transformer_frustumTestBoundsFully_ActivePlaneSet(void* object, int index, __m128 a, __m128 b);
+void Umbra_Transformer_frustumTestBoundsFully(void* object, int index, __m128 a, __m128 b);
 
 // Forwards two vectors by value with index 0.
 void Umbra_Transformer_frustumTestBoundsFully(void* object, const __m128& a, const __m128& b)
 {
-    Umbra_Transformer_frustumTestBoundsFully_ActivePlaneSet(object, 0, a, b);
+    Umbra_Transformer_frustumTestBoundsFully(object, 0, a, b);
 }
 
 // @f4 0x1428aede0
@@ -596,6 +596,7 @@ void Transformer::transformBox(Vector4i &rect, __m128 boxMin, __m128 boxMax,
 }   // namespace ns_Umbra_Transformer_transformBox_m128i
 
 // @f4 0x1428fc280
+// src: PDB 1.10.155 name Umbra::Transformer::frustumTestBoundsFully.
 struct PlaneList {
   int count, indices[22];
 };
@@ -624,7 +625,7 @@ struct ClipPlanes {
 };
 
 // src: reasoned from the frustum plane tests on the box support vertices
-bool BoxIntersectsClipPlanes(const ClipPlanes &clip, const PlaneList *active,
+bool Umbra_Transformer_frustumTestBoundsFully(const ClipPlanes &clip, const PlaneList *active,
                              const __m128 &low, const __m128 &high) {
   __m128 minimum = _mm_set1_ps(1.0f);
   int count = clip.count;

@@ -1188,10 +1188,11 @@ void* MovementPathManagerAgentStaticAvoider_scalar_deleting_dtor(void* apArg1, i
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_scalar_deleting_dtor
 
 // @f4 0x14252f420  bscore/BSTArray.inl:731
+// src: PDB 1.10.155 name BSTArray::AddUninitialized.
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendInlineEntryOfSize24(uint8_t* fields) {
+uint32_t BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable, fields};
     return reinterpret_cast<BSTArrayBase*>(fields + 0x30)->AddUninitialized(
@@ -1662,7 +1663,7 @@ void InitINISetting_fTotalTimePadding_Pathfinding()
 
 // @f4 0x142c02e40
 namespace ns_atexit_IMovementQueryStaticAvoider_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryStaticAvoider::TypeString'
 
 extern char IMovementQueryStaticAvoider_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1671,7 +1672,7 @@ void atexit_IMovementQueryStaticAvoider_TypeString() { BSFixedString_dtor(&IMove
 }   // namespace ns_atexit_IMovementQueryStaticAvoider_TypeString
 
 // @f4 0x142c02e50
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetStaticAvoider::TypeString'
 
 extern char IMovementSetStaticAvoider_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1679,7 +1680,7 @@ void BSFixedString_dtor(void *object);
 void atexit_IMovementSetStaticAvoider_TypeString() { BSFixedString_dtor(&IMovementSetStaticAvoider_TypeString); }
 
 // @f4 0x142c02e60
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementPathManagerAgentStaticAvoider'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementPathManagerAgentStaticAvoider;
@@ -1827,7 +1828,7 @@ void DestroyINISetting_fTotalTimeThreshold_Pathfinding()
 
 // @f4 0x142c03030
 namespace ns_atexit_MovementPathManagerAgentStaticAvoider_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPathManagerAgentStaticAvoider::QClassAgentType::typeString'
 
 extern char typeString_MovementPathManagerAgentStaticAvoider;
 void BSFixedString_dtor(void *object);

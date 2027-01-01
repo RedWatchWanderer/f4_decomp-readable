@@ -79,9 +79,9 @@ int ReverseThreeWayIndex(int aePlatform)
 }   // namespace ns_BSPlatform_GetBDKPlatform
 
 // @f4 0x14259be40  bsplatform/BSBDKHelpers.cpp:79
-// src: reasoned name. The only caller passes the result as the reason of a "bnet::Ugc::Flag" request from BSModsManager;
+// src: PDB 1.10.155 name BSPlatform::GetBDKAbuseType; description (ours): The only caller passes the result as the reason of a "bnet::Ugc::Flag" request from BSModsManager;
 // reasons 1..7 carry over unchanged and anything else becomes 0.
-int ToBNetUgcFlagReason(int reason)
+int BSPlatform_GetBDKAbuseType(int reason)
 {
     switch (reason) {
     case 0: return bnet::UgcType::GeneralAbuse;
@@ -166,9 +166,10 @@ extern "C" const char* BSPlatform_GetBDKLanguageFromBGSLanguage(const char* apBg
 }
 
 // @f4 0x14259bff0  bsplatform/BSBDKHelpers.cpp:173
-// Maps 1 to 2 and 2 to 1; anything else gives 0.  src: reasoned name
+// src: PDB 1.10.155 name BSPlatform::GetBNetPlatform.
+// Maps 1 to 2 and 2 to 1; anything else gives 0.
 // What the values stand for is not known yet.
-int SwapOneAndTwo(int aPlatform)
+int BSPlatform_GetBNetPlatform(int aPlatform)
 {
     switch (aPlatform) {
     case 1:
@@ -554,9 +555,10 @@ uint32_t BSPlatform_GetBNetResult(uint64_t aeErrorCode) {
 }   // namespace ns_BSPlatform_GetBNetResult
 
 // @f4 0x14259f520  bsplatform/BSBDKHelpers.cpp:191
-// Returns 0 for 0, 1 for 1, and 2 for anything else.  src: reasoned name
+// src: PDB 1.10.155 name BSPlatform::GetBNetExtServerStatus.
+// Returns 0 for 0, 1 for 1, and 2 for anything else.
 // What the values stand for is not known yet.
-int ClampToThreeStates(int aeStatus)
+int BSPlatform_GetBNetExtServerStatus(int aeStatus)
 {
     switch (aeStatus) {
     case bnet::Status::ExtServerStatusResult_StatusEntry_Value::Up:
@@ -587,9 +589,10 @@ void* BSPlatform_GetVirtualCurrencyId()
 }   // namespace ns_BSPlatform_GetVirtualCurrencyId
 
 // @f4 0x14259f560  bsplatform/BSBDKHelpers.cpp:226
+// src: PDB 1.10.155 name BSPlatform::GetCurrentPlatform.
 extern uint32_t bnet_GetCurrentPlatform(const void *source);
 // src: reasoned mapping from an external status to the compact local state.
-uint32_t MapExternalStatus(const void *source) {
+uint32_t BSPlatform_GetCurrentPlatform(const void *source) {
   switch (bnet_GetCurrentPlatform(source)) {
     case 1: return BSPlatform::BNET_XB1;
     case 2: return BSPlatform::BNET_PS4;
@@ -4369,8 +4372,8 @@ extern "C" void* BSTScatterTableDefaultKVStorage_ctor_bnet(BSTScatterTableDefaul
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_bnet
 
 // @f4 0x1425a61a0  bscore/BSTScatterTable.h:1611
-// src: REASONED initializes two fields from separate caller-provided inputs.
-uint8_t* CopyInputsToDwordAt0AndQwordAt8(uint8_t* fields, const uint32_t* aKey, const uint64_t* aValue) {
+// src: PDB 1.10.155 name BSTScatterTableDefaultKVStorage::BSTScatterTableDefaultKVStorage; description (ours): initializes two fields from separate caller-provided inputs.
+uint8_t* BSTScatterTableDefaultKVStorage_BNetResult_char_ptr_ctor(uint8_t* fields, const uint32_t* aKey, const uint64_t* aValue) {
     *reinterpret_cast<uint32_t*>(fields + 0) = aKey[0];
     *reinterpret_cast<uint64_t*>(fields + 8) = aValue[0];
     return fields;
@@ -4411,8 +4414,8 @@ BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* BSTScatterTableEntry_
 }   // namespace ns_BSTScatterTableEntry_ctor_bnet
 
 // @f4 0x1425a61d0  bscore/BSTScatterTable.h:70
-// src: REASONED initializes one value field and the fields supplied through both input pointers.
-uint8_t* InitializeThreeInputsAt0And10And8(uint8_t* fields, uintptr_t apNext, const uint32_t* aKey, const uintptr_t* aValue) {
+// src: PDB 1.10.155 name BSTScatterTableEntry::BSTScatterTableEntry; description (ours): initializes one value field and the fields supplied through both input pointers.
+uint8_t* BSTScatterTableEntry_BNetResult_char_ptr_ctor(uint8_t* fields, uintptr_t apNext, const uint32_t* aKey, const uintptr_t* aValue) {
     *reinterpret_cast<uint32_t*>(fields + 0) = aKey[0];
     const uintptr_t extra = aValue[0];
     *reinterpret_cast<uint64_t*>(fields + 16) = apNext;
@@ -6726,7 +6729,7 @@ void std_forward_bnet_StringCountryPair_caller_2()
 
 // @f4 0x142c043c0
 namespace ns_atexit_BSPlatform_GetBNetResult_mapBNetResultMapping {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPlatform::GetBNetResult::mapBNetResultMapping'
 
 extern char mapBNetResultMapping_at_8_BSBDKHelpers;
 void BSTScatterTableBase_dtor_bnet(void *object);
@@ -6736,7 +6739,7 @@ void atexit_BSPlatform_GetBNetResult_mapBNetResultMapping() { BSTScatterTableBas
 
 // @f4 0x142c043d0
 namespace ns_atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPlatform::GetBNetResultString::mapBNetResultMapping'
 
 extern char mapBNetResultMapping_at_8_BSBDKHelpers_2;
 void BSTScatterTableBase_dtor_BSPlatform_324(void *object);
@@ -6745,7 +6748,7 @@ void atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping() { BSTScatterTa
 }   // namespace ns_atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping
 
 // @f4 0x142c043e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPlatform::GetBNetResultUserMessage::mapBNetResultMapping'
 
 extern char mapBNetResultMapping_at_8_BSBDKHelpers_3;
 void BSTScatterTableBase_dtor_BSPlatform_324(void *object);

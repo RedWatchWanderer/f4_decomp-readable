@@ -842,8 +842,8 @@ void* GradientData::GetRecords() {
 }   // namespace ns_Scaleform_Render_GradientData_GetRecords
 
 // @f4 0x142367de0  Scaleform/render/Render_Gradients.h:161
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword38To0And3CTo4(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name Scaleform::Render::GradientImage::GetSize; description (ours): copies the observed fields in order.
+uint32_t* Scaleform_Render_GradientImage_GetSize(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[14];
     dest[1] = src[15];
     return dest;

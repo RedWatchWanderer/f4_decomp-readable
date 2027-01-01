@@ -4,6 +4,7 @@
 #include <new>
 
 // @f4 0x1426da2a0
+// src: PDB 1.10.155 name bnet::SessionTokenRequest::ApplyResponse.
 // src: RTTI 0x1426da2a0
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
@@ -165,7 +166,7 @@ public:
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
-    virtual RequestResult OnResponse(HttpResponse* response);
+    virtual RequestResult ApplyResponse(HttpResponse* response);
     virtual RequestResult report(uint64_t code);
     virtual void unk28();
     virtual void log(const char* message);
@@ -222,7 +223,7 @@ inline void bnet::HandlerData::enqueue(const CompositeRecord& rec) {
     bnet_SessionAuthResult_operator_assign(&queue, &rec);
 }
 
-bnet::RequestResult bnet::SessionRefreshRequest::OnResponse(bnet::HttpResponse* response)
+bnet::RequestResult bnet::SessionRefreshRequest::ApplyResponse(bnet::HttpResponse* response)
 {
     bnet_HttpRequest_SetResponseInfo_SessionAuthResult(this, response);
     uint32_t status = response->status;

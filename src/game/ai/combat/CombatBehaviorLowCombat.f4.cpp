@@ -23,6 +23,7 @@
 #include "types/CombatBehaviorRepeat.h"
 #include "types/ConditionalChildSelector.h"
 #include "types/OpAnd.h"
+#include "NiPointer.h"
 
 // @f4 0x14115bcc0  game/ai/combat/CombatBehaviorLowCombat.cpp:53
 namespace ns_CombatBehaviorAttackLow_Update {
@@ -41,34 +42,6 @@ public:
 
 extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* obj)
-    {
-        if (m_pObject != obj)
-        {
-            if (obj != 0)
-                obj->IncRefCount();
-            T* prev = m_pObject;
-            m_pObject = obj;
-            if (prev != 0)
-                prev->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 struct HandleTableEntry
 {
@@ -101,7 +74,7 @@ public:
                 aSmartPointer = 0;
                 return false;
             }
-            return aSmartPointer.m_pObject != 0;
+            return aSmartPointer != 0;
         }
         aSmartPointer = 0;
         return false;
@@ -153,7 +126,7 @@ struct CombatHandlePtr
         if (aProxy.hHandle.uiHandle != 0)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aProxy.hHandle, spObject);
-            pObject = spObject.m_pObject;
+            pObject = spObject;
         }
         else
         {

@@ -459,10 +459,11 @@ void StimpakEffect_Finish_Object::StimpakEffect_Finish()
 }
 
 // @f4 0x140c84cd0  game/magic/StimpakEffect.cpp:48
+// src: PDB 1.10.155 name StimpakEffect::GetAdditionalActorValue.
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: REASONED reads the requested slot from the shared object.
-uint64_t ReadSharedQwordSlotD8() {
+uint64_t StimpakEffect_GetAdditionalActorValue() {
     return BSTSingletonImplicit_ActorValue_QInstance()[27];
 }
 
@@ -881,7 +882,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd6200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffect()
 {
@@ -890,7 +891,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffe
 
 // @f4 0x142bd6210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffect()
 {
@@ -898,7 +899,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffec
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffect
 
 // @f4 0x142bd6220
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StimpakEffect()
 {

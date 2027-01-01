@@ -19,6 +19,7 @@
 #include "types/GridCellArray.h"
 #include "types/TESObjectCELL.h"
 #include "TESObjectREFR.h"
+#include "Actor.h"
 
 // @f4 0x1400fa0a0  shared/fileio/TES.cpp:7231
 namespace ns_TES_GetLandNormal {
@@ -169,13 +170,14 @@ void TES_GetLandMaterialType(void)
 }
 
 // @f4 0x1400fa420  shared/fileio/TES.cpp:7356
+// src: PDB 1.10.155 name TES::GetLandFrictionValue.
 struct ValueProvider;
 struct ValueProviderOwner;
 extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner, const NiPoint3&);
 extern float TESLandTexture_GetHavokFrictionValue(ValueProvider* provider);
 
-// src: reasoned name; reads the available provider or returns the shared default value.
-float QueryPrimaryValueOrDefault(ValueProviderOwner* owner, const NiPoint3& aCoord)
+// description (ours): reads the available provider or returns the shared default value.
+float TES_GetLandFrictionValue(ValueProviderOwner* owner, const NiPoint3& aCoord)
 {
     ValueProvider* ptex = TES_GetLandTexture(owner, aCoord);
     if (ptex)
@@ -184,13 +186,14 @@ float QueryPrimaryValueOrDefault(ValueProviderOwner* owner, const NiPoint3& aCoo
 }
 
 // @f4 0x1400fa450  shared/fileio/TES.cpp:7370
+// src: PDB 1.10.155 name TES::GetLandRestitutionValue.
 struct ValueProvider;
 struct ValueProviderOwner;
 extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner, const NiPoint3&);
 extern float TESLandTexture_GetHavokRestitutionValue(ValueProvider* provider);
 
-// src: reasoned name; reads the available provider or returns the shared default value.
-float QuerySecondaryValueOrDefault(ValueProviderOwner* owner, const NiPoint3& aCoord)
+// description (ours): reads the available provider or returns the shared default value.
+float TES_GetLandRestitutionValue(ValueProviderOwner* owner, const NiPoint3& aCoord)
 {
     ValueProvider* ptex = TES_GetLandTexture(owner, aCoord);
     if (ptex)
@@ -345,13 +348,13 @@ void* TES_GetMaterial(void* a)
 }
 
 // @f4 0x1400faa70  shared/fileio/TES.cpp:2234
+// src: PDB 1.10.155 name TES::PreCloneMove.
 extern "C" {
 int32_t Actor_GetDesiredProcessLevel(void* object);
 void Actor_ChangeProcessLevel_bool(void* object, void** result, uint32_t first, uint32_t second);
 }
 
-// src: reasoned name
-void ProcessType41ObjectWithLowCount(void*, TESObjectREFR* object)
+void TES_PreCloneMove(void*, TESObjectREFR* object)
 {
     if (object) {
         uint8_t* typedObject = object->cFormType == 0x41 ? reinterpret_cast<uint8_t*>(object) : 0;
@@ -367,7 +370,6 @@ namespace ns_TES_AttachModel {
 // src: PC_PDB_2019 0x1400faac0
 
 class TESObjectCELL;
-class Actor;
 
 class TESForm {
 public:
@@ -673,11 +675,6 @@ public:
 class TESObjectLIGH : public TESForm {
 public:
     void FixGravity(const NiPoint3& arAngle);
-};
-
-class Actor : public TESObjectREFR {
-public:
-    void ClearCached3DData();
 };
 
 class ProcessLists {

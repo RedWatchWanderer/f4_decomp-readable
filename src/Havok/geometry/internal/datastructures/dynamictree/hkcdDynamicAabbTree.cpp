@@ -3258,7 +3258,7 @@ namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_DefaultTree48Storage_Ra
 struct RaycastCollector
 {
     virtual void unk00() = 0;
-    virtual uint32_t calculate(int value, void* context, __m128& out) = 0;
+    virtual uint32_t processLeaf(int value, void* context, __m128& out) = 0;
 };
 
 struct WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage
@@ -3305,7 +3305,7 @@ void hkcdTreeQueries_UnaryTrampoline_processLeaf_RayCastWrapper(void* tree, void
 
     __m128 out = _mm_shuffle_ps(original, original, 0xff);
     int value = ((ValueHolder*)valueHolderAddress)->value;
-    uint32_t result = object->calculate(value, context, out);
+    uint32_t result = object->processLeaf(value, context, out);
     holder->m_hasHit |= result;
 
     __m128 fresh = query->m_ray_m_direction;
@@ -6785,7 +6785,7 @@ void hkcdDynamicAabbTree_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkcdDynamicAabbTree_operator_delete
 
@@ -6836,15 +6836,15 @@ public:
 
 void hkArrayBase_clearAndDeallocate_DefaultTree48Storage(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, numBytes);
+        alloc->bufFree(buffer->m_data, numBytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DefaultTree48Storage
 

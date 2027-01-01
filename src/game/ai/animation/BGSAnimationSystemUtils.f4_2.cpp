@@ -1,4 +1,5 @@
 // Functions of game/ai/animation/BGSAnimationSystemUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -511,7 +512,7 @@ public:
 class Actor;
 struct ActorVtbl {
   void *pad[145];
-  void *(*GetSubGraphOwner)(const Actor *);
+  void *(*GetVisualsRace)(const Actor *);
 };
 class Actor {
 public:
@@ -546,7 +547,7 @@ bool RequestAnimationSubGraph(const Actor &arActorC, const BSAnimationGraphManag
   targetA.push_back(&arTarget);
   BSTSmallArray<SubgraphIdentifier, 2> subGraphIDA;
   bool bResult = false;
-  void *pOwner = arActorC.vtbl->GetSubGraphOwner(&arActorC);
+  void *pOwner = arActorC.vtbl->GetVisualsRace(&arActorC);
   if (pOwner) {
     BSTObjectArena idleManagerRoots;
     SubBehaviorLoadingFunctor functor;
@@ -618,15 +619,6 @@ public:
 };
 
 namespace BSStringPool { struct Entry; }
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 
 // Field names and types from PC_PDB_2019; the constructor form is a guess (the holder pointer is stored as its id).

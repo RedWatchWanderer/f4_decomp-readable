@@ -108,13 +108,13 @@ void BGSPreviewTransform::BGSPreviewTransform_CopyComponent_TESForm(const BaseFo
 namespace ns_BGSPreviewTransform_GetPreviewTransform {
 extern "C" extern void* DefaultPreviewTransform_pForm;
 
-struct VT { char pad[0x228]; void* (*fn)(void* self); };
+struct VT { char pad[0x228]; void* (*GetPreviewTransform)(void* self); };
 struct TESForm { VT* vt; };
 
 void* BGSPreviewTransform_GetPreviewTransform(TESForm* apForm)
 {
     if (apForm) {
-        void* ptranscomp = apForm->vt->fn(apForm);
+        void* ptranscomp = apForm->vt->GetPreviewTransform(apForm);
         if (ptranscomp) {
             void* ptrans = *(void**)((char*)ptranscomp + 8);
             if (ptrans)
@@ -293,7 +293,7 @@ void init_DefaultPreviewTransform()
 
 // @f4 0x142b52960
 namespace ns_atexit_DefaultPreviewTransform {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DefaultPreviewTransform'
 
 extern char DefaultPreviewTransform;
 void BGSDefaultObject_dtor(void *object);

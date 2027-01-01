@@ -6,7 +6,7 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1417bf060  Havok/physics/physics/dynamics/motion/hknpMotionProperties.cpp:26
-// Same code as 0x1400d9fc0 (matched). Original name unknown.
+// Same code as 0x1400d9fc0 (matched). Original: hknpMotionProperties::hknpMotionProperties
 void* hknpMotionProperties_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
@@ -230,26 +230,4 @@ char* hkAddByteOffset_hknpMotionProperties(char* a, size_t b) {
 }
 
 // @f4 0x1417bf580  Havok/common/base/types/hkBaseTypes.h:799
-namespace ns_hkFlags_hknpMotionProperties_FlagsEnum_unsigned_int_orWith {
-namespace hknpMotionProperties
-{
-    enum FlagsEnum { kFlagNone = 0 };
-}
-
-template <class E, class T>
-struct hkFlags
-{
-    T m_value;          // 0x00
-
-    void orWith(T s);
-};
-
-template <class E, class T>
-void hkFlags<E, T>::orWith(T s)
-{
-    m_value |= s;
-}
-
-// src: PC_PDB_2019 0x1417bf580
-template void hkFlags<hknpMotionProperties::FlagsEnum, unsigned int>::orWith(unsigned int s);
-}   // namespace ns_hkFlags_hknpMotionProperties_FlagsEnum_unsigned_int_orWith
+template void hkFlags<hknpMotionProperties::FlagsEnum, unsigned int>::orWith(unsigned int);

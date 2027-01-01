@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 namespace DirectX
 {
@@ -55,13 +56,6 @@ namespace DirectX
     inline XMVECTOR XMVectorMultiply(FXMVECTOR V1, FXMVECTOR V2) { return _mm_mul_ps(V1, V2); }
     inline XMVECTOR XMVectorAdd(FXMVECTOR V1, FXMVECTOR V2) { return _mm_add_ps(V1, V2); }
 }
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class BSGeometry;
 class BSMultiIndexTriShape;
@@ -300,10 +294,10 @@ BSVisit::BSVisitControl BSMultiIndexTriShapeUtils::DoProcessMultiIndexProjection
         }
         BSMultiIndexTriShape* pShape = static_cast<BSMultiIndexTriShape*>(apGeom);
         CopyFloat4x4(pShape->MaterialProjection, kmodelspaceproj);
-        if (pShape->spAdditionalShaderProperty.m_pObject)
+        if (pShape->spAdditionalShaderProperty)
         {
-            pShape->spAdditionalShaderProperty.m_pObject->SetFlag(23, true);
-            pShape->spAdditionalShaderProperty.m_pObject->UnknownVirtual150(apGeom);
+            pShape->spAdditionalShaderProperty->SetFlag(23, true);
+            pShape->spAdditionalShaderProperty->UnknownVirtual150(apGeom);
         }
     }
     return BSVisit::Continue;

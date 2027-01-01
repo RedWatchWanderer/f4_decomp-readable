@@ -1432,7 +1432,7 @@ struct BSPHandle
 struct HandleRefVtbl
 {
     void* destructor;
-    void (*deleteThis)(void* self);
+    void (*DeleteThis)(void* self);
 };
 
 struct BSHandleRefObject
@@ -1589,7 +1589,7 @@ float HitData::DetermineCriticalDamage()  // src: PC_PDB_2019 0x140fc1b00
                 bcritical = true;
             BSHandleRefObject* ref = &spsource.m_pObject->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
-                ref->vtable->deleteThis(ref);
+                ref->vtable->DeleteThis(ref);
         }
     }
 
@@ -1632,14 +1632,14 @@ float HitData::DetermineCriticalDamage()  // src: PC_PDB_2019 0x140fc1b00
     {
         BSHandleRefObject* ref = &sptarget.m_pObject->handleRef;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
-            ref->vtable->deleteThis(ref);
+            ref->vtable->DeleteThis(ref);
     }
 
     if (spaggressor.m_pObject != nullptr)
     {
         BSHandleRefObject* ref = &spaggressor.m_pObject->handleRef;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
-            ref->vtable->deleteThis(ref);
+            ref->vtable->DeleteThis(ref);
     }
 
     return result;
@@ -2576,7 +2576,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be89f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HitData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HitData()
 {
@@ -2585,7 +2585,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HitData()
 
 // @f4 0x142be8a00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitData()
 {
@@ -2593,7 +2593,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitData()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitData
 
 // @f4 0x142be8a10
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HitData()
 {
@@ -2601,7 +2601,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HitData()
 
 // @f4 0x142be8a20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HitData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HitData()
 {

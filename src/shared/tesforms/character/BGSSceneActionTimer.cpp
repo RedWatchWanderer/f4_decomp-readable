@@ -1136,6 +1136,7 @@ uint32_t BSCRC32_CRC_BGSSceneActionTimer_BSIntToType(Key** aData, int aInitialVa
 }   // namespace ns_BSCRC32_CRC_BGSSceneActionTimer_BSIntToType
 
 // @f4 0x14059d920  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1152,8 +1153,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_BGSSceneActionTimer_ptr_unsigned_short_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -2287,7 +2288,7 @@ struct LookupTable {
     void* allocator;
     LookupEntry* entries;
 
-    bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer(LookupEntry* buckets, uint32_t hash, const uint64_t& key,
+    bool BSTScatterTableKernel_BGSSceneActionTimer_ptr_unsigned_short_ConditionalRemoveAt_AlwaysMatchFunctor(LookupEntry* buckets, uint32_t hash, const uint64_t& key,
                        bool* movedEntry);
     bool Remove(const uint64_t& key);
 };
@@ -2298,7 +2299,7 @@ inline bool LookupTable::Remove(const uint64_t& key) {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     bool movedEntry;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer(entries, hash, key, &movedEntry);
+    return BSTScatterTableKernel_BGSSceneActionTimer_ptr_unsigned_short_ConditionalRemoveAt_AlwaysMatchFunctor(entries, hash, key, &movedEntry);
 }
 
 struct LookupOwner {
@@ -2314,26 +2315,26 @@ bool LookupOwner::BSTHashMapBase_Remove_BGSSceneActionTimer(const uint64_t& aKey
 
 // @f4 0x14059e860  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BGSSceneActionTimer {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_BGSSceneActionTimer_ptr_unsigned_short_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_BGSSceneActionTimer(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_BGSSceneActionTimer_ptr_unsigned_short_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSSceneActionTimer
 
 // @f4 0x14059e880  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSSceneActionTimer {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+bool BSTScatterTableKernel_BGSSceneActionTimer_ptr_unsigned_short_ConditionalRemoveAt_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
 bool BSTScatterTableBase_RemoveImpl_BGSSceneActionTimer(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
 	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer(a_map, a_map->entries, hash, aKey, &result);
+	return BSTScatterTableKernel_BGSSceneActionTimer_ptr_unsigned_short_ConditionalRemoveAt_AlwaysMatchFunctor(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSSceneActionTimer
 
@@ -2705,7 +2706,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionTimer()
 
 // @f4 0x142b6dfb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer()
 {
@@ -2713,7 +2714,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAct
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer
 
 // @f4 0x142b6dfc0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer()
 {
@@ -2721,7 +2722,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActi
 
 // @f4 0x142b6dfd0
 namespace ns_atexit_SceneActionResultsCallBack_sCallbackTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SceneActionResultsCallBack::sCallbackTypeC'
 
 extern char SceneActionResultsCallBack_sCallbackTypeC;
 void BSFixedString_dtor(void *object);
@@ -2731,7 +2732,7 @@ void atexit_SceneActionResultsCallBack_sCallbackTypeC() { BSFixedString_dtor(&Sc
 
 // @f4 0x142b6dfe0
 namespace ns_atexit_SceneActionTimerInternal_AllQuestStageDataMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SceneActionTimerInternal::AllQuestStageDataMap'
 
 extern char AllQuestStageDataMap_at_8_BGSSceneActionTimer;
 void BSTScatterTableBase_dtor_BGSSceneActionTimer(void *object);

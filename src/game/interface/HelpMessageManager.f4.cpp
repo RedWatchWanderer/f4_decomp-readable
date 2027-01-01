@@ -1,4 +1,5 @@
 // Functions of game/interface/HelpMessageManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -15,16 +16,10 @@
 #include "types/ControlsRemappedEvent.h"
 #include "enums/INPUT_EVENT_TYPE.h"
 #include "types/BSGamepadDevice.h"
+#include "BSFixedString.h"
 
 // @f4 0x141276800  game/interface/HelpMessageManager.cpp:82
 namespace ns_HelpMessageManager_AddHelpMessage {
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString();
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-};
 class BGSMessage {
 public:
   char formData[0x78];
@@ -597,12 +592,6 @@ bool HelpMessageManager::Data::IsInContext() const
 
 // @f4 0x141277960  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_HelpMessageManager {
-class BSFixedString {
-    const char* data;
-public:
-    BSFixedString(const BSFixedString&);
-    ~BSFixedString();
-};
 class HelpMessageManager {
 public:
     class Data {
@@ -639,15 +628,6 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t c
 // src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
-// src: PC_PDB_2019 (class name)
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019
-    ~BSFixedString();
-
-    uint64_t pData;
-};
 
 class HelpMessageManager
 {

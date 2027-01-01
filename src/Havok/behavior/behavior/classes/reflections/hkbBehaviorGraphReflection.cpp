@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1418ba960  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphReflection.cpp:132
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbBehaviorGraph(void* apThis)
 
 // @f4 0x1418ba980  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphReflection.cpp:138
 namespace ns_cleanupLoadedObjecthkbBehaviorGraph {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBehaviorGraph;
 

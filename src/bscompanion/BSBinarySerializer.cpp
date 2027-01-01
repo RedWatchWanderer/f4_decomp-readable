@@ -18,7 +18,7 @@ struct BSBinarySerializer {
     unsigned long long Serialize(void* data, unsigned long long length) const;
 };
 
-// src: reasoned; BSByteBuffer_Write with one more byte than the length (the terminator), returning that size. Name unknown.
+// src: reasoned; BSByteBuffer_Write with one more byte than the length (the terminator), returning that size.
 unsigned long long BSBinarySerializer::Serialize(void* apString, unsigned long long aStringSize) const
 {
     unsigned long long size = aStringSize + 1;

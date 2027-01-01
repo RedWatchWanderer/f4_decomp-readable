@@ -31,7 +31,7 @@ extern BSInputEventQueue *BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 struct Delegate;
 struct DelegateMethods {
     void (*deviceFunctions[14])();
-    void (*Disconnect)(Delegate*);
+    void (*FindConnectedGamepadID)(Delegate*);
 };
 struct Delegate { DelegateMethods *methods; };
 class BSPCOrbisGamepadDevice : public BSGamepadDevice {
@@ -85,7 +85,7 @@ void BSPCOrbisGamepadDevice::Poll(float afPollDelta) {
     } else {
         memset(&CurrState, 0, sizeof(CurrState));
         if (_DeviceID > 0) scePadClose(_DeviceID);
-        pGamepadDeviceHandler->methods->Disconnect(pGamepadDeviceHandler);
+        pGamepadDeviceHandler->methods->FindConnectedGamepadID(pGamepadDeviceHandler);
     }
 }
 }   // namespace ns_BSPCOrbisGamepadDevice_Poll

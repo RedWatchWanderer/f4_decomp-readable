@@ -9,6 +9,7 @@
 #include <new>
 #include <cmath>
 #include "types/ExtraDataList.h"
+#include "NiPointer.h"
 
 // @f4 0x140c0ac70  game/interface/PipboyInventoryData.cpp:334
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -231,22 +232,6 @@ public:
   uint8_t unknown000[0xa8];
   ActorValueInfo *pDAMAGE_RESISTANCE;
 };
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *apObject) : m_pObject(apObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
 // src: PDB 1.10.155 (class, base)
 class PlayerCharacter : public Actor {};
 extern NiPointer<PlayerCharacter> pPlayer; // the player
@@ -462,7 +447,7 @@ class TESForm {
 public:
   struct Methods {
     void *slots[87];
-    TBO_InstanceData *(*getData)(const TESForm *);
+    TBO_InstanceData *(*GetBaseInstanceData)(const TESForm *);
   } *methods;
   char formInfo[0x12];
   unsigned char formType;
@@ -542,7 +527,7 @@ void FillResistTypeInfo(const BGSInventoryItem &arItem, const BGSInventoryItem::
     return;
   TBO_InstanceData *data = apStack ? ExtraDataList_GetInstanceData(apStack->spExtra) : 0;
   if (!data)
-    data = armor->methods->getData(armor);
+    data = armor->methods->GetBaseInstanceData(armor);
   BGSObjectInstance instance(armor, data);
   float farmorRating = -1;
   Actor *player = pPlayer;

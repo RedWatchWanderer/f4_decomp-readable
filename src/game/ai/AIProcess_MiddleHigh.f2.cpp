@@ -365,11 +365,11 @@ struct IAnimationGraphManagerHolder
 struct ActorOperations
 {
     void* formOperations[14];
-    void (*setTransition)(Actor*, uint32_t);
+    void (*RemoveChange)(Actor*, uint32_t);
     void* actorOperations[82];
-    void (*resetAnimation)(Actor*, uint32_t);
+    void (*StopCurrentDialogue)(Actor*, uint32_t);
     void* animationOperations[42];
-    void* (*getAnimationRoot)(Actor*);
+    void* (*Get3D)(Actor*);
     void* transitionOperations[51];
     bool (*blocksTransition)(Actor*, bool);
 };
@@ -526,7 +526,7 @@ void AIProcess::UpdateKnockState(Actor& arActor)
 
             arActor.SetKnockState(6);
         }
-        arActor.operations->setTransition(&arActor, 4);
+        arActor.operations->RemoveChange(&arActor, 4);
         ExtraDataList_SetRagDollData(arActor.queue, 0);
         break;
 
@@ -561,14 +561,14 @@ void AIProcess::UpdateKnockState(Actor& arActor)
                 const FixedString* ptorso = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyData, BGSBodyPartDefs::LIMB_TORSO);
                 if (ptorso && BSFixedString_QString(ptorso))
                 {
-                    void* root = arActor.operations->getAnimationRoot(&arActor);
+                    void* root = arActor.operations->Get3D(&arActor);
                     if (BSUtilities_GetObjectByName(root, ptorso, true, true))
                         break;
                 }
             }
         }
 
-        arActor.operations->resetAnimation(&arActor, 0);
+        arActor.operations->StopCurrentDialogue(&arActor, 0);
         pMiddleHigh->fBleedoutTimer = fExplosionKnockStateExplodeDownTime_uValue_str;
         arActor.SetKnockState(uistate == 4 ? 3 : 1);
 

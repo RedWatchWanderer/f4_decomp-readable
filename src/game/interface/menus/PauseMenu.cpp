@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/PauseMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
@@ -795,7 +796,7 @@ extern "C" uint8_t* pSaveLoadManager;
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" Main* appMain;
 
-// The object being shut down: a completion byte at 0x261.  src: reasoned name
+// The object being shut down: a completion byte at 0x261.  src: PDB 1.10.155 (name)
 struct PauseMenu {
     char pad00[0x261];
     uint8_t HideScreen3D;  // 0x261
@@ -1712,14 +1713,6 @@ namespace ns_BSUIMessageData_dtor {
 struct BSUIMessageData;
 struct Type1_18;
 
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* pData;
-};
-
 struct BSUIMessageData
 {
 	void** pVtable;
@@ -2082,7 +2075,7 @@ struct TBO_InstanceData {
     virtual void Release(int arg);
 };
 
-// The 16-byte smart pointer built on the stack.  src: reasoned name
+// The 16-byte smart pointer built on the stack.  src: PDB 1.10.155 (name)
 struct BGSObjectInstance {
     void* pObject;         // +0x00
     TBO_InstanceData* spInstanceData;   // +0x08
@@ -2838,7 +2831,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pau
 
 // @f4 0x142bce440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PauseMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PauseMenu()
 {
@@ -2847,7 +2840,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PauseMenu()
 
 // @f4 0x142bce450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PauseMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PauseMenu()
 {
@@ -2856,7 +2849,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PauseMenu()
 
 // @f4 0x142bce460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PauseMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PauseMenu()
 {
@@ -2865,7 +2858,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PauseMenu()
 
 // @f4 0x142bce470
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PauseMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PauseMenu()
 {
@@ -2874,7 +2867,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PauseMenu()
 
 // @f4 0x142bce480
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PauseMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PauseMenu()
 {
@@ -2883,7 +2876,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PauseMenu(
 
 // @f4 0x142bce490
 namespace ns_atexit_QQuitToDesktop_QuitToDesktopStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'QQuitToDesktop::QuitToDesktopStr'
 
 extern char QQuitToDesktop_QuitToDesktopStr;
 void BSFixedString_dtor(void *object);
@@ -2893,7 +2886,7 @@ void atexit_QQuitToDesktop_QuitToDesktopStr() { BSFixedString_dtor(&QQuitToDeskt
 
 // @f4 0x142bce4a0
 namespace ns_atexit_nsPauseMenu_TogglePauseFS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsPauseMenu::TogglePauseFS'
 
 extern char TogglePauseFS;
 void BSFixedString_dtor(void *object);

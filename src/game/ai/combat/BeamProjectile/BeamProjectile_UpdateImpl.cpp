@@ -16,6 +16,7 @@
 #include "types/BGSProjectileData.h"
 #include "enums/bhkPickData_COLLECTOR_TYPE.h"
 #include "types/hknpCollisionQueryType.h"
+#include "NiPointer.h"
 
 class hknpCollisionFilter;
 struct hknpCollisionQuery {
@@ -272,29 +273,6 @@ public:
     NiTransform m_kLocal;
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject) {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
-
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 struct HandleEntry {
     unsigned int iHandleEntryBits;
@@ -316,12 +294,12 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const HandleTy
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
+            (spSmartPointerOut->m_uiRefCount >> 11) != iIndex)
             spSmartPointerOut = 0;
     } else {
         spSmartPointerOut = 0;
     }
-    return spSmartPointerOut.m_pObject != 0;
+    return spSmartPointerOut != 0;
 }
 template <class Interface> class BSPointerHandleSmartPointer : public NiPointer<typename Interface::ObjectType> {
 public:
@@ -497,7 +475,7 @@ void BeamProjectile::UpdateImpl(float)
         }
     } else if (p3d && GetFormFlag(3) && (!bTransformSet || pprojectileBase->GetFlag(12))) {
         ObjectRefSmartPointer spshooter(hShooter);
-        Actor* pshooterActor = spshooter ? (spshooter->cFormType == 0x41 ? static_cast<Actor*>(spshooter.m_pObject) : 0) : 0;
+        Actor* pshooterActor = spshooter ? (spshooter->cFormType == 0x41 ? static_cast<Actor*>(spshooter.getPtr()) : 0) : 0;
         NiPoint3 translate = NiPoint3_ZERO;
         NiMatrix3 rotate;
         rotate.MakeIdentity();

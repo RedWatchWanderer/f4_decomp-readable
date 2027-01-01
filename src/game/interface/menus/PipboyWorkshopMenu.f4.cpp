@@ -113,7 +113,7 @@ bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* dat
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, GFxValue* val, void* data);
 bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const GFxValue* val);
 ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipboyObject* object, FixedText* name);
-uint32_t ReadValue28(const ObjectWithValue28* object);
+uint32_t PipboyArray_GetSize(const ObjectWithValue28* object);
 
 struct GFxValue
 {
@@ -200,7 +200,7 @@ int PipboyWorkshopMenu_lambda_8ab4c576_operator_call(EntryContext* ctx, PipboyOb
         ObjectWithValue28* items = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(apWorkshopEntry, &PipboyWorkshopData_WorkshopDataListKeySC);
         GFxValue sfworkshopDataArray;
         Scaleform_GFx_Movie_CreateArray(*ctx->pmovie, &sfworkshopDataArray);
-        for (uint32_t i = 0; i < ReadValue28(items); ++i) {
+        for (uint32_t i = 0; i < PipboyArray_GetSize(items); ++i) {
             GFxValue sfworkshopDataEntry;
             Scaleform_GFx_Movie_CreateObject(*ctx->pmovie, &sfworkshopDataEntry, 0, 0, 0);
             PipboyObject* sub = items->Elements_pBuffer[i];

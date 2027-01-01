@@ -10,7 +10,7 @@
 
 // @f4 0x141de0d50  Havok/behavior/behavior/classes/reflections/hkbCombineTransformsModifierInternalStateReflection.cpp:67
 namespace ns_finishLoadedObjecthkbCombineTransformsModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbCombineTransformsModifierInternalState_vftable;
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbCombineTransformsModifierInternalState(void* p)
 
 // @f4 0x141de0d70  Havok/behavior/behavior/classes/reflections/hkbCombineTransformsModifierInternalStateReflection.cpp:73
 namespace ns_cleanupLoadedObjecthkbCombineTransformsModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCombineTransformsModifierInternalState;
 
@@ -105,7 +105,7 @@ void hkbCombineTransformsModifierInternalState_operator_delete(GameObject* objec
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141de0e10

@@ -2428,22 +2428,6 @@ int IDecalRefFunctor::TESObjectCELL_IDecalRefFunctor_operator_call(const uint32_
 // @f4 0x1403b6850  shared/tesforms/world/TESObjectCELL.cpp:6824
 namespace ns_TESObjectCELL_RemoveReference_BSPointerHandle {
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -2534,7 +2518,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -2556,7 +2540,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
@@ -2824,22 +2808,6 @@ void TESObjectCELL_RegisterAllWaterRefs(TESObjectCELL* actor)
 // @f4 0x1403b8510  shared/tesforms/world/TESObjectCELL.cpp:12357
 namespace ns_TESObjectCELL_UnregisterAllWaterRefs {
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -2933,7 +2901,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -2955,7 +2923,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
@@ -6458,11 +6426,11 @@ class BSFile {
 public:
   struct Methods {
     void *beforeRead[5];
-    unsigned __int64 (*read)(BSFile *, void *, unsigned __int64);
+    unsigned __int64 (*DoRead)(BSFile *, void *, unsigned __int64);
     void *beforeSeek[3];
     bool (*seek)(BSFile *, int, int);
     void *tell;
-    unsigned __int64 (*size)(BSFile *);
+    unsigned __int64 (*GetSize)(BSFile *);
   } *methods;
   unsigned __int64 m_uiAbsoluteCurrentPos;
 };
@@ -6509,9 +6477,9 @@ void TESObjectCELL::LoadRenderFailureData(
   MemoryContext context;
   if (!apFile || !apOutList || !apFile->methods->seek(apFile, 0, 0))
     return;
-  unsigned size = static_cast<unsigned>(apFile->methods->size(apFile));
+  unsigned size = static_cast<unsigned>(apFile->methods->GetSize(apFile));
   char *buffer = static_cast<char *>(operator_new_array(size));
-  apFile->m_uiAbsoluteCurrentPos += apFile->methods->read(apFile, buffer, size);
+  apFile->m_uiAbsoluteCurrentPos += apFile->methods->DoRead(apFile, buffer, size);
   unsigned ilinenum = 0;
   unsigned ireadsize = 0;
   char *line = buffer;
@@ -7038,22 +7006,6 @@ IntSeenData* TESObjectCELL::GetIntSeenSection(char acSectionX, char acSectionY, 
 // @f4 0x1403c23e0  shared/tesforms/world/TESObjectCELL.cpp:5889
 namespace ns_TESObjectCELL_AttachObjectToMultibounds_BSPointerHandle {
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -7144,7 +7096,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -7166,7 +7118,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
@@ -10909,7 +10861,7 @@ public:
   virtual void InitHavok();
   virtual void Load3D();
   virtual void Release3DRelatedData();
-  virtual void SetState88(unsigned, bool);
+  virtual void Set3D(unsigned, bool);
   virtual void ShouldBackgroundClone();
   virtual void IsReadyForAttach();
   virtual void vfunc8b();
@@ -11108,7 +11060,7 @@ int lambda_40eac6fc85b88dcc6c01940b4d9ba373::operator()(TESObjectREFR *apRef) co
       }
     }
     BSTBTreePolicy_SetAtImpl_uint_TESObjectCELL(collectedgeommap, uikey, pobjdata);
-    apRef->SetState88(0, true);
+    apRef->Set3D(0, true);
   }
   return 1;
 }

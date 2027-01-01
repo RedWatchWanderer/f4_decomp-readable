@@ -1,4 +1,8 @@
 // Functions of shared/pathfinding/builders/PathBuilderFlight in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include "BSTArray.h"
@@ -226,24 +230,6 @@ namespace PathBuilderFlight
 
 // @f4 0x1407a1670  shared/pathfinding/builders/PathBuilderFlight.cpp:1713
 namespace ns_PathBuilderFlight_CalculateTangents {
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-
-    bool operator==(const NiPoint3& p) const {
-        return x == p.x && y == p.y && z == p.z;
-    }
-    NiPoint3 operator-(const NiPoint3& p) const {
-        NiPoint3 delta = {x - p.x, y - p.y, z - p.z};
-        return delta;
-    }
-};
 
 extern const NiPoint3 NiPoint3_ZERO;
 

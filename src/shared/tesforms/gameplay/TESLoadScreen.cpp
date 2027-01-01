@@ -1014,11 +1014,12 @@ void* ConcreteFormFactory_TESLoadScreen_84_GetFormName(ConcreteFormFactory_TESLo
 }   // namespace ns_ConcreteFormFactory_TESLoadScreen_84_GetFormName
 
 // @f4 0x1404e05b0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: TESLoadScreen factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetTESLoadScreenFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_TESLoadScreen_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }

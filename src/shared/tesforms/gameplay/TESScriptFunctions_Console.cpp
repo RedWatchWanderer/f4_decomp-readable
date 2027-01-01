@@ -414,6 +414,7 @@ bool Script_ToggleCollisionGeometryFunction(const SCRIPT_PARAMETER* apParameters
 }
 
 // @f4 0x140517e30  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:3076
+// src: PDB 1.10.155 name Script::ToggleCharControllerShapeFunction.
 class ActorMode
 {
 public:
@@ -424,8 +425,8 @@ public:
 ActorMode* Actor_GetCharController(Actor* actor);
 void bhkCharacterController_SetShapeType(ActorMode* target, uint32_t mode);
 
-// src: reasoned name (toggles the reference actor's mode between 0 and 1, leaving other modes as they are)
-bool ToggleActorMode(void* apParameters, void* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+// description (ours): (toggles the reference actor's mode between 0 and 1, leaving other modes as they are)
+bool Script_ToggleCharControllerShapeFunction(void* apParameters, void* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     if (apRefObject) {
@@ -1179,7 +1180,7 @@ struct LightingRefVTable {
     const char* (*getEditorID)(TESObjectREFR*);
     void* referenceSlots[80];
     LightingNode* (*get3DForView)(TESObjectREFR*, bool firstPerson);
-    LightingNode* (*get3D)(TESObjectREFR*);
+    LightingNode* (*Get3D)(TESObjectREFR*);
 };
 
 struct TESObjectREFR {
@@ -1226,8 +1227,8 @@ bool Script_CharacterLight(void* apParameters, void* apCompiledParams, TESObject
         BSShaderManager_St_CharacterLightEnabled = false;
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Character lighting is now OFF.");
     } else if (strcmp(input, "apply") == 0) {
-        if (apRefObject && apRefObject->methods->get3D(apRefObject)) {
-            BSShaderProperty_SetFlagRecurse(apRefObject->methods->get3D(apRefObject), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, true, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
+        if (apRefObject && apRefObject->methods->Get3D(apRefObject)) {
+            BSShaderProperty_SetFlagRecurse(apRefObject->methods->Get3D(apRefObject), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, true, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
             LightingConsole* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->ConsoleLog_PrintLine("Added character lighting to %s (%s).",
                     apRefObject->methods->getEditorID(apRefObject), apRefObject->data_pObjectReference->methods->getEditorID(apRefObject->data_pObjectReference));
@@ -1235,8 +1236,8 @@ bool Script_CharacterLight(void* apParameters, void* apCompiledParams, TESObject
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Nothing selected.");
         }
     } else if (strcmp(input, "remove") == 0) {
-        if (apRefObject && apRefObject->methods->get3D(apRefObject)) {
-            BSShaderProperty_SetFlagRecurse(apRefObject->methods->get3D(apRefObject), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, false, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
+        if (apRefObject && apRefObject->methods->Get3D(apRefObject)) {
+            BSShaderProperty_SetFlagRecurse(apRefObject->methods->Get3D(apRefObject), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, false, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
             LightingConsole* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->ConsoleLog_PrintLine("Removed character lighting from %s (%s).",
                     apRefObject->methods->getEditorID(apRefObject), apRefObject->data_pObjectReference->methods->getEditorID(apRefObject->data_pObjectReference));
@@ -4766,7 +4767,7 @@ extern __declspec(thread) char Script_m_bSystemOutput;
 extern bool Script_ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
                           unsigned int* auiOffset, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
                           Script* apScript, ScriptLocals* apScriptLocals, char* input);
-extern int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(void* buffer, const char* format, ...);
+extern int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(void* buffer, const char* format, ...);
 extern "C" void* RTDynamicCast(void* object, int vfDelta, void* sourceType, void* targetType, int flags);
 extern "C" int Actor_GetCurrentProcessType(Actor* actor);
 extern "C" float Actor_SpeakSoundFunction(Actor* actor, const char* soundName, BSSoundHandle& handle,
@@ -4808,7 +4809,7 @@ bool Script::SpeakSoundFunction(const SCRIPT_PARAMETER* apParameters, const char
     if (Actor_GetCurrentProcessType(pactor) != PROCESS_TYPE_HIGH)
         return false;
 
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&filename, "%s", input);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&filename, "%s", input);
 
     const char* soundName = filename.pString != nullptr ? filename.pString : "";
     float delay = Actor_SpeakSoundFunction(pactor, soundName, handle, nullptr, 0, false, nullptr, false, true, false);
@@ -7354,7 +7355,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual void* AsNode();  // 4
+    virtual void* IsNode();  // 4
 };
 
 // An animation sequence (only its state is used: nonzero while it plays).
@@ -7365,7 +7366,9 @@ struct NiControllerSequence {
 
 // The controller manager's sequence list (+0x50) and its count (+0x5A).
 struct NiControllerManager {
-    uint8_t pad00[0x50];                     // 00
+    uint8_t pad00[0x10];
+    uint16_t m_uFlags; // +0x10
+    uint8_t pad00_1[0x3E];
     NiControllerSequence** m_kSequenceArray_m_pBase;   // 50
     uint16_t m_kSequenceArray_m_usMaxSize;                          // 58
     uint16_t m_kSequenceArray_m_usSize;                          // 5A
@@ -7439,7 +7442,7 @@ bool Cmd_PlayExplosion_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     if (apRefObject) {
         NiAVObject* root = reinterpret_cast<TESObjectREFR*>(apRefObject)->Get3D();
         if (root) {
-            void* node = reinterpret_cast<NiObject*>(root)->AsNode();
+            void* node = reinterpret_cast<NiObject*>(root)->IsNode();
             if (node && *reinterpret_cast<void**>(static_cast<char*>(node) + 0x18)) {
                 NiControllerManager* manager = NiControllerManager_GetNiControllerManager(node);
                 if (manager) {
@@ -7453,7 +7456,7 @@ bool Cmd_PlayExplosion_Execute(const SCRIPT_PARAMETER* apParameters, const char*
                         }
                         NiControllerSequence_Activate(explosion, 0, false, 1.0f, 0.0f, NULL, false);
                         *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(explosion) + 0x6C) = 0xFF7FFFFF;  // -FLT_MAX
-                        *reinterpret_cast<uint16_t*>(reinterpret_cast<char*>(manager) + 0x10) |= 8;
+                        manager->m_uFlags |= 8;
                     }
                 }
             }
@@ -8557,7 +8560,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk458();
-    virtual NiAVObject* Unk460();
+    virtual NiAVObject* Get3D();
 
     uint64_t unk20;
     uint64_t unk28;
@@ -8618,7 +8621,7 @@ public:
 bool Script::RenderTestHereFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     if (pPlayer->parentCell) {
-        NiPoint3 playerloc = pPlayer->Unk460()->m_kWorld.m_Translate;
+        NiPoint3 playerloc = pPlayer->Get3D()->m_kWorld.m_Translate;
         TESObjectCELL::RenderTestCell(pPlayer->parentCell, nullptr, &playerloc);
         ConsoleLog::GetSingleton()->PrintLine("RenderTestCell complete. Check warnings file for more info.");
     } else {
@@ -8756,15 +8759,7 @@ struct SCRIPT_PARAMETER;
 
 // The cinematic part of the active image-space settings; three of its values are set here.
 struct ImageSpaceCinematic {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0C;
-    float unk10;
-    float unk14;
-    float unk18;
-    float unk1C;
-    float unk20;
+    float fHDRDataA[9]; // +0x0
     float value24;
     float value28;
     float value2C;
@@ -8804,15 +8799,15 @@ bool Cmd_SetHDRParam_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
         return false;
     }
     ImageSpaceCinematic* settings = ImageSpaceManager_pInstance->GetConsoleBaseData();
-    settings->unk10 = ftargetLUMmin;
-    settings->unk14 = ftargetLUMmax;
-    settings->unk08 = fbrightpassThresh;
-    settings->unk0C = fbrightpassOffset;
-    settings->unk00 = feyeAdapt;
-    settings->unk04 = fblurRadius;
-    settings->unk18 = fsunlightScale;
-    settings->unk1C = fskyScale;
-    settings->unk20 = feyeAdaptStr;
+    settings->fHDRDataA[4] = ftargetLUMmin;
+    settings->fHDRDataA[5] = ftargetLUMmax;
+    settings->fHDRDataA[2] = fbrightpassThresh;
+    settings->fHDRDataA[3] = fbrightpassOffset;
+    settings->fHDRDataA[0] = feyeAdapt;
+    settings->fHDRDataA[1] = fblurRadius;
+    settings->fHDRDataA[6] = fsunlightScale;
+    settings->fHDRDataA[7] = fskyScale;
+    settings->fHDRDataA[8] = feyeAdaptStr;
     return true;
 }
 }   // namespace ns_Script_SetHDRParamFunction
@@ -11590,7 +11585,7 @@ struct TESObjectREFR;
 struct ReferenceDispatch
 {
     void (*referenceMethods[140])();
-    TreeInstance* (*getTreeInstance)(TESObjectREFR* reference);
+    TreeInstance* (*Get3D)(TESObjectREFR* reference);
 };
 
 struct TESObjectREFR
@@ -11617,7 +11612,7 @@ bool Script_SetTreeLeafFlexibility(const ScriptParameters* apParameters, const u
     if (apRefObject)
     {
         TESObjectTREE* tree = dynamic_cast<TESObjectTREE*>(apRefObject->data_pObjectReference);
-        TreeInstance* instance = apRefObject->dispatch->getTreeInstance(apRefObject);
+        TreeInstance* instance = apRefObject->dispatch->Get3D(apRefObject);
         if (tree)
         {
             BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager, tree, fvalue, BSTreeManager::TREE_PART_LEAF);
@@ -12911,10 +12906,10 @@ class HandlePolicy
 public:
     virtual ~HandlePolicy();
     virtual bool IsType(unsigned int auiType, unsigned __int64 aHandle);
-    virtual bool IsHandleObjectAvailable(unsigned __int64 aHandle);
+    virtual bool GetHandleType(unsigned __int64 aHandle, unsigned int& typeId);
     virtual bool IsHandleLoaded(unsigned __int64 aHandle);
-    virtual bool HandleIsType(unsigned int auiType, unsigned __int64 aHandle);
-    virtual unsigned __int64 EmptyHandle();
+    virtual bool IsHandleObjectAvailable(unsigned __int64 aHandle);
+    virtual unsigned __int64 ShouldAttemptToCleanHandle();
     virtual unsigned __int64 GetInvalidHandle();
     virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void *apObject);
 };
@@ -13392,12 +13387,6 @@ public:
     static unsigned short GetIndexForTypedKeyword(const BGSKeyword* apKeyword, KeywordType aeType);
 };
 
-class Actor;
-
-class Actor : public TESObjectREFR
-{
-};
-
 class TESForm
 {
 public:
@@ -13495,12 +13484,6 @@ public:
     unsigned char cFormType;
     enum KeywordType { AnimArchetype = 7, AnimFlavor = 13, AnimFaceArchetype = 15 };
     static unsigned short GetIndexForTypedKeyword(const BGSKeyword* apKeyword, KeywordType aeType);
-};
-
-class Actor;
-
-class Actor : public TESObjectREFR
-{
 };
 
 class TESForm
@@ -15985,6 +15968,22 @@ struct BSStringT_char_1 {
     uint32_t size;
 };
 
+struct BSAudio {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void GetDeviceInfo(BSStringT_char_1*);
+};
+
 extern "C" bool Script_PrintAudioDeviceInfo()
 {
     BSStringT_char_1 details;
@@ -15992,8 +15991,7 @@ extern "C" bool Script_PrintAudioDeviceInfo()
     details.size = 0;
     BSAudioManager_QInstance();
     void* rax = BSAudioManager_QPlatformInstance();
-    void** vtbl = *reinterpret_cast<void***>(rax);
-    reinterpret_cast<void(*)(void*, BSStringT_char_1*)>(vtbl[0xc])(rax, &details);
+    reinterpret_cast<BSAudio*>(rax)->GetDeviceInfo(&details);
     void* p = details.pString;
     void* rcx = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
     const char* rdx = "";

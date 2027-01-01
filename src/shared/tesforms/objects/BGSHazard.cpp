@@ -156,6 +156,7 @@ int BGSHazard_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Ite
 }
 
 // @f4 0x1402ee580  shared/tesforms/objects/BGSHazard.cpp:283
+// src: PDB 1.10.155 name BGSHazardData::LoadFrom.
 namespace packed_record {
 struct Reader {
     uintptr_t BufferA;
@@ -179,7 +180,7 @@ struct Record {
 }
 
 // src: six leading words, four widened words and three trailing words in the stream.
-void ReadMixedWidthRecord(packed_record::Record* output, packed_record::Reader* reader) {
+void BGSHazardData_LoadFrom(packed_record::Record* output, packed_record::Reader* reader) {
     uint32_t first = 0;
     uint32_t second = 0;
     uint32_t third = 0;

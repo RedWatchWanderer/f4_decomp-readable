@@ -30,6 +30,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpActivationMode.h"
 #include "types/hknpWorld.h"
+#include "NiPointer.h"
 
 // @f4 0x141d8bcd0  bshavok/bhkUtilFunctions.cpp:486
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1259,16 +1260,6 @@ struct BSContainer
 
 
 
-// src: PDB 1.10.155 (class NiPointer over its object pointer)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class bhkNPCollisionObject, spSystem, uiSystemBodyIdx, the size and Getbhk)
 class bhkNPCollisionObject
@@ -1489,7 +1480,7 @@ namespace
         bhkNPCollisionObject* pNPCollisionObject = bhkNPCollisionObject::Getbhk(&arWorld, aBodyId);
         if (!pNPCollisionObject)
             return;
-        bhkPhysicsSystem* pphysicsSystem = pNPCollisionObject->spSystem.m_pObject;
+        bhkPhysicsSystem* pphysicsSystem = pNPCollisionObject->spSystem;
         if (!pphysicsSystem)
             return;
 

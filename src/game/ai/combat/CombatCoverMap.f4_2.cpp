@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatCoverMap in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -56,10 +58,6 @@ struct BSNavmeshTriangleHandle {
 struct BSNavmeshEdgeHandle {
   BSNavmeshTriangleHandle triangle;
   int edge;
-};
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
 };
 
 class CombatCoverEdge {

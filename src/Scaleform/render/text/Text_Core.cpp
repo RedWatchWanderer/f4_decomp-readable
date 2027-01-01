@@ -1332,7 +1332,7 @@ struct MemoryHeap {
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual uint32_t* unk50(size_t size, uint32_t flags);
+    virtual uint32_t* Alloc(size_t size, uint32_t flags);
     virtual void unk58();
     virtual void Free(void* ptr);
 };
@@ -1351,7 +1351,7 @@ void ParagraphFormat::AllocTabStops(uint32_t num)
     (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(this->pTabStops);
     this->pTabStops = 0;
 
-    uint32_t* data = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk50((size_t)(num + 1) * 4, 0);
+    uint32_t* data = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Alloc((size_t)(num + 1) * 4, 0);
     this->pTabStops = data;
     *data = num;
 }

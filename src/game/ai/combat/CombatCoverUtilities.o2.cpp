@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatCoverUtilities in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSPathingLocation.h"
@@ -64,6 +65,7 @@
 #include "layout/CombatPathingGoalPolicyFindCover.h"
 #include "layout/CombatPathingSearchPolicyStandard.h"
 #include "layout/NiPointer_CombatCoverSearch.h"
+#include "BSTArray.inl"
 
 // @f4 0x14101f4e0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -645,6 +647,7 @@ bool CombatCoverLocation::HasCoverStance() const
 }   // namespace ns_CombatCoverLocation_HasCoverStance
 
 // @f4 0x14101fae0  game/ai/combat/CombatCoverUtilities.h:682
+// src: PDB 1.10.155 name CombatEnterCoverPathController::HasEnteredCover.
 struct Record
 {
     unsigned __int64 field00, field08, spNextController, spCoverLocation, spDisableAimController, spTweener;
@@ -652,76 +655,19 @@ struct Record
 };
 
 // src: reasoned - checks whether the record's float value is negative.
-bool IsRecordValueNegative(const Record* record)
+bool CombatEnterCoverPathController_HasEnteredCover(const Record* record)
 {
     return 0.0f > record->fEnterCoverDistance;
 }
 
 // @f4 0x14101faf0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 88-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 88);
-}
-}   // namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<CombatCoverEdge, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14101fb30  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 8-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<CombatCoverEdgeLocation, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14101fb70  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 24-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
-}   // namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<CombatCoverEdgeSegment, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14101fdf0  game/ai/combat/CombatPath.inl:207
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindCover {
@@ -1268,7 +1214,7 @@ Record58* RecordArrayOwner::CombatCoverSearch_QCoverEdge(unsigned int a_index)
 // @f4 0x1410206d0  game/ai/combat/CombatCoverUtilities.h:174
 
 
-// CombatCoverEdge_QCoverEdgeIndex: indexed word getter, table at 0x50.
+// CombatCoverEdge::QCoverEdgeIndex: indexed word getter, table at 0x50.
 // src: reasoned â€” unsigned index keeps zero-extend + scaled word load (L37).
 unsigned short CombatCoverEdge::QCoverEdgeIndex(unsigned int auiDirection) const {
     return *(unsigned short*)((char*)this + 0x50 + (size_t)auiDirection * 2);
@@ -1891,8 +1837,8 @@ float CombatCoverEdgeSegment::QLOSOffset(unsigned int auiDirection) const
 
 
 // @f4 0x1410209e0  game/ai/combat/CombatCoverUtilities.h:113
-// src: REASONED tests whether the leading 32-bit value is one.
-bool IsLeadingValueOne(const CombatCoverData* value) {
+// src: PDB 1.10.155 name CombatCoverData::QLedgeCover; description (ours): tests whether the leading 32-bit value is one.
+bool CombatCoverData_QLedgeCover(const CombatCoverData* value) {
     return value->eCoverType == 1;
 }
 
@@ -2594,7 +2540,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_5b {
 public:
@@ -2603,7 +2549,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class BSNavmeshInfoMap {
 public:
@@ -2626,15 +2572,15 @@ uint8_t BSPathingStream_Trait_BSNavmeshEdgeHandle_Read(uint64_t arStream, uint64
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
         *reinterpret_cast<uint64_t*>(arVal) = callResult2;
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
-        const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(arVal + 0x8);
+        const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(arVal + 0x8);
         const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arStream);
-        reinterpret_cast<DispatchInterface_5b*>(arStream)->Invoke(arVal + 0x10);
+        reinterpret_cast<DispatchInterface_5b*>(arStream)->DoRead(arVal + 0x10);
         return 1;
     }
     *reinterpret_cast<uint64_t*>(arVal) = 0;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arStream);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(arVal + 0x8);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(arStream)->Invoke(arVal + 0x10);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(arVal + 0x8);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(arStream)->DoRead(arVal + 0x10);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshEdgeHandle_Read
@@ -2665,7 +2611,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class BSNavmeshInfoMap {
 public:
@@ -2688,12 +2634,12 @@ uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, BSNavme
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
         arVal->pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(callResult2);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
-        reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(reinterpret_cast<uint64_t>(arVal) + 0x8);
+        reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(reinterpret_cast<uint64_t>(arVal) + 0x8);
         return 1;
     }
     arVal->pNavMeshInfo = nullptr;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arStream);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(reinterpret_cast<uint64_t>(arVal) + 0x8);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(reinterpret_cast<uint64_t>(arVal) + 0x8);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshTriHandle_Read
@@ -2709,7 +2655,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -2732,7 +2678,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindCover(Holder* holder,
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -3470,32 +3416,11 @@ void Array::BSTArray_SetAllocSize_bhkCollisionQueryResultHandle(uint32_t aiAlloc
 
 // @f4 0x141021d90  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_EdgeData {
-class CountedArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    bool BSTArray_SetSize_EdgeData(uint32_t count);
+struct EdgeData {
+    uint32_t f[9];   // size 0x24
 };
-bool BSTArrayHeapAllocator_Allocate(CountedArray* self, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(CountedArray* self, uint32_t count, uint32_t oldCount,
-                   uint32_t frontCount, uint32_t backCount, uint32_t itemSize);
-bool CountedArray::BSTArray_SetSize_EdgeData(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (this->data != nullptr)
-            this->size = aiNewSize;
-    } else if (aiNewSize == this->size) {
-        bres = true;
-    } else if (aiNewSize > this->capacity) {
-        if (this->capacity == 0)
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x24);
-        else
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, this->size, 0, 0, 0x24);
-    }
-    if (bres)
-        this->size = aiNewSize;
-    return bres;
-}
 }   // namespace ns_BSTArray_SetSize_EdgeData
+template bool BSTArray<ns_BSTArray_SetSize_EdgeData::EdgeData, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x141021e20  game/ai/combat/CombatPath.h:269
 namespace ns_CombatPathT_SetupDestination_CombatCoverUtilities {
@@ -4539,7 +4464,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bea090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoverUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoverUtilities()
 {
@@ -4548,7 +4473,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCover
 
 // @f4 0x142bea0a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverUtilities()
 {
@@ -4557,7 +4482,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverU
 
 // @f4 0x142bea0b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatCoverUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatCoverUtilities()
 {
@@ -4566,7 +4491,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatCoverUtilit
 
 // @f4 0x142bea0c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities()
 {
@@ -4574,7 +4499,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities
 
 // @f4 0x142bea0d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatCurrentCoverLocationKey'
 
 extern char CombatCurrentCoverLocationKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -4638,7 +4563,7 @@ void atexit_registerCombatCoverLocation()
 
 // @f4 0x142bea130
 namespace ns_atexit_registerCombatCoverSearch {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatCoverSearch'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatCoverSearch;
@@ -4651,7 +4576,7 @@ void atexit_registerCombatCoverSearch()
 
 // @f4 0x142bea140
 namespace ns_atexit_registerCombatCoverSearchDebugData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatCoverSearchDebugData'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatCoverSearchDebugData;
@@ -4664,7 +4589,7 @@ void atexit_registerCombatCoverSearchDebugData()
 
 // @f4 0x142bea150
 namespace ns_atexit_registerCombatCoverSearchResult {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatCoverSearchResult'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatCoverSearchResult;
@@ -4677,7 +4602,7 @@ void atexit_registerCombatCoverSearchResult()
 
 // @f4 0x142bea160
 namespace ns_atexit_registerCombatEnterCoverPathController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatEnterCoverPathController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatEnterCoverPathController;
@@ -4690,7 +4615,7 @@ void atexit_registerCombatEnterCoverPathController()
 
 // @f4 0x142bea170
 namespace ns_atexit_registerCombatMantlePathController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatMantlePathController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatMantlePathController;

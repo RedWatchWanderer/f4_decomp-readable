@@ -296,7 +296,7 @@ struct SuspendedScript {
 
 struct Vtbl {
     void* unk00[4];
-    int (*unk20)(void* self, int a, void* out);
+    int (*Read)(void* self, int a, void* out);
 };
 
 extern "C" bool GameScript_SuspendedScript_Load(SuspendedScript* self, void* akStorage)
@@ -318,7 +318,7 @@ extern "C" bool GameScript_SuspendedScript_Load(SuspendedScript* self, void* akS
     }
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(akStorage);
     uint32_t out;
-    int edx = vtbl->unk20(akStorage, 4, &out);
+    int edx = vtbl->Read(akStorage, 4, &out);
     if (edx == 0) {
         self->uiStackID = out;
     }
@@ -517,7 +517,7 @@ struct Object;
 
 struct Vtable {
     uint8_t unk00[0x1e0];
-    void (*unk1e0)(void* self, void* message, uint32_t stackId, uint32_t severity);
+    void (*PostCachedErrorToLogger)(void* self, void* message, uint32_t stackId, uint32_t severity);
 };
 
 struct IVirtualMachine {
@@ -571,7 +571,7 @@ void GameScript_LogFormError_ushort(const Object* apFormOrContainer, uint16_t aU
         frame.message.callback = &frame.state.self;
         BSFixedString_ctor(&frame.message.text);
 
-        apVM->vtable->unk1e0(apVM, &frame.message, aStackID, aSeverity);
+        apVM->vtable->PostCachedErrorToLogger(apVM, &frame.message, aStackID, aSeverity);
 
         BSFixedString_dtor(&frame.message.text);
         BSScript_ICachedErrorMessage_dtor(&frame.message);
@@ -754,7 +754,7 @@ struct CachedHandleError
 struct VirtualMachineMethods
 {
     void* precedingMethods[60];
-    void (*reportError)(BSScript::IVirtualMachine*, CachedHandleError&, uint32_t,
+    void (*PostCachedErrorToLogger)(BSScript::IVirtualMachine*, CachedHandleError&, uint32_t,
                         BSScript::ErrorLogger::Severity);
 };
 
@@ -789,7 +789,7 @@ namespace GameScript
         message.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_vftable;
         message.formatter = &formatter;
         BSFixedString_ctor(&message.cachedString);
-        apVM->methods->reportError(apVM, message, aStackID, aSeverity);
+        apVM->methods->PostCachedErrorToLogger(apVM, message, aStackID, aSeverity);
         BSFixedString_dtor(&message.cachedString);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -994,7 +994,7 @@ struct TESForm;
 struct TESFormVtbl
 {
     char pad[0x198];
-    TESObjectREFR* (*IsReference_2)(TESForm* self);
+    TESObjectREFR* (*IsReference)(TESForm* self);
 };
 
 // src: PDB 1.10.155
@@ -1039,7 +1039,7 @@ bool GameScript_LoadObjectReferenceHandle(BSStorage* aStorage, BSPointerHandle* 
             bool formValid = pform != nullptr;
             if (formValid)
             {
-                TESObjectREFR* prefr = pform->vtable->IsReference_2(pform);
+                TESObjectREFR* prefr = pform->vtable->IsReference(pform);
                 if (prefr != nullptr)
                     arObj->iBits = TESObjectREFR_GetHandle(prefr, (BSPointerHandle*)&numericId)->iBits;
                 else
@@ -2598,11 +2598,11 @@ class IVirtualMachine
 public:
 	virtual void Unk00();
 	virtual void Unk08();
-	virtual void ReloadType();
-	virtual void CreateStruct();
-	virtual void MoveBoundObjects();
-	virtual void AddEventRelay();
-	virtual void IsWaitingOnLatent();
+	virtual void SetLinkedCallback();
+	virtual void Update();
+	virtual void UpdateTasklets();
+	virtual void SetOverstressed();
+	virtual void IsCompletelyFrozen();
 	virtual void Unk38();
 	virtual void Unk40();
 	virtual void Unk48();
@@ -2689,7 +2689,7 @@ class IObjectHandlePolicy {
 public:
     virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t typeId, uint64_t handle);
-    virtual bool IsHandleObjectAvailable(uint64_t handle);
+    virtual bool GetHandleType(uint64_t handle, uint32_t& typeId);
     virtual bool Unk03();
     virtual bool Unk04();
     virtual bool Unk05();
@@ -6454,7 +6454,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;
@@ -7061,7 +7061,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;
@@ -7147,7 +7147,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;
@@ -7295,7 +7295,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;
@@ -7378,7 +7378,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;
@@ -11127,14 +11127,14 @@ uint64_t* BSScript_TypeTraits_BGSKeyword_QTypeInfo_BGSGameScriptUtils(uint64_t* 
 
 // @f4 0x14136c5f0  bscore/bsstring.h:813
 namespace ns_BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF {
-void BSStringT_char_520_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list args);
+void VSPrintF(void* target, const char* format, va_list args);
 
-// src: reasoned name (the variadic front end of BSStringT_char_520_FixedLengthMemoryManagementPol_VSPrintF: it packs its arguments into a va_list and forwards them).
+// src: reasoned name (the variadic front end of VSPrintF: it packs its arguments into a va_list and forwards them).
 void BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* apFormat, ...)
 {
     va_list args;
     va_start(args, apFormat);
-    BSStringT_char_520_FixedLengthMemoryManagementPol_VSPrintF(target, apFormat, args);
+    VSPrintF(target, apFormat, args);
     va_end(args);
 }
 }   // namespace ns_BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF
@@ -11198,6 +11198,7 @@ bool BSStringT_char_520_FixedLengthMemoryManagementPol::Set(const char* apString
 }   // namespace ns_BSStringT_char_520_FixedLengthMemoryManagementPol_Set
 
 // @f4 0x14136c780  bscore/bsstring.h:779
+// src: PDB 1.10.155 name BSStringT::VSPrintF.
 struct BSString {
     uint8_t pMemberString[0x208];
     char* pString;
@@ -11205,11 +11206,10 @@ struct BSString {
     uint16_t sMaxLen;
 
     // Formats into a stack buffer, truncating oversized format strings, and assigns into inline or heap storage.
-    // src: reasoned name
-    int Format(char* fmt, va_list args);
+    int VSPrintF(char* fmt, va_list args);
 };
 
-int BSString::Format(char* fmt, va_list args) {
+int BSString::VSPrintF(char* fmt, va_list args) {
     char buf[0x1000];
     if (strlen(fmt) > 0x1000) {
         fmt[0xfff] = '\0';

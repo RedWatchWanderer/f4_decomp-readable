@@ -120,7 +120,7 @@ struct NiNode
 struct NiNodeVTable
 {
     char Slots[0x1E8];
-    void (*DetachChild_2)(NiNode* aParent, NiNode* aChild);
+    void (*DetachChild)(NiNode* aParent, NiNode* aChild);
 };
 
 // Arguments passed to the model database request. // src: PDB 1.10.155
@@ -154,7 +154,7 @@ void Stars::LoadGeometry(const char* apFilename)
 
         NiNode* root = spRoot;
         NiNode* stars = spStars;
-        ((NiNodeVTable*)root->VTable)->DetachChild_2(root, stars);
+        ((NiNodeVTable*)root->VTable)->DetachChild(root, stars);
     }
     else
     {
@@ -469,7 +469,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sta
 
 // @f4 0x142b715b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Stars {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Stars()
 {
@@ -477,7 +477,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Stars()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Stars
 
 // @f4 0x142b715c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Stars()
 {

@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/HorseCameraState in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -16,6 +17,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x141247560  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HorseCameraState_lambda_3917b636_operator_call {
@@ -138,7 +140,7 @@ public:
 };
 
 // Initialises the horse camera state.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 HorseCameraState::HorseCameraState(TESCamera* arCamera, unsigned int auiID)
     : ThirdPersonState(arCamera, auiID)
 {
@@ -1012,14 +1014,6 @@ public:
     long refCount;  // 0x08
 };
 
-// Interned engine string.
-struct BSFixedString
-{
-    const char* pData;
-
-    ~BSFixedString() { BSFixedString_dtor(this); }
-    static void BSFixedString_dtor(BSFixedString* string) throw();
-};
 
 // Receives input events.
 class BSInputEventUser
@@ -1269,7 +1263,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hor
 
 // @f4 0x142bef010
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HorseCameraState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HorseCameraState()
 {
@@ -1278,7 +1272,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HorseCamera
 
 // @f4 0x142bef020
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HorseCameraState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HorseCameraState()
 {
@@ -1286,7 +1280,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HorseCameraS
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HorseCameraState
 
 // @f4 0x142bef030
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HorseCameraState()
 {
@@ -1306,7 +1300,7 @@ struct INISettingCollectionDispatch
 {
     void (*destroy)(INISettingCollection* collection);
     bool (*add)(INISettingCollection* collection, INISetting* setting);
-    bool (*remove)(INISettingCollection* collection, INISetting* setting);
+    bool (*Remove)(INISettingCollection* collection, INISetting* setting);
 };
 
 struct INISettingCollection
@@ -1326,7 +1320,7 @@ void atexit_fHorseMaxAngleBeforeTurn_G()
     fHorseMaxAngleBeforeTurn_G.dispatch = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection();
     INISettingCollection* collection = SettingT_INISettingCollection_pCollection;
-    collection->dispatch->remove(collection, &fHorseMaxAngleBeforeTurn_G);
+    collection->dispatch->Remove(collection, &fHorseMaxAngleBeforeTurn_G);
     return Setting_dtor(&fHorseMaxAngleBeforeTurn_G);
 }
 }   // namespace ns_atexit_fHorseMaxAngleBeforeTurn_G

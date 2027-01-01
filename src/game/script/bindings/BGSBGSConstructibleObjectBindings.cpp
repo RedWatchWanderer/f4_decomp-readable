@@ -8,9 +8,10 @@
 #include <new>
 
 // @f4 0x1413a6570  game/script/bindings/BGSBGSConstructibleObjectBindings.cpp:18
+// src: PDB 1.10.155 name GameScript::BindBGSConstructibleObjectTypeToScript.
 // The "ConstructibleObject" form type name, kept as a plain data blob.  src: string in the executable
 
-// The registry that receives a form type and its name.  src: reasoned name
+// The registry that receives a form type and its name.
 class FormTypeRegistry
 {
 public:
@@ -24,14 +25,14 @@ public:
     virtual bool RegisterObjectType(uint32_t uiType, const char* pcName);  // 0x38
 };
 
-// The object whose first member holds the registry.  src: reasoned name
+// The object whose first member holds the registry.
 struct FormTypeOwner
 {
     FormTypeRegistry* pPtr;  // 0x00
 };
 
-// Registers the ConstructibleObject form type (0x8F) with the registry.  src: reasoned name
-void RegisterConstructibleObjectType(FormTypeOwner* pOwner)
+// Registers the ConstructibleObject form type (0x8F) with the registry.
+void GameScript_BindBGSConstructibleObjectTypeToScript(FormTypeOwner* pOwner)
 {
     pOwner->pPtr->RegisterObjectType(0x8F, "ConstructibleObject");
 }
@@ -112,7 +113,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSConstructibleObj
 
 // @f4 0x142bf8750
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSConstructibleObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSConstructibleObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -122,7 +123,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSConstructibleObjectBinding
 
 // @f4 0x142bf8760
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSConstructibleObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSConstructibleObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -131,7 +132,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSConstructibleObjectBinding
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSConstructibleObjectBindings
 
 // @f4 0x142bf8770
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSConstructibleObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -140,7 +141,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSConstructibleObjectBindings()
 
 // @f4 0x142bf8780
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSConstructibleObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSConstructibleObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -150,7 +151,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSConstructibleObjectBindings(
 
 // @f4 0x142bf8790
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSConstructibleObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSConstructibleObjectBindings;
 void BSFixedString_dtor(void *object);

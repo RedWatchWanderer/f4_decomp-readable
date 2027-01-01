@@ -24,6 +24,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/EffectSetting.h"
 #include "layout/EffectSetting_EffectSettingData.h"
+#include "TESForm.h"
 
 // @f4 0x140c8a780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ValueModifierEffect_lambda_3917b636_operator_call {
@@ -572,9 +573,9 @@ struct MagicItem;
 // src: reasoned (vtable slots 103 and 105 of the target)
 struct TargetVtbl {
     void* slots0[103];                         // src: reasoned
-    int (*GetSlot103)(const MagicItem*);  // src: reasoned
+    int (*GetSpellType)(const MagicItem*);  // src: reasoned
     void* slot104;                             // src: reasoned
-    int (*GetSlot105)(const MagicItem*);  // src: reasoned
+    int (*GetCastingType)(const MagicItem*);  // src: reasoned
 };
 
 struct MagicItem {
@@ -596,10 +597,10 @@ bool ValueModifierEffect::ValueModifierEffect_IsZeroDurationException() const {
     bool result = false;
     if (GetFlag8()) {
         result = true;
-    } else if (pTarget->vtbl->GetSlot105(pTarget) == 2) {
+    } else if (pTarget->vtbl->GetCastingType(pTarget) == 2) {
         result = true;
     } else {
-        switch (pTarget->vtbl->GetSlot103(pTarget)) {
+        switch (pTarget->vtbl->GetSpellType(pTarget)) {
         case 1:
         case 4:
             result = true;
@@ -947,7 +948,7 @@ class ActorValueInfo;
 
 struct ActorVtbl {
     void* unk000[0x7f0 / 8];
-    bool (*CanUseSkill)(Actor* self);  // 7F0
+    bool (*IsInCombat)(Actor* self);  // 7F0
 };
 
 class Actor {
@@ -995,7 +996,7 @@ bool ValueModifierEffect::CheckCustomSkillUseConditions() const
     Actor* ptargetActor = pTarget->GetTargetAsActor();
     if (pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().av270
         || pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().avA8) {
-        result = ptargetActor->vtbl->CanUseSkill(ptargetActor);
+        result = ptargetActor->vtbl->IsInCombat(ptargetActor);
     } else if (pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().av280) {
         result = ptargetActor->GetSkillFlag();
     }
@@ -1213,14 +1214,6 @@ int ValueModifierEffect_lambda_ca9c4543_operator_call(void* apArg1)
 namespace ns_ValueModifierEffect_lambda_c2cbe7f1_operator_call {
 struct SourceByte {
     uint8_t value;              // +0x00
-};
-
-struct TESForm {
-    uint64_t unk00;             // +0x00
-    uint64_t SourceFiles;             // +0x08
-    uint64_t unk10;             // +0x10
-    uint16_t sInGameFormFlags;             // +0x18
-    uint8_t  cFormType;              // +0x1a
 };
 
 struct CallArg;
@@ -1541,7 +1534,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd64e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifierEffect()
 {
@@ -1550,7 +1543,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifi
 
 // @f4 0x142bd64f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ValueModifierEffect()
 {
@@ -1559,7 +1552,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ValueModifie
 
 // @f4 0x142bd6500
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect()
 {
@@ -1567,7 +1560,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect
 
 // @f4 0x142bd6510
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect()
 {

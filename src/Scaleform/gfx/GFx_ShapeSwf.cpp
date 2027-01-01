@@ -250,6 +250,18 @@ ComplexFill::ComplexFill(ComplexFill const& o)
 // @f4 0x142318bc0  Scaleform/gfx/GFx_ShapeSwf.cpp:1361
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf {
 // src: PC_PDB_2019 0x142318bc0 (declaration types; members are read and written at byte offsets)
+namespace Scaleform
+{
+    namespace GFx
+    {
+        struct ConstShapeWithStyles
+        {
+            char pad0[0x18];
+            uint8_t Flags; // +0x18
+        };
+    }
+}
+
 
 extern uint8_t Scaleform_RefCountImplCore_vftable[];
 extern uint8_t Scaleform_GFx_ShapeDataBase_vftable[];
@@ -271,7 +283,7 @@ uint8_t* Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(uint8_t* self, uin
     *(uint64_t*)(self + 0x10) = *(uint64_t*)(o + 0x10);
     t0 = *(uint8_t*)(o + 0x18);
     *(uint64_t*)(self + 0x20) = (uint64_t)0;
-    *(uint8_t*)(self + 0x18) = (uint8_t)t0;
+    ((Scaleform::GFx::ConstShapeWithStyles*)self)->Flags = (uint8_t)t0;
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ConstShapeWithStyles_vftable;
     ((uint64_t*)(self + 0x30))[0] = (uint64_t)0;
     *(uint64_t*)(self + 0x38) = (uint64_t)0;
@@ -820,7 +832,7 @@ void Scaleform_RefCountImplCore_dtor(void* self);
 // Slot 12 of the global heap allocator's vtable releases a block.
 struct AllocVTable {
     void* reserved[12];
-    void (*release)(void* allocator, void* block);
+    void (*Free)(void* allocator, void* block);
 };
 
 struct Allocator {
@@ -866,7 +878,7 @@ void Scaleform_GFx_ConstShapeWithStyles_dtor(ConstShapeWithStyles* self)
     }
 
     Allocator* allocator = (Allocator*)Scaleform_Memory_pGlobalHeap;
-    allocator->vtable->release(allocator, self->Styles);
+    allocator->vtable->Free(allocator, self->Styles);
     Scaleform_RefCountImplCore_dtor(self);
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_dtor
@@ -971,7 +983,7 @@ void Scaleform_GFx_ShapeSwfReader_dtor(ShapeSwfReader* apThis)
 struct HandleInner {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(void* arg);
+    virtual void Release(void* arg);
 };
 
 struct HandleTarget {
@@ -988,7 +1000,7 @@ HandleHolder* Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_operator_assign_G
 {
     HandleTarget* current = holder->pObject;
     if (current) {
-        current->inner.unk10(value);
+        current->inner.Release(value);
     }
     holder->pObject = (HandleTarget*)value;
     return holder;
@@ -1174,7 +1186,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t) = 0;
+    virtual uint64_t Alloc(uint64_t, uint64_t, uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -1184,7 +1196,7 @@ uint64_t Scaleform_AllocatorBaseGH_259_Alloc(uint64_t arg1, uint64_t size, uint6
     uint32_t outputValue1;
     const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
     outputValue1 = 0x103;
-    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Invoke(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Alloc(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
     return callResult1;
 }
 }   // namespace ns_Scaleform_AllocatorBaseGH_259_Alloc
@@ -1208,7 +1220,7 @@ ShapeMeshProvider** Scaleform_GFx_ShapeBaseCharacterDef_BindResourcesInStyles(Sh
 {
     ShapeMeshProvider* holder = object->pShapeMeshProvider;
     if (holder != NULL)
-        holder->unknown010.unknown008();
+        holder->unknown010.AddRef();
     *destination = object->pShapeMeshProvider;
     return destination;
 }
@@ -1324,7 +1336,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual ShapeDataBase* vf14(void*, int, void*);
+    virtual ShapeDataBase* AllocAutoHeap(void*, int, void*);
 };
 
 struct ShapeDataBase
@@ -1356,7 +1368,7 @@ ShapeDataBase* ConstShapeNoStyles::Scaleform_GFx_ConstShapeNoStyles_Clone()
 {
     int tmp;
     tmp = 0x47;
-    ShapeDataBase* result = Scaleform_Memory_pGlobalHeap->vf14(this, 0x20, &tmp);
+    ShapeDataBase* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x20, &tmp);
     if (0 != result)
     {
         (&result->m0)[0] = Scaleform_RefCountImplCore_vftable;
@@ -1389,7 +1401,7 @@ public:
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t, uint64_t) = 0;
+    virtual uint64_t AllocAutoHeap(uint64_t, uint32_t, uint64_t) = 0;
 };
 uint64_t Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(uint64_t, uint64_t);
 
@@ -1400,7 +1412,7 @@ uint64_t Scaleform_GFx_ConstShapeWithStyles_Clone(uint64_t self)
     uint32_t outputValue1;
     const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
     outputValue1 = 0x47;
-    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Invoke(self, 0x50, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->AllocAutoHeap(self, 0x50, reinterpret_cast<uintptr_t>(&outputValue1));
     if (!(callResult1 == 0)) {
         const uint64_t callResult2 = Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(callResult1, self);
         return callResult2;
@@ -1431,9 +1443,9 @@ void Scaleform_GFx_ConvertSwfLineStyles(void)
 }
 
 // @f4 0x14231a370  Scaleform/gfx/GFx_ShapeSwf.cpp:302
-// src: reasoned name — flag-mask normalizer. Copies the low ten flag bits into
+// src: PDB 1.10.155 name Scaleform::GFx::StrokeStyleSwfReader::ConvertSwfLineStyles; description (ours): — flag-mask normalizer. Copies the low ten flag bits into
 // the result, with a combined-flag case for the pair of bits 1 and 2.
-uint32_t NormalizeFlagMask(uint32_t flags) {
+uint32_t Scaleform_GFx_StrokeStyleSwfReader_ConvertSwfLineStyles(uint32_t flags) {
     uint32_t result = 0;
     if (flags & 1u) result = 1u;
     if (flags & 2u) result |= 2u;
@@ -1478,7 +1490,7 @@ struct VirtualClass
     virtual void unknown010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
+    virtual void GetIdentityBounds();
 };
 
 struct ShapeMeshProvider
@@ -1495,7 +1507,7 @@ struct ImageShapeCharacterDef
 
 ImageShapeCharacterDef* Scaleform_GFx_ImageShapeCharacterDef_GetBoundsLocal(ImageShapeCharacterDef* object, ImageShapeCharacterDef* source)
 {
-    object->pShapeMeshProvider->unknown010.unknown028();
+    object->pShapeMeshProvider->unknown010.GetIdentityBounds();
     return source;
 }
 }   // namespace ns_Scaleform_GFx_ImageShapeCharacterDef_GetBoundsLocal
@@ -1646,6 +1658,18 @@ void* Unk::Scaleform_ArrayBase_GetSize_StrokeStyleType()
 
 // @f4 0x14231a9a0  Scaleform/gfx/GFx_ShapeSwf.cpp:1397
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_GetStrokeStyle {
+namespace Scaleform
+{
+    namespace GFx
+    {
+        struct ConstShapeWithStyles
+        {
+            char pad0[0x20];
+            uint64_t Styles; // +0x20
+        };
+    }
+}
+
 namespace Scaleform {
 namespace Render {
 struct StrokeStyleType {
@@ -1667,7 +1691,7 @@ Scaleform::Render::StrokeStyleType& Scaleform_GFx_ConstShapeWithStyles_GetStroke
   uint32_t count = *(const uint32_t*)((const char*)self + 0x28);
   return p = *(Scaleform::Render::StrokeStyleType*)((uint64_t)(idx - 1) * 0x28 +
                                                          (uint64_t)count * 0x10 +
-                                                         *(const uint64_t*)((const char*)self + 0x20));
+                                                         ((Scaleform::GFx::ConstShapeWithStyles*)self)->Styles);
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_GetStrokeStyle
 
@@ -4182,7 +4206,7 @@ void ArrayDataBase<Render::FillStyleType, AllocatorGH<Render::FillStyleType, 259
 
 // @f4 0x14231dd50  Scaleform/gfx/GFx_ShapeSwf.h:245
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal {
-// Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal: calls virtual function 14 of the object held at +0x28.
+// Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal: calls SetRectBoundsLocal of the object held at +0x28.
 // src: reasoned (name unknown)
 class ShapeDataBase {
 public:

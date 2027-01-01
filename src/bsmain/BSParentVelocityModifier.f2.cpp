@@ -71,7 +71,7 @@ struct NiPSysData {
 struct BSParentVelocityModifier;
 struct VelocityModifierMethods {
   void *inherited[42];
-  void (*reset)(BSParentVelocityModifier *);
+  void (*HandleReset)(BSParentVelocityModifier *);
 };
 struct BSParentVelocityModifier {
   VelocityModifierMethods *methods;
@@ -87,7 +87,7 @@ bool BSParentVelocityModifier_Update(BSParentVelocityModifier *self, float afTim
   if (apData->m_usActive) {
     NiNode *pParent = self->emitter->m_pkParent;
     if (!pParent) {
-      self->methods->reset(self);
+      self->methods->HandleReset(self);
       return true;
     }
     if (self->lastPosition == NiPoint3_ZERO) {

@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementAvoidBoxManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include "Setting.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
+#include "BSTArray.inl"
 
 struct FindAvoidBoxOperationByNumericID;
 
@@ -472,21 +474,11 @@ void* MovementAvoidBoxOperation_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142531ae0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MovementAvoidBoxOperation {
-struct MovementAvoidBoxOperation;  // MovementAvoidBoxOperation
-
-// BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>
-struct MovementAvoidBoxOperationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct MovementAvoidBoxOperation {
+    uint64_t f[10];   // size 0x50
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t MovementAvoidBoxOperationArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 80  /* sizeof(MovementAvoidBoxOperation) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_MovementAvoidBoxOperation
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_MovementAvoidBoxOperation::MovementAvoidBoxOperation, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142531b20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Clear {
@@ -558,8 +550,8 @@ void BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::DestructItems(
 }   // namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x142531bd0  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize50(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x50);
 }
 

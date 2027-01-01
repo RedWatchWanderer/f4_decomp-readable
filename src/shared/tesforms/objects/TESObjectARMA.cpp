@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/TESObjectARMA in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -36,6 +37,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x14032dd10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -413,7 +415,7 @@ class BGSTextureSet : public TESForm {};
 class BGSArtObject : public TESForm {};
 class BGSFootstepSet : public TESForm {};
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
-extern void SetDwordBitAt10Mask8(unsigned *, bool);
+extern void TESForm_SetInitialized(unsigned *, bool);
 
 struct BGSModelMaterialSwap {
   virtual void Destroy();
@@ -497,7 +499,7 @@ void TESObjectARMA::InitItemImpl() {
       pArtObject = dynamic_cast<BGSArtObject *>(TESForm_GetFormByNumericID(uiid));
     }
   }
-  SetDwordBitAt10Mask8(reinterpret_cast<unsigned *>(this), true);
+  TESForm_SetInitialized(reinterpret_cast<unsigned *>(this), true);
 }
 }   // namespace ns_TESObjectARMA_InitItemImpl
 
@@ -536,22 +538,6 @@ public:
     char swapData[0x40 - 0x38];
 };
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-
-    void IncRefCount() throw() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 class Actor;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -650,7 +636,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -1107,7 +1093,7 @@ struct TESObjectARMA {
 // The follow-up call.  src: traced callee
 extern "C" void TESObjectARMA_UpdateBipedFacebonesModel(void* pSelf, int index, bool bFlag);
 
-// Applies the element handler and then the follow-up.  src: reasoned name
+// Applies the element handler and then the follow-up.  src: PDB 1.10.155 (name)
 void TESObjectARMA::SetBipedModel(int aeSex, void* apModelName)
 {
     BGSModelMaterialSwap* pElement = &m_elements[aeSex];
@@ -1118,7 +1104,7 @@ void TESObjectARMA::SetBipedModel(int aeSex, void* apModelName)
 
 // @f4 0x14032f260  shared/tesforms/objects/TESObjectARMA.cpp:562
 namespace ns_TESObjectARMA_UpdateBipedFacebonesModel {
-// 260-character formatting buffer. FormatFixedString260 writes the formatted
+// 260-character formatting buffer. BSStringT_char_FixedLengthMemoryManagementPol_SPrintF writes the formatted
 // text into it and leaves the resulting character pointer in "text".
 class BSStaticStringT_260
 {
@@ -1150,7 +1136,7 @@ public:
     static void GetChargenModelName(char* buffer, unsigned int size, const char* model, bool unk);
 };
 
-int FormatFixedString260(BSStaticStringT_260* out, const char* format, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* out, const char* format, ...);
 
 extern BSResource::IEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1211,7 +1197,7 @@ void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
         BSStaticStringT_260 fullFaceBonesPath;
         if (faceBonesFile[0] == 0)
             TESNPC::GetChargenModelName(faceBonesFile, 260, pmodelName, false);
-        FormatFixedString260(&fullFaceBonesPath, "Meshes\\%s", faceBonesFile);
+        BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&fullFaceBonesPath, "Meshes\\%s", faceBonesFile);
         const char* pathText = fullFaceBonesPath.pString;
         if (pathText == 0) pathText = "";
         BSResource::IEntryDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1907,43 +1893,10 @@ void* TESObjectARMA_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESObjectARMA_scalar_deleting_dtor
 
 // @f4 0x1403303d0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_TESRace_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<TESRace*, BSTArrayHeapAllocator>::Add(TESRace*&&);
 
 // @f4 0x140330430  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_AddUninitialized {
-struct TESRace;  // TESRace
-
-// BSTArray<TESRace*, BSTArrayHeapAllocator>
-struct TESRacePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESRacePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESRace*));
-}
-}   // namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESRace*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140330470  bscore/BSTScatterTable.h:1665
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1960,25 +1913,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_NiPoint3(void*, uint32
 }
 
 // @f4 0x1403304c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_Clear {
-struct TESRace;  // TESRace
-
-// BSTArray<TESRace*, BSTArrayHeapAllocator>
-struct TESRacePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESRacePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_Clear
+template void BSTArray<TESRace*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140330540  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectARMA_105_Create {
@@ -2151,17 +2086,7 @@ void BSTScatterTableKernel_InitializeTable_NiPoint3(char* apThis, Entry20* apTab
 }
 
 // @f4 0x140330690  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_TESRace_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<TESRace*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1403306e0  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
@@ -2225,19 +2150,7 @@ void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(unsigned char* table)
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x1403307f0  bscore/BSTArray.inl:1146
-void BSTArray_TESRace_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<TESRace*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140330860  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator {

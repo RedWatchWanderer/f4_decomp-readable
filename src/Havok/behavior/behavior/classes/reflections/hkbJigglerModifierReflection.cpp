@@ -8,7 +8,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de49e0  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierReflection.cpp:134
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbJigglerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -20,7 +20,7 @@ void finishLoadedObjecthkbJigglerModifier(void* apThis)
 
 // @f4 0x141de4a00  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierReflection.cpp:140
 namespace ns_cleanupLoadedObjecthkbJigglerModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbJigglerModifier;
 

@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptTeleportEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <atomic>
@@ -10,6 +11,7 @@
 #include "shared/Member18_Object.h"
 #include "shared/RefCountedObject.h"
 #include "BSScript_ErrorLogger.h"
+#include "BSFixedString.h"
 
 // @f4 0x14146c010  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:33
 namespace ns_GameScript_TeleportEventHandler_ctor {
@@ -368,12 +370,6 @@ void GameScript_TeleportEventHandler_DumpEventInformationToLog(uint8_t* self, ui
 namespace ns_BGSGameScriptTeleportEventHandler_lambda_4a19ab8e_operator_call {
 struct lambda_4a19ab8e { const char* apLinePrefix; };   // the members used here
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
-
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct BSStaticStringT_1024
 {
@@ -714,7 +710,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTeleportE
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler
 
 // @f4 0x142bfba00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptTeleportEventHandler;
 void BSFixedString_dtor(void *object);
@@ -723,7 +719,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTeleportEventHandle
 
 // @f4 0x142bfba10
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptTeleportEventHandler;
 void BSFixedString_dtor(void *object);
@@ -733,7 +729,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandle
 
 // @f4 0x142bfba20
 namespace ns_atexit_sOnPlayerTeleportEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnPlayerTeleportEventC'
 
 extern char sOnPlayerTeleportEventC;
 void BSFixedString_dtor(void *object);
@@ -743,7 +739,7 @@ void atexit_sOnPlayerTeleportEventC() { BSFixedString_dtor(&sOnPlayerTeleportEve
 
 // @f4 0x142bfba30
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptTeleportEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptTeleportEventHandler;
 void BSFixedString_dtor(void *object);
@@ -752,7 +748,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptTeleportEventHandler()
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptTeleportEventHandler
 
 // @f4 0x142bfba40
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptTeleportEventHandler;
 void BSFixedString_dtor(void *object);
@@ -761,7 +757,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptTeleportEventHandler(
 
 // @f4 0x142bfba50
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler;
 void BSFixedString_dtor(void *object);

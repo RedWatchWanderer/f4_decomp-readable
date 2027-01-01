@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptTimerEventHandler in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <atomic>
@@ -28,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_Object.h"
+#include "BSTArray.inl"
 
 // @f4 0x14146c770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptTimerEventHandler_lambda_3917b636_operator_call {
@@ -4022,7 +4024,7 @@ struct CachedErrorMessageImpl {
 // +0x1e8.  src: reasoned name (BSScript error sink)
 struct BSReportTargetVtbl {
     uint8_t pad000[0x1E8];                                            // 0x000
-    void (__fastcall* report)(void* self, void* message, uint32_t code);  // 0x1E8
+    void (__fastcall* PostCachedErrorToLogger)(void* self, void* message, uint32_t code);  // 0x1E8
 };
 
 struct BSReportTarget {
@@ -4048,7 +4050,7 @@ void BSScript_ReportCachedErrorMessage(BSReportTarget* self, void* aFunctorOrStr
     message.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_vftable;
     BSFixedString_ctor(&message.reference);
 
-    self->vtbl->report(self, &message, aSeverity);
+    self->vtbl->PostCachedErrorToLogger(self, &message, aSeverity);
 
     BSFixedString_dtor(&message.reference);
     BSScript_ICachedErrorMessage_dtor(&message);
@@ -5750,7 +5752,7 @@ class Callable {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void* Slot02(int* first, float* second);
+    virtual void* _Do_call(int* first, float* second);
 };
 
 struct std__Func_class {
@@ -5765,7 +5767,7 @@ void* std_Func_class_operator_call_BSContainer_uint(const std__Func_class* funct
     if (!impl) {
         std::_Xbad_function_call();
     }
-    return impl->Slot02(&_Vx0, &_Vx1);
+    return impl->_Do_call(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSContainer_uint
 
@@ -6460,21 +6462,11 @@ uint32_t GameScript_Internal_ScriptTimerPtrArray::Add(const GameScript_Internal_
 
 // @f4 0x141473300  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TimerEventHandler {
-struct GameScript_TimerEventHandler_WaitingTimer;  // GameScript::TimerEventHandler::WaitingTimer
-
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>
-struct GameScript_TimerEventHandler_WaitingTimerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct WaitingTimer {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t GameScript_TimerEventHandler_WaitingTimerArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(GameScript::TimerEventHandler::WaitingTimer) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_TimerEventHandler
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141473340  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ScriptTimer {
@@ -6896,10 +6888,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_7e5af306_GetErrorMsg(Messag
 
 // @f4 0x1414738e0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_914ba33a_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -7145,23 +7133,11 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_f81463f1_GetErrorMsg(Messag
 
 // @f4 0x141473d00  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_TimerEventHandler {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_TimerEventHandler(uint32_t count);
+struct WaitingTimer {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_TimerEventHandler(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
 }   // namespace ns_BSTArray_InitialReserve_TimerEventHandler
+template bool BSTArray<ns_BSTArray_InitialReserve_TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141473d40  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_ScriptTimer {
@@ -7350,19 +7326,11 @@ uint32_t BSTBinaryHeap<BSTSmartPointer<GameScript::Internal::ScriptTimer>, GameS
 
 // @f4 0x141473f90  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TimerEventHandler {
-struct GameScript_TimerEventHandler_WaitingTimer;  // GameScript::TimerEventHandler::WaitingTimer
-
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>
-struct GameScript_TimerEventHandler_WaitingTimerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct WaitingTimer {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void GameScript_TimerEventHandler_WaitingTimerArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(GameScript::TimerEventHandler::WaitingTimer) */);
-}
 }   // namespace ns_BSTArray_MoveItems_TimerEventHandler
+template void BSTArray<ns_BSTArray_MoveItems_TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141473fc0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_ScriptTimer {

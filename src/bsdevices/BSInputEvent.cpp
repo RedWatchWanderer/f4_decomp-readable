@@ -286,7 +286,7 @@ struct KinectEvent {
     void Init(void* first, void* second);
 };
 
-// src: reasoned; resets the event value, copies both names (BSFixedString_operator_assign) and clears the handled flag. Name unknown.
+// src: reasoned; resets the event value, copies both names (BSFixedString_operator_assign) and clears the handled flag.
 void KinectEvent::Init(void* astrEventName, void* astrHeard)
 {
     eHandled = InputEvent::HR_UNHANDLED;
@@ -1283,7 +1283,7 @@ void InitializeUnmappedFixedString()
 }   // namespace ns_init_IDEvent_UnmappedEventSC
 
 // @f4 0x142bfd9f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IDEvent::DisabledEventSC'
 
 extern char IDEvent_DisabledEventSC;
 void BSFixedString_dtor(void *object);
@@ -1292,7 +1292,7 @@ void atexit_IDEvent_DisabledEventSC() { BSFixedString_dtor(&IDEvent_DisabledEven
 
 // @f4 0x142bfda00
 namespace ns_atexit_IDEvent_UnmappedEventSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IDEvent::UnmappedEventSC'
 
 extern char IDEvent_UnmappedEventSC;
 void BSFixedString_dtor(void *object);

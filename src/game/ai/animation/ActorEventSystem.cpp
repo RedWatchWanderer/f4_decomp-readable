@@ -1932,7 +1932,7 @@ void init_ResponseDefinitionRootDirSC()
 }   // namespace ns_init_ResponseDefinitionRootDirSC
 
 // @f4 0x142be72e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ResponseDefinitionRootDirSC'
 
 extern char ResponseDefinitionRootDirSC;
 void BSFixedString_dtor(void *object);
@@ -1941,7 +1941,7 @@ void atexit_ResponseDefinitionRootDirSC() { BSFixedString_dtor(&ResponseDefiniti
 
 // @f4 0x142be72f0
 namespace ns_atexit_BSTSingletonImplicit_instance_IHandlerFunctor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IHandlerFunctor<Actor,BSFixedString> >,256,BSTSingle...'
 
 extern char instance_at_8_ActorEventSystem;
 void BSTScatterTableBase_dtor_IHandlerFunctor(void *object);

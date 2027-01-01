@@ -9,6 +9,7 @@
 #include "shared/NiTFlags.h"
 #include "BSFixedString.h"
 #include "NiBound.h"
+#include "NiPointer.h"
 
 
 // src: PDB 1.10.155
@@ -22,11 +23,6 @@ class bhkNPCollisionObjectBase;
 class bhkNPCollisionObject;
 
 
-// src: PDB 1.10.155
-template <class T>
-struct NiPointer {
-	T* m_pObject;
-};
 
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -247,11 +243,11 @@ void bhkNPCollisionProxyObject::UpdateWorldData(NiUpdateData& __formal)
 	unsigned int flags; // Q14: the collision object's flag word, kept for the bytes (403 B with it, 398 B without; the PDB lists no such local)
 	bhkNPCollisionObject* flaggedObject;
 
-	bhkNPCollisionObject* collisionObject = spCollisionObject.m_pObject;
-	bhkPhysicsSystem* physicsSystem = collisionObject->spSystem.m_pObject;
+	bhkNPCollisionObject* collisionObject = spCollisionObject;
+	bhkPhysicsSystem* physicsSystem = collisionObject->spSystem;
 	if (physicsSystem == nullptr || physicsSystem->spSystemInstance == nullptr ||
 		collisionObject->IsBodyStaticOrKeyframed() ||
-		((flaggedObject = spCollisionObject.m_pObject),
+		((flaggedObject = spCollisionObject),
 			(flags = flaggedObject->m_uFlags.Flags),
 			(static_cast<unsigned char>(flags >> 6) & 1) != 0)) {
 		if (m_pkSceneObject != nullptr) {
@@ -261,10 +257,10 @@ void bhkNPCollisionProxyObject::UpdateWorldData(NiUpdateData& __formal)
 		NiTransform bodyWorldTransf;
 		hkTransformf worldTransf;
 		unsigned int bodyIdStorage;
-		bhkPhysicsSystem* psystem = flaggedObject->spSystem.m_pObject;
+		bhkPhysicsSystem* psystem = flaggedObject->spSystem;
 		if (psystem->getBhkWorld() != nullptr) {
-			bhkNPCollisionObject* currentObject = spCollisionObject.m_pObject;
-			bhkPhysicsSystem* currentSystem = currentObject->spSystem.m_pObject;
+			bhkNPCollisionObject* currentObject = spCollisionObject;
+			bhkPhysicsSystem* currentSystem = currentObject->spSystem;
 			unsigned int* bodyIdAddress; // Q14: the body-id slot address, kept for the bytes (403 B with it, 389 B without; the PDB lists no such local)
 			if (currentSystem != nullptr) {
 				bodyIdAddress = bhkPhysicsSystem_GetBodyId(currentSystem, &bodyIdStorage, currentObject->uiSystemBodyIdx);

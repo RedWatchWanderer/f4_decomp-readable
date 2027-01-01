@@ -5052,7 +5052,7 @@ void BSScriptInternalVirtualMachine_lambda_94a0b9b0_operator_call(lambda_6f50e4a
 
 // @f4 0x14274bcc0  bsscript/BSScriptInternalVirtualMachine.cpp:1509
 namespace ns_BSScript_Internal_VMProcess {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: BSScript::Internal::VMProcess
 void BSScript_Internal_CodeTasklet_Process();
 
 void BSScript_Internal_VMProcess(void)
@@ -8821,7 +8821,7 @@ struct BSTCommonStaticMessageQueue
     void ForEach(DumpEmptyWaitingCallsFunctor& akFunctor) const;
 };
 
-SuspendedStack* BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(BSTLocklessQueue_PtrMultiProdCons* queue);
+SuspendedStack* BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(BSTLocklessQueue_PtrMultiProdCons* queue);
 void BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(BSTLocklessQueue_PtrMultiProdCons* queue, SuspendedStack* item);
 void BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(void* map, const unsigned int* key, const unsigned int* value);
 void BSScript_Stack_DumpDebugInfo_BSTSmartPointer(BSScript_Stack* stack, void* funcCallQuery, void* logger);
@@ -8850,7 +8850,7 @@ void BSTCommonStaticMessageQueue::ForEach(DumpEmptyWaitingCallsFunctor& akFuncto
     bool bHaveEntry;
     do
     {
-        SuspendedStack* pSuspended = BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(&this->pLLQueue->Queued);
+        SuspendedStack* pSuspended = BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(&this->pLLQueue->Queued);
         if (pSuspended)
         {
             if (pSuspended->pStack->uiFrames == 0)
@@ -8876,7 +8876,7 @@ void BSTCommonStaticMessageQueue::ForEach(DumpEmptyWaitingCallsFunctor& akFuncto
         if (!bKeepRotating)
             break;
 
-        SuspendedStack* pmessage = BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(&this->pLLQueue->Queued);
+        SuspendedStack* pmessage = BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(&this->pLLQueue->Queued);
         if (pmessage)
             BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(&this->pLLQueue->Queued, pmessage);
         else
@@ -9140,7 +9140,7 @@ namespace Internal {
 class IFuncCallQuery;
 }
 }
-void * PopPointer(LockFreePointerRing *);
+void * BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(LockFreePointerRing *);
 void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t a1,uint64_t *a2);
 namespace BSScript {
 namespace Internal {
@@ -9184,7 +9184,7 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t self,uint64_t *a
     }
     if (v5 != 0) {
         do {
-            v2 = ((uint8_t *)(PopPointer((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
+            v2 = ((uint8_t *)(BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
             if (v2 != (uint8_t *)0x0) {
                 if (*(uint8_t **)(v2 + 8) != (uint8_t *)0x0) {
                     ((BSScript::Internal::IFuncCallQuery *)(*(uint8_t **)(v2 + 8)))->PreSave(*(BSScript::IVMSaveLoadInterface *)((uint8_t *)*akFunctor));
@@ -9199,7 +9199,7 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t self,uint64_t *a
         } while ((v5 != 0) && (bcontinue));
         bcontinue = true;
         while ((v5 != 0 && (v5 = v5 + -1, bcontinue))) {
-            v2 = ((uint8_t *)(PopPointer((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
+            v2 = ((uint8_t *)(BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
             if (v2 != (uint8_t *)0x0) {
                 BSTLocklessQueue_PtrMultiProdCons_Add_BSScript((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800),v2);
             }

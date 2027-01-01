@@ -1,8 +1,10 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/BSIntToType.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x141313f40 (GameScript::Internal::CustomEventRelay::RelayEvent; the name, the parameters and the
 // locals)
@@ -16,14 +18,6 @@ namespace BSStringPool
 // BSFixedString stands in as a private copy of the shared header's class: this row needs its constructor and
 // destructor, which the shared header does not declare yet (Q5 debt).
 // src: PDB 1.10.155 (class BSFixedString: the member, the constructor and the destructor)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (operator== over two BSFixedString, the free function), with the body of the game's own copy
 inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)

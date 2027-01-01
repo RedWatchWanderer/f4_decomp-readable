@@ -1,4 +1,5 @@
 // Functions of shared/animation/BGSSynchronizedAnimationManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
@@ -69,6 +70,8 @@
 #include "enums/BSEventNotifyControl.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 class hkbCharacter;
 template <class L, class R> struct ArrayEqualFunctor;
@@ -126,17 +129,6 @@ public:
   unsigned int formID;
   unsigned short inGameFormFlags;
   unsigned char formType;
-};
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  volatile long uiRefCount;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {
@@ -196,7 +188,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
@@ -1646,7 +1638,7 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton
 class ISynchronizedAnimationSingleton;
 extern ISynchronizedAnimationSingleton* ISynchronizedAnimationSingleton_pInstance;        // a pointer cleared with it
 
-// src: reasoned name (one instance of a lazy-static teardown, the partner of the initializer that fills
+// src: PDB 1.10.155 (name) (one instance of a lazy-static teardown, the partner of the initializer that fills
 // BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton). Clears the companion pointer, then destroys the cached result (without freeing it) and forgets it.
 void SynchronizedAnimationSingleton::KillSDM()
 {
@@ -2402,7 +2394,7 @@ struct StreamVTable
 {
     void (*reserved0)(void*);
     void (*reserved1)(void*);
-    void (*release)(void*);
+    void (*DoClose)(void*);
 };
 
 struct BSResource_Stream
@@ -2448,7 +2440,7 @@ int BGSSynchronizedAnimationManager_lambda_7be37b06_operator_call(Holder* holder
             oldFlags = syncData->uiFlags;
             newFlags = oldFlags & (long)0xfffffff1;
         } while (_InterlockedCompareExchange(&syncData->uiFlags, newFlags, oldFlags) != oldFlags);
-        syncData->vtable->release(syncData);
+        syncData->vtable->DoClose(syncData);
         BSResourceNiBinaryStream_dtor(&lframe);
     }
     return BSContainer::Continue;
@@ -3110,11 +3102,6 @@ enum ForEachResult {
     kStop = 1
 };
 }
-
-class BSFixedString {
-public:
-    const char* pData;
-};
 
 namespace BGSSynchronizedAnimationManager {
 struct SceneEventData {
@@ -5049,12 +5036,6 @@ CharacterData::CharacterData(const CharacterData& that)
 
 // @f4 0x1408170b0
 namespace ns_BGSSynchronizedAnimationManager_SceneEventData_ctor_2 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    const char* pData;
-};
 
 struct SceneEventData
 {
@@ -5306,7 +5287,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages to the pool allocator.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -5715,10 +5696,6 @@ extern "C" int BSContainer_HashMapDeleter_unsigned_int_SyncData_operator_call(vo
 
 // @f4 0x140817fd0  shared/animation/animationsystemutils_visitor.h:28
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ChangeRegistrationForTransformDelta {
-struct BSFixedString
-{
-    void* pData;                 // 0x00
-};
 
 extern void* BShkbAnimationGraph_GraphTypeName;
 
@@ -6331,50 +6308,10 @@ void* SynchronizedAnimationSingleton::SynchronizedAnimationSingleton_scalar_dele
 }   // namespace ns_SynchronizedAnimationSingleton_scalar_deleting_dtor
 
 // @f4 0x140818740  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BSTransformDeltaEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_BSTransformDeltaEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSTransformDeltaEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTransformDeltaEvent>* const&);
 
 // @f4 0x1408187a0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSource_BSTransformDeltaEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSource_BSTransformDeltaEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSource_BSTransformDeltaEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSource<BSTransformDeltaEvent>* const&);
 
 // @f4 0x140818800  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_Add {
@@ -6566,36 +6503,10 @@ uint32_t BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Add(BS
 }   // namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Add
 
 // @f4 0x140818c00  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSink_BSTransformDeltaEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSTEventSink_BSTransformDeltaEvent(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_BSTransformDeltaEvent
+template unsigned int BSTArray<BSTEventSink<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140818c40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSource {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSTEventSource(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSource
+template unsigned int BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140818c80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CharacterData {
@@ -6927,25 +6838,7 @@ QueuePosition2A00 ChunkedQueue2A00Reader::BSTObjectArena_CharacterData_BSTObject
 }   // namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Begin
 
 // @f4 0x140819010  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTEventSource {
-struct BSTEventSourceBSTransformDeltaEvent;  // BSTEventSource<BSTransformDeltaEvent>
-
-// BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSourceBSTransformDeltaEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSourceBSTransformDeltaEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTEventSource
+template void BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140819040  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_Clear {
@@ -7139,7 +7032,7 @@ struct BSTObjectArena {
 
 // Destructs every queued item, then unlinks every remaining page and, when
 // freePages is set, returns the whole free list to the pool.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory)
 {
     while (Size != 0) {
@@ -8201,23 +8094,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_SubgraphIdentifier_Hash(Context* conte
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_SubgraphIdentifier_Hash
 
 // @f4 0x14081a3d0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BSTEventSource {
-// A BSTArray on the engine heap, seen as its allocator and base parts.
-struct HeapArrayParts {
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;                // 10
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0x8 bytes
-// through a temporary heap-allocator functor.
-void BSTArray_InitialReserve_BSTEventSource(HeapArrayParts* array, uint32_t aiReserveSize)
-{
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), aiReserveSize, 0x8);
-}
-}   // namespace ns_BSTArray_InitialReserve_BSTEventSource
+template bool BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14081a410  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_CharacterData {
@@ -8299,18 +8176,7 @@ void SynchronizedAnimationSingletonSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_SynchronizedAnimationSingleton
 
 // @f4 0x14081a530  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTransformDeltaEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
-// destIndex inside the block.
-void BSTArray_MoveItems_BSTransformDeltaEvent(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTransformDeltaEvent
+template void BSTArray<BSTEventSink<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14081a560  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSSynchronizedAnimationInstance {
@@ -8591,74 +8457,7 @@ bool BSTScatterTableBase::BSTScatterTableBase_QContainsKeyImpl_SyncData(const un
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_SyncData
 
 // @f4 0x14081a910  bscore/bstevent.h:131
-namespace ns_BSTEventSource_BSTransformDeltaEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_BSTransformDeltaEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSTransformDeltaEvent_RegisterSink(BSTEventSource_BSTransformDeltaEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	lists->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSTransformDeltaEvent_RegisterSink
+template void BSTEventSource<BSTransformDeltaEvent>::RegisterSink(BSTEventSink<BSTransformDeltaEvent>*);
 
 // @f4 0x14081aac0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_uint_SyncData {
@@ -9020,21 +8819,7 @@ template BSTArrayIterator<BSTSmartPointer<BGSSynchronizedAnimationInstance, BSTS
 }   // namespace ns_BSTArray_RemoveAt_BGSSynchronizedAnimationInstance
 
 // @f4 0x14081af70  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTransformDeltaEvent {
-void BSTArray_RemoveFast_BSTransformDeltaEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTransformDeltaEvent
+template void BSTArray<BSTEventSink<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14081afd0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_BGSSynchronizedAnimationInstance_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator {
@@ -9065,7 +8850,7 @@ struct SyncAnimArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // Removes a run of elements beginning at the given index.  // src: PDB 1.10.155
-void BSTArray_RemoveFast_BSTSmartPointer_BGSSynchronizedAnimationInstance(void* self, uint32_t index, uint32_t count);
+void RemoveFast(void* self, uint32_t index, uint32_t count);
 
 // Remove the element at aWhere and return an iterator for the next element.  // src: PC_PDB_2019 0x14081afd0
 BSTArrayIterator<SyncAnimationRef>* BSTArray_RemoveFast_BGSSynchronizedAnimationInstance_BSTArrayIterator(SyncAnimArray* arr,
@@ -9075,7 +8860,7 @@ BSTArrayIterator<SyncAnimationRef>* BSTArray_RemoveFast_BGSSynchronizedAnimation
     SyncAnimationRef* items = (SyncAnimationRef*)arr->data;
     ArrayIndex index = ((__int64)aWhere.pCurrent - (__int64)items) >> 3;
 
-    BSTArray_RemoveFast_BSTSmartPointer_BGSSynchronizedAnimationInstance(arr, (uint32_t)index, 1);
+    RemoveFast(arr, (uint32_t)index, 1);
 
     if (arr->size == 0)
         result->pCurrent = nullptr;
@@ -9086,6 +8871,7 @@ BSTArrayIterator<SyncAnimationRef>* BSTArray_RemoveFast_BGSSynchronizedAnimation
 }   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_BGSSynchronizedAnimationInstance_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator
 
 // @f4 0x14081b040  bscore/BSTArray.inl:1146
+// src: PDB 1.10.155 name BSTArray::RemoveFast.
 struct Ref {
     void* vtbl;
     volatile long uiRefCount;
@@ -9111,11 +8897,10 @@ struct Arr {
     uint32_t cap;
     uint32_t size;
 
-    // src: reasoned name
-    void __fastcall RemoveRange(uint32_t idx, uint32_t count);
+    void __fastcall RemoveFast(uint32_t idx, uint32_t count);
 };
 
-void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
+void __fastcall Arr::RemoveFast(uint32_t idx, uint32_t count) {
     uint32_t tail = size - idx - count;
     uint32_t moveCnt = count;
     if (tail < count) {
@@ -9925,91 +9710,7 @@ void BSTScatterTableBase_SetAtImpl_BGSSynchronizedAnimationManager_2(HashMap* ma
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSynchronizedAnimationManager_2
 
 // @f4 0x14081bd00  bscore/bstevent.h:166
-namespace ns_BSTEventSource_BSTransformDeltaEvent_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_BSTransformDeltaEvent {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_BSTransformDeltaEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_BSTransformDeltaEvent_UnregisterSink(BSTEventSource_BSTransformDeltaEvent* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_BSTransformDeltaEvent(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_BSTransformDeltaEvent_UnregisterSink
+template void BSTEventSource<BSTransformDeltaEvent>::UnregisterSink(BSTEventSink<BSTransformDeltaEvent>*);
 
 // @f4 0x14081c080  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_begin {
@@ -10350,7 +10051,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bc28c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSynchronizedAnimationManager()
 {
@@ -10359,7 +10060,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSynchron
 
 // @f4 0x142bc28d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSynchronizedAnimationManager()
 {
@@ -10368,7 +10069,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSy
 
 // @f4 0x142bc28e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSynchronizedAnimationManager()
 {
@@ -10377,7 +10078,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSynchroni
 
 // @f4 0x142bc28f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSynchronizedAnimationManager()
 {
@@ -10386,7 +10087,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSynchronizedAn
 
 // @f4 0x142bc2900
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSynchronizedAnimationManager()
 {
@@ -10395,7 +10096,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSynchronize
 
 // @f4 0x142bc2910
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSynchronizedAnimationManager()
 {
@@ -10442,7 +10143,7 @@ void atexit_DeferredSceneRemovalA() {
 
 // @f4 0x142bc29a0
 namespace ns_atexit_SyncAnimData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SyncAnimData'
 
 extern char SyncAnimData_at_8;
 void BSTScatterTableBase_dtor_SubgraphIdentifier_SyncData(void *object);
@@ -10452,7 +10153,7 @@ void atexit_SyncAnimData() { BSTScatterTableBase_dtor_SubgraphIdentifier_SyncDat
 
 // @f4 0x142bc29b0
 namespace ns_atexit_SyncDataA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SyncDataA'
 
 extern char SyncDataA_at_8;
 void BSTScatterTableBase_dtor_uint_SyncData(void *object);

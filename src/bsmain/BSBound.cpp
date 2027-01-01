@@ -226,7 +226,7 @@ BSBound* BSBound_Find(NiObjectNET* apObject)
 
 // @f4 0x141cd79a0  bsmain/BSBound.cpp:135
 namespace ns_CreateNS_BSBound_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSBound::Create
 void BSBound_CreateObject();
 
 void CreateNS_BSBound_Create(void)
@@ -356,8 +356,8 @@ extern "C" void BSBound_SetCenter(TargetStruct* dest, SourceStruct* arCenter)
 }
 
 // @f4 0x141cd7b00  bsmain/BSBound.h:69
-// src: REASONED copies the observed fields in order.
-void CopyDword0To24And4To28And8To2C(uint32_t* dest, const uint32_t* arExtents) {
+// src: PDB 1.10.155 name BSBound::SetExtents; description (ours): copies the observed fields in order.
+void BSBound_SetExtents(uint32_t* dest, const uint32_t* arExtents) {
     dest[9] = arExtents[0];
     dest[10] = arExtents[1];
     dest[11] = arExtents[2];
@@ -396,7 +396,7 @@ void init_BSBound_ms_RTTI()
 }   // namespace ns_init_BSBound_ms_RTTI
 
 // @f4 0x142bfe730
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSBound::TagS'
 
 extern char BSBound_TagS;
 void BSFixedString_dtor(void *object);

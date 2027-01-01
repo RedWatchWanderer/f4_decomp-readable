@@ -28,7 +28,8 @@ void cleanupLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFr
 }
 
 // @f4 0x141994870  Havok/physics/physics/classes/reflections/hkFreeListArrayReflection.cpp:126
-void finishLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFree()
+// src: PDB 1.10.155 name finishLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperations.
+void finishLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperations()
 {
 }
 
@@ -47,22 +48,23 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFre(ValueBuffer* p)
 {
-    uint32_t* slot = &p->unk08;
+    uint32_t* slot = &p->m_size;
     *slot = 0;
-    int32_t count = p->count;
+    int32_t count = p->m_capacityAndFlags;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 64;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(p->data, bytes);
+        allocator->bufFree(p->m_data, bytes);
     }
-    p->data = 0;
-    p->count = static_cast<int32_t>(0x80000000u);
+    p->m_data = 0;
+    p->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFre
 
 // @f4 0x1419948f0  Havok/physics/physics/classes/reflections/hkFreeListArrayReflection.cpp:180
-void finishLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8()
+// src: PDB 1.10.155 name finishLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstance.
+void finishLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstance()
 {
 }
 

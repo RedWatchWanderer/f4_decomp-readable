@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDTargetHealthModel in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -13,21 +14,12 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "types/HUDEnemyHealthDisplayEvent.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ad9b30  game/interface/hud/HUDTargetHealthModel.cpp:84
 #pragma push_macro("DEFER")
 namespace ns_HUDTargetHealthModel_UpdateHUDModel {
 class HUDTargetHealthModel;
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-
-private:
-    const char* pData;
-};
 
 struct HUDEnemyHealthDisplayData {
     BSFixedString TargetName;

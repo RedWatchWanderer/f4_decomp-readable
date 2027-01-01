@@ -172,7 +172,7 @@ struct PostFlushNotify {
     bool TryAbort();
 };
 
-// src: reasoned; claims the state (0 to 1) atomically; true when this call claimed it. Name unknown.
+// src: reasoned; claims the state (0 to 1) atomically; true when this call claimed it.
 bool PostFlushNotify::TryAbort()
 {
     return _InterlockedCompareExchange(&State, 1, 0) == 0;
@@ -188,7 +188,7 @@ struct PostFlushNotify {
     void Aborted();
 };
 
-// src: reasoned; marks the state done (2) after a full fence. Name unknown.
+// src: reasoned; marks the state done (2) after a full fence.
 void PostFlushNotify::Aborted()
 {
     _mm_mfence();

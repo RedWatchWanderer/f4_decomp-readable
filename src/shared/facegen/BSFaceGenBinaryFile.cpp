@@ -774,7 +774,7 @@ struct ObjectInterface
     virtual void unknown010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual uint64_t unknown028(void* source, uint32_t expected);
+    virtual uint64_t DoRead(void* source, uint32_t expected);
 };
 
 struct NiBinaryStream : ObjectInterface
@@ -789,12 +789,12 @@ bool BSFaceGenUtils_Read(NiBinaryStream& object, void* source, uint32_t size, ui
     uint64_t compared;
     if (size == 1 || size == 2 || size == 4)
     {
-        added = object.unknown028(source, itoRead);
+        added = object.DoRead(source, itoRead);
         compared = added;
     }
     else
     {
-        added = object.unknown028(source, itoRead);
+        added = object.DoRead(source, itoRead);
         compared = (uint32_t)added;
     }
     object.m_uiAbsoluteCurrentPos += added;
@@ -1131,7 +1131,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenBinaryFile()
 }
 
 // @f4 0x142bb6f20
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile()
 {
@@ -1139,7 +1139,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBin
 
 // @f4 0x142bb6f30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile()
 {

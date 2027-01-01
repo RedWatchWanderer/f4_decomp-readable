@@ -4731,7 +4731,7 @@ void InitINISetting_bUsePreCulledObjects_Display()
 
 // @f4 0x142c08df0
 namespace ns_atexit_BSPreCulledObjects_IDto3Dmap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPreCulledObjects::IDto3Dmap'
 
 extern char BSPreCulledObjects_IDto3Dmap_at_8;
 void BSTScatterTableBase_dtor_NiPointer_NiAVObject(void *object);
@@ -4741,7 +4741,7 @@ void atexit_BSPreCulledObjects_IDto3Dmap() { BSTScatterTableBase_dtor_NiPointer_
 
 // @f4 0x142c08e00
 namespace ns_atexit_BSPreCulledObjects_IDtoCallbackMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPreCulledObjects::IDtoCallbackMap'
 
 extern char BSPreCulledObjects_IDtoCallbackMap_at_8;
 void BSTScatterTableBase_dtor_BSTTuple_bool(void *object);
@@ -4751,7 +4751,7 @@ void atexit_BSPreCulledObjects_IDtoCallbackMap() { BSTScatterTableBase_dtor_BSTT
 
 // @f4 0x142c08e10
 namespace ns_atexit_BSPreCulledObjects_ObjToCallbackMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPreCulledObjects::ObjToCallbackMap'
 
 extern char BSPreCulledObjects_ObjToCallbackMap_at_8;
 void BSTScatterTableBase_dtor_NiAVObject_BSTTuple(void *object);
@@ -4842,7 +4842,7 @@ void atexit_BSPreCulledObjects_PreCulledShadowIDA()
 
 // @f4 0x142c08f40
 namespace ns_atexit_BSPreCulledObjects_VisibleTrackedIDSet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPreCulledObjects::VisibleTrackedIDSet'
 
 extern char BSPreCulledObjects_VisibleTrackedIDSet_at_8;
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(void *object);
@@ -4851,7 +4851,7 @@ void atexit_BSPreCulledObjects_VisibleTrackedIDSet() { BSTScatterTableBase_dtor_
 }   // namespace ns_atexit_BSPreCulledObjects_VisibleTrackedIDSet
 
 // @f4 0x142c08f50
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPreCulledObjects::VisibleTrackedObjSet'
 
 extern char BSPreCulledObjects_VisibleTrackedObjSet_at_8;
 void BSTScatterTableBase_dtor_NiAVObject_BSTSetKeyValuePolicy(void *object);

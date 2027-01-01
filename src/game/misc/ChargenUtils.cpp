@@ -82,6 +82,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTArray_BSTArray_Entry.h"
 #include "layout/BSTArray_Group.h"
+#include "BSTArray.inl"
 
 namespace BSResource { struct ID; }
 
@@ -4751,7 +4752,7 @@ extern "C" void* BGSCharacterTint_Entries_GetEntryByID(void* pTable, uint16_t ui
 
 // The scale applied to the looked-up byte.  src: reasoned name
 
-// Returns the element's scaled value or its virtual fallback.  src: reasoned name
+// Returns the element's scaled value or its virtual fallback.  src: PDB 1.10.155 (name)
 float BGSChargenUtils::GetFacePartCustomizationEntryValue(uint32_t auiGroupIndex, uint32_t auiEntryIndex)
 {
     if (auiGroupIndex >= FacePartCustomizationGroupEntriesA_iSize ||
@@ -7767,7 +7768,7 @@ struct BSResource_REntryCache {
     uint32_t MaxActive;
     uint32_t Misses;
 
-    void LockRead(SpinWait& arWait)
+    void AcquireReadCtrl(SpinWait& arWait)
     {
         long iCurrent = Ctrl.value & 0x7fffffff;
         for (;;) {
@@ -7809,7 +7810,7 @@ TextureEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_NiTexture_B
     TextureEntry* pEntry = 0;
     SpinWait kWait = { 0 };
     do {
-        LockRead(kWait);
+        AcquireReadCtrl(kWait);
         TextureEntry** ppresult = BSResource_REntryCache_Search_NiTexture(this, arID, &BSResource_REntryCache_deadbeef_NiTexture);
         uint32_t uiTombstone = 0;
         if (ppresult) {
@@ -11980,7 +11981,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -12006,7 +12007,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arID) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_NiTexture(this, arID);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -12089,73 +12090,16 @@ void BSResource_REntryCache_AcquireReadCtrl_NiPointer(Ctrl* apCtrl, BSSafeSleep&
 }   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_NiTexture
 
 // @f4 0x140cb8010  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BGSCharacterTint_Template_Entry_ChargenUtils_2 {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BGSCharacterTint_Template_Entry_ChargenUtils_2(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BGSCharacterTint_Template_Entry_ChargenUtils_2
+namespace BGSCharacterTint { namespace Template { class Entry; } }
+template unsigned int BSTArray<BSTArray<BGSCharacterTint::Template::Entry const*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>::Add(BSTArray<BGSCharacterTint::Template::Entry const*,BSTArrayHeapAllocator>* const&);
 
 // @f4 0x140cb8070  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Add_ChargenUtils {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Add_ChargenUtils(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Add_ChargenUtils
+namespace BGSCharacterMorph { struct Group; }
+template unsigned int BSTArray<BGSCharacterMorph::Group const*, BSTArrayHeapAllocator>::Add(const BGSCharacterMorph::Group* const&);
 
 // @f4 0x140cb80d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add_ChargenUtils {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add_ChargenUtils(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add_ChargenUtils
+namespace BGSCharacterTint { namespace Template { class Group; } }
+template unsigned int BSTArray<BGSCharacterTint::Template::Group const*, BSTArrayHeapAllocator>::Add(const BGSCharacterTint::Template::Group* const&);
 
 // @f4 0x140cb8130  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_NiTexture {
@@ -12172,82 +12116,20 @@ uint32_t BSTObjectArena_Add_NiTexture(PointerBlockPool* pool, void* const* arEle
 }   // namespace ns_BSTObjectArena_Add_NiTexture
 
 // @f4 0x140cb81a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Entry_ChargenUtils {
-struct BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocator;  // BSTArray<BGSCharacterTint::Template::Entry*,BSTArrayHeapAllocator>*
-
-// BSTArray<BSTArray<BGSCharacterTint::Template::Entry*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>
-struct BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTArray<BGSCharacterTint::Template::Entry*,BSTArrayHeapAllocator>*) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Entry_ChargenUtils
+namespace BGSCharacterTint { namespace Template { class Entry; } }
+template unsigned int BSTArray<BSTArray<BGSCharacterTint::Template::Entry const*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cb81e0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_AddUninitialized_ChargenUtils {
-// Element type of the array; only its pointer is ever stored.
-struct BGSCharacterMorph_Group;
-
-// A BSTArray of BGSCharacterMorph::Group pointers: the heap block followed by the element count.
-struct BGSCharacterMorphGroupArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_AddUninitialized(BGSCharacterMorphGroupArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BGSCharacterMorph_Group*));
-}
-}   // namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_AddUninitialized_ChargenUtils
+namespace BGSCharacterMorph { struct Group; }
+template unsigned int BSTArray<BGSCharacterMorph::Group const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cb8220  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Entry_ChargenUtils_2 {
-// Element type of the array; only its pointer is ever stored.
-struct BGSCharacterTint_Template_Entry;
-
-// A BSTArray of BGSCharacterTint::Template::Entry pointers: the heap block followed by the element count.
-struct BGSCharacterTintEntryArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_Entry(BGSCharacterTintEntryArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BGSCharacterTint_Template_Entry*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Entry_ChargenUtils_2
+namespace BGSCharacterTint { namespace Template { class Entry; } }
+template unsigned int BSTArray<BGSCharacterTint::Template::Entry const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cb8260  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Group_ChargenUtils {
-// Element type of the array; only its pointer is ever stored.
-struct BGSCharacterTint_Template_Group;
-
-// A BSTArray of BGSCharacterTint::Template::Group pointers: the heap block followed by the element count.
-struct BGSCharacterTintGroupArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_Group(BGSCharacterTintGroupArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BGSCharacterTint_Template_Group*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Group_ChargenUtils
+namespace BGSCharacterTint { namespace Template { class Group; } }
+template unsigned int BSTArray<BGSCharacterTint::Template::Group const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cb82a0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_float {
@@ -12397,7 +12279,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSCharacterTint_Template_Entry(Arra
 // @f4 0x140cb84d0  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x400;
         if (begin >= limit) {
@@ -12413,114 +12295,34 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_NiTexture(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 
 // @f4 0x140cb8580  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BGSCharacterTint_Template {
-struct BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocator;  // BSTArray<BGSCharacterTint::Template::Entry*,BSTArrayHeapAllocator>*
-
-// BSTArray<BSTArray<BGSCharacterTint::Template::Entry*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>
-struct BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BGSCharacterTint_Template
+namespace BGSCharacterTint { namespace Template { class Entry; } }
+template void BSTArray<BSTArray<BGSCharacterTint::Template::Entry const*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cb85b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_ChargenCharacterUpdateEvent {
-struct BSTEventSinkChargenCharacterUpdateEvent;  // BSTEventSink<ChargenCharacterUpdateEvent>
-
-// BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkChargenCharacterUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkChargenCharacterUpdateEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_ChargenCharacterUpdateEvent
+template void BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cb85e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Clear_ChargenUtils {
-// BSTArray<T*, BSTArrayHeapAllocator> with a plain-pointer element: the allocator block, a spare word,
-// then the element count.  src: modding community (array layout)
-struct BSTArrayOfPointers : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Clear(BSTArrayOfPointers* self, bool abFreeMemory)
-{
-    if (self->data != nullptr) {
-        if (abFreeMemory) {
-            self->Deallocate();
-        }
-        self->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Clear_ChargenUtils
+namespace BGSCharacterMorph { struct Group; }
+template void BSTArray<BGSCharacterMorph::Group const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cb8610  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Clear_ChargenUtils {
-// BSTArray<T*, BSTArrayHeapAllocator> with a plain-pointer element: the allocator block, a spare word,
-// then the element count.  src: modding community (array layout)
-struct BSTArrayOfIdPointers : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Clear(BSTArrayOfIdPointers* self, bool abFreeMemory)
-{
-    if (self->data != nullptr) {
-        if (abFreeMemory) {
-            self->Deallocate();
-        }
-        self->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Clear_ChargenUtils
+namespace BGSCharacterTint { namespace Template { class Entry; } }
+template void BSTArray<BGSCharacterTint::Template::Entry const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cb8640  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Clear_ChargenUtils {
-// BSTArray<T*, BSTArrayHeapAllocator> with a plain-pointer element: the allocator block, a spare word,
-// then the element count.  src: modding community (array layout)
-struct BSTArrayOfFormPointers : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Clear(BSTArrayOfFormPointers* self, bool abFreeMemory)
-{
-    if (self->data != nullptr) {
-        if (abFreeMemory) {
-            self->Deallocate();
-        }
-        self->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Clear_ChargenUtils
+namespace BGSCharacterTint { namespace Template { class Group; } }
+template void BSTArray<BGSCharacterTint::Template::Group const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cb86b0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_NiTexture {
@@ -13994,23 +13796,11 @@ uint32_t BSCStringHashPolicy::operator()(const char* const& aKey) const
 
 // @f4 0x140cb9c60  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
+struct Preset {
+    uint64_t f[4];   // size 0x20
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
-}
 }   // namespace ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_InitialReserve::Preset, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140cb9d90  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_float {
@@ -14361,6 +14151,7 @@ bool NiAVObject::BSTObjectArena_QEmpty_NiTexture()
 }   // namespace ns_BSTObjectArena_QEmpty_NiTexture
 
 // @f4 0x140cb9f10  shared/tesforms/character/BGSCharacterTint.h:446
+// src: PDB 1.10.155 name BGSCharacterTint::Template::Group::QEntryCount.
 struct ObjectWithValue20 {
   void *Name;
   void *unk08;
@@ -14369,8 +14160,8 @@ struct ObjectWithValue20 {
   uint32_t EntriesA_iSize;
 };
 
-// src: reasoned name: reads the 32-bit value at offset 0x20.
-uint32_t ReadValue20(const ObjectWithValue20 *object) {
+// description (ours): reads the 32-bit value at offset 0x20.
+uint32_t BGSCharacterTint_Template_Group_QEntryCount(const ObjectWithValue20 *object) {
   return object->EntriesA_iSize;
 }
 
@@ -14505,8 +14296,8 @@ void* BSTScatterTableEntry_QKey_LooksMenuEvent(void* value)
 }
 
 // @f4 0x140cba010  bscore/BSTScatterTable.h:77
-// src: reasoned name (returns the object it is called on)
-void* ReturnSelf(void* object)
+// src: PDB 1.10.155 name BSTScatterTableEntry::QKey; description (ours): (returns the object it is called on)
+void* BSTScatterTableEntry_Group_ptr_BSTArray_ptr_Preset_QKey(void* object)
 {
     return object;
 }
@@ -14551,7 +14342,7 @@ void BGSCharacterTint_Template_Group_QName(void)
 // @f4 0x140cba050  shared/tesforms/gameplay/BGSColorForm.h:54
 namespace ns_BGSColorForm_QPlayable {
 // BGSColorForm_QPlayable: the lowest bit of the flags at +0x40.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BGSColorForm {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08
@@ -14573,8 +14364,8 @@ uint32_t BGSColorForm::BGSColorForm_QPlayable()
 }   // namespace ns_BGSColorForm_QPlayable
 
 // @f4 0x140cba060  shared/tesforms/character/BGSCharacterMorph.h:64
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskByteAt18By1(const uint8_t* fields) {
+// src: PDB 1.10.155 name BGSCharacterMorph::Preset::QPlayable; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BGSCharacterMorph_Preset_QPlayable(const uint8_t* fields) {
     return static_cast<uint32_t>(fields[24]) & 0x1;
 }
 
@@ -16616,7 +16407,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd75b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ChargenUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ChargenUtils()
 {
@@ -16625,7 +16416,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ChargenUtil
 
 // @f4 0x142bd75c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ChargenUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ChargenUtils()
 {
@@ -16634,7 +16425,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ChargenUtils
 
 // @f4 0x142bd75d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ChargenUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ChargenUtils()
 {
@@ -16643,7 +16434,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ChargenUtils()
 
 // @f4 0x142bd75e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ChargenUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ChargenUtils()
 {

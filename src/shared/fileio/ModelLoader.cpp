@@ -1214,8 +1214,8 @@ void QueuedReference::DoOnCollectionFinished() {
 }   // namespace ns_QueuedReference_DoOnCollectionFinished
 
 // @f4 0x1400e29e0  shared/fileio/ModelLoader.cpp:945
-// src: reasoned name
-bool HasNonemptyStringWhenEnabled(const void* object)
+// src: PDB 1.10.155 name QueuedReference::NeedsToBeQueued.
+bool QueuedReference_NeedsToBeQueued(const void* object)
 {
     const uint8_t* bytes = static_cast<const uint8_t*>(object);
     if (bytes[0x324] == 0) {
@@ -1581,8 +1581,8 @@ void BackgroundProcessThread::BackgroundProcessThread_AddTask()
 }   // namespace ns_BackgroundProcessThread_AddTask
 
 // @f4 0x1400e3810  shared/fileio/ModelLoader.cpp:1527
-// src: reasoned — polls the object's wait handle without blocking.
-bool TryWaitForObjectHandle(const void* object)
+// src: PDB 1.10.155 name BackgroundProcessThread::TestPause; description (ours): — polls the object's wait handle without blocking.
+bool BackgroundProcessThread_TestPause(const void* object)
 {
     HANDLE handle = *reinterpret_cast<HANDLE const*>(static_cast<const uint8_t*>(object) + 0x1380);
     return WaitForSingleObject(handle, 0) == WAIT_OBJECT_0;
@@ -1703,13 +1703,13 @@ void ModelLoader_OutputModelMapContents(ModelLoader* apArg1, NiBinaryStream* apF
 }   // namespace ns_ModelLoader_OutputModelMapContents
 
 // @f4 0x1400e41f0  shared/fileio/ModelLoader.cpp:1973
+// src: PDB 1.10.155 name ModelLoader::CancelReference.
 extern "C" {
 void* TESObjectREFR_GetHandle(void* source, uint64_t* result);
 void ModelLoader_CancelReferenceHelper(void* self, void* source, void* item, uint32_t flags);
 }
 
-// src: reasoned name
-void ProcessFirstItem(void* self, TESObjectREFR* source)
+void ModelLoader_CancelReference(void* self, TESObjectREFR* source)
 {
     if (source) {
         if (source->m_uiRefCount > 0u) {
@@ -1721,6 +1721,7 @@ void ProcessFirstItem(void* self, TESObjectREFR* source)
 }
 
 // @f4 0x1400e4680  shared/fileio/ModelLoader.cpp:2077
+// src: PDB 1.10.155 name ModelLoader::IsReferenceQueued.
 struct Record
 {
     unsigned __int64 field00, SourceFiles, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, mLock, pSinksA_pBuffer, field70, field78, pPendingRegistersA_pBuffer, field88, field90, pPendingUnregistersA_pBuffer, fielda0, fielda8, fieldb0, pParentCell, fieldc0, fieldc8, fieldd0, fieldd8, data_pObjectReference, fielde8, pLoadedData, pInventoryList, spExtraList;
@@ -1729,7 +1730,7 @@ struct Record
 };
 
 // src: reasoned - tests whether the record's state byte equals one.
-bool IsStateByteOne(const void*, const Record* record)
+bool ModelLoader_IsReferenceQueued(const void*, const Record* record)
 {
     return record->eModelState == 1;
 }
@@ -2010,7 +2011,7 @@ namespace ns_ModelLoader_Shutdown {
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
 
-// The per-thread save worker.  src: reasoned name
+// The per-thread save worker.  src: PDB 1.10.155 (name)
 struct BackgroundProcessThread {
     char pad00[0x40];
     uint32_t m_ThreadID;         // +0x40
@@ -2020,7 +2021,7 @@ struct BackgroundProcessThread {
     void* PauseEvent;           // +0x1380
 };
 
-// The engine-wide save state.  src: reasoned name
+// The engine-wide save state.  src: PDB 1.10.155 (name)
 struct IOManager {
     char pad00[0x13e8];
     uint64_t pGetExternalCountCallback;        // +0x13e8
@@ -2032,7 +2033,7 @@ struct IOManager {
     uint64_t pResumeCallback;        // +0x1418
 };
 
-// The save context that owns the worker.  src: reasoned name
+// The save context that owns the worker.  src: PDB 1.10.155 (name)
 struct ModelLoader {
     char pad00[0x1300];
     BackgroundProcessThread* pBackgroundProcessThread;        // +0x1300
@@ -2780,7 +2781,7 @@ struct BSHandleRefObject {
 struct REFRVTable {
     unsigned char pad[0x458];
     NiAVObject* (*get3d)(TESObjectREFR*, int);
-    NiAVObject* (*getFaceRoot)(TESObjectREFR*);
+    NiAVObject* (*Get3D)(TESObjectREFR*);
 };
 
 class TESObjectREFR {
@@ -2843,7 +2844,7 @@ void QueuedCharacter::AttachHeadParts()
 
         if (refr->GetEditorDead()) {
             REFRVTable* vt = *reinterpret_cast<REFRVTable**>(refr);
-            NiAVObject* faceRoot = vt->getFaceRoot(refr);
+            NiAVObject* faceRoot = vt->Get3D(refr);
             NiAVObject* faceNode = BSUtilities::GetObjectByName(faceRoot, FixedStrings_strRaceHeadSkinned, true, true);
             if (faceNode) {
                 BSFaceGenAnimationData* pdata = faceNode->faceGenData;
@@ -3154,7 +3155,7 @@ void QueuedPlayer_BackgroundClone(QueuedPlayer* self)
 }   // namespace ns_QueuedPlayer_BackgroundClone
 
 // @f4 0x1400e6790  shared/fileio/ModelLoader.cpp:1657
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched).
 
 void UpdateQueueCallback()
 {
@@ -3681,7 +3682,7 @@ bool ModelLoader_lambda_fa7d36d4_helper_func_cdecl(void** aHandle)
 namespace ns_ModelLoader_lambda_aa872151_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool ModelLoader_lambda_aa872151_operator_call(void* context, ManagedObject* const& aHandle)
@@ -3690,7 +3691,7 @@ bool ModelLoader_lambda_aa872151_operator_call(void* context, ManagedObject* con
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -3701,7 +3702,7 @@ bool ModelLoader_lambda_aa872151_operator_call(void* context, ManagedObject* con
 namespace ns_ModelLoader_lambda_aa872151_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool ModelLoader_lambda_aa872151_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -3710,7 +3711,7 @@ bool ModelLoader_lambda_aa872151_helper_func_cdecl(ManagedObject* const& aHandle
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -7607,7 +7608,7 @@ namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_dtor {
 struct RefVtbl
 {
     char pad000[0x08];
-    void (*m_pfn8)(void* aSelf);  // 0x08
+    void (*DeleteThis)(void* aSelf);  // 0x08
 };
 
 // The refcounted object.  src: reasoned name
@@ -7636,7 +7637,7 @@ void AnimationSystemUtils_QueuedReferenceAnimationTask_dtor(QueuedReferenceAnima
     {
         Ref* ref = (Ref*)(base + 0x20);
         if ((_InterlockedDecrement(&ref->m_refCount) & 0x3ff) == 0)
-            ref->m_pVtbl->m_pfn8(ref);
+            ref->m_pVtbl->DeleteThis(ref);
     }
 
     IAnimationGraphManagerLoadingTask_dtor(self);
@@ -11178,12 +11179,13 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_2(BSQueuedResour
 }   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_2
 
 // @f4 0x1400ee490  bsmain/BSTextureDB.h:289
+// src: PDB 1.10.155 name BSTextureDB::QueuedHandlesWithCallback::DoOnCollectionFinished.
 typedef void (*CompletionCallback)(void*);
 
 extern "C" void BSQueuedResourceCollectionBase_DoOnCollectionFinished(void* self);
 
-// src: reasoned name, performs the base operation and invokes the optional completion callback.
-void CompleteOperation(void* self)
+// description (ours): performs the base operation and invokes the optional completion callback.
+void BSTextureDB_QueuedHandlesWithCallback_DoOnCollectionFinished(void* self)
 {
     BSQueuedResourceCollectionBase_DoOnCollectionFinished(self);
 
@@ -11370,7 +11372,7 @@ struct HandleStateWord
     uint32_t Ctrl;
 };
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* arena, HandleStateWord* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* arena, HandleStateWord* object);
 
 // Moves the handle out of its pending state; non-zero when it ends up free.
 uint32_t BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
@@ -11381,7 +11383,7 @@ uint32_t BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Force(uin
     uint32_t state = pentry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(arena + 0x100, pentry);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(arena + 0x100, pentry);
 
         state = pentry->Ctrl & 0x70000000;
         if (state != 0x30000000 && state != 0x40000000)
@@ -11482,6 +11484,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB(OwnerObject* owner, void*
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB
 
 // @f4 0x1400ee8d0  bsresource/BSResourceEntryDB.h:754
+// src: PDB 1.10.155 name BSResource::EntryDBBase::ForceLoadEntry.
 extern "C" {
 void BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_ctor(void* entry);
 void BSFixedString_ctor(void* guard);
@@ -11491,8 +11494,7 @@ void BSFixedString_dtor(void* guard);
 void BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor(void* entry);
 }
 
-// src: reasoned name
-void ProcessIndexedEntry(void* owner, const void* key)
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* owner, const void* key)
 {
     uint64_t storage[4];
     BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_ctor(storage);
@@ -12379,7 +12381,7 @@ extern "C" bool NiObject_IsExactKindOf_ModelLoader_2(const NiRTTI* pkRTTI, void*
 // @f4 0x1400efcc0  bscore/bstlocklessqueue.h:289
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
 // detach the entry, then advance the reclaim index while released slots are empty.
-// src: reasoned name
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct RingQueue {
     void* QueueA[8192];
     volatile long uiQueueStart;
@@ -12389,7 +12391,7 @@ struct RingQueue {
     volatile long uiQueueEnd;
 };
 
-void* RingQueuePop(RingQueue* q)
+void* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_8192_Next(RingQueue* q)
 {
     unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
@@ -12468,6 +12470,7 @@ QueueEntry* BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_TRI
 
 // @f4 0x1400efe40  bscore/bstlocklessqueue.h:289
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct RingQueueCursor {
     __declspec(align(128)) volatile long sequence;
 };
@@ -12480,8 +12483,8 @@ struct PointerRingQueue {
     RingQueueCursor writeCompleted;
 };
 
-// src: reasoned name from claiming a readable ring slot and advancing the completed reads.
-void* PopPointerRingQueue(PointerRingQueue* queue)
+// description (ours): from claiming a readable ring slot and advancing the completed reads.
+void* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_2(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
     unsigned int i = queue->readClaimed.sequence;
@@ -15421,7 +15424,7 @@ BSResource::StreamRequest* __fastcall BSResource_Streamer_TableFind_BGSCombinedC
 BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_Iterate_ModelDB(BSResource::StreamRequest* node);
 void __fastcall BSTIntrusiveRBTree_Remove_ModelDB(BSResource::StreamRequest* node);
 void __fastcall BSResource_Streamer_ScheduleRequest_ModelDB(void* streamer, BSResource::StreamRequest* req);
-BSResource::StreamRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_Next_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096(void* queue);
+BSResource::StreamRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_StreamRequest_8192_Next(void* queue);
 void __fastcall BSResource_Streamer_TableInsert_BGSCombinedCellGeometryDB(void* streamer, BSResource::StreamRequest* req);
 void __fastcall BSResource_Streamer_ReleaseRequestList_ModelDB(void* streamer, BSResource::StreamRequest*& deadHead);
 }
@@ -15463,7 +15466,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
                 BSResource_Streamer_ScheduleRequest_ModelDB(this, pReq);
             }
         } else {
-            for (StreamRequest* pQReq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096(kQueue); pQReq != 0; pQReq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096(kQueue)) {
+            for (StreamRequest* pQReq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_8192_Next(kQueue); pQReq != 0; pQReq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_8192_Next(kQueue)) {
                 _mm_mfence();
                 if (IsPending(pQReq->pEntry)) {
                     if (pQReq->pEntry == apEntry) {
@@ -16561,8 +16564,8 @@ uint64_t* BuildChunkIteratorAtBoundaryC00(const uintptr_t* fields, uint64_t* res
 }
 
 // @f4 0x1400f3fd0  bscore/BSTObjectArena.h:555
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary30(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -17000,7 +17003,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b55380
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelLoader()
 {
@@ -17009,7 +17012,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelLoader
 
 // @f4 0x142b55390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelLoader()
 {
@@ -17018,7 +17021,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Model
 
 // @f4 0x142b553a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelLoader()
 {
@@ -17027,7 +17030,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelLoader(
 
 // @f4 0x142b553b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::En...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ModelLoader()
 {
@@ -17036,7 +17039,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data
 
 // @f4 0x142b553c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ModelLoader()
 {
@@ -17045,7 +17048,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ModelLoader()
 
 // @f4 0x142b553d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::St...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ModelLoader()
 {
@@ -17054,7 +17057,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Mode
 
 // @f4 0x142b553e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_ModelLoader()
 {
@@ -17063,7 +17066,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedV
 
 // @f4 0x142b553f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSm...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_ModelLoader()
 {
@@ -17072,7 +17075,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG
 
 // @f4 0x142b55400
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSma...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_ModelLoader()
 {
@@ -17081,7 +17084,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TR
 
 // @f4 0x142b55410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ModelLoader()
 {
@@ -17090,7 +17093,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ModelLoader()
 
 // @f4 0x142b55420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ModelLoader()
 {
@@ -17099,7 +17102,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ModelLoade
 
 // @f4 0x142b554b0
 namespace ns_atexit_BSTSingletonImplicit_instance_MemoryLevelManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MemoryLevelManager>::QInstance::instance'
 
 extern char BSTSingletonImplicit_MemoryLevelManager_QInstance_instance;
 void MemoryLevelManager_dtor(void *object);

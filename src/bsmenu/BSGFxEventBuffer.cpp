@@ -158,6 +158,7 @@ GamePadAnalogEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetGamePadAnalogEvent(int
 }   // namespace ns_BSGFxEventBuffer_GetGamePadAnalogEvent
 
 // @f4 0x14211cf80  bsmenu/BSGFxEventBuffer.cpp:118
+// src: PDB 1.10.155 name BSGFxEventBuffer::ClearEventBuffers.
 // The event queue's counters, cleared together before the queue is processed.  src: F4SE 0.6.23 (Hooks_Threads.cpp)
 #pragma pack(push, 4)
 struct EventQueueState {
@@ -167,7 +168,7 @@ struct EventQueueState {
 };
 #pragma pack(pop)
 
-void ProcessEventQueue_Internal(EventQueueState* state)
+void BSGFxEventBuffer_ClearEventBuffers(EventQueueState* state)
 {
     state->unk0C = 0;
     state->unk04 = 0;

@@ -140,53 +140,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject) {
-                pObject->IncRefCount();
-            }
-            m_pObject = pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        if (m_pObject != kPtr.m_pObject) {
-            if (kPtr.m_pObject) {
-                kPtr.m_pObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = kPtr.m_pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 void* NiMalloc(size_t stSize);
 void NiFree(void* pvMem);
@@ -253,8 +206,8 @@ void NiObjectNET::CopyMembers(NiObjectNET* pkDest, NiCloningProcess& kCloning)
         pkDest->pExtra = pExtra->Clone(kCloning);
     }
 
-    if (m_spControllers.m_pObject) {
-        pkDest->m_spControllers = m_spControllers.m_pObject->CreateClone(kCloning);
+    if (m_spControllers) {
+        pkDest->m_spControllers = m_spControllers->CreateClone(kCloning);
     }
 }
 }   // namespace ns_NiObjectNET_CopyMembers

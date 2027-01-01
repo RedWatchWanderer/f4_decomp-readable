@@ -21,7 +21,7 @@ struct Holder {
 // Reports entry 56 as "LeveledItem".  src: STRING "LeveledItem"
 void GameScript_BindTESLevItemTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(56, "LeveledItem");
+    holder->pPtr->RegisterObjectType(56, "LeveledItem");
 }
 
 // @f4 0x1413f2ea0  game/script/bindings/BGSTESLevItemBindings.cpp:54
@@ -300,7 +300,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x38u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x38u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -309,7 +309,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x38u, handle);
             }
         }
@@ -630,7 +630,7 @@ void init_ScriptShared_sUserFlagConditional_BGSTESLevItemBindings()
 
 // @f4 0x142bfa280
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESLevItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESLevItemBindings;
 void BSFixedString_dtor(void *object);
@@ -640,7 +640,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESLevItemBindings() { BSFixe
 
 // @f4 0x142bfa290
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESLevItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESLevItemBindings;
 void BSFixedString_dtor(void *object);
@@ -650,7 +650,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESLevItemBindings() { BSFixe
 
 // @f4 0x142bfa2a0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESLevItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESLevItemBindings;
 void BSFixedString_dtor(void *object);
@@ -660,7 +660,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESLevItemBindings() { BSFixedSt
 
 // @f4 0x142bfa2b0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESLevItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESLevItemBindings;
 void BSFixedString_dtor(void *object);
@@ -670,7 +670,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESLevItemBindings() { BSFixedS
 
 // @f4 0x142bfa2c0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESLevItemBindings;
 void BSFixedString_dtor(void *object);
@@ -680,7 +680,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevItemBinding
 
 // @f4 0x142bfa2d0
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSTESLevItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSTESLevItemBindings;
 void BSFixedString_dtor(void *object);

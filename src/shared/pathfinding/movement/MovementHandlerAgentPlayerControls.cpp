@@ -257,7 +257,7 @@ extern "C" void* IMovementQueryDesiredDeltas_TypeString;
 
 struct Vtbl {
     void* unk00;
-    void (*func08)(void* self, void* a, void* b);
+    void (*RegisterInterface)(void* self, void* a, void* b);
 };
 
 struct MovementHandlerAgentPlayerControls {
@@ -271,10 +271,10 @@ extern "C" void MovementHandlerAgentPlayerControls_RegisterWithController(Moveme
 {
     self->pRegisterInterface = arRegisterInterface;
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arRegisterInterface);
-    vtbl->func08(arRegisterInterface, &IMovementSetPlayerControls_TypeString, self->unk20);
+    vtbl->RegisterInterface(arRegisterInterface, &IMovementSetPlayerControls_TypeString, self->unk20);
     void* p = self->pRegisterInterface;
     Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(p);
-    vtbl2->func08(p, &IMovementQueryDesiredDeltas_TypeString, self->unk28);
+    vtbl2->RegisterInterface(p, &IMovementQueryDesiredDeltas_TypeString, self->unk28);
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_RegisterWithController
 
@@ -455,7 +455,7 @@ struct VTable {
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
     void* VTMethods_Data_Policy_Capacity;
-    void (*unk20)(void*, uint32_t);
+    void (*DoWrite)(void*, uint32_t);
 };
 
 struct MovementHandlerAgentPlayerControls {
@@ -468,7 +468,7 @@ struct MovementHandlerAgentPlayerControls {
 extern "C" void MovementHandlerAgentPlayerControls_SaveGame(const MovementHandlerAgentPlayerControls* self, VTable** arStream)
 {
     VTable* vtable = *arStream;
-    vtable->unk20(arStream, self->eInputType);
+    vtable->DoWrite(arStream, self->eInputType);
     VTable* vtable2 = *arStream;
     float value = self->DampenAccelerationMultiplier;
     typedef void (*Func08)(void*, float);
@@ -711,14 +711,6 @@ void QueryDefaultPlayerMovementVector(const void *component, NiPoint3 *arOutEule
 
 // @f4 0x140284760  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:663
 namespace ns_MovementHandlerAgentPlayerControls_GetDesiredAngle {
-struct NiPoint3;
-
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -1359,14 +1351,14 @@ struct IMovementState {
     virtual void s7();
     virtual void s8();
     virtual void s9();
-    virtual void s10();
+    virtual void DoGetCurrentMaxSpeeds();
 };
 
 
 void IMovementState_GetCurrentMaxSpeeds(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->s10();
+    ((IMovementState*)((__int64)(self)))->DoGetCurrentMaxSpeeds();
     return;
 }
 }   // namespace ns_IMovementState_GetCurrentMaxSpeeds
@@ -1378,14 +1370,14 @@ struct IMovementState {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual void s4();
+    virtual void DoGetEulerAngles();
 };
 
 
 void IMovementState_GetEulerAngles(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->s4();
+    ((IMovementState*)((__int64)(self)))->DoGetEulerAngles();
     return;
 }
 }   // namespace ns_IMovementState_GetEulerAngles
@@ -1563,14 +1555,14 @@ struct BSPathingStreamRead {
     virtual void s7();
     virtual void s8();
     virtual void s9();
-    virtual void s10();
+    virtual void DoRead();
 };
 
 
 void BSPathingStream_Trait_bool_Read(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->s10();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_bool_Read
@@ -1957,7 +1949,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentPlayerControl
 
 // @f4 0x142b618b0
 namespace ns_atexit_IMovementPlayerControls_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPlayerControls::TypeString'
 
 extern char IMovementPlayerControls_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1967,7 +1959,7 @@ void atexit_IMovementPlayerControls_TypeString() { BSFixedString_dtor(&IMovement
 
 // @f4 0x142b618c0
 namespace ns_atexit_IMovementPlayerControlsFilter_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPlayerControlsFilter::TypeString'
 
 extern char IMovementPlayerControlsFilter_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1977,7 +1969,7 @@ void atexit_IMovementPlayerControlsFilter_TypeString() { BSFixedString_dtor(&IMo
 
 // @f4 0x142b618d0
 namespace ns_atexit_IMovementSetPlayerControls_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetPlayerControls::TypeString'
 
 extern char IMovementSetPlayerControls_TypeString;
 void BSFixedString_dtor(void *object);
@@ -2082,7 +2074,7 @@ void DestroyINISetting_fThirdPersonTransitionExtraAngularSpeed()
 }   // namespace ns_atexit_ThirdPersonTransitionExtraAngularSpeed
 
 // @f4 0x142b61960
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentPlayerControls'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentPlayerControls;
@@ -2382,7 +2374,7 @@ void DestroyINISetting_fAccelerationDampeningMult_Controls()
 
 // @f4 0x142b61af0
 namespace ns_atexit_MovementHandlerAgentPlayerControls_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentPlayerControls::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentPlayerControls;
 void BSFixedString_dtor(void *object);

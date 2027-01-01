@@ -1,4 +1,5 @@
 // Functions of game/magic/ModelReferenceEffect in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -14,6 +15,7 @@
 #include "types/SimpleAnimationGraphManagerHolder.h"
 #include "types/ModelReferenceEffect.h"
 #include "ENUM_FORM_ID.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c74a20  game/magic/ModelReferenceEffect.cpp:90
 namespace ns_ModelReferenceEffect_dtor {
@@ -33,14 +35,6 @@ public:
 
     char taskState[0x28];
     volatile long m_uiRefCount;
-};
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* pData;
 };
 
 namespace BSAttachTechniques {
@@ -307,7 +301,7 @@ public:
     virtual void VirtualSlot139();
     virtual NiAVObject* Get3D() const;
     virtual void VirtualSlot141();
-    virtual bool IsUsingFirstPerson3D();
+    virtual bool Is3rdPersonVisible();
 };
 
 class ReferenceEffectController {
@@ -408,7 +402,7 @@ bool ModelReferenceEffect::Init() // src: PC_PDB_2019 0x140c74af0
     if (sptarget) {
         if (sptarget->Get3D()) {
             if (sptarget == TESObjectREFR_pPlayerRefr) {
-                if (sptarget->IsUsingFirstPerson3D()) {
+                if (sptarget->Is3rdPersonVisible()) {
                     uiFlags |= ::ModelReferenceEffect::THIRDPERSON;
                 } else {
                     uiFlags &= ~::ModelReferenceEffect::THIRDPERSON;
@@ -952,15 +946,6 @@ inline MemoryManager& GetMemoryManager()
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 extern "C" BSFixedString FixedStrings_strWardStrengthC;
 

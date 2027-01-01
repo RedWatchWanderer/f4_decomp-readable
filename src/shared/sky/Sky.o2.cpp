@@ -222,8 +222,8 @@ void Sky_StartSkyBlend(InitObject* self)
 }
 
 // @f4 0x14064d540  shared/sky/Sky.cpp:3416
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt394Mask10(uint32_t* fields, bool abOn) {
+// src: PDB 1.10.155 name Sky::SetFastTravel; description (ours): sets or clears one field bit according to the requested state.
+void Sky_SetFastTravel(uint32_t* fields, bool abOn) {
     if (abOn) {
         fields[229] |= 0x10;
     } else {

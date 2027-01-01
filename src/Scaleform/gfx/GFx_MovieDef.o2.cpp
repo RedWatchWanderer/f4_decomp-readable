@@ -5181,7 +5181,7 @@ void init_Scaleform_GFx_GFxMovieDefImplKeyInterface_Instance()
 
 // @f4 0x142c01700
 namespace ns_atexit_Scaleform_GFx_GFxMovieDataDefFileKeyInterface_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::GFx::GFxMovieDataDefFileKeyInterface_Instance'
 
 extern char Scaleform_GFx_ResourceKey_KeyInterface_vftable;
 extern void* GFxMovieDataDefFileKeyInterface_Instance;
@@ -5194,7 +5194,7 @@ void atexit_Scaleform_GFx_GFxMovieDataDefFileKeyInterface_Instance()
 
 // @f4 0x142c01710
 namespace ns_atexit_Scaleform_GFx_GFxMovieDefImplKeyInterface_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::GFx::GFxMovieDefImplKeyInterface_Instance'
 
 extern char Scaleform_GFx_ResourceKey_KeyInterface_vftable;
 extern void* GFxMovieDefImplKeyInterface_Instance;

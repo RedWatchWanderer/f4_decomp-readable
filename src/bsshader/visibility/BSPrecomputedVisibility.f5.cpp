@@ -9,7 +9,7 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_BSPrecomputedVisibility_fAccurateOcclusionThresholdDefault();
 extern "C" uint8_t BSPrecomputedVisibility_fAccurateOcclusionThresholdDefault[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
@@ -17,7 +17,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSPrecomputedVisibility_fAccurateOcclusionThresholdDefault);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&BSPrecomputedVisibility_fAccurateOcclusionThresholdDefault);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSPrecomputedVisibility_fAccurateOcclusionThresholdDefault);
 }
@@ -30,7 +30,7 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_BSPrecomputedVisibility_fPreVisCameraBufferNear();
 extern "C" uint8_t BSPrecomputedVisibility_fPreVisCameraBufferNear[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
@@ -38,7 +38,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSPrecomputedVisibility_fPreVisCameraBufferNear);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&BSPrecomputedVisibility_fPreVisCameraBufferNear);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSPrecomputedVisibility_fPreVisCameraBufferNear);
 }
@@ -50,7 +50,7 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_BSPrecomputedVisibility_fPreVisCameraZShift();
 extern "C" uint8_t BSPrecomputedVisibility_fPreVisCameraZShift[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
@@ -58,7 +58,7 @@ void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&BSPrecomputedVisibility_fPreVisCameraZShift);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&BSPrecomputedVisibility_fPreVisCameraZShift);
     etMemContextS = prev;
     atexit_atonexit(atexit_BSPrecomputedVisibility_fPreVisCameraZShift);
 }

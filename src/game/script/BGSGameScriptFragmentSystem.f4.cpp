@@ -1,4 +1,5 @@
 // Functions of game/script/BGSGameScriptFragmentSystem in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -11,6 +12,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412d4b40  game/script/BGSGameScriptFragmentSystem.cpp:25
 namespace ns_GameScript_FragmentSystem_SetQuestFragment {
@@ -99,14 +101,6 @@ public:
     unsigned int DecRef() { return _InterlockedDecrement(&iRefCount); }
 
     long iRefCount;
-};
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* pData;
 };
 
 namespace BSCRC32 {
@@ -398,12 +392,6 @@ void GameScript::FragmentSystem::SetQuestFragment(unsigned int auiQuestFormID, u
 
 // @f4 0x1412d5280  game/script/BGSGameScriptFragmentSystem.cpp:71
 namespace ns_GameScript_FragmentSystem_SetTopicInfoBeginFragment {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -488,12 +476,6 @@ void FragmentSystem::SetTopicInfoBeginFragment(uint32_t auiTopicInfoFormID, cons
 
 // @f4 0x1412d53f0  game/script/BGSGameScriptFragmentSystem.cpp:84
 namespace ns_GameScript_FragmentSystem_SetTopicInfoEndFragment {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1073,12 +1055,6 @@ bool GameScript::FragmentSystem::GetTopicInfoEndFragment(unsigned int auiTopicIn
 
 // @f4 0x1412d5900  game/script/BGSGameScriptFragmentSystem.cpp:131
 namespace ns_GameScript_FragmentSystem_SetSceneBeginFragment {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1163,12 +1139,6 @@ void FragmentSystem::SetSceneBeginFragment(uint32_t auiSceneFormID, const BSFixe
 
 // @f4 0x1412d5a70  game/script/BGSGameScriptFragmentSystem.cpp:144
 namespace ns_GameScript_FragmentSystem_SetSceneEndFragment {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1336,14 +1306,6 @@ public:
     unsigned int DecRef() { return _InterlockedDecrement(&iRefCount); }
 
     long iRefCount;
-};
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* pData;
 };
 
 namespace BSCRC32 {
@@ -1719,14 +1681,6 @@ public:
     long iRefCount;
 };
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* pData;
-};
-
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
@@ -2030,11 +1984,6 @@ void GameScript::FragmentSystem::SetScenePhaseBeginFragment(unsigned int auiScen
 
 // @f4 0x1412d6160  game/script/BGSGameScriptFragmentSystem.cpp:195
 namespace ns_GameScript_FragmentSystem_SetScenePhaseEndFragment {
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &);
-  const char *pData;
-};
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
@@ -2770,12 +2719,6 @@ bool GameScript::FragmentSystem::GetSceneEndFragment(unsigned int auiSceneFormID
 
 // @f4 0x1412d6fd0  game/script/BGSGameScriptFragmentSystem.cpp:313
 namespace ns_GameScript_FragmentSystem_SetPackageBeginFragment {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -2861,12 +2804,6 @@ void FragmentSystem::SetPackageBeginFragment(uint32_t auiPackageFormID, const BS
 
 // @f4 0x1412d7140  game/script/BGSGameScriptFragmentSystem.cpp:326
 namespace ns_GameScript_FragmentSystem_SetPackageEndFragment {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -2952,12 +2889,6 @@ void FragmentSystem::SetPackageEndFragment(uint32_t auiPackageFormID, const BSFi
 
 // @f4 0x1412d72b0  game/script/BGSGameScriptFragmentSystem.cpp:339
 namespace ns_GameScript_FragmentSystem_SetPackageChangeFragment {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -3890,14 +3821,6 @@ public:
     long iRefCount;
 };
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* pData;
-};
-
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
@@ -4274,14 +4197,6 @@ public:
     unsigned int DecRef() { return _InterlockedDecrement(&iRefCount); }
 
     long iRefCount;
-};
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* pData;
 };
 
 namespace BSCRC32 {
@@ -5338,12 +5253,6 @@ void GameScript::FragmentSystem::GetOrCreateTerminalFragments(uint32_t auiTermin
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_Fragment {
 // An interned engine string: only its destruction is needed here.
 // src: RTTI (??1BSFixedString@@QEAA@XZ)
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* data;  // 0x00
-};
 
 // src: shared symbol (?Deallocate@MemoryManager@@QEAAXPEAX_N@Z)
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

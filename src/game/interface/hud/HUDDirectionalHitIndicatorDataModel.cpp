@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDDirectionalHitIndicatorDataModel in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -21,6 +22,9 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "types/NiCamera.h"
 #include "enums/BSEventNotifyControl.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
+#include "shared/BSTTuple.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct HUDModeEvent;
@@ -2001,127 +2005,16 @@ void* HUDDirectionalHitIndicatorDataModel_scalar_deleting_dtor(void* apArg1, int
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_scalar_deleting_dtor
 
 // @f4 0x140a29bc0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Add {
-// BSTEventSink<HUDModeEvent>  // src: PDB 1.10.155
-struct HUDModeEvent;
-struct BSTEventSink;
-
-// BSTArray<BSTEventSink<HUDModeEvent> *,BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct BSTArray_BSTEventSink_HUDModeEvent__ptr
-{
-    BSTEventSink** pBuffer; // +0x00
-    uint32_t iAllocSize;    // +0x08
-    uint32_t pad;           // +0x0c
-    BSTArrayBase base;      // +0x10
-};
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct HeapAllocatorFunctor
-{
-    const void* vftable;
-    BSTArray_BSTEventSink_HUDModeEvent__ptr* owner;
-};
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::`vftable'  // src: PDB 1.10.155
-extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-// BSTArrayBase::AddUninitialized  // src: PDB 1.10.155
-uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, HeapAllocatorFunctor* functor, uint32_t allocSize, uint32_t itemSize);
-
-// BSTArray<BSTEventSink<HUDModeEvent> *,BSTArrayHeapAllocator>::Add  // src: PDB 1.10.155
-uint32_t BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Add(BSTArray_BSTEventSink_HUDModeEvent__ptr* array, BSTEventSink** aValue)
-{
-    HeapAllocatorFunctor functor;
-    functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.owner = array;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
-    if (iindex != 0xFFFFFFFFu)
-    {
-        BSTEventSink** dest = &array->pBuffer[iindex];
-        if (dest != nullptr)
-            *dest = *aValue;
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<HUDModeEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDModeEvent>* const&);
 
 // @f4 0x140a29c20  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>* const&);
 
 // @f4 0x140a29c80  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSTEventSink_DirectionalHitIndicatorResultEvent {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_DirectionalHitIndicatorResultEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSTEventSink_DirectionalHitIndicatorResultEvent
+template unsigned int BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DirectionalHitIndicatorResultEvent>* const&);
 
 // @f4 0x140a29ce0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_uint64_BSPointerHandle {
-// BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
-struct BSTTuple {
-    BSTTuple(const BSTTuple& other)
-    {
-        First = other.First;
-        Second = other.Second;
-    }
-
-    uint64_t First;
-    uint32_t Second;
-};
-
-// BSTArray<BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>
-struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTuple& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::Add(const BSTTuple& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTuple*>(data)[iindex]) BSTTuple(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_uint64_BSPointerHandle
+template unsigned int BSTArray<BSTTuple<unsigned __int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>::Add(const BSTTuple<unsigned __int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>&);
 
 // @f4 0x140a29d40  bscore/BSTArray.inl:584
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Add {
@@ -2162,84 +2055,24 @@ uint32_t HUDDirectionalHitIndicatorDataArray::Add(const HUDDirectionalHitIndicat
 }   // namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Add
 
 // @f4 0x140a29dd0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_HUDModeEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDModeEvent(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_HUDModeEvent
+template unsigned int BSTArray<BSTEventSink<HUDModeEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a29e10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a29e50  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSink_DirectionalHitIndicatorResultEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSTEventSink_DirectionalHitIndicatorResultEvent(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_DirectionalHitIndicatorResultEvent
+template unsigned int BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a29e90  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_uint64_Actor {
-// A BSTArray of 0x10-byte items on the engine heap (allocator at +0, count at +0x10).
-struct HeapArray10 : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x10-byte item through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_uint64(HeapArray10* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x10);
-}
-}   // namespace ns_BSTArray_AddUninitialized_uint64_Actor
+template unsigned int BSTArray<BSTTuple<unsigned __int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a29ed0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorData {
-// A BSTArray of 0x18-byte items on the engine heap (allocator at +0, count at +0x10).
-struct HeapArray18 : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct HUDDirectionalHitIndicatorData {
+    uint64_t f[3];   // size 0x18
 };
-
-// src: reasoned name (BSTArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x18-byte item through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDDirectionalHitIndicatorData(HeapArray18* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x18);
-}
 }   // namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorData::HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a29f10  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent {
@@ -2336,109 +2169,24 @@ void BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent(__int
 }   // namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent
 
 // @f4 0x140a2a070  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkHUDModeEvent;  // BSTEventSink<HUDModeEvent>
-
-// BSTArray<BSTEventSink<HUDModeEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHUDModeEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkHUDModeEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<HUDModeEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a2a0a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
-struct BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEvent;  // BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a2a0d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTEventSink_DirectionalHitIndicatorResultEvent {
-struct BSTEventSinkDirectionalHitIndicatorResultEvent;  // BSTEventSink<DirectionalHitIndicatorResultEvent>
-
-// BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDirectionalHitIndicatorResultEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkDirectionalHitIndicatorResultEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTEventSink_DirectionalHitIndicatorResultEvent
+template void BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a2a100  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_uint64_Actor {
-struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215;  // BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
-
-// BSTArray<BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>
-struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_uint64_Actor
+template void BSTArray<BSTTuple<unsigned __int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a2a130  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Clear {
-struct HUDDirectionalHitIndicatorData;  // HUDDirectionalHitIndicatorData
-
-// BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>
-struct HUDDirectionalHitIndicatorDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct HUDDirectionalHitIndicatorData {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void HUDDirectionalHitIndicatorDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Clear::HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a2a160  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ClearValue {
@@ -2558,22 +2306,11 @@ void BSTOptional_HUDDirectionalHitIndicatorDataArray_DestructValue(BSTOptional_H
 
 // @f4 0x140a2a370  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_HUDDirectionalHitIndicatorData {
-// A BSTArray on the engine heap, seen as its allocator and base parts.
-struct HeapArrayParts {
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;                // 10
+struct HUDDirectionalHitIndicatorData {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0x18 bytes
-// through a temporary heap-allocator functor.
-void BSTArray_InitialReserve_HUDDirectionalHitIndicatorData(HeapArrayParts* array, uint32_t aiReserveSize)
-{
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), aiReserveSize, 0x18);
-}
 }   // namespace ns_BSTArray_InitialReserve_HUDDirectionalHitIndicatorData
+template bool BSTArray<ns_BSTArray_InitialReserve_HUDDirectionalHitIndicatorData::HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140a2a3b0  bscore/BSTOptional.h:306
 // src: reasoned name. What the check fills in (unused here).
@@ -2749,52 +2486,13 @@ void BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEventSDMBase::KillSD
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2a500  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkHUDModeEvent;  // BSTEventSink<HUDModeEvent>
-
-// BSTArray<BSTEventSink<HUDModeEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHUDModeEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkHUDModeEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkHUDModeEvent*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<HUDModeEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a2a530  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
-struct BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEvent;  // BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a2a560  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_DirectionalHitIndicatorResultEvent {
-struct BSTEventSinkDirectionalHitIndicatorResultEvent;  // BSTEventSink<DirectionalHitIndicatorResultEvent>
-
-// BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDirectionalHitIndicatorResultEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkDirectionalHitIndicatorResultEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkDirectionalHitIndicatorResultEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_DirectionalHitIndicatorResultEvent
+template void BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a2a590  bscore/bstevent.h:207
 namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_Notify {
@@ -3159,252 +2857,27 @@ bool BSTValueEventSource_DirectionalHitIndicatorResultEvent_QHasValue(BSTValueEv
 }   // namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_QHasValue
 
 // @f4 0x140a2ac40  bscore/bstevent.h:131
-namespace ns_BSTEventSource_HUDModeEvent_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_HUDModeEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_HUDModeEvent_RegisterSink(BSTEventSource_HUDModeEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    uint32_t count = source->mLock.lockCount;
-    if (count - 1 == 0)
-    {
-        source->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
-    }
-    else
-    {
-        _InterlockedDecrement((long*)&source->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_HUDModeEvent_RegisterSink
+template void BSTEventSource<HUDModeEvent>::RegisterSink(BSTEventSink<HUDModeEvent>*);
 
 // @f4 0x140a2adf0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent(BSTEventSource* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    uint32_t count = source->mLock.lockCount;
-    if (count - 1 == 0)
-    {
-        source->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
-    }
-    else
-    {
-        _InterlockedDecrement((long*)&source->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent
+template void BSTEventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent> >::RegisterSink(BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>*);
 
 // @f4 0x140a2afa0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<BSTEventSink<HUDModeEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a2b000  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
-void BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a2b060  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTEventSink_DirectionalHitIndicatorResultEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a2b0c0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_HUDDirectionalHitIndicatorData {
-// A BSTArray on the engine heap (allocator first, then the count).
-struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct HUDDirectionalHitIndicatorData {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity,
-                   uint32_t count, uint32_t itemSize);  // sets the capacity for count items
-
-// src: reasoned name (one instance of a BSTArray template). Passes the current capacity and the wanted count of
-// 0x18-byte items to 0x141b10f40 with a heap-allocator functor.
-void BSTArray_SetAllocSize_HUDDirectionalHitIndicatorData(HeapArrayForResize* array, uint32_t aiAllocSize)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, aiAllocSize, 0x18);
-}
 }   // namespace ns_BSTArray_SetAllocSize_HUDDirectionalHitIndicatorData
+template bool BSTArray<ns_BSTArray_SetAllocSize_HUDDirectionalHitIndicatorData::HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140a2b100  bscore/BSTArray.inl:380
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_SetSize {
@@ -3525,220 +2998,10 @@ bool BSTValueEventSource_SetValueIfDifferent_DirectionalHitIndicatorResultEvent(
 }   // namespace ns_BSTValueEventSource_SetValueIfDifferent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2b300  bscore/bstevent.h:166
-namespace ns_BSTEventSource_HUDModeEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_RemoveFast(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_RemoveFast(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_HUDModeEvent_UnregisterSink
+template void BSTEventSource<HUDModeEvent>::UnregisterSink(BSTEventSink<HUDModeEvent>*);
 
 // @f4 0x140a2b4a0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_UnregisterSink_DirectionalHitIndicatorResultEvent {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_UnregisterSink_DirectionalHitIndicatorResultEvent
+template void BSTEventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent> >::UnregisterSink(BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>*);
 
 // @f4 0x142a79880  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDirectionalHitIndicatorDataModel {
@@ -3943,7 +3206,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 
 // @f4 0x142bc8800
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectionalHitIndicatorDataModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectionalHitIndicatorDataModel()
 {
@@ -3952,7 +3215,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectio
 
 // @f4 0x142bc8810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirectionalHitIndicatorDataModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirectionalHitIndicatorDataModel()
 {
@@ -3961,7 +3224,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirection
 
 // @f4 0x142bc8820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndicatorDataModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndicatorDataModel()
 {

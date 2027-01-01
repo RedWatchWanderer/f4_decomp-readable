@@ -509,6 +509,12 @@ void ScriptCompiler_dtor()
 
 // @f4 0x1404e7cb0  shared/tesforms/gameplay/TESScriptCompiler.cpp:485
 namespace ns_ScriptCompiler_CompilePartialScript {
+struct Script
+{
+    char pad0[0x38];
+    uint64_t m_text; // +0x38
+};
+
 class Script;
 struct ScriptCompileData
 {
@@ -548,7 +554,7 @@ uint8_t ScriptCompiler_CompilePartialScript(void* self, void* apScript, uint64_t
         void* str = (void*)compilerNames[idx];
         BSStringT_char_1_DynamicMemoryManagementPol_Set(compileData.m10, str, 0);
     }
-    compileData.input = (void *)(*(uint64_t*)((uint8_t*)saved + 0x38));
+    compileData.input = (void *)(((Script*)saved)->m_text);
     uint8_t bret = ScriptCompiler_Compile(self, saved, &compileData);
     ScriptCompileData_dtor(&compileData);
     return bret;
@@ -2753,7 +2759,7 @@ public:
     uint64_t cScriptName_pString;
     uint64_t unk18;
     uint64_t unk20;
-    uint32_t uiLastLineNumber;  // src: reasoned name
+    uint32_t uiLastLineNumber;  // src: PDB 1.10.155 (name)
     uint32_t unk2c;
     uint64_t pOutput;
     uint64_t unk38;
@@ -2764,7 +2770,7 @@ public:
     uint64_t listRefObjects_m_item;
     uint64_t listRefObjects_m_pkNext;
     uint64_t pCurrentScript;
-    BSSimpleList<ScriptLine*> listLines;  // src: reasoned name
+    BSSimpleList<ScriptLine*> listLines;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -3349,8 +3355,9 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
 }   // namespace ns_ScriptCompiler_GetNextWord
 
 // @f4 0x1404ed9b0  shared/tesforms/gameplay/TESScriptCompiler.cpp:2207
+// src: PDB 1.10.155 name ScriptCompiler::SkipWhiteSpace.
 // src: parser caller and the tab, space and comma delimiters.
-void SkipArgumentSeparators(const char* apExpLine, uint32_t& auiLineOffset)
+void ScriptCompiler_SkipWhiteSpace(const char* apExpLine, uint32_t& auiLineOffset)
 {
     for (;;) {
         switch (apExpLine[auiLineOffset]) {
@@ -3380,9 +3387,10 @@ bool CheckQuotes(const char* apExpLine, int auiLineOffset) {
 }
 
 // @f4 0x1404eda30  shared/tesforms/gameplay/TESScriptCompiler.cpp:2148
+// src: PDB 1.10.155 name ScriptCompiler::CheckParentheses.
 // Returns true when the parentheses from pos to the end of the
 // null-terminated string form a balanced sequence.
-bool AreParenthesesBalanced(const char* apExpLine, int auiLineOffset) // src: reasoned (balances '(' and ')' from an index to end of string; parser helper near script argument parsing)
+bool ScriptCompiler_CheckParentheses(const char* apExpLine, int auiLineOffset) // src: reasoned (balances '(' and ')' from an index to end of string; parser helper near script argument parsing)
 {
     int count = 0;
     for (int i = auiLineOffset; apExpLine[i]; ++i)
@@ -3751,7 +3759,7 @@ void BSSimpleList_SCRIPT_LINE_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_SCRIPT_LINE_dtor
 
@@ -4366,7 +4374,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b6c650
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler()
 {
@@ -4374,7 +4382,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler
 
 // @f4 0x142b6c660
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptCompiler()
 {
@@ -4382,7 +4390,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESSc
 
 // @f4 0x142b6c670
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCompiler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCompiler()
 {
@@ -4391,7 +4399,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCom
 
 // @f4 0x142b6c680
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompiler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompiler()
 {
@@ -4400,7 +4408,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompi
 
 // @f4 0x142b6c690
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler()
 {

@@ -1,4 +1,5 @@
 // Functions of game/savegame/BGSSaveLoadGame in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
@@ -7,6 +8,7 @@
 #include "types/BGSSaveLoadFile.h"
 #include "types/BGSSaveLoadFormIDMap.h"
 #include "types/BGSSaveLoadHistory.h"
+#include "BSFixedString.h"
 
 // @f4 0x140cdb990  game/savegame/BGSSaveLoadGame.cpp:59
 namespace ns_BGSSaveLoadGame_ctor {
@@ -59,14 +61,6 @@ struct BSTHashMap {
 extern uint32_t BSTScatterTableKernel_deadbeef_BSTScatterTableTraits_uint_BSPointerHandle_Actor;
 extern uint32_t BSTScatterTableKernel_deadbeef;
 
-// A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 // The save game's form ID maps.  src: PC_PDB_2019 (class name); size src: reasoned
 class BGSSaveLoadFormIDMap {
 public:
@@ -305,7 +299,7 @@ public:
 
 void SaveGameDataToFileFunction(BGSSaveLoadFile* apFile, void* apData, uint32_t auiSize);
 void BGSSaveLoadFile_SeekSet(BGSSaveLoadFile* apFile, uint32_t auiPosition);
-const char* GetBuildVersion();
+const char* BGSVersion_GetVersionNumber();
 void SaveGameStringToFile(BGSSaveLoadFile* apFile, const char* apString);
 void SaveGameWarning(const char* apFormat, ...);
 
@@ -413,7 +407,7 @@ void BGSSaveLoadGame::SaveGame(BGSSaveLoadFile* apFile, bool aCompress)
 
     uint8_t cminorVersion = pSaveLoadManager->GetMinorVersion();
     SaveGameDataToFileFunction(apFile, &cminorVersion, 1);
-    SaveGameStringToFile(apFile, GetBuildVersion());
+    SaveGameStringToFile(apFile, BGSVersion_GetVersionNumber());
     SavePluginList(apFile);
 
     uint32_t isaveGameFormInfoOffset = apFile->GetFilePosition();

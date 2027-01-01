@@ -94,7 +94,7 @@ struct Dispatcher;
 
 struct DispatcherVtable {
     uint8_t unk00[0x6d0];
-    void (*unk6d0)(Dispatcher* self, TESForm* form, bool flag0, bool flag1);
+    void (*GoToPrison)(Dispatcher* self, TESForm* form, bool flag0, bool flag1);
 };
 
 struct Dispatcher {
@@ -177,7 +177,7 @@ Out* GameScript_SendPlayerToJailFunctor_operator_call(Request* request, Out* out
             uint8_t flags = request->bFlags;
             Dispatcher* dispatcher = pPlayer;
             DispatcherVtable* vtbl = dispatcher->vtbl;
-            vtbl->unk6d0(dispatcher, pform, (flags & 1) != 0, ((flags >> 1) & 1) != 0);
+            vtbl->GoToPrison(dispatcher, pform, (flags & 1) != 0, ((flags >> 1) & 1) != 0);
         } else {
             GameScript_LogFormError_TESForm(pform, "is not a faction and so the player can't be sent to its jail", request->pVM, request->uiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
@@ -326,7 +326,7 @@ struct Service;
 struct Operations
 {
     void* preceding[217];
-    void (*invoke)(Service*, void*);
+    void (*GetCrimeGoldValue)(Service*, void*);
 };
 struct Service { Operations* operations; };
 extern void* pPlayer;
@@ -334,7 +334,7 @@ extern void* pPlayer;
 void GameScript_mem_Faction_GetCrimeGold(void*, void*, void* apSelf)
 {
     Service* service = static_cast<Service*>(pPlayer);
-    service->operations->invoke(service, apSelf);
+    service->operations->GetCrimeGoldValue(service, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGold
 
@@ -344,7 +344,7 @@ struct Service;
 struct Operations
 {
     void* preceding[309];
-    void (*invoke)(Service*, void*);
+    void (*GetNonViolentCrimeGoldValue)(Service*, void*);
 };
 struct Service { Operations* operations; };
 extern void* pPlayer;
@@ -352,7 +352,7 @@ extern void* pPlayer;
 void GameScript_mem_Faction_GetCrimeGoldNonViolent(void*, void*, void* apSelf)
 {
     Service* service = static_cast<Service*>(pPlayer);
-    service->operations->invoke(service, apSelf);
+    service->operations->GetNonViolentCrimeGoldValue(service, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGoldNonViolent
 
@@ -362,7 +362,7 @@ struct Service;
 struct Operations
 {
     void* preceding[308];
-    void (*invoke)(Service*, void*);
+    void (*GetViolentCrimeGoldValue)(Service*, void*);
 };
 struct Service { Operations* operations; };
 extern void* pPlayer;
@@ -370,13 +370,13 @@ extern void* pPlayer;
 void GameScript_mem_Faction_GetCrimeGoldViolent(void*, void*, void* apSelf)
 {
     Service* service = static_cast<Service*>(pPlayer);
-    service->operations->invoke(service, apSelf);
+    service->operations->GetViolentCrimeGoldValue(service, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGoldViolent
 
 // @f4 0x1413ea1d0  game/script/bindings/BGSTESFactionBindings.cpp:174
 namespace ns_GameScript_mem_Faction_GetInfamy {
-// Same code as 0x1413b11e0 (matched). Original name unknown.
+// Same code as 0x1413b11e0 (matched). Original: GameScript::(anonymous namespace)::mem_Faction_GetInfamy
 
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
@@ -390,7 +390,7 @@ void GameScript_mem_Faction_GetInfamy(void* apVM, void* auiStackID, void* apSelf
 
 // @f4 0x1413ea1f0  game/script/bindings/BGSTESFactionBindings.cpp:186
 namespace ns_GameScript_mem_Faction_GetInfamyNonViolent {
-// Same code as 0x1413b11e0 (matched). Original name unknown.
+// Same code as 0x1413b11e0 (matched). Original: GameScript::(anonymous namespace)::mem_Faction_GetInfamyNonViolent
 
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
@@ -404,7 +404,7 @@ void GameScript_mem_Faction_GetInfamyNonViolent(void* apVM, void* auiStackID, vo
 
 // @f4 0x1413ea210  game/script/bindings/BGSTESFactionBindings.cpp:198
 namespace ns_GameScript_mem_Faction_GetInfamyViolent {
-// Same code as 0x1413b11e0 (matched). Original name unknown.
+// Same code as 0x1413b11e0 (matched). Original: GameScript::(anonymous namespace)::mem_Faction_GetInfamyViolent
 
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
@@ -527,7 +527,7 @@ uint32_t GameScript_mem_Faction_GetFactionReaction(IVirtualMachine* apVM, uint32
 
 // @f4 0x1413ea2d0  game/script/bindings/BGSTESFactionBindings.cpp:226
 namespace ns_GameScript_mem_Faction_GetStolenItemValueCrime {
-// Same code as 0x1413b11e0 (matched). Original name unknown.
+// Same code as 0x1413b11e0 (matched). Original: GameScript::(anonymous namespace)::mem_Faction_GetStolenItemValueCrime
 
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
@@ -541,7 +541,7 @@ void GameScript_mem_Faction_GetStolenItemValueCrime(void* apVM, void* auiStackID
 
 // @f4 0x1413ea2f0  game/script/bindings/BGSTESFactionBindings.cpp:238
 namespace ns_GameScript_mem_Faction_GetStolenItemValueNoCrime {
-// Same code as 0x1413b11e0 (matched). Original name unknown.
+// Same code as 0x1413b11e0 (matched). Original: GameScript::(anonymous namespace)::mem_Faction_GetStolenItemValueNoCrime
 
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
@@ -1126,7 +1126,7 @@ struct Holder {
 // Reports entry 14 as "Faction".  src: STRING "Faction"
 void GameScript_BindTESFactionTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(14, "Faction");
+    holder->pPtr->RegisterObjectType(14, "Faction");
 }
 
 // @f4 0x1413ea7b0  game/script/bindings/BGSTESFactionBindings.cpp:389
@@ -1433,7 +1433,7 @@ bool GameScript_BindTESFactionToScript_mem_Faction_IsFactionInCrimeGroup_Faction
 // @f4 0x1413eb610  game/script/bindings/BGSTESFactionBindings.cpp:402
 namespace ns_GameScript_BindTESFactionToScript_mem_Faction_IsPlayerEnemy_Faction_IsPlayerEnemy {
 class TESFaction;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESFactionToScript::mem_Faction_IsPlayerEnemy::Faction_IsPlayerEnemy
 
 void TESFaction_GetPCAnEnemy(void*, void*, void*);
 
@@ -4664,7 +4664,7 @@ void ReleaseSlotLocks()
 
 // @f4 0x142bf9f40
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFactionBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESFactionBindings;
 void BSFixedString_dtor(void *object);
@@ -4674,7 +4674,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFactionBindings() { BSFixe
 
 // @f4 0x142bf9f50
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFactionBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESFactionBindings;
 void BSFixedString_dtor(void *object);
@@ -4684,7 +4684,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFactionBindings() { BSFixe
 
 // @f4 0x142bf9f60
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESFactionBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESFactionBindings;
 void BSFixedString_dtor(void *object);
@@ -4715,7 +4715,7 @@ void atexit_GameScript_sSendPlayerToJailFunctorFactory()
 
 // @f4 0x142bf9fa0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESFactionBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESFactionBindings;
 void BSFixedString_dtor(void *object);
@@ -4725,7 +4725,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESFactionBindings() { BSFixedS
 
 // @f4 0x142bf9fb0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFactionBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESFactionBindings;
 void BSFixedString_dtor(void *object);
@@ -4735,7 +4735,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFactionBinding
 
 // @f4 0x142bf9fc0
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSTESFactionBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSTESFactionBindings;
 void BSFixedString_dtor(void *object);

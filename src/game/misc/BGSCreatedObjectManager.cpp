@@ -1,4 +1,7 @@
 // Functions of game/misc/BGSCreatedObjectManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -34,6 +37,7 @@
 #include "types/MagicItem.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x140d139b0  game/misc/BGSCreatedObjectManager.cpp:146
 namespace ns_BGSCreatedObjectManager_ctor {
@@ -2716,56 +2720,22 @@ void BSTScatterTableBase_SetAtImpl_MagicItem_BSTSetKeyValuePolicy_BSTScatterTabl
 
 // @f4 0x140d170b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BGSCreatedObjectManager {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_BGSCreatedObjectManager(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct CreatedMagicItemData {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_ctor_BGSCreatedObjectManager
+template BSTArray<ns_BSTArray_ctor_BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140d170d0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_ctor_BGSCreatedObjectManager {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_EffectItem_BSTArrayHeapAllocator_ctor_BGSCreatedObjectManager(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_ctor_BGSCreatedObjectManager
+template BSTArray<EffectItem, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140d173a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BGSCreatedObjectManager {
-struct BGSCreatedObjectManager_CreatedMagicItemData;  // BGSCreatedObjectManager::CreatedMagicItemData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>
-struct BGSCreatedObjectManager_CreatedMagicItemDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BGSCreatedObjectManager();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct CreatedMagicItemData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSCreatedObjectManager_CreatedMagicItemDataArray::BSTArray_dtor_BGSCreatedObjectManager()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_BGSCreatedObjectManager
+template BSTArray<ns_BSTArray_dtor_BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140d173e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_dtor_BGSCreatedObjectManager {
@@ -3144,24 +3114,11 @@ void* BSTScatterTableHeapAllocator_Allocate_MagicItem_BSTSetKeyValuePolicy(Array
 
 // @f4 0x140d17d20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSCreatedObjectManager {
-struct BGSCreatedObjectManager_CreatedMagicItemData;  // BGSCreatedObjectManager::CreatedMagicItemData
-
-// BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>
-struct BGSCreatedObjectManager_CreatedMagicItemDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CreatedMagicItemData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSCreatedObjectManager_CreatedMagicItemDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_BGSCreatedObjectManager
+template void BSTArray<ns_BSTArray_Clear_BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d17d50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_Clear_BGSCreatedObjectManager {
@@ -3548,6 +3505,7 @@ void BSTScatterTableKernel_InitializeTable_BGSCreatedObjectManager(char* apThis,
 }
 
 // @f4 0x140d18370  bscore/BSTScatterTable.h:701
+// src: PDB 1.10.155 name BSTScatterTableKernel::InitializeTable.
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
 struct ScatterTableSlot16
 {
@@ -3561,8 +3519,8 @@ struct ScatterTableHeader
     unsigned int uiSize;
 };
 
-// src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTable)
+// description (ours): (marks every slot of a scatter table's entry block free)
+void BSTScatterTableKernel_MagicItem_ptr_InitializeTable(ScatterTableHeader* table, ScatterTableSlot16* apTable)
 {
     if (apTable)
     {
@@ -3572,26 +3530,13 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTa
 }
 
 // @f4 0x140d18390  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_CreatedMagicItemData_BSTArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 
 // @f4 0x140d183c0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_MoveItems_BGSCreatedObjectManager {
-struct EffectItem;  // EffectItem
-
-// BSTArray<EffectItem, BSTArrayHeapAllocator>
-struct EffectItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void EffectItemArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(EffectItem) */);
-}
-}   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_MoveItems_BGSCreatedObjectManager
+template void BSTArray<EffectItem, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140d183f0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCreatedObjectManager {
@@ -4371,7 +4316,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCreatedObjectManage
 
 // @f4 0x142bd8e20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCreatedObjectManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCreatedObjectManager()
 {
@@ -4380,7 +4325,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCreatedO
 
 // @f4 0x142bd8e30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCreatedObjectManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCreatedObjectManager()
 {

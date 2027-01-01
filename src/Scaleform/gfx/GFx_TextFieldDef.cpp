@@ -1861,9 +1861,10 @@ void KeyMapArrayData::Resize(UPInt newSize)
 }   // namespace ns_Scaleform_ArrayData_Resize_TextKeyMap
 
 // @f4 0x1422f97f0  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_TextKeyMap(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_KeyMapEntry_AllocatorGH_KeyMapEntry_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_TextKeyMap(self, heap, newSize);

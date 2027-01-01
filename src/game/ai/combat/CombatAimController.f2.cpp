@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatAimController in the original source (src: PDB 1.10.155).
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -976,27 +977,6 @@ bool CombatProjectileAimController::CalculateFireLocation(const Actor* apActor, 
 
 // @f4 0x140ff41f0  game/ai/combat/CombatAimController.cpp:1147
 namespace ns_CombatProjectileAimController_CalculateAimLocation_TESObjectREFR {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    NiPoint3 d = {x - p.x, y - p.y, z - p.z};
-    return d;
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  float lengthXY() const { return sqrtf(x * x + y * y); }
-  float length() const { return sqrtf(x * x + y * y + z * z); }
-};
 struct BGSProjectile {
   char formData[0xc0];
   unsigned Data_iFlags;
@@ -1040,12 +1020,12 @@ void CombatProjectileAimController_CalculateAimLocation(CombatProjectileAimContr
     for (unsigned i = 0; i < iCombatAimMaxIterations_uValue_str; ++i) {
       float ftime = ftimeOffset;
       if (fgravity > 0.0f) {
-        float xy = targetVec.lengthXY();
+        float xy = targetVec.XYLength();
         fangle = CombatUtilities_FindAngleOfProjectile(xy, targetVec.z, state->fProjectileSpeed, fgravity, false);
         ftime += CombatUtilities_ComputeProjectileTime_float(xy, fangle, state->fProjectileSpeed);
       } else {
         ftime +=
-            state->fProjectileSpeed < real_7f7fffff ? targetVec.length() / state->fProjectileSpeed : 0.0f;
+            state->fProjectileSpeed < real_7f7fffff ? targetVec.Length() / state->fProjectileSpeed : 0.0f;
       }
 
       if (fabsf(ftime - fcurrentTime) < fCombatAimDeltaThreshold_uValue_str)
@@ -1059,15 +1039,15 @@ void CombatProjectileAimController_CalculateAimLocation(CombatProjectileAimContr
     arAimLocation = arTargetLocation;
     arAimLocation.z = fangle != 0.0f
                    ? state->AnticipatedFireLocation.z +
-                         (arTargetLocation - state->AnticipatedFireLocation).lengthXY() * tanf(fangle)
+                         (arTargetLocation - state->AnticipatedFireLocation).XYLength() * tanf(fangle)
                    : arAimLocation.z;
   } else if (fgravity > 0.0f) {
-    float xy = targetVec.lengthXY();
+    float xy = targetVec.XYLength();
     float fangle = CombatUtilities_FindAngleOfProjectile(xy, targetVec.z, state->fProjectileSpeed, fgravity, false);
     arAimLocation.z = state->AnticipatedFireLocation.z + xy * tanf(fangle);
     arfImpactTime = CombatUtilities_ComputeProjectileTime_float(xy, fangle, state->fProjectileSpeed);
   } else {
-    arfImpactTime = state->fProjectileSpeed < real_7f7fffff ? targetVec.length() / state->fProjectileSpeed : 0.0f;
+    arfImpactTime = state->fProjectileSpeed < real_7f7fffff ? targetVec.Length() / state->fProjectileSpeed : 0.0f;
   }
 }
 }   // namespace ns_CombatProjectileAimController_CalculateAimLocation_TESObjectREFR

@@ -3661,15 +3661,33 @@ Scaleform::Render::Matrix2x4Float& Scaleform::Render::Matrix2x4Float::SetRectToR
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_SetRectToRect
 
 // @f4 0x142374770  Scaleform/render/Render_Tessellator.cpp:186
-// name: copy record
+// src: PDB 1.10.155 name Scaleform::Render::Tessellator::SetToleranceParam; description (ours): copies a float, its >0 flag and a dword from a source record into a target object
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct Tessellator
+        {
+            char pad0[0x20];
+            bool HasEpsilon; // +0x20
+            char pad21[0x393];
+            float IntersectionEpsilon; // +0x3B4
+        };
 
-// src: reasoned name (copies a float, its >0 flag and a dword from a source record into a target object)
-void CopyFloatAndPositiveFlag(void* target, const void* source)
+        struct ToleranceParams
+        {
+            char pad0[0xC];
+            float IntersectionEpsilon; // +0xC
+        };
+    }
+}
+
+void Scaleform_Render_Tessellator_SetToleranceParam(void* target, const void* source)
 {
     float value = *(const float*)source;
     *(float*)((char*)target + 0x1c) = value;
-    *(uint8_t*)((char*)target + 0x20) = value > 0.0f;
-    *(uint32_t*)((char*)target + 0x3b4) = *(const uint32_t*)((const char*)source + 0xc);
+    ((Scaleform::Render::Tessellator*)target)->HasEpsilon = value > 0.0f;
+    ((Scaleform::Render::Tessellator*)target)->IntersectionEpsilon = ((Scaleform::Render::ToleranceParams*)source)->IntersectionEpsilon;
 }
 
 // @f4 0x142374790  Scaleform/render/Render_Tessellator.cpp:2180
@@ -5015,7 +5033,7 @@ struct Tessellator {
     void addStrokerEdge(uint32_t from, uint32_t to);
 };
 
-// Queues a link between two different IDs.  src: reasoned name
+// Queues a link between two different IDs.  src: PDB 1.10.155 (name)
 void Tessellator::addStrokerEdge(uint32_t ia, uint32_t ib)
 {
     StrokerEdgeType e;

@@ -18,7 +18,7 @@ struct Holder {
 // Reports entry 42 as "Furniture".  src: STRING "Furniture"
 void GameScript_BindTESFurnitureTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(42, "Furniture");
+    holder->pPtr->RegisterObjectType(42, "Furniture");
 }
 
 // @f4 0x1413f0390  game/script/bindings/BGSTESFurnitureBindings.cpp:29
@@ -156,7 +156,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x2au, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x2au, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -165,7 +165,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x2au, handle);
             }
         }
@@ -382,7 +382,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFurnitureBinding
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings
 
 // @f4 0x142bfa090
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESFurnitureBindings;
 void BSFixedString_dtor(void *object);
@@ -391,7 +391,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFurnitureBindings() { BSFi
 
 // @f4 0x142bfa0a0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFurnitureBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESFurnitureBindings;
 void BSFixedString_dtor(void *object);
@@ -401,7 +401,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFurnitureBindings() { BSFi
 
 // @f4 0x142bfa0b0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESFurnitureBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESFurnitureBindings;
 void BSFixedString_dtor(void *object);
@@ -411,7 +411,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESFurnitureBindings() { BSFixed
 
 // @f4 0x142bfa0c0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESFurnitureBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESFurnitureBindings;
 void BSFixedString_dtor(void *object);
@@ -420,7 +420,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESFurnitureBindings() { BSFixe
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESFurnitureBindings
 
 // @f4 0x142bfa0d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings;
 void BSFixedString_dtor(void *object);

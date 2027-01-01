@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatCoveredPath in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -780,15 +781,6 @@ public:
     BGSSaveGameBuffer* pBuffer;     // 0x08
 };
 
-// A counted pointer that does not touch the reference count.
-template <class T>
-class NiPointer
-{
-public:
-    T* Get() const { return pObject; }
-
-    T* pObject;                     // 0x00
-};
 
 // A pair as the engine stores it in its arrays.
 template <class T1, class T2>
@@ -862,7 +854,7 @@ void CombatCoveredPathDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) c
     {
         const BSTTuple<unsigned int, NiPointer<CombatCoverSearchDebugData> >& entry = (*pSearchData)[i];
         apSaveGameBuffer->SaveUInt32(entry.first);
-        CombatObject::Save(apSaveGameBuffer, entry.second.Get());
+        CombatObject::Save(apSaveGameBuffer, entry.second.getPtr());
     }
 }
 }   // namespace ns_CombatCoveredPathDebugData_SaveGame
@@ -1788,15 +1780,6 @@ public:
     unsigned int m_uiRefCount;   // 0x08
 };
 
-// src: PC_PDB_2019 (BSFixedString constructors)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arOther);
-
-    void* pData;
-};
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;   // the first-use flags of the empty string below
 extern BSFixedString BSFixedString_QEmptyString_empty;  // "empty"; src: PC_PDB_2019 data names
@@ -2319,7 +2302,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -2343,7 +2326,7 @@ void CombatPathRequest_CombatPathingRequestCovered_LoadGame(RefPtr* destination)
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 
@@ -2384,7 +2367,7 @@ struct HandlerVTable {
     void* slot_0a;
     void* slot_0b;
     void* slot_0c;
-    void (*Run)(Handler* self, BSPathingSolution** result);
+    void (*DoWritePathingSolution)(Handler* self, BSPathingSolution** result);
 };
 
 struct Handler {
@@ -2410,7 +2393,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestCovered(CombatPathT
         Handler stream(apSaveGameBuffer);
         BSPathingSolution* result = 0;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, owner, reinterpret_cast<void**>(&result));
-        stream.vtable->Run(&stream, &result);
+        stream.vtable->DoWritePathingSolution(&stream, &result);
         BSPathingSolution* counted = result;
         if (counted && _InterlockedDecrement(&counted->uiRefCount) == 0) {
             BSPathingSolution_dtor(counted);

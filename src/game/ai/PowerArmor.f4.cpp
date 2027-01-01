@@ -219,7 +219,7 @@ public:
     FormArray kArmorForms;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: PC_PDB_2019 (IKeywordFormBase, slot 1)
 class BGSKeywordForm
@@ -371,7 +371,7 @@ TESObjectARMO* GetPowerArmorArmorObject(Actor& arForActor, bool abIgnoreInArmor)
     else
     {
         BSScrapArray<TESObjectARMO*> framesA(5);
-        for (TESForm* pform : static_cast<TESDataHandler*>(BSTSingletonSDMBase_pinstanceS_TESDataHandler)->kArmorForms)
+        for (TESForm* pform : BSTSingletonSDMBase_pinstanceS_TESDataHandler->kArmorForms)
         {
             ArmorKeywordView* parmor = static_cast<ArmorKeywordView*>(pform);
             if (parmor && parmor->kKeywords.HasKeyword(PowerArmor_GetFrameKeyword(), 0))
@@ -1858,7 +1858,7 @@ public:
     virtual void VirtualSlot133();
     virtual void VirtualSlot134();
     virtual void VirtualSlot135();
-    virtual void VirtualSlot136(void* apUnknown, bool abUnknown);
+    virtual void Set3D(void* apUnknown, bool abUnknown);
     virtual void VirtualSlot137();
     virtual void VirtualSlot138();
     virtual void VirtualSlot139();
@@ -1898,7 +1898,7 @@ public:
     virtual void VirtualSlot173();
     virtual void VirtualSlot174();
     virtual void VirtualSlot175();
-    virtual void VirtualSlot176();
+    virtual void Disable();
 
     void* pUnknown030;
     void* pUnknown038;
@@ -1960,8 +1960,8 @@ void PowerArmor::HandleKill(Actor& arWearer)
         NiPointer<TESObjectREFR> sparmorFurniture;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(harmorFurniture, sparmorFurniture);
         if (sparmorFurniture) {
-            sparmorFurniture->VirtualSlot136(nullptr, true);
-            sparmorFurniture->VirtualSlot176();
+            sparmorFurniture->Set3D(nullptr, true);
+            sparmorFurniture->Disable();
             if (armorState == 3) {
                 BGSDynamicPersistenceManager* pManager = BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
                 pManager->DemoteReference(sparmorFurniture, GetPowerArmorRace(), false);
@@ -2228,16 +2228,6 @@ class BSPointerHandle : public Handle {};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -4022,91 +4012,6 @@ public:
 };
 
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    // Unused virtual slots: placeholders that only keep the vtable layout.
-    virtual void UnknownVirtual8();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual28();
-    virtual void UnknownVirtual30();
-    virtual void UnknownVirtual38();
-    virtual void UnknownVirtual40();
-    virtual void UnknownVirtual48();
-    virtual void UnknownVirtual50();
-    virtual void UnknownVirtual58();
-    virtual void UnknownVirtual60();
-    virtual void UnknownVirtual68();
-    virtual void UnknownVirtual70();
-    virtual void UnknownVirtual78();
-    virtual void UnknownVirtual80();
-    virtual void UnknownVirtual88();
-    virtual void UnknownVirtual90();
-    virtual void UnknownVirtual98();
-    virtual void UnknownVirtualA0();
-    virtual void UnknownVirtualA8();
-    virtual void UnknownVirtualB0();
-    virtual void UnknownVirtualB8();
-    virtual void UnknownVirtualC0();
-    virtual void UnknownVirtualC8();
-    virtual void UnknownVirtualD0();
-    virtual void UnknownVirtualD8();
-    virtual void UnknownVirtualE0();
-    virtual void UnknownVirtualE8();
-    virtual void UnknownVirtualF0();
-    virtual void UnknownVirtualF8();
-    virtual void UnknownVirtual100();
-    virtual void UnknownVirtual108();
-    virtual void UnknownVirtual110();
-    virtual void UnknownVirtual118();
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
-    virtual void UnknownVirtual140();
-    virtual void UnknownVirtual148();
-    virtual void UnknownVirtual150();
-    virtual void UnknownVirtual158();
-    virtual void UnknownVirtual160();
-    virtual void UnknownVirtual168();
-    virtual void UnknownVirtual170();
-    virtual void UnknownVirtual178();
-    virtual void UnknownVirtual180();
-    virtual void UnknownVirtual188();
-    virtual void UnknownVirtual190();
-    virtual void UnknownVirtual198();
-    virtual void UnknownVirtual1A0();
-    virtual void UnknownVirtual1A8();
-    virtual void UnknownVirtual1B0();
-    virtual void UnknownVirtual1B8();
-    virtual void UnknownVirtual1C0();
-    virtual void UnknownVirtual1C8();
-    virtual void UnknownVirtual1D0();
-    virtual void UnknownVirtual1D8();
-    virtual void UnknownVirtual1E0();
-    virtual void UnknownVirtual1E8();
-    virtual void UnknownVirtual1F0();
-    virtual void UnknownVirtual1F8();
-    virtual void UnknownVirtual200();
-    virtual void UnknownVirtual208();
-    virtual void UnknownVirtual210();
-    virtual void UnknownVirtual218();
-    virtual void UnknownVirtual220();
-    virtual void UnknownVirtual228();
-    virtual void UnknownVirtual230();
-    virtual void UnknownVirtual238();
-    virtual void UnknownVirtual240();
-    virtual void UnknownVirtual248();
-
-    TESFileArray* SourceFiles;                // +08 (a TESFileContainer)
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 
 template <class Event>
@@ -6209,7 +6114,7 @@ Unknown_Result Unknown_Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Fo
 // @f4 0x1409da6b0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_037cda40 {
 
-struct Manager;
+struct TESContainer;
 struct Inner {
     char pad_00[0x20];
 };
@@ -6231,9 +6136,9 @@ struct TESObjectREFR {
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_037cda40(Inner* target, void* value);
-Manager* TESObjectREFR_HasContainer();
+TESContainer* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
-void TESContainer_ForEachContainerObject_lambda_bbf2af62(Manager* manager, Pair* pair);
+void TESContainer_ForEachContainerObject_lambda_bbf2af62(TESContainer* manager, Pair* pair);
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
@@ -6254,7 +6159,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_037cda40(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
+        TESContainer* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
@@ -6386,7 +6291,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 // @f4 0x1409da860  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6471e187 {
 
-struct Manager;
+struct TESContainer;
 struct Inner {
     char pad_00[0x20];
 };
@@ -6408,9 +6313,9 @@ struct TESObjectREFR {
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6471e187(Inner* target, void* value);
-Manager* TESObjectREFR_HasContainer();
+TESContainer* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
-void TESContainer_ForEachContainerObject_lambda_50683bdc(Manager* manager, Pair* pair);
+void TESContainer_ForEachContainerObject_lambda_50683bdc(TESContainer* manager, Pair* pair);
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
@@ -6431,7 +6336,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6471e187(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
+        TESContainer* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
@@ -6445,7 +6350,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 // @f4 0x1409da8f0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_9b45627d {
 
-struct Manager;
+struct TESContainer;
 struct Inner {
     char pad_00[0x20];
 };
@@ -6467,9 +6372,9 @@ struct TESObjectREFR {
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d(Inner* target, void* value);
-Manager* TESObjectREFR_HasContainer();
+TESContainer* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
-void TESContainer_ForEachContainerObject_lambda_c3f739a5(Manager* manager, Pair* pair);
+void TESContainer_ForEachContainerObject_lambda_c3f739a5(TESContainer* manager, Pair* pair);
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
@@ -6490,7 +6395,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
+        TESContainer* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
@@ -6681,7 +6586,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 // @f4 0x1409dabc0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_f59a42b8 {
 
-struct Manager;
+struct TESContainer;
 struct Inner {
     char pad_00[0x20];
 };
@@ -6703,9 +6608,9 @@ struct TESObjectREFR {
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f59a42b8(Inner* target, void* value);
-Manager* TESObjectREFR_HasContainer();
+TESContainer* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
-void TESContainer_ForEachContainerObject_lambda_99958991(Manager* manager, Pair* pair);
+void TESContainer_ForEachContainerObject_lambda_99958991(TESContainer* manager, Pair* pair);
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
@@ -6726,7 +6631,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f59a42b8(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
+        TESContainer* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();

@@ -2765,7 +2765,7 @@ struct CombatInventoryItem;
 struct CombatInventoryItemDispatch
 {
     void (*itemMethods[22])();
-    const void* (*getMagicItem)(CombatInventoryItem*);
+    const void* (*GetMagic)(CombatInventoryItem*);
 };
 
 struct CombatInventoryItem
@@ -2807,7 +2807,7 @@ CombatMagicCasterDisarm* CombatMagicCasterDisarm_ctor(CombatMagicCasterDisarm* c
     caster->dispatch = CombatMagicCaster_vftable;
     caster->spMagicItem.InventoryItemReference::InventoryItemReference(apMagicItem);
     CombatInventoryItem* inventoryItem = caster->spMagicItem.m_pObject;
-    caster->pMagic = inventoryItem->dispatch->getMagicItem(inventoryItem);
+    caster->pMagic = inventoryItem->dispatch->GetMagic(inventoryItem);
     caster->dispatch = CombatMagicCasterDisarm_vftable;
     return caster;
 }
@@ -5308,7 +5308,7 @@ Holder* CombatHandlePtr_Actor_operator_assign_CombatMagicCaster(Holder* self, Ho
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5329,7 +5329,7 @@ RefCell42a* NiPointer_CombatInventoryItemMagic_operator_assign(RefCell42a* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

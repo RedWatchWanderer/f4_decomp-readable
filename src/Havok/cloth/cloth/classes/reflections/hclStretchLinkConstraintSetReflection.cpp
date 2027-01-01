@@ -15,7 +15,7 @@ void cleanupLoadedObjecthclStretchLinkConstraintSetLink()
 
 // @f4 0x141e02ee0  Havok/cloth/cloth/classes/reflections/hclStretchLinkConstraintSetReflection.cpp:124
 namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSet {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclStretchLinkConstraintSet;
 
@@ -172,6 +172,7 @@ struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual voi
 }   // namespace ns_hclStretchLinkConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141e03160  Havok/common/base/container/array/hkarray.inl:169
+// src: PDB 1.10.155 name hkArrayBase::_clearAndDeallocate.
 // Allocator interface that frees a block of a known size.
 class SizedBlockAllocator {
 public:
@@ -195,8 +196,8 @@ struct Point3Array {
     uint32_t m_capacityAndFlags;
 };
 
-// src: reasoned name (empties the array and returns an owned block to the allocator)
-void Point3Array_Free(Point3Array* array, SizedBlockAllocator* allocator)
+// description (ours): (empties the array and returns an owned block to the allocator)
+void hkArrayBase_Link_clearAndDeallocate(Point3Array* array, SizedBlockAllocator* allocator)
 {
     array->m_size = 0;
     if (!(array->m_capacityAndFlags & 0x80000000)) {
@@ -208,24 +209,11 @@ void Point3Array_Free(Point3Array* array, SizedBlockAllocator* allocator)
 
 // @f4 0x141e031c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSet {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hclStretchLinkConstraintSet_Link {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Link {
+    uint32_t f[3];   // size 0xc
 };
-
-void hkArray_clearAndDeallocate_hclStretchLinkConstraintSet(hkArray_hclStretchLinkConstraintSet_Link* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 12);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSet
+template void hkArray<ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSet::Link, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0f230  Havok/cloth/cloth/classes/reflections/hclStretchLinkConstraintSetReflection.cpp:108
 extern unsigned char hclStretchLinkConstraintSetClass_Members[];

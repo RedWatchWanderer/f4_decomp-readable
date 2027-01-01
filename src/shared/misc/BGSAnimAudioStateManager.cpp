@@ -1,4 +1,5 @@
 // Functions of shared/misc/BGSAnimAudioStateManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <intrin.h>
@@ -168,7 +169,7 @@ struct ActorActionContext;
 struct ActorDispatch
 {
     void (*otherOperations[140])();
-    SceneObject* (*getModel)(Actor* actor);
+    SceneObject* (*Get3D)(Actor* actor);
 };
 
 struct Actor
@@ -187,7 +188,7 @@ void PlayAnimSound(Actor* actor, ActorActionContext* context, const FixedString*
 void BGSAnimSoundStateManager_StartSavedSound(Actor* arSourceRef, ActorActionContext* arSoundKey, const FixedString* arNodeName, uint32_t aDescriptorID)
 {
     Form* psound = BGSAudio_GetSoundDescriptor_uint(aDescriptorID);
-    SceneObject* ptoFollow = arSourceRef->dispatch->getModel(arSourceRef);
+    SceneObject* ptoFollow = arSourceRef->dispatch->Get3D(arSourceRef);
     if (BSFixedString_QLength(arNodeName) && ptoFollow)
     {
         ptoFollow = BSUtilities_GetObjectByName(ptoFollow, arNodeName, true, true);
@@ -813,14 +814,6 @@ namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 inline void HeapFree(void* a_ptr)
 {
@@ -2062,12 +2055,6 @@ extern "C" Result* BSTScatterTableEntry_ctor_AnimSoundEntry(Result* self, void* 
 
 // @f4 0x14016f210  shared/misc/BGSAnimAudioStateManager.cpp:51
 namespace ns_AnimSoundEntry_ctor {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString) throw();
-    void* pData;
-};
 
 
 class BSSoundHandle
@@ -3047,7 +3034,7 @@ BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerInt
 
 // @f4 0x140170480  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_RefAnimSounds {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPoin...
 
 void BSTScatterTableKernel_NoOpFunctor_RefAnimSounds()
 {
@@ -3056,7 +3043,7 @@ void BSTScatterTableKernel_NoOpFunctor_RefAnimSounds()
 
 // @f4 0x140170490  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<(anonymous namespace)::AnimSoundEntry,BSTSm...
 
 void BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry()
 {
@@ -3187,10 +3174,6 @@ void BSTScatterTableBase_Rehash_AnimSoundEntry(unsigned char* table)
 
 // @f4 0x140170780  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_AnimSoundEntry_Release {
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct AnimSoundEntry
 {
@@ -3483,9 +3466,6 @@ void BSTScatterTableBase_RemoveAtImpl_BGSAnimAudioStateManager_2(IdMap* map, con
 
 // @f4 0x140170aa0  bscore/BSTScatterTable.h:1442
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager {
-struct BSFixedString {
-    const char* pData;
-};
 
 struct EntryValue;
 struct EntryReference {
@@ -4301,7 +4281,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b58620
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudioStateManager()
 {
@@ -4310,7 +4290,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimAudi
 
 // @f4 0x142b58630
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudioStateManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudioStateManager()
 {
@@ -4319,7 +4299,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimAudio
 
 // @f4 0x142b58640
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioStateManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioStateManager()
 {
@@ -4328,7 +4308,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimAudioState
 
 // @f4 0x142b58650
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioStateManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimAudioStateManager()
 {
@@ -4351,7 +4331,7 @@ void atexit_AnimSoundMap()
 
 // @f4 0x142b58690
 namespace ns_atexit_PlayAtTagC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlayAtTagC'
 
 extern char PlayAtTagC;
 void BSFixedString_dtor(void *object);
@@ -4361,7 +4341,7 @@ void atexit_PlayAtTagC() { BSFixedString_dtor(&PlayAtTagC); }
 
 // @f4 0x142b586a0
 namespace ns_atexit_PlayTagC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlayTagC'
 
 extern char PlayTagC;
 void BSFixedString_dtor(void *object);
@@ -4370,7 +4350,7 @@ void atexit_PlayTagC() { BSFixedString_dtor(&PlayTagC); }
 }   // namespace ns_atexit_PlayTagC
 
 // @f4 0x142b586b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ReleaseAllTagC'
 
 extern char ReleaseAllTagC;
 void BSFixedString_dtor(void *object);
@@ -4379,7 +4359,7 @@ void atexit_ReleaseAllTagC() { BSFixedString_dtor(&ReleaseAllTagC); }
 
 // @f4 0x142b586c0
 namespace ns_atexit_ReleaseTagC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ReleaseTagC'
 
 extern char ReleaseTagC;
 void BSFixedString_dtor(void *object);
@@ -4389,7 +4369,7 @@ void atexit_ReleaseTagC() { BSFixedString_dtor(&ReleaseTagC); }
 
 // @f4 0x142b586d0
 namespace ns_atexit_StopTagC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StopTagC'
 
 extern char StopTagC;
 void BSFixedString_dtor(void *object);

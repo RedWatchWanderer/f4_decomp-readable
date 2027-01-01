@@ -897,7 +897,7 @@ struct Object
 struct Object2
 {
     virtual void vf0();
-    virtual void vf1(Object*);
+    virtual void AddRef(Object*);
 };
 
 struct RenderTargetEntry
@@ -931,7 +931,7 @@ RenderTargetEntry::RenderTargetEntry(Object* __that)
 {
     if (__that->pRenderTarget != 0)
     {
-        __that->pRenderTarget->vf1(__that);
+        __that->pRenderTarget->AddRef(__that);
     }
     this->pRenderTarget = __that->pRenderTarget;
     Scaleform_Render_MatrixState_ctor_D3D1x_HAL(&this->m10, &__that->m10);
@@ -1044,7 +1044,7 @@ class RenderEventVtbl
 public:
     void* slot0;
     void* slot1;
-    void (*BeginEvent)(void* self, String name);
+    void (*Begin)(void* self, String name);
 };
 
 class RenderEvent
@@ -1070,7 +1070,7 @@ Scaleform::Render::ScopedRenderEvent::ScopedRenderEvent(
     : EventObj(evt)
 {
     if (trigger)
-        EventObj.vptr->BeginEvent(&EventObj, eventName);
+        EventObj.vptr->Begin(&EventObj, eventName);
 
     Scaleform::String::DataDesc* data = (Scaleform::String::DataDesc*)
         ((uintptr_t)eventName.pData & ~(uintptr_t)3);
@@ -2119,7 +2119,7 @@ struct FormatHashTable
 struct HashPoolVtable
 {
     void* reserved[12];
-    void (*release)(void* pool, void* table);
+    void (*Free)(void* pool, void* table);
 };
 
 struct HashPool
@@ -2173,7 +2173,7 @@ extern "C" void Scaleform_Render_StaticShaderManager_dtor(StaticShaderManager* s
         }
 
         HashPool* pool = Scaleform_Memory_pGlobalHeap;
-        pool->vtable->release(pool, self->VertexFormatComputedHash);
+        pool->vtable->Free(pool, self->VertexFormatComputedHash);
         self->VertexFormatComputedHash = nullptr;
     }
     Scaleform_Render_PagedItemBuffer_freePages(&self->VFormats.ValueBuffer, false);
@@ -4141,7 +4141,7 @@ struct RenderBuffer
 {
     virtual void vf0();
     virtual void AddRef();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 void operator_delete_BGSAIWorldLocation(void*);
@@ -4151,7 +4151,7 @@ void* Scaleform_Render_HAL_FilterStackEntry_scalar_deleting_dtor(FilterStackEntr
 {
     if (apArg1->pRenderTarget != 0)
     {
-        apArg1->pRenderTarget->vf2(apArg2);
+        apArg1->pRenderTarget->Release(apArg2);
     }
     if (apArg1->pPrimitive != 0)
     {
@@ -4709,9 +4709,9 @@ struct HAL
     unsigned char m38698; // +0x38698
     uint8_t pad38699[0x7];
     unsigned char m386a0; // +0x386a0
-    uint8_t pad386a1[0x477];
-    void* m38b18; // +0x38b18
-    uint8_t pad38b20[0x88];
+    char pad386A1[0x46F];
+    void* DepthStencilStates[8]; // +0x38B10
+    char pad38B50[0x58];
     int CurrentConstantBuffer; // +0x38ba8
 };
 
@@ -4821,7 +4821,7 @@ bool Scaleform_Render_D3D1x_HAL_BeginScene(HAL* apArg1)
         Scaleform_Render_D3D1x_ShaderInterface_BeginScene(&apArg1->m374c8);
         apArg1->pDeviceContext->OMGetRenderTargets(1, &apArg1->m38698, &apArg1->m386a0);
         apArg1->pDeviceContext->IASetPrimitiveTopology(4);
-        apArg1->pDeviceContext->OMSetDepthStencilState(apArg1->m38b18, 0);
+        apArg1->pDeviceContext->OMSetDepthStencilState(apArg1->DepthStencilStates[1], 0);
         apArg1->CurrentConstantBuffer = 0;
         return true;
     }
@@ -5129,7 +5129,7 @@ struct ManagerVtable {
     void* unk30;
     void* unk38;
     void* unk40;
-    GetViewFn getView;
+    GetViewFn CreateRenderTargetView;
 };
 
 struct ID3D11Device {
@@ -5202,7 +5202,7 @@ RenderBuffer* Scaleform_Render_D3D1x_HAL_CreateRenderTarget(HAL* hal, Texture* t
     ID3D11View* depthView = 0;
     ID3D11View* prtView = 0;
     ManagerVtable* managerVtable = *(ManagerVtable**)manager;
-    int status = managerVtable->getView(manager, resource->unk08, 0, &prtView);
+    int status = managerVtable->CreateRenderTargetView(manager, resource->unk08, 0, &prtView);
 
     RenderBuffer* result = buffer;
     if (status >= 0)
@@ -8459,28 +8459,28 @@ struct HalVTable {
     uint8_t unk00[8];
     bool (*unk08)(HAL*);
     uint8_t unk10[0xc0];
-    bool (*unkD0)(HAL*);
+    bool (*createDefaultRenderBuffer)(HAL*);
     uint8_t unkD8[0x230];
-    void (*unk308)(HAL*);
+    void (*ShutdownHAL)(HAL*);
 };
 
 struct DeviceVTable {
     uint8_t unk00[8];
-    void (*unk08)(ID3D11Device*);
-    void (*unk10)(ID3D11Device*);
+    void (*AddRef)(ID3D11Device*);
+    void (*Release)(ID3D11Device*);
     uint8_t unk18[0x128];
-    void (*unk140)(ID3D11Device*, ID3D11DeviceContext**);
+    void (*GetImmediateContext)(ID3D11Device*, ID3D11DeviceContext**);
 };
 
 struct ContextVTable {
     uint8_t unk00[8];
-    void (*unk08)(ID3D11DeviceContext*);
-    void (*unk10)(ID3D11DeviceContext*);
+    void (*AddRef)(ID3D11DeviceContext*);
+    void (*Release)(ID3D11DeviceContext*);
 };
 
 struct FactoryVTable {
     uint8_t unk00[0x70];
-    void* (*unk70)(Factory*, HAL*, uint32_t, uint32_t*);
+    void* (*AllocAutoHeap)(Factory*, HAL*, uint32_t, uint32_t*);
 };
 
 struct ID3D11Device {
@@ -8568,16 +8568,16 @@ bool Scaleform_Render_D3D1x_HAL_InitHAL(HAL* hal, const HALInitParams* params)
 
     pd3dDeviceContext = params->pD3DContext;
     if (!pd3dDeviceContext)
-        device->vtable->unk140(device, &pd3dDeviceContext);
+        device->vtable->GetImmediateContext(device, &pd3dDeviceContext);
     hal->pDeviceContext = pd3dDeviceContext;
     Scaleform_Render_D3D1x_RenderEvent_pContext = pd3dDeviceContext;
 
-    pd3dDeviceContext->vtable->unk08(pd3dDeviceContext);
-    hal->pDevice->vtable->unk08(hal->pDevice);
-    hal->pDeviceContext->vtable->unk08(hal->pDeviceContext);
+    pd3dDeviceContext->vtable->AddRef(pd3dDeviceContext);
+    hal->pDevice->vtable->AddRef(hal->pDevice);
+    hal->pDeviceContext->vtable->AddRef(hal->pDeviceContext);
 
     if (!Scaleform_Render_D3D1x_RenderSync_SetDevice(&hal->renderSync, hal->pDevice, hal->pDeviceContext)) {
-        hal->vtable->unk308(hal);
+        hal->vtable->ShutdownHAL(hal);
         return false;
     }
 
@@ -8602,7 +8602,7 @@ bool Scaleform_Render_D3D1x_HAL_InitHAL(HAL* hal, const HALInitParams* params)
         hal->pTextureManager = textureManager;
     } else {
         allocFlags = 0x48;
-        void* memory = (*reinterpret_cast<Factory**>(&Scaleform_Memory_pGlobalHeap))->vtable->unk70((*reinterpret_cast<Factory**>(&Scaleform_Memory_pGlobalHeap)), hal, 0x228, &allocFlags);
+        void* memory = (*reinterpret_cast<Factory**>(&Scaleform_Memory_pGlobalHeap))->vtable->AllocAutoHeap((*reinterpret_cast<Factory**>(&Scaleform_Memory_pGlobalHeap)), hal, 0x228, &allocFlags);
         textureManager = memory ? Scaleform_Render_D3D1x_TextureManager_ctor((TextureManager*)memory, hal->pDevice, hal->pDeviceContext,
                                                 params->RenderThreadId, hal->unk78, 0) : 0;
         if (hal->pTextureManager)
@@ -8622,13 +8622,13 @@ bool Scaleform_Render_D3D1x_HAL_InitHAL(HAL* hal, const HALInitParams* params)
         hal->unkA0 = params->pRenderBufferManager;
     } else {
         allocFlags = 0x48;
-        void* memory = (*reinterpret_cast<Factory**>(&Scaleform_Memory_pGlobalHeap))->vtable->unk70((*reinterpret_cast<Factory**>(&Scaleform_Memory_pGlobalHeap)), hal, 0xb8, &allocFlags);
+        void* memory = (*reinterpret_cast<Factory**>(&Scaleform_Memory_pGlobalHeap))->vtable->AllocAutoHeap((*reinterpret_cast<Factory**>(&Scaleform_Memory_pGlobalHeap)), hal, 0xb8, &allocFlags);
         cache = memory ? Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(memory, Scaleform::Render::RBGenericImpl::DSSM_Exact, (uint64_t)-1, 0) : 0;
         if (hal->unkA0)
             Scaleform_RefCountImpl_Release((Interface*)hal->unkA0);
         hal->unkA0 = cache;
-        if (!cache || !hal->vtable->unkD0(hal)) {
-            hal->vtable->unk308(hal);
+        if (!cache || !hal->vtable->createDefaultRenderBuffer(hal)) {
+            hal->vtable->ShutdownHAL(hal);
             return false;
         }
     }
@@ -8642,8 +8642,8 @@ bool Scaleform_Render_D3D1x_HAL_InitHAL(HAL* hal, const HALInitParams* params)
     return true;
 
 cleanup:
-    hal->pDevice->vtable->unk10(hal->pDevice);
-    hal->pDeviceContext->vtable->unk10(hal->pDeviceContext);
+    hal->pDevice->vtable->Release(hal->pDevice);
+    hal->pDeviceContext->vtable->Release(hal->pDeviceContext);
     hal->pDevice = 0;
     hal->pDeviceContext = 0;
     return false;
@@ -13072,7 +13072,7 @@ struct SubObject {
     virtual void unk78() = 0;
     virtual void unk80() = 0;
     virtual void unk88() = 0;
-    virtual void unk90(uint32_t arg0, uint32_t arg1, uint64_t* value,
+    virtual void IASetVertexBuffers(uint32_t arg0, uint32_t arg1, uint64_t* value,
                         uint32_t* first, uint32_t* second) = 0;
 };
 
@@ -13181,7 +13181,7 @@ struct MainObject {
 void Scaleform_Render_D3D1x_HAL_drawScreenQuad(MainObject* object)
 {
     uint64_t current = object->Cache_pMaskEraseBatchVertexBuffer;
-    object->pDeviceContext->unk90(0, 1, &current, &stride_D3D1x_HAL_2, &offset_D3D1x_HAL_2);
+    object->pDeviceContext->IASetVertexBuffers(0, 1, &current, &stride_D3D1x_HAL_2, &offset_D3D1x_HAL_2);
     object->drawPrimitive(6, 1);
 }
 

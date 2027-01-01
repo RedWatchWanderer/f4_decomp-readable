@@ -14,7 +14,7 @@ void cleanupLoadedObjecthclMeshBoneDeformOperatorTriangleBonePair()
 
 // @f4 0x141dfc360  Havok/cloth/cloth/classes/reflections/hclMeshBoneDeformOperatorReflection.cpp:126
 namespace ns_cleanupLoadedObjecthclMeshBoneDeformOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclMeshBoneDeformOperator;
 
@@ -175,7 +175,6 @@ void* DeletehclMeshBoneDeformOperator(void* object, uint32_t flags) {
 
 // @f4 0x141dfc5f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hclMeshBoneDeformOperator {
-
 // src: RTTI (class key)
 class hclMeshBoneDeformOperator {
 public:
@@ -184,76 +183,16 @@ public:
         uint8_t data[0x50];  // src: reasoned (the size the code uses)
     };
 };
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
-template <>
-void hkArrayBase<hclMeshBoneDeformOperator::TriangleBonePair>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclMeshBoneDeformOperator::TriangleBonePair)));
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hclMeshBoneDeformOperator
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hclMeshBoneDeformOperator::hclMeshBoneDeformOperator::TriangleBonePair>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141dfc650  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclMeshBoneDeformOperator {
-struct hkMemoryAllocator;
-
-struct hkMemoryAllocatorVtbl {
-    void* reserved[4];
-    void (*bufFree)(hkMemoryAllocator* allocator, void* p, int numBytes);
-};
-
-struct hkMemoryAllocator {
-    hkMemoryAllocatorVtbl* vtbl;
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0) {
-            hkContainerHeapAllocator_s_alloc.vtbl->bufFree(&hkContainerHeapAllocator_s_alloc, m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
-        }
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-// An 80-byte array element whose type is not identified yet.
-struct hkArrayElement {
+struct TriangleBonePair {
     char data[0x50];
 };
-
-// src: reasoned name (hkArray<T>::~hkArray for an 80-byte element: frees the buffer and resets the array)
-void hkArray_Destroy(hkArray<hkArrayElement>* array)
-{
-    array->~hkArray();
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclMeshBoneDeformOperator
+template void hkArray<ns_hkArray_clearAndDeallocate_hclMeshBoneDeformOperator::TriangleBonePair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0ca40  Havok/cloth/cloth/classes/reflections/hclMeshBoneDeformOperatorReflection.cpp:110
 extern unsigned char hclMeshBoneDeformOperatorClass_Members[];

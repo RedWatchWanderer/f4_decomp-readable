@@ -39,7 +39,7 @@ public:
     virtual ~UgcRateRequest();
 };
 
-// src: reasoned name (bnet UgcRateRequest vtable store)
+// src: PDB 1.10.155 (name) (bnet UgcRateRequest vtable store)
 UgcRateRequest::UgcRateRequest(const char* url, void* session, const char* contentId, int rating, void* options)
     : Request(6, session, bnet_UgcRateRequest_ENDPOINT, 1, options, false)
 {

@@ -1,25 +1,18 @@
 // Functions of bsaudio/BSNullImplGameSound in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <atomic>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "NiPoint3.h"
 
 // @f4 0x141af5210  bsaudio/BSNullImplGameSound.cpp:19
 namespace ns_BSNullImplGameSound_ctor {
 // BSGameSound::BSGameSound()
 void BSGameSound_ctor(void* sound);
-
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& src) : x(src.x), y(src.y), z(src.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // Origin point the null sound reports as its position.
 extern const NiPoint3 NiPoint3_ZERO;
@@ -88,6 +81,7 @@ void BSNullImplGameSound_HandleExternalOpen(void* context)
 }
 
 // @f4 0x141af52c0  bsaudio/BSNullImplGameSound.cpp:23
+// src: PDB 1.10.155 name BSNullImplGameSound::Prepare.
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, QueuedMessages_pHead, QueuedMessages_pTail, spSource, pCategory, pOutputModel, pEffectChain, uiLastPositionSetTime, field90;
@@ -95,7 +89,7 @@ struct Record
 };
 
 // src: reasoned - sets flag bit four and reports success.
-bool SetFourthFlagAndSucceed(Record* record)
+bool BSNullImplGameSound_Prepare(Record* record)
 {
     record->uiStateFlags |= 0x10;
     return true;
@@ -181,6 +175,7 @@ extern "C" void BSNullImplGameSound_PlayImpl(Cls* self)
 }
 
 // @f4 0x141af53a0  bsaudio/BSNullImplGameSound.cpp:37
+// src: PDB 1.10.155 name BSNullImplGameSound::PauseImpl.
 struct StateBits
 {
     char reserved[0x98];
@@ -190,8 +185,8 @@ struct StateBits
     unsigned int bit9 : 1;
 };
 
-// src: reasoned name (bit 7 = 0, bit 9 = 1 in the flags dword at +0x98)
-void ClearFlag7SetFlag9(StateBits* state)
+// description (ours): (bit 7 = 0, bit 9 = 1 in the flags dword at +0x98)
+void BSNullImplGameSound_PauseImpl(StateBits* state)
 {
     state->bit9 = 1;
     state->bit7 = 0;
@@ -324,16 +319,16 @@ void BSNullImplGameSound_DoApplyReverbIndex(BSNullImplGameSound*)
 }
 
 // @f4 0x141af5450  bsaudio/BSNullImplGameSound.cpp:81
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToC8And4ToCCAnd8ToD0(uint32_t* dest, const uint32_t* src) {
+// src: PDB 1.10.155 name BSNullImplGameSound::SetEmitterPositionImpl; description (ours): copies the observed fields in order.
+void BSNullImplGameSound_SetEmitterPositionImpl(uint32_t* dest, const uint32_t* src) {
     dest[50] = src[0];
     dest[51] = src[1];
     dest[52] = src[2];
 }
 
 // @f4 0x141af5480  bsaudio/BSNullImplGameSound.cpp:82
-// src: REASONED copies the observed fields in order.
-void CopyDwordC8To0AndCCTo4AndD0To8(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name BSNullImplGameSound::GetEmitterPositionImpl; description (ours): copies the observed fields in order.
+void BSNullImplGameSound_GetEmitterPositionImpl(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[50];
     dest[1] = src[51];
     dest[2] = src[52];

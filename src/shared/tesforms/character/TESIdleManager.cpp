@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/character/TESIdleManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
@@ -45,6 +47,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -329,15 +332,9 @@ bool TESIdleManager_IsRootIdle(const TESIdleManager* unused, TESForm* apIdle, ID
 
 // @f4 0x1405aa8a0  shared/tesforms/character/TESIdleManager.cpp:326
 namespace ns_TESIdleManager_DestroyRootIdleArrayForms {
-struct TESForm;
 struct NiFormArray;
 extern "C" TESForm* NiFormArray_GetFormAt(NiFormArray* array, unsigned index);
 
-// A form stored in an idle animation array.
-struct TESForm
-{
-	virtual ~TESForm();
-};
 
 // An array of forms owned by an idle animation root.
 struct NiFormArray
@@ -529,15 +526,6 @@ unsigned int TESIdleManager_AddIdleAnimRoot_TESIdleForm(unsigned __int64 auiArg0
 
 // @f4 0x1405aab00  shared/tesforms/character/TESIdleManager.cpp:438
 namespace ns_TESIdleManager_GetIdleAnimRoot_TESForm {
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-    BSFixedString& operator=(const BSFixedString& other) throw();
-    const char* QString() const throw();
-    const char* pData;
-};
 
 
 class TESModel
@@ -588,15 +576,6 @@ IDLE_ANIM_ROOT* TESIdleManager::GetIdleAnimRoot(TESForm* apForm) const throw()
 
 // @f4 0x1405aabb0  shared/tesforms/character/TESIdleManager.cpp:455
 namespace ns_TESIdleManager_GetIdleAnimRoot_TESObjectREFR {
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-    BSFixedString& operator=(const BSFixedString& other) throw();
-    const char* QString() const throw();
-    const char* pData;
-};
 
 
 class TESForm
@@ -1335,10 +1314,9 @@ bool TESIdleManager::CollectActionIdlesForRoot(
 
 // @f4 0x1405ab8c0  shared/tesforms/character/TESIdleManager.cpp:539
 namespace ns_TESIdleManager_GetBehaviorGraphNameForForm {
-class TESForm { public: char pad00[0x1a]; unsigned char cFormType; };   // the members used here
+   // the members used here
 
 class NiAVObject;
-class TESForm;
 void* TESModel_GetModel_TESForm(void* form);
 void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(void* model, void* argA, void* argB);
 void* BSFixedString_operator_assign(void* target, void* source);
@@ -3223,86 +3201,16 @@ void* IDLE_ANIM_ROOT_scalar_deleting_dtor(IDLE_ANIM_ROOT* apArg1, int apArg2)
 }   // namespace ns_IDLE_ANIM_ROOT_scalar_deleting_dtor
 
 // @f4 0x1405ad900  bscore/BSTArray.inl:584
-namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Add {
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<IDLE_ANIM_ROOT*, BSScrapArrayAllocator>::Add(IDLE_ANIM_ROOT* const&);
 
 // @f4 0x1405ad960  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESIdleForm_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<TESIdleForm*, BSTArrayHeapAllocator>::Add(TESIdleForm* const&);
 
 // @f4 0x1405ad9c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_AddUninitialized {
-struct IDLE_ANIM_ROOT;  // IDLE_ANIM_ROOT
-class ScrapHeap;
-
-// BSTArray<IDLE_ANIM_ROOT*, BSScrapArrayAllocator>
-struct IDLE_ANIM_ROOTPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IDLE_ANIM_ROOTPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(IDLE_ANIM_ROOT*));
-}
-}   // namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<IDLE_ANIM_ROOT*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1405ada00  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_AddUninitialized {
-struct TESIdleForm;  // TESIdleForm
-
-// BSTArray<TESIdleForm*, BSTArrayHeapAllocator>
-struct TESIdleFormPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESIdleFormPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESIdleForm*));
-}
-}   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESIdleForm*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405ada40  gamebryo/corelibs/nimain/nitdefaultallocator.h:30
 namespace ns_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Allocate {
@@ -3324,51 +3232,10 @@ void* DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Allocate()
 }   // namespace ns_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Allocate
 
 // @f4 0x1405ada80  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Clear
+template void BSTArray<IDLE_ANIM_ROOT*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1405adab0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_Clear {
-struct TESIdleForm;  // TESIdleForm
-
-// BSTArray<TESIdleForm*, BSTArrayHeapAllocator>
-struct TESIdleFormPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESIdleFormPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_Clear
+template void BSTArray<TESIdleForm*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405adae0  gamebryo/corelibs/nimain/nitmapbase.inl:197
 // Does nothing (an empty override or callback).
@@ -3524,25 +3391,7 @@ void NiTMapBase<DFALL<NiTMapItem<const char*, IDLE_ANIM_ROOT*> >, const char*, I
 }   // namespace ns_NiTMapBase_GetNext_IDLE_ANIM_ROOT
 
 // @f4 0x1405add40  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<IDLE_ANIM_ROOT*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1405add80  bsmain/bstcaseinsensitivestringmap.h:70
 bool BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_IsKeysEqual(void*, const char* apcKey1, const char* apcKey2)
@@ -3597,17 +3446,7 @@ unsigned int NiTStringTemplateMap_KeyToHashIndex_NiTMap(unsigned int* divisor, c
 }
 
 // @f4 0x1405ade70  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_TESIdleForm_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<TESIdleForm*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1405adea0  gamebryo/corelibs/nimain/nitmap.inl:26
 namespace ns_NiTMap_char_IDLE_ANIM_ROOT_NewItem {
@@ -3634,23 +3473,7 @@ NiTMapItem<const char*, IDLE_ANIM_ROOT*>* NiTMap_char_IDLE_ANIM_ROOT_NewItem(NiT
 }   // namespace ns_NiTMap_char_IDLE_ANIM_ROOT_NewItem
 
 // @f4 0x1405adf50  bscore/BSTArray.inl:1040
-void BSTArray_TESIdleForm_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<TESIdleForm*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1405adfb0  gamebryo/corelibs/nimain/nitmapbase.inl:130
 namespace ns_NiTMapBase_RemoveAll_IDLE_ANIM_ROOT {
@@ -3779,19 +3602,7 @@ BSTArrayIterator_TESIdleForm_ptr PointerArray::BSTArray_TESIdleForm_BSTArrayHeap
 }   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x1405ae190  bscore/BSTArray.inl:1146
-void BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<TESIdleForm*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1405ae200  gamebryo/corelibs/nimain/nitstringmap.inl:145
 namespace ns_NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt {
@@ -3870,7 +3681,7 @@ public:
     bool m_bCopy;                      // 20
 };
 
-// src: reasoned name (Gamebryo NiTStringTemplateMap::SetValue)
+// src: PDB 1.10.155 (name) (Gamebryo NiTStringTemplateMap::SetValue)
 void NiTStringTemplateMap::SetValue(NiTMapItem* pkItem, const char* pcKey, CreateFunction val)
 {
     if (m_bCopy)

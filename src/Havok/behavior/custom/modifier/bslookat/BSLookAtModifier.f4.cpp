@@ -399,32 +399,6 @@ void BSLookAtModifier::modify(const hkbContext &context,
 
 // @f4 0x141f6f1c0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_BSLookAtModifierBoneData_copyFromArray {
-
-
-namespace hkTrait {
-template <int B>
-struct TraitBool {};
-}
-
-class hkArrayUtil {
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-
-    template <class T>
-    static void copy(T* dst, const T* src, int n)
-    {
-        for (int i = 0; i < n; ++i)
-            dst[i] = src[i];
-    }
-
-    template <class T>
-    static void constructWithArray(T* dst, int n, const T* src)
-    {
-        for (int i = 0; i < n; ++i)
-            ::new ((void*)(dst + i)) T(src[i]);
-    }
-};
-
 // One bone's settings in a look-at modifier (0x210 bytes).
 struct BSLookAtModifierBoneData {
     BSLookAtModifierBoneData(const BSLookAtModifierBoneData& other);
@@ -432,46 +406,5 @@ struct BSLookAtModifierBoneData {
 
     uint8_t data[0x210];
 };
-
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n) {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& a, hkTrait::TraitBool<0>);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class T>
-hkArrayBase<T>& hkArrayBase<T>::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase<T>& a, hkTrait::TraitBool<0>)
-{
-    const int newSize = a.m_size;
-    const int copiedSize = newSize > m_size ? m_size : newSize;
-
-    reserve(alloc, newSize);
-    hkArrayUtil::copy(m_data, a.m_data, copiedSize);
-    hkArrayUtil::constructWithArray(m_data + copiedSize, newSize - copiedSize, a.m_data + copiedSize);
-
-    m_size = newSize;
-    return *this;
-}
-
-// src: PC_PDB_2019 0x141f6f1c0
-template hkArrayBase<BSLookAtModifierBoneData>& hkArrayBase<BSLookAtModifierBoneData>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<BSLookAtModifierBoneData>&, hkTrait::TraitBool<0>);
 }   // namespace ns_hkArrayBase_BSLookAtModifierBoneData_copyFromArray
+template hkArrayBase<ns_hkArrayBase_BSLookAtModifierBoneData_copyFromArray::BSLookAtModifierBoneData>& hkArrayBase<ns_hkArrayBase_BSLookAtModifierBoneData_copyFromArray::BSLookAtModifierBoneData>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_BSLookAtModifierBoneData_copyFromArray::BSLookAtModifierBoneData>&, hkTrait::TraitBool<0>);

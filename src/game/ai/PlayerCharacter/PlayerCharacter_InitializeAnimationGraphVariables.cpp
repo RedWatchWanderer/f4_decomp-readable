@@ -1,15 +1,7 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/BSStaticStringT.h"
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-private:
-    const char* pData;
-};
+#include "BSFixedString.h"
 
 bool operator==(const BSFixedString&, const char*);
 extern "C" const char str_empty[];

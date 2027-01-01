@@ -31,6 +31,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "types/TESFurnitureEvent.h"
+#include "NiPointer.h"
 
 // @f4 0x141458a60  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:271
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSLocationLoadedEvent {
@@ -1656,7 +1657,7 @@ struct BasicEventHandler {
 };
 
 // Dispatches a Papyrus basic event with a single object handle argument.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t BasicEventHandler::ProcessEvent(const TESFurnitureEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
@@ -2256,7 +2257,7 @@ struct BasicEventHandler {
 };
 
 // Dispatches a Papyrus basic event with a single object handle argument.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t BasicEventHandler::ProcessEvent(const TESOpenCloseEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
@@ -2862,10 +2863,6 @@ public:
   char formLinks[5];
   NiRefObject handleRef;
 };
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-};
 namespace BSScript {
 class Object;
 class Variable;
@@ -3008,9 +3005,9 @@ BSEventNotifyControl
 BasicEventHandler::ProcessEvent(const Workshop::ItemDestroyedEvent &arEvt,
                                 BSTEventSource<Workshop::ItemDestroyedEvent> *) {
   ScriptContext context;
-  if (arEvt.spWorkshop.m_pObject) {
-    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop.m_pObject->cFormType,
-                                                arEvt.spWorkshop.m_pObject);
+  if (arEvt.spWorkshop) {
+    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop->cFormType,
+                                                arEvt.spWorkshop);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, workshop, sOnWorkshopObjectDestroyedEventC,
@@ -3018,7 +3015,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemDestroyedEvent &arEvt,
                     Callback());
     }
     VMHandle hsecondaryObjHandle =
-        rHandlePolicy.GetHandle(arEvt.spObjectDestroyed.m_pObject->cFormType, arEvt.spObjectDestroyed.m_pObject);
+        rHandlePolicy.GetHandle(arEvt.spObjectDestroyed->cFormType, arEvt.spObjectDestroyed);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, hsecondaryObjHandle, sOnWorkshopObjectDestroyedEventC,
@@ -3056,10 +3053,6 @@ class TESObjectREFR : public TESForm {
 public:
   char formLinks[5];
   NiRefObject handleRef;
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
 };
 namespace BSScript {
 class Object;
@@ -3199,9 +3192,9 @@ BSEventNotifyControl
 BasicEventHandler::ProcessEvent(const Workshop::ItemMovedEvent &arEvt,
                                 BSTEventSource<Workshop::ItemMovedEvent> *) {
   ScriptContext context;
-  if (arEvt.spWorkshop.m_pObject) {
-    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop.m_pObject->cFormType,
-                                                arEvt.spWorkshop.m_pObject);
+  if (arEvt.spWorkshop) {
+    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop->cFormType,
+                                                arEvt.spWorkshop);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, workshop, sOnWorkshopObjectMovedEventC,
@@ -3209,7 +3202,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemMovedEvent &arEvt,
                     Callback());
     }
     VMHandle hsecondaryObjHandle =
-        rHandlePolicy.GetHandle(arEvt.spMovedItem.m_pObject->cFormType, arEvt.spMovedItem.m_pObject);
+        rHandlePolicy.GetHandle(arEvt.spMovedItem->cFormType, arEvt.spMovedItem);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, hsecondaryObjHandle, sOnWorkshopObjectMovedEventC,
@@ -3246,10 +3239,6 @@ class TESObjectREFR : public TESForm {
 public:
   char formLinks[5];
   NiRefObject handleRef;
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
 };
 namespace BSScript {
 class Object;
@@ -3389,9 +3378,9 @@ BSEventNotifyControl
 BasicEventHandler::ProcessEvent(const Workshop::ItemPlacedEvent &arEvt,
                                 BSTEventSource<Workshop::ItemPlacedEvent> *) {
   ScriptContext context;
-  if (arEvt.spWorkshop.m_pObject) {
-    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop.m_pObject->cFormType,
-                                                arEvt.spWorkshop.m_pObject);
+  if (arEvt.spWorkshop) {
+    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop->cFormType,
+                                                arEvt.spWorkshop);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, workshop, sOnWorkshopObjectPlacedEventC,
@@ -3399,7 +3388,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemPlacedEvent &arEvt,
                     Callback());
     }
     VMHandle hsecondaryObjHandle =
-        rHandlePolicy.GetHandle(arEvt.spPlacedItem.m_pObject->cFormType, arEvt.spPlacedItem.m_pObject);
+        rHandlePolicy.GetHandle(arEvt.spPlacedItem->cFormType, arEvt.spPlacedItem);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, hsecondaryObjHandle, sOnWorkshopObjectPlacedEventC,
@@ -3436,10 +3425,6 @@ class TESObjectREFR : public TESForm {
 public:
   char formLinks[5];
   NiRefObject handleRef;
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
 };
 namespace BSScript {
 class Object;
@@ -3579,9 +3564,9 @@ BSEventNotifyControl
 BasicEventHandler::ProcessEvent(const Workshop::ItemRepairedEvent &arEvt,
                                 BSTEventSource<Workshop::ItemRepairedEvent> *) {
   ScriptContext context;
-  if (arEvt.spWorkshop.m_pObject) {
-    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop.m_pObject->cFormType,
-                                                arEvt.spWorkshop.m_pObject);
+  if (arEvt.spWorkshop) {
+    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop->cFormType,
+                                                arEvt.spWorkshop);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, workshop, sOnWorkshopObjectRepairedEventC,
@@ -3589,7 +3574,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemRepairedEvent &arEvt,
                     Callback());
     }
     VMHandle hsecondaryObjHandle =
-        rHandlePolicy.GetHandle(arEvt.spRepairedItem.m_pObject->cFormType, arEvt.spRepairedItem.m_pObject);
+        rHandlePolicy.GetHandle(arEvt.spRepairedItem->cFormType, arEvt.spRepairedItem);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, hsecondaryObjHandle, sOnWorkshopObjectRepairedEventC,
@@ -3626,10 +3611,6 @@ class TESObjectREFR : public TESForm {
 public:
   char formLinks[5];
   NiRefObject handleRef;
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
 };
 namespace BSScript {
 class Object;
@@ -3769,9 +3750,9 @@ BSEventNotifyControl
 BasicEventHandler::ProcessEvent(const Workshop::ItemGrabbedEvent &arEvt,
                                 BSTEventSource<Workshop::ItemGrabbedEvent> *) {
   ScriptContext context;
-  if (arEvt.spWorkshop.m_pObject) {
-    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop.m_pObject->cFormType,
-                                                arEvt.spWorkshop.m_pObject);
+  if (arEvt.spWorkshop) {
+    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop->cFormType,
+                                                arEvt.spWorkshop);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, workshop, sOnWorkshopObjectGrabbedEventC,
@@ -3779,7 +3760,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemGrabbedEvent &arEvt,
                     Callback());
     }
     VMHandle hsecondaryObjHandle =
-        rHandlePolicy.GetHandle(arEvt.spGrabbedItem.m_pObject->cFormType, arEvt.spGrabbedItem.m_pObject);
+        rHandlePolicy.GetHandle(arEvt.spGrabbedItem->cFormType, arEvt.spGrabbedItem);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, hsecondaryObjHandle, sOnWorkshopObjectGrabbedEventC,
@@ -3928,7 +3909,7 @@ struct BasicEventHandler {
 };
 
 // Dispatches a Papyrus basic event with a single object handle argument.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t BasicEventHandler::ProcessEvent(const PowerOnEvent& ev, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);

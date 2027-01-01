@@ -1249,13 +1249,134 @@ struct PlayerActiveEffectChanged_Event {
     uint32_t eStatus;
 };
 
+struct MagicItem {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk4A();
+    virtual void Unk4B();
+    virtual void Unk4C();
+    virtual void Unk4D();
+    virtual void Unk4E();
+    virtual void Unk4F();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk5A();
+    virtual void Unk5B();
+    virtual void Unk5C();
+    virtual void Unk5D();
+    virtual void Unk5E();
+    virtual void Unk5F();
+    virtual void Unk60();
+    virtual void Unk61();
+    virtual void Unk62();
+    virtual void Unk63();
+    virtual void Unk64();
+    virtual void Unk65();
+    virtual void Unk66();
+    virtual void Unk67();
+    virtual void Unk68();
+    virtual void Unk69();
+    virtual void Unk6A();
+    virtual void Unk6B();
+    virtual void Unk6C();
+    virtual void Unk6D();
+    virtual void Unk6E();
+    virtual void Unk6F();
+    virtual void Unk70();
+    virtual void Unk71();
+    virtual void Unk72();
+    virtual void Unk73();
+    virtual void Unk74();
+    virtual bool IsPoison();
+};
+
 extern "C" void PlayerCharacter_EffectAdded(PlayerCharacter* self, ActiveEffect* apEffect)
 {
     if (apEffect != nullptr) {
         void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apEffect) + 0x48);
         if (p != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(p);
-            bool r = reinterpret_cast<bool(*)(void*)>(vtbl[0x75])(p);
+            bool r = reinterpret_cast<MagicItem*>(p)->IsPoison();
             if (r) {
                 uint32_t eax;
                 if ((S114 & 1U) == 0) {
@@ -1717,7 +1838,7 @@ namespace hknpCharacterState {
 }
 
 
-// The character controller; its context sits at +0x2a0.  src: reasoned name
+// The character controller; its context sits at +0x2a0.  src: PDB 1.10.155 (name)
 class bhkCharacterController {
 public:
     uint8_t m_pad000[0x2a0];
@@ -2091,7 +2212,7 @@ struct PlayerCharacter {
 
 struct Vtbl {
     void* unk00[0x8e];
-    bool (__fastcall* fn470)(void* self);
+    bool (__fastcall* Is3rdPersonVisible)(void* self);
 };
 
 extern "C" bool PlayerCharacter_ForceWalkBeforeRun(PlayerCharacter* self)
@@ -2099,7 +2220,7 @@ extern "C" bool PlayerCharacter_ForceWalkBeforeRun(PlayerCharacter* self)
     PlayerCharacter* obj = reinterpret_cast<PlayerCharacter*>(reinterpret_cast<uint8_t*>(self) - 0x4c0);
     if (Actor_UseScreenSpaceMovement(obj)) {
         Vtbl* vt = *reinterpret_cast<Vtbl**>(obj);
-        if (vt->fn470(obj)) {
+        if (vt->Is3rdPersonVisible(obj)) {
             return true;
         }
     }
@@ -4805,7 +4926,7 @@ struct A {
     uint32_t flags;     // +4
 };
 
-// Return value of the 0x3d0 slot.  src: reasoned name
+// Return value of the 0x3d0 slot.  src: PDB 1.10.155 (name)
 struct ActorValueInfo {
     char pad000[0x170];
     int32_t eAVType;   // +0x170
@@ -4826,7 +4947,7 @@ struct SpellItem {
 // Interface method used to read the scalar value.  src: reasoned name
 struct SubVtbl {
     char pad000[8];
-    float (*get)(void* sub, ActorValueInfo* b);  // +8
+    float (*GetActorValue)(void* sub, ActorValueInfo* b);  // +8
 };
 
 struct Sub {
@@ -4843,7 +4964,7 @@ extern "C" Iface* pPlayer;
 extern "C" int32_t iPCStartSpellSkillLevel_uValue_str;
 extern "C" void Actor_AddSpell(void* iface, SpellItem* self);
 
-// Tests the flag and distance before reporting the object.  src: reasoned name
+// Tests the flag and distance before reporting the object.  src: PDB 1.10.155 (name)
 int SetStartSpellFunctor(SpellItem* apForm)
 {
     A* a = apForm->vtbl->slot400(apForm);
@@ -4854,7 +4975,7 @@ int SetStartSpellFunctor(SpellItem* apForm)
     if (pinfo->eAVType == 2) {
         Iface* iface = pPlayer;
         Sub* sub = (Sub*)((char*)iface + 0x58);
-        float value = sub->vtbl->get(sub, pinfo);
+        float value = sub->vtbl->GetActorValue(sub, pinfo);
         if ((int)value < iPCStartSpellSkillLevel_uValue_str)
             return BSContainer::Continue;
     }
@@ -5294,7 +5415,7 @@ struct ByteContext {
     uint8_t* abShow;   // +0x08
 };
 
-// Forwards the two byte arguments to the processor.  src: reasoned name
+// Forwards the two byte arguments to the processor.  src: PDB 1.10.155 (name)
 void EnableLightEffects(void* apRoot, uint8_t abShow, uint8_t abRecurse)
 {
     if (!apRoot)
@@ -6814,12 +6935,6 @@ struct CodeValue
     uint8_t value;
 };
 
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 struct TargetHolder
 {
     uint8_t unknown000[0x28];
@@ -6883,12 +6998,6 @@ namespace ns_PlayerCharacter_lambda_8f0ff677_operator_call {
 struct CodeValue
 {
     uint8_t value;
-};
-
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
 };
 
 struct TargetHolder
@@ -7911,6 +8020,7 @@ void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_f7a89a05
 
 // @f4 0x140ecac60  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 struct ScatterTableEntry
 {
     uint32_t key;
@@ -7927,8 +8037,8 @@ struct ScatterTable
     ScatterTableEntry* sentinel;
 };
 
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key)
+// description (ours): (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
+bool BSTScatterTableKernel_unsigned_int_SayOnceTimeStampStruct_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -7960,6 +8070,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 }
 
 // @f4 0x140ecad30  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -7976,8 +8087,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_TESQuest_ptr_QuestTargetArray_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -10523,11 +10634,6 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_a9a889ce(Owner* o
 
 // @f4 0x140ece3f0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_af2fce2c {
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem
 {
@@ -10989,7 +11095,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_StatInventoryVisitor(void* arFun
 
 // @f4 0x140ecea10  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_247a5d98 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -11552,13 +11658,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    char unk00[0x1a];
-    unsigned char cFormType;         // 1a
-};
 
 
 // src: PC_PDB_2019 (EquippedItemData, reduced)
@@ -11696,13 +11795,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    char unk00[0x1a];
-    unsigned char formType;         // 1a
-};
 
 
 // src: PC_PDB_2019 (EquippedItemData, reduced)
@@ -11768,7 +11860,7 @@ BSContainer::ForEachResult AIProcess_ForEachEquippedItem_lambda_bb364c99(const A
         EquippedItem* pEnd = !pArray->size ? 0 : static_cast<EquippedItem*>(pArray->data) + pArray->size;
         for (; pIter != pEnd; ++pIter)
         {
-            if (pIter->pItem->formType == aeFormType)
+            if (pIter->pItem->cFormType == aeFormType)
                 arFunctor(*pIter);
         }
     }
@@ -11780,10 +11872,6 @@ BSContainer::ForEachResult AIProcess_ForEachEquippedItem_lambda_bb364c99(const A
 
 // @f4 0x140ecfa80  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_d835c3fd {
-struct TESForm {
-    char field_00[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem {
     TESForm* Item_pObject;
@@ -12000,7 +12088,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x40.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ProcessLists {
     char unknown000[0x40];
     Member HighActorHandleArray;

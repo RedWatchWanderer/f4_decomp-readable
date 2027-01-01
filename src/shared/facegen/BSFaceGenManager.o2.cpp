@@ -1,4 +1,5 @@
 // Functions of shared/facegen/BSFaceGenManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include "NiRefObject.h"
 #include "NiAVObject.h"
 #include "types/BSFaceGenPendingHeadData.h"
+#include "BSTArray.inl"
 
 // @f4 0x140679c10  shared/facegen/BSFaceGenManager.cpp:1045
 namespace ns_BSFaceGenManager_UpdatePendingCustomizationTextures {
@@ -414,20 +416,4 @@ void BSFaceGenManager::UpdateCustomizationTexturesForNPC(TESNPC *apNPC, NiAVObje
 }   // namespace ns_BSFaceGenManager_UpdateCustomizationTexturesForNPC
 
 // @f4 0x14067e590  bscore/BSTArray.inl:451
-namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_TESNPC_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_TESNPC_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<TESNPC*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);

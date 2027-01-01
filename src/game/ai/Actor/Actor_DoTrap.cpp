@@ -99,7 +99,7 @@ public:
 struct CharacterControllerVtbl
 {
     unsigned char m_unknown000[0x1c8];
-    void (*GetVelocity)(bhkCharacterController* apSelf, hkVector4f* apVelocity);
+    void (*GetLinearVelocityImpl)(bhkCharacterController* apSelf, hkVector4f* apVelocity);
 };
 
 class PlayerCharacter
@@ -337,7 +337,7 @@ void Actor_DoTrap(Actor* apThis, TrapEntry* apTrap, TargetEntry* apTarget)
                     if (!bTrigger)
                     {
                         if (pcon)
-                            ((CharacterControllerVtbl*)pcon->m_vtbl)->GetVelocity(pcon, &contact.targetVel);
+                            ((CharacterControllerVtbl*)pcon->m_vtbl)->GetLinearVelocityImpl(pcon, &contact.targetVel);
                     }
                     else
                     {

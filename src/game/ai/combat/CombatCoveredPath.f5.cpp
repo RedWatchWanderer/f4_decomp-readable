@@ -23,6 +23,8 @@
 #include "shared/CombatPathController.h"
 #include "types/CombatPathingRequest.h"
 #include "shared/CombatAimControllerBase.h"
+#include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1408ab9a0  game/ai/combat/CombatCoveredPath.cpp:303
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -34,20 +36,6 @@ namespace ns_CombatCoveredPath_ProcessEvent {
 // src: PC_PDB_2019 0x1408ab9a0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and enumerator names and layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
-// src: PDB 1.10.155 (the destructor slot, IncRefCount and DecRefCount)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (the virtual destructor; the size, 0x20; virtual slots unnamed here are gaps by their offset)
 class TESForm
@@ -329,59 +317,6 @@ public:
     T Flags;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the assignment, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            Release(m_pObject);
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arOther) { return *this = arOther.m_pObject; }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the handle: its members, IsBitwiseNull, QIndex and QAge)
 template <int iIndexBits, int iAgeBits>
@@ -469,8 +404,8 @@ public:
         BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahObject, spObject);
     }
 
-    operator T*() const { return spObject.getPtr(); }
-    T* operator->() const { return spObject.getPtr(); }
+    operator T*() const { return spObject; }
+    T* operator->() const { return spObject; }
 
     NiPointer<T> spObject;
     T* pObject;

@@ -1,4 +1,13 @@
 // Functions of bsmain/BSProceduralLightningController in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -38,6 +47,8 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiStream.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 // @f4 0x141cf5110  bsmain/BSProceduralLightningController.cpp:498
 namespace ns_BSProceduralLightningController_CreateClone {
@@ -958,7 +969,7 @@ struct vc1 {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual __int64 s4(__int64);
+    virtual __int64 IsNode(__int64);
 };
 struct vc2 {
     virtual void s0();
@@ -981,6 +992,11 @@ void NiTimeController_ProcessClone();
 
 struct Hold16 { __int64 p; __int64 q; };
 inline Hold16 hold16(__int64 p) { Hold16 r; r.p = p; r.q = 0; return r; }
+
+struct NiProperty {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
 
 void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arCloning)
 {
@@ -1061,7 +1077,7 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
                     v1066 = (__int64)(*(__int64*)((char*)(v1006) + 56));
                     if (v1066 != (__int64)0) {
                         (*(__int64*)((char*)(v1066)));
-                        v1072 = (__int64)((vc1*)(v1066))->s4((__int64)(v1054));
+                        v1072 = (__int64)((vc1*)(v1066))->IsNode((__int64)(v1054));
                         if (v1072 != (__int64)0 && (unsigned short)*(unsigned short*)((char*)(v1072) + 306) > (unsigned short)0) {
                             v1081 = (__int64)(*(__int64*)((char*)(v1072) + 296));
                             v1082 = (__int64)(*(__int64*)((char*)(v1081)));
@@ -1096,7 +1112,7 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
                                         if (t45 == (int)0) {
                                             v1113 = (__int64)(*(__int64*)((char*)(v1097)));
                                             v1114 = (__int64)(v1097);
-                                            ((void (*)(__int64))(*(__int64*)((char*)(v1113) + 8)))((__int64)(v1114));
+                                            reinterpret_cast<NiProperty*>(v1114)->DeleteThis();
                                         }
                                     }
                                 }
@@ -1573,7 +1589,7 @@ void BSProceduralLightningController::SetTasklet(BSProceduralLightningTasklet* a
 }   // namespace ns_BSProceduralLightningController_SetTasklet
 
 // @f4 0x141cf6660  bsmain/BSProceduralLightningController.cpp:544
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSProceduralLightningController::Create
 void BSProceduralLightningController_CreateObject();
 
 void CreateNS_BSProceduralLightningController_Create(void)
@@ -1630,79 +1646,20 @@ bool BSProceduralLightningController_lambda_c31ab85c_helper_func_cdecl(void* aHa
 }   // namespace ns_BSProceduralLightningController_lambda_c31ab85c_helper_func_cdecl
 
 // @f4 0x141cf6760  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_ctor {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_ctor
+class BSProceduralGeomEvent;
+template BSTArray<BSTEventSink<BSProceduralGeomEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141cf6780  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSProceduralGeometry {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_BSProceduralGeometry: construct the array allocator and base, then return it.
-void* BSTArray_ctor_BSProceduralGeometry(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+struct BranchInfo {
+    uint32_t f[3];   // size 0xc
+};
 }   // namespace ns_BSTArray_ctor_BSProceduralGeometry
+template BSTArray<ns_BSTArray_ctor_BSProceduralGeometry::BranchInfo, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141cf67c0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_BSProceduralGeomEvent_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_BSProceduralGeomEvent {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_BSProceduralGeomEvent();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_BSProceduralGeomEvent::BSTEventSource_BSProceduralGeomEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_BSProceduralGeomEvent_ctor
+class BSProceduralGeomEvent;
+template BSTEventSource<BSProceduralGeomEvent>::BSTEventSource();
 
 // @f4 0x141cf68e0  bsmain/BSProceduralLightningController.cpp:70
 namespace ns_BSProceduralLightningTasklet_ctor {
@@ -1744,6 +1701,9 @@ uint64_t BSProceduralLightningTasklet_ctor(uint64_t self, uint64_t arGenParams, 
 
 // @f4 0x141cf69a0
 namespace ns_BSProceduralGeometry_Lightning_Instance_ctor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -1757,14 +1717,6 @@ struct BSTArray {
     BSTArrayBase base;
 };
 
-// A point or a direction in 3D.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // The point (0, 0, 0).  src: reasoned (.data)
 extern NiPoint3 NiPoint3_ZERO;
@@ -1828,105 +1780,20 @@ Jobber* Jobber_ctor(Jobber* self)
 }   // namespace ns_Jobber_ctor
 
 // @f4 0x141cf6ab0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkBSProceduralGeomEvent;  // BSTEventSink<BSProceduralGeomEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<BSProceduralGeomEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSProceduralGeomEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSProceduralGeomEventPtrArray::BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_dtor
+class BSProceduralGeomEvent;
+template BSTArray<BSTEventSink<BSProceduralGeomEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141cf6af0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSProceduralGeometry {
-struct BSProceduralGeometry_Lightning_Instance_BranchInfo;  // BSProceduralGeometry::Lightning::Instance::BranchInfo
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>
-struct BSProceduralGeometry_Lightning_Instance_BranchInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BSProceduralGeometry();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct BranchInfo {
+    uint32_t f[3];   // size 0xc
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSProceduralGeometry_Lightning_Instance_BranchInfoArray::BSTArray_dtor_BSProceduralGeometry()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_BSProceduralGeometry
+template BSTArray<ns_BSTArray_dtor_BSProceduralGeometry::BranchInfo, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141cf6b50
-namespace ns_BSTEventSource_BSProceduralGeomEvent_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_BSProceduralGeomEvent {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSProceduralGeomEvent_dtor(BSTEventSource_BSProceduralGeomEvent* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_BSProceduralGeomEvent_dtor
+class BSProceduralGeomEvent;
+template BSTEventSource<BSProceduralGeomEvent>::~BSTEventSource();
 
 // @f4 0x141cf6cc0
 namespace ns_BSProceduralGeometry_Lightning_Instance_dtor {
@@ -1980,7 +1847,7 @@ OwnedRef** NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningCont
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1993,7 +1860,7 @@ namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningCo
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2014,7 +1881,7 @@ NiPointer_BSDynamicTriShape* NiPointer_BSDynamicTriShape_operator_assign_BSProce
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2034,7 +1901,7 @@ OwnedRef** NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningContro
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -2112,25 +1979,8 @@ void* Jobber_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_Jobber_scalar_deleting_dtor
 
 // @f4 0x141cf6f90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkBSProceduralGeomEvent;  // BSTEventSink<BSProceduralGeomEvent>
-
-// BSTArray<BSTEventSink<BSProceduralGeomEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSProceduralGeomEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSProceduralGeomEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_Clear
+class BSProceduralGeomEvent;
+template void BSTArray<BSTEventSink<BSProceduralGeomEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141cf6fc0  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_Jobber_Create {
@@ -2206,7 +2056,7 @@ struct BSProceduralLightningTasklet {
     long IncRef();
 };
 
-// src: reasoned; atomically increments the +0xbc count and returns the new value. Name unknown.
+// src: reasoned; atomically increments the +0xbc count and returns the new value.
 long BSProceduralLightningTasklet::IncRef()
 {
     return _InterlockedIncrement(&uiRefCount);
@@ -2369,146 +2219,8 @@ void Anonymous_namespace_JobberSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_Jobber
 
 // @f4 0x141cf7200  bscore/bstevent.h:207
-namespace ns_BSTEventSource_BSProceduralGeomEvent_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_BSProceduralGeomEvent;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSProceduralGeomEvent* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_BSProceduralGeomEvent {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_BSProceduralGeomEvent_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSProceduralGeomEvent::BSTEventSource_BSProceduralGeomEvent_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSProceduralGeomEvent_Notify
+class BSProceduralGeomEvent;
+template void BSTEventSource<BSProceduralGeomEvent>::Notify(const BSProceduralGeomEvent&);
 
 // @f4 0x142af54d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSProceduralLightningController {
@@ -2537,7 +2249,7 @@ void init_BSProceduralLightningController_ms_RTTI()
 
 // @f4 0x142bfebd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSProceduralLightningController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSProceduralLightningController()
 {

@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorFlight in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
@@ -688,7 +691,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -1467,16 +1470,6 @@ public:
     float x;
     float y;
     float z;
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk010;
-    uint64_t unk018;
 };
 
 class BGSWorldLocation;
@@ -2310,7 +2303,7 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 // src: reasoned name (the current game time the combat timers compare against)
 
 // src: PC_PDB_2019 (AITimer; 8 bytes)
-// src: reasoned name (the two times the timer keeps)
+// src: PDB 1.10.155 (name) (the two times the timer keeps)
 class AITimer
 {
 public:
@@ -2722,62 +2715,7 @@ namespace ns_CombatBehaviorOrbitDistant_Enter {
 
 
 
-// src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) { }
 
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOldObject = m_pObject;
-        if (pOldObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-
-            m_pObject = apObject;
-
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-
-private:
-    NiPointer(const NiPointer&);
-};
-
-// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
-class NiPoint3
-{
-public:
-    NiPoint3() { }
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) { }
-
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019 NiPoint3A  (gamebryo/corelibs/nimain/nipoint3.h)
 // The sixteen byte aligned point: the vector operations work on all four lanes at once.
@@ -2793,16 +2731,6 @@ public:
         _mm_store_ps(&kResult.x, _mm_add_ps(_mm_load_ps(&x), _mm_load_ps(&arPoint.x)));
         return kResult;
     }
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk010;
-    uint64_t unk018;
 };
 
 class TESBoundObject;
@@ -3145,14 +3073,14 @@ void CombatBehaviorOrbitDistant::Enter()
     CombatController* const pAttackerController = CombatBehaviorAccessors::GetCombatController();
     const ActorHandle hContext = pAttackerController->hAttacker;
     CombatActorRef kRef;
-    kRef.pActor = pAttackerController->spCachedAttacker.m_pObject;
+    kRef.pActor = pAttackerController->spCachedAttacker;
     kRef.hActor = kRef.pActor ? BSUntypedPointerHandle_21_5_hNull : hContext;
     Actor* pAttacker = (reinterpret_cast<uintptr_t>(kRef.pActor) & 1) != 0 ? kRef.pActor
                                                                             : kRef.pActor;
     if (kRef.hActor.iBits)
     {
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, spattacker.spObject);
-        pAttacker = spattacker.spObject.m_pObject;
+        pAttacker = spattacker.spObject;
     }
     spattacker.pObject = pAttacker;
 
@@ -3168,7 +3096,7 @@ void CombatBehaviorOrbitDistant::Enter()
     {
         const ActorHandle hTargetContext = pController->hTarget;
         CombatActorRef kTargetRef;
-        kTargetRef.pActor = pController->spCachedTarget.m_pObject;
+        kTargetRef.pActor = pController->spCachedTarget;
         CombatHandlePtr_Actor sptarget;
         kTargetRef.hActor = kTargetRef.pActor ? BSUntypedPointerHandle_21_5_hNull : hTargetContext;
         Actor* pTarget = (reinterpret_cast<uintptr_t>(kTargetRef.pActor) & 1) != 0
@@ -3177,7 +3105,7 @@ void CombatBehaviorOrbitDistant::Enter()
         if (kTargetRef.hActor.iBits)
         {
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kTargetRef.hActor, sptarget.spObject);
-            pTarget = sptarget.spObject.m_pObject;
+            pTarget = sptarget.spObject;
         }
         sptarget.pObject = pTarget;
 
@@ -3205,11 +3133,6 @@ void CombatBehaviorOrbitDistant::Enter()
 
 // @f4 0x141154f90  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_FLY_STATE {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct Node {
     char header[8];
@@ -3237,11 +3160,6 @@ void* CombatBehaviorTree_AddConditionalSelectorNode_FLY_STATE(void* result, void
 
 // @f4 0x141155040  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorFunc2 {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct Node {
     char header[8];
@@ -3796,15 +3714,6 @@ namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_Add {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-// A point in space.  src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A position on the navmesh.  src: PC_PDB_2019 BSPathingLocation
 class BSPathingLocation {

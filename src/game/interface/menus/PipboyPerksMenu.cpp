@@ -154,7 +154,7 @@ struct TESPackage
     void** perks;           // 0x18
 };
 
-uint32_t ReadValue28(const TESPackage* object) throw();     // perk count
+uint32_t PipboyArray_GetSize(const TESPackage* object) throw();     // perk count
 
 struct PlayerCharacter
 {
@@ -193,7 +193,7 @@ void PipboyPerksMenu::UpdateData()
         PerkChainArrayObj.ClearElements();
         Scaleform::Ptr<Scaleform::RefCountImpl> spMovie(PerkChainArrayObj.pObjectInterface->pMovieRoot);
         PerkEntryBuilder builder = { &spMovie, &PerkChainArrayObj };
-        for (uint32_t i = 0; i < ReadValue28(player->perkList); ++i)
+        for (uint32_t i = 0; i < PipboyArray_GetSize(player->perkList); ++i)
             builder.PipboyPerksMenu_lambda_9e60007a_operator_call(player->perkList->perks[i]);
     }
 }
@@ -721,7 +721,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 
 // @f4 0x142bcf420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPerksMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPerksMenu()
 {
@@ -730,7 +730,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPerks
 
 // @f4 0x142bcf430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyPerksMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyPerksMenu()
 {
@@ -739,7 +739,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyPerksM
 
 // @f4 0x142bcf440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyPerksMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyPerksMenu()
 {

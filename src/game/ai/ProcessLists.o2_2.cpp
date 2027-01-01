@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140f0d1d0  game/ai/ProcessLists.cpp:1317
 namespace ns_ProcessLists_UpdateActorAnimScenegraph {
@@ -347,12 +348,6 @@ public:
 	AIProcess* pCurrentProcess;  // 300
 };
 
-template<class T> class NiPointer
-{
-public:
-	T* m_pObject;
-};
-
 bool TestVisibility(NiAVObject* apObject);
 
 class ProcessLists
@@ -363,22 +358,22 @@ public:
 
 void ProcessLists::UpdateActorAnimScenegraph(const NiPointer<Actor>& aspActor)
 {
-	if (aspActor.m_pObject && !aspActor.m_pObject->IsDeleted()) {
-		NiAVObject* sp3D = aspActor.m_pObject->Get3D();
+	if (aspActor && !aspActor->IsDeleted()) {
+		NiAVObject* sp3D = aspActor->Get3D();
 		if (sp3D)
 			sp3D->IncRefCount();
 		bool bVisible = TestVisibility(sp3D);
-		AIProcess* pprocess = aspActor.m_pObject->pCurrentProcess;
+		AIProcess* pprocess = aspActor->pCurrentProcess;
 		if (pprocess) {
 			pprocess->CheckForExpiredDetectionEvent();
-			aspActor.m_pObject->UpdateNonRenderSafe(appTimer_fDelta);
-			if (pprocess != aspActor.m_pObject->pCurrentProcess)
-				pprocess = aspActor.m_pObject->pCurrentProcess;
+			aspActor->UpdateNonRenderSafe(appTimer_fDelta);
+			if (pprocess != aspActor->pCurrentProcess)
+				pprocess = aspActor->pCurrentProcess;
 			else if (bVisible)
-				pprocess->CalculateLightValue(aspActor.m_pObject, false);
-			pprocess->ResolveEquipmentQueue(aspActor.m_pObject);
+				pprocess->CalculateLightValue(aspActor, false);
+			pprocess->ResolveEquipmentQueue(aspActor);
 			hknpBSWorld::DeferPhysicsCommands(true);
-			aspActor.m_pObject->UpdateQueuedScenegraph();
+			aspActor->UpdateQueuedScenegraph();
 			hknpBSWorld::DeferPhysicsCommands(false);
 		}
 		if (sp3D)

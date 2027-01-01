@@ -1,4 +1,8 @@
 // Functions of bsmenu/DebugText in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -15,6 +19,7 @@
 #include "shared/ListNode.h"
 #include "types/DebugText.h"
 #include "types/NiTimeController.h"
+#include "BSTArray.inl"
 
 // @f4 0x14211a970  bsmenu/DebugText.cpp:89
 namespace ns_DebugText_Instance {
@@ -387,7 +392,7 @@ namespace ns_DebugText_PrintLineC {
 // src: RTTI (DebugText)
 struct DebugTextVtbl {
     void* m_pad00[7];
-    void (*slot7)(void* self, int iX, int iY, const char* pFormat,
+    void (*VAPrintLine)(void* self, int iX, int iY, const char* pFormat,
                   va_list pArguments, int64_t iExtra);   // +0x38
 };
 
@@ -408,7 +413,7 @@ void DebugText_PrintLineC(DebugText* self, int64_t aColor, int aeLocation, int a
     va_list kArguments;
     va_start(kArguments, apFormatString);
 
-    self->m_pVTable->slot7(self, aeLocation, aeJustify, apFormatString, kArguments, aColor);
+    self->m_pVTable->VAPrintLine(self, aeLocation, aeJustify, apFormatString, kArguments, aColor);
 
     va_end(kArguments);
 }
@@ -585,7 +590,7 @@ namespace ns_DebugText_ClearFloatingText_NiNode {
 
 struct NodeVTable {
     void* reserved[2];
-    ListNode* (*GetList)(void* self);
+    ListNode* (*GetRTTI)(void* self);
 };
 
 struct PrintData {
@@ -598,7 +603,7 @@ struct PrintData {
 
 struct TargetVTable {
     void* reserved[61];
-    void (*RemoveChild)(void* self, void* child);
+    void (*DetachChild)(void* self, void* child);
 };
 
 class NiExtraDataContainer;
@@ -668,7 +673,7 @@ void DebugText::ClearFloatingText(NiNode* apTarget, int aiHeight)
         if (!data)
             continue;
 
-        ListNode* node = data->vtable->GetList(data);
+        ListNode* node = data->vtable->GetRTTI(data);
         if (!node)
             continue;
 
@@ -678,12 +683,12 @@ void DebugText::ClearFloatingText(NiNode* apTarget, int aiHeight)
             continue;
 
         if (aiHeight < 0) {
-            apTarget->vtable->RemoveChild(apTarget, data->child);
+            apTarget->vtable->DetachChild(apTarget, data->child);
             continue;
         }
         if (aiHeight != data->height)
             continue;
-        apTarget->vtable->RemoveChild(apTarget, data->child);
+        apTarget->vtable->DetachChild(apTarget, data->child);
         return;
     }
 }
@@ -889,6 +894,7 @@ uint64_t Scaleform_Render_Color_ctor(uint64_t value)
 }
 
 // @f4 0x14211c4a0
+// src: PDB 1.10.155 name Scaleform::GFx::DrawTextManager::TextParams::TextParams.
 struct PropertyRecordStorage
 {
     unsigned int identifier;
@@ -905,8 +911,8 @@ struct PropertyRecordStorage
 
 extern void Scaleform_String_ctor_SF_String(unsigned __int64* destination, const unsigned __int64* source);
 
-// src: reasoned name; copies property fields, its retained reference and three byte flags.
-PropertyRecordStorage* CopyPropertyRecordStorage(
+// description (ours): copies property fields, its retained reference and three byte flags.
+PropertyRecordStorage* Scaleform_GFx_DrawTextManager_TextParams_ctor(
     PropertyRecordStorage* destination, const PropertyRecordStorage* source)
 {
     destination->identifier = source->identifier;
@@ -922,29 +928,8 @@ PropertyRecordStorage* CopyPropertyRecordStorage(
 }
 
 // @f4 0x14211c500  bscore/BSTArray.inl:155
-namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor {
-struct DebugText_sPrintData;  // DebugText::sPrintData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<DebugText::sPrintData*, BSTArrayHeapAllocator>
-struct DebugText_sPrintDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void DebugText_sPrintDataPtrArray::BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor
+namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor { struct sPrintData; }   // DebugText::sPrintData
+template BSTArray<ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor::sPrintData*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14211c720
 namespace ns_DebugText_scalar_deleting_dtor {
@@ -1024,66 +1009,16 @@ void* ScalarDeletingDestructor(IDebugText* object, unsigned int flags)
 }   // namespace ns_IDebugText_scalar_deleting_dtor
 
 // @f4 0x14211c830  bscore/BSTArray.inl:584
-namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add { struct sPrintData; }   // DebugText::sPrintData
+template unsigned int BSTArray<ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add::sPrintData*, BSTArrayHeapAllocator>::Add(ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add::sPrintData* const&);
 
 // @f4 0x14211c890  bscore/BSTArray.inl:731
-namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_AddUninitialized {
-struct DebugText_sPrintData;  // DebugText::sPrintData
-
-// BSTArray<DebugText::sPrintData*, BSTArrayHeapAllocator>
-struct DebugText_sPrintDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t DebugText_sPrintDataPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(DebugText_sPrintData*));
-}
-}   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_AddUninitialized
+namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_AddUninitialized { struct sPrintData; }   // DebugText::sPrintData
+template unsigned int BSTArray<ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_AddUninitialized::sPrintData*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14211c8d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Clear {
-struct DebugText_sPrintData;  // DebugText::sPrintData
-
-// BSTArray<DebugText::sPrintData*, BSTArrayHeapAllocator>
-struct DebugText_sPrintDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void DebugText_sPrintDataPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Clear { struct sPrintData; }   // DebugText::sPrintData
+template void BSTArray<ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Clear::sPrintData*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14211c900  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 class MemoryManager;
@@ -1360,8 +1295,8 @@ extern "C" void* NiTPointerListBase_RemoveTail_DFALL(NiTPointerListBase* self)
 }   // namespace ns_NiTPointerListBase_RemoveTail_DFALL
 
 // @f4 0x14211ccc0  bsmenu/DebugText.h:104
-// src: reasoned - assigns an indexed 32-bit slot after seventeen leading slots.
-void SetIndexedDword(unsigned int* values, int aeLoc, unsigned int aiLine)
+// src: PDB 1.10.155 name DebugText::SetCurrentLine; description (ours): assigns an indexed 32-bit slot after seventeen leading slots.
+void DebugText_SetCurrentLine(unsigned int* values, int aeLoc, unsigned int aiLine)
 {
     values[static_cast<__int64>(aeLoc) + 17] = aiLine;
 }
@@ -1409,8 +1344,8 @@ void Color::SetRGBFloat(float r, float g, float b)
 }   // namespace ns_Scaleform_Render_Color_SetRGBFloat
 
 // @f4 0x14211cd40  Scaleform/src/render/render_types2d.h:422
-// src: REASONED copies the observed fields in order.
-void CopyDword0To0And4To4(uint32_t* dest, const uint32_t* pt) {
+// src: PDB 1.10.155 name Scaleform::Render::Rect::SetTopLeft; description (ours): copies the observed fields in order.
+void Scaleform_Render_Rect_float_SetTopLeft(uint32_t* dest, const uint32_t* pt) {
     dest[0] = pt[0];
     dest[1] = pt[1];
 }

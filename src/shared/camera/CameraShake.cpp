@@ -81,7 +81,7 @@ LazyResult* ShakeData_ctor(LazyStatic* object);  // sets up the static object an
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_ShakeData_QBuffer_cBuffer;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_ShakeData;  // the cached result
 
-// src: reasoned name (one instance of a lazy initializer). Sets up the static object the first time.
+// src: PDB 1.10.155 (name) (one instance of a lazy initializer). Sets up the static object the first time.
 void InitCameraShake()
 {
     if (!BSTSingletonSDMBase_pinstanceS_ShakeData) {
@@ -120,7 +120,7 @@ float GetCameraShakeCurrentTime()
 namespace ns_GetCameraShakeCurrentTime {
 extern float fCameraShakeCurrentTime;  // a float setting or constant
 
-// src: reasoned name (one instance of a value getter). Returns the float.
+// src: PDB 1.10.155 (name) (one instance of a value getter). Returns the float.
 float GetCameraShakeCurrentTime()
 {
     return fCameraShakeCurrentTime;
@@ -436,7 +436,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc2e40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CameraShake {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CameraShake()
 {
@@ -445,7 +445,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CameraShake
 
 // @f4 0x142bc2e50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CameraShake {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CameraShake()
 {
@@ -453,7 +453,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CameraShake(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CameraShake
 
 // @f4 0x142bc2e60
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CameraShake()
 {

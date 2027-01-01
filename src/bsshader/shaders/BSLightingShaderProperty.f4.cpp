@@ -1,4 +1,5 @@
 // Functions of bsshader/shaders/BSLightingShaderProperty in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
@@ -11,6 +12,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/BSUtilityShader.h"
 #include "types/BSFadeNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x1427cc180  bsshader/shaders/BSLightingShaderProperty.cpp:696
 namespace ns_BSLightingShaderProperty_CreateClone {
@@ -84,13 +86,6 @@ namespace ns_BSLightingShaderProperty_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
-struct BSFixedString
-{
-    ~BSFixedString();
-
-    const char* data;
-};
 
 void BSRenderPass_dtor(BSRenderPass* pass);
 void BSRenderPass_operator_delete(BSRenderPass* pass, size_t size);

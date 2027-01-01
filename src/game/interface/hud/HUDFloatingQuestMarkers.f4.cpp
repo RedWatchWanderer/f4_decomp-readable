@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDFloatingQuestMarkers in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -21,6 +22,7 @@
 #include "types/BSGFxShaderFXTarget.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "NiPoint2.h"
+#include "NiPoint3.h"
 
 // @f4 0x140a36e10  game/interface/hud/HUDFloatingQuestMarkers.cpp:88
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -783,18 +785,6 @@ public:
 private:
     const void* pData;
 };
-
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
 
 class HUDMarkerData {
 public:

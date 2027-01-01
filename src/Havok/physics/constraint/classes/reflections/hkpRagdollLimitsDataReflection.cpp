@@ -31,7 +31,7 @@ void finishLoadedObjecthkpRagdollLimitsData(uint64_t *p,int finishing)
 
 // @f4 0x141df3000  Havok/physics/constraint/classes/reflections/hkpRagdollLimitsDataReflection.cpp:148
 namespace ns_cleanupLoadedObjecthkpRagdollLimitsData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpRagdollLimitsData;
 

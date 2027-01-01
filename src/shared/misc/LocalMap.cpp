@@ -1,4 +1,8 @@
 // Functions of shared/misc/LocalMap in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -52,6 +56,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/TESWorldSpace.h"
+#include "NiPointer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1401dc720  bsmain/BSModelDB.h:365
 namespace ns_LocalMap_lambda_3763db3e_ctor {
@@ -147,7 +153,7 @@ bool LocalMap_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x1401dcb10  shared/misc/LocalMap.cpp:273
 namespace ns_LocalMapCamera_Reset {
-// LocalMapCamera_Reset: calls virtual function 9 of the object held at +0x28.
+// LocalMapCamera_Reset: calls Begin of the object held at +0x28.
 // src: reasoned (name unknown)
 class TESCameraState {
 public:
@@ -245,14 +251,6 @@ void LocalMapCamera::FocusOnPosition(const Vector3* arFocusPos)
 namespace ns_LocalMapCamera_SetZRotation {
 extern const __m128 DirectX_g_XMIdentityR2;
 extern const __m128 DirectX_g_XMNegateX;
-
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 
 template <class T, class Ops>
@@ -369,7 +367,7 @@ void LocalMapCamera::SetZRotation(float afRot)
         _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(col2, col2, 0x00), rot0), _mm_mul_ps(_mm_shuffle_ps(col2, col2, 0x55), rot1)),
         _mm_mul_ps(_mm_shuffle_ps(col2, col2, 0xaa), rot2));
 
-    NiMatrix3& localRotate = spCameraRoot.m_pObject->m_kLocal.m_Rotate;
+    NiMatrix3& localRotate = spCameraRoot->m_kLocal.m_Rotate;
     _mm_store_ss(&localRotate.m_pEntry[0].v.x, out0);
     _mm_store_ss(&localRotate.m_pEntry[1].v.x, out1);
     _mm_store_ss(&localRotate.m_pEntry[0].v.y, _mm_shuffle_ps(out0, out0, 0x55));
@@ -388,7 +386,7 @@ void LocalMapCamera::SetZRotation(float afRot)
     updateData.Flags = 0;
     updateData.RenderObjects = 0;
     updateData.FadeNodeDepth = 0;
-    spCameraRoot.m_pObject->Update(updateData);
+    spCameraRoot->Update(updateData);
 }
 }   // namespace ns_LocalMapCamera_SetZRotation
 
@@ -1436,28 +1434,7 @@ void QuickSort_TESObjectCELL(CountedList* arArray, void* arFunctor) {
 }   // namespace ns_QuickSort_TESObjectCELL
 
 // @f4 0x1401df380  bscore/BSTArray.inl:56
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint {
-// BSTArray<PointerEntry, BSTArrayHeapAllocator>
-struct PointerEntryArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* count);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor(&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
-    return array;
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x1401df3e0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ctor {
@@ -1755,7 +1732,7 @@ namespace ns_NiPointer_BSShaderAccumulator_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1776,7 +1753,7 @@ NiPointer_BSShaderAccumulator* NiPointer_BSShaderAccumulator_operator_assign(NiP
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1792,7 +1769,7 @@ namespace ns_NiPointer_NiCamera_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1813,7 +1790,7 @@ NiPointer_NiCamera* NiPointer_NiCamera_operator_assign(NiPointer_NiCamera* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2131,43 +2108,10 @@ void* TESCameraState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 }   // namespace ns_TESCameraState_scalar_deleting_dtor
 
 // @f4 0x1401e0280  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::Add(TESObjectCELL* const&);
 
 // @f4 0x1401e02e0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_AddUninitialized {
-struct TESObjectCELL;  // TESObjectCELL
-
-// BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>
-struct TESObjectCELLPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESObjectCELLPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectCELL*));
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401e0320  bsgraphics/win32/BSGraphicsRenderer.inl:352
 namespace ns_BSGraphics_Renderer_AlphaBlendStateSetWriteMode {
@@ -2868,26 +2812,7 @@ void BSInputEventUser::OnThumbstickEvent(const ThumbstickEvent*)
 }   // namespace ns_BSInputEventUser_HandleEvent_ThumbstickEvent
 
 // @f4 0x1401e0790  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 8-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401e07d0  gamebryo/corelibs/nimain/NiColor.inl:150
 namespace ns_NiColor_Linearize {
@@ -3019,7 +2944,7 @@ void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Nod
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -3121,8 +3046,8 @@ void BSShaderManager_SetCurrentSceneGraph(unsigned char acSceneGraph)
 }
 
 // @f4 0x1401e0e80  bsgraphics/win32/bsgraphicsrenderer_win32.h:842
-// src: reasoned - sets the indexed bit in a 32-bit flag word.
-void SetIndexedFlag(layout::BSGraphics_RendererShadowState* flags, unsigned int aiFlag)
+// src: PDB 1.10.155 name BSGraphics::RendererShadowState::SetDirty; description (ours): sets the indexed bit in a 32-bit flag word.
+void BSGraphics_RendererShadowState_SetDirty(layout::BSGraphics_RendererShadowState* flags, unsigned int aiFlag)
 {
     flags->uiDirty |= 1u << aiFlag;
 }

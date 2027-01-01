@@ -906,7 +906,7 @@ public:
     virtual int GetFullNameLength();
 };
 
-bool ByteAt28HasMaskBitsWith27(const unsigned char* p);
+bool TESObjectLAND_IsLandAltered(const unsigned char* p);
 bool TESWorldSpace_CantTravelFrom(void* world);
 bool TESWorldSpace_GetCantWaitHere(void* world);
 void* ExtraDataList_GetExtraData(void* extraList, unsigned char type);
@@ -947,7 +947,7 @@ bool TESObjectCELL::TESObjectCELL_IsDefault()
     if (ReferencesA_iSize != 0)
         goto fail;
     if (pCellLand) {
-        if (ByteAt28HasMaskBitsWith27(pCellLand))
+        if (TESObjectLAND_IsLandAltered(pCellLand))
             goto fail;
     }
     bool b = false;

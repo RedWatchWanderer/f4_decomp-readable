@@ -13,7 +13,7 @@
 
 // @f4 0x141ddfd80  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:72
 namespace ns_finishLoadedObjecthkbBehaviorGraphInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbBehaviorGraphInternalState_vftable;
 
@@ -28,7 +28,7 @@ void finishLoadedObjecthkbBehaviorGraphInternalState(void* p)
 
 // @f4 0x141ddfda0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:78
 namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBehaviorGraphInternalState;
 
@@ -429,54 +429,9 @@ void hkArrayBase::clear() {
 
 // @f4 0x141de03f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbNodeInternalStateInfo {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-
-
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    static __forceinline void destruct(T* p, int n) {
-        for (int64_t i = n - 1; i >= 0; --i)
-            p[i].~T();
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray();
-    void clearAndDeallocate();
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, (this->m_capacityAndFlags & hkArrayBase<T>::CAPACITY_MASK) * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
 class hkbNodeInternalStateInfo : public hkReferencedObject {};
-
-// src: PC_PDB_2019 0x141de03f0
-template <>
-void hkArray<hkRefPtr<hkbNodeInternalStateInfo>, hkContainerHeapAllocator>::clearAndDeallocate() {
-    destruct(m_data, m_size);
-    m_size = 0;
-    releaseMemory();
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkbNodeInternalStateInfo
+template void hkArray<hkRefPtr<ns_hkArray_clearAndDeallocate_hkbNodeInternalStateInfo::hkbNodeInternalStateInfo>, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142af9bf0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:62
 namespace ns_init_hkbBehaviorGraphInternalStateClass {

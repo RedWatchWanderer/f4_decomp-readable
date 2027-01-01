@@ -953,10 +953,10 @@ int hkError_messageWarning(int id, const char* description, const char* file, in
 // src: PC_PDB_2019 (class name)
 class hkbEventRaisedInfo : public hkReferencedObject {
 public:
-    hkUint64 m_characterId;  // src: reasoned name
-    hkStringPtr m_eventName; // src: reasoned name
-    hkBool m_raisedBySdk;    // src: reasoned name
-    int m_senderId;          // src: reasoned name
+    hkUint64 m_characterId;  // src: PDB 1.10.155 (name)
+    hkStringPtr m_eventName; // src: PDB 1.10.155 (name)
+    hkBool m_raisedBySdk;    // src: PDB 1.10.155 (name)
+    int m_senderId;          // src: PDB 1.10.155 (name)
 };
 
 class hkbClientCharacterState;
@@ -991,8 +991,8 @@ public:
 
     void handleEventRaisedInfo(const hkbEventRaisedInfo& info);
 
-    hkArray<hkbClientCharacterState*, hkContainerHeapAllocator> m_characters;  // src: reasoned name
-    hkArray<hkbBehaviorClientListener*, hkContainerHeapAllocator> m_listeners;      // src: reasoned name
+    hkArray<hkbClientCharacterState*, hkContainerHeapAllocator> m_characters;  // src: PDB 1.10.155 (name)
+    hkArray<hkbBehaviorClientListener*, hkContainerHeapAllocator> m_listeners;      // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141f462c0
@@ -1567,57 +1567,4 @@ void hkbBehaviorClient::handleBehaviorEventsInfo(const hkbBehaviorEventsInfo &in
 }   // namespace ns_hkbBehaviorClient_handleBehaviorEventsInfo
 
 // @f4 0x141f48640  Havok/common/base/container/array/hkarray.inl:406
-namespace ns_hkArrayBase_hkStringPtr_append {
-// src: PC_PDB_2019 0x141f48640
-// hkArrayBase<hkStringPtr>::_append: grows the capacity (at least doubling) when needed, copy-constructs the given
-// strings after the existing ones and sets the size.
-
-
-
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElements, int sizeElem);
-
-    template <class T>
-    static void constructWithArray(T* t, int n, const T* a)
-    {
-        for (int i = 0; i < n; ++i)
-            ::new ((t + i)) T(a[i]);
-    }
-};
-
-
-template <class T>
-class hkArrayBase
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3FFFFFFF; }
-
-    void _reserve(hkMemoryAllocator& a, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(a, this, newSize, sizeof(T));
-        }
-    }
-
-    void _append(hkMemoryAllocator& alloc, const T* a, int numtoinsert);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <>
-void hkArrayBase<hkStringPtr>::_append(hkMemoryAllocator& alloc, const hkStringPtr* a, int numtoinsert)
-{
-    const int newsize = m_size + numtoinsert;
-    if (newsize > getCapacity())
-        _reserve(alloc, newsize);
-    hkArrayUtil::constructWithArray<hkStringPtr>(m_data + m_size, numtoinsert, a);
-    m_size = newsize;
-}
-}   // namespace ns_hkArrayBase_hkStringPtr_append
+template void hkArrayBase<hkStringPtr>::_append(hkMemoryAllocator&, const hkStringPtr*, int);

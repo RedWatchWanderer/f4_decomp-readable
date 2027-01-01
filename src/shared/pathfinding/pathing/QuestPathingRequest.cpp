@@ -2101,7 +2101,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_QuestPathingRequest()
 
 // @f4 0x142b61c00
 namespace ns_atexit_autoRegisterQuestPathBuilder {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterQuestPathBuilder'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterQuestPathBuilder;
@@ -2114,7 +2114,7 @@ void atexit_autoRegisterQuestPathBuilder()
 
 // @f4 0x142b61c10
 namespace ns_atexit_autoRegisterQuestPathingRequest {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterQuestPathingRequest'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterQuestPathingRequest;
@@ -2127,7 +2127,7 @@ void atexit_autoRegisterQuestPathingRequest()
 
 // @f4 0x142b61c20
 namespace ns_atexit_BSTSingletonImplicit_instance_BSPathingRequest {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingRequest>,64,BSTSingletonImplicit> >::QInstan...'
 
 extern char instance_at_8_QuestPathingRequest_2;
 void BSTScatterTableBase_dtor_BSPathingRequest_64(void *object);
@@ -2137,7 +2137,7 @@ void atexit_BSTSingletonImplicit_instance_BSPathingRequest() { BSTScatterTableBa
 
 // @f4 0x142b61c30
 namespace ns_atexit_BSTSingletonImplicit_instance_IPathBuilderFactoryBase {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IPathBuilderFactoryBase,48,BSTSingletonImplicit> >::QInstance::in...'
 
 extern char instance_at_8_QuestPathingRequest;
 void BSTScatterTableBase_dtor_IPathBuilderFactoryBase(void *object);

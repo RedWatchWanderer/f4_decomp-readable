@@ -1401,7 +1401,7 @@ public:
     virtual void RefrVirtual74();
     virtual void RefrVirtual75();
     virtual void RefrVirtual76();
-    virtual void SetChanged(unsigned int auiFlags);
+    virtual void Set3DUpdateFlag(unsigned int auiFlags);
     virtual void RefrVirtual78();
     virtual void RefrVirtual79();
     virtual void RefrVirtual7A();
@@ -1605,7 +1605,7 @@ namespace BuildABot {
         }
         if (bChanged) {
             RemoveInstanceDataEffects(arRobot);
-            arRobot.SetChanged(0x33);
+            arRobot.Set3DUpdateFlag(0x33);
         }
         return bChanged;
     }

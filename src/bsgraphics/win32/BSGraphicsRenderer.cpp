@@ -1187,10 +1187,11 @@ void Renderer::ResizeWindow(unsigned int auiIndex, unsigned int auiWidth, unsign
 }   // namespace ns_BSGraphics_Renderer_ResizeWindow
 
 // @f4 0x141d0a960  bsgraphics/win32/BSGraphicsRenderer.cpp:2482
+// src: PDB 1.10.155 name BSGraphics::Renderer::ResizeWindow0.
 // name: caller strings iLocation X/Y:Display
 
-// src: reasoned name (stores a new cell/coordinate pair unless already set or unchanged)
-void SetPendingWindowLocation(layout::BSGraphics_Renderer* self, uint32_t auiWidth, uint32_t auiHeight)
+// description (ours): (stores a new cell/coordinate pair unless already set or unchanged)
+void BSGraphics_Renderer_ResizeWindow0(layout::BSGraphics_Renderer* self, uint32_t auiWidth, uint32_t auiHeight)
 {
     if (self->Data.bAppFullScreen != 0)
         return;
@@ -11102,7 +11103,7 @@ void BSGraphics_Renderer_DestroyShader_HullShader(void* context, HullShader* apS
 {
     VirtualObject* object = apShader->pShader;
     if (object != NULL)
-        object->unknown010();
+        object->Release();
 }
 }   // namespace ns_BSGraphics_Renderer_DestroyShader_HullShader
 
@@ -11388,7 +11389,7 @@ void BSGraphics_Renderer_DestroyShader_PixelShader(void* context, PixelShader* a
 {
     VirtualObject* object = apShader->pShader;
     if (object != NULL)
-        object->unknown010();
+        object->Release();
 }
 }   // namespace ns_BSGraphics_Renderer_DestroyShader_PixelShader
 
@@ -11576,7 +11577,7 @@ void BSGraphics_Renderer_DestroyShader_ComputeShader(void* context, ComputeShade
 {
     VirtualObject* object = apShader->pShader;
     if (object != NULL)
-        object->unknown010();
+        object->Release();
 }
 }   // namespace ns_BSGraphics_Renderer_DestroyShader_ComputeShader
 
@@ -11763,10 +11764,10 @@ void BSGraphics_Renderer_RasterStateSetScissorRect_uint(void*, unsigned int auiL
 // @f4 0x141d11c30  bsgraphics/win32/BSGraphicsRenderer.cpp:8224
 namespace ns_BSGraphics_Renderer_CreateOcclusionQuery {
 extern uint8_t BSGraphics_OcclusionQueryPool;
-void* BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Next(void*);
+void* BSTLocklessQueue_PtrMultiProdCons_OcclusionQuery_512_Next(void*);
 
 void* BSGraphics_Renderer_CreateOcclusionQuery(void) {
-    return BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Next(&BSGraphics_OcclusionQueryPool);
+    return BSTLocklessQueue_PtrMultiProdCons_OcclusionQuery_512_Next(&BSGraphics_OcclusionQueryPool);
 }
 }   // namespace ns_BSGraphics_Renderer_CreateOcclusionQuery
 
@@ -12852,7 +12853,7 @@ struct Renderer {
     void* GetScaleformTextureTypeFromRenderTarget(unsigned int i) const;
 };
 
-// src: reasoned; the first pointer of 48-byte entry i. Name unknown.
+// src: reasoned; the first pointer of 48-byte entry i.
 void* Renderer::GetScaleformTextureTypeFromRenderTarget(unsigned int auiTarget) const
 {
     return entries[auiTarget].value;
@@ -12875,7 +12876,7 @@ struct Renderer {
     void* GetScaleformSurfaceType(unsigned int i) const;
 };
 
-// src: reasoned; the third pointer of 48-byte entry i. Name unknown.
+// src: reasoned; the third pointer of 48-byte entry i.
 void* Renderer::GetScaleformSurfaceType(unsigned int auiTarget) const
 {
     return entries[auiTarget].value;
@@ -12896,7 +12897,7 @@ struct Renderer {
     void* GetScaleformDepthSurfaceType(unsigned int i) const;
 };
 
-// src: reasoned; the first pointer of 0x98-byte entry i. Name unknown.
+// src: reasoned; the first pointer of 0x98-byte entry i.
 void* Renderer::GetScaleformDepthSurfaceType(unsigned int auiTarget) const
 {
     return entries[auiTarget].value;
@@ -14609,6 +14610,7 @@ void BSGraphics::Renderer::SetContext(Context* apContext)
 }   // namespace ns_BSGraphics_Renderer_SetContext
 
 // @f4 0x141d14d00  bsgraphics/win32/BSGraphicsRenderer.cpp:7858
+// src: PDB 1.10.155 name BSGraphics::Renderer::SetSRGB.
 extern "C" {
     unsigned int BSGraphics_MakeSRGB(unsigned int fmt);
 }
@@ -14619,7 +14621,7 @@ struct FormatDesc {
 };
 
 // src: PC_PDB_2019 0x141d14d00
-void LocalFn(FormatDesc* desc, bool srgb) {
+void BSGraphics_Renderer_SetSRGB(FormatDesc* desc, bool srgb) {
     int fmt = desc->fmt;
     if (srgb) {
         fmt = (int)BSGraphics_MakeSRGB((unsigned int)fmt);
@@ -24998,7 +25000,7 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0* ring)
 // @f4 0x141d203c0  bscore/bstlocklessqueue.h:289
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
 // detach the entry, then advance the reclaim index while released slots are empty.
-// src: reasoned name
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct RingQueue {
     void* QueueA[512];
     volatile long uiQueueStart;
@@ -25008,7 +25010,7 @@ struct RingQueue {
     volatile long uiQueueEnd;
 };
 
-void* RingQueuePop(RingQueue* q)
+void* BSTLocklessQueue_PtrMultiProdCons_OcclusionQuery_512_Next(RingQueue* q)
 {
     unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;

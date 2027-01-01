@@ -21,6 +21,7 @@
 #include "types/CombatBlackboard.h"
 #include "types/CombatInventory.h"
 #include "types/BGSWorldLocation.h"
+#include "NiPointer.h"
 
 // @f4 0x14108e230  game/ai/combat/CombatState.cpp:410
 namespace ns_CombatState_UpdateThreatRatio {
@@ -255,7 +256,7 @@ public:
     };
 };
 
-float MapRangeClamped(float afValue, float afMinIn, float afMaxIn, float afMinOut, float afMaxOut);
+float CombatAIFormulas_Interpolate(float afValue, float afMinIn, float afMaxIn, float afMinOut, float afMaxOut);
 
 
 template <int IndexBits, int AgeBits>
@@ -282,32 +283,6 @@ class BSPointerHandle : public Handle
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
-
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
 {
@@ -333,14 +308,14 @@ public:
             arspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (arspObject.m_pObject->m_uiRefCount >> 11) != uiIndex)
+                || (arspObject->m_uiRefCount >> 11) != uiIndex)
                 arspObject = 0;
         }
         else
         {
             arspObject = 0;
         }
-        return arspObject.m_pObject != 0;
+        return arspObject != 0;
     }
 };
 
@@ -367,7 +342,7 @@ public:
         if (arProxy.hObject.uiHandle != 0)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hObject, spObject);
-            pObject = spObject.m_pObject;
+            pObject = spObject;
         }
         else
         {
@@ -402,12 +377,12 @@ public:
 
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return CombatHandlePtrProxy<Actor>(spCachedAttacker.m_pObject, GetAttackerHandle());
+        return CombatHandlePtrProxy<Actor>(spCachedAttacker, GetAttackerHandle());
     }
 
     CombatHandlePtrProxy<Actor> GetTarget() const
     {
-        return CombatHandlePtrProxy<Actor>(spCachedTarget.m_pObject, GetTargetHandle());
+        return CombatHandlePtrProxy<Actor>(spCachedTarget, GetTargetHandle());
     }
 };
 
@@ -458,7 +433,7 @@ bool CombatState::CheckShouldHide() const
                     float fviewDelta = sptarget->CalculateViewDelta(spattacker->data.Location);
                     if (fviewDelta < DEG_45_CombatState)
                     {
-                        float fHideDist = MapRangeClamped(
+                        float fHideDist = CombatAIFormulas_Interpolate(
                             fviewDelta, 0.0f, DEG_45_CombatState, fCombatHideCheckViewConeDistanceMax.uValue.f, fCombatHideCheckViewConeDistanceMin.uValue.f);
                         if (CombatUtilities::CheckDistanceProxy(
                                 CombatUtilities::CalculateDistanceSquared(sptarget.get(), spattacker.get()),
@@ -498,47 +473,6 @@ public:
 
 class Actor;
 
-// src: PDB 1.10.155 (the smart pointer: members, the constructor, the destructor, the assignment from a pointer,
-// the conversion and the dereference, getPtr)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

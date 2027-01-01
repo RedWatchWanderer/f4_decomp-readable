@@ -7,7 +7,7 @@
 
 // @f4 0x141de0c50  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorInternalStateReflection.cpp:77
 namespace ns_finishLoadedObjecthkbClipGeneratorInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbClipGeneratorInternalState_vftable;
 
@@ -22,7 +22,7 @@ void finishLoadedObjecthkbClipGeneratorInternalState(void* p)
 
 // @f4 0x141de0c70  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorInternalStateReflection.cpp:83
 namespace ns_cleanupLoadedObjecthkbClipGeneratorInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbClipGeneratorInternalState;
 

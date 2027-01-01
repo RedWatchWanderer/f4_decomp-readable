@@ -2279,7 +2279,7 @@ void DestroyGameSetting_sDefaultEmotionalState()
 }   // namespace ns_atexit_sNeutralEmotionalState
 
 // @f4 0x142bb6e90
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFaceGenAnimationData::Tag::tag'
 
 extern char tag_BSFaceGenAnimationData;
 void BSFixedString_dtor(void *object);

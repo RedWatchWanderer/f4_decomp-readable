@@ -1,4 +1,8 @@
 // Functions of game/interface/menus/LooksMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
@@ -43,6 +47,10 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/ButtonEvent.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
+#include "NiPoint3A.h"
+#include "Actor.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct ChargenCharacterUpdateEvent;
@@ -735,7 +743,7 @@ static_assert(sizeof(BSTArray<unsigned char>) == 0x18, "Indexed facial region ar
 
 class NiCamera {
 public:
-    bool WindowPointToRay(long x, long y, NiPoint3& origin, NiPoint3& direction, float width, float height) const;
+    bool WindowPointToRay(long x, long y, NiPoint3A& origin, NiPoint3& direction, float width, float height) const;
 };
 
 class PlayerCamera {
@@ -771,7 +779,7 @@ inline Actor* TESObjectREFR::AsActor()
 
 namespace BSFaceGenUtils {
 enum PickFaceGeomType { kNoFace, kFace, kBoneRegion };
-PickFaceGeomType PickFaceRegion(TESObjectREFR* reference, const NiPoint3& origin, const NiPoint3& direction,
+PickFaceGeomType PickFaceRegion(TESObjectREFR* reference, const NiPoint3A& origin, const NiPoint3& direction,
     unsigned int& regionIndex, const BSTArray<unsigned char>& mask, unsigned int maskWidth, bool pickSkin);
 }
 
@@ -803,8 +811,8 @@ const unsigned int kNoRegion = UINT32_MAX;
 // src: PC_PDB_2019 0x140b41210
 void LooksMenu::ThrowPick()
 {
-    NiPoint3 origin;
-    NiPoint3 dir;
+    NiPoint3A origin;
+    NiPoint3A dir;
     Main_spWorldRoot->camera->WindowPointToRay(static_cast<long>(LooksMenu_CursorLocation), static_cast<long>(LooksMenu_CursorLocation_y),
         origin, dir, static_cast<float>(BSGraphics_gState_uiBackBufferWidth), static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
 
@@ -997,12 +1005,6 @@ bool LooksMenu::ChangeHeadPart(const BGSHeadPart::HeadPartType aeType, const uin
 
 // @f4 0x140b42200  game/interface/menus/LooksMenu.cpp:2420
 namespace ns_LooksMenu_ChangePresetIntensity {
-
-struct Actor
-{
-    uint64_t unk00[0x60];
-    AIProcess* pCurrentProcess;
-};
 
 struct BGSChargenUtils
 {
@@ -2141,18 +2143,7 @@ void BSGFxObject_make_unique_ptr_Value_46(std_unique_ptr_BSGFxShaderFXTarget* ar
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_46
 
 // @f4 0x140b43d80  bscore/BSTArray.inl:43
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_ctor_LooksMenu {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_unsigned_char_BSTArrayHeapAllocator_ctor_LooksMenu(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_ctor_LooksMenu
+template BSTArray<unsigned char, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140b43ef0  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_LooksMenu_g_pLooksMenuNameA_ctor {
@@ -2247,29 +2238,7 @@ IDEvent* IDEvent_ctor(IDEvent* apArg1)
 }   // namespace ns_IDEvent_ctor
 
 // @f4 0x140b440e0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_dtor {
-struct Uchar;  // uchar
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<uchar, BSTArrayHeapAllocator>
-struct UcharArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_unsigned_char_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void UcharArray::BSTArray_unsigned_char_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_dtor
+template BSTArray<unsigned char, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140b44190  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_HeadPartType {
@@ -2704,86 +2673,16 @@ void *ObjectStub::LooksMenu_scalar_deleting_dtor(unsigned int flag)
 }
 
 // @f4 0x140b448a0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_ChargenCharacterUpdateEvent {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_ChargenCharacterUpdateEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_ChargenCharacterUpdateEvent
+template unsigned int BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ChargenCharacterUpdateEvent>* const&);
 
 // @f4 0x140b44900  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LooksMenuEvent>* const&);
 
 // @f4 0x140b44960  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ChargenCharacterUpdateEvent {
-struct BSTEventSinkChargenCharacterUpdateEvent;  // BSTEventSink<ChargenCharacterUpdateEvent>
-
-// BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkChargenCharacterUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkChargenCharacterUpdateEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkChargenCharacterUpdateEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_ChargenCharacterUpdateEvent
+template unsigned int BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b449a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_LooksMenuEvent {
-struct BSTEventSinkLooksMenuEvent;  // BSTEventSink<LooksMenuEvent>
-
-// BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLooksMenuEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkLooksMenuEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkLooksMenuEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_LooksMenuEvent
+template unsigned int BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b449e0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_HeadPartType {
@@ -2807,46 +2706,10 @@ void* BSTScatterTableHeapAllocator_Allocate_HeadPartType(ArrayAllocator*, uint32
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_HeadPartType
 
 // @f4 0x140b44af0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_Clear {
-struct Uchar;  // uchar
-
-// BSTArray<uchar, BSTArrayHeapAllocator>
-struct UcharArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void UcharArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_Clear
+template void BSTArray<unsigned char, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b44b20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkLooksMenuEvent;  // BSTEventSink<LooksMenuEvent>
-
-// BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLooksMenuEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkLooksMenuEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b44c50  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_HeadPartType {
@@ -2868,24 +2731,16 @@ void BSTScatterTableHeapAllocator_Deallocate_HeadPartType(void*, void* apBlock)
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_HeadPartType
 
 // @f4 0x140b44ca0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_unsigned_char_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<unsigned char, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140b44cb0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_ChargenCharacterUpdateEvent()
-{
-}
+template void BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140b44cc0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140b44cd0  bscore/BSTScatterTable.h:1340
 struct SourceContainer
@@ -3072,33 +2927,10 @@ int BSTScatterTableDefaultHashPolicy_BGSHeadPart_HeadPartType_Hash(void* apThis,
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSHeadPart_HeadPartType_Hash
 
 // @f4 0x140b44e50  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ChargenCharacterUpdateEvent {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_ChargenCharacterUpdateEvent(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_MoveItems_ChargenCharacterUpdateEvent
+template void BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140b44e80  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkLooksMenuEvent;  // BSTEventSink<LooksMenuEvent>
-
-// BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLooksMenuEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkLooksMenuEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkLooksMenuEvent*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140b44eb0  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -3446,99 +3278,7 @@ void* InputEvent_QUserEvent()
 }   // namespace ns_InputEvent_QUserEvent
 
 // @f4 0x140b456d0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_ChargenCharacterUpdateEvent_RegisterSink {
-extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = (tailCount < removeCount) ? tailCount : removeCount;
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
-    void RegisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingRegistersA.Push(pSink);
-        }
-    } else {
-        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pSinksA.Push(pSink);
-        }
-    }
-
-    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
-    if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingUnregistersA.RemoveFast(unregIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_ChargenCharacterUpdateEvent_RegisterSink
+template void BSTEventSource<ChargenCharacterUpdateEvent>::RegisterSink(BSTEventSink<ChargenCharacterUpdateEvent>*);
 
 // @f4 0x140b45880  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_HeadPartType {
@@ -3619,36 +3359,10 @@ void BSTScatterTableBase_Rehash_HeadPartType(Table_BSTScatterTableBase_Rehash_He
 }   // namespace ns_BSTScatterTableBase_Rehash_HeadPartType
 
 // @f4 0x140b45990  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_ChargenCharacterUpdateEvent {
-void BSTArray_RemoveFast_ChargenCharacterUpdateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_ChargenCharacterUpdateEvent
+template void BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140b459f0  bscore/BSTArray.inl:1146
-void BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140b45a50  game/interface/menus/LooksMenu.h:85
 namespace ns_LooksMenuEventHelper_SendEvent {
@@ -3742,144 +3456,10 @@ void BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTable
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x140b45d00  bscore/BSTArray.inl:380
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_SetSize {
-struct Uchar;  // uchar
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<uchar, BSTArrayHeapAllocator>
-struct UcharArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool UcharArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 1  /* sizeof(uchar) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 1  /* sizeof(uchar) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<unsigned char, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140b45dd0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_ChargenCharacterUpdateEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_ChargenCharacterUpdateEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_ChargenCharacterUpdateEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_ChargenCharacterUpdateEvent_UnregisterSink
+template void BSTEventSource<ChargenCharacterUpdateEvent>::UnregisterSink(BSTEventSink<ChargenCharacterUpdateEvent>*);
 
 // @f4 0x142a84b50  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LooksMenu {
@@ -4324,7 +3904,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcc9c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu()
 {
@@ -4333,7 +3913,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu()
 
 // @f4 0x142bcc9d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LooksMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LooksMenu()
 {
@@ -4342,7 +3922,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Looks
 
 // @f4 0x142bcc9e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LooksMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LooksMenu()
 {
@@ -4351,7 +3931,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LooksMenu()
 
 // @f4 0x142bcc9f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu()
 {
@@ -4359,7 +3939,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu
 
 // @f4 0x142bcca00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu()
 {
@@ -4367,7 +3947,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu()
 
 // @f4 0x142bcca10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu()
 {
@@ -4376,7 +3956,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu()
 
 // @f4 0x142bcca20
 namespace ns_atexit_BodyCameraRotationSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::BodyCameraRotationSC'
 
 extern char BodyCameraRotationSC;
 void BSFixedString_dtor(void *object);
@@ -4386,7 +3966,7 @@ void atexit_BodyCameraRotationSC() { BSFixedString_dtor(&BodyCameraRotationSC); 
 
 // @f4 0x142bcca30
 namespace ns_atexit_DoNotInterruptSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DoNotInterruptSC'
 
 extern char DoNotInterruptSC;
 void BSFixedString_dtor(void *object);
@@ -4396,7 +3976,7 @@ void atexit_DoNotInterruptSC() { BSFixedString_dtor(&DoNotInterruptSC); }
 
 // @f4 0x142bcca40
 namespace ns_atexit_UserEvents_QDown_DownStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QDown::DownStr'
 
 extern char UserEvents_QDown_DownStr;
 void BSFixedString_dtor(void *object);
@@ -4441,7 +4021,7 @@ void atexit_LooksMenuUtils_FaceRegionPickMask()
 
 // @f4 0x142bccac0
 namespace ns_atexit_UserEvents_QKeyDown_KeyDownStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QKeyDown::KeyDownStr'
 
 extern char UserEvents_QKeyDown_KeyDownStr;
 void BSFixedString_dtor(void *object);
@@ -4451,7 +4031,7 @@ void atexit_UserEvents_QKeyDown_KeyDownStr() { BSFixedString_dtor(&UserEvents_QK
 
 // @f4 0x142bccad0
 namespace ns_atexit_UserEvents_QKeyLeft_KeyLeftStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QKeyLeft::KeyLeftStr'
 
 extern char UserEvents_QKeyLeft_KeyLeftStr;
 void BSFixedString_dtor(void *object);
@@ -4461,7 +4041,7 @@ void atexit_UserEvents_QKeyLeft_KeyLeftStr() { BSFixedString_dtor(&UserEvents_QK
 
 // @f4 0x142bccae0
 namespace ns_atexit_UserEvents_QKeyRight_KeyRightStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QKeyRight::KeyRightStr'
 
 extern char UserEvents_QKeyRight_KeyRightStr;
 void BSFixedString_dtor(void *object);
@@ -4471,7 +4051,7 @@ void atexit_UserEvents_QKeyRight_KeyRightStr() { BSFixedString_dtor(&UserEvents_
 
 // @f4 0x142bccaf0
 namespace ns_atexit_UserEvents_QKeyUp_KeyUpStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QKeyUp::KeyUpStr'
 
 extern char UserEvents_QKeyUp_KeyUpStr;
 void BSFixedString_dtor(void *object);
@@ -4481,7 +4061,7 @@ void atexit_UserEvents_QKeyUp_KeyUpStr() { BSFixedString_dtor(&UserEvents_QKeyUp
 
 // @f4 0x142bccb00
 namespace ns_atexit_UserEvents_QLeft_LeftStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QLeft::LeftStr'
 
 extern char UserEvents_QLeft_LeftStr;
 void BSFixedString_dtor(void *object);
@@ -4491,7 +4071,7 @@ void atexit_UserEvents_QLeft_LeftStr() { BSFixedString_dtor(&UserEvents_QLeft_Le
 
 // @f4 0x142bccb10
 namespace ns_atexit_UserEvents_QRight_RightStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QRight::RightStr'
 
 extern char UserEvents_QRight_RightStr;
 void BSFixedString_dtor(void *object);
@@ -4501,7 +4081,7 @@ void atexit_UserEvents_QRight_RightStr() { BSFixedString_dtor(&UserEvents_QRight
 
 // @f4 0x142bccb20
 namespace ns_atexit_UserEvents_QUp_UpStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QUp::UpStr'
 
 extern char UserEvents_QUp_UpStr;
 void BSFixedString_dtor(void *object);
@@ -4511,7 +4091,7 @@ void atexit_UserEvents_QUp_UpStr() { BSFixedString_dtor(&UserEvents_QUp_UpStr); 
 
 // @f4 0x142bccfb0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_LooksMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_LooksMenu;
 void BSFixedString_dtor(void *object);
@@ -4521,7 +4101,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_LooksMenu() { BSFixedString_dtor
 
 // @f4 0x142bccfc0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_LooksMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_LooksMenu;
 void BSFixedString_dtor(void *object);
@@ -4531,7 +4111,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_LooksMenu() { BSFixedString_dtor
 
 // @f4 0x142bcd050
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_LooksMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_LooksMenu;
 void BSFixedString_dtor(void *object);
@@ -4541,7 +4121,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_LooksMenu() { BSFixedString_dtor(&s
 
 // @f4 0x142bcd060
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_LooksMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_LooksMenu;
 void BSFixedString_dtor(void *object);
@@ -4550,7 +4130,7 @@ void atexit_BSScript_Constants_sStateVarNameC_LooksMenu() { BSFixedString_dtor(&
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_LooksMenu
 
 // @f4 0x142bcd070
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_LooksMenu;
 void BSFixedString_dtor(void *object);
@@ -4559,7 +4139,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu() { BSFixe
 
 // @f4 0x142bcd080
 namespace ns_atexit_strLookAtGainC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strLookAtGainC'
 
 extern char strLookAtGainC;
 void BSFixedString_dtor(void *object);

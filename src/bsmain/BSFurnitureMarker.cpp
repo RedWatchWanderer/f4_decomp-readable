@@ -1,4 +1,7 @@
 // Functions of bsmain/BSFurnitureMarker in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -14,6 +17,8 @@
 #include "types/NiStream.h"
 #include "enums/FurnitureAnimationFilterTypes.h"
 #include "BSFixedString.h"
+#include "shared/NiBinaryStream.h"
+#include "BSTArray.inl"
 
 // @f4 0x141cc6620  bsmain/BSFurnitureMarker.cpp:31
 namespace ns_BSFurnitureMarkerUtils_InitSDM {
@@ -146,22 +151,6 @@ struct BSFurnitureMarker {
     uint32_t AllowedAnimations;
 };
 
-struct NiBinaryStream {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void Seek() = 0;
-    virtual void GetPosition() = 0;
-    virtual void GetBufferInfo() = 0;
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream {
     uint8_t unk00[0x398];
     NiBinaryStream* m_pkIstr;
@@ -244,25 +233,6 @@ void BSFurnitureMarkerNode_RegisterStreamables(void)
 
 // @f4 0x141cc6b10  bsmain/BSFurnitureMarker.cpp:172
 namespace ns_BSFurnitureMarkerNode_SaveBinary {
-class NiBinaryStream {
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* buffer, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: RTTI
 class NiStream {
 public:
@@ -433,11 +403,6 @@ void AllocateSufficient_BSFurnitureMarker_BSTArrayHeapAllocator(Arr* arArray, ui
 
 // @f4 0x141cc6dc0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSFurnitureMarker {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 class BSFurnitureMarker {
 public:
     NiPoint3 position;
@@ -573,20 +538,11 @@ uint32_t BSFurnitureMarkerArray::Add(const BSFurnitureMarker& aValue)
 
 // @f4 0x141cc7160  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_AddUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_AddUninitialized();
+struct BSFurnitureMarker {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 32);
-}
 }   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_AddUninitialized::BSFurnitureMarker, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141cc71a0  bsmain/BSFurnitureMarker.h:143
 extern const NiRTTI BSFurnitureMarkerNode_ms_RTTI;
@@ -651,22 +607,11 @@ uint32_t BSFurnitureMarkerNode_QNumMarkers(const Object* object)
 
 // @f4 0x141cc71f0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct BSFurnitureMarker {
+    uint64_t f[4];   // size 0x20
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 32);
-}
 }   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetAllocSize::BSFurnitureMarker, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142af4a10  bsmain/BSFurnitureMarker.cpp:72
 class BSFixedString;
@@ -720,7 +665,7 @@ extern "C" void init_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames()
 
 // @f4 0x142bfe5d0
 namespace ns_atexit_BSFurnitureMarkerNode_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFurnitureMarkerNode::TagS'
 
 extern char BSFurnitureMarkerNode_TagS;
 void BSFixedString_dtor(void *object);

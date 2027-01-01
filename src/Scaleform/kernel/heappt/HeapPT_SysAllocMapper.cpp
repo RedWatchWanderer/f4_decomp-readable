@@ -960,6 +960,15 @@ void*SysAllocMapper::allocMem(void* size, void* alignment)
 }   // namespace ns_Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2
 
 // @f4 0x1422efb70  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:100
+namespace Scaleform
+{
+    struct SysAllocMapper
+    {
+        char pad0[0x338];
+        unsigned __int64 NumSegments; // +0x338
+    };
+}
+
 struct SearchTable
 {
     char unk00[0x38];
@@ -968,7 +977,7 @@ struct SearchTable
 
 int64_t Scaleform_SysAllocMapper_binarySearch(SearchTable* table, uint64_t key)
 {
-    int64_t count = *(int64_t*)((char*)table + 0x338);
+    int64_t count = ((Scaleform::SysAllocMapper*)table)->NumSegments;
     int64_t low = 0;
 
     while (count > 0)

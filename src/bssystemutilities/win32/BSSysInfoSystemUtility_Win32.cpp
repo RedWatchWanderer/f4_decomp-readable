@@ -27,7 +27,7 @@ void* BSSysInfoSystemUtility_QInstance()
 }   // namespace ns_BSSysInfoSystemUtility_QInstance
 
 // @f4 0x142c0bdc0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSSysInfoSystemUtility::QInstance::stsysInfoSystemUtility'
 
 extern char stsysInfoSystemUtility;
 void BSSysInfoSystemUtility_dtor(void *object);

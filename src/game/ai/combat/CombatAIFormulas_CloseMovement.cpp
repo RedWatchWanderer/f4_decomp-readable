@@ -42,6 +42,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/TESCombatStyle.h"
+#include "NiPointer.h"
 
 // @f4 0x14123bfe0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call {
@@ -253,7 +254,6 @@ public:
 
 // Member types inferred from the inventory and equipment constructors and their save routines.
 class CombatInventoryItem;
-template<class T> class NiPointer { T* m_pObject; };
 class CombatEquipment
 {
     BSTArray<NiPointer<CombatInventoryItem> > items; // name inferred
@@ -267,7 +267,7 @@ class CombatEquipment
 class CombatInventory
 {
 public:
-    CombatController* pCombatController; // name inferred
+    CombatController* pCombatController; // src: PDB 1.10.155 (name)
     BSTArray<NiPointer<CombatInventoryItem> > InventoryArray[7]; // constructor initializes seven arrays
     BSTArray<BGSObjectInstance> PrimaryItemArray; // meaning unknown
     BSTArray<TESForm*> SecondaryItemArray; // meaning unknown
@@ -534,7 +534,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatCircleChanceMin_uValue_str;
 extern float fCombatCircleChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatCircleChanceMin_uValue_str and fCombatCircleChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcCircleChance(Actor* object)
 {
@@ -543,7 +543,7 @@ float CombatAIFormulas::CalcCircleChance(Actor* object)
 
 
 // @f4 0x14123c400  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:177
-// Same code as 0x14007b910 (matched). Original name unknown.
+// Same code as 0x14007b910 (matched). Original: CombatAIFormulas::CalcBackoffChance
 
 extern float fCombatBackoffChance_uValue_str;
 
@@ -560,7 +560,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatCircleDistantChanceMin_uValue_str;
 extern float fCombatCircleDistantChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatCircleDistantChanceMin_uValue_str and fCombatCircleDistantChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcCircleDistantChance(Actor* object)
 {
@@ -659,14 +659,14 @@ struct Scaler {
 
 float Actor_GetDamagePerSecond(Scaler* self, Target* target);
 Context* BSTSingletonImplicit_ActorValue_QInstance();
-float MapRangeClamped(float value, float a, float b, float c, float d);
+float CombatAIFormulas_Interpolate(float value, float a, float b, float c, float d);
 
 float Scaler::CombatAIFormulas_CalcDistractChance(Target* target)
 {
     float fdps = Actor_GetDamagePerSecond(this, target);
     Context* ctx = BSTSingletonImplicit_ActorValue_QInstance();
     float value = target->source.GetValue(ctx->pHEALTH);
-    return MapRangeClamped(value / fdps, fCombatFlankingDistractTargetLifeTimeMin_uValue_str, fCombatFlankingDistractTargetLifeTimeMax_uValue_str, fCombatFlankingDistractChanceMin_uValue_str, fCombatFlankingDistractChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(value / fdps, fCombatFlankingDistractTargetLifeTimeMin_uValue_str, fCombatFlankingDistractTargetLifeTimeMax_uValue_str, fCombatFlankingDistractChanceMin_uValue_str, fCombatFlankingDistractChanceMax_uValue_str);
 }
 
 // @f4 0x14123c540  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:225
@@ -706,7 +706,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatFlankingStalkTimeMin_uValue_str;
 extern float fCombatFlankingStalkTimeMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0x88 of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0x88 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatFlankingStalkTimeMin_uValue_str and fCombatFlankingStalkTimeMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcStalkTime(Actor* object)
 {
@@ -1100,7 +1100,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bee020
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_CloseMovement {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_CloseMovement()
 {
@@ -1109,7 +1109,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFor
 
 // @f4 0x142bee030
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_CloseMovement {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_CloseMovement()
 {
@@ -1117,7 +1117,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIForm
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_CloseMovement
 
 // @f4 0x142bee040
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_CloseMovement()
 {

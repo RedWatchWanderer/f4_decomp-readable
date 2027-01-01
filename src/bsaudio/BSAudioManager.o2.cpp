@@ -1,4 +1,5 @@
 // Functions of bsaudio/BSAudioManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -40,6 +41,8 @@
 #include "layout/BSTBTreePolicy_BSGameSound.h"
 #include "layout/BSTList_BSGameSound.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 class BSMultisound;
 class BSSoundInfo;
@@ -682,6 +685,7 @@ void QueuedResourceTask::GenerateKey() {
 }
 
 // @f4 0x141ae3320  bscore/BSTArray.inl:481
+// src: PDB 1.10.155 name BSTArray::GetAt.
 // name: inline/heap storage flag 0x80000000
 
 struct BSSimpleArray {
@@ -690,8 +694,8 @@ struct BSSimpleArray {
     void* data;
 };
 
-// src: reasoned name (returns a pointer to element `index`, inline or heap storage)
-void* SmallArray_GetElementPtr(BSSimpleArray* array, uint32_t index)
+// description (ours): (returns a pointer to element `index`, inline or heap storage)
+void* BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_GetAt(BSSimpleArray* array, uint32_t index)
 {
     char* base;
     if (array->flags & 0x80000000) {
@@ -2582,7 +2586,7 @@ struct BSGameSound {
     void* GetSize() const;
 };
 
-// src: reasoned; slot 1 of the voice when it has one of the 0x3000000 flags, else null. Name unknown.
+// src: reasoned; slot 1 of the voice when it has one of the 0x3000000 flags, else null.
 void* BSGameSound::GetSize() const
 {
     BSAudioDataSrcBase* voice = this->spSource;
@@ -2620,7 +2624,7 @@ struct BSGameSound {
     unsigned long long GetSoundHash() const;
 };
 
-// src: reasoned; the 64-bit id (high half at +0x50, low half at +0x48). Name unknown.
+// src: reasoned; the 64-bit id (high half at +0x50, low half at +0x48).
 unsigned long long BSGameSound::GetSoundHash() const
 {
     return ((unsigned long long)File_uiDir << 32) | File_uiFile;
@@ -2641,7 +2645,7 @@ int BSGameSound::GetSoundType() { return uiSoundTypeFlags; }
 // @f4 0x141ae4b70  bsaudio/BSGameSound.h:277
 namespace ns_BSGameSound_GetStaticAttenuation {
 // BSGameSound_GetStaticAttenuation: returns the 16-bit value at +0xB4.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSGameSound {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -2744,8 +2748,8 @@ bool BSISoundOutputModel_GetUseSoSDelay(__int64 self)
 }
 
 // @f4 0x141ae4bc0  bsaudio/BSSoundMessage.h:73
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword0To0And4To4And8To8(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name BSSoundMessage::GetVector3; description (ours): copies the observed fields in order.
+uint32_t* BSSoundMessage_GetVector3(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[0];
     dest[1] = src[1];
     dest[2] = src[2];
@@ -2776,7 +2780,7 @@ float BSSoundInfo_GetVolume(FloatAt14* self)
 
 // @f4 0x141ae4c00  bsaudio/BSGameSound.h:153
 namespace ns_BSGameSound_HasBeenOpened {
-// An object with packed flags at +0x98.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -2793,7 +2797,7 @@ uint32_t BSGameSound::BSGameSound_HasBeenOpened() const
 
 // @f4 0x141ae4c10  bsaudio/BSGameSound.h:209
 namespace ns_BSGameSound_HasPlayed {
-// An object with packed flags at +0x98.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -2954,25 +2958,8 @@ bool ReserveInlineArrayFor8ByteEntries(uint8_t* fields, uint32_t aiReserveSize) 
 }   // namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_InitialReserve
 
 // @f4 0x141ae5180  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BSGameSound_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSGameSound_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_InitialReserve
+class BSGameSound;
+template bool BSTArray<BSGameSound*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141ae51c0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_InitialReserve {
@@ -2995,33 +2982,7 @@ void Array::BSTArray_PendingAudioIO_BSTArrayHeapAllocator_InitialReserve(uint32_
 }   // namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_InitialReserve
 
 // @f4 0x141ae5400  bscore/BSTArray.inl:763
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Insert_BSAudioManager {
-
-// BSTArrayBase with the insert entry point (not in the shared header yet).
-struct BSTArrayBaseInsert : BSTArrayBase {
-    // Opens a gap of one item at index, growing the block through the functor when needed.  src: modding community
-    bool BSTArrayBase_InsertUninitialized(const IAllocatorFunctor& allocator, void* items, uint32_t capacity, uint32_t index, uint32_t itemSize);
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBaseInsert {
-public:
-    bool Insert(uint32_t aiIndex, T&& amValue);
-};
-
-// Inserts amValue at aiIndex.  src: PC_PDB_2019 0x141ae5400
-template <class T, class Allocator>
-bool BSTArray<T, Allocator>::Insert(uint32_t aiIndex, T&& amValue)
-{
-    BSTArrayAllocatorFunctor<Allocator> functor(this);
-    bool bres = this->BSTArrayBase_InsertUninitialized(functor, this->data, this->capacity, aiIndex, sizeof(T));
-    if (bres)
-        new (static_cast<T*>(this->data) + aiIndex) T(static_cast<T&&>(amValue));
-    return bres;
-}
-
-template bool BSTArray<uint32_t, BSScrapArrayAllocator>::Insert(uint32_t aiIndex, uint32_t&& amValue);
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Insert_BSAudioManager
+template bool BSTArray<unsigned int, BSScrapArrayAllocator>::Insert(unsigned int, unsigned int&&);
 
 // @f4 0x141ae5480  bsaudio/BSSoundMessageContainers.h:55
 namespace ns_SoundMessageList_IsEmpty {
@@ -3033,7 +2994,7 @@ struct SoundMessageList {
     bool IsEmpty() const;
 };
 
-// src: reasoned; true when both pointers are null. Name unknown.
+// src: reasoned; true when both pointers are null.
 bool SoundMessageList::IsEmpty() const
 {
     return pHead == 0 && pTail == 0;
@@ -3087,15 +3048,15 @@ unsigned BSGameSound::IsInaudible() { return (uiStateFlags >> 13) & 1; }
 }   // namespace ns_BSGameSound_IsInaudible
 
 // @f4 0x141ae54f0  bsaudio/BSAudioManager.h:375
-// src: reasoned - checks whether the unsigned value is one or two.
-bool IsOneOrTwo(const void*, unsigned int aMsg)
+// src: PDB 1.10.155 name BSAudioManager::IsInitializationMessage; description (ours): checks whether the unsigned value is one or two.
+bool BSAudioManager_IsInitializationMessage(const void*, unsigned int aMsg)
 {
     return aMsg - 1u <= 1u;
 }
 
 // @f4 0x141ae5500  bsaudio/BSGameSound.h:234
 namespace ns_BSGameSound_IsOneShot {
-// An object with packed flags at +0x94.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x94];
     uint32_t uiSoundTypeFlags;
@@ -3111,14 +3072,14 @@ uint32_t BSGameSound::BSGameSound_IsOneShot() const
 }   // namespace ns_BSGameSound_IsOneShot
 
 // @f4 0x141ae5510  bsaudio/BSGameSound.h:156
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt98By1(const uint32_t* fields) {
+// src: PDB 1.10.155 name BSGameSound::IsOpening; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BSGameSound_IsOpening(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[38]) & 0x1;
 }
 
 // @f4 0x141ae5520  bsaudio/BSGameSound.h:186
 namespace ns_BSGameSound_IsPaused {
-// An object with packed flags at +0x98.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3153,7 +3114,7 @@ unsigned int BSSoundInfo::IsPaused() {
 
 // @f4 0x141ae5540  bsaudio/BSGameSound.h:164
 namespace ns_BSGameSound_IsPlayable {
-// An object with packed flags at +0x98.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3170,7 +3131,7 @@ uint32_t BSGameSound::BSGameSound_IsPlayable() const
 
 // @f4 0x141ae5550  bsaudio/BSGameSound.h:172
 namespace ns_BSGameSound_IsPlaying {
-// An object with packed flags at +0x98.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3240,7 +3201,7 @@ unsigned int BSAudioManagerThread::IsSuspended() {
 
 // @f4 0x141ae5590  bsaudio/BSGameSound.h:168
 namespace ns_BSGameSound_IsValid {
-// An object with packed flags at +0x98.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3257,7 +3218,7 @@ uint32_t BSGameSound::BSGameSound_IsValid() const
 
 // @f4 0x141ae55a0  bsaudio/BSGameSound.h:309
 namespace ns_BSGameSound_IsValidBeam {
-// An object with packed flags at +0x98.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3320,36 +3281,12 @@ void SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_MoveItems(ui
 }
 
 // @f4 0x141ae5620  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSAudioUtil {
-struct BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent;  // BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>
-
-// BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSAudioUtil_MasterVolumeChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSAudioUtil_MasterVolumeChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSAudioUtil
+namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
+template void BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141ae5650  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_MoveItems {
-struct BSTSmallArrayUint2;  // BSTSmallArray<uint,2>
-
-// BSTArray<BSTSmallArray<uint,2>*, BSTArrayHeapAllocator>
-struct BSTSmallArrayUint2PtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTSmallArrayUint2PtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTSmallArrayUint2*));
-}
-}   // namespace ns_BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_MoveItems
+template<class T0, int T1> class BSTSmallArray;
+template void BSTArray<BSTSmallArray<unsigned int,2>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141ae5680  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_MoveItems {
@@ -3746,74 +3683,8 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 }   // namespace ns_BSTSingletonImplicit_QInstance_BSAudio
 
 // @f4 0x141ae65b0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_RegisterSink(BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	lists->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_RegisterSink
+namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
+template void BSTEventSource<BSAudioUtil::MasterVolumeChangedEvent>::RegisterSink(BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*);
 
 // @f4 0x141ae6760  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSGameSound {
@@ -5966,36 +5837,12 @@ void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_RemoveFast(BSTSmallArray
 }
 
 // @f4 0x141ae8450  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSAudioUtil {
-void BSTArray_RemoveFast_BSAudioUtil(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSAudioUtil
+namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
+template void BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141ae84b0  bscore/BSTArray.inl:1146
-void BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template<class T0, int T1> class BSTSmallArray;
+template void BSTArray<BSTSmallArray<unsigned int,2>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141ae8510  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
@@ -6045,7 +5892,7 @@ void BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQ
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -6275,7 +6122,7 @@ struct BSAudioManagerThread {
     void Resume() const;
 };
 
-// src: Windows import (ReleaseSemaphore); releases the semaphore once when the flag is set. Name unknown.
+// src: Windows import (ReleaseSemaphore); releases the semaphore once when the flag is set.
 void BSAudioManagerThread::Resume() const
 {
     if (bSuspended) {
@@ -7655,7 +7502,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_6e {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 uint64_t NiObjectGarbage_Add(uint64_t);
 class DispatchInterface_44 {
@@ -7698,7 +7545,7 @@ uint64_t BSSoundMessage_SetSPData(BSSoundMessage* self, layout::NiPointer_NiAVOb
                 return reinterpret_cast<uint64_t>(value751);
             } else {
                 const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value711);
-                const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->Invoke();
+                const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->DeleteThis();
                 return callResult1101;
             }
         }
@@ -8035,7 +7882,7 @@ struct BSAudioManagerThread {
     void Suspend();
 };
 
-// src: Windows import (ReleaseSemaphore, WaitForSingleObject); wakes the worker and waits until it signals done. Name unknown.
+// src: Windows import (ReleaseSemaphore, WaitForSingleObject); wakes the worker and waits until it signals done.
 void BSAudioManagerThread::Suspend()
 {
     bSuspended = true;
@@ -8045,82 +7892,12 @@ void BSAudioManagerThread::Suspend()
 }
 
 // @f4 0x141aeb410  bscore/bstevent.h:166
-namespace ns_BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_UnregisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pPendingRegistersA;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSTArray_RemoveFast_BSAudioUtil(SinkArray* list, uint32_t index, uint32_t count);
-
-// Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_UnregisterSink(BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pPendingUnregistersA;
-        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(pSink);
-        if (found != 0xFFFFFFFF)
-            BSTArray_RemoveFast_BSAudioUtil(list, found, 1);
-    }
-    uint32_t index = source->pPendingRegistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingRegistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_UnregisterSink
+namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
+template void BSTEventSource<BSAudioUtil::MasterVolumeChangedEvent>::UnregisterSink(BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*);
 
 // @f4 0x141aeb6f0  bscore/BSTObjectArena.h:555
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -8148,7 +7925,7 @@ uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* resu
 // @f4 0x141aeb760  bscore/BSTObjectArena.h:555
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -8164,13 +7941,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 
@@ -8393,7 +8170,7 @@ void init_VolumeFadeMap()
 
 // @f4 0x142bfcb50
 namespace ns_atexit_CallBackMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CallBackMap'
 
 extern char CallBackMap_at_8;
 void BSTScatterTableBase_dtor_SndCallbackEntry(void *object);
@@ -8431,7 +8208,7 @@ void atexit_CategoryFadeMap()
 
 // @f4 0x142bfcbc0
 namespace ns_atexit_DeferredMessages {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DeferredMessages'
 
 extern char DeferredMessages;
 void SoundMessageList_dtor(void *object);
@@ -8441,7 +8218,7 @@ void atexit_DeferredMessages() { SoundMessageList_dtor(&DeferredMessages); }
 
 // @f4 0x142bfcbd0
 namespace ns_atexit_MasterVolumeChangedEventSource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MasterVolumeChangedEventSource'
 
 extern char MasterVolumeChangedEventSource;
 void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_dtor(void *object);
@@ -8451,7 +8228,7 @@ void atexit_MasterVolumeChangedEventSource() { BSTEventSource_BSAudioUtil_Master
 
 // @f4 0x142bfcbe0
 namespace ns_atexit_NullAudioPlatform {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::NullAudioPlatform'
 
 extern char NullAudioPlatform;
 void BSAudio_dtor(void *object);
@@ -8461,7 +8238,7 @@ void atexit_NullAudioPlatform() { BSAudio_dtor(&NullAudioPlatform); }
 
 // @f4 0x142bfcc80
 namespace ns_atexit_PendingIOA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PendingIOA'
 
 extern char PendingIOA;
 void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_dtor(void *object);
@@ -8499,7 +8276,7 @@ void atexit_VolumeFadeMap()
 
 // @f4 0x142bfccf0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSAudio {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<BSAudio>,4,BSTSingletonImplicit> >::QInstance::instance'
 
 extern char instance_at_8_BSAudioManager;
 void BSTScatterTableBase_dtor_BSAudio(void *object);

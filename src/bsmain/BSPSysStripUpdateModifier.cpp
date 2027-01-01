@@ -17,6 +17,7 @@
 #include "shared/NiBinaryStream.h"
 
 // @f4 0x141cfd590  bsmain/BSPSysStripUpdateModifier.cpp:94
+// src: PDB 1.10.155 name BSPSysStripUpdateModifier::CreateClone.
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -44,7 +45,7 @@ struct Obj {
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
-void* CreateGuardedProperty(void* self, void* arg) {
+void* BSPSysStripUpdateModifier_CreateClone(void* self, void* arg) {
     Tls guard(0x3b);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -270,7 +271,7 @@ CombatInventoryItem* CombatInventoryItem::BSPSysStripUpdateModifier_ctor()
 }   // namespace ns_BSPSysStripUpdateModifier_ctor
 
 // @f4 0x141cfd9a0  bsmain/BSPSysStripUpdateModifier.cpp:104
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysStripUpdateModifier::Create
 void BSPSysStripUpdateModifier_CreateObject();
 
 void CreateNS_BSPSysStripUpdateModifier_Create(void)

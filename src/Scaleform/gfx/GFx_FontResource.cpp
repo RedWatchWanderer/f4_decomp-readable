@@ -6886,7 +6886,7 @@ struct Allocator_Vtbl {
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(Allocator* self, void* memory);
+    void (*Free)(Allocator* self, void* memory);
 };
 
 struct Allocator {
@@ -6904,7 +6904,7 @@ GFxSystemFontResourceKey* Scaleform_GFx_GFxSystemFontResourceKey_scalar_deleting
         (RefCountedBlock*)(holder->FontName & 0xfffffffffffffffcULL);
 
     if (_InterlockedDecrement(&block->refCount) == 0)
-        Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, block);
+        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, block);
 
     if (holder->pFontProvider != 0)
         Scaleform_RefCountImpl_Release(holder->pFontProvider);
@@ -6912,7 +6912,7 @@ GFxSystemFontResourceKey* Scaleform_GFx_GFxSystemFontResourceKey_scalar_deleting
     Scaleform_RefCountImplCore_dtor(holder);
 
     if (freeSelf & 1)
-        Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, holder);
+        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, holder);
 
     return holder;
 }
@@ -8240,14 +8240,14 @@ float FontData::GetAdvance(unsigned glyphIndex) const
 
 // @f4 0x14230a220  Scaleform/gfx/GFx_FontResource.h:469
 namespace ns_Scaleform_GFx_FontDataBound_GetAdvance {
-// Scaleform_GFx_FontDataBound_GetAdvance: calls virtual function 3 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetAdvance: calls GetAdvance of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Unk03();  // 18
+    virtual void GetAdvance();  // 18
 };
 
 struct FontDataBound {
@@ -8265,7 +8265,7 @@ struct FontDataBound {
 
 void FontDataBound::Scaleform_GFx_FontDataBound_GetAdvance()
 {
-    inner->Unk03();
+    inner->GetAdvance();
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetAdvance
 
@@ -8723,12 +8723,12 @@ public:
 	virtual void V17();
 	virtual void V18();
 	virtual void V19();
-	virtual void V20();
+	virtual void GetCharRanges();
 };
 
 unsigned __int64 Scaleform_GFx_FontDataBound_GetCharRanges(Scaleform_GFx_FontDataBound* apThis, unsigned __int64 auiArg1)
 {
-	apThis->pFont->V20();
+	apThis->pFont->GetCharRanges();
 	return auiArg1;
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetCharRanges
@@ -9134,7 +9134,7 @@ int Scaleform_GFx_CompactedFont_GetFontFlags(const Scaleform_GFx_CompactedFont* 
 
 // @f4 0x14230ad60  Scaleform/gfx/GFx_FontResource.h:477
 namespace ns_Scaleform_GFx_FontDataBound_GetGlyphBounds {
-// Scaleform_GFx_FontDataBound_GetGlyphBounds: calls virtual function 7 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetGlyphBounds: calls GetGlyphBounds of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -9145,7 +9145,7 @@ public:
     virtual void GetKerningAdjustment();
     virtual void GetGlyphWidth();
     virtual void GetGlyphHeight();
-    virtual void Unk07();  // 38
+    virtual void GetGlyphBounds();  // 38
 };
 
 struct FontDataBound {
@@ -9163,7 +9163,7 @@ struct FontDataBound {
 
 void FontDataBound::Scaleform_GFx_FontDataBound_GetGlyphBounds()
 {
-    inner->Unk07();
+    inner->GetGlyphBounds();
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetGlyphBounds
 
@@ -9278,7 +9278,7 @@ float FontData::GetGlyphHeight(unsigned int glyphIndex) const
 
 // @f4 0x14230afc0  Scaleform/gfx/GFx_FontResource.h:475
 namespace ns_Scaleform_GFx_FontDataBound_GetGlyphHeight {
-// Scaleform_GFx_FontDataBound_GetGlyphHeight: calls virtual function 6 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetGlyphHeight: calls GetGlyphHeight of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -9288,7 +9288,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void Unk05();
-    virtual void Unk06();  // 30
+    virtual void GetGlyphHeight();  // 30
 };
 
 struct FontDataBound {
@@ -9306,7 +9306,7 @@ struct FontDataBound {
 
 void FontDataBound::Scaleform_GFx_FontDataBound_GetGlyphHeight()
 {
-    inner->Unk06();
+    inner->GetGlyphHeight();
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetGlyphHeight
 
@@ -9627,13 +9627,13 @@ int FontData::GetGlyphIndex(unsigned short code)
 
 // @f4 0x14230b240  Scaleform/gfx/GFx_FontResource.h:467
 namespace ns_Scaleform_GFx_FontDataBound_GetGlyphIndex {
-// Scaleform_GFx_FontDataBound_GetGlyphIndex: calls virtual function 2 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetGlyphIndex: calls GetGlyphIndex of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();  // 10
+    virtual void GetGlyphIndex();  // 10
 };
 
 struct FontDataBound {
@@ -9651,7 +9651,7 @@ struct FontDataBound {
 
 void FontDataBound::Scaleform_GFx_FontDataBound_GetGlyphIndex()
 {
-    inner->Unk02();
+    inner->GetGlyphIndex();
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetGlyphIndex
 
@@ -9847,9 +9847,9 @@ struct FontData;
 struct ValueVtable
 {
     char pad0[0x18];
-    float (*m_pGetDefault)(FontData* aSelf);  // +0x18
+    float (*GetAdvance)(FontData* aSelf);  // +0x18
     char pad20[0xa8 - 0x20];
-    float (*m_pGetSpecial)(FontData* aSelf);  // +0xA8
+    float (*GetNominalGlyphWidth)(FontData* aSelf);  // +0xA8
 };
 
 // The object the value is read from.
@@ -9870,7 +9870,7 @@ struct FontData
 float Scaleform_GFx_FontData_GetGlyphWidth(FontData* self, unsigned int glyphIndex)
 {
     if ((glyphIndex & 0xFFFF) == 0xFFFF)
-        return self->m_pVtable->m_pGetSpecial(self);
+        return self->m_pVtable->GetNominalGlyphWidth(self);
 
     if ((unsigned long long)glyphIndex < self->AdvanceTable_Data_Size)
     {
@@ -9879,13 +9879,13 @@ float Scaleform_GFx_FontData_GetGlyphWidth(FontData* self, unsigned int glyphInd
             return value;
     }
 
-    return self->m_pVtable->m_pGetDefault(self);
+    return self->m_pVtable->GetAdvance(self);
 }
 }   // namespace ns_Scaleform_GFx_FontData_GetGlyphWidth
 
 // @f4 0x14230b660  Scaleform/gfx/GFx_FontResource.h:474
 namespace ns_Scaleform_GFx_FontDataBound_GetGlyphWidth {
-// Scaleform_GFx_FontDataBound_GetGlyphWidth: calls virtual function 5 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetGlyphWidth: calls GetGlyphWidth of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -9894,7 +9894,7 @@ public:
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();  // 28
+    virtual void GetGlyphWidth();  // 28
 };
 
 struct FontDataBound {
@@ -9912,7 +9912,7 @@ struct FontDataBound {
 
 void FontDataBound::Scaleform_GFx_FontDataBound_GetGlyphWidth()
 {
-    inner->Unk05();
+    inner->GetGlyphWidth();
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetGlyphWidth
 
@@ -10199,7 +10199,7 @@ namespace Scaleform
 
 // @f4 0x14230bbc0  Scaleform/gfx/GFx_FontResource.h:471
 namespace ns_Scaleform_GFx_FontDataBound_GetKerningAdjustment {
-// Scaleform_GFx_FontDataBound_GetKerningAdjustment: calls virtual function 4 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetKerningAdjustment: calls GetKerningAdjustment of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -10207,7 +10207,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void Unk04();  // 20
+    virtual void GetKerningAdjustment();  // 20
 };
 
 struct FontDataBound {
@@ -10225,7 +10225,7 @@ struct FontDataBound {
 
 void FontDataBound::Scaleform_GFx_FontDataBound_GetKerningAdjustment()
 {
-    inner->Unk04();
+    inner->GetKerningAdjustment();
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetKerningAdjustment
 
@@ -10415,7 +10415,7 @@ void* Scaleform_GFx_FontData_GetName(FontData* self)
 
 // @f4 0x14230bd00  Scaleform/gfx/GFx_FontResource.h:461
 namespace ns_Scaleform_GFx_FontDataBound_GetName {
-// Scaleform_GFx_FontDataBound_GetName: calls virtual function 1 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetName: calls GetName of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -10709,7 +10709,7 @@ void* IndexedEntries::Scaleform_GFx_FontData_GetPermanentGlyphShape(unsigned int
 
 // @f4 0x14230bdf0  Scaleform/gfx/GFx_FontResource.h:507
 namespace ns_Scaleform_GFx_FontDataBound_GetPermanentGlyphShape {
-// Scaleform_GFx_FontDataBound_GetPermanentGlyphShape: calls virtual function 14 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetPermanentGlyphShape: calls GetPermanentGlyphShape of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -10727,7 +10727,7 @@ public:
     virtual void GetTextureGlyphData();
     virtual void SetTextureGlyphData();
     virtual void GetTextureGlyphHeight();
-    virtual void Unk0E();  // 70
+    virtual void GetPermanentGlyphShape();  // 70
 };
 
 struct FontDataBound {
@@ -10745,7 +10745,7 @@ struct FontDataBound {
 
 void FontDataBound::Scaleform_GFx_FontDataBound_GetPermanentGlyphShape()
 {
-    inner->Unk0E();
+    inner->GetPermanentGlyphShape();
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetPermanentGlyphShape
 
@@ -10953,7 +10953,7 @@ bool Scaleform_Render_Font_GetTemporaryGlyphShape()
 
 // @f4 0x14230bf20  Scaleform/gfx/GFx_FontResource.h:516
 namespace ns_Scaleform_GFx_FontDataBound_GetTemporaryGlyphShape {
-// Scaleform_GFx_FontDataBound_GetTemporaryGlyphShape: calls virtual function 15 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetTemporaryGlyphShape: calls GetTemporaryGlyphShape of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -10972,7 +10972,7 @@ public:
     virtual void Unk0C();
     virtual void Unk0D();
     virtual void Unk0E();
-    virtual void Unk0F();  // 78
+    virtual void GetTemporaryGlyphShape();  // 78
 };
 
 struct FontDataBound {
@@ -10990,7 +10990,7 @@ struct FontDataBound {
 
 void FontDataBound::Scaleform_GFx_FontDataBound_GetTemporaryGlyphShape()
 {
-    inner->Unk0F();
+    inner->GetTemporaryGlyphShape();
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetTemporaryGlyphShape
 
@@ -11307,7 +11307,7 @@ float Scaleform_GFx_FontData_GetTextureGlyphHeight(FontData* object)
 
 // @f4 0x14230c0b0  Scaleform/gfx/GFx_FontResource.h:501
 namespace ns_Scaleform_GFx_FontDataBound_GetTextureGlyphHeight {
-// Scaleform_GFx_FontDataBound_GetTextureGlyphHeight: calls virtual function 13 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_GetTextureGlyphHeight: calls GetTextureGlyphHeight of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -11703,7 +11703,7 @@ bool Scaleform_Render_Font_IsHintedRasterGlyph()
 
 // @f4 0x14230c210  Scaleform/gfx/GFx_FontResource.h:489
 namespace ns_Scaleform_GFx_FontDataBound_IsHintedRasterGlyph {
-// Scaleform_GFx_FontDataBound_IsHintedRasterGlyph: calls virtual function 9 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_IsHintedRasterGlyph: calls IsHintedRasterGlyph of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -11716,7 +11716,7 @@ public:
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
-    virtual void Unk09();  // 48
+    virtual void IsHintedRasterGlyph();  // 48
 };
 
 struct FontDataBound {
@@ -11734,7 +11734,7 @@ struct FontDataBound {
 
 void FontDataBound::Scaleform_GFx_FontDataBound_IsHintedRasterGlyph()
 {
-    inner->Unk09();
+    inner->IsHintedRasterGlyph();
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_IsHintedRasterGlyph
 
@@ -11747,7 +11747,7 @@ bool Scaleform_Render_Font_IsHintedVectorGlyph()
 
 // @f4 0x14230c230  Scaleform/gfx/GFx_FontResource.h:483
 namespace ns_Scaleform_GFx_FontDataBound_IsHintedVectorGlyph {
-// Scaleform_GFx_FontDataBound_IsHintedVectorGlyph: calls virtual function 8 of the object held at +0x38.
+// Scaleform_GFx_FontDataBound_IsHintedVectorGlyph: calls IsHintedVectorGlyph of the object held at +0x38.
 // src: reasoned (name unknown)
 class Font {
 public:
@@ -11759,7 +11759,7 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual void Unk08();  // 40
+    virtual void IsHintedVectorGlyph();  // 40
 };
 
 struct FontDataBound {
@@ -11777,7 +11777,7 @@ struct FontDataBound {
 
 void FontDataBound::Scaleform_GFx_FontDataBound_IsHintedVectorGlyph()
 {
-    inner->Unk08();
+    inner->IsHintedVectorGlyph();
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_IsHintedVectorGlyph
 
@@ -12240,8 +12240,8 @@ uint8_t Scaleform_GFx_PathDataDecoder_ReadChar(Scaleform_GFx_PathDataDecoder* ob
 }   // namespace ns_Scaleform_GFx_PathDataDecoder_ReadChar_ArrayPagedLH_POD
 
 // @f4 0x14230ec90  Scaleform/gfx/gfx_pathdatastorage.h:217
-// src: reasoned - reads a byte from a doubly indirect array using an unsigned index.
-unsigned char GetIndirectArrayByte(const unsigned char* const* const* values, unsigned int index)
+// src: PDB 1.10.155 name Scaleform::GFx::PathDataDecoder::ReadChar; description (ours): reads a byte from a doubly indirect array using an unsigned index.
+unsigned char Scaleform_GFx_PathDataDecoder_ArrayUnsafeLH_POD_unsigned_char_ReadChar(const unsigned char* const* const* values, unsigned int index)
 {
     return (**values)[index];
 }
@@ -13850,7 +13850,7 @@ public:
 	virtual void V11();
 	virtual void V12();
 	virtual void V13();
-	virtual unsigned __int64 V14(FontResource*, unsigned int, void*);
+	virtual unsigned __int64 AllocAutoHeap(FontResource*, unsigned int, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13865,7 +13865,7 @@ void FontResource::ResolveTextureGlyphs()
 	{
 	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x4b;
-	unsigned __int64 r1 = v0->V14(this, 0x48, &kLocal8);
+	unsigned __int64 r1 = v0->AllocAutoHeap(this, 0x48, &kLocal8);
 	unsigned __int64 v1;
 	if (r1)
 	{
@@ -14069,6 +14069,17 @@ void Scaleform_Render_ShapeDataPackedEncoder::Scaleform_Render_ShapeDataPackedEn
 // @f4 0x1423112c0  Scaleform/gfx/GFx_FontResource.cpp:95
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
+namespace Scaleform {
+namespace GFx {
+namespace TextureGlyphData {
+struct TextureGlyphVisitor {
+    virtual void Unk00();
+    virtual void Visit(uint64_t, uint64_t);
+};
+}
+}
+}
+
 void Scaleform_GFx_TextureGlyphData_VisitTextureGlyphs(int64_t self,int64_t *pvisitor)
 {
   uint64_t value1;
@@ -14080,7 +14091,7 @@ void Scaleform_GFx_TextureGlyphData_VisitTextureGlyphs(int64_t self,int64_t *pvi
   if (value1 != 0) {
     index2 = 0;
     do {
-      ((Callback3V)(*(uint64_t *)(*pvisitor + 8)))((uint64_t)(pvisitor), (uint64_t)(index & 0xffffffff), (uint64_t)(*(int64_t *)(self + 0x20) + index2));
+      reinterpret_cast<Scaleform::GFx::TextureGlyphData::TextureGlyphVisitor*>(pvisitor)->Visit((uint64_t)(index & 0xffffffff), (uint64_t)(*(int64_t *)(self + 0x20) + index2));
       index = index + 1;
       index2 = index2 + 0x40;
     } while (index < value1);
@@ -15844,7 +15855,7 @@ void init_Scaleform_GFx_GFxSystemFontResourceKeyInterface_Instance()
 }
 
 // @f4 0x142c01810
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::GFx::GFxSystemFontResourceKeyInterface_Instance'
 
 extern char Scaleform_GFx_ResourceKey_KeyInterface_vftable;
 extern void* GFxSystemFontResourceKeyInterface_Instance;

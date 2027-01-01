@@ -81,7 +81,7 @@ extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* jobQueue,
 }   // namespace ns_hkbCpuBehaviorJob_processGenerateBehaviorGraphJob
 
 // @f4 0x141fae520  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:367
-// Same code as 0x142302720 (matched). Original name unknown.
+// Same code as 0x142302720 (matched). Original: hkbCpuBehaviorJob::processGenerateNodesJob
 int hkbCpuBehaviorJob_processGenerateNodesJob(void* self) { return hkJobQueue_JobStatus::NO_JOBS_AVAILABLE; }
 
 // @f4 0x141fae530  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:1082
@@ -503,24 +503,8 @@ hkLocalArray<hkbModifier*>::hkLocalArray(int capacity)
 }   // namespace ns_hkLocalArray_hkbModifier_ctor
 
 // @f4 0x141fb0230  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hkbGenerateNodesJob_pushBack {
-// src: New Vegas reference; FO4 target uses its address-specific name.
-typedef void* Element;
-template<class T> inline void ConstructWithCopy(T* destination, int count, const T& value) {
- for(int i=0; i<count; ++i) destination[i]=value;
-}
-struct Allocator;
-extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct hkArrayBase_hkbGenerateNodesJob_ptr {
- Element* m_data; int m_size; int m_capacityAndFlags;
- void hkArrayBase_hkbGenerateNodesJob_pushBack(Allocator& allocator, const Element& value);
-};
-void hkArrayBase_hkbGenerateNodesJob_ptr::hkArrayBase_hkbGenerateNodesJob_pushBack(Allocator& alloc, const Element& t) {
- if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(m_data+m_size,1,t);
- ++m_size;
-}
-}   // namespace ns_hkArrayBase_hkbGenerateNodesJob_pushBack
+class hkbGenerateNodesJob;
+template void hkArrayBase<hkbGenerateNodesJob*>::_pushBack(hkMemoryAllocator&, hkbGenerateNodesJob* const&);
 
 // @f4 0x141fb0280  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:354
 namespace ns_addAttributesToJob {
@@ -599,65 +583,5 @@ void addAttributesToJob(hkbGenerateNodesJob& job, hkbBehaviorGraph* behavior)
 }   // namespace ns_addAttributesToJob
 
 // @f4 0x141fb02e0  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkbGenerateNodesJob_hkContainerHeapAllocator_pushBack {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_hkbGenerateNodesJob_hkContainerHeapAllocator_pushBack
+class hkbGenerateNodesJob;
+template void hkArray<hkbGenerateNodesJob*, hkContainerHeapAllocator>::pushBack(hkbGenerateNodesJob* const&);

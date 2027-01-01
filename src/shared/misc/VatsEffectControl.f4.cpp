@@ -1,4 +1,5 @@
 // Functions of shared/misc/VatsEffectControl in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -26,6 +27,7 @@
 #include "types/BSShaderManager.h"
 #include "types/BSShaderProperty.h"
 #include "enums/BATCHRENDERER_CREATION_MODE.h"
+#include "BSFixedString.h"
 
 // @f4 0x1401e8040  shared/misc/VatsEffectControl.cpp:834
 namespace ns_VatsEffectControl_InitSDM {
@@ -737,14 +739,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
-
 extern "C" {
 extern uint8_t BSTScatterTableKernel_deadbeef_uint_BSFixedString;
 extern BSFixedString BSGeometrySegmentFlagData_SegmentBoneDisabledC;
@@ -1255,13 +1249,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 class Unknown_Entry;
 class Unknown_Segment;

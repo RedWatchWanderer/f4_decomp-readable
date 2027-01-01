@@ -1587,11 +1587,12 @@ BSTScatterTableEntry_unsigned_int_BGSMaterialType_ptr* BSTScatterTableKernel::BS
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSMaterialType
 
 // @f4 0x1404b4270  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSMaterialType factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSMaterialTypeFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSMaterialType_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
 }
@@ -2050,7 +2051,7 @@ void init_sMaterialTypeFactory()
 }   // namespace ns_init_sMaterialTypeFactory
 
 // @f4 0x142b6bb70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMaterialType::MaterialIDMap'
 
 extern char BGSMaterialType_MaterialIDMap_at_8;
 void BSTScatterTableBase_dtor_uint_BGSMaterialType(void *object);

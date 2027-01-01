@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -23,6 +24,8 @@
 #include "types/BGSKeyword.h"
 #include "types/CombatDelegateBase.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140846430  game/ai/combat/CombatBehaviorChargingMovement.cpp:383
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -55,7 +58,7 @@ class bhkCharacterController {
 public:
   struct Methods {
     void *slots[74];
-    void (*SetPositionPointer)(bhkCharacterController *, void *, bool);
+    void (*SendEventOnNonSupportContactsImpl)(bhkCharacterController *, void *, bool);
   } *methods;
 };
 class Actor : public TESObjectREFR {
@@ -213,7 +216,7 @@ CombatBehaviorContextChargingMovement::CombatBehaviorContextChargingMovement()
   if (spattacker.pObject) {
     bhkCharacterController *pController = spattacker.pObject->GetCharController();
     if (pController)
-      pController->methods->SetPositionPointer(pController, spattacker.pObject->pCurrentProcess, true);
+      pController->methods->SendEventOnNonSupportContactsImpl(pController, spattacker.pObject->pCurrentProcess, true);
   }
 }
 }   // namespace ns_CombatBehaviorContextChargingMovement_ctor
@@ -718,7 +721,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -741,8 +744,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
     };
     enum STATUS : int;
     enum STATE : int;
@@ -850,14 +853,6 @@ namespace ns_CombatBehaviorContextChargingMovement_CalcInitialStompRoarChance {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class HandleManager;
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pData;  // name guessed
-};
 
 class NiRefObject
 {
@@ -1022,7 +1017,7 @@ public:
     uint64_t Stack_pBuffer;  // meaning unknown
     uint64_t uiUnknown38;  // meaning unknown
     uint64_t Lock;  // meaning unknown
-    unsigned int uiFlags;  // +48 name guessed
+    unsigned int uiFlags;  // +48 src: PDB 1.10.155 (name)
 
     // Name guessed (the behavior tree binds a const member of this shape).
     bool GetFlag(const CombatBlackboardFlag* apFlag) const { return (uiFlags & apFlag->uiMask) > 0; }
@@ -1458,16 +1453,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }

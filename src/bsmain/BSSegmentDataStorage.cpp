@@ -87,7 +87,7 @@ public:
     virtual void Slot57();
     virtual void Slot58();
     virtual void Slot59();
-    virtual void* Slot60(void* value);
+    virtual void* SetSegmentData(void* value);
 };
 
 struct Object_141cf9c00 {
@@ -98,7 +98,7 @@ struct Object_141cf9c00 {
 // src: reasoned; slot 60 of the target with this object +0x18 value. Name unknown.
 void BSSegmentDataStorage_ApplyTo(const Object_141cf9c00* object, Target_141cf9c00* target)
 {
-    target->Slot60(object->spSegmentData);
+    target->SetSegmentData(object->spSegmentData);
 }
 
 // @f4 0x141cf9c20  bsmain/BSSegmentDataStorage.cpp:42
@@ -163,7 +163,7 @@ void init_BSSegmentDataStorage_ms_RTTI()
 
 // @f4 0x142bfec20
 namespace ns_atexit_BSSegmentDataStorage_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSSegmentDataStorage::TagS'
 
 extern char BSSegmentDataStorage_TagS;
 void BSFixedString_dtor(void *object);

@@ -194,15 +194,6 @@ public:
     long refCount;  // src: reasoned name
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // Holds a tree's shared data.
 struct Unknown_Model
@@ -338,13 +329,13 @@ public:
 
     uint64_t unk00;
     uint64_t pICamera;
-    BSSpinLock kSkinnedLock;    // src: reasoned name
-    BSSpinLock kTreeLock;    // src: reasoned name
-    BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator> kSkinnedTreeList;      // src: reasoned name
+    BSSpinLock kSkinnedLock;    // src: PDB 1.10.155 (name)
+    BSSpinLock kTreeLock;    // src: PDB 1.10.155 (name)
+    BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator> kSkinnedTreeList;      // src: PDB 1.10.155 (name)
     uint64_t kSortedVisibleTreeA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
-    BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator> kTreeList;  // src: reasoned name
+    BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator> kTreeList;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x1406957c0
@@ -355,7 +346,7 @@ void BSTreeManager::RemoveTree(NiAVObject* apObj)
         BSAutoLock<BSSpinLock> locker(kSkinnedLock);
         for (uint32_t i = 0; i < kSkinnedTreeList.size; ++i)
         {
-            if (static_cast<NiPointer<BSTreeNode>*>(kSkinnedTreeList.data)[i].m_pObject == apObj)
+            if (static_cast<NiPointer<BSTreeNode>*>(kSkinnedTreeList.data)[i] == apObj)
             {
                 kSkinnedTreeList.Remove(i, 1);
                 BSTreeNode* node = static_cast<BSTreeNode*>(apObj);
@@ -380,7 +371,7 @@ void BSTreeManager::RemoveTree(NiAVObject* apObj)
         {
             for (uint32_t i = 0; i < kTreeList.size; ++i)
             {
-                if (static_cast<NiPointer<BSLeafAnimNode>*>(kTreeList.data)[i].m_pObject == apObj)
+                if (static_cast<NiPointer<BSLeafAnimNode>*>(kTreeList.data)[i] == apObj)
                 {
                     kTreeList.Remove(i, 1);
                     break;

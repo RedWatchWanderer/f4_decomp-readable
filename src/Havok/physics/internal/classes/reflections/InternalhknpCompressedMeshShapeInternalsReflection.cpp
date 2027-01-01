@@ -1301,7 +1301,7 @@ void finishLoadedObjecthknpCompressedMeshShapeData(CompressedMeshShapeData* p, i
 
 // @f4 0x141e0c2c0  Havok/physics/internal/classes/reflections/InternalhknpCompressedMeshShapeInternalsReflection.cpp:101
 namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpCompressedMeshShapeData;
 
@@ -1340,7 +1340,7 @@ void* getVtablehknpCompressedMeshShapeData()
 }   // namespace ns_getVtablehknpCompressedMeshShapeData
 
 // @f4 0x141e0c320  Havok/physics/internal/classes/reflections/InternalhknpCompressedMeshShapeInternalsReflection.cpp:164
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpCompressedMeshShapeInternals_KeyMask_vftable;
 
@@ -1354,7 +1354,7 @@ void finishLoadedObjecthknpCompressedMeshShapeInternalsKeyMask(void* p)
 
 // @f4 0x141e0c340  Havok/physics/internal/classes/reflections/InternalhknpCompressedMeshShapeInternalsReflection.cpp:170
 namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeInternalsKeyMask {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct KeyMask;
 

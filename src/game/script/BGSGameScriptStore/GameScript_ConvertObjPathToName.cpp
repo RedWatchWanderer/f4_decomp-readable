@@ -1,17 +1,11 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <string.h>
 #include <ctype.h>
 #include "types/ScrapHeap.h"
+#include "BSFixedString.h"
 
-// src: PC_PDB_2019 (BSFixedString: the interned string handle; assignment from text bound in the map)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-
-    void* pData;
-};
 
 
 extern const uint64_t uiSubFolderNamespaceLenC;   // the length of "scripts:" (a file static of the unit, no map name)

@@ -10,5 +10,5 @@ public:
 
 public:
     // src: PC_PDB_2019 (the methods that the source calls)
-    static void checkConsistencyOfCacheStream(hknpWorld *, int, hknpCollisionCacheStream &);
+    static void checkConsistencyOfCacheGrids(hknpWorld *, int, hknpCollisionCacheStream &);
 };

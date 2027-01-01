@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSNote in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "BaseFormComponent.h"
@@ -18,6 +19,7 @@
 #include "types/BGSNativeTerminalForm.h"
 #include "types/BGSPropertySheet.h"
 #include "enums/NOTE_TYPE.h"
+#include "BSFixedString.h"
 
 // @f4 0x14056e330  shared/tesforms/character/BGSNote.cpp:68
 namespace ns_BGSNote_ctor {
@@ -99,14 +101,6 @@ public:
     virtual ~BGSPickupPutdownSounds();
     uint8_t pad08[0x10];
 };
-// A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 class BGSSoundDescriptorForm;
 // A note or holotape.  src: PC_PDB_2019 (class name, bases and layout)
@@ -177,13 +171,6 @@ public:
         ~AutoScrapBuffer();
         char* pPtr;
     };
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* text);
-    void* pData;
 };
 
 class TESBoundObject

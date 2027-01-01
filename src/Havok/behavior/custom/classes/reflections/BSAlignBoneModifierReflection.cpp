@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // @f4 0x141df02a0  Havok/behavior/custom/classes/reflections/BSAlignBoneModifierReflection.cpp:260
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSAlignBoneModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -16,7 +16,7 @@ void finishLoadedObjectBSAlignBoneModifier(void* apThis)
 
 // @f4 0x141df02c0  Havok/behavior/custom/classes/reflections/BSAlignBoneModifierReflection.cpp:266
 namespace ns_cleanupLoadedObjectBSAlignBoneModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSAlignBoneModifier;
 

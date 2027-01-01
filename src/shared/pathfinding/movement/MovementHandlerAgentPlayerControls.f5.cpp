@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/movement/MovementHandlerAgentPlayerControls in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
@@ -137,7 +138,7 @@ struct IMovementStateVirtuals {
   void *slots6[2];
   void (*GetRotationSpeed)(const IMovementState *, NiPoint3 &);         // 0x40
   void (*GetRotation)(const IMovementState *, NiPoint3 &);              // 0x48
-  void (*GetMaxSpeeds)(const IMovementState *, Movement::MaxSpeeds &);  // 0x50
+  void (*DoGetCurrentMaxSpeeds)(const IMovementState *, Movement::MaxSpeeds &);  // 0x50
   void *slots11[20];
   bool (*IsSprinting)(const IMovementState *);                          // 0xf8
 };
@@ -237,7 +238,7 @@ private:
 void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &arUpdateData) {
   BSAutoReadLock lock(Lock);
   Movement::MaxSpeeds maxSpeeds;
-  Virtuals(pState)->GetMaxSpeeds(pState, maxSpeeds);
+  Virtuals(pState)->DoGetCurrentMaxSpeeds(pState, maxSpeeds);
   AlignedPoint currentMaxRotationSpeed;
   IMovementState_GetMaxRotationSpeed(pState, maxSpeeds, currentMaxRotationSpeed);
   PlayerControlsMovementData previousFrameData;
@@ -414,18 +415,6 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
 // @f4 0x140284dc0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:231
 namespace ns_MovementHandlerAgentPlayerControls_Update {
 extern "C" float fmodf(float, float);
-
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3& operator=(const NiPoint3& point) {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 

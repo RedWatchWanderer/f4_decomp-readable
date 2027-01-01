@@ -84,7 +84,7 @@ namespace ns_NiPSysUpdateCtlr_SetTarget {
 // The first two virtuals of a graph node's vtable.  src: reasoned name
 struct NodeVtbl {
     void (__fastcall* destroy)(void* self, uint32_t flag);  // 0x00
-    void (__fastcall* release)(void* self);                 // 0x08
+    void (__fastcall* DeleteThis)(void* self);                 // 0x08
 };
 
 // A reference-counted graph node, linked into a parent/child chain.
@@ -128,7 +128,7 @@ void NiPSysUpdateCtlr_SetTarget(Node* self, Node* pkTarget)
         if (previous != NULL) {
             long count = _InterlockedDecrement(&previous->refCount);
             if (count == 0)
-                previous->vtbl->release(previous);
+                previous->vtbl->DeleteThis(previous);
         }
     }
 
@@ -137,7 +137,7 @@ void NiPSysUpdateCtlr_SetTarget(Node* self, Node* pkTarget)
     if (oldChild != NULL) {
         self->child = NULL;
         if (_InterlockedDecrement(&oldChild->refCount) == 0)
-            oldChild->vtbl->release(oldChild);
+            oldChild->vtbl->DeleteThis(oldChild);
     }
 }
 }   // namespace ns_NiPSysUpdateCtlr_SetTarget
@@ -186,7 +186,7 @@ bool NiPSysUpdateCtlr_TargetIsRequiredType(const NiPSysUpdateCtlr* object)
 }   // namespace ns_NiPSysUpdateCtlr_TargetIsRequiredType
 
 // @f4 0x141c679b0  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:121
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysUpdateCtlr::Create
 void NiPSysUpdateCtlr_CreateObject();
 
 void CreateNS_NiPSysUpdateCtlr_Create(void)

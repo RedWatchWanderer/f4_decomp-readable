@@ -1487,16 +1487,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkaMatrix_float_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkaMatrix_float_dtor
 
@@ -1640,7 +1640,7 @@ void hkaNURBS_Point_default_ctor_closure(void* object)
 // @f4 0x141fc79b0  Havok/animation/internal/compression/spline/hkacgsolver.h:208
 float* hkaMatrix_float_operator_call_hkaNURBS(void*, int);
 float hkaMatrix_float_operator_call_hkaNURBS_3(void*, int);
-int hkaMatrix_float_Size(void*);  // MultiplyDwordFieldsAt14And10 (src: f4decomp symbol map)
+int hkaMatrix_float_Size(void*);  // hkaMatrix_float_Size (src: f4decomp symbol map)
 
 void hkaCGSolver_float_CopyNegative(void* object, void* entry)
 {
@@ -1705,7 +1705,7 @@ int hkaSparseLSQMatrix_float_Height(const hkaSparseLSQMatrix_float* record)
 
 // @f4 0x141fc7a60  Havok/animation/internal/compression/spline/hkacgsolver.h:145
 namespace ns_hkaCGSolver_float_InnerProduct {
-uint32_t MultiplyDwordFieldsAt14And10(const uint32_t* fields);
+uint32_t hkaMatrix_float_Size(const uint32_t* fields);
 
 template <typename T>
 class hkaMatrix
@@ -1729,7 +1729,7 @@ class hkaCGSolver
 template <>
 float hkaCGSolver<float>::InnerProduct(const hkaMatrix<float>& a, const hkaMatrix<float>& b)
 {
-    int count = (int)MultiplyDwordFieldsAt14And10((const uint32_t*)&a);
+    int count = (int)hkaMatrix_float_Size((const uint32_t*)&a);
     float sum = 0.0f;
     for (int index = 0; index < count; ++index)
     {
@@ -1827,13 +1827,13 @@ void hkaSparseLSQMatrix_float::hkaSparseLSQMatrix_float_MultiplyAdd(hkaMatrix& b
 
 // @f4 0x141fc7c90  Havok/animation/internal/compression/spline/hkacgsolver.h:225
 namespace ns_hkaCGSolver_float_Negate {
-unsigned int MultiplyDwordFieldsAt14And10(const unsigned int* fields);
+unsigned int hkaMatrix_float_Size(const unsigned int* fields);
 
 float* hkaMatrix_float_operator_call_hkaNURBS(void* self, uint32_t index);
 
 void hkaCGSolver_float_Negate(void* a)
 {
-    int count = (int)MultiplyDwordFieldsAt14And10((const unsigned int*)a);
+    int count = (int)hkaMatrix_float_Size((const unsigned int*)a);
     for (int i = 0; i < count; ++i)
     {
         float* src = hkaMatrix_float_operator_call_hkaNURBS(a, i);
@@ -1964,8 +1964,8 @@ template class hkaMatrix<float>;
 }   // namespace ns_hkaMatrix_float_SetAll
 
 // @f4 0x141fc7fa0  Havok/animation/internal/compression/spline/hkamatrix.h:330
-// src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t MultiplyDwordFieldsAt14And10(const uint32_t* fields) {
+// src: PDB 1.10.155 name hkaMatrix::Size; description (ours): combines the two unsigned fields with the observed arithmetic operation.
+uint32_t hkaMatrix_float_Size(const uint32_t* fields) {
     return fields[5] * fields[4];
 }
 
@@ -2083,36 +2083,11 @@ void ArrayStorage::hkArrayBase_hkaNURBS_Point_clearAndDeallocate(BlockAllocator*
 
 // @f4 0x141fc8410  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkaNURBS_Point_reserve {
-
-// Havok's result code; its constructor makes functions return it through a hidden pointer.
-struct hkResult {
-    enum Value { HK_SUCCESS = 0, HK_FAILURE = 1 };
-    hkResult(Value value) : m_enum(value) {}
-    Value m_enum;
+struct Point {
+    uint64_t f[2];   // size 0x10
 };
-
-extern hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int capacity, int elementSize);
-
-// An hkArray of 16-byte elements.
-struct hkArrayBase_hkaNURBS_Point {
-    void* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkResult reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: reasoned name (Havok hkArrayBase::reserve for a 16-byte element: grow to max(n, 2 * capacity))
-hkResult hkArrayBase_hkaNURBS_Point::reserve(hkMemoryAllocator& alloc, int n)
-{
-    int capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < n) {
-        int doubled = 2 * capacity;
-        return hkArrayUtil_reserve(alloc, this, n < doubled ? doubled : n, 16);
-    }
-    return hkResult::HK_SUCCESS;
-}
 }   // namespace ns_hkArrayBase_hkaNURBS_Point_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkaNURBS_Point_reserve::Point>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141fc8480  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkaNURBS_Point_setSize {
@@ -2171,96 +2146,20 @@ template class LocalHkArrayBase<Element>;
 
 // @f4 0x141fc8540  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_clearAndDeallocate {
-// The Havok container heap allocator; slot 4 frees a buffer.
-struct hkMemoryAllocator {
-    virtual void Slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* buffer, int32_t bytes);
-};
-// The allocator instance (hkContainerHeapAllocator::s_alloc).
-extern char hkContainerHeapAllocator_s_alloc[];
-
 // A 16-byte element.
 struct Point {
     float point[4];
 };
-
-// hkArray<Item>: data, size, capacity (top bit = buffer not owned).
-struct hkArray_hkaNURBS_Point {
-    Point* m_data;  // 00
-    int32_t m_size;         // 08
-    int32_t m_capacityAndFlags;     // 0C
-
-    void hkArray_hkaNURBS_Point_hkContainerHeapAllocator_clearAndDeallocate();
-};
-
-// hkArray::clearAndDeallocate.
-void hkArray_hkaNURBS_Point::hkArray_hkaNURBS_Point_hkContainerHeapAllocator_clearAndDeallocate()
-{
-    m_size = 0;
-    if (m_capacityAndFlags >= 0)
-    {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(Point)));
-    }
-    m_data = NULL;
-    m_capacityAndFlags = static_cast<int32_t>(0x80000000);
-}
 }   // namespace ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_clearAndDeallocate::Point, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fc86d0  Havok/common/base/container/array/hkarray.inl:590
-namespace ns_hkArray_float_hkContainerHeapAllocator_swap {
-struct hkArray_float
-{
-    uint64_t m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern "C" void hkArray_float_hkContainerHeapAllocator_swap(hkArray_float* dest, hkArray_float* a)
-{
-    uint64_t src_f00 = a->m_data;
-    uint64_t dest_f00 = dest->m_data;
-    dest->m_data = src_f00;
-    a->m_data = dest_f00;
-
-    uint32_t src_f08 = a->m_size;
-    uint32_t dest_f08 = dest->m_size;
-    dest->m_size = src_f08;
-    a->m_size = dest_f08;
-
-    uint32_t src_f0c = a->m_capacityAndFlags;
-    uint32_t dest_f0c = dest->m_capacityAndFlags;
-    dest->m_capacityAndFlags = src_f0c;
-    a->m_capacityAndFlags = dest_f0c;
-}
-}   // namespace ns_hkArray_float_hkContainerHeapAllocator_swap
+template void hkArray<float, hkContainerHeapAllocator>::swap(hkArray<float,hkContainerHeapAllocator>&);
 
 // @f4 0x141fc8700  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_swap {
-struct hkArray_hkaNURBS_Point
-{
-    uint64_t m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Point {
+    uint64_t f[2];   // size 0x10
 };
-
-extern "C" void hkArray_hkaNURBS_Point_hkContainerHeapAllocator_swap(hkArray_hkaNURBS_Point* dest, hkArray_hkaNURBS_Point* a)
-{
-    uint64_t src_f00 = a->m_data;
-    uint64_t dest_f00 = dest->m_data;
-    dest->m_data = src_f00;
-    a->m_data = dest_f00;
-
-    uint32_t src_f08 = a->m_size;
-    uint32_t dest_f08 = dest->m_size;
-    dest->m_size = src_f08;
-    a->m_size = dest_f08;
-
-    uint32_t src_f0c = a->m_capacityAndFlags;
-    uint32_t dest_f0c = dest->m_capacityAndFlags;
-    dest->m_capacityAndFlags = src_f0c;
-    a->m_capacityAndFlags = dest_f0c;
-}
 }   // namespace ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_swap
+template void hkArray<ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_swap::Point, hkContainerHeapAllocator>::swap(hkArray<ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_swap::Point,hkContainerHeapAllocator>&);

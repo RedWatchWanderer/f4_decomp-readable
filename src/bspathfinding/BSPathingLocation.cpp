@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathingLocation in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -36,6 +37,7 @@
 #include "layout/BSPathingLocation.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingCell.h"
 #include "layout/BSTSmartPointer_BSPathingCell.h"
+#include "BSTArray.inl"
 
 // @f4 0x142488da0  bspathfinding/BSPathingLocation.cpp:47
 uint32_t * BSPathingLocation_ctor(uint32_t *self)
@@ -1609,13 +1611,13 @@ bool BSPathingLocation::BSPathingLocation_IsTraversable(uint8_t aActorTraversalF
 namespace ns_BSPathingLocation_Read {
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float& value);
     virtual bool ReadDouble(double& value);
     virtual bool ReadInt64(__int64& value);
     virtual bool ReadUInt(unsigned int& value);
     virtual bool ReadInt(int& value);
-    virtual bool ReadUShort(unsigned short& value);
+    virtual bool DoRead(unsigned short& value);
     virtual bool ReadShort(short& value);
     virtual bool ReadByte(unsigned char& value);
     virtual bool ReadChar(char& value);
@@ -1724,7 +1726,7 @@ void BSPathingLocation::Read(BSPathingStreamRead& aStream)
         pNavMesh = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavMeshInfo(formID);
     else
         pNavMesh = 0;
-    aStream.ReadUShort(usTriangle);
+    aStream.DoRead(usTriangle);
     aStream.ReadByte(uiFlags);
     aStream.ReadByte(uiClientData);
 
@@ -2108,6 +2110,7 @@ void* CreateByName(const BSFixedString& name)
 }
 
 // @f4 0x14248bd70  bscore/BSTScatterTable.h:301
+// src: PDB 1.10.155 name BSTScatterTableKernel::GetAt.
 struct HashSetEntry {
     uint32_t Key;
     uint64_t Value;
@@ -2121,8 +2124,8 @@ struct HashSetHeader {
     HashSetEntry* pTerminator;
 };
 
-// src: reasoned name (BSTScatterTable-style lookup of a 32-bit key in its hash bucket chain)
-HashSetEntry* FindHashEntry(HashSetHeader* table, HashSetEntry* entries, uint32_t hash, const uint32_t* key)
+// description (ours): (BSTScatterTable-style lookup of a 32-bit key in its hash bucket chain)
+HashSetEntry* BSTScatterTableKernel_unsigned_int_IBSTCreator_ptr_BSPathingCell_GetAt(HashSetHeader* table, HashSetEntry* entries, uint32_t hash, const uint32_t* key)
 {
     HashSetEntry* presult = 0;
     if (entries) {
@@ -2222,29 +2225,7 @@ void* ScatterTableFindValue(Owner* self, const uint32_t& arName)
 }   // namespace ns_BSTFactoryManager_GetFactory_BSPathingCell
 
 // @f4 0x14248bf50  bscore/BSTArray.inl:1478
-extern "C" {
-    void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
-}
-
-void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* param_rax = (void*)self;
-    void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
-
-    uint32_t stack_28 = 8;
-    uint32_t stack_20 = aiCount;
-    uint32_t arg_r8 = aiSrcIndex;
-    uint32_t arg_rdx = aiDestIndex;
-
-    BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)self + 0x18),
-        param_rdx_deref,
-        arg_rdx,
-        arg_r8,
-        stack_20,
-        stack_28
-    );
-}
+template void BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14248bfb0  bspathfinding/bstpathingfactory.h:42
 namespace ns_BSTPathingFactoryManager_Read_BSPathingCell {
@@ -2401,55 +2382,10 @@ uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_BSPathingLocation(BSPathingStre
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshInfo_Read_BSPathingLocation
 
 // @f4 0x14248c140  bscore/BSTArray.inl:1146
-void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
-{
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
-    uint32_t tail = base->size - index - count;
-    uint32_t moveCount = (tail < count) ? tail : count;
-    base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x8);
-    base->size -= count;
-}
+template void BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14248c1f0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetSize {
-struct BSNavmeshInfo;  // BSNavmeshInfo
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>
-struct BSNavmeshInfoPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSNavmeshInfoPtrArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(BSNavmeshInfo*));
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSNavmeshInfo*));
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetSize
+template bool BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x14248c280  bspathfinding/bstpathingfactory.h:67
 struct Connection;

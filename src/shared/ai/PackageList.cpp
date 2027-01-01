@@ -15,6 +15,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/TESPackage.h"
 #include "enums/PACK_INTERRUPT_OVERRIDES.h"
+#include "TESForm.h"
 
 // @f4 0x1407253a0  shared/ai/PackageList.cpp:59
 TwoPointers* PackageList_ctor(TwoPointers* ptr)
@@ -514,37 +515,6 @@ public:
     virtual const char* GetFormEditorID();  // 58
 };
 
-// A reference's virtual functions up to slot 26 (vtable offset 0xD0), which writes its display name.
-class TESForm {
-public:
-    virtual void Unk00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString(char* buffer, uint32_t size);  // 26
-};
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSString* text, const char* value, uint32_t unk);   // sets the text
 void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(BSString* text, const char* format, ...);          // formats into the text
@@ -646,7 +616,7 @@ void BSSimpleList_TESPackage_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 
 // @f4 0x140725f10

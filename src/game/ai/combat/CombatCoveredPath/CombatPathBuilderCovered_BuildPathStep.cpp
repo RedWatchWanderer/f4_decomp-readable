@@ -571,7 +571,7 @@ public:
 };
 
 float GetAngleDelta(float afFirst, float afSecond);
-float MapRangeClamped(float afValue, float afInputMin, float afInputMax, float afOutputMin, float afOutputMax);
+float CombatAIFormulas_Interpolate(float afValue, float afInputMin, float afInputMax, float afOutputMin, float afOutputMax);
 // Q14: invented helpers, all inlined. GetConeOffset is how far along the segment the search cone starts: ahead of the
 // builder up to the covered path, or behind it by at most fMax. Each radius test squares the radius member again.
 inline float GetConeOffset(float fLength, float fPath, float fMax)
@@ -822,7 +822,7 @@ void CombatPathBuilderCovered::BuildPathStep()
                 fMapValue += fLengthSoFar;
                 if (!(fMapValue < fRemainingLength))
                     fMapValue = fRemainingLength;
-                float fMapResult1 = MapRangeClamped(fMapValue, 0.0f, fCombatCoveredPathCoverSearchRadiusTaperDistance.uValue.f, fsearchRadiusStart, fCombatCoveredPathCoverSearchRadius.uValue.f);
+                float fMapResult1 = CombatAIFormulas_Interpolate(fMapValue, 0.0f, fCombatCoveredPathCoverSearchRadiusTaperDistance.uValue.f, fsearchRadiusStart, fCombatCoveredPathCoverSearchRadius.uValue.f);
 
                 float fEndRadius = fCombatCoveredPathCoverSearchRadiusEnd.uValue.f;
                 float fAdjust = MaxV(fSearchVar - fEndRadius, 0.0f);
@@ -830,7 +830,7 @@ void CombatPathBuilderCovered::BuildPathStep()
                 fBeforeSegment += fAdjust;
                 if (!(fEndValue < fBeforeSegment))
                     fEndValue = fBeforeSegment;
-                float fcoverSearchRadiusEnd = MapRangeClamped(fEndValue, 0.0f, fCombatCoveredPathCoverSearchRadiusTaperDistance.uValue.f, fEndRadius, fCombatCoveredPathCoverSearchRadius.uValue.f);
+                float fcoverSearchRadiusEnd = CombatAIFormulas_Interpolate(fEndValue, 0.0f, fCombatCoveredPathCoverSearchRadiusTaperDistance.uValue.f, fEndRadius, fCombatCoveredPathCoverSearchRadius.uValue.f);
 
                 CombatMathUtilities::GenericShape genericShape;
                 CombatMathUtilities::Cone pathSearchArea(

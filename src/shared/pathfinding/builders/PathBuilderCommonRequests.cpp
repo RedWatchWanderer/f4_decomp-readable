@@ -50,7 +50,7 @@ void BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(void* part, void* k
 void BSPathingSolution_SetLoadedVirtualNodeIndices(BSPathingSolution* target, uint32_t unk1, uint32_t unk2); // refreshes the target
 void BSTArray_Add_BSPathingNode(void* points, void* key, NiPoint3* point);       // sets the point for a key
 
-// src: reasoned name (a capturing visitor; the real name is not known yet).
+// src: PDB 1.10.155 (name) (a capturing visitor).
 // Clears the target's entries for the source's name twice, refreshes the target, then sets the name's point to the
 // default point twice. Always continues.
 bool BuildZeroLengthPath(BSTSmartPointer_BSPathingRequest* aspRequest, BSPathingSolution** aspRetSolution)
@@ -703,7 +703,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderCommonRequests()
 
 // @f4 0x142bbe600
 namespace ns_atexit_autoRegisterPathBuilderPathingRequest {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderPathingRequest'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderPathingRequest;
@@ -716,7 +716,7 @@ void atexit_autoRegisterPathBuilderPathingRequest()
 
 // @f4 0x142bbe610
 namespace ns_atexit_autoRegisterPathBuilderRotatePath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderRotatePath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderRotatePath;
@@ -728,7 +728,7 @@ void atexit_autoRegisterPathBuilderRotatePath()
 }   // namespace ns_atexit_autoRegisterPathBuilderRotatePath
 
 // @f4 0x142bbe620
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderStopMovingPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderStopMovingPath;

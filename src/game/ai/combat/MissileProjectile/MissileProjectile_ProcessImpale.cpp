@@ -128,7 +128,7 @@ public:
     virtual void VSlot030(); virtual void VSlot031(); virtual void VSlot032(); virtual void VSlot033(); virtual void VSlot034();
     virtual void VSlot035(); virtual void VSlot036(); virtual void VSlot037(); virtual void VSlot038(); virtual void VSlot039();
     virtual void VSlot040(); virtual void VSlot041(); virtual void VSlot042(); virtual void VSlot043(); virtual void VSlot044();
-    virtual void VSlot045(bool abValue);
+    virtual void SetAppCulled(bool abValue);
 };
 
 class NiObjectNET : public NiObject
@@ -448,7 +448,7 @@ void MissileProjectile::ProcessImpale()
                         TESObjectREFR_SetLimbRemoved(pactor, rimpact.eDamageLimb, true);
                         AIProcess_StoreDismemberedLimbNode(pactor->pCurrentProcess, rimpact.eDamageLimb, 0);
                         ProcessLists_RemoveParticleTempEffectsFor3D(BSTSingletonSDMBase_pinstanceS_ProcessLists, splimbNode);
-                        splimbNode->VSlot045(false);
+                        splimbNode->SetAppCulled(false);
                         NiUpdateData updateData;
                         NiAVObject_Update(splimbNode, updateData);
                         bhkWorld* phw = TESObjectCELL_GetbhkWorld(pParentCell);

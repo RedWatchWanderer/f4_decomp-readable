@@ -38,7 +38,7 @@ void finishLoadedObjecthkbTestIdSelector(Object* p)
 
 // @f4 0x141def540  Havok/behavior/utilities/classes/reflections/hkbTestIdSelectorReflection.cpp:74
 namespace ns_cleanupLoadedObjecthkbTestIdSelector {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbTestIdSelector;
 
@@ -145,7 +145,7 @@ void hkbTestIdSelector_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141def6b0  Havok/behavior/utilities/utils/hkbTestIdSelector.h:25

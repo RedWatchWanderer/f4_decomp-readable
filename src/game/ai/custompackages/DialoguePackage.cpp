@@ -660,7 +660,7 @@ struct Object3
     virtual void vf247();
     virtual void vf248();
     virtual void vf249();
-    virtual void* vf250(DialoguePackage*, int, unsigned char, unsigned char);
+    virtual void* PutCreatedPackage(DialoguePackage*, int, unsigned char, unsigned char);
 };
 
 struct Object4
@@ -672,7 +672,7 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m8; // +0x8
 };
 
@@ -685,7 +685,7 @@ struct Object6
 struct Object7
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m8; // +0x8
 };
 
@@ -741,7 +741,7 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
         {
             value4 = tmp;
             value5 = tmp2;
-            result3 = tmp2->vf250(this, 0, 1, 0);
+            result3 = tmp2->PutCreatedPackage(this, 0, 1, 0);
             result4 = Actor_StopMoving(value5, 1.0f);
             value8 = value4;
             value9 = value5;
@@ -756,7 +756,7 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
         result5 = _InterlockedDecrement((long*)&sub->m8);
         if (((result5) & 0x3ff) == 0)
         {
-            result6 = sub->vf1();
+            result6 = sub->DeleteThis();
         }
         value15 = tmp;
     }
@@ -769,7 +769,7 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
         result7 = _InterlockedDecrement((long*)&sub2->m8);
         if (((result7) & 0x3ff) == 0)
         {
-            result8 = sub2->vf1();
+            result8 = sub2->DeleteThis();
         }
         value21 = result7;
     }
@@ -1161,7 +1161,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be66d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialoguePackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialoguePackage()
 {
@@ -1170,7 +1170,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialoguePac
 
 // @f4 0x142be66e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialoguePackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialoguePackage()
 {
@@ -1179,7 +1179,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialoguePack
 
 // @f4 0x142be66f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialoguePackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialoguePackage()
 {

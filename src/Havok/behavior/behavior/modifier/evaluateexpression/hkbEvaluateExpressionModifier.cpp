@@ -159,7 +159,7 @@ class hkbNode;
 class hkbEventPayload : public hkReferencedObject {};
 class hkbSymbolIdMap : public hkReferencedObject {
 public:
-  virtual int getExternalId(int) const;
+  virtual int getExternal(int) const;
 };
 struct hkbEvent {
   int m_id;
@@ -265,7 +265,7 @@ void hkbEvaluateExpressionModifier::update(const hkbContext &context, float time
             event.m_payload = 0;
             event.m_sender = root->getNodeTemplate(reinterpret_cast<hkbNode *>(this));
             if (map)
-              event.m_id = map->getExternalId(eventId);
+              event.m_id = map->getExternal(eventId);
             hkQueue_hkbEvent_enqueue(queue, event);
             data.m_raisedEvent = 1;
           }
@@ -936,7 +936,7 @@ void hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier_dtor()
 
 // @f4 0x141ed22f0  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.h:104
 namespace ns_hkbEvaluateExpressionModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -966,7 +966,7 @@ void hkbEvaluateExpressionModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x141ed2320  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.h:80
 namespace ns_hkbExpressionDataArray_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1006,7 +1006,7 @@ void hkbEvaluateExpressionModifier_operator_delete(GameObject* object, uint64_t 
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ed2530
@@ -1079,111 +1079,25 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ed2640  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve {
-struct hkResult
-{
-    uint32_t m_enum;
+struct InternalExpressionData {
+    uint16_t f[1];   // size 0x2
 };
-
-struct hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserve(hkResult* slot, void* key, hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData* table, int capacity, int mode);
-
-hkResult* hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve(hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(slot, alloc, table, n, 2);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve::InternalExpressionData>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141ed2690  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbExpressionData_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArrayBase_hkbExpressionData
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct hkbExpressionData {
+    uint64_t f[3];   // size 0x18
 };
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArrayBase_hkbExpressionData_reserve(hkArrayBase_hkbExpressionData* table, HashSlot* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 0x18);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbExpressionData_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbExpressionData_reserve::hkbExpressionData>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141ed26e0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_setSize {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void _setSize(hkMemoryAllocator& alloc, int n);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 class hkbEvaluateExpressionModifier { public: struct InternalExpressionData { uint8_t a, b; }; };
-typedef hkbEvaluateExpressionModifier::InternalExpressionData IED;
-
-// src: PC_PDB_2019 0x141ed26e0
-template <>
-void hkArrayBase<IED>::_setSize(hkMemoryAllocator& alloc, int n) {
-    const int cap = getCapacity();
-    if (cap < n) {
-        int cc = (n < 2 * cap) ? 2 * cap : n;
-        hkArrayUtil::_reserve(alloc, this, cc, sizeof(IED));
-    }
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_setSize
+template void hkArrayBase<ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_setSize::hkbEvaluateExpressionModifier::InternalExpressionData>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141ed2740  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkbExpressionData_copy {
@@ -1220,55 +1134,12 @@ template class hkArrayBase<hkbExpressionData>;
 }   // namespace ns_hkArrayBase_hkbExpressionData_copy
 
 // @f4 0x141ed2960  Havok/common/base/types/hkrefptr.inl:139
-namespace ns_hkRefPtr_hkbExpressionDataArray_setAndDontIncrementRefCount {
-
-struct Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void setAndDontIncrementRefCount(T* e);
-};
-
-// src: PC_PDB_2019 0x141ed2960
-template <>
-void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
-    if (m_pntr && m_pntr != e) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkbExpressionDataArray_setAndDontIncrementRefCount
+template void hkRefPtr<hkbExpressionDataArray>::setAndDontIncrementRefCount(hkbExpressionDataArray*);
 
 // @f4 0x141ed29d0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hkbEvaluateExpressionModifier {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct InternalExpressionData {
     uint8_t unk00[2];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141ed29d0
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_setSize_hkbEvaluateExpressionModifier
+template void hkArray<ns_hkArray_setSize_hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAllocator>::setSize(int);

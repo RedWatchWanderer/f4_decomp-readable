@@ -1,4 +1,11 @@
 // Functions of game/ai/ViewCaster in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -52,6 +59,9 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
+#include "Actor.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class ViewCasterUpdateEvent;
@@ -334,7 +344,7 @@ uint32_t* ViewCasterBase_QActivatePickRef(Self* self, uint32_t* out)
 // @f4 0x1409dde50  game/ai/ViewCaster.cpp:198
 namespace ns_ViewCasterBase_QMagnetismRef {
 // The value the inner lookup returns; the dword of interest is at +0x04.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ViewCasterData {
     uint32_t pad00;
     uint32_t hMagnetismRef;   // +0x04
@@ -554,11 +564,6 @@ namespace ni {
 }
 
 // src: PC_PDB_2019 0x1409e0530
-
-class Actor {
-public:
-	float GetLooking() const;
-};
 
 class PlayerCharacter : public Actor {
 };
@@ -1895,7 +1900,7 @@ uint32_t ViewCaster_lambda_f4ea12b0_operator_call(VisitedItem* const& item)
 // @f4 0x1409e2330  game/ai/ViewCaster.cpp:231
 bool TESContainer_ContainerCanHoldForm(void* object);  // the test
 
-// src: reasoned name. True when the first object passes 0x14014f2a0 and the second does not.
+// src: PDB 1.10.155 (name). True when the first object passes 0x14014f2a0 and the second does not.
 bool IsPreferrablePickTarget(void* apRef1, void* apRef2)
 {
     if (TESContainer_ContainerCanHoldForm(apRef1) && !TESContainer_ContainerCanHoldForm(apRef2)) {
@@ -2555,90 +2560,16 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(CollisionDetector*
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster
 
 // @f4 0x1409e2ed0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_ViewCasterUpdateEvent {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_ViewCasterUpdateEvent(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_ViewCasterUpdateEvent
+template BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1409e2ef0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_ctor
+template BSTArray<BSTEventSink<ViewCasterUpdateEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1409e2f40  bscore/bstevent.h:126
-namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_ctor {
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
-struct EventSinkArray {
-    EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent {
-public:
-    BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent();
-    EventSourceSpinLock mLock;
-    EventSinkArray pSinksA;
-    EventSinkArray pPendingRegistersA;
-    EventSinkArray pPendingUnregistersA;
-    bool cNotifying;
-};
-
-// src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent::BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_ctor
+template BSTEventSource<BSTValueRequestEvent<ViewCasterUpdateEvent> >::BSTEventSource();
 
 // @f4 0x1409e2fb0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_ViewCasterUpdateEvent_ctor {
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
-struct EventSinkArray {
-    EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_ViewCasterUpdateEvent {
-public:
-    BSTEventSource_ViewCasterUpdateEvent();
-    EventSourceSpinLock mLock;
-    EventSinkArray pSinksA;
-    EventSinkArray pPendingRegistersA;
-    EventSinkArray pPendingUnregistersA;
-    bool cNotifying;
-};
-
-// src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_ViewCasterUpdateEvent::BSTEventSource_ViewCasterUpdateEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_ViewCasterUpdateEvent_ctor
+template BSTEventSource<ViewCasterUpdateEvent>::BSTEventSource();
 
 // @f4 0x1409e32a0  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ctor {
@@ -2680,136 +2611,16 @@ EventSource::EventSource()
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ctor
 
 // @f4 0x1409e3580  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_ViewCasterUpdateEvent {
-struct BSTEventSinkBSTValueRequestEventViewCasterUpdateEvent;  // BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventViewCasterUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_ViewCasterUpdateEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventViewCasterUpdateEventPtrArray::BSTArray_dtor_ViewCasterUpdateEvent()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_ViewCasterUpdateEvent
+template BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1409e35c0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkViewCasterUpdateEvent;  // BSTEventSink<ViewCasterUpdateEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<ViewCasterUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkViewCasterUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkViewCasterUpdateEventPtrArray::BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_dtor
+template BSTArray<BSTEventSink<ViewCasterUpdateEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1409e3630
-namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_dtor {
-extern "C" void BSTArrayBase_dtor(void *base);
-extern "C" void BSTArrayHeapAllocator_dtor(void *allocator);
-
-struct ArrayStub
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent
-{
-    void *unk00;
-    ArrayStub first;
-    ArrayStub second;
-    ArrayStub third;
-
-    // src: reasoned name - releases and reinitialises the three array members from last to first.
-    void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_dtor();
-};
-
-static void DestroyOne(ArrayStub *array)
-{
-    if (array->allocator.data != 0) {
-        array->allocator.Deallocate();
-        array->base.size = 0;
-    }
-
-    BSTArrayBase_dtor(&array->base);
-    BSTArrayHeapAllocator_dtor(&array->allocator);
-}
-
-void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent::BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_dtor()
-{
-    DestroyOne(&this->third);
-    DestroyOne(&this->second);
-    DestroyOne(&this->first);
-}
-}   // namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_dtor
+template BSTEventSource<BSTValueRequestEvent<ViewCasterUpdateEvent> >::~BSTEventSource();
 
 // @f4 0x1409e36d0
-namespace ns_BSTEventSource_ViewCasterUpdateEvent_dtor {
-extern "C" void BSTArrayBase_dtor(void *base);
-extern "C" void BSTArrayHeapAllocator_dtor(void *allocator);
-
-struct ArrayStub
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_ViewCasterUpdateEvent
-{
-    void *unk00;
-    ArrayStub first;
-    ArrayStub second;
-    ArrayStub third;
-
-    // src: reasoned name - releases and reinitialises the three array members from last to first.
-    void BSTEventSource_ViewCasterUpdateEvent_dtor();
-};
-
-static void DestroyOne(ArrayStub *array)
-{
-    if (array->allocator.data != 0) {
-        array->allocator.Deallocate();
-        array->base.size = 0;
-    }
-
-    BSTArrayBase_dtor(&array->base);
-    BSTArrayHeapAllocator_dtor(&array->allocator);
-}
-
-void BSTEventSource_ViewCasterUpdateEvent::BSTEventSource_ViewCasterUpdateEvent_dtor()
-{
-    DestroyOne(&this->third);
-    DestroyOne(&this->second);
-    DestroyOne(&this->first);
-}
-}   // namespace ns_BSTEventSource_ViewCasterUpdateEvent_dtor
+template BSTEventSource<ViewCasterUpdateEvent>::~BSTEventSource();
 
 // @f4 0x1409e3860  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_dtor {
@@ -2818,9 +2629,7 @@ struct BSTValueEventSource_ViewCasterUpdateEvent;
 struct BSTValueEventSource_ViewCasterUpdateEvent
 {
 	void** pVtable;
-	char pad08[0x30];
-	unsigned char u38;
-	char pad39[0x7];
+	char OptionalValue_AlignedBuffer__Pad[56]; // +0x8
 	unsigned char OptionalValue_hasValue;
 };
 
@@ -2841,9 +2650,9 @@ void BSTValueEventSource_ViewCasterUpdateEvent_dtor(BSTValueEventSource_ViewCast
 	BSTValueEventSource_ViewCasterUpdateEvent_ClearValue(apThis);
 	if (apThis->OptionalValue_hasValue)
 	{
-	if (apThis->u38)
+	if (apThis->OptionalValue_AlignedBuffer__Pad[48])
 	{
-	apThis->u38 = 0;
+	apThis->OptionalValue_AlignedBuffer__Pad[48] = 0;
 	}
 	apThis->OptionalValue_hasValue = 0;
 	}
@@ -3012,36 +2821,10 @@ bool NiObject::BSTArrayConstIterator_BSTEventSink_ViewCasterUpdateEvent_operator
 }
 
 // @f4 0x1409e3ac0  bscore/BSTArray.inl:471
-namespace ns_BSTArray_operator_index_BSTValueRequestEvent {
-// BSTArray_operator_index_BSTValueRequestEvent: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_operator_index_BSTValueRequestEvent(uint32_t a_index);
-};
-
-uint64_t* BSTArray::BSTArray_operator_index_BSTValueRequestEvent(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_operator_index_BSTValueRequestEvent
+template BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>* const& BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x1409e3ad0  bscore/BSTArray.inl:471
-namespace ns_BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent {
-// BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_BSTEventSink_ViewCasterUpdateEvent__ptr {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent(uint32_t a_index);
-};
-
-uint64_t* BSTArray_BSTEventSink_ViewCasterUpdateEvent__ptr::BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent
+template BSTEventSink<ViewCasterUpdateEvent>* const& BSTArray<BSTEventSink<ViewCasterUpdateEvent>*, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x1409e3ae0  bscore/BSTArray.inl:1707
 // src: reasoned name. An object with a void* field at +0x0.
@@ -3264,122 +3047,22 @@ ViewCasterUpdateData* ViewCasterUpdateData_scalar_deleting_dtor(ViewCasterUpdate
 }   // namespace ns_ViewCasterUpdateData_scalar_deleting_dtor
 
 // @f4 0x1409e3d40  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_ViewCasterUpdateEvent {
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a copy of the pointer at item to the end of the array and returns its index, or 0xFFFFFFFF when it could not grow.
-uint32_t BSTArray_Add_ViewCasterUpdateEvent(PointerArray* array, void* const* aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_ViewCasterUpdateEvent
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>* const&);
 
 // @f4 0x1409e3da0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<ViewCasterUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ViewCasterUpdateEvent>* const&);
 
 // @f4 0x1409e3e00  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ViewCasterUpdateEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_ViewCasterUpdateEvent(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ViewCasterUpdateEvent
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1409e3e40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSink_ViewCasterUpdateEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSTEventSink_ViewCasterUpdateEvent(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ViewCasterUpdateEvent
+template unsigned int BSTArray<BSTEventSink<ViewCasterUpdateEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1409e3fc0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_ViewCasterUpdateEvent {
-struct BSTEventSinkBSTValueRequestEventViewCasterUpdateEvent;  // BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventViewCasterUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventViewCasterUpdateEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_ViewCasterUpdateEvent
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1409e3ff0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkViewCasterUpdateEvent;  // BSTEventSink<ViewCasterUpdateEvent>
-
-// BSTArray<BSTEventSink<ViewCasterUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkViewCasterUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkViewCasterUpdateEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<ViewCasterUpdateEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1409e4060  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ClearValue {
@@ -3532,174 +3215,13 @@ void BSTGlobalEvent_EventSourceViewCasterUpdateEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ViewCasterUpdateEvent
 
 // @f4 0x1409e4320  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ViewCasterUpdateEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
-// destIndex inside the block.
-void BSTArray_MoveItems_BSTValueRequestEvent_ViewCasterUpdateEvent(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ViewCasterUpdateEvent
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1409e4350  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_ViewCasterUpdateEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
-// destIndex inside the block.
-void BSTArray_MoveItems_BSTEventSink_ViewCasterUpdateEvent(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_ViewCasterUpdateEvent
+template void BSTArray<BSTEventSink<ViewCasterUpdateEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1409e4380  bscore/bstevent.h:207
-namespace ns_BSTEventSource_ViewCasterUpdateEvent_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_ViewCasterUpdateEvent;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ViewCasterUpdateEvent* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_ViewCasterUpdateEvent {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_ViewCasterUpdateEvent_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ViewCasterUpdateEvent::BSTEventSource_ViewCasterUpdateEvent_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_ViewCasterUpdateEvent_Notify
+template void BSTEventSource<ViewCasterUpdateEvent>::Notify(const ViewCasterUpdateEvent&);
 
 // @f4 0x1409e46e0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent {
@@ -3784,7 +3306,7 @@ struct BSTValueRequestEvent_ViewCasterUpdateEvent;
 struct SinkDispatch
 {
     void (*destroy)(BSTValueRequestEvent_ViewCasterUpdateEvent*);
-    void (*receive)(BSTValueRequestEvent_ViewCasterUpdateEvent*, const RequestSnapshot*, uint32_t);
+    void (*ProcessEvent)(BSTValueRequestEvent_ViewCasterUpdateEvent*, const RequestSnapshot*, uint32_t);
 };
 struct BSTValueRequestEvent_ViewCasterUpdateEvent
 {
@@ -3809,12 +3331,12 @@ uint32_t RequestState::BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent(BS
     if (active)
     {
         RequestSnapshot snapshot(request);
-        sink->rValueEventSink->receive(sink, &snapshot, 0);
+        sink->rValueEventSink->ProcessEvent(sink, &snapshot, 0);
     }
     else
     {
         RequestSnapshot snapshot;
-        sink->rValueEventSink->receive(sink, &snapshot, 0);
+        sink->rValueEventSink->ProcessEvent(sink, &snapshot, 0);
     }
     guard.Leave();
     return Continue;
@@ -3986,116 +3508,13 @@ bool BSTValueEventSource_ViewCasterUpdateEvent_QHasValue(BSTValueEventSource_Vie
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_QHasValue
 
 // @f4 0x1409e4ab0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink(BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	uint32_t count = lists->mLock.lockCount;
-	if (count - 1 == 0)
-	{
-		lists->mLock.owningThread = 0;
-		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
-	}
-	else
-	{
-		_InterlockedDecrement((long*)&lists->mLock.lockCount);
-	}
-}
-}   // namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink
+template void BSTEventSource<BSTValueRequestEvent<ViewCasterUpdateEvent> >::RegisterSink(BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*);
 
 // @f4 0x1409e4c60  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent {
-void BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1409e4cc0  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTEventSink_ViewCasterUpdateEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BSTEventSink<ViewCasterUpdateEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1409e4d20  bscore/BSTOptional.h:242
 namespace ns_BSTOptional_ViewCasterUpdateData_SetValue {
@@ -4348,116 +3767,7 @@ bool BSTValueEventSource_ViewCasterUpdateEvent_SetValueIfDifferent(BSTValueEvent
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_SetValueIfDifferent
 
 // @f4 0x1409e4f40  bscore/bstevent.h:166
-namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink {
-extern "C" {
-// src: reasoned
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-// src: reasoned
-void BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-// src: modding community
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-// src: modding community
-struct BSTEventSink;
-
-// BSTEventSource<T>::UnregisterSink; exact owner unverified  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink
+template void BSTEventSource<BSTValueRequestEvent<ViewCasterUpdateEvent> >::UnregisterSink(BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*);
 
 // @f4 0x142a74ae0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCaster {
@@ -4780,7 +4090,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Vie
 
 // @f4 0x142bc6890
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster()
 {
@@ -4788,7 +4098,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster
 
 // @f4 0x142bc68a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster()
 {
@@ -4796,7 +4106,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewC
 
 // @f4 0x142bc68b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster()
 {
@@ -4805,7 +4115,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster()
 
 // @f4 0x142bc68c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster()
 {
@@ -4814,7 +4124,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster()
 
 // @f4 0x142bc68d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster()
 {
@@ -4823,7 +4133,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster()
 
 // @f4 0x142bc68e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster()
 {

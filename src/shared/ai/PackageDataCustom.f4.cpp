@@ -113,7 +113,7 @@ public:
     virtual void InitItem();
     virtual void Load();
     virtual void Process();
-    virtual void ResolveData(BGSPackageDataList* apData, bool abOwner);
+    virtual void SetParameterListToPointerMode(BGSPackageDataList* apData, bool abOwner);
     virtual const BSFixedString& GetTypeName() const;
 };
 
@@ -174,7 +174,7 @@ void TESCustomPackageData::Copy(TESPackageData* apCopy, TESForm* apOwner)
         pTemplateParent = pCopy->pTemplateParent;
         Data.Copy(pCopy->Data);
         if (pCopy->pProcedureTree) {
-            pCopy->pProcedureTree->ResolveData(&pCopy->Data, false);
+            pCopy->pProcedureTree->SetParameterListToPointerMode(&pCopy->Data, false);
             if (pProcedureTree)
                 delete pProcedureTree;
             const BSFixedString& name = pCopy->pProcedureTree->GetTypeName();
@@ -196,7 +196,7 @@ void TESCustomPackageData::Copy(TESPackageData* apCopy, TESForm* apOwner)
         }
         iVersion = pCopy->iVersion;
         if (apOwner && apOwner->GetFlag(14) && pProcedureTree)
-            pProcedureTree->ResolveData(&Data, true);
+            pProcedureTree->SetParameterListToPointerMode(&Data, true);
     }
 }
 }   // namespace ns_TESCustomPackageData_Copy

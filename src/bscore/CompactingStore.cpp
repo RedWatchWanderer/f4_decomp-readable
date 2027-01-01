@@ -948,7 +948,7 @@ extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 // Runs the locked update step of the object.  src: reasoned name
 extern "C" void CompactingStore_Store_RequestCompact(void* self, uint64_t value);
 
-// A one-word busy flag.  src: reasoned name
+// A one-word busy flag.  src: PDB 1.10.155 (name)
 struct BSNonReentrantSpinLock {
     volatile long uiLock;  // 0x00
 };
@@ -1582,6 +1582,7 @@ void CompactingStore::Store::RemoveFreeBlock(BlockHeader* apFreeBlock, unsigned 
 }   // namespace ns_CompactingStore_Store_RemoveFreeBlock
 
 // @f4 0x141b18410  bscore/CompactingStore.cpp:467
+// src: PDB 1.10.155 name CompactingStore::Store::InsertFreeBlock.
 struct FreeNode {
     void* uiSize;
     FreeNode* pLeft; // here a list link: prev
@@ -1596,7 +1597,7 @@ struct FreeBins {
     unsigned int uiNumFreeBlocks;
 };
 
-void __fastcall LocalFn(FreeBins* self, FreeNode* node, unsigned long long size) {
+void __fastcall CompactingStore_Store_InsertFreeBlock(FreeBins* self, FreeNode* node, unsigned long long size) {
     unsigned long long idx = (size + 7) >> 3;
     unsigned int b = (unsigned int)idx - 1;
     FreeNode** plist = (b < 0x42) ? &self->pSmallFreeA[b] : &self->pCurrentFree;
@@ -1628,7 +1629,7 @@ struct Store {
     void EndBatchDeallocate(CompactingStore::BatchDeallocateOperation& arBatch);
 };
 
-// src: Windows import (TlsSetValue); CompactingStore_Store_ProcessBatchDeallocate, then clears this thread slot. Name unknown.
+// src: Windows import (TlsSetValue); CompactingStore_Store_ProcessBatchDeallocate, then clears this thread slot.
 void Store::EndBatchDeallocate(CompactingStore::BatchDeallocateOperation& arBatch)
 {
     CompactingStore_Store_ProcessBatchDeallocate(this, arBatch);
@@ -2740,7 +2741,7 @@ struct BSTObjectArena {
 };
 
 // Clears queued pointer slots and frees all active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -3014,7 +3015,7 @@ uint32_t BSTObjectArena_Add_CompactingStore(PointerBlockPool* pool, void* const*
 // @f4 0x141b19b80  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -3030,13 +3031,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_CompactingStore(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 
@@ -3081,7 +3082,7 @@ struct BSTObjectArena {
 };
 
 // Clears queued uint64 items and optionally releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         *pCurrHeadPos = 0;
@@ -3147,7 +3148,7 @@ void BSTObjectArena_RemoveHeadPage_CompactingStore(NodeQueue* queue, bool releas
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -3228,7 +3229,7 @@ int RegisterExitDestructor_std_Generic_error_category()
 
 // @f4 0x142bfd3b0
 namespace ns_atexit_CompactingStore_NoopMoveCallback_instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'CompactingStore::NoopMoveCallback::instance'
 
 extern char CompactingStore_MoveCallback_vftable;
 extern void* CompactingStore_NoopMoveCallback_instance;

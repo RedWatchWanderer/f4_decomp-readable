@@ -1,4 +1,11 @@
 // Functions of bsmenu/win32/BSScaleformRenderer_Win32 in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -18,6 +25,8 @@
 #include "enums/Scaleform_Render_ImageFormat.h"
 #include "layout/Ptr_Palette.h"
 #include "layout/Render_ImageData.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -714,61 +723,10 @@ bool IsInArray(BSTEventSinkSFRendererInitializedEventPtrArray& arArray, BSTEvent
 }   // namespace ns_IsInArray_BSTEventSink_SFRendererInitializedEvent
 
 // @f4 0x14204de40  bscore/BSTArray.inl:43
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_SFRendererInitializedEvent: construct the array allocator and base, then return it.
-void* BSTArray_ctor_SFRendererInitializedEvent(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+template BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14204de80  bscore/bstevent.h:126
-namespace ns_BSTEventSource_SFRendererInitializedEvent_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_SFRendererInitializedEvent {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_SFRendererInitializedEvent();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_SFRendererInitializedEvent::BSTEventSource_SFRendererInitializedEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_SFRendererInitializedEvent_ctor
+template BSTEventSource<SFRendererInitializedEvent>::BSTEventSource();
 
 // @f4 0x14204df30  Scaleform/src/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_ctor {
@@ -1158,92 +1116,38 @@ RenderBuffer::RenderTargetData::RenderTargetData(RenderBuffer* buffer, DepthSten
 }   // namespace ns_Scaleform_Render_RenderBuffer_RenderTargetData_ctor
 
 // @f4 0x14204e3a0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_SFRendererInitializedEvent {
-struct BSTEventSinkSFRendererInitializedEvent;  // BSTEventSink<SFRendererInitializedEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSFRendererInitializedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_SFRendererInitializedEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkSFRendererInitializedEventPtrArray::BSTArray_dtor_SFRendererInitializedEvent()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_SFRendererInitializedEvent
+template BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14204e400
-namespace ns_BSTEventSource_SFRendererInitializedEvent_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_SFRendererInitializedEvent {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_SFRendererInitializedEvent_dtor(BSTEventSource_SFRendererInitializedEvent* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_SFRendererInitializedEvent_dtor
+template BSTEventSource<SFRendererInitializedEvent>::~BSTEventSource();
 
 // @f4 0x14204e530
+namespace Scaleform
+{
+    namespace Render
+    {
+        namespace D3D1x
+        {
+            struct HALInitParams
+            {
+                char pad0[0x18];
+                void* pTextureManager; // +0x18
+                void* pRenderBufferManager; // +0x20
+            };
+        }
+    }
+}
+
 extern "C" {
     void Scaleform_RefCountImpl_Release(void* param);
 }
 
 void Scaleform_Render_D3D1x_HALInitParams_dtor(void* self) {
-    void* ptr1 = *(void**)((uint8_t*)self + 0x20);
+    void* ptr1 = ((Scaleform::Render::D3D1x::HALInitParams*)self)->pRenderBufferManager;
     if (ptr1 != nullptr) {
         Scaleform_RefCountImpl_Release(ptr1);
     }
-    void* ptr2 = *(void**)((uint8_t*)self + 0x18);
+    void* ptr2 = ((Scaleform::Render::D3D1x::HALInitParams*)self)->pTextureManager;
     if (ptr2 != nullptr) {
         Scaleform_RefCountImpl_Release(ptr2);
     }
@@ -1284,7 +1188,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -1301,7 +1205,7 @@ uint64_t Scaleform_Render_ImageData_dtor(layout::Render_ImageData* self)
         return callResult1;
     }
     const uint64_t value4 = Scaleform_Memory_pGlobalHeap;
-    return reinterpret_cast<MemoryHeap*>(value4)->Invoke(reinterpret_cast<uint64_t>(value2));
+    return reinterpret_cast<MemoryHeap*>(value4)->Free(reinterpret_cast<uint64_t>(value2));
 }
 }   // namespace ns_Scaleform_Render_ImageData_dtor
 
@@ -1951,57 +1855,10 @@ void* Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor(Render
 }   // namespace ns_Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor
 
 // @f4 0x14204ebf0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_SFRendererInitializedEvent {
-// src: PC_PDB_2019 0x14204ebf0
-
-struct SFRendererInitializedEvent;
-
-// The engine's dynamic array.  The allocator's block sits at the start, the
-// element count (BSTArrayBase) behind it.
-template <class T, class Alloc>
-class BSTArray
-{
-public:
-    unsigned int Add(const T& aValue);
-
-    Alloc allocator;      // +0x00: data, capacity
-    BSTArrayBase base;    // +0x10: size
-};
-
-template <class T, class Alloc>
-unsigned int BSTArray<T, Alloc>::Add(const T& aValue)
-{
-    BSTArrayAllocatorFunctor<Alloc> functor(&allocator);
-    const unsigned int iindex = base.AddUninitialized(functor, allocator.capacity, sizeof(T));
-    if (iindex != (unsigned int)-1)
-    {
-        T* pItem = (T*)allocator.data + iindex;
-        if (pItem)
-            *pItem = aValue;
-    }
-    return iindex;
-}
-
-template class BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>;
-}   // namespace ns_BSTArray_Add_SFRendererInitializedEvent
+template unsigned int BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SFRendererInitializedEvent>* const&);
 
 // @f4 0x14204ec50  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_SFRendererInitializedEvent(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+template unsigned int BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14204ecb0  Scaleform/src/render/Render_Image.h:1157
 extern uint64_t Scaleform_GetCurrentThreadId(void);
@@ -2020,23 +1877,7 @@ uint8_t Scaleform_Render_TextureManager_CanCreateTextureCurrentThread(int64_t se
 }
 
 // @f4 0x14204ece0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_SFRendererInitializedEvent {
-// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
-struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the element pointers need no destructor, so only the
-// block is released, and only when freeMemory is set.
-void BSTArray_Clear_SFRendererInitializedEvent(BGSKeywordPtrArray* array, bool abFreeMemory)
-{
-    if (array->data) {
-        if (abFreeMemory) {
-            array->Deallocate();
-        }
-        array->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_SFRendererInitializedEvent
+template void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14204ed10  Scaleform/src/render/Render_Image.h:1150
 namespace ns_Scaleform_Render_TextureManager_CreateDSBuffer {
@@ -2053,8 +1894,7 @@ int BGSActionData::Scaleform_Render_TextureManager_CreateDSBuffer() {
 
 // @f4 0x14204ed20  bscore/BSTArray.inl:1452
 // Empty stub: returns immediately without touching any state.
-void BSTArray_DestructItems_SFRendererInitializedEvent() {
-}
+template void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14204ed30  Scaleform/src/render/Renderer2D.h:92
 namespace ns_Scaleform_Render_Renderer2D_Display_ContextImpl {
@@ -2245,159 +2085,10 @@ bool Scaleform_Render_TextureManager_IsNonPow2Supported()
 }
 
 // @f4 0x14204ee10  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_SFRendererInitializedEvent {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_SFRendererInitializedEvent(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_MoveItems_SFRendererInitializedEvent
+template void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14204ee40  bscore/bstevent.h:207
-namespace ns_BSTEventSource_SFRendererInitializedEvent_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_SFRendererInitializedEvent;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_SFRendererInitializedEvent* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_SFRendererInitializedEvent {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_SFRendererInitializedEvent_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_SFRendererInitializedEvent::BSTEventSource_SFRendererInitializedEvent_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_SFRendererInitializedEvent_Notify
+template void BSTEventSource<SFRendererInitializedEvent>::Notify(const SFRendererInitializedEvent&);
 
 // @f4 0x14204f140  Scaleform/src/render/Render_Matrix2x4.h:764
 namespace ns_Scaleform_Render_Matrix2x4_float_Prepend {
@@ -2440,27 +2131,7 @@ template Matrix2x4<float>& Matrix2x4<float>::Prepend(const Matrix2x4<float>& m);
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_Prepend
 
 // @f4 0x14204f220  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_SFRendererInitializedEvent {
-struct SFRendererInitializedEvent;
-
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    void RemoveFast(unsigned int aiIndex, unsigned int aiHowMany);
-};
-
-// src: PC_PDB_2019 0x14204f220
-template <>
-void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int aiIndex, unsigned int aiHowMany)
-{
-    unsigned int tailCount = size - aiIndex - aiHowMany;
-    unsigned int moveCount = tailCount < aiHowMany ? tailCount : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSink<SFRendererInitializedEvent>*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_SFRendererInitializedEvent
+template void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14204f2c0  Scaleform/src/render/d3d1x/D3D1x_HAL.h:57
 namespace ns_Scaleform_Render_D3D1x_HALInitParams_SetTextureManager {

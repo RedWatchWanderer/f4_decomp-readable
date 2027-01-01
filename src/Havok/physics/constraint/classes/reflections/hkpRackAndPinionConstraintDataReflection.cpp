@@ -31,7 +31,7 @@ void finishLoadedObjecthkpRackAndPinionConstraintData(uint64_t *p)
 
 // @f4 0x141df2e00  Havok/physics/constraint/classes/reflections/hkpRackAndPinionConstraintDataReflection.cpp:144
 namespace ns_cleanupLoadedObjecthkpRackAndPinionConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpRackAndPinionConstraintData;
 
@@ -112,7 +112,7 @@ void hkpRackAndPinionConstraintData_operator_delete(GameObject* object, uint64_t
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141df2f10

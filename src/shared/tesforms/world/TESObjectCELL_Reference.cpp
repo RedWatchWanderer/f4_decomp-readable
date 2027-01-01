@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectCELL_Reference in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
@@ -58,6 +59,7 @@
 #include "types/BSAnimationGraphVariableCache.h"
 #include "enums/BSContainer.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1571,7 +1573,7 @@ struct LOADED_CELL_DATA {
     Member member;
 };
 
-// An object with an optional part at +0xd0.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0xd0];
     LOADED_CELL_DATA* pLoadedData;
@@ -1711,9 +1713,9 @@ public:
     void *dtor;
     void (*DeleteThis)(BSMultiBoundShape *);
     void *objectQueries[38];
-    int (*GetType)(BSMultiBoundShape *);
+    int (*QType)(BSMultiBoundShape *);
     void *shapeQueries[7];
-    void (*SetPosition)(BSMultiBoundShape *, const NiPoint3 &);
+    void (*SetCenter)(BSMultiBoundShape *, const NiPoint3 &);
   } *methods;
   long m_uiRefCount;
   char shapeBounds[0x40 - 12];
@@ -1761,7 +1763,7 @@ class BGSPrimitive {
 public:
   struct Methods {
     void *queries[4];
-    BSMultiBoundShape *(*GetShape)(BGSPrimitive *, const NiPoint3 &);
+    BSMultiBoundShape *(*MakeMultiBoundShape)(BGSPrimitive *, const NiPoint3 &);
   } *methods;
 };
 class ExtraDataList {
@@ -2015,13 +2017,13 @@ BSMultiBoundNode *TESObjectCELL::AddMultiBoundRef(Handle ahRef,
       akangle.x = spref.ptr->angle.x;
       akangle.y = spref.ptr->angle.y;
       akangle.z = spref.ptr->angle.z;
-      shape = pprimitive->methods->GetShape(pprimitive, akangle);
+      shape = pprimitive->methods->MakeMultiBoundShape(pprimitive, akangle);
       pmb->SetShape(shape);
     }
   }
   if (shape) {
-    shape->methods->SetPosition(shape, spref.ptr->position);
-    if (shape->methods->GetType(shape) == 2) {
+    shape->methods->SetCenter(shape, spref.ptr->position);
+    if (shape->methods->QType(shape) == 2) {
       NiMatrix3 rot;
       shape->rotation = TESObjectREFR_GetOrientation(spref.ptr, rot);
     }
@@ -2804,7 +2806,7 @@ namespace
 }   // namespace ns_QueuedNodeAttaches_UnqueueAttach
 
 // @f4 0x1403e3eb0  shared/tesforms/world/TESObjectCELL_Reference.cpp:379
-// Same code as 0x1400be580 (matched). Original name unknown.
+// Same code as 0x1400be580 (matched). Original: (anonymous namespace)::QueuedNodeAttaches::FindAttachData
 bool QueuedNodeAttaches_FindAttachData(const unsigned int* aData, const unsigned int* ahChildRef)
 {
     return *aData == *ahChildRef;
@@ -3783,14 +3785,14 @@ struct Record {
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(DispatchSink* sink, Record* record);
 
 bool TESObjectCELL_Reference_lambda_ba57f66f_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(&dispatcher->sink, record);
         record->Ctrl;
     }
     return true;
@@ -3800,7 +3802,7 @@ bool TESObjectCELL_Reference_lambda_ba57f66f_operator_call(void* unused, Record*
 // @f4 0x1403e5210  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESObjectCELL_Reference_lambda_ba57f66f_helper_func_cdecl(ManagedObject* const& object)
@@ -3809,7 +3811,7 @@ bool TESObjectCELL_Reference_lambda_ba57f66f_helper_func_cdecl(ManagedObject* co
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -5434,9 +5436,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -5458,13 +5460,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_35d78784(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = TESObjectCELL_Reference_lambda_35d78784_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -5506,7 +5508,7 @@ extern "C" void* NiObjectNET_GetExtraData(void* a2, void* p);
 // The reference lock init.  src: traced callee
 extern "C" void BSSpinLock_Lock(void* p, uint32_t v);
 
-// The owner.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiNode {
     uint8_t m_pad000[0x108];
     uint64_t m_uFlags;   // +0x108
@@ -5791,7 +5793,7 @@ OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedR
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5803,7 +5805,7 @@ OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedR
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5824,7 +5826,7 @@ RefCell42a* NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL_Reference(R
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -6596,21 +6598,11 @@ void NiTPointerListBase_AddTail_BSMultiBound(NiTPointerListBase* list, BSMultiBo
 
 // @f4 0x1403e8280  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_LOADED_CELL_DATA {
-struct LOADED_CELL_DATA_AnimatedRefObject;  // LOADED_CELL_DATA::AnimatedRefObject
-
-// BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>
-struct LOADED_CELL_DATA_AnimatedRefObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct AnimatedRefObject {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t LOADED_CELL_DATA_AnimatedRefObjectArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(LOADED_CELL_DATA::AnimatedRefObject) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_LOADED_CELL_DATA
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1403e82c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_QueuedNodeAttaches {
@@ -7793,13 +7785,6 @@ public:
     } handle;           // 0x20
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, TESObjectREFR** out) throw();
 
@@ -7821,7 +7806,7 @@ void QueuedAttachData::QueuedAttachData_PerformAttach(const NiPointer<NiNode>& a
     if (childRef)
     {
         if (childRef->Get3D())
-            apPerformAttachFunc(*childRef, aspParent.m_pObject, RunMultiboundTest);
+            apPerformAttachFunc(*childRef, aspParent, RunMultiboundTest);
         childRef->handle.DecRefHandle();
     }
 }
@@ -8943,14 +8928,14 @@ void BSOcclusionShape::BSOcclusionShape_SetRotation(const NiMatrix3& arRotation)
 }   // namespace ns_BSOcclusionShape_SetRotation
 
 // @f4 0x1403eac50  bsmain/BSPortal.h:146
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct BSPortalSharedNode {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x140.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPortal {
     char unknown000[0x140];
     BSPortalSharedNode* spSharedGeometry;
@@ -9611,7 +9596,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b69820
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL_Reference()
 {
@@ -9619,7 +9604,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCE
 
 // @f4 0x142b69830
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL_Reference {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL_Reference()
 {
@@ -9628,7 +9613,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESOb
 
 // @f4 0x142b69840
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL_Reference {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL_Reference()
 {
@@ -9637,7 +9622,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCEL
 
 // @f4 0x142b69850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL_Reference {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::En...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL_Reference()
 {
@@ -9645,7 +9630,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL_Reference
 
 // @f4 0x142b69860
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL_Reference()
 {
@@ -9653,7 +9638,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL_Ref
 
 // @f4 0x142b69870
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL_Reference {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::St...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL_Reference()
 {
@@ -9662,7 +9647,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Mode
 
 // @f4 0x142b69880
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL_Reference {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL_Reference()
 {
@@ -9671,7 +9656,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL_
 
 // @f4 0x142b69890
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL_Reference {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL_Reference()
 {
@@ -9679,7 +9664,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL_Refere
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL_Reference
 
 // @f4 0x142b698a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::LoadedRefArrayLock'
 
 void atexit_LoadedRefArrayLock()
 {
@@ -9687,7 +9672,7 @@ void atexit_LoadedRefArrayLock()
 
 // @f4 0x142b698b0
 namespace ns_atexit_LoadedRefArrayRefOpMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::LoadedRefArrayRefOpMap'
 
 extern char LoadedRefArrayRefOpMap_at_8;
 void BSTScatterTableBase_dtor_BSTTuple_BSPointerHandle(void *object);
@@ -9697,7 +9682,7 @@ void atexit_LoadedRefArrayRefOpMap() { BSTScatterTableBase_dtor_BSTTuple_BSPoint
 
 // @f4 0x142b698c0
 namespace ns_atexit_NodeChildLockTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::NodeChildLockTag'
 
 extern char NodeChildLockTag;
 void BSFixedString_dtor(void *object);

@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 
 // @f4 0x142bfc050
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'hkContainerDebugAllocator::s_alloc'
 
 extern char hkContainerDebugAllocator_s_alloc;
 void hkMemoryAllocator_dtor(void *object);
@@ -12,7 +12,7 @@ void hkMemoryAllocator_dtor(void *object);
 void atexit_hkContainerDebugAllocator_s_alloc() { hkMemoryAllocator_dtor(&hkContainerDebugAllocator_s_alloc); }
 
 // @f4 0x142bfc060
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'hkContainerHeapAllocator::s_alloc'
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkMemoryAllocator_dtor(void *object);
@@ -20,7 +20,7 @@ void hkMemoryAllocator_dtor(void *object);
 void atexit_hkContainerHeapAllocator_s_alloc() { hkMemoryAllocator_dtor(&hkContainerHeapAllocator_s_alloc); }
 
 // @f4 0x142bfc070
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'hkContainerTempAllocator::s_alloc'
 
 extern char hkContainerTempAllocator_s_alloc;
 void hkMemoryAllocator_dtor(void *object);

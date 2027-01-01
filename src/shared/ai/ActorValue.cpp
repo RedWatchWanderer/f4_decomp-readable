@@ -1,4 +1,8 @@
 // Functions of shared/ai/ActorValue in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -32,6 +36,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1807,11 +1812,12 @@ bool ActorValueInfo_HasImplicitBaseValue(ActorFlags* actor, float* out)
 }
 
 // @f4 0x14069f790  shared/ai/ActorValue.cpp:387
+// src: PDB 1.10.155 name ActorValueInfo::GetDerivedActorValue.
 class CallbackQueryArgument;
 class CallbackQueryContext;
 
-// src: reasoned name from evaluating the optional callback and writing its float result.
-bool EvaluateOptionalQueryCallback(CallbackQueryContext* context, CallbackQueryArgument* argument, float* output)
+// description (ours): from evaluating the optional callback and writing its float result.
+bool ActorValueInfo_GetDerivedActorValue(CallbackQueryContext* context, CallbackQueryArgument* argument, float* output)
 {
     bool evaluated = false;
     *output = 0.0f;
@@ -2938,18 +2944,7 @@ void std_Callable_fun_ApplyX(uint64_t self, uint64_t _V0, uint64_t _V1, uint64_t
 }   // namespace ns_std_Callable_fun_ApplyX
 
 // @f4 0x1406a0f20  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ActorValueInfo_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ActorValueInfo_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ActorValueInfo_BSTArrayHeapAllocator_ctor
+template BSTArray<ActorValueInfo*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1406a0f50  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_ActorValueInfo_98_ctor {
@@ -2977,29 +2972,7 @@ ConcreteFormFactory<ActorValueInfo, 98>::ConcreteFormFactory(const char* name)
 }   // namespace ns_ConcreteFormFactory_ActorValueInfo_98_ctor
 
 // @f4 0x1406a10c0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_ActorValueInfo_BSTArrayHeapAllocator_dtor {
-struct ActorValueInfo;  // ActorValueInfo
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<ActorValueInfo*, BSTArrayHeapAllocator>
-struct ActorValueInfoPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_ActorValueInfo_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void ActorValueInfoPtrArray::BSTArray_ActorValueInfo_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_ActorValueInfo_BSTArrayHeapAllocator_dtor
+template BSTArray<ActorValueInfo*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1406a1110  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_ActorValueInfo_98_dtor {
@@ -3507,66 +3480,13 @@ void* ActorValueInfo_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_ActorValueInfo_scalar_deleting_dtor
 
 // @f4 0x1406a16e0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_ActorValueInfo_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_ActorValueInfo_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_ActorValueInfo_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ActorValueInfo*, BSTArrayHeapAllocator>::Add(ActorValueInfo* const&);
 
 // @f4 0x1406a1740  bscore/BSTArray.inl:731
-namespace ns_BSTArray_ActorValueInfo_BSTArrayHeapAllocator_AddUninitialized {
-struct ActorValueInfo;  // ActorValueInfo
-
-// BSTArray<ActorValueInfo*, BSTArrayHeapAllocator>
-struct ActorValueInfoPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ActorValueInfoPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ActorValueInfo*));
-}
-}   // namespace ns_BSTArray_ActorValueInfo_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ActorValueInfo*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1406a1780  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_ActorValueInfo_BSTArrayHeapAllocator_Clear {
-struct ActorValueInfo;  // ActorValueInfo
-
-// BSTArray<ActorValueInfo*, BSTArrayHeapAllocator>
-struct ActorValueInfoPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ActorValueInfoPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_ActorValueInfo_BSTArrayHeapAllocator_Clear
+template void BSTArray<ActorValueInfo*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1406a17b0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_ActorValueInfo_98_Create {

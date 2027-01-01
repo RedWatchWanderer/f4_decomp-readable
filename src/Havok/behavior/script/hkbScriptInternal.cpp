@@ -2392,7 +2392,7 @@ extern "C" {
 extern char hkbInternal_hks_StaticStringCache_s_strings_35_m_flags[];
 }
 
-// hkbInternal_hksi_lua_newthread: 245 bytes.
+// hkbInternal::hksi_lua_newthread: 245 bytes.
 // Real name (PC_PDB_2019): hkbInternal::hksi_lua_newthread
 // Declaration: hkbInternal::lua_State* hkbInternal::hksi_lua_newthread(hkbInternal::lua_State* s)
 // Decorated: ?hksi_lua_newthread@hkbInternal@@YAPEAUlua_State@1@PEAU21@@Z
@@ -10684,7 +10684,7 @@ struct Metatable;
 // src: PC_PDB_2019 (hkbInternal::hks::HashTable, 0x48)
 struct HashTable : ChunkHeader
 {
-    // src: reasoned name (a hash node: key, then value)
+    // src: PDB 1.10.155 (name) (a hash node: key, then value)
     struct Node
     {
         HksObject m_key;
@@ -10707,7 +10707,7 @@ struct VisitData_Header
     unsigned __int64 m_prev;
 };
 
-// src: reasoned name (resume point of a table walk: array index, hash index and the weak mode bits)
+// src: PDB 1.10.155 (name) (resume point of a table walk: array index, hash index and the weak mode bits)
 struct ResumeData_Table
 {
     unsigned __int64 m_unk00;

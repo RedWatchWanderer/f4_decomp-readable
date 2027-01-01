@@ -892,13 +892,14 @@ hkSimdDouble64 hkQuaterniond::getAngleSr() const
 }   // namespace ns_hkQuaterniond_getAngleSr
 
 // @f4 0x141aaf4e0  Havok/common/base/math/quaternion/hkQuaterniond.cpp:143
+// src: PDB 1.10.155 name hkQuaterniond::setFlippedRotation.
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 // src: PC_PDB_2019 0x141aaf4e0
-void setQuaterniondFlippedRotation(hkQuaterniond& rotation, hkVector4dParameter axis)
+void hkQuaterniond_setFlippedRotation(hkQuaterniond& rotation, hkVector4dParameter axis)
 {
     hkVector4d perpendicular;
     hkVector4dUtil::calculatePerpendicularVector(axis, perpendicular);

@@ -119,7 +119,7 @@ struct MovementStateMethods {
   void (*GetLocation)(const IMovementState *, NiPoint3 &);
   void (*GetEulerAngles)(const IMovementState *, NiPoint3 &);
   void (*otherMethods[13])();
-  void (*GetMovementParameters)(const IMovementState *, BSTSmartPointer<IMovementParameters> &);
+  void (*DoMakeDefaultMovementParameters)(const IMovementState *, BSTSmartPointer<IMovementParameters> &);
 };
 static inline const MovementStateMethods &Methods(const IMovementState *state) {
   return **reinterpret_cast<const MovementStateMethods *const *>(state);
@@ -191,7 +191,7 @@ MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlan
         spPath->GetPrevAndNextNodeIndex(fparameter, iprevNodeIndex, inextNodeIndex);
         if (!spRequest->spDefaultParameters.pPtr) {
           BSTSmartPointer<IMovementParameters> spmovementParameters;
-          Methods(pMovementState).GetMovementParameters(pMovementState, spmovementParameters);
+          Methods(pMovementState).DoMakeDefaultMovementParameters(pMovementState, spmovementParameters);
           spRequest->spDefaultParameters = spmovementParameters;
         }
         IMovementState *pState = pMovementState;

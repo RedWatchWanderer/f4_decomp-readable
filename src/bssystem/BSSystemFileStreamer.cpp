@@ -1,4 +1,5 @@
 // Functions of bssystem/BSSystemFileStreamer in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <windows.h>
 #include "BSTArray.h"
@@ -24,6 +25,7 @@
 #include "layout/BSTArray_unsigned_int64.h"
 #include "layout/BSTAtomicValue_unsigned_int64.h"
 #include "layout/ControlRequestTree_Node.h"
+#include "BSTArray.inl"
 
 namespace BSSystemFileStreamer { struct ControlRequest; }
 namespace BSSystemFileStreamer { struct PhysicalRequest; }
@@ -2051,10 +2053,11 @@ uint8_t* InitializeRetainedNameAndMetadataAt8(BSTScatterTableDefaultKVStorage_BS
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_ctor
 
 // @f4 0x141b49b90  bscore/BSTScatterTable.h:70
+// src: PDB 1.10.155 name BSTScatterTableEntry::BSTScatterTableEntry.
 extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
 
 // src: REASONED retains the source name and initializes the accompanying fields.
-uint8_t* InitializeRetainedNameAndMetadataAt8WithOwner(uint8_t* fields, const void* apNext, const uintptr_t* aKey, const uint32_t* aValue) {
+uint8_t* BSTScatterTableEntry_BSFixedString_unsigned_int_ctor(uint8_t* fields, const void* apNext, const uintptr_t* aKey, const uint32_t* aValue) {
     BSFixedString_ctor_2(fields, aKey);
     *reinterpret_cast<uint32_t*>(fields + 8) = *aValue;
     *reinterpret_cast<const void**>(fields + 16) = apNext;
@@ -3390,8 +3393,8 @@ BSFixedStringUintEntry* BSFixedStringUintEntryKernel::GetNewEntry(BSFixedStringU
 }
 
 // @f4 0x141b4bb10  bscore/bstintrusiverbtree.h:381
-// src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
-const uintptr_t* FindNextTreeNodeWithParentTagAt18(const uintptr_t* node) {
+// src: PDB 1.10.155 name BSTIntrusiveRBTree::GetSuccessor; description (ours): finds the neighboring node in tree order, ignoring the tagged parent color.
+const uintptr_t* BSTIntrusiveRBTree_ControlRequest_unsigned_int64_GetSuccessor(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
     if (node) {
         const uintptr_t* branch = reinterpret_cast<const uintptr_t*>(node[1]);
@@ -3431,7 +3434,7 @@ struct Streamer {
     void* GetThreadEventFlag() const;
 };
 
-// src: Windows import (TlsGetValue); this thread value for the context TLS slot. Name unknown.
+// src: Windows import (TlsGetValue); this thread value for the context TLS slot.
 void* Streamer::GetThreadEventFlag() const
 {
     return TlsGetValue(ThreadEventTls);
@@ -3836,7 +3839,7 @@ void Streamer::MakeHot(Entry* apEntry)
 // @f4 0x141b4bfd0  bscore/bstlocklessqueue.h:289
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
 // detach the entry, then advance the reclaim index while released slots are empty.
-// src: reasoned name
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct RingQueue {
     void* QueueA[16384];
     volatile long uiQueueStart;
@@ -3846,7 +3849,7 @@ struct RingQueue {
     volatile long uiQueueEnd;
 };
 
-void* RingQueuePop(RingQueue* q)
+void* BSTLocklessQueue_PtrMultiProdCons_ControlRequest_16384_Next(RingQueue* q)
 {
     unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
@@ -4864,7 +4867,7 @@ extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
     // src: PDB 1.10.155 - PtrMultiProdCons<ControlRequest,16384,0>::Next / Add.
-    ControlRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemFileStreamer(void* queue);
+    ControlRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_ControlRequest_16384_Next(void* queue);
     void __fastcall BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(void* queue, ControlRequest* request);
 }
 
@@ -4885,7 +4888,7 @@ extern "C" char __fastcall BSSystemFileStreamer_Streamer_Request_uint_bool_BSEve
         return 0;
 
     unsigned int retries = 0;
-    ControlRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemFileStreamer(&pStreamer->pControlRequestQueue->freeArea);
+    ControlRequest* preq = BSTLocklessQueue_PtrMultiProdCons_ControlRequest_16384_Next(&pStreamer->pControlRequestQueue->freeArea);
     if (preq == nullptr)
     {
         SetEvent(pStreamer->hEvent);
@@ -4898,7 +4901,7 @@ extern "C" char __fastcall BSSystemFileStreamer_Streamer_Request_uint_bool_BSEve
             }
             else
                 Sleep(1);
-            preq = BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemFileStreamer(&pStreamer->pControlRequestQueue->freeArea);
+            preq = BSTLocklessQueue_PtrMultiProdCons_ControlRequest_16384_Next(&pStreamer->pControlRequestQueue->freeArea);
         } while (preq == nullptr);
     }
 
@@ -6174,37 +6177,7 @@ bool BSTScatterTableKernel_SetAt_BSSystemFileStreamer(BSTScatterTableKernel* tab
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSSystemFileStreamer
 
 // @f4 0x141b4e680  bscore/BSTArray.inl:380
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_unsigned_int64_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
-{
-    bool bres = true;
-    if (count == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (count == array->base.size) {
-        bres = true;
-    } else if (count > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = count;
-    }
-    return bres;
-}
+template bool BSTArray<unsigned __int64, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x141b4e770  bssystem/BSSystemFileStreamer.cpp:804
 namespace ns_BSSystemFileStreamer_Streamer_SetThreadEventFlag {
@@ -6633,7 +6606,7 @@ void InitializeSystemFileStreamerFixedString()
 }   // namespace ns_init_BSSystemFileStreamer_AllocNameC
 
 // @f4 0x142bfdd60
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSSystemFileStreamer::AllocNameC'
 
 extern char AllocNameC_BSSystemFileStreamer;
 void BSFixedString_dtor(void *object);
@@ -6642,7 +6615,7 @@ void atexit_BSSystemFileStreamer_AllocNameC() { BSFixedString_dtor(&AllocNameC_B
 
 // @f4 0x142bfdd70
 namespace ns_atexit_BSTSingletonImplicit_instance_BSSystemFileStreamer {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSSystemFileStreamer::Streamer>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance_instance;
 void BSSystemFileStreamer_Streamer_dtor(void *object);

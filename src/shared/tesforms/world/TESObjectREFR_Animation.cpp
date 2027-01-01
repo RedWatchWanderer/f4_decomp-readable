@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectREFR_Animation in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -65,6 +66,7 @@
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "layout/BSTSmartPointer_WeaponAnimationGraphManagerHolder.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
 
 // @f4 0x140430510  shared/tesforms/world/TESObjectREFR_Animation.cpp:728
 namespace ns_TESObjectREFR_PopulateGraphProjectsToLoad {
@@ -318,7 +320,7 @@ struct SubObject;
 struct SubObjectVtable
 {
     void* m_pUnused[0x10 / 8];
-    void (*m_pRelease)(SubObject* aSelf);
+    void (*EventSuccessfullyProcessed)(SubObject* aSelf);
 };
 
 // The sub-object the call is made on.  src: reasoned name
@@ -337,7 +339,7 @@ struct SubHolder
 // Releases the sub-object.  src: reasoned name
 int TESObjectREFR_ProcessEvent_BSActiveGraphIfInactiveEvent(SubHolder* self)
 {
-    self->m_sub.m_pVtable->m_pRelease(&self->m_sub);
+    self->m_sub.m_pVtable->EventSuccessfullyProcessed(&self->m_sub);
     return Continue;
 }
 
@@ -1623,7 +1625,7 @@ extern "C" void BSFixedString_ctor(void* pString);
 // Initialises a smart pointer to null.  src: traced callee
 extern "C" void SubgraphIdentifier_ctor_BSSubGraphDataTypes(void* pPointer);
 
-// The object with two fixed strings, a pointer and a flag.  src: reasoned name
+// The object with two fixed strings, a pointer and a flag.  src: PDB 1.10.155 (name)
 struct BGSBehaviorRootData {
     uint8_t IdleManagerRootToUse[0x08];   // +0x00
     uint8_t BehaviorRootFilename[0x08];   // +0x08
@@ -2984,20 +2986,7 @@ uint32_t BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add(BSTArray_BSStati
 }   // namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add
 
 // @f4 0x140433660  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSActiveGraphIfInactiveEvent {
-struct BSTEventSinkBSActiveGraphIfInactiveEvent;  // BSTEventSink<BSActiveGraphIfInactiveEvent>
-
-// BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSActiveGraphIfInactiveEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSActiveGraphIfInactiveEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSActiveGraphIfInactiveEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSActiveGraphIfInactiveEvent
+template void BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140433740  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSActiveGraphIfInactiveEvent_RegisterSink {
@@ -3119,23 +3108,7 @@ void BSTEventSource_BSActiveGraphIfInactiveEvent_RegisterSink(BSTEventSource_BSA
 }   // namespace ns_BSTEventSource_BSActiveGraphIfInactiveEvent_RegisterSink
 
 // @f4 0x140433af0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSActiveGraphIfInactiveEvent {
-struct BSTEventSinkBSActiveGraphIfInactiveEvent;  // BSTEventSink<BSActiveGraphIfInactiveEvent>
-
-// BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSActiveGraphIfInactiveEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_BSActiveGraphIfInactiveEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBSActiveGraphIfInactiveEventPtrArray::BSTArray_RemoveFast_BSActiveGraphIfInactiveEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBSActiveGraphIfInactiveEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSActiveGraphIfInactiveEvent
+template void BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140433ed0  shared/tesforms/world/TESObjectREFR_Animation.cpp:406
 // src: PC_PDB_2019 0x140433ed0
@@ -3453,7 +3426,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b6a3a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Animation()
 {
@@ -3461,7 +3434,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectRE
 
 // @f4 0x142b6a3b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectREFR_Animation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectREFR_Animation()
 {
@@ -3470,7 +3443,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESOb
 
 // @f4 0x142b6a3c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Animation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Animation()
 {
@@ -3479,7 +3452,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREF
 
 // @f4 0x142b6a3d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR_Animation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR_Animation()
 {
@@ -3488,7 +3461,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR_Ani
 
 // @f4 0x142b6a3e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR_Animation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR_Animation()
 {
@@ -3497,7 +3470,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR_
 
 // @f4 0x142b6a3f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Animation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Animation()
 {

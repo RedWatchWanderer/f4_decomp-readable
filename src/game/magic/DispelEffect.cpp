@@ -126,6 +126,7 @@ CombatInventoryItem* CombatInventoryItem::DispelEffect_ctor(Actor* apCaster, Mag
 }   // namespace ns_DispelEffect_ctor
 
 // @f4 0x140c5c0c0  game/magic/DispelEffect.cpp:101
+// src: PDB 1.10.155 name DispelEffect::Instantiate.
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -147,8 +148,7 @@ struct Obj {
 };
 
 // Allocates and constructs an active effect instance under guarded TLS state.
-// src: reasoned name
-void* CreateEffect(void* a, void* b, void* c) {
+void* DispelEffect_Instantiate(void* a, void* b, void* c) {
     Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -705,7 +705,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd4fc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DispelEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DispelEffect()
 {
@@ -714,7 +714,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DispelEffec
 
 // @f4 0x142bd4fd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DispelEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DispelEffect()
 {
@@ -722,7 +722,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DispelEffect
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DispelEffect
 
 // @f4 0x142bd4fe0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DispelEffect()
 {

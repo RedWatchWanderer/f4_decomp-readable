@@ -581,7 +581,7 @@ extern "C" uint64_t BSTimer_GetHighPrecisionTime(void* timer);
 // Updates the frame timer with the elapsed time.  src: reasoned name
 extern "C" void BSTimer_Update_uint(void* timer, uint64_t elapsed);
 
-// The per-frame parameters handed to the renderer.  src: reasoned name
+// The per-frame parameters handed to the renderer.  src: PDB 1.10.155 (name)
 struct NiUpdateData {
     float fTime;         // 0x00
     uint64_t pCamera;  // 0x08
@@ -1054,7 +1054,7 @@ struct CullCellNodeFunctor
 
 extern void* pPlayer;
 extern void* tes_2;
-extern void* BGSTerrainManager_pActiveManager;
+extern BGSTerrainManager* BGSTerrainManager_pActiveManager;
 extern uint32_t WorldCameraMode_CulledCellNodes;
 
 void* WorldCameraMode_DetermineMapWorld();
@@ -1090,7 +1090,7 @@ void WorldCameraMode::ReturnWorldToNormal()
         pnonMapworld = TESWorldSpace_GetParentWorldSimple(pnonMapworld);
     }
 
-    BGSTerrainManager* pactiveManager = (BGSTerrainManager*)BGSTerrainManager_pActiveManager;
+    BGSTerrainManager* pactiveManager = BGSTerrainManager_pActiveManager;
     if (pactiveManager != 0 && pworld != 0)
     {
         if (pactiveManager != TESWorldSpace_GetTerrainManager(pworld, false))
@@ -1418,6 +1418,55 @@ struct Cls_ctx {
     uint16_t unk132;
 };
 
+struct NiAVObject {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void SetAppCulled(uint8_t);
+};
+
 extern "C" int CullCellNodeFunctor_operator_call(CullCellNodeFunctor* self, void* arCell)
 {
     uint32_t* table = &WorldCameraMode_CulledCellNodes;
@@ -1428,8 +1477,7 @@ extern "C" int CullCellNodeFunctor_operator_call(CullCellNodeFunctor* self, void
         if (ctx != nullptr && idx < ctx->unk132) {
             void* pcellNode = ctx->unk128[idx];
             if (pcellNode != nullptr) {
-                void** vtbl = *static_cast<void***>(pcellNode);
-                reinterpret_cast<void(*)(void*, uint8_t)>(vtbl[0x2d])(pcellNode, static_cast<uint8_t>(self->bCull));
+                reinterpret_cast<NiAVObject*>(pcellNode)->SetAppCulled(static_cast<uint8_t>(self->bCull));
             }
         }
         ++table;
@@ -1609,7 +1657,7 @@ int MoveMapRefFunctor_operator_call(Mgr* self, TESObjectREFR* apRef)
 namespace ns_BSTimer_GetHighPrecisionTickCount {
 extern uint64_t BSTimer_uiFrequency;  // the tick frequency
 
-// src: reasoned name. A timer holding its 64-bit start tick at +0.
+// src: PDB 1.10.155 (name). A timer holding its 64-bit start tick at +0.
 class BSTimer {
 public:
     uint64_t BSTimer_GetHighPrecisionTime();  // the current tick
@@ -1914,7 +1962,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bc4310
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode()
 {
@@ -1922,7 +1970,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCamera
 
 // @f4 0x142bc4320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTrait...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode()
 {
@@ -1931,7 +1979,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCam
 
 // @f4 0x142bc4330
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode()
 {
@@ -1940,7 +1988,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCamer
 
 // @f4 0x142bc4340
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSB...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode()
 {
@@ -1949,7 +1997,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMod
 
 // @f4 0x142bc4350
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode()
 {
@@ -1958,7 +2006,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_World
 
 // @f4 0x142bc4360
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode()
 {
@@ -1967,7 +2015,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraM
 
 // @f4 0x142bc4370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode()
 {
@@ -1976,7 +2024,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMod
 
 // @f4 0x142bc4380
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode()
 {

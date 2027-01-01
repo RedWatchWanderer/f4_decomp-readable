@@ -191,7 +191,7 @@ public:
     virtual void GetBoundMax();
     virtual void GetScale();
     virtual void SetScale();
-    virtual NiPoint3 GetDisplayLocation() const;
+    virtual NiPoint3 GetLookingAtLocation() const;
 
     BSPointerHandle<TESObjectREFR> GetHandle();
     DoorTeleportData* GetTeleport() const;
@@ -261,7 +261,7 @@ HUDMarkerData::HUDMarkerData(
         ? fDoorMarkerDisplayHeight.uValue.f
         : fFloatQuestMarkerFloatHeight.uValue.f;
 
-    SetMarkerLocation(tMarkerLocation, arTargetREFR.GetDisplayLocation(), zCorrection);
+    SetMarkerLocation(tMarkerLocation, arTargetREFR.GetLookingAtLocation(), zCorrection);
 
     NiPoint3 TargetDisplacementToPlayer =
         arTargetREFR.data.Location - pPlayer->data.Location;

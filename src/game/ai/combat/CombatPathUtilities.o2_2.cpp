@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatPathUtilities in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -23,6 +24,7 @@
 #include "NiPoint3.h"
 #include "shared/CombatPathT.h"
 #include "types/CombatPathingGoalPolicyFollow.h"
+#include "BSTArray.inl"
 
 // @f4 0x141216160
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatPathUtilities_32 {
@@ -7514,22 +7516,7 @@ void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFollow_CombatPath
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard
 
 // @f4 0x14121be00  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTTuple3_NiPoint3 {
-struct BSTTuple3UintFloatNiPoint3;  // BSTTuple3<uint,float,NiPoint3>
-
-// BSTArray<BSTTuple3<uint,float,NiPoint3>, BSTArrayHeapAllocator>
-struct BSTTuple3UintFloatNiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTuple3UintFloatNiPoint3Array::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 20  /* sizeof(BSTTuple3<uint,float,NiPoint3>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTTuple3_NiPoint3
+template unsigned int BSTArray<BSTTuple3<unsigned int,float,NiPoint3>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14121be40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTTuple_BGSWorldLocation {
@@ -7551,22 +7538,11 @@ uint32_t BSTTupleBGSWorldLocationFloatArray::AddUninitialized()
 
 // @f4 0x14121be80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_AddUninitialized {
-struct BSPathingStart;  // BSPathingStart
-class ScrapHeap;
-
-// BSTArray<BSPathingStart, BSScrapArrayAllocator>
-struct BSPathingStartArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSPathingStart {
+    uint64_t f[7];   // size 0x38
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathingStartArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 56  /* sizeof(BSPathingStart) */);
-}
 }   // namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_AddUninitialized::BSPathingStart, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14121bec0  bspathfinding/BSPathingSolution.h:396
 extern "C" void* BSPathingLocation_ctor_2(void* self);
@@ -8417,25 +8393,7 @@ void* CombatPathT_BuildPath_CombatPath_CombatPathRequestWeightedMultiGoal_Combat
 }   // namespace ns_CombatPathT_BuildPath_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
 // @f4 0x14121d1b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTTuple3_NiPoint3 {
-struct BSTTuple3UintFloatNiPoint3;  // BSTTuple3<uint,float,NiPoint3>
-
-// BSTArray<BSTTuple3<uint,float,NiPoint3>, BSTArrayHeapAllocator>
-struct BSTTuple3UintFloatNiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTuple3UintFloatNiPoint3Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTTuple3_NiPoint3
+template void BSTArray<BSTTuple3<unsigned int,float,NiPoint3>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14121d1e0  game/ai/combat/CombatPathUtilities.h:113
 namespace ns_CombatPathingSolution_Clear {
@@ -8671,7 +8629,7 @@ struct CombatPathingRequestStandard {
 struct PathVtbl {
     void (*destroy)(CombatPathingRequestStandard* self, int flags);      // +0
     void* pad008;
-    void (*notify)(CombatPathingRequestStandard* self, CombatPathingRequestStandard* other);   // +0x10
+    void (*CopyTo)(CombatPathingRequestStandard* self, CombatPathingRequestStandard* other);   // +0x10
 };
 
 // Creates a standard pathing request and installs it in the slot.  src: reasoned name
@@ -8689,7 +8647,7 @@ CombatPathingRequestStandard* CombatPathRequest_CombatPathingRequestStandard_Clo
     }
 
     CombatPathingRequestStandard* old = *slot;
-    ((PathVtbl*)old->vtable)->notify(old, obj);
+    ((PathVtbl*)old->vtable)->CopyTo(old, obj);
 
     CombatPathingRequestStandard* current = *slot;
     if (obj != current) {

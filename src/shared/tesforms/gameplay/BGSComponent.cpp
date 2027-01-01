@@ -86,8 +86,8 @@ uint64_t BGSComponent_ctor(uint64_t self)
 }   // namespace ns_BGSComponent_ctor
 
 // @f4 0x1402cd480  shared/tesforms/gameplay/BGSComponent.cpp:54
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields98AndA0(uint8_t* fields) {
+// src: PDB 1.10.155 name BGSComponent::InitializeData; description (ours): initializes the selected object fields to their observed default values.
+void BGSComponent_InitializeData(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 152) = 0;
     *reinterpret_cast<uint64_t*>(fields + 160) = 0;
 }

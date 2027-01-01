@@ -1273,7 +1273,7 @@ class NiTexture;
 class BSLight : public NiRefObject {
 public:
     virtual void SetLight(NiLight*);
-    virtual bool IsShadowLight() const;
+    virtual bool GetIsShadowLight() const;
 
     void InsertUnusedFence();
     void RemoveUnusedGeom();
@@ -1309,7 +1309,7 @@ void ShadowSceneNode::UpdateQueuedLight(BSLight* apSSLight)
 {
     MemoryContext context(27);
 
-    if (!apSSLight->IsShadowLight() || (pBSPortalGraph && pBSPortalGraph->lMultiBoundRoomList.size != 0)) {
+    if (!apSSLight->GetIsShadowLight() || (pBSPortalGraph && pBSPortalGraph->lMultiBoundRoomList.size != 0)) {
         NiLight* pNiLight = apSSLight->spLight.ptr;
         if ((pNiLight->m_uFlags & 1) != 0 || pNiLight->m_fDimmer < 0.05f) {
             apSSLight->RemoveAllObjects();
@@ -1317,11 +1317,11 @@ void ShadowSceneNode::UpdateQueuedLight(BSLight* apSSLight)
             apSSLight->pPortalGraph = pBSPortalGraph;
             const bool bUseMainScene = apSSLight->bDynamicLight && (this == BSShaderManager_St);
 
-            if (!apSSLight->IsShadowLight()) {
+            if (!apSSLight->GetIsShadowLight()) {
                 apSSLight->InsertUnusedFence();
             }
 
-            BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>* paccumA = apSSLight->IsShadowLight() ? &apSSLight->kAccumArray : nullptr;
+            BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>* paccumA = apSSLight->GetIsShadowLight() ? &apSSLight->kAccumArray : nullptr;
             if (paccumA) {
                 paccumA->Clear(false);
                 UpdateQueuedLightHelper_AddToAccumArray(this, apSSLight, paccumA, bUseMainScene);
@@ -1344,13 +1344,13 @@ void ShadowSceneNode::UpdateQueuedLight(BSLight* apSSLight)
                 }
             }
 
-            if (!apSSLight->IsShadowLight()) {
+            if (!apSSLight->GetIsShadowLight()) {
                 apSSLight->RemoveUnusedGeom();
             }
         }
     }
 
-    if (apSSLight->spGoboTexture && !apSSLight->IsShadowLight()) {
+    if (apSSLight->spGoboTexture && !apSSLight->GetIsShadowLight()) {
         apSSLight->UpdateGoboProjection();
     }
 }

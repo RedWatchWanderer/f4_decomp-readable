@@ -214,7 +214,7 @@ namespace BSRandom
 
 struct CombatMember
 {
-    BSPointerHandle<Actor> hActor;  // name guessed
+    BSPointerHandle<Actor> hActor;  // src: PDB 1.10.155 (name)
     float fWeightedDPS;           // meaning unknown
     uint64_t uiUnknown08;           // meaning unknown
     uint64_t spCluster;           // meaning unknown
@@ -253,11 +253,6 @@ namespace ns_BSTArray_Add_CombatStrengthActorData_CombatMember {
 // BSTArray<CombatStrengthActorData,BSScrapArrayAllocator>::Add<CombatMember*,CombatHandlePtr<Actor> >
 // (Game/AI/Combat/CombatGroup.cpp): appends one entry built from a member and its actor handle.
 
-
-
-class Actor : public TESObjectREFR
-{
-};
 
 
 // src: PC_PDB_2019
@@ -322,11 +317,6 @@ namespace ns_BSTArray_Add_CombatTarget {
 // BSTArray<CombatStrengthActorData,BSScrapArrayAllocator>::Add<CombatMember*,CombatHandlePtr<Actor> >
 // (Game/AI/Combat/CombatGroup.cpp): appends one entry built from a member and its actor handle.
 
-
-
-class Actor : public TESObjectREFR
-{
-};
 
 
 // src: PC_PDB_2019

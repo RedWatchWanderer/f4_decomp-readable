@@ -734,7 +734,7 @@ class Actor;
 
 float Actor_GetWidth(void* object);  // the measured value
 
-// src: reasoned name (the first parameter is the unused owner). Returns the object's value scaled by real_3f000000.
+// src: PDB 1.10.155 (name) (the first parameter is the unused owner). Returns the object's value scaled by real_3f000000.
 float CombatPositionMap::CalculateLOFRadius(Actor* apActor) const
 {
     return Actor_GetWidth(apActor) * 0.5f;
@@ -2567,7 +2567,7 @@ struct PlayerCharacter {
     void* QBulletAutoAim();
 };
 
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
+// src: PDB 1.10.155 (name) (one instance of a member getter). Returns the address of the embedded member.
 void* PlayerCharacter::QBulletAutoAim()
 {
     return member;
@@ -3160,7 +3160,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc5b90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap()
 {
@@ -3169,7 +3169,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPosit
 
 // @f4 0x142bc5ba0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositionMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositionMap()
 {
@@ -3178,7 +3178,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositi
 
 // @f4 0x142bc5bb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap()
 {
@@ -3187,7 +3187,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap()
 
 // @f4 0x142bc5c00
 namespace ns_atexit_registerCombatPositionTracker {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatPositionTracker'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatPositionTracker;

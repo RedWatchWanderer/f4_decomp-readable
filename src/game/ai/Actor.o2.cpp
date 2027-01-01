@@ -889,7 +889,6 @@ public:
     unsigned int uiFlags;             // 0x43c
 };
 
-template <class T> class NiPointer { public: T* m_pObject; };
 extern NiPointer<PlayerCharacter> pPlayer;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -898,7 +897,7 @@ extern "C" float Calendar_GetHour(Calendar* apCalendar);
 unsigned int* AIProcess_GetCurrentFurnitureHandle(void* apProcess, unsigned int* apOutHandle);
 
 void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayerXP) {
-    if ((void*)this == pPlayer.m_pObject) {
+    if ((void*)this == pPlayer) {
         return;
     }
 
@@ -918,9 +917,9 @@ void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayer
     }
 
     if (abValue && !IsPlayerTeammate()) {
-        pPlayer.m_pObject->iTeammateCount++;
+        pPlayer->iTeammateCount++;
     } else if (!abValue && IsPlayerTeammate()) {
-        pPlayer.m_pObject->iTeammateCount--;
+        pPlayer->iTeammateCount--;
     }
 
     m_uFlags.SetBit(abValue, 0x4000000u);
@@ -953,7 +952,7 @@ void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayer
         return;
     }
     if (this == TESObjectREFR_pPlayerRefr) {
-        if (!pPlayer.m_pObject->GetUnderAIControl()) {
+        if (!pPlayer->GetUnderAIControl()) {
             return;
         }
         if (pCurrentProcess) {
@@ -978,8 +977,8 @@ void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayer
 }   // namespace ns_Actor_SetPlayerTeammate
 
 // @f4 0x140da73d0  game/ai/Actor.cpp:24392
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask8000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetAttackOnSight; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetAttackOnSight(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x8000;
     } else {
@@ -1000,8 +999,8 @@ void SetDwordBitAt43CMask40000(uint32_t* fields, bool abEssential) {
 }   // namespace ns_Actor_SetEssential
 
 // @f4 0x140da7410  game/ai/Actor.cpp:2236
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask80000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetProtected; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetProtected(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x80000;
     } else {
@@ -1010,8 +1009,8 @@ void SetDwordBitAt43CMask80000(uint32_t* fields, bool enabled) {
 }
 
 // @f4 0x140da7430  game/ai/Actor.cpp:2243
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask400000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetSceneRotationHeadTrack; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetSceneRotationHeadTrack(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x400000;
     } else {
@@ -1020,8 +1019,8 @@ void SetDwordBitAt43CMask400000(uint32_t* fields, bool enabled) {
 }
 
 // @f4 0x140da7450  game/ai/Actor.cpp:2250
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask1000000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetCrimeSearch; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetCrimeSearch(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x1000000;
     } else {
@@ -1042,8 +1041,8 @@ void SetDwordBitAt43CMask2000000(uint32_t* fields, bool abMoving) {
 }   // namespace ns_Actor_SetMovingIntoLoadedArea
 
 // @f4 0x140da7490  game/ai/Actor.cpp:2264
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask4000000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetNotShowOnStealthMeter; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetNotShowOnStealthMeter(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x4000000;
     } else {
@@ -1379,7 +1378,7 @@ void* AIProcess_GetPackageThatIsRunning_2(Part* part)
 int AIProcess_GetPackageThatIsRunning_2(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -2252,7 +2251,7 @@ void* AIProcess_GetActorKnowledge(Part* part, void* target)
 int AIProcess_GetActorKnowledge(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -2432,7 +2431,7 @@ extern "C" void* AIProcess_CreateActorKnowledge(AIProcess* owner, Actor* context
 extern "C" LookupRecord* ActorKnowledge_RequestDetectionState(void* table, uint32_t index);
 
 // Reports whether the record selected for the given source has bit 2 set.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool Actor::RequestLOS(Actor* apTarget, uint32_t aePriority)
 {
     AIProcess* owner;
@@ -2458,7 +2457,7 @@ struct AIState
     unsigned char ucProcessLevel;  // +0xDF
 };
 
-// The owner of the AI state, reached through the actor.  src: reasoned name
+// The owner of the AI state, reached through the actor.  src: PDB 1.10.155 (name)
 struct Actor
 {
     char pad0[0x300];
@@ -2476,7 +2475,7 @@ struct AIProcess
 void* AIProcess_CreateActorKnowledge(AIState* aState, void* aOwner, void* aTarget);
 void* ActorKnowledge_RequestDetectionState(void* aProcess, int aMode);
 
-// True when the actor has a live AI process whose flag is set.  src: reasoned name
+// True when the actor has a live AI process whose flag is set.  src: PDB 1.10.155 (name)
 bool Actor::Request360LOS(Actor* apTarget, int aePriority)
 {
     if (apTarget)
@@ -3754,7 +3753,7 @@ float Actor::CalculateNormalizedLightLevel() const
 
 // @f4 0x140dac3b0  game/ai/Actor.cpp:16082
 namespace ns_Actor_GetHeadTrackConeAngle {
-extern uint8_t FixedStrings_strMaxHeadTrackAngle;
+extern BSFixedString FixedStrings_strMaxHeadTrackAngle;
 inline bool HasNumericQueryFlag(uint32_t flags) { return (flags >> 15) & 1; }
 // src: reasoned — evaluates a flagged numeric property and applies its unit
 // conversion.
@@ -3764,7 +3763,7 @@ float GetConvertedNumericProperty(Actor* object) {
   float fresult = 0.0f;
   if (HasNumericQueryFlag(static_cast<uint32_t>(state->Data.iFlags))) {
     void *component = reinterpret_cast<uint8_t*>(data) + 0x48;
-    reinterpret_cast<IAnimationGraphManagerHolder*>(component)->GetGraphVariableImpl(*reinterpret_cast<const BSFixedString*>(&FixedStrings_strMaxHeadTrackAngle), fresult);
+    reinterpret_cast<IAnimationGraphManagerHolder*>(component)->GetGraphVariableImpl(FixedStrings_strMaxHeadTrackAngle, fresult);
   }
   fresult *= 2.0f;
   return fresult;
@@ -3791,7 +3790,7 @@ public:
     bool UsesAggroRadius() const { return (iModifiedInterruptFlag >> 6) & 1; }
 };
 
-bool HasOptionalByteAt10Offset575(const unsigned char* const* processState);
+bool AIProcess_GetCommandState(const unsigned char* const* processState);
 
 class AIProcess {
     const unsigned char* processState[3];
@@ -3799,7 +3798,7 @@ class AIProcess {
 public:
     ActorPackage* GetActorPackageThatIsRunning();
     ActorPackage* GetCurrentActorPackage() { return CurrentPackage.pPackage ? &CurrentPackage : nullptr; }
-    bool HasAggroRadiusOverride() const { return HasOptionalByteAt10Offset575(processState); }
+    bool HasAggroRadiusOverride() const { return AIProcess_GetCommandState(processState); }
 };
 
 class NiPoint3A {
@@ -4134,7 +4133,7 @@ inline void ReleasePathObject(PathObject* pObject)
 }
 
 // Returns the fly-land request id when the context resolves to one, else 0.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 int32_t Actor::GetFlightLandingRequestType()
 {
     PathObject* pObject = NULL;
@@ -6114,7 +6113,7 @@ struct IMovementState {
     virtual void DoGetCollisionFilter();
     virtual void DoCanRotate();
     virtual void DoUpdatePathingRequest();
-    virtual void GetFaceTargetInfo(NiPoint3& source, NiPoint3& orientation) const;
+    virtual void DoGetFaceTargetSource(NiPoint3& source, NiPoint3& orientation) const;
 };
 
 class Actor {
@@ -6123,7 +6122,8 @@ public:
 
     char pad00[0x128];
     IMovementState positionSource;
-    char pad148[0x1f0];
+    char pad148[0x1E8];
+    CombatController* spMovementController; // +0x318
     char pad318[8];
     CombatController* pCombatController;
 };
@@ -6133,7 +6133,7 @@ extern NiPoint3& CombatUtilities_CalculateHeadingVector(float heading, NiPoint3&
 // src: PC_PDB_2019 0x140dafcc0
 bool Actor::GetLookAtVector(NiPoint3& arVector) const
 {
-    CombatController* link = *(CombatController**)((uint8_t*)this + 0x318);
+    CombatController* link = this->spMovementController;
     bool result = false;
     if (link) {
         IMovementQueryState* pqueryState = link->GetInterface(IMovementQueryState_TypeString);
@@ -6148,7 +6148,7 @@ bool Actor::GetLookAtVector(NiPoint3& arVector) const
                 if (index <= 1) {
                     NiPoint3 faceTargetSource;
                     NiPoint3 faceTargetOrientation;
-                    positionSource.GetFaceTargetInfo(faceTargetSource, faceTargetOrientation);
+                    positionSource.DoGetFaceTargetSource(faceTargetSource, faceTargetOrientation);
 
                     float dx = faceTarget->x - faceTargetSource.x;
                     float dy = faceTarget->y - faceTargetSource.y;
@@ -6547,7 +6547,7 @@ private:
     typedef NiPoint3* (*LOSMethod)(const Actor*, NiPoint3*, ACTOR_LOS_LOCATION);
     struct VTable {
         void* precedingLOS[0x898 / sizeof(void*)];
-        LOSMethod calculateLOSLocation;
+        LOSMethod CalculateLOSLocation;
     };
     const VTable* vtable;
     char precedingActorState[0x128 - sizeof(void*)];
@@ -6584,7 +6584,7 @@ bool Actor::ComputePathLookAtPoint(float afMinDist, float afMaxDist, float afTim
         }
         if (bret) {
             const float heightOffset = fLookAtPointZOffsetS_uValue_str;
-            const NiPoint3* eyeLocation = vtable->calculateLOSLocation(this, &fignore.eyeLocation, ACTOR_LOS_LOCATION_EYE);
+            const NiPoint3* eyeLocation = vtable->CalculateLOSLocation(this, &fignore.eyeLocation, ACTOR_LOS_LOCATION_EYE);
             arOutLookAtPoint.z += eyeLocation->z - GetLocationOnActor().z - heightOffset;
         }
     }
@@ -6945,8 +6945,8 @@ class TESObjectREFR;
 
 struct RefVtbl {
     void* unk000[147];
-    void (*unk498)(const TESObjectREFR* self, NiPoint3* out);
-    void (*unk4a0)(const TESObjectREFR* self, NiPoint3* out);
+    void (*GetBoundMin)(const TESObjectREFR* self, NiPoint3* out);
+    void (*GetBoundMax)(const TESObjectREFR* self, NiPoint3* out);
 };
 
 // src: PC_PDB_2019 0x1403f8540
@@ -6982,9 +6982,9 @@ public:
 float Actor::CalculateCachedForwardLength() const
 {
     NiPoint3 boundMax;
-    vtbl->unk4a0(this, &boundMax);
+    vtbl->GetBoundMax(this, &boundMax);
     NiPoint3 boundMin;
-    vtbl->unk498(this, &boundMin);
+    vtbl->GetBoundMin(this, &boundMin);
     float result;
     float length = boundMax.y;
     if (length - boundMin.y > 0.0f) {
@@ -7005,7 +7005,7 @@ float Actor::CalculateCachedForwardLength() const
 // @f4 0x140db0e90  game/ai/Actor.cpp:5115
 
 
-// Actor_PrecalculateCachedValues: Actor::PrecalculateCachedValues  // src: PDB 1.10.155
+// Actor::PrecalculateCachedValues: Actor::PrecalculateCachedValues  // src: PDB 1.10.155
 
 void Actor_CalculateCachedRadius(void* actor);
 void Actor_CalculateCachedWidth(void* actor);
@@ -7017,10 +7017,10 @@ void Actor_CalculateCachedDPS(void* actor);
 struct CachedValuesVTable
 {
     unsigned char pad0[0x788];
-    void (*inCombatantFaction)(void* actor);
+    void (*CalculateCachedOwnerIsInCombatantFaction)(void* actor);
     unsigned char pad1[0x160];
-    void (*ownerIsUndead)(void* actor);
-    void (*ownerIsNPC)(void* actor);
+    void (*CalculateCachedOwnerIsUndead)(void* actor);
+    void (*CalculateCachedOwnerIsNPC)(void* actor);
 };
 
 void Actor::PrecalculateCachedValues()
@@ -7033,22 +7033,22 @@ void Actor::PrecalculateCachedValues()
     Actor_CalculateCachedEyeLevel(this);
 
     CachedValuesVTable* vtable = *(CachedValuesVTable**)this;
-    vtable->ownerIsNPC(this);
+    vtable->CalculateCachedOwnerIsNPC(this);
     vtable = *(CachedValuesVTable**)this;
-    vtable->ownerIsUndead(this);
+    vtable->CalculateCachedOwnerIsUndead(this);
     vtable = *(CachedValuesVTable**)this;
-    vtable->inCombatantFaction(this);
+    vtable->CalculateCachedOwnerIsInCombatantFaction(this);
 }
 
 
 // @f4 0x140db0f00  game/ai/Actor.cpp:5106
 namespace ns_Actor_SetAllowWarpOnFailureInDialogue {
-extern "C" void* IMovementSetWarp_TypeString;
+extern "C" BSFixedString IMovementSetWarp_TypeString;
 
 extern "C" void Actor_SetAllowWarpOnFailureInDialogue(Actor* self, bool aValue)
 {
     void* inner = self->spMovementController.pPtr;
-    void* pfailSafeWarp = reinterpret_cast<MovementControllerNPC*>(inner)->GetInterface(*reinterpret_cast<const BSFixedString*>(&IMovementSetWarp_TypeString));
+    void* pfailSafeWarp = reinterpret_cast<MovementControllerNPC*>(inner)->GetInterface(IMovementSetWarp_TypeString);
     if (pfailSafeWarp != nullptr) {
         void** rvt = *reinterpret_cast<void***>(pfailSafeWarp);
         reinterpret_cast<void (*)(void*, uint8_t)>(rvt[5])(pfailSafeWarp, aValue);
@@ -7342,7 +7342,7 @@ uint32_t Actor_OnUpdateRequestImmediate(char* self)
 
 // @f4 0x140db1f10  game/ai/Actor.cpp:32696
 namespace ns_Actor_OnPathFailed {
-extern "C" void* IMovementSetWarp_TypeString;
+extern "C" BSFixedString IMovementSetWarp_TypeString;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
 extern "C" void BSPathEventManager_TriggerEvents(void* a, void* b, void* c);
 
@@ -7362,7 +7362,7 @@ struct MovementMessagePathFailed {
 extern "C" uint32_t Actor_OnPathFailed(Actor* self, MovementMessagePathFailed* arPathFailedMessage)
 {
     void* obj = self->spMovementController;
-    void* pfailSafeWarp = reinterpret_cast< ::MovementControllerNPC*>(obj)->GetInterface(*reinterpret_cast<const BSFixedString*>(&IMovementSetWarp_TypeString));
+    void* pfailSafeWarp = reinterpret_cast< ::MovementControllerNPC*>(obj)->GetInterface(IMovementSetWarp_TypeString);
     if (pfailSafeWarp != nullptr) {
         void** vtbl2 = *reinterpret_cast<void***>(pfailSafeWarp);
         typedef void (__fastcall *Fn8)(void*, void*, void*);
@@ -7514,7 +7514,7 @@ enum ForEachResult { Stop, Continue };
 class MovementMessagePathCleared;
 class Actor;
 
-bool HasOptionalByteAt10Offset57F(const unsigned char* const* process);
+bool AIProcess_GetApproachingAutoTeleportDoor(const unsigned char* const* process);
 
 class AIProcess {
 public:
@@ -7525,7 +7525,7 @@ public:
     FADE_STATE GetFadeState() const;
     bool ShouldRestoreFadeOnPathCleared() const
     {
-        return HasOptionalByteAt10Offset57F(reinterpret_cast<const unsigned char* const*>(this));
+        return AIProcess_GetApproachingAutoTeleportDoor(reinterpret_cast<const unsigned char* const*>(this));
     }
     void ForceFadeToNormal(Actor* actor);
 
@@ -8374,7 +8374,7 @@ namespace ns_Actor_IsHorse {
 // The sub-object's vtable: slot 1 takes the payload and a flag.  src: reasoned name
 struct SubVtbl {
     void* m_pad00;                                        // +0x00
-    void (*slot1)(void* self, void* pPayload, uint32_t uFlags);  // +0x08
+    void (*HasKeyword)(void* self, void* pPayload, uint32_t uFlags);  // +0x08
 };
 
 // The sub-object at +0x50.  src: reasoned name
@@ -8398,13 +8398,13 @@ struct Target {
 // Looks the world object up.  src: traced callee
 extern "C" Target* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(void* self);
 
-// Forwards the payload to the sub-object's slot.  src: reasoned name
+// Forwards the payload to the sub-object's slot.  src: PDB 1.10.155 (name)
 void Actor::IsHorse()
 {
     Target* pTarget = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(this);
 
     SubObject* pSub = &m_kSub50;
-    pSub->m_pVtable->slot1(pSub, pTarget->m_pField660, 0);
+    pSub->m_pVtable->HasKeyword(pSub, pTarget->m_pField660, 0);
 }
 }   // namespace ns_Actor_IsHorse
 
@@ -9700,7 +9700,7 @@ namespace ns_Actor_CalculateMount {
 // src: reasoned name
 struct CheckVtable {
     void* pad00;                                            // +0x00
-    bool (*check)(void* self, void* value, uint32_t flags);  // +0x08
+    bool (*HasKeyword)(void* self, void* value, uint32_t flags);  // +0x08
 };
 
 // The checker subobject embedded at +0x50.  src: reasoned name
@@ -9734,10 +9734,10 @@ void RefreshCheckedState(Actor* self)
     ValueSource* source = (ValueSource*)BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     Checker* checker = &self->checker;
 
-    bool checked = checker->vtable->check(checker, source->value, 0);
+    bool checked = checker->vtable->HasKeyword(checker, source->value, 0);
     if (!checked) {
         void* fallback = InteractionUtils_GetPassengerMountKeyword();
-        checked = checker->vtable->check(checker, fallback, 0);
+        checked = checker->vtable->HasKeyword(checker, fallback, 0);
     }
 
     if (checked) {
@@ -11337,7 +11337,7 @@ bool Actor_GetFreezeGraphLocomotionChannel(Actor* self)
 namespace ns_Actor_FreezeGraphLocomotionChannel {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -11573,14 +11573,14 @@ namespace ns_Actor_ReDressIfNeeded {
 extern "C" void AIProcess_Set3DUpdateFlag(void* object, uint32_t mode);
 
 // The settings object hung off +0x300.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char pad0[0xdf];
     uint8_t ucProcessLevel;  // +0xdf
 };
 
 // The owner of the settings object.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char pad0[0x300];
     AIProcess* pCurrentProcess;  // +0x300
@@ -12219,7 +12219,7 @@ namespace ns_Actor_GetLookAt {
 struct Part;
 bool AIProcess_GetLookAt(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -12500,7 +12500,7 @@ namespace ns_Actor_GetPlayerActivated {
 struct Part;
 bool AIProcess_GetPlayerActivated(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -12628,7 +12628,7 @@ namespace ns_Actor_ShouldBeAvoided {
 // Stand-in for the callback table reached through the owner at +0x50.
 struct CallbackTable {
     void* reserved;
-    bool (*invoke)(void* target, void* value, uint32_t unused);
+    bool (*HasKeyword)(void* target, void* value, uint32_t unused);
 };
 
 // Stand-in for the object reached through the owner at +0x418.
@@ -12657,7 +12657,7 @@ bool Actor::ShouldBeAvoided() {
         {
             CallbackTable* callbacks = this->callbacks;
             void* value = InteractionUtils_GetCutNavmeshWhenLandedKeyword(this);
-            if (!callbacks->invoke(&this->callbacks, value, 0)) {
+            if (!callbacks->HasKeyword(&this->callbacks, value, 0)) {
                 return true;
             }
         }
@@ -12771,8 +12771,8 @@ class TESObjectREFR {
 protected:
     struct VTable {
         void* earlierMethods[0x420 / sizeof(void*)];
-        bool (*detachHavok)(TESObjectREFR*, NiAVObject*);
-        void (*initHavok)(TESObjectREFR*);
+        bool (*DetachHavok)(TESObjectREFR*, NiAVObject*);
+        void (*InitHavok)(TESObjectREFR*);
     };
 
     const VTable& GetVTable() const { return **reinterpret_cast<const VTable* const*>(this); }
@@ -12813,9 +12813,9 @@ void Actor::ResetHavokPhysics()
         froll = pcon->fRollAngle;
     }
 
-    GetVTable().detachHavok(this, 0);
+    GetVTable().DetachHavok(this, 0);
     RemoveCharController();
-    GetVTable().initHavok(this);
+    GetVTable().InitHavok(this);
     const bool havokInitialized = pLoadedData ? pLoadedData->havokInitialized : false;
     if (havokInitialized)
         spExtraList->RestoreSavedHavokData(this);
@@ -16236,13 +16236,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
 {
@@ -16313,14 +16306,14 @@ bool Actor::ShouldRespondToActorCollision(const MovementMessageActorCollision&,
         goto fail;
     if (((::Actor *)this)->IsInCombat())
         goto fail;
-    if (!aspOtherActor.m_pObject)
+    if (!aspOtherActor.getPtr())
         goto fail;
     if (!(pCurrentProcess->GetFollowTarget() == hPlayer
         || !pRace || pRace->Data_eRaceSize < 2
         || (void *)((::Actor *)this)->GetVisualsRace() == PowerArmor::GetPowerArmorRace()))
         goto fail;
     {
-        const char* pState = (const char*)aspOtherActor.m_pObject + 0x128;
+        const char* pState = (const char*)aspOtherActor.getPtr() + 0x128;
         if (((ActorState *)pState)->DoGetSprinting())
             return true;
         if (!GetMoving())
@@ -16483,7 +16476,7 @@ enum SIT_SLEEP_STATE
 
 
 unsigned int* AIProcess_GetOccupiedFurniture(const AIProcess* apProcess, unsigned int* apHandle);
-bool HasOptionalByteAt8Offset4B7(const unsigned char* const* apData);
+bool AIProcess_HasStartedFurnitureAnimation(const unsigned char* const* apData);
 
 // ActorState.h layout, with the protected sit/sleep virtual this override needs
 class ActorState : public IMovementState
@@ -16548,7 +16541,7 @@ SIT_SLEEP_STATE Actor::DoGetSitSleepState() const
         unsigned int hFurniture;
         bsleeping = pCurrentProcess->GetIsFurnitureForSleeping(*AIProcess_GetOccupiedFurniture(pCurrentProcess, &hFurniture) != 0);
         // Q14: cast only to pass the parameter type the shared map gives this helper.
-        bplayedAnim = HasOptionalByteAt8Offset4B7(reinterpret_cast<const unsigned char* const*>(pCurrentProcess));
+        bplayedAnim = AIProcess_HasStartedFurnitureAnimation(reinterpret_cast<const unsigned char* const*>(pCurrentProcess));
     }
     // Q14: outer zero test kept on purpose (game tests 0 before the case ladder); same logic, shapes code only.
     if (nInteractingState != 0) {
@@ -18376,7 +18369,7 @@ public:
     uint8_t ucProcessLevel;
 };
 
-extern bool HasOptionalByteAt10Offset57F(const uint8_t* const* apValue);
+extern bool AIProcess_GetApproachingAutoTeleportDoor(const uint8_t* const* apValue);
 
 class Actor
 {
@@ -18398,7 +18391,7 @@ void Actor::CancelTeleportPathFadeOut()
 {
     if (GetProcessLevel() == PROCESS_TYPE_HIGH &&
         pCurrentProcess->GetFadeState() == AIProcess::FADE_STATE_NORMAL &&
-        HasOptionalByteAt10Offset57F((const uint8_t* const*)pCurrentProcess))
+        AIProcess_GetApproachingAutoTeleportDoor((const uint8_t* const*)pCurrentProcess))
     {
         pCurrentProcess->ForceFadeToNormal(this);
     }
@@ -18882,15 +18875,8 @@ void CachedUtils_SetCachedRadius(const Actor& arOwner, float afRadius)
 // @f4 0x140dc5d40  game/ai/Actor.cpp:477
 namespace ns_CachedUtils_SetCachedWidth {
 
-struct Actor;
 struct AIProcess;
 struct Type2_58;
-
-struct Actor
-{
-	char pad00[0x300];
-	AIProcess* pCurrentProcess;
-};
 
 struct AIProcess
 {
@@ -18921,15 +18907,8 @@ void CachedUtils_SetCachedWidth(const Actor& arOwner, float afWidth)
 // @f4 0x140dc5d70  game/ai/Actor.cpp:483
 namespace ns_CachedUtils_SetCachedLength {
 
-struct Actor;
 struct AIProcess;
 struct Type2_58;
-
-struct Actor
-{
-	char pad00[0x300];
-	AIProcess* pCurrentProcess;
-};
 
 struct AIProcess
 {
@@ -18960,15 +18939,8 @@ void CachedUtils_SetCachedLength(const Actor& arOwner, float afLength)
 // @f4 0x140dc5da0  game/ai/Actor.cpp:489
 namespace ns_CachedUtils_SetCachedForwardLength {
 
-struct Actor;
 struct AIProcess;
 struct Type2_58;
-
-struct Actor
-{
-	char pad00[0x300];
-	AIProcess* pCurrentProcess;
-};
 
 struct AIProcess
 {
@@ -18999,15 +18971,8 @@ void CachedUtils_SetCachedForwardLength(const Actor& arOwner, float afLength)
 // @f4 0x140dc5dd0  game/ai/Actor.cpp:495
 namespace ns_CachedUtils_SetCachedEyeLevel {
 
-struct Actor;
 struct AIProcess;
 struct Type2_58;
-
-struct Actor
-{
-	char pad00[0x300];
-	AIProcess* pCurrentProcess;
-};
 
 struct AIProcess
 {
@@ -19996,7 +19961,7 @@ class Actor;
 
 struct ActorVtbl {
     void* unknownSlots[122];
-    void (*AddObjectToContainer)(Actor* actor, TESBoundObject* object, BSTSmartPointer_ExtraDataList extraList, int count, void* fromRef, int reason);  // 3d0
+    void (*AddObjecttoContainer)(Actor* actor, TESBoundObject* object, BSTSmartPointer_ExtraDataList extraList, int count, void* fromRef, int reason);  // 3d0
 };
 
 class Actor {
@@ -20028,10 +19993,10 @@ bool AddLevItemToActor(TESLevItem* apItem, Actor& arActor) {
                             }
                         }
                         ContainerItemExtra_AddToExtraDataList(&calcobjA[index].itemExtra, extraList, calcobjA[index].pForm);
-                        arActor.vtable->AddObjectToContainer(&arActor, object, extraList, calcobjA[index].iCount, 0, 0);
+                        arActor.vtable->AddObjecttoContainer(&arActor, object, extraList, calcobjA[index].iCount, 0, 0);
                         extraList.Release();
                     } else {
-                        arActor.vtable->AddObjectToContainer(&arActor, object, BSTSmartPointer_ExtraDataList(), calcobjA[index].iCount, 0, 0);
+                        arActor.vtable->AddObjecttoContainer(&arActor, object, BSTSmartPointer_ExtraDataList(), calcobjA[index].iCount, 0, 0);
                     }
                 }
             }
@@ -20543,7 +20508,6 @@ int32_t Handler::Actor_lambda_a33f43eb_operator_call(EquippedWeapon* arEquippedW
 // @f4 0x140dc76e0  game/ai/Actor.cpp:11564
 namespace ns_Actor_lambda_aaae007d_operator_call {
 struct EquippedItem;
-struct TESForm;
 struct BGSObjectInstance;
 struct Object;
 class TBO_InstanceData;
@@ -20553,12 +20517,6 @@ struct EquippedItem
 	TESForm* Item_pObject;
 	char pad08[0x8];
 	unsigned __int64 pEquipSlot;
-};
-
-struct TESForm
-{
-	char pad00[0x1a];
-	unsigned char cFormType;
 };
 
 struct BGSObjectInstance
@@ -20911,19 +20869,12 @@ namespace ns_Actor_lambda_4e2f16ef_operator_call {
 struct LookupSource;
 
 // The node the second lookup resolves; the kind byte is at +0x44.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char pad00[0x44];
     uint8_t cCellState;   // +0x44
 };
 
-// The object whose position is looked up: the float pair at +0xd0.
-// src: reasoned name
-struct Actor {
-    char pad00[0xd0];
-    float m_fX;   // +0xd0
-    float data_Location_y;   // +0xd4
-};
 
 // Resolves the lookup source for the object.  src: reasoned name
 extern "C" LookupSource* TESObjectREFR_GetWorldSpace(void* pObject);
@@ -20941,7 +20892,7 @@ bool Actor_lambda_4e2f16ef_operator_call(void* unused, Actor* apRider)
     if (pworld == NULL)
         return false;
 
-    TESObjectCELL* pnewCell = TESWorldSpace_GetCellFromWorldCoord(pworld, &apRider->m_fX);
+    TESObjectCELL* pnewCell = TESWorldSpace_GetCellFromWorldCoord(pworld, &apRider->data.Location.x);
     if (pnewCell != NULL && pnewCell->cCellState == 8) return true;
     return false;
 }
@@ -20959,13 +20910,6 @@ struct TESObjectCELL {
 // Lookup source returned by TESObjectREFR_GetWorldSpace.
 struct LookupSource;
 
-// Owner of the position tested by the lookup; the position sits at +0xD0.
-// src: reasoned (staging file, no RTTI available)
-struct Actor {
-    uint8_t unknown_00[0xD0];
-    float   data_Location_x;   // +0xD0
-    float   data_Location_y;   // +0xD4
-};
 
 LookupSource* TESObjectREFR_GetWorldSpace(Actor* owner);
 TESObjectCELL* TESWorldSpace_GetCellFromWorldCoord(LookupSource* source, float* position);
@@ -20975,7 +20919,7 @@ bool Actor_lambda_4e2f16ef_helper_func_cdecl(Actor* apRider)
     if (apRider != 0) {
         LookupSource* source = TESObjectREFR_GetWorldSpace(apRider);
         if (source != 0) {
-            TESObjectCELL* record = TESWorldSpace_GetCellFromWorldCoord(source, &apRider->data_Location_x);
+            TESObjectCELL* record = TESWorldSpace_GetCellFromWorldCoord(source, &apRider->data.Location.x);
             if (record != 0 && record->cCellState == 8)
                 return true;
         }

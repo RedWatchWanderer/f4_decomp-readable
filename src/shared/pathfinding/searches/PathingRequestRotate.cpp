@@ -443,8 +443,8 @@ void BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Destroy(void*, BSPa
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x1407985b0  bspathfinding/BSPathingActorAttributes.h:186
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt18Mask200(uint32_t* fields, bool abSkip) {
+// src: PDB 1.10.155 name BSPathingActorAttributes::SetSkipRepathRestrictions; description (ours): sets or clears one field bit according to the requested state.
+void BSPathingActorAttributes_SetSkipRepathRestrictions(uint32_t* fields, bool abSkip) {
     if (abSkip) {
         fields[6] |= 0x200;
     } else {
@@ -453,8 +453,8 @@ void SetDwordBitAt18Mask200(uint32_t* fields, bool abSkip) {
 }
 
 // @f4 0x1407985d0  bspathfinding/BSPathingRequest.h:319
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAtD8Mask200(uint32_t* fields, bool abSkip) {
+// src: PDB 1.10.155 name BSPathingRequest::SetSkipRepathRestrictions; description (ours): sets or clears one field bit according to the requested state.
+void BSPathingRequest_SetSkipRepathRestrictions(uint32_t* fields, bool abSkip) {
     if (abSkip) {
         fields[54] |= 0x200;
     } else {
@@ -484,7 +484,7 @@ void init_autoRegisterPathingRequestRotate()
 
 // @f4 0x142bbe5c0
 namespace ns_atexit_autoRegisterPathingRequestRotate {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestRotate'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestRotate;

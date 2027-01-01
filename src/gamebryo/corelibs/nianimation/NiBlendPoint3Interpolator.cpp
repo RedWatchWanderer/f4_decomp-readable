@@ -214,7 +214,7 @@ bool NiBlendPoint3Interpolator::NiBlendPoint3Interpolator_InterpolatorIsCorrectT
 }   // namespace ns_NiBlendPoint3Interpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c32a80  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:157
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendPoint3Interpolator::Create
 void NiBlendPoint3Interpolator_CreateObject();
 
 void CreateNS_NiBlendPoint3Interpolator_Create(void)

@@ -16,6 +16,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/BSReference.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141cfb6d0  bsmain/BSReference.cpp:66
 // The load stream (virtual 0x48 registers a loaded object).
@@ -254,21 +255,6 @@ void BSNodeReferences_RegisterStreamables(void)
 namespace ns_BSNodeReferences_SaveBinary {
 class NiObject;
 
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void V08(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo(); virtual void DoRead();
-    virtual uint64_t DoWrite(const void* apBuffer, uint32_t auiBytes);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     virtual ~NiStream();
@@ -481,7 +467,7 @@ bool BSNodeReferences::AddParentRef(BSStream& arStream, NiObject* apObject) {
 }   // namespace ns_BSNodeReferences_AddParentRef
 
 // @f4 0x141cfbc30  bsmain/BSReference.cpp:54
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSReference::Create
 void BSReference_CreateObject();
 
 void CreateNS_BSReference_Create(void)
@@ -491,7 +477,7 @@ void CreateNS_BSReference_Create(void)
 }
 
 // @f4 0x141cfbc40  bsmain/BSReference.cpp:154
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSNodeReferences::Create
 void BSNodeReferences_CreateObject();
 
 void CreateNS_BSNodeReferences_Create(void)

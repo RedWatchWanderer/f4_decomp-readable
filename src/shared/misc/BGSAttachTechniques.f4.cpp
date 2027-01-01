@@ -1,4 +1,5 @@
 // Functions of shared/misc/BGSAttachTechniques in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
@@ -876,16 +877,6 @@ CollectEmitterPolicy::~CollectEmitterPolicy() {
 // @f4 0x140175320  shared/misc/BGSAttachTechniques.cpp:1040
 namespace ns_BGSMultiTechniqueAttach_PerformMultiAttach {
 class NiNode;
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 class __declspec(align(16)) NiPoint4 {
 public:
   float x, y, z, w;

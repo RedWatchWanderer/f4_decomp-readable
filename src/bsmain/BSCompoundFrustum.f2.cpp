@@ -218,6 +218,7 @@ void BSCompoundFrustum::BSCompoundFrustum_AddOcclusionPlane(BSOcclusionPlane* ap
 }   // namespace ns_BSCompoundFrustum_AddOcclusionPlane
 
 // @f4 0x141cf34e0  bsmain/BSCompoundFrustum.cpp:1460
+// src: PDB 1.10.155 name BSCompoundFrustum::TestNotContained.
 struct BoundingSphere {
     float x, y, z, radius;
 };
@@ -261,7 +262,7 @@ static bool clipsPlane(const Plane &plane, __m128 center, __m128 radius) {
 }
 
 // src: reasoned from the active frustum planes and sphere radius
-bool SphereRequiresFrustumClipping(const CullContext &context, const BoundingSphere &arBound,
+bool BSCompoundFrustum_TestNotContained(const CullContext &context, const BoundingSphere &arBound,
                                    const FrustumPlanes &apPlanes) {
     bool bres = false;
     if (apPlanes.m_uiActivePlanes) {

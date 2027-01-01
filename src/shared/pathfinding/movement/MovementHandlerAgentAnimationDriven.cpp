@@ -582,7 +582,7 @@ void BSTScatterTableBase_KillTable_MovementAgent(BSTScatterTableBase* self, void
 namespace ns_BSPathingStreamRead_Read_NiPoint3 {
 struct VTable {
     void* pTraits;
-    void (*func08)(void* self, void* out);
+    void (*DoRead)(void* self, void* out);
 };
 
 struct BSPathingStreamRead {
@@ -591,9 +591,9 @@ struct BSPathingStreamRead {
 
 extern "C" bool BSPathingStreamRead_Read_NiPoint3(BSPathingStreamRead* self, uint8_t* arRetVal)
 {
-    self->vtable->func08(self, arRetVal);
-    self->vtable->func08(self, arRetVal + 4);
-    self->vtable->func08(self, arRetVal + 8);
+    self->vtable->DoRead(self, arRetVal);
+    self->vtable->DoRead(self, arRetVal + 4);
+    self->vtable->DoRead(self, arRetVal + 8);
     return true;
 }
 }   // namespace ns_BSPathingStreamRead_Read_NiPoint3
@@ -719,6 +719,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive
 
 // @f4 0x140281850  bscore/BSTScatterTable.h:1058
+// src: PDB 1.10.155 name BSTScatterTableBase::SetAtImpl.
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outIndex, void* key, unsigned int flags);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -731,8 +732,7 @@ struct EntryOwner
     void* pTable;
 };
 
-// src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_MovementAgent_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;
@@ -1417,7 +1417,7 @@ void BSTScatterTableKernel_ConstructEntry_MovementAgent(ChainTarget* apEntry, vo
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_MovementAgent
 
@@ -2014,7 +2014,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b617c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentAnimationDriven {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentAnimationDriven()
 {
@@ -2023,7 +2023,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHan
 
 // @f4 0x142b617d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentAnimationDriven {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentAnimationDriven()
 {
@@ -2032,7 +2032,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHand
 
 // @f4 0x142b617e0
 namespace ns_atexit_autoRegisterMovementHandlerAgentAnimationDriven {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentAnimationDriven'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentAnimationDriven;
@@ -2045,7 +2045,7 @@ void atexit_autoRegisterMovementHandlerAgentAnimationDriven()
 
 // @f4 0x142b617f0
 namespace ns_atexit_BSTSingletonImplicit_instance_MovementAgent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<MovementAgent>,64,BSTSingletonImplicit> >::QInstance...'
 
 extern char instance_at_8_MovementHandlerAgentAnimationDriven;
 void BSTScatterTableBase_dtor_MovementAgent(void *object);
@@ -2054,7 +2054,7 @@ void atexit_BSTSingletonImplicit_instance_MovementAgent() { BSTScatterTableBase_
 }   // namespace ns_atexit_BSTSingletonImplicit_instance_MovementAgent
 
 // @f4 0x142b61800
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentAnimationDriven::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentAnimationDriven;
 void BSFixedString_dtor(void *object);

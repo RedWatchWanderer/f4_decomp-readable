@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorRangedGrenade in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -82,6 +84,8 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x140886e20  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorRangedGrenade_lambda_3763db3e_ctor {
@@ -677,13 +681,6 @@ enum ATTACK_STATE_ENUM
     ATTACK_STATE_COUNT = 0x12
 };
 
-// src: PDB 1.10.155
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // Combat handle with its cached smart pointer, raw pointer and original target.  // src: reasoned
 struct CombatHandlePtr
@@ -801,7 +798,7 @@ void CombatBehaviorGrenadeThrow::Update()
         CombatController* controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
 
         unsigned int iBitsLocal = controller->hAttacker.iBits;
-        Actor* attacker = controller->spCachedAttacker.m_pObject;
+        Actor* attacker = controller->spCachedAttacker.getPtr();
 
         unsigned int* selected = (unsigned int*)BSUntypedPointerHandle_21_5_hNull;
         if (attacker == nullptr)
@@ -1706,7 +1703,7 @@ struct PoolDescriptor
     uint32_t m_uItemSize;   // 0x18
 };
 
-// The bump allocator the object is carved from.  src: reasoned name
+// The bump allocator the object is carved from.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack
 {
     uint8_t* pBuffer;       // 0x00
@@ -1833,7 +1830,7 @@ Ret CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorContextGrena
 
 // @f4 0x140889930  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGrenadeFlushTarget {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -1862,7 +1859,7 @@ CombatBehaviorStack_ObjectPtr* CombatBehaviorStack_Allocate_CombatBehaviorGrenad
 
 // @f4 0x140889980  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGrenadeThrow {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -3730,7 +3727,7 @@ CombatDelegate_void_CombatSuppressiveFireRequest* CombatDelegate_void_cdecl_Comb
 
 // @f4 0x14088b260  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextGrenade {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -3988,7 +3985,7 @@ void CombatBehaviorContext_CombatBehaviorContextGrenade_dtor(void* object) {
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -4057,7 +4054,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextGrenade(void* obje
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -4069,7 +4066,7 @@ struct CombatStaticBlackboardMemberBase;
 struct FieldDispatch
 {
     void* metadataMethods[4];
-    void (*visit)(CombatStaticBlackboardMemberBase* descriptor, void* field);
+    void (*DestroyObject)(CombatStaticBlackboardMemberBase* descriptor, void* field);
 };
 
 struct CombatStaticBlackboardMemberBase
@@ -4102,7 +4099,7 @@ void FieldOwner::CombatStaticBlackboard_dtor_CombatBehaviorContextGrenade()
         for (uint32_t i = 0; i < fields->count; ++i)
         {
             CombatStaticBlackboardMemberBase* pmember = fields->entries[i];
-            pmember->dispatch->visit(pmember, this + pmember->uiOffset);
+            pmember->dispatch->DestroyObject(pmember, this + pmember->uiOffset);
         }
     }
 }
@@ -4703,7 +4700,7 @@ void* CombatBehaviorContextGrenade_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x14088c1e0  game/ai/combat/CombatBehaviorContext.inl:23
 namespace ns_CombatBehaviorContext_CombatBehaviorContextGrenade_Abort {
-// Per-thread state with a pending mode and its parent's state.  src: reasoned name
+// Per-thread state with a pending mode and its parent's state.  src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     void ClearAborted() { Flags &= ~8u; }
     char unknown000[0x148];
@@ -4843,36 +4840,10 @@ void CombatSuppressiveFireRequest::CombatSuppressiveFireRequest_AddSuppressor(fl
 }   // namespace ns_CombatSuppressiveFireRequest_AddSuppressor
 
 // @f4 0x14088c310  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CombatController {
-// A BSTArray of 0x10-byte items on the engine heap (allocator at +0, count at +0x10).
-struct HeapArray10 : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x10-byte item through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_CombatController(HeapArray10* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x10);
-}
-}   // namespace ns_BSTArray_AddUninitialized_CombatController
+template unsigned int BSTArray<BSTTuple<float,CombatController*>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14088c350  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_Actor_NiPoint3 {
-// A BSTArray of 0x18-byte items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapArray18 : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSScrapArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x18-byte item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_Actor_NiPoint3(ScrapArray18* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x18);
-}
-}   // namespace ns_BSTArray_AddUninitialized_Actor_NiPoint3
+template unsigned int BSTArray<BSTTuple<NiPointer<Actor>,NiPoint3>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14088c390  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatBlackboardMemberBase_BSTScatterTableDefaultKVStorage {
@@ -5045,69 +5016,7 @@ void TESObjectREFR::BSTScatterTableKernel_DestructEntry_CombatBlackboardMemberBa
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_CombatBlackboardMemberBase
 
 // @f4 0x14088c630  bscore/BSTArray.inl:1452
-class HandleReference
-{
-public:
-    virtual ~HandleReference();
-    virtual void DeleteThis() throw();
-
-    long references;
-};
-
-struct FormHeader
-{
-    void* vtable;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t runtimeFlags;
-    uint8_t formType;
-};
-
-struct WorldReference
-{
-    FormHeader form;
-    HandleReference handle;
-};
-
-struct ReferenceEntry
-{
-    WorldReference* reference;
-
-    ~ReferenceEntry() throw()
-    {
-        WorldReference* object = reference;
-        if (object)
-        {
-            HandleReference* handle = &object->handle;
-            if (!(_InterlockedDecrement(&handle->references) & 0x3ff))
-                handle->DeleteThis();
-        }
-    }
-
-    void* owner;
-    uint64_t flags;
-};
-
-struct ReferenceArray
-{
-    void* pScrapHeap;
-    ReferenceEntry* pBuffer;
-};
-
-void BSTArray_DestructItems_Actor_NiPoint3(ReferenceArray* array, uint32_t first, uint32_t count)
-{
-    ReferenceEntry* ploc = array->pBuffer + first;
-    if (count != 0)
-    {
-        size_t remaining = count;
-        do
-        {
-            ploc->~ReferenceEntry();
-            ++ploc;
-        } while (--remaining != 0);
-    }
-}
+template void BSTArray<BSTTuple<NiPointer<Actor>,NiPoint3>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14088c6a0  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextGrenade {
@@ -6487,25 +6396,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_CombatBlackboardMemberBase_Hash(void* 
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_CombatBlackboardMemberBase_Hash
 
 // @f4 0x14088d4c0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_Actor_NiPoint3 {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_Actor_NiPoint3(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_Actor_NiPoint3(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
-}   // namespace ns_BSTArray_InitialReserve_Actor_NiPoint3
+template bool BSTArray<BSTTuple<NiPointer<Actor>,NiPoint3>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14088d520  game/ai/ActorState.h:123
 namespace ns_ActorState_IsInCover {
@@ -6763,7 +6654,7 @@ struct CombatBehaviorContextGrenade {
     void* QAimController();
 };
 
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
+// src: PDB 1.10.155 (name) (one instance of a member getter). Returns the address of the embedded member.
 void* CombatBehaviorContextGrenade::QAimController()
 {
     return member;
@@ -6771,14 +6662,14 @@ void* CombatBehaviorContextGrenade::QAimController()
 }   // namespace ns_CombatBehaviorContextGrenade_QAimController
 
 // @f4 0x14088d850  game/ai/combat/CombatGroup.h:338
-// src: reasoned name. An object with a void* field at +0x78.
+// src: PDB 1.10.155 (name). An object with a void* field at +0x78.
 struct CombatGroup {
     char unk00[0x78];
     CombatBlackboard* pCombatBlackboard;  // 78
     CombatBlackboard* QCombatBlackboard() const;
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
+// src: PDB 1.10.155 (name) (one instance of a field getter). Returns the field.
 CombatBlackboard* CombatGroup::QCombatBlackboard() const
 {
     return pCombatBlackboard;
@@ -6825,14 +6716,14 @@ Handle CombatController::CombatController_QCombatStartTimeStamp()
 
 // @f4 0x14088d870  game/ai/combat/CombatInventory.h:140
 namespace ns_CombatInventory_QEffectiveDistanceMin {
-// src: reasoned name. An object with a float field at +0x1c4.
+// src: PDB 1.10.155 (name). An object with a float field at +0x1c4.
 struct CombatInventory {
     char unk00[0x1c4];
     float fEffectiveDistanceMin;  // 1c4
     float QEffectiveDistanceMin() const;
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
+// src: PDB 1.10.155 (name) (one instance of a field getter). Returns the field.
 float CombatInventory::QEffectiveDistanceMin() const
 {
     return fEffectiveDistanceMin;
@@ -6841,14 +6732,14 @@ float CombatInventory::QEffectiveDistanceMin() const
 
 // @f4 0x14088d880  game/ai/combat/CombatAimController.h:82
 namespace ns_CombatAimController_QEnabled {
-// src: reasoned name. An object with a flags word at +0x34.
+// src: PDB 1.10.155 (name). An object with a flags word at +0x34.
 struct CombatAimController {
     char unk00[0x34];
     uint32_t Flags;  // 34
     uint32_t QEnabled() const;
 };
 
-// src: reasoned name (one instance of a flag-test template). 1 when bit 1 of the flags is clear.
+// src: PDB 1.10.155 (name) (one instance of a flag-test template). 1 when bit 1 of the flags is clear.
 uint32_t CombatAimController::QEnabled() const
 {
     return (uint8_t)~(Flags >> 1) & 1;
@@ -6882,13 +6773,13 @@ Handle CombatBehaviorContextGrenade::CombatBehaviorContextGrenade_QEquipIndex()
 }   // namespace ns_CombatBehaviorContextGrenade_QEquipIndex
 
 // @f4 0x14088d8a0  game/ai/combat/CombatInventoryItem.h:48
-// src: reasoned name. An object with a void* field at +0x0.
+// src: PDB 1.10.155 (name). An object with a void* field at +0x0.
 struct CombatInventoryItemSlot {
     BGSEquipSlot* pEquipSlot;  // 0
     const BGSEquipSlot* QEquipSlot() const;
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
+// src: PDB 1.10.155 (name) (one instance of a field getter). Returns the field.
 const BGSEquipSlot* CombatInventoryItemSlot::QEquipSlot() const
 {
     return pEquipSlot;
@@ -6903,7 +6794,7 @@ struct CombatBehaviorEquipContext {
     void* QEquippedItem();
 };
 
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
+// src: PDB 1.10.155 (name) (one instance of a member getter). Returns the address of the embedded member.
 void*CombatBehaviorEquipContext::QEquippedItem()
 {
     return member;
@@ -6923,14 +6814,14 @@ uint32_t CombatEventT_CombatSuppressiveFireRequest_QEventID()
 
 // @f4 0x14088d8d0  game/ai/combat/CombatBehaviorRangedGrenade.h:59
 namespace ns_CombatBehaviorContextGrenade_QExplosionRadius {
-// src: reasoned name. An object with a float field at +0x24.
+// src: PDB 1.10.155 (name). An object with a float field at +0x24.
 struct CombatBehaviorContextGrenade {
     char unk00[0x24];
     float fExplosionRadius;  // 24
     float QExplosionRadius() const;
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
+// src: PDB 1.10.155 (name) (one instance of a field getter). Returns the field.
 float CombatBehaviorContextGrenade::QExplosionRadius() const
 {
     return fExplosionRadius;
@@ -6980,7 +6871,7 @@ struct CombatProjectileAimController {
     void* QImpactLocation();
 };
 
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
+// src: PDB 1.10.155 (name) (one instance of a member getter). Returns the address of the embedded member.
 void* CombatProjectileAimController::QImpactLocation()
 {
     return member;
@@ -6989,14 +6880,14 @@ void* CombatProjectileAimController::QImpactLocation()
 
 // @f4 0x14088d910  game/ai/combat/CombatAimController.h:242
 namespace ns_CombatProjectileAimController_QImpactTime {
-// src: reasoned name. An object with a float field at +0xa4.
+// src: PDB 1.10.155 (name). An object with a float field at +0xa4.
 struct CombatProjectileAimController {
     char unk00[0xa4];
     float fImpactTime;  // a4
     float QImpactTime() const;
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
+// src: PDB 1.10.155 (name) (one instance of a field getter). Returns the field.
 float CombatProjectileAimController::QImpactTime() const
 {
     return fImpactTime;
@@ -7303,7 +7194,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -7338,7 +7229,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextGrenade(Owner* owner, 
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }
@@ -7484,7 +7375,7 @@ public:
     void Start();
 };
 
-// src: reasoned name. Acts once the duration has passed since the start, unless finished.
+// src: PDB 1.10.155 (name). Acts once the duration has passed since the start, unless finished.
 void CombatAimController::Start()
 {
     if (AITimer_fTimer - UpdateTimer_fStartTime >= UpdateTimer_fTargetTime && IsRunning()) {
@@ -7635,61 +7526,10 @@ void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGrenadeThrowAtGroup
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGrenadeThrowAtGroup
 
 // @f4 0x14088e290  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_begin {
-
-extern "C" uint64_t* BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
-{
-    SourceStruct* pSelf = self;
-    uint32_t* pUnk18 = (uint32_t*)((uint8_t*)pSelf + 0x18);
-
-    if (*pUnk18 == 0)
-    {
-        *dest = 0;
-    }
-    else
-    {
-        uint64_t* pUnk08 = (uint64_t*)((uint8_t*)pSelf + 0x8);
-        uint64_t val = *pUnk08;
-        *dest = val;
-    }
-    return dest;
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_begin
+template BSTArrayIterator<BSTTuple<NiPointer<Actor>,NiPoint3>> BSTArray<BSTTuple<NiPointer<Actor>,NiPoint3>, BSScrapArrayAllocator>::begin();
 
 // @f4 0x14088e2b0  bscore/BSTArray.inl:308
-namespace ns_BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_end {
-// src: reasoned name. A 0x18-byte item.
-struct ScrapItem18 {
-    char bytes[0x18];
-};
-
-// src: reasoned name. The iterator handed back (one item pointer).
-struct ScrapItem18Iterator {
-    ScrapItem18* item;
-};
-
-// src: reasoned name (the class exists only to make the target a member). A scrap-heap array of 0x18-byte
-// items (block at +8, count at +0x18).
-class BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator {
-public:
-    ScrapItem18Iterator BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_end();
-
-    void* pScrapHeap;          // 00
-    ScrapItem18* pBuffer;   // 08
-    uint32_t uiAllocSize;   // 10
-    uint32_t pad14;      // 14
-    uint32_t iSize;       // 18
-};
-
-// src: reasoned name (BSTArray<T>::end, one instance of the template). The iterator past the last item, or a
-// null one when the array is empty.
-ScrapItem18Iterator BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator::BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_end()
-{
-    ScrapItem18Iterator result;
-    result.item = iSize == 0 ? 0 : pBuffer + iSize;
-    return result;
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_end
+template BSTArrayIterator<BSTTuple<NiPointer<Actor>,NiPoint3>> BSTArray<BSTTuple<NiPointer<Actor>,NiPoint3>, BSScrapArrayAllocator>::end();
 
 // @f4 0x142a715b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGrenade {
@@ -7953,7 +7793,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc52a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedGrenade {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedGrenade()
 {
@@ -7962,7 +7802,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bc52b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedGrenade {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedGrenade()
 {
@@ -7971,7 +7811,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bc52c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGrenade {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGrenade()
 {
@@ -7980,7 +7820,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRanged
 
 // @f4 0x142bc52d0
 namespace ns_atexit_GrenadeTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GrenadeTree'
 
 extern char GrenadeTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -7990,7 +7830,7 @@ void atexit_GrenadeTree() { CombatBehaviorTree_dtor(&GrenadeTree); }
 
 // @f4 0x142bc52e0
 namespace ns_atexit_LastGrenadeThrowTimeStampKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LastGrenadeThrowTimeStampKey'
 
 extern char LastGrenadeThrowTimeStampKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -8043,7 +7883,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBlackboardManager()
 
 // @f4 0x142bc5370
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGrenade {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorE...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGrenade;
 void BSFixedString_dtor(void *object);
@@ -8053,7 +7893,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGrenade(
 
 // @f4 0x142bc5380
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_Actor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(Actor *),CombatBehavio...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_Actor;
 void BSFixedString_dtor(void *object);
@@ -8063,7 +7903,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_Acto
 
 // @f4 0x142bc5390
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeFlushTarget {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeFlushTarget>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeFlushTarget;
 void BSFixedString_dtor(void *object);
@@ -8073,7 +7913,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeFlushTarg
 
 // @f4 0x142bc53a0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrow {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeThrow>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrow;
 void BSFixedString_dtor(void *object);
@@ -8083,7 +7923,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrow() {
 
 // @f4 0x142bc53b0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrowAtGroup {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeThrowAtGroup>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrowAtGroup;
 void BSFixedString_dtor(void *object);

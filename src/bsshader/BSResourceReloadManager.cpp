@@ -1,4 +1,5 @@
 // Functions of bsshader/BSResourceReloadManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "BSTArray.h"
@@ -20,6 +21,7 @@
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "NiPointer.h"
 
 // @f4 0x14289a860  bsshader/BSResourceReloadManager.cpp:48
 namespace ns_BSResourceReloadManager_ctor {
@@ -254,14 +256,6 @@ struct ArrayElementDeleter {
 
 // The collision object of a scene-graph object.  src: RTTI
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI; layout src: modding community (CommonLibF4 NiAVObject)
 class NiAVObject {
@@ -327,7 +321,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_6de13da0<ListChild
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
-        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild];
         if (pchild) {
             result = aFunctor(pchild);
         }
@@ -867,10 +861,6 @@ extern "C" void BSTList_BSFixedString_BSTListHeapAllocator_Clear(BSTList_BSFixed
 namespace ns_BSTListNode_BSResourceReloadManager_MaterialReloadData_ConstructT {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* pData;
-};
-
 struct MaterialReloadData {
     BSFixedString MaterialPath;
     uint32_t MaterialResID_uiFile;
@@ -1031,11 +1021,6 @@ BSTListNode_NiAVObject_ptr* NodeList::BSTList_NiAVObject_BSTListHeapAllocator_Cr
 
 // @f4 0x14289bf10  bscore/bstlist.inl:1095
 namespace ns_BSTList_CreateNode_BSResourceReloadManager {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    void* pData;
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1293,7 +1278,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSResourceReloadManage
 
 // @f4 0x142c0b5f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSResourceReloadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSResourceReloadManager()
 {
@@ -1302,7 +1287,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSResourceReloadM
 
 // @f4 0x142c0b600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSResourceReloadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSResourceReloadManager()
 {

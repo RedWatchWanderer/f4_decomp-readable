@@ -428,7 +428,7 @@ struct File
     virtual void unknown008();
     virtual void unknown010();
     virtual void unknown018();
-    virtual int unknown020();
+    virtual int Tell();
     virtual void unknown028();
     virtual int GetLength();
 };
@@ -447,7 +447,7 @@ int Scaleform_BufferedFile_GetLength(BufferedFile* object)
     int result = object->pFile->GetLength();
     if (result != -1 && object->BufferMode == 2)
     {
-        int total = object->pFile->unknown020() + object->Pos;
+        int total = object->pFile->Tell() + object->Pos;
         if (total > result)
             result = total;
     }
@@ -634,13 +634,13 @@ struct Scaleform_BufferedFile_LoadBuffer_Obj {
 // Read method at vtable slot 0x50 of the reader object.
 struct Scaleform_BufferedFile_LoadBuffer_Reader {
     void* unused[10];
-    int (*read)(void* self, void* buf, unsigned int size);
+    int (*Read)(void* self, void* buf, unsigned int size);
 };
 
 void Scaleform_BufferedFile_LoadBuffer(Scaleform_BufferedFile_LoadBuffer_Obj* self) {
     if (self->BufferMode == 1) {
         Scaleform_BufferedFile_LoadBuffer_Reader* vtbl = *(Scaleform_BufferedFile_LoadBuffer_Reader**)self->pFile;
-        int result = vtbl->read(self->pFile, self->pBuffer, 0x1ff8);
+        int result = vtbl->Read(self->pFile, self->pBuffer, 0x1ff8);
         self->Pos = 0;
         if (result < 0) result = 0;
         self->DataSize = result;
@@ -881,6 +881,7 @@ int BufferedFile::Seek(int offset, int origin)
 }   // namespace ns_Scaleform_BufferedFile_Seek
 
 // @f4 0x14239e100  Scaleform/kernel/SF_File.cpp:97
+// src: PDB 1.10.155 name Scaleform::BufferedFile::SetBufferMode.
 // Switches the controller to a new state: fails without a target (+0x18); same state is a no-op success; otherwise
 // leaves the current state (Scaleform_BufferedFile_FlushBuffer), and entering state 2 also needs the handler (+0x10) to agree (virtual
 // slot 3). On success the state is stored and its two counters reset. Real names unknown.
@@ -896,7 +897,7 @@ public:
 
 struct Controller
 {
-    bool SetState(int32_t newState);
+    bool SetBufferMode(int32_t newState);
     void Scaleform_BufferedFile_FlushBuffer();
 
     char unk00[0x10];
@@ -907,7 +908,7 @@ struct Controller
     int32_t DataSize;             // 28
 };
 
-bool Controller::SetState(int32_t newState)
+bool Controller::SetBufferMode(int32_t newState)
 {
     if (!pBuffer)
         return false;

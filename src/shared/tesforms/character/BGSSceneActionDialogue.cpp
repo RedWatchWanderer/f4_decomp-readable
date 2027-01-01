@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSSceneActionDialogue in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -37,6 +38,7 @@
 #include "enums/SCENE_ACTION_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140598410  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionDialogue_lambda_3917b636_operator_call {
@@ -510,8 +512,8 @@ int BGSSceneActionDialogue_GetActionType(const BGSSceneActionDialogue*)
 }   // namespace ns_BGSSceneActionDialogue_GetActionType
 
 // @f4 0x140598b20  shared/tesforms/character/BGSSceneActionDialogue.cpp:865
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt12By1(const uint16_t* fields) {
+// src: PDB 1.10.155 name BGSSceneActionDialogue::QIsLooping; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BGSSceneActionDialogue_QIsLooping(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[9]) & 0x1;
 }
 
@@ -772,12 +774,6 @@ int BGSSceneActionDialogue_lambda_ee3735f9_operator_call(Target** slot)
 
 // @f4 0x14059a660  shared/tesforms/character/BGSSceneActionDialogue.cpp:268
 namespace ns_BGSSceneActionDialogue_lambda_2633b694_operator_call {
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* string);
-
-    const char* pData;
-};
 
 int32_t FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
@@ -2240,7 +2236,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142b6dec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionDialogue {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionDialogue()
 {
@@ -2249,7 +2245,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAct
 
 // @f4 0x142b6ded0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionDialogue {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionDialogue()
 {
@@ -2258,7 +2254,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActi
 
 // @f4 0x142b6dee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionDialogue {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionDialogue()
 {
@@ -2266,7 +2262,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionDia
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionDialogue
 
 // @f4 0x142b6def0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionDialogue()
 {
@@ -2274,7 +2270,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionDialog
 
 // @f4 0x142b6df00
 namespace ns_atexit_BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSSceneActionDialogue::PlayerDialogueFOVOverrideMap'
 
 extern char BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_at_8;
 void BSTScatterTableBase_dtor_BGSSceneActionDialogue(void *object);

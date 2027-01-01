@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/FreeCameraState in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include <stdint.h>
@@ -128,8 +129,8 @@ void FreeCameraState::GetRotation(void* arRotation)
 }   // namespace ns_FreeCameraState_GetRotation
 
 // @f4 0x1412455a0  game/ai/camera/FreeCameraState.cpp:207
-// src: REASONED copies the observed fields in order.
-void CopyDword28To0And2CTo4And30To8(const uint32_t* src, uint32_t* arTranslation) {
+// src: PDB 1.10.155 name FreeCameraState::GetTranslation; description (ours): copies the observed fields in order.
+void FreeCameraState_GetTranslation(const uint32_t* src, uint32_t* arTranslation) {
     arTranslation[0] = src[10];
     arTranslation[1] = src[11];
     arTranslation[2] = src[12];
@@ -210,7 +211,7 @@ struct ObjectVtable
 {
     void* unk00;
     void* unk08;
-    ResultObject* (*unk10)(InputEvent* self);
+    ResultObject* (*QUserEvent)(InputEvent* self);
 };
 
 struct InputEvent
@@ -225,7 +226,7 @@ bool FreeCameraState_ShouldHandleEvent(FreeCameraState* unused, InputEvent* apEv
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->flag != 0 && bUseDebugGamepad_uValue_str != 0 && apEvent->_DeviceID == 1)
         return true;
 
-    ResultObject* result = apEvent->vtable->unk10(apEvent);
+    ResultObject* result = apEvent->vtable->QUserEvent(apEvent);
 
     uint32_t flags = UserEvents_QRun_local_static_guard;
     if ((flags & 1) == 0)
@@ -463,22 +464,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {
 };
 
-// src: PDB 1.10.155 (members, the copy assignment it declares, with its parameter)
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members, the copy assignment it declares, with its parameter)
 template <class T>
@@ -675,7 +660,7 @@ void init_strWorldZUp()
 
 // @f4 0x142beecc0
 namespace ns_atexit_strCameraZDown {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strCameraZDown'
 
 extern char strCameraZDown;
 void BSFixedString_dtor(void *object);
@@ -685,7 +670,7 @@ void atexit_strCameraZDown() { BSFixedString_dtor(&strCameraZDown); }
 
 // @f4 0x142beecd0
 namespace ns_atexit_strCameraZUp {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strCameraZUp'
 
 extern char strCameraZUp;
 void BSFixedString_dtor(void *object);
@@ -694,7 +679,7 @@ void atexit_strCameraZUp() { BSFixedString_dtor(&strCameraZUp); }
 }   // namespace ns_atexit_strCameraZUp
 
 // @f4 0x142beece0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strLockToZPlane'
 
 extern char strLockToZPlane;
 void BSFixedString_dtor(void *object);
@@ -703,7 +688,7 @@ void atexit_strLockToZPlane() { BSFixedString_dtor(&strLockToZPlane); }
 
 // @f4 0x142beecf0
 namespace ns_atexit_strWorldZDown {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strWorldZDown'
 
 extern char strWorldZDown;
 void BSFixedString_dtor(void *object);
@@ -713,7 +698,7 @@ void atexit_strWorldZDown() { BSFixedString_dtor(&strWorldZDown); }
 
 // @f4 0x142beed00
 namespace ns_atexit_strWorldZUp {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strWorldZUp'
 
 extern char strWorldZUp;
 void BSFixedString_dtor(void *object);

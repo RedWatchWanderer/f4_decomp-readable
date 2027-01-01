@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDMessages in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -19,6 +20,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/HUDMessageDisplayDataEvent.h"
 #include "Scaleform_GFx_Value.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a3dae0  game/interface/hud/HUDMessages.cpp:28
 #pragma push_macro("SF_INLINE")
@@ -554,14 +556,6 @@ BSEventNotifyControl HUDMessages::ProcessEvent(const ClearHUDMessagesEvent&, BST
 namespace ns_HUDMessages_AddQueuedMessage {
 // src: PC_PDB_2019 0x140a3e0f0
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* QString() const;
-    const char* data;
-};
-
 class BSFixedStringCS {
 public:
     ~BSFixedStringCS();
@@ -845,13 +839,6 @@ void BSGFxObject::InvokeT(const char* apMemberName, bool aArg0)
 
 // @f4 0x140a40710  bscore/BSTOptional.h:142
 namespace ns_BSTOptional_ShowHUDMessageEvent_ctor_HUDMessages {
-// Engine string handle.  src: RTTI (symbol map)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 // Two strings and three flag bytes.
 struct Entry {
@@ -1731,14 +1718,6 @@ BSTGlobalEvent::EventSource<ShowingFeaturedItemVaultBoyEvent>::EventSource(void*
 
 // @f4 0x140a41740
 namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDMessageDisplayDataEvent {
-// A pooled string.  src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct NameInfo {
     NameInfo(const NameInfo& other) : name(other.name), alias(other.alias), first(other.first), second(other.second), third(other.third) {}
@@ -1802,14 +1781,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
         UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer;
 }
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 template <class Event>
 class BSTEventSink
@@ -1950,14 +1921,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
         UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer;
 }
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 template <class Event>
 class BSTEventSink
@@ -2178,14 +2141,6 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
     return (static_cast<uint8_t>(eMasked) & static_cast<uint8_t>(eMasked)) != 0;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-
-    void* data;
-};
-
 struct ShowHUDMessageEvent {
     BSFixedString MessageText;
     BSFixedString SoundName;
@@ -2273,14 +2228,6 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
     return (static_cast<uint8_t>(eMasked) & static_cast<uint8_t>(eMasked)) != 0;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-
-    void* data;
-};
-
 template <class T>
 class BSTOptional {
 public:
@@ -2348,11 +2295,6 @@ BSTValueEventSink<HUDQuestVaultBoySwfName>::CopyEventData(CopyEventDataAction eA
 
 // @f4 0x140a44780  bscore/BSTOptional.h:348
 namespace ns_BSTOptional_ShowHUDMessageEvent_Create {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    const char* data;
-};
 
 struct ShowHUDMessageEvent {
     BSFixedString MessageText;

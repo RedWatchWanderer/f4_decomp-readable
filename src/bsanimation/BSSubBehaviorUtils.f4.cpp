@@ -1,10 +1,12 @@
 // Functions of bsanimation/BSSubBehaviorUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "BSFixedString.h"
 
 // @f4 0x1414afc10  bsanimation/BSSubBehaviorUtils.cpp:21
 namespace ns_BSSubBehaviorUtils_JoinAnimationPaths {
@@ -187,15 +189,6 @@ public:
     char* pCurrAddPos;
     char* pCurrHeadPos;
     unsigned int Size;
-};
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-    void* pData;
 };
 
 namespace BSCRC32 {

@@ -57,6 +57,7 @@
 #include "layout/Slots_Pair.h"
 #include "layout/String.h"
 #include "layout/WeakPtr_DisplayObject.h"
+#include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
 namespace Scaleform { namespace GFx { class ASString; } }
 namespace Scaleform { namespace GFx { namespace AS3 { struct ClassInfo; } } }
@@ -67,21 +68,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class MbiI
 namespace Scaleform { namespace GFx { namespace AS3 { class CallFrame; } } }
 
 // @f4 0x142050370  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1358 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Class(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358(Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358_at_8 + obj->unknown010, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1358
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Class, 1358, Value>; }}}
 
 // @f4 0x142050390  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Scaleform_GFx_AS3_Class_1359_long_Func {
@@ -984,6 +971,24 @@ void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 
+namespace Scaleform {
+struct MemoryHeap {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Free(void*);
+};
+}
+
 class Value
 {
 public:
@@ -1007,7 +1012,7 @@ template <> void Destruct<Value>(char* addr)
         if (--*(uint32_t*)p == 0)
         {
             Manager* mgr = Scaleform_Memory_pGlobalHeap;
-            ((void(*)(Manager*, void*))mgr->vtable[12])(mgr, p);
+            reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(p);
         }
         v->Bonus = 0;
         v->Flags &= 0xfffffde0;
@@ -1047,6 +1052,24 @@ namespace Scaleform {
 
 template <class T> void Destruct(GFx::AS3::Value* pobj);
 
+namespace Scaleform {
+struct MemoryHeap {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Free(void*);
+};
+}
+
 template <> void Destruct<GFx::AS3::Value>(GFx::AS3::Value* pobj)
 {
     GFx::AS3::Value* v = pobj;
@@ -1060,7 +1083,7 @@ template <> void Destruct<GFx::AS3::Value>(GFx::AS3::Value* pobj)
         if (--*(uint32_t*)p == 0)
         {
             Manager* mgr = Scaleform_Memory_pGlobalHeap;
-            ((void(*)(Manager*, void*))mgr->vtable[12])(mgr, p);
+            reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(p);
         }
         v->Bonus = 0;
         v->Flags &= 0xfffffde0;
@@ -10742,7 +10765,7 @@ struct AllocVtbl {
     uint64_t pad0[10];
     void* (*init)(void* self, uint64_t size, void* ext);
     uint64_t pad58[4];
-    void* (*alloc)(void* self, void* data);
+    void* (*GetAllocHeap)(void* self, void* data);
 };
 struct AllocObject { AllocVtbl* vtbl; };
 extern AllocObject* Scaleform_Memory_pGlobalHeap;
@@ -10759,7 +10782,7 @@ FixedBitSetBase::FixedBitSetBase(const FixedBitSetBase& other)
 {
     this->BitsCount = other.BitsCount;
     uint32_t nbytes = (this->BitsCount + 7) >> 3;
-    void* p = Scaleform_Memory_pGlobalHeap->vtbl->alloc(Scaleform_Memory_pGlobalHeap, other.pData);
+    void* p = Scaleform_Memory_pGlobalHeap->vtbl->GetAllocHeap(Scaleform_Memory_pGlobalHeap, other.pData);
     AllocVtbl* vt = ((AllocObject*)p)->vtbl;
     ExtFlags ext;
     unsigned char* result = (unsigned char*)vt->init(p, nbytes, &ext);
@@ -12365,8 +12388,8 @@ Scaleform_HashsetCachedNodeEntry* Scaleform_HashsetCachedNodeEntry_ctor_GASRefCo
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_GASRefCountBase_WeakProxy_FixedSizeHash_int64
 
 // @f4 0x14205b850  Scaleform/kernel/sf_hash.h:1236
-// src: REASONED initializes a value field and two fields read through the input pointers.
-uintptr_t* InitializeWithIndirectQwordsAt0And10And18(uintptr_t* fields, const uintptr_t* const* source, uintptr_t value) {
+// src: PDB 1.10.155 name Scaleform::HashsetCachedNodeEntry::HashsetCachedNodeEntry; description (ours): initializes a value field and two fields read through the input pointers.
+uintptr_t* Scaleform_HashsetCachedNodeEntry_HashNode_GASRefCountBase_ptr_NodeHashF_ctor(uintptr_t* fields, const uintptr_t* const* source, uintptr_t value) {
     fields[0] = value;
     fields[2] = source[0][0];
     fields[3] = source[1][0];
@@ -12374,8 +12397,8 @@ uintptr_t* InitializeWithIndirectQwordsAt0And10And18(uintptr_t* fields, const ui
 }
 
 // @f4 0x14205b870  Scaleform/kernel/sf_hash.h:1232
-// src: REASONED copies the observed fields in order.
-uint64_t* CopyQword0To0And8To8And10To10And18To18(uint64_t* dest, const uint64_t* src) {
+// src: PDB 1.10.155 name Scaleform::HashsetCachedNodeEntry::HashsetCachedNodeEntry; description (ours): copies the observed fields in order.
+uint64_t* Scaleform_HashsetCachedNodeEntry_HashNode_GASRefCountBase_ptr_NodeHashF_ctor(uint64_t* dest, const uint64_t* src) {
     dest[0] = src[0];
     dest[1] = src[1];
     dest[2] = src[2];
@@ -12909,8 +12932,8 @@ Scaleform_HashsetNodeEntry* Scaleform_HashsetNodeEntry_ctor_ASStringNode(Scalefo
 }   // namespace ns_Scaleform_HashsetNodeEntry_ctor_GFx_ASStringNode_int64_AS3_All
 
 // @f4 0x14205bcf0  Scaleform/kernel/sf_hash.h:1201
-// src: REASONED initializes a value field and two fields read through the input pointers.
-uintptr_t* InitializeWithIndirectQwordsAt0And8And10(uintptr_t* fields, const uintptr_t* const* source, uintptr_t value) {
+// src: PDB 1.10.155 name Scaleform::HashsetNodeEntry::HashsetNodeEntry; description (ours): initializes a value field and two fields read through the input pointers.
+uintptr_t* Scaleform_HashsetNodeEntry_HashNode_ASStringNode_ptr_NodeHashF_ctor(uintptr_t* fields, const uintptr_t* const* source, uintptr_t value) {
     fields[0] = value;
     fields[1] = source[0][0];
     fields[2] = source[1][0];
@@ -13651,6 +13674,7 @@ Object** StoreAndRetainObject(Object** destination, Object* pnode)
 void* Scaleform_GFx_ASStringNodeHolder_ctor(void** self, void* value) { *self = value; return self; }
 
 // @f4 0x14205de40  Scaleform/gfx/as3/as3_movieroot.cpp:52
+// src: PDB 1.10.155 name Scaleform::GFx::AS3::ASVM::ASVM.
 extern const void* const Scaleform_GFx_AS3_ASVM_vftable[];
 
 void Scaleform_GFx_AS3_VM_ctor(void* self, void* movie, void* script, void* library);
@@ -13667,7 +13691,7 @@ static inline void CacheClass(void* vm, void** slot, const char (&text)[N]) {
 }
 
 // src: string flash.display.Graphics; initializes the VM and caches references to built-in Flash classes.
-void* InitializeFlashClassCache(void* vm, void* owner, void* movie, void* script, void* library) {
+void* Scaleform_GFx_AS3_ASVM_ctor(void* vm, void* owner, void* movie, void* script, void* library) {
     Scaleform_GFx_AS3_VM_ctor(vm, movie, script, library);
     VMField<void*>(vm, 0x2d0) = owner;
     static_cast<const void* const**>(vm)[0] = Scaleform_GFx_AS3_ASVM_vftable;
@@ -15341,14 +15365,7 @@ struct CharPosInfo {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3c;
+    float Matrix_1_M[2][4]; // +0x20
     Shared* pFilters;   // 0x40
     uint32_t Ratio;
     uint32_t Depth;
@@ -15368,14 +15385,14 @@ CharPosInfo* Scaleform_GFx_CharPosInfo_ctor(CharPosInfo* self, const CharPosInfo
     self->unk08 = other->unk08;
     self->unk10 = other->unk10;
     self->unk18 = other->unk18;
-    self->unk20 = other->unk20;
-    self->unk24 = other->unk24;
-    self->unk28 = other->unk28;
-    self->unk2c = other->unk2c;
-    self->unk30 = other->unk30;
-    self->unk34 = other->unk34;
-    self->unk38 = other->unk38;
-    self->unk3c = other->unk3c;
+    self->Matrix_1_M[0][0] = other->Matrix_1_M[0][0];
+    self->Matrix_1_M[0][1] = other->Matrix_1_M[0][1];
+    self->Matrix_1_M[0][2] = other->Matrix_1_M[0][2];
+    self->Matrix_1_M[0][3] = other->Matrix_1_M[0][3];
+    self->Matrix_1_M[1][0] = other->Matrix_1_M[1][0];
+    self->Matrix_1_M[1][1] = other->Matrix_1_M[1][1];
+    self->Matrix_1_M[1][2] = other->Matrix_1_M[1][2];
+    self->Matrix_1_M[1][3] = other->Matrix_1_M[1][3];
     if (other->pFilters)
         Scaleform_RefCountImpl_AddRef(other->pFilters);
     self->pFilters = other->pFilters;
@@ -15597,7 +15614,7 @@ void* Scaleform_GFx_AS3_Class_ctor(Class* apThis, Traits* t)
 
 // @f4 0x14205fa60  Scaleform/gfx/as3/as3_movieroot.h:490
 namespace ns_Scaleform_GFx_AS3_MovieRoot_MouseState_DoubleClickInfo_ctor {
-// Same code as 0x1400aa410 (matched). Original name unknown.
+// Same code as 0x1400aa410 (matched). Original: Scaleform::GFx::AS3::MovieRoot::MouseState::DoubleClickInfo::DoubleClickInfo
 
 struct DoubleClickInfo {
     int PrevClickTime;
@@ -16221,14 +16238,15 @@ extern "C" TargetStruct* Scaleform_GFx_AS3_AbcMultinameHash_Key_ctor(TargetStruc
 }
 
 // @f4 0x1420604f0  Scaleform/gfx/as3/as3_vm.h:287
-// One stored pair: a pointer and a signed value.  src: reasoned name
+// src: PDB 1.10.155 name Scaleform::GFx::AS3::AbcMultinameHash::Key::Key.
+// One stored pair: a pointer and a signed value.
 struct ValuePair {
     void* NsInd;      // +0x00
     int64_t NextMnInd;  // +0x08
 };
 
-// Stores the pair and returns the object.  src: reasoned name
-ValuePair* MakeValuePair(ValuePair* self, void* ptr, int32_t value)
+// Stores the pair and returns the object.
+ValuePair* Scaleform_GFx_AS3_AbcMultinameHash_SPtr_Namespace_Key_ctor(ValuePair* self, void* ptr, int32_t value)
 {
     self->NsInd = ptr;
     self->NextMnInd = value;
@@ -17872,8 +17890,8 @@ PropRef* Scaleform_GFx_AS3_PropRef_ctor_Object_SlotInfo(PropRef* self, Object* _
 }   // namespace ns_Scaleform_GFx_AS3_PropRef_ctor_SlotInfo_uint64
 
 // @f4 0x142062100  Scaleform/gfx/as3/as3_object.h:281
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::GFx::AS3::PropRef::PropRef; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* Scaleform_GFx_AS3_PropRef_ctor(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;
@@ -19001,6 +19019,21 @@ uint64_t Scaleform_GFx_AS3_TR_ReadValueMn_ctor(uint64_t self, uint64_t file, uin
 }
 
 // @f4 0x142062dc0  Scaleform/gfx/as3/as3_vmread.h:413
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            struct ReadValueMnObject
+            {
+                char pad0[0x8];
+                __int64 OpStack; // +0x8
+            };
+        }
+    }
+}
+
 void Scaleform_GFx_AS3_Multiname_ctor_VMFile(__int64, __int64, __int64, __int64);
 void Scaleform_GFx_AS3_StackReader_CheckObject(__int64, __int64, __int64);
 void Scaleform_GFx_AS3_StackReader_Read(__int64, __int64);
@@ -19021,7 +19054,7 @@ __int64 Scaleform_GFx_AS3_ReadValueMnObject_ctor(__int64 obj, __int64 obj2, __in
     *(__int64*)ptr2 += (__int64)-32;
     Scaleform_GFx_AS3_Multiname_ctor_VMFile(ptr3, obj2, value, value2);
     Scaleform_GFx_AS3_StackReader_Read(obj, obj + 48);
-    __int64 ptr5 = *(__int64*)((char*)obj + 8);
+    __int64 ptr5 = ((Scaleform::GFx::AS3::ReadValueMnObject*)obj)->OpStack;
     __int64 ptr6 = obj + 96;
     *(int*)ptr6 = (unsigned int)*(int*)*(__int64*)ptr5;
     *(__int64*)((char*)ptr6 + 8) = *(__int64*)((char*)*(__int64*)ptr5 + 8);

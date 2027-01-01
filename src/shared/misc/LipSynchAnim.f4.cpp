@@ -1,4 +1,5 @@
 // Functions of shared/misc/LipSynchAnim in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -778,13 +779,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnimDB {
 // src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
-
 struct LipSynchAnimDB {
     struct DBTraits {};
 };
@@ -863,13 +857,6 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,
 
 // @f4 0x1401da780  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1385,16 +1372,6 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 
 // @f4 0x1401db230  bsresource/BSResourceEntryDB.h:549
 namespace ns_BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB {
-// A string whose storage is shared and lifetime-managed by the BSFixedString routines.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // The lip-synch database passes no per-request user arguments: this tag type is empty.
 struct ArgsType

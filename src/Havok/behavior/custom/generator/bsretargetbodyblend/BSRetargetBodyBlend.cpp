@@ -90,7 +90,7 @@ void hkbNode_ctor_hkFinishLoadedObjectFlag(void* self);
 // Constructs the generator data at +0x50.  src: reasoned name
 void hkbGeneratorPartitionInfo_ctor(void* data);
 
-// Options passed to the constructor.  src: reasoned name
+// Options passed to the constructor.  src: PDB 1.10.155 (name)
 struct hkFinishLoadedObjectFlag {
     uint32_t m_finishing;
 };
@@ -439,17 +439,8 @@ void* DeleteBSRetargetBodyBlend(void* object, uint32_t flags) {
 
 // @f4 0x141f73020  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_reserve {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray_hkbNodeChildInfo { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_reserve(hkArray_hkbNodeChildInfo* self, int32_t* res, int size) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 0x18);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
+struct hkbNodeChildInfo {
+    uint64_t f[3];   // size 0x18
+};
 }   // namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_reserve::hkbNodeChildInfo, hkContainerHeapAllocator>::reserve(int);

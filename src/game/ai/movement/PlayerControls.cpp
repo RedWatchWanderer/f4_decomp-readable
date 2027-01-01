@@ -1,4 +1,5 @@
 // Functions of game/ai/movement/PlayerControls in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -62,6 +63,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace SpellAttack { struct Event; }
@@ -771,7 +774,7 @@ struct PlayerControls {
 };
 
 // Marks every queued entry that is pending as touched.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void PlayerControls::SetupHeldStatesForForceRelease()
 {
     if (bNotifyingHandlers == 0)
@@ -852,13 +855,13 @@ void PlayerControls::SetCameraAutoRotation(float aDirectionX, float aDirectionY)
 
 // @f4 0x140f43bf0  game/ai/movement/PlayerControls.cpp:2820
 namespace ns_PlayerControls_ResetRightAttackHeldSeconds {
-// The part's setting at +0x60.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
     char unknown000[0x60];
     uint32_t fRightAttackHeldSeconds;
 };
 
-// An object with an optional part at +0x220.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct PlayerControls {
     char unknown000[0x220];
     AttackBlockHandler* pAttackHandler;
@@ -881,13 +884,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x60.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
     char unknown000[0x60];
     float fRightAttackHeldSeconds;
 };
 
-// An object with an optional part at +0x220.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct PlayerControls {
     char unknown000[0x220];
     AttackBlockHandler* pAttackHandler;
@@ -909,13 +912,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x64.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
     char unknown000[0x64];
     float fRightAttackLastHeldSeconds;
 };
 
-// An object with an optional part at +0x220.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct PlayerControls {
     char unknown000[0x220];
     AttackBlockHandler* pAttackHandler;
@@ -931,8 +934,8 @@ float PlayerControls::PlayerControls_GetRightAttackLastHeldSeconds() const
 }   // namespace ns_PlayerControls_GetRightAttackLastHeldSeconds
 
 // @f4 0x140f43c70  game/ai/movement/PlayerControls.cpp:2839
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt220Offset73(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name PlayerControls::GetRightAttackHeld; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool PlayerControls_GetRightAttackHeld(const uint8_t* const* fields) {
     const uint8_t* values = fields[68];
     if (values && values[115]) {
         return true;
@@ -941,8 +944,8 @@ bool HasOptionalByteAt220Offset73(const uint8_t* const* fields) {
 }
 
 // @f4 0x140f43c90  game/ai/movement/PlayerControls.cpp:2845
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt220Offset72(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name PlayerControls::GetLeftAttackHeld; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool PlayerControls_GetLeftAttackHeld(const uint8_t* const* fields) {
     const uint8_t* values = fields[68];
     if (values && values[114]) {
         return true;
@@ -974,7 +977,7 @@ public:
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 
-// Holds the handles of one collection.  src: reasoned name
+// Holds the handles of one collection.  src: PDB 1.10.155 (name)
 class PlayerControls {
 public:
     uint8_t unk0000[0x1C0];   // 0x000, fields this function does not touch
@@ -2608,12 +2611,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ba930967
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 struct EquippedWeapon
 {
     TESForm* Item_pObject;
@@ -2676,14 +2673,6 @@ enum ForEachResult : __int32 {
 }
 
 struct LocalAIProcess;
-
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -4234,123 +4223,24 @@ void* ToggleRunHandler::ScalarDeletingDestructor(unsigned int flags)
 }   // namespace ns_ToggleRunHandler_scalar_deleting_dtor
 
 // @f4 0x140f48680  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Add
+namespace SpellAttack { struct Event; }
+template unsigned int BSTArray<BSTEventSink<SpellAttack::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SpellAttack::Event>* const&);
 
 // @f4 0x140f486e0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_HeldStateHandler_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<HeldStateHandler*, BSTArrayHeapAllocator>::Add(HeldStateHandler*&&);
 
 // @f4 0x140f48740  bscore/BSTArray.inl:584
-namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_Add {
-struct PlayerInputHandler;  // PlayerInputHandler
-
-// BSTArray<PlayerInputHandler*, BSTArrayHeapAllocator>
-struct PlayerInputHandlerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(PlayerInputHandler* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t PlayerInputHandlerPtrArray::Add(PlayerInputHandler* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(PlayerInputHandler*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<PlayerInputHandler**>(data)[iindex]) PlayerInputHandler*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<PlayerInputHandler*, BSTArrayHeapAllocator>::Add(PlayerInputHandler* const&);
 
 // @f4 0x140f487a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_SpellAttack {
-struct BSTEventSinkSpellAttack_Event;  // BSTEventSink<SpellAttack::Event>
-
-// BSTArray<BSTEventSink<SpellAttack::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSpellAttack_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkSpellAttack_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkSpellAttack_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_SpellAttack
+namespace SpellAttack { struct Event; }
+template unsigned int BSTArray<BSTEventSink<SpellAttack::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f487e0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_AddUninitialized {
-struct HeldStateHandler;  // HeldStateHandler
-
-// BSTArray<HeldStateHandler*, BSTArrayHeapAllocator>
-struct HeldStateHandlerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HeldStateHandlerPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(HeldStateHandler*));
-}
-}   // namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<HeldStateHandler*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f48820  bscore/BSTArray.inl:731
-namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_AddUninitialized {
-struct PlayerInputHandler;  // PlayerInputHandler
-
-// BSTArray<PlayerInputHandler*, BSTArrayHeapAllocator>
-struct PlayerInputHandlerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t PlayerInputHandlerPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(PlayerInputHandler*));
-}
-}   // namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<PlayerInputHandler*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f48870  game/ai/movement/PlayerControls.cpp:1405
 namespace ns_AttackBlockHandler_CastSpell {
@@ -4478,87 +4368,27 @@ void AttackBlockHandler::CastSpell(ActorMagicCaster* apCaster, bool abDual)
 }   // namespace ns_AttackBlockHandler_CastSpell
 
 // @f4 0x140f48ba0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkSpellAttack_Event;  // BSTEventSink<SpellAttack::Event>
-
-// BSTArray<BSTEventSink<SpellAttack::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSpellAttack_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkSpellAttack_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Clear
+namespace SpellAttack { struct Event; }
+template void BSTArray<BSTEventSink<SpellAttack::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140f48bd0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_Clear {
-struct HeldStateHandler;  // HeldStateHandler
-
-// BSTArray<HeldStateHandler*, BSTArrayHeapAllocator>
-struct HeldStateHandlerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void HeldStateHandlerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_Clear
+template void BSTArray<HeldStateHandler*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140f48c00  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_Clear {
-struct PlayerInputHandler;  // PlayerInputHandler
-
-// BSTArray<PlayerInputHandler*, BSTArrayHeapAllocator>
-struct PlayerInputHandlerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void PlayerInputHandlerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_Clear
+template void BSTArray<PlayerInputHandler*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140f48c70  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_SpellAttack {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_SpellAttack()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_SpellAttack
+namespace SpellAttack { struct Event; }
+template void BSTArray<BSTEventSink<SpellAttack::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140f48c80  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_HeldStateHandler_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<HeldStateHandler*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140f48c90  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<PlayerInputHandler*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140f48ca0  game/ai/movement/PlayerControls.cpp:2093
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -4599,7 +4429,7 @@ struct TESObjectREFR;
 
 struct TESObjectREFR_Vtbl {
     void* unk000[0x188 / 8];
-    bool (*Check188)(TESObjectREFR* self);
+    bool (*IsWater)(TESObjectREFR* self);
 };
 
 // A world reference: form data first, handle-counted base at +0x20.
@@ -4642,7 +4472,7 @@ void ActivateHandler_HandleEvent(ActivateHandler* menu, void* apEvent)
         TESObjectREFR* sppickRef = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(playerHandle, &sppickRef);
         TESObjectREFR* ref = sppickRef;
-        bool useAlternate = ref && ref->vtbl->Check188(ref) && !TESObjectREFR_IsFurniture(ref);
+        bool useAlternate = ref && ref->vtbl->IsWater(ref) && !TESObjectREFR_IsFurniture(ref);
         if (!menu->bProcessingLoopingActivate && !useAlternate)
             ActivateHandler_HandleNormalActivate(menu, apEvent);
         else
@@ -4932,52 +4762,14 @@ bool AttackBlockHandler::IsPlayerThrowingWeapon() {
 }   // namespace ns_AttackBlockHandler_IsPlayerThrowingWeapon
 
 // @f4 0x140f4b460  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkSpellAttack_Event;  // BSTEventSink<SpellAttack::Event>
-
-// BSTArray<BSTEventSink<SpellAttack::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSpellAttack_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkSpellAttack_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkSpellAttack_Event*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_MoveItems
+namespace SpellAttack { struct Event; }
+template void BSTArray<BSTEventSink<SpellAttack::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140f4b490  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_MoveItems {
-struct HeldStateHandler;  // HeldStateHandler
-
-// BSTArray<HeldStateHandler*, BSTArrayHeapAllocator>
-struct HeldStateHandlerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void HeldStateHandlerPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(HeldStateHandler*));
-}
-}   // namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<HeldStateHandler*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140f4b4c0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_MoveItems {
-struct PlayerInputHandler;  // PlayerInputHandler
-
-// BSTArray<PlayerInputHandler*, BSTArrayHeapAllocator>
-struct PlayerInputHandlerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void PlayerInputHandlerPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(PlayerInputHandler*));
-}
-}   // namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<PlayerInputHandler*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140f4b4f0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_SpellAttack_Event_Notify {
@@ -5509,131 +5301,18 @@ extern "C" void ActivateHandler_ReenableInput(ActivateHandler* self)
 }   // namespace ns_ActivateHandler_ReenableInput
 
 // @f4 0x140f4c290  bscore/bstevent.h:131
-namespace ns_BSTEventSource_SpellAttack_Event_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_SpellAttack_Event
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_SpellAttack_Event_RegisterSink(BSTEventSource_SpellAttack_Event* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	uint32_t count = lists->mLock.lockCount;
-	if (count - 1 == 0)
-	{
-		lists->mLock.owningThread = 0;
-		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
-	}
-	else
-	{
-		_InterlockedDecrement((long*)&lists->mLock.lockCount);
-	}
-}
-}   // namespace ns_BSTEventSource_SpellAttack_Event_RegisterSink
+namespace SpellAttack { struct Event; }
+template void BSTEventSource<SpellAttack::Event>::RegisterSink(BSTEventSink<SpellAttack::Event>*);
 
 // @f4 0x140f4c440  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast
+namespace SpellAttack { struct Event; }
+template void BSTArray<BSTEventSink<SpellAttack::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140f4c4a0  bscore/BSTArray.inl:1146
-void BSTArray_HeldStateHandler_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<HeldStateHandler*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140f4c500  bscore/BSTArray.inl:1146
-void BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<PlayerInputHandler*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140f4c590  game/ai/movement/PlayerControls.cpp:1079
 // Reasoned: sets the flag at 0x20; turning it off clears the value at 0x72.
@@ -6840,91 +6519,8 @@ bool ToggleRunHandler::ShouldHandleEvent(const InputEvent* apEvent)
 }   // namespace ns_ToggleRunHandler_ShouldHandleEvent
 
 // @f4 0x140f4cd20  bscore/bstevent.h:166
-namespace ns_BSTEventSource_SpellAttack_Event_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_SpellAttack_Event {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_SpellAttack_Event_UnregisterSink(BSTEventSource_SpellAttack_Event* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_SpellAttack_Event_UnregisterSink
+namespace SpellAttack { struct Event; }
+template void BSTEventSource<SpellAttack::Event>::UnregisterSink(BSTEventSink<SpellAttack::Event>*);
 
 // @f4 0x140f4d090  game/ai/movement/PlayerControls.cpp:1072
 struct TargetStruct
@@ -7354,7 +6950,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be5850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerControls()
 {
@@ -7363,7 +6959,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerContr
 
 // @f4 0x142be5860
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerControls()
 {
@@ -7372,7 +6968,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerContro
 
 // @f4 0x142be5870
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PlayerControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PlayerControls()
 {
@@ -7381,7 +6977,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PlayerControls()
 
 // @f4 0x142be5880
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerControls()
 {
@@ -7390,7 +6986,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerControls()
 
 // @f4 0x142be5890
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PlayerControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PlayerControls()
 {
@@ -7399,7 +6995,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PlayerControl
 
 // @f4 0x142be58a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PlayerControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PlayerControls()
 {
@@ -7407,7 +7003,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PlayerCont
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PlayerControls
 
 // @f4 0x142be58b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_PlayerControls;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -7416,7 +7012,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_PlayerControls() { BSTScatterTab
 
 // @f4 0x142be58c0
 namespace ns_atexit_UserEvents_QAutoMove_AutoMoveStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QAutoMove::AutoMoveStr'
 
 extern char UserEvents_QAutoMove_AutoMoveStr;
 void BSFixedString_dtor(void *object);
@@ -7426,7 +7022,7 @@ void atexit_UserEvents_QAutoMove_AutoMoveStr() { BSFixedString_dtor(&UserEvents_
 
 // @f4 0x142be58d0
 namespace ns_atexit_UserEvents_QDualAttack_DualAttackStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QDualAttack::DualAttackStr'
 
 extern char UserEvents_QDualAttack_DualAttackStr;
 void BSFixedString_dtor(void *object);
@@ -7436,7 +7032,7 @@ void atexit_UserEvents_QDualAttack_DualAttackStr() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142be5920
 namespace ns_atexit_UserEvents_QForceRelease_ForceReleaseStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QForceRelease::ForceReleaseStr'
 
 extern char UserEvents_QForceRelease_ForceReleaseStr;
 void BSFixedString_dtor(void *object);
@@ -7446,7 +7042,7 @@ void atexit_UserEvents_QForceRelease_ForceReleaseStr() { BSFixedString_dtor(&Use
 
 // @f4 0x142be5970
 namespace ns_atexit_UserEvents_QMelee_MeleeStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QMelee::MeleeStr'
 
 extern char UserEvents_QMelee_MeleeStr;
 void BSFixedString_dtor(void *object);
@@ -7456,7 +7052,7 @@ void atexit_UserEvents_QMelee_MeleeStr() { BSFixedString_dtor(&UserEvents_QMelee
 
 // @f4 0x142be5980
 namespace ns_atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPrimaryAttack::PrimaryAttackStr'
 
 extern char UserEvents_QPrimaryAttack_PrimaryAttackStr;
 void BSFixedString_dtor(void *object);
@@ -7466,7 +7062,7 @@ void atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr() { BSFixedString_dtor(&U
 
 // @f4 0x142be5990
 namespace ns_atexit_UserEvents_QRun_RunStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QRun::RunStr'
 
 extern char UserEvents_QRun_RunStr;
 void BSFixedString_dtor(void *object);
@@ -7476,7 +7072,7 @@ void atexit_UserEvents_QRun_RunStr() { BSFixedString_dtor(&UserEvents_QRun_RunSt
 
 // @f4 0x142be59a0
 namespace ns_atexit_UserEvents_QSecondaryAttack_SecondaryAttackStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QSecondaryAttack::SecondaryAttackStr'
 
 extern char UserEvents_QSecondaryAttack_SecondaryAttackStr;
 void BSFixedString_dtor(void *object);
@@ -7486,7 +7082,7 @@ void atexit_UserEvents_QSecondaryAttack_SecondaryAttackStr() { BSFixedString_dto
 
 // @f4 0x142be59b0
 namespace ns_atexit_UserEvents_QSneak_SneakStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QSneak::SneakStr'
 
 extern char UserEvents_QSneak_SneakStr;
 void BSFixedString_dtor(void *object);
@@ -7496,7 +7092,7 @@ void atexit_UserEvents_QSneak_SneakStr() { BSFixedString_dtor(&UserEvents_QSneak
 
 // @f4 0x142be59c0
 namespace ns_atexit_UserEvents_QSprint_SprintStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QSprint::SprintStr'
 
 extern char UserEvents_QSprint_SprintStr;
 void BSFixedString_dtor(void *object);
@@ -7506,7 +7102,7 @@ void atexit_UserEvents_QSprint_SprintStr() { BSFixedString_dtor(&UserEvents_QSpr
 
 // @f4 0x142be59d0
 namespace ns_atexit_UserEvents_QToggleAlwaysRun_ToggleAlwaysRunStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QToggleAlwaysRun::ToggleAlwaysRunStr'
 
 extern char UserEvents_QToggleAlwaysRun_ToggleAlwaysRunStr;
 void BSFixedString_dtor(void *object);
@@ -7630,7 +7226,7 @@ void DestroyINIPrefSetting_fMouseHeadingSensitivity_Controls()
 
 // @f4 0x142be64d0
 namespace ns_atexit_AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AttackBlockHandler::CheckForDualAttackInput::strFirstButtonEvent'
 
 extern char AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent;
 void BSFixedString_dtor(void *object);
@@ -7639,7 +7235,7 @@ void atexit_AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent() { B
 }   // namespace ns_atexit_AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent
 
 // @f4 0x142be64e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlayerControls::HandleMovementInput::strReverseDirAnim'
 
 extern char strReverseDirAnim;
 void BSFixedString_dtor(void *object);

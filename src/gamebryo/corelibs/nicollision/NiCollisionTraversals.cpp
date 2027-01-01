@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nicollision/NiCollisionTraversals in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "BSIntrusiveRefCounted.h"
@@ -2668,7 +2670,7 @@ bool NiCollisionTraversals_Test_OBBvsTRI(float fDeltaTime, uint8_t* pkObj1, uint
 namespace ns_NiCollisionTraversals_Test_OBBvsABV {
 // The collision object reached through each source.  src: reasoned name
 struct CollisionObject { uint8_t m_pad00[0x60]; void* m_field60; };
-// A collision source: its object pointer sits at +0x100.  src: reasoned name
+// A collision source: its object pointer sits at +0x100.  src: PDB 1.10.155 (name)
 struct NiAVObject { uint8_t m_pad00[0x100]; CollisionObject* m_spCollisionObject; };
 // The per-source transform parameters.  src: reasoned name
 struct NiCollisionGroup_Record { uint8_t m_pad00[0x10]; void* m_pkObject; uint32_t m_iMaxDepth; uint32_t m_iBinSize; };
@@ -3287,25 +3289,6 @@ private:
     T* m_pObject;
 };
 
-// src: PDB 1.10.155 (members, constructors, assignment)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 
 // src: PDB 1.10.155 (members, the constructor over four components)
@@ -4125,7 +4108,7 @@ void init_NiCollisionTraversals_gInstalledIntersectionTests()
 }   // namespace ns_init_NiCollisionTraversals_gInstalledIntersectionTests
 
 // @f4 0x142bfe1a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NiCollisionTraversals::(anonymous namespace)::gInstalledIntersectionTests'
 
 extern char NiCollisionTraversals_gInstalledIntersectionTests;
 void BSTArray_dtor_NiCollisionTraversals(void *object);

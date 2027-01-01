@@ -8,7 +8,7 @@
 #include <stdint.h>
 
 // @f4 0x141de9f80  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:75
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkcdShape_ctor(void* apThis);
 
@@ -20,7 +20,7 @@ void finishLoadedObjecthkcdShape(void* apThis)
 
 // @f4 0x141de9fa0  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:81
 namespace ns_cleanupLoadedObjecthkcdShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkcdShape;
 

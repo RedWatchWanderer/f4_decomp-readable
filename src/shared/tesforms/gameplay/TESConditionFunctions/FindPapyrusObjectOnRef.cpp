@@ -54,9 +54,9 @@ namespace BSScript
         virtual bool GetHandleIsValid(unsigned __int64) const = 0;
         virtual unsigned __int64 GetHandle(unsigned int, unsigned int) const = 0;
         virtual unsigned __int64 GetInvalidHandle() const = 0;
-        virtual unsigned __int64 GetHandleForObject(unsigned int, const void*) const = 0;   // unused here
-        virtual bool HasParent(unsigned __int64) const = 0;
-        virtual unsigned __int64 GetParentHandle(unsigned int, const void*) = 0;   // +0x38
+        virtual bool ShouldAttemptToCleanHandle(unsigned __int64 handle) const = 0;   // unused here
+        virtual unsigned __int64 EmptyHandle() const = 0;
+        virtual unsigned __int64 GetHandleForObject(unsigned int, const void*) = 0;   // +0x38
     };
 
     class ObjectTypeInfo
@@ -172,7 +172,7 @@ bool FindPapyrusObjectOnRef(TESObjectREFR* apRef, const TESQuest* apScopeQuest, 
         }
         if (IsA(pobjType, sObjRefTypeC))
         {
-            unsigned __int64 uiHandle = spVM->GetObjectHandlePolicy().GetParentHandle(0x40, apRef);
+            unsigned __int64 uiHandle = spVM->GetObjectHandlePolicy().GetHandleForObject(0x40, apRef);
             if (asVarName.QLength())
             {
                 bResult = FindAndConvertPapyrusVariableValue(uiHandle, pobjType, asVarName, *spVM, arfFoundValue);

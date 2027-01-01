@@ -14,14 +14,13 @@ struct Object;
 struct Object
 {
 	char pad00[0x8];
-	Object* p8;
-	Object* p10;
+	Object* Root_AddrChild[2]; // +0x8
 };
 
 Object* Scaleform_List2_ctor(Object* apThis)
 {
-	apThis->p8 = apThis;
-	apThis->p10 = apThis;
+	apThis->Root_AddrChild[0] = apThis;
+	apThis->Root_AddrChild[1] = apThis;
 	return apThis;
 }
 

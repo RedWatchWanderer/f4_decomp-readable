@@ -1953,14 +1953,15 @@ void bhkThreadMemorySource::CleanEndBlocks()
 }   // namespace ns_bhkThreadMemorySource_CleanEndBlocks
 
 // @f4 0x141e240e0  bshavok/bhkThreadMemorySource.cpp:593
+// src: PDB 1.10.155 name bhkThreadMemorySource::DecommitPages.
 extern "C" {
 __declspec(dllimport) int VirtualFree(void* lpAddress, size_t dwSize, unsigned long dwFreeType);
 }
 
-// DecommitRegionTail: releases the decommitable tail of a growable region and
-// marks the region released.  src: reasoned name from VirtualFree(MEM_DECOMMIT)
+// bhkThreadMemorySource_DecommitPages: releases the decommitable tail of a growable region and
+// marks the region released.  description (ours): from VirtualFree(MEM_DECOMMIT)
 // and the packed release bit in the region's state word.
-void DecommitRegionTail(int /* managerState */, HeapBlock* apBlock) {
+void bhkThreadMemorySource_DecommitPages(int /* managerState */, HeapBlock* apBlock) {
     uint64_t used = apBlock->uiMemSize & 0x1fffffffffffffffULL;
     uintptr_t uimemStart = ((uintptr_t)apBlock + 0x4003fULL) & ~0x3ffffULL;
     uintptr_t uimemEnd = ((uintptr_t)apBlock + 0x20ULL + used) & ~0x3ffffULL;
@@ -2382,7 +2383,7 @@ void init_AllocNameC()
 
 // @f4 0x142c00aa0
 namespace ns_atexit_AllocNameC_bhkThreadMemorySource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllocNameC'
 
 extern char AllocNameC_bhkThreadMemorySource;
 void BSFixedString_dtor(void *object);

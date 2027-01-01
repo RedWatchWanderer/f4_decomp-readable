@@ -2172,7 +2172,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void* vf14(void*, int, void*);
+    virtual void* AllocAutoHeap(void*, int, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2199,7 +2199,7 @@ void ShapeMeshProvider::AttachShape(void* shape, void* shapeMorph)
         if (shapeMorph != 0)
         {
             tmp = 0x47;
-            void* result3 = Scaleform_Memory_pGlobalHeap->vf14(this, 0x118, &tmp);
+            void* result3 = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x118, &tmp);
             void* value6;
             if (result3 != 0)
             {
@@ -3852,18 +3852,14 @@ struct Object;
 
 struct Object
 {
-    float m0; // +0x0
-    float m4; // +0x4
-    uint8_t pad8[0x8];
-    float m10; // +0x10
-    float m14; // +0x14
+    float M[2][4]; // +0x0
 };
 
 void sqrtf_2(float, float, float, float);
 
 void Scaleform_Render_Matrix2x4_float_GetScale(Object* apArg1)
 {
-    sqrtf_2((((apArg1->m14 * 0.70710677f) + (apArg1->m10 * 0.70710677f)) * ((apArg1->m14 * 0.70710677f) + (apArg1->m10 * 0.70710677f))) + (((apArg1->m4 * 0.70710677f) + (apArg1->m0 * 0.70710677f)) * ((apArg1->m4 * 0.70710677f) + (apArg1->m0 * 0.70710677f))), apArg1->m10 * 0.70710677f, 0.70710677f, ((apArg1->m4 * 0.70710677f) + (apArg1->m0 * 0.70710677f)) * ((apArg1->m4 * 0.70710677f) + (apArg1->m0 * 0.70710677f)));
+    sqrtf_2((((apArg1->M[1][1] * 0.70710677f) + (apArg1->M[1][0] * 0.70710677f)) * ((apArg1->M[1][1] * 0.70710677f) + (apArg1->M[1][0] * 0.70710677f))) + (((apArg1->M[0][1] * 0.70710677f) + (apArg1->M[0][0] * 0.70710677f)) * ((apArg1->M[0][1] * 0.70710677f) + (apArg1->M[0][0] * 0.70710677f))), apArg1->M[1][0] * 0.70710677f, 0.70710677f, ((apArg1->M[0][1] * 0.70710677f) + (apArg1->M[0][0] * 0.70710677f)) * ((apArg1->M[0][1] * 0.70710677f) + (apArg1->M[0][0] * 0.70710677f)));
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_GetScale
 
@@ -4584,7 +4580,7 @@ struct ShapeDataInterface {
     virtual uint32_t unk18();
     virtual uint32_t unk20();
     virtual uint32_t unk28();
-    virtual uint32_t readPos(void* matrix);
+    virtual uint32_t GetStartingPos(void* matrix);
 };
 
 struct ShapeMeshProvider {
@@ -4652,7 +4648,7 @@ bool ShapeMeshProvider::HitTestShape(void* m, float x, float y,
                    float morphRatio, void* gen, const void* tol, void* s9g) const
 {
     ShapeMeshProvider* self = const_cast<ShapeMeshProvider*>(this);
-    uint32_t position = self->shapeData->readPos(m);
+    uint32_t position = self->shapeData->GetStartingPos(m);
 
     MorphHolder holder;
     holder.tolerance = 1.0f;
@@ -4907,13 +4903,13 @@ struct LogInfo
     uint32_t unknown000;
 };
 
-struct Logger
+struct Log
 {
     virtual void unknown000();
     virtual void LogMessageVarg(LogInfo* info, const char* format, va_list args);
 };
 
-void Scaleform_Log_LogWarning(Logger* object, const char* format, ...)
+void Scaleform_Log_LogWarning(Log* object, const char* format, ...)
 {
     LogInfo info;
     info.unknown000 = 0x21000;
@@ -7073,9 +7069,10 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH_POD
 
 // @f4 0x1421d9de0  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_uint(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_unsigned_int_AllocatorLH_POD_unsigned_int_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_uint(self, heap, newSize);

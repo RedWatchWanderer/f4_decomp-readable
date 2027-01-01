@@ -22,6 +22,7 @@
 #include "types/ActorCause.h"
 #include "types/BGSAnimationSequencer.h"
 #include "types/BGSBehaviorRootData.h"
+#include "NiPointer.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (TA, IA, ...) are ours; bytes no
@@ -462,15 +463,6 @@ public:
     uint8_t unknown490[0x980];
 };
 
-// src: PDB 1.10.155 (the member at offset 0; the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class; the size, 0x120, gap named by its offset)
 class NiAVObject
@@ -580,7 +572,7 @@ void Main_InitPlayerCharacter()
     pPlayer->InitItem();
 
     // Q14: the player pointer, kept for the bytes (the PDB lists no such local)
-    PlayerCharacter* pItemContainer = pPlayer.m_pObject;
+    PlayerCharacter* pItemContainer = pPlayer;
     // Q14: the actor-value singleton reference, kept for the bytes (the PDB lists no such local)
     ActorValue& actorValue = ActorValue::QInstance();
     pItemContainer->GetActorValue(*actorValue.pHEALTH);
@@ -590,7 +582,7 @@ void Main_InitPlayerCharacter()
     // Q14: the camera root node, kept for the bytes (the PDB lists no such local)
     NiNode* pCameraRoot = 0;
     if (Main_spWorldRoot->m_kChildren.m_usSize > 0)
-        pCameraRoot = static_cast<NiNode*>(Main_spWorldRoot->m_kChildren.m_pBase[0].m_pObject);
+        pCameraRoot = static_cast<NiNode*>(Main_spWorldRoot->m_kChildren.m_pBase[0].getPtr());
     pCamera->SetCameraRoot(pCameraRoot);
 }
 

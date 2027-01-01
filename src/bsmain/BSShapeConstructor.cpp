@@ -1,4 +1,5 @@
 // Functions of bsmain/BSShapeConstructor in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
@@ -14,6 +15,7 @@
 #include "shared/BSShapeConstructor.h"
 #include "shared/NiColorA.h"
 #include "types/ScrapHeap.h"
+#include "BSTArray.inl"
 
 // @f4 0x141d03be0  bsmain/BSShapeConstructor.cpp:15
 namespace ns_BSShapeConstructor_dtor {
@@ -555,178 +557,22 @@ void AllocateSufficient_NiPoint3_BSScrapArrayAllocator(uint64_t arArray, uint64_
 }   // namespace ns_AllocateSufficient_NiPoint3_BSScrapArrayAllocator
 
 // @f4 0x141d08be0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_Add {
-class ScrapHeap;
-
-// BSTArray<NiColorA, BSScrapArrayAllocator>
-struct NiColorAArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const NiColorA& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t NiColorAArrayScrap::Add(const NiColorA& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiColorA));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiColorA*>(data)[iindex]) NiColorA(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<NiColorA, BSScrapArrayAllocator>::Add(const NiColorA&);
 
 // @f4 0x141d08c60  bscore/BSTArray.inl:602
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Add_BSShapeConstructor {
-
-// The scrap allocator's block: its owner, the element block it grows, and that block's capacity.
-// include/ does not model BSScrapArrayAllocator yet.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;         // +0x00
-    NiPoint3* pBuffer;  // +0x08
-    uint32_t uiAllocSize;   // +0x10
-};
-
-// The array itself: allocator first, then the shared element count.
-struct ScrapElementArray {
-    BSScrapArrayAllocator allocator;  // +0x00
-    BSTArrayBase base;                // +0x18
-};
-
-uint32_t BSTArray_NiPoint3_BSScrapArrayAllocator_Add(ScrapElementArray* self, const NiPoint3* amValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&self->allocator);
-    uint32_t iindex = self->base.AddUninitialized(functor, self->allocator.uiAllocSize, sizeof(NiPoint3));
-    NiPoint3* ploc = self->allocator.pBuffer + iindex;
-    if (ploc) {
-        ploc->x = amValue->x;
-        ploc->y = amValue->y;
-        ploc->z = amValue->z;
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Add_BSShapeConstructor
+template unsigned int BSTArray<NiPoint3, BSScrapArrayAllocator>::Add(NiPoint3&&);
 
 // @f4 0x141d08cd0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_AddUninitialized {
-struct NiColorA;  // NiColorA
-class ScrapHeap;
-
-// BSTArray<NiColorA, BSScrapArrayAllocator>
-struct NiColorAArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiColorAArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(NiColorA) */);
-}
-}   // namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<NiColorA, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141d08d40  bscore/BSTArray.inl:451
-namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_SetAllocSize {
-struct Uchar;  // uchar
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<uchar, BSScrapArrayAllocator>
-struct UcharArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void UcharArrayScrap::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 1  /* sizeof(uchar) */);
-}
-}   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<unsigned char, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x141d08d80  bscore/BSTArray.inl:380
-namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_SetSize {
-struct Uchar;  // uchar
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<uchar, BSScrapArrayAllocator>
-struct UcharArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool UcharArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 1  /* sizeof(uchar) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 1  /* sizeof(uchar) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_SetSize
+template bool BSTArray<unsigned char, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x141d08e10  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_SetSize {
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<NiPoint3, BSScrapArrayAllocator>
-struct NiPoint3ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool NiPoint3ArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 12  /* sizeof(NiPoint3) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_SetSize
+template bool BSTArray<NiPoint3, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x142af5aa0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSShapeConstructor;

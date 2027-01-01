@@ -116,11 +116,6 @@ struct TESLevCharacter {
     TESLeveledList leveledList;
 };
 
-struct TESForm {
-    unsigned char field_00[0x1a];
-    unsigned char cFormType;
-};
-
 struct ICachedErrorMessage {
     void* vtable;
 };
@@ -168,7 +163,7 @@ struct Holder {
 // Reports entry 46 as "LeveledActor".  src: STRING "LeveledActor"
 void GameScript_BindTESLevCharacterTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(46, "LeveledActor");
+    holder->pPtr->RegisterObjectType(46, "LeveledActor");
 }
 
 // @f4 0x1413f24c0  game/script/bindings/BGSTESLevCharacterBindings.cpp:53
@@ -470,7 +465,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x2eu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x2eu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -479,7 +474,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x2eu, handle);
             }
         }
@@ -808,7 +803,7 @@ void init_ScriptShared_sUserFlagConditional_BGSTESLevCharacterBindings()
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSTESLevCharacterBindings
 
 // @f4 0x142bfa220
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESLevCharacterBindings;
 void BSFixedString_dtor(void *object);
@@ -817,7 +812,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESLevCharacterBindings() { B
 
 // @f4 0x142bfa230
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESLevCharacterBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESLevCharacterBindings;
 void BSFixedString_dtor(void *object);
@@ -827,7 +822,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESLevCharacterBindings() { B
 
 // @f4 0x142bfa240
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESLevCharacterBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESLevCharacterBindings;
 void BSFixedString_dtor(void *object);
@@ -837,7 +832,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESLevCharacterBindings() { BSFi
 
 // @f4 0x142bfa250
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESLevCharacterBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESLevCharacterBindings;
 void BSFixedString_dtor(void *object);
@@ -846,7 +841,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESLevCharacterBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESLevCharacterBindings
 
 // @f4 0x142bfa260
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings;
 void BSFixedString_dtor(void *object);
@@ -855,7 +850,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevCharacterBi
 
 // @f4 0x142bfa270
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSTESLevCharacterBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSTESLevCharacterBindings;
 void BSFixedString_dtor(void *object);

@@ -4620,16 +4620,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_int_64_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkInplaceArray_int_64_hkContainerHeapAllocator_dtor
 
@@ -5090,135 +5090,21 @@ uint64_t * hkcdSimdTreeUtils_Build_Task_scalar_deleting_dtor(uint64_t *argument1
 }   // namespace ns_hkcdSimdTreeUtils_Build_Task_scalar_deleting_dtor
 
 // @f4 0x141845330  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_bool_clearAndDeallocate {
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
-// Common/Base/Memory/Allocator/hkMemoryAllocator.h
-// src: PC_PDB_2019 0x141845330 (void hkArrayBase<bool>::_clearAndDeallocate(class hkMemoryAllocator &))
-
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = int(0x3FFFFFFF), DONT_DEALLOCATE_FLAG = int(0x80000000) };
-
-    int getCapacity() const { return (m_capacityAndFlags & static_cast<int>(CAPACITY_MASK)); }
-    void clear() { m_size = 0; }
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-    {
-        const int SIZE_ELEM = sizeof(T);
-        int numBytes = getCapacity() * SIZE_ELEM;
-        void* dataPtr = m_data;
-        alloc.bufFree(dataPtr, numBytes);
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
-template void hkArrayBase<bool>::_clearAndDeallocate(hkMemoryAllocator& alloc);
-}   // namespace ns_hkArrayBase_bool_clearAndDeallocate
+template void hkArrayBase<bool>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141845390  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandBy {
-
-
-
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Appends n uninitialized elements and returns the first (POD).
-    // src: PC_PDB_2019 0x141845390
-    T* _expandBy(hkMemoryAllocator& alloc, int n)
-    {
-        int oldsize = m_size;
-        _reserve(alloc, oldsize + n);
-        m_size += n;
-        return m_data + oldsize;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 namespace hkcdDynamicSimdTree {
 struct Location
 {
     uint32_t unk00;
 };
 }
-
-template hkcdDynamicSimdTree::Location* hkArrayBase<hkcdDynamicSimdTree::Location>::_expandBy(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandBy
+template ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandBy::hkcdDynamicSimdTree::Location* hkArrayBase<ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandBy::hkcdDynamicSimdTree::Location>::_expandBy(hkMemoryAllocator&, int);
 
 // @f4 0x141845400  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkcdSimdTree_Node_expandBy {
-
-
-
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Appends n uninitialized elements and returns the first (POD).
-    // src: PC_PDB_2019 0x141845400
-    T* _expandBy(hkMemoryAllocator& alloc, int n)
-    {
-        int oldsize = m_size;
-        _reserve(alloc, oldsize + n);
-        m_size += n;
-        return m_data + oldsize;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 namespace hkcdSimdTree {
 struct Node
 {
@@ -5238,321 +5124,38 @@ struct Node
     uint64_t unk68;
 };
 }
-
-template hkcdSimdTree::Node* hkArrayBase<hkcdSimdTree::Node>::_expandBy(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkcdSimdTree_Node_expandBy
+template ns_hkArrayBase_hkcdSimdTree_Node_expandBy::hkcdSimdTree::Node* hkArrayBase<ns_hkArrayBase_hkcdSimdTree_Node_expandBy::hkcdSimdTree::Node>::_expandBy(hkMemoryAllocator&, int);
 
 // @f4 0x141845470  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandOne {
-struct LocalIntArray;
-
-struct hkArrayBase_hkcdDynamicSimdTree_Location
-{
-    int32_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Location {
+    uint32_t f[1];   // size 0x4
 };
-void hkArrayUtil_reserveMore(void*,LocalIntArray*,uint32_t);
-
-int32_t* hkArrayBase_hkcdDynamicSimdTree_Location_expandOne(hkArrayBase_hkcdDynamicSimdTree_Location* array, void* alloc)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, (LocalIntArray*)array, 4);
-
-    return array->m_data + array->m_size++;
-}
 }   // namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandOne
+template ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandOne::Location& hkArrayBase<ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandOne::Location>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1418454c0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArrayBase_hkcdDynamicSimdTree_Location
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct Location {
+    uint32_t f[1];   // size 0x4
 };
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArrayBase_hkcdDynamicSimdTree_Location_reserve(hkArrayBase_hkcdDynamicSimdTree_Location* table, HashSlot* slot, void* alloc, int n)
-{
-    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (capacity < n)
-    {
-        const int cap2 = capacity * 2;
-        if (n < cap2)
-            n = cap2;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 4);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkcdDynamicSimdTree_Location_reserve::Location>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141845510  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_bool_reserve {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
-    uint8_t unk00[1];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141845510
-template <>
-hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < n) {
-        int cap2 = 2 * capacity;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
-}   // namespace ns_hkArrayBase_bool_reserve
+template hkResult hkArrayBase<bool>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141845560  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_setSize {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct Elem {
+struct Location {
     uint8_t unk00[4];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141845560
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_setSize
+template void hkArrayBase<ns_hkArrayBase_hkcdDynamicSimdTree_Location_setSize::Location>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1418455c0  Havok/common/base/container/array/hkarray.inl:319
-namespace ns_hkArrayBase_bool_setSize_hkcdSimdTree {
-// Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
-// to every operation that allocates or frees.
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-
-    template <class T>
-    void _bufFree(T* p, int numElements) { bufFree(p, numElements * int(sizeof(T))); }
-
-    // Allocates room for at least numInOut elements and returns how many fit.
-    template <class T>
-    T* _bufAlloc(int& numInOut)
-    {
-        int numBytes = numInOut * int(sizeof(T));
-        T* p = bufAlloc(numBytes);
-        numInOut = numBytes / int(sizeof(T));
-        return p;
-    }
-};
-
-namespace hkTrait
-{
-template <bool B>
-struct TraitBool
-{
-    enum
-    {
-        result = B
-    };
-};
-}
-
-
-struct hkArrayUtil
-{
-    // Destroys n elements, last first.
-    template <class T>
-    static __forceinline void destruct(T* ptr, int numElements)
-    {
-        for (int i = numElements - 1; i >= 0; --i)
-            ptr[i].~T();
-    }
-
-    // Copy-constructs n plain-data elements from one value.
-    template <class T>
-    static __forceinline void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-
-    // Copies n plain-data elements.
-    template <class T>
-    static __forceinline void copy(T* dst, const T* src, int n)
-    {
-        for (int i = 0; i < n; ++i)
-            dst[i] = src[i];
-    }
-
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-};
-
-template <class T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-    void _pushBack(hkMemoryAllocator& alloc, const T& t);
-    void _setSize(hkMemoryAllocator& alloc, int n, const T& fill);
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& a, hkTrait::TraitBool<true>);
-
-public:
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class T>
-__forceinline void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc._bufFree<T>(m_data, getCapacity());
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
-template <class T>
-__forceinline void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil::_reserveMore(alloc, this, int(sizeof(T)));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-    m_size++;
-}
-
-template <class T>
-__forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, const T& fill)
-{
-    const int cap = getCapacity();
-    if (cap < n)
-    {
-        int cap2 = 2 * cap;
-        int newSize = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newSize, int(sizeof(T)));
-    }
-    hkArrayUtil::destruct<T>(m_data + n, m_size - n);
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, n - m_size, fill);
-    m_size = n;
-}
-
-// The container heap allocator's shared instance.
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    void pushBack(const T& t);
-    void clearAndDeallocate();
-    T* expandBy(int n);
-};
-
-template <class T, class Allocator>
-__forceinline void hkArray<T, Allocator>::pushBack(const T& t)
-{
-    this->_pushBack(Allocator::get(), t);
-}
-
-template <class T, class Allocator>
-__forceinline void hkArray<T, Allocator>::clearAndDeallocate()
-{
-    this->_clearAndDeallocate(Allocator::get());
-}
-
-template <class T, class Allocator>
-__forceinline T* hkArray<T, Allocator>::expandBy(int n)
-{
-    const int oldSize = this->m_size;
-    const int newSize = oldSize + n;
-    const int cap = this->getCapacity();
-    if (cap < newSize)
-    {
-        int cap2 = 2 * cap;
-        hkArrayUtil::_reserve(Allocator::get(), this, (newSize < cap2) ? cap2 : newSize, int(sizeof(T)));
-    }
-    this->m_size += n;
-    return this->m_data + oldSize;
-}
-
-// src: PC_PDB_2019 0x1418455c0
-template <>
-void hkArrayBase<bool>::_setSize(hkMemoryAllocator& alloc, int n, bool const& fill)
-{
-    const int cap = getCapacity();
-    if (cap < n)
-    {
-        int cap2 = 2 * cap;
-        int newSize = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newSize, int(sizeof(bool)));
-    }
-    hkArrayUtil::destruct<bool>(m_data + n, m_size - n);
-    hkArrayUtil::constructWithCopy<bool>(m_data + m_size, n - m_size, fill);
-    m_size = n;
-}
-}   // namespace ns_hkArrayBase_bool_setSize_hkcdSimdTree
+template void hkArrayBase<bool>::_setSize(hkMemoryAllocator&, int, const bool&);
 
 // @f4 0x141845650  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1537
 namespace ns_hkcdDynamicSimdTree_allocateNodeAndSetParent {
@@ -5645,104 +5248,27 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 void hkArray_bool_hkContainerHeapAllocator_clearAndDeallocate(ByteBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_bool_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141846e50  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy {
-// src: placeholder name hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct Location { char bytes[4]; };
-struct hkArray_hkcdDynamicSimdTree_Location {
-    Location *m_data; int m_size; int m_capacityAndFlags;
-    Location *hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy(int n);
-};
-Location *hkArray_hkcdDynamicSimdTree_Location::hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy(int n)
-{
-    int oldSize = m_size;
-    int newSize = oldSize + n;
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int want = cap * 2;
-        hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newSize < want ? want : newSize, 4);
-    }
-    Location *p = m_data + oldSize;
-    m_size += n;
-    return p;
-}
 }   // namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy
+template ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy::Location* hkArray<ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy::Location, hkContainerHeapAllocator>::expandBy(int);
 
 // @f4 0x141846ec0  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_expandBy {
-
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Appends n uninitialized elements and returns the first (POD). (Havok declares this HK_FORCE_INLINE.)
-    __forceinline T* _expandBy(hkMemoryAllocator& alloc, int n)
-    {
-        int oldsize = m_size;
-        _reserve(alloc, oldsize + n);
-        m_size += n;
-        return m_data + oldsize;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 namespace hkcdSimdTree {
 struct Node
 {
@@ -5762,62 +5288,16 @@ struct Node
     uint64_t unk68;
 };
 }
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // src: PC_PDB_2019 0x141846ec0
-    T* expandBy(int n)
-    {
-        return this->_expandBy(Allocator::get(this), n);
-    }
-};
-
-template hkcdSimdTree::Node* hkArray<hkcdSimdTree::Node, hkContainerHeapAllocator>::expandBy(int n);
 }   // namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_expandBy
+template ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_expandBy::hkcdSimdTree::Node* hkArray<ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_expandBy::hkcdSimdTree::Node, hkContainerHeapAllocator>::expandBy(int);
 
 // @f4 0x141846f30  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne {
-struct hkArray_hkcdDynamicSimdTree_Location
-{
-    int32_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Location {
+    uint32_t f[1];   // size 0x4
 };
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lockBase, hkArray_hkcdDynamicSimdTree_Location* array, uint32_t allocatorTag);
-
-int32_t* hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne(hkArray_hkcdDynamicSimdTree_Location* array)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
-
-    int64_t index = (int64_t)(int32_t)array->m_size;
-    int32_t* slot = array->m_data + index;
-    array->m_size = (int32_t)array->m_size + 1;
-    return slot;
-}
 }   // namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne::Location& hkArray<ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne::Location, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141846f80  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1520
 
@@ -6066,73 +5546,19 @@ void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromSpheres(hkcdSimdT
 
 // @f4 0x14184a960  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArray_hkcdDynamicSimdTree_Location
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct Location {
+    uint32_t f[1];   // size 0x4
 };
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve(hkArray_hkcdDynamicSimdTree_Location* table, HashSlot* slot, int size)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < size)
-    {
-        const int doubled = count * 2;
-        if (size < doubled)
-            size = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 4);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve::Location, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x14184a9c0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve {
-struct hkResult
-{
-    uint32_t m_enum;
+struct Node {
+    uint64_t f[14];   // size 0x70
 };
-
-struct hkArray_hkcdSimdTree_Node
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserve(hkResult* slot, void* key, hkArray_hkcdSimdTree_Node* table, int capacity, int mode);
-
-hkResult* hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve(hkArray_hkcdSimdTree_Node* table, hkResult* slot, int size)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < size)
-    {
-        const int doubled = count * 2;
-        if (size < doubled)
-            size = doubled;
-        hkArrayUtil_reserve(slot, &hkContainerHeapAllocator_s_alloc, table, size, 0x70);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve::Node, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x14184aa20  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:261
 void hkcdSimdTreeUtils_Build_EmptyRunnable_run()
@@ -6141,127 +5567,14 @@ void hkcdSimdTreeUtils_Build_EmptyRunnable_run()
 
 // @f4 0x14184b140  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct Location {
     uint8_t unk00[4];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x14184b140
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_setSize::Location, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x14184b1a0  Havok/common/base/container/array/hkarray.h:349
-namespace ns_hkArray_bool_hkContainerHeapAllocator_setSize_hkcdSimdTree {
-
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Resizes to n elements, filling new ones with a copy of fill.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void _setSize(hkMemoryAllocator& alloc, int n, const T& fill)
-    {
-        _reserve(alloc, n);
-        const int numToAdd = n - m_size;
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, numToAdd, fill);
-        m_size = n;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // src: PC_PDB_2019 0x14184b1a0
-    void setSize(int size, const T& fill)
-    {
-        this->_setSize(Allocator::get(this), size, fill);
-    }
-};
-
-template void hkArray<bool, hkContainerHeapAllocator>::setSize(int n, bool const& fill);
-}   // namespace ns_hkArray_bool_hkContainerHeapAllocator_setSize_hkcdSimdTree
+template void hkArray<bool, hkContainerHeapAllocator>::setSize(int, const bool&);
 
 // @f4 0x14184b230  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:448
 namespace ns_hkcdSimdTreeUtils_Build_splitRange {

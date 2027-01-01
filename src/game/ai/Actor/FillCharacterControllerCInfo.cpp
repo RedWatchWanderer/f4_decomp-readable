@@ -158,7 +158,7 @@ struct ActorVirtualView : public Actor
 extern NiAVObject* TESObjectREFR_Get3D(const TESObjectREFR* self);
 extern float TESObjectREFR_GetScale(const TESObjectREFR* self);
 extern NiPoint3& Actor_GetActorRotation(const Actor* self, NiPoint3& arRotation);
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern BGSKeyword* ScaleCustomCharController_DO_pForm;
 extern const __m128 vBS2HkScaleSC_Actor;
 

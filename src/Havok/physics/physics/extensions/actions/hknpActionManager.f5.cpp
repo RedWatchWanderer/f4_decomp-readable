@@ -80,7 +80,7 @@ public:
     virtual void getBodyIds(const hknpBodyId*& idsOut, int& numIdsOut) const;
     virtual void removeBody();
     virtual void applyAction();
-    virtual void onAdded(hknpActionManager* mgr);
+    virtual void onActionAdded(hknpActionManager* mgr);
 };
 
 class hknpActionManager {
@@ -114,7 +114,7 @@ hkResult hknpActionManager::addAction(hknpAction* action) {
         }
 
         m_actions.pushBack(action);
-        action->onAdded(this);
+        action->onActionAdded(this);
         m_signals_m_actionAdded.fire(action);
         return HK_SUCCESS;
     }

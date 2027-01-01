@@ -80,7 +80,7 @@ static_assert(offsetof(TransformObject, worldTransform) == 0x70, "world transfor
 // src: PC_PDB_2019 TESObjectREFR::Get3D, GetBoundMin, GetBoundMax and IsDead
 struct WorkshopReferenceQueries {
     void* beforeGet3D[0x460 / 8];
-    const TransformObject* (*get3D)(const TESObjectREFR*);
+    const TransformObject* (*Get3D)(const TESObjectREFR*);
     void* beforeGetBoundMin[(0x498 - 0x468) / 8];
     const NiPoint3* (*getBoundMin)(const TESObjectREFR*, NiPoint3*);
     const NiPoint3* (*getBoundMax)(const TESObjectREFR*, NiPoint3*);
@@ -393,7 +393,7 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
         ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca(linkedRefList, Collector(&expansionSet, &foundCount), WorkshopStackedItemParentObject_pForm);
     }
 
-    const TransformObject* transform = ReferenceQueries(sprefr)->get3D(sprefr);
+    const TransformObject* transform = ReferenceQueries(sprefr)->Get3D(sprefr);
     __declspec(align(4)) NiPoint3 localMin;
     const NiPoint3* boundMin = ReferenceQueries(sprefr)->getBoundMin(sprefr, &localMin);
     __declspec(align(16)) NiPoint3A basisStorage;
@@ -402,7 +402,7 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
     float lowerY = basisResult.y;
     float lowestA = basisResult.z;
 
-    const TransformObject* transform2 = ReferenceQueries(sprefr)->get3D(sprefr);
+    const TransformObject* transform2 = ReferenceQueries(sprefr)->Get3D(sprefr);
     __declspec(align(4)) NiPoint3 localMax;
     const NiPoint3* boundMax = ReferenceQueries(sprefr)->getBoundMax(sprefr, &localMax);
     __declspec(align(16)) NiPoint3A secondStorage;
@@ -517,7 +517,7 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
                         BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(&foundExpansionRefrSet, prefr, prefr);
                         found = true;
 
-                        const TransformObject* refTransform = ReferenceQueries(prefr)->get3D(prefr);
+                        const TransformObject* refTransform = ReferenceQueries(prefr)->Get3D(prefr);
                         __declspec(align(4)) NiPoint3 localRefBound;
                         const NiPoint3* refBoundMin = ReferenceQueries(prefr)->getBoundMin(prefr, &localRefBound);
                         __declspec(align(16)) NiPoint3A candPos;
@@ -525,7 +525,7 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
                         __declspec(align(16)) float lowSum[4];
                         TransformBound(refTransform->worldTransform, *refBoundMin, lowScaled, lowSum, candPos);
 
-                        const TransformObject* refTransform2 = ReferenceQueries(prefr)->get3D(prefr);
+                        const TransformObject* refTransform2 = ReferenceQueries(prefr)->Get3D(prefr);
                         __declspec(align(4)) NiPoint3 localRefUpperBound;
                         const NiPoint3* refBoundMax = ReferenceQueries(prefr)->getBoundMax(prefr, &localRefUpperBound);
                         __declspec(align(16)) NiPoint3A candRot;

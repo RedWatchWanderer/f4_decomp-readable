@@ -257,7 +257,7 @@ struct First {
 };
 
 
-// An object with members at +0x8 and +0x2c0.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NavmeshBoundsBuildObstacleOperation {
     char unknown000[0x8];
     First Polygons;

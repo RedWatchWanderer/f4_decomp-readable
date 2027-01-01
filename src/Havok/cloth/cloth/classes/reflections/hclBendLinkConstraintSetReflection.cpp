@@ -46,7 +46,7 @@ void cleanupLoadedObjecthclBendLinkConstraintSetLink()
 
 // @f4 0x141df4410  Havok/cloth/cloth/classes/reflections/hclBendLinkConstraintSetReflection.cpp:126
 namespace ns_cleanupLoadedObjecthclBendLinkConstraintSet {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclBendLinkConstraintSet;
 
@@ -252,24 +252,11 @@ void Buffer::hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate(Memory
 
 // @f4 0x141df46f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSet {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hclBendLinkConstraintSet_Link {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Link {
+    uint32_t f[5];   // size 0x14
 };
-
-void hkArray_clearAndDeallocate_hclBendLinkConstraintSet(hkArray_hclBendLinkConstraintSet_Link* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 20);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSet
+template void hkArray<ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSet::Link, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0abf0  Havok/cloth/cloth/classes/reflections/hclBendLinkConstraintSetReflection.cpp:110
 extern unsigned char hclBendLinkConstraintSetClass_Members[];

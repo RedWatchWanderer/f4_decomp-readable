@@ -1,4 +1,5 @@
 // Functions of bsshader/BSFadeNode in the original source (src: PDB 1.10.155).
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -728,14 +729,6 @@ void Object::BSFadeNode_SetRange(float afNearDist, float afFarDist)
 
 // @f4 0x1427d1d50  bsshader/BSFadeNode.cpp:1025
 namespace ns_BSFadeNode_CheckFadeRadius {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float fx, float fy, float fz) : x(fx), y(fy), z(fz) {}
-  NiPoint3 operator-(const NiPoint3 &o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-  float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 class NiUpdateData {
 public:

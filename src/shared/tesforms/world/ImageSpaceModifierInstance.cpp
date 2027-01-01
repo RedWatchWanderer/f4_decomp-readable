@@ -260,7 +260,7 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1(Object3*);
+    virtual void* DeleteThis(Object3*);
     int m_uiRefCount; // +0x8
 };
 
@@ -311,7 +311,7 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
             long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
             if (count0 == 0)
             {
-                result = value4->vf1(apArg2);
+                result = value4->DeleteThis(apArg2);
             }
         }
     }
@@ -1468,7 +1468,7 @@ uint64_t ImageSpaceModifierInstance_dtor(ImageSpaceModifierInstance* self)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1489,7 +1489,7 @@ RefCell42a* NiPointer_ImageSpaceModifierInstance_operator_assign(RefCell42a* sel
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

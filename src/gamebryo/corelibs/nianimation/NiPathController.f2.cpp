@@ -10,6 +10,7 @@
 #include "shared/NiTFlags.h"
 #include "types/NiFloatData.h"
 #include "types/NiTimeController.h"
+#include "NiPointer.h"
 
 // @f4 0x141c408d0  gamebryo/corelibs/nianimation/NiPathController.cpp:726
 namespace ns_NiPathController_IsEqual {
@@ -304,13 +305,6 @@ public:
     unsigned char m_ucKeySize;
 };
 
-template<class T> class NiPointer
-{
-public:
-    T* ptr;
-};
-
-
 class NiPathController : public NiTimeController
 {
 protected:
@@ -332,11 +326,11 @@ float NiPathController::PathSpeed(int iI0, int iI1, float fTime) const
     int type;
     unsigned char ucSize;
     const NiPosKey* pkPathKeys;
-    if (m_spPathData.ptr)
+    if (m_spPathData)
     {
-        type = m_spPathData.ptr->m_eType;
-        ucSize = m_spPathData.ptr->m_ucKeySize;
-        pkPathKeys = m_spPathData.ptr->m_pkKeys;
+        type = m_spPathData->m_eType;
+        ucSize = m_spPathData->m_ucKeySize;
+        pkPathKeys = m_spPathData->m_pkKeys;
     }
     else
     {
@@ -379,13 +373,6 @@ public:
     unsigned char m_ucKeySize;
 };
 
-template<class T> class NiPointer
-{
-public:
-    T* ptr;
-};
-
-
 class NiPathController : public NiTimeController
 {
 protected:
@@ -408,11 +395,11 @@ inline float NiPathController::PathSpeed(int iI0, int iI1, float fTime) const
     int type;
     unsigned char stride;
     const NiPosKey* keys;
-    if (m_spPathData.ptr)
+    if (m_spPathData)
     {
-        type = m_spPathData.ptr->m_eType;
-        stride = m_spPathData.ptr->m_ucKeySize;
-        keys = m_spPathData.ptr->m_pkKeys;
+        type = m_spPathData->m_eType;
+        stride = m_spPathData->m_ucKeySize;
+        keys = m_spPathData->m_pkKeys;
     }
     else
     {

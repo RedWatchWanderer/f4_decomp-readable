@@ -456,7 +456,7 @@ Iterator::~Iterator()
 
 // @f4 0x1416dee20  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.h:26
 namespace ns_hkBufferedStreamReader_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -486,7 +486,7 @@ void hkBufferedStreamReader_operator_new(unsigned long long nbytes)
 
 // @f4 0x1416dee50  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.h:25
 namespace ns_hkBufferedStreamWriter_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -694,33 +694,7 @@ void DirectoryListing::addEntry(Entry* ent)
 }   // namespace ns_hkFileSystem_DirectoryListing_addEntry
 
 // @f4 0x1416df150  Havok/common/base/container/array/hkarray.inl:266
-namespace ns_hkArrayBase_hkStringPtr_popBack {
-
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-public:
-    void popBack(int numToRemove);
-};
-
-// src: PC_PDB_2019 0x1416df150
-template <>
-void hkArrayBase<hkStringPtr>::popBack(int numToRemove)
-{
-    __int64 newSize = static_cast<__int64>(m_size) - numToRemove;
-    hkStringPtr* p = m_data + newSize;
-    for (int i = numToRemove - 1; i >= 0; --i)
-    {
-        p[i].~hkStringPtr();
-    }
-    m_size -= numToRemove;
-}
-}   // namespace ns_hkArrayBase_hkStringPtr_popBack
+template void hkArrayBase<hkStringPtr>::popBack(int);
 
 // @f4 0x1416df1b0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack {

@@ -45,7 +45,7 @@ struct DispatchTable {
     void* unk08;
     void* unk10;
     void* unk18;
-    void (*unk20)(void* self, void* item, int32_t index);
+    void (*bufFree)(void* self, void* item, int32_t index);
 };
 
 struct Global {
@@ -80,7 +80,7 @@ void* hkImageDecoderUtil_loadFromFile(void* fileName)
         int32_t index = is.inner.m_string_m_capacityAndFlags;
         is.inner.m_string_m_size = 0;
         if (index >= 0)
-            hkContainerTempAllocator_s_alloc.table->unk20(&hkContainerTempAllocator_s_alloc, is.inner.m_string_m_data, index & 0x3fffffff);
+            hkContainerTempAllocator_s_alloc.table->bufFree(&hkContainerTempAllocator_s_alloc, is.inner.m_string_m_data, index & 0x3fffffff);
         is.inner.m_string_m_data = 0;
         is.inner.m_string_m_capacityAndFlags = 0x80000000;
     }

@@ -1334,12 +1334,12 @@ struct Manager {
 };
 }
 using namespace BSTextureStreamer;
-TextureRequest* BSTIntrusiveRBTree_Iterate_BSTextureStreamer(TextureRequest*);
+TextureRequest* BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(TextureRequest*);
 void BSTIntrusiveRBTree_Remove_BSTextureStreamer(TextureRequest*);
 
 inline void Manager::Unlink(TextureRequest* request) {
     if (request == lowest)
-        lowest = BSTIntrusiveRBTree_Iterate_BSTextureStreamer(request);
+        lowest = BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(request);
     BSTIntrusiveRBTree_Remove_BSTextureStreamer(request);
 }
 
@@ -3023,13 +3023,13 @@ public:
     bool bThreadActive;
 };
 }
-BSTextureStreamer::TextureRequest* BSTIntrusiveRBTree_Iterate_BSTextureStreamer(BSTextureStreamer::TextureRequest* apNode);
+BSTextureStreamer::TextureRequest* BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(BSTextureStreamer::TextureRequest* apNode);
 void BSTIntrusiveRBTree_Remove_BSTextureStreamer(BSTextureStreamer::TextureRequest* apNode);
 // src: PC_PDB_2019 0x141cbb4d0 (Unschedule); proven body, kept copy 0x141cbb4d0
 inline void BSTextureStreamer::Manager::Unschedule(TextureRequest* apReq)
 {
     if (apReq == pLowestRequest)
-        pLowestRequest = BSTIntrusiveRBTree_Iterate_BSTextureStreamer(apReq);
+        pLowestRequest = BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(apReq);
     BSTIntrusiveRBTree_Remove_BSTextureStreamer(apReq);
 }
 // src: PC_PDB_2019 0x141cb9070 (ReleaseRequest; same unit, ahead of the thread procedure). Proven body: no differing

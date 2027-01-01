@@ -235,7 +235,7 @@ void hkMonitorStreamColorTable_operator_delete(GameObject* object, uint64_t inde
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141aa9550  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.h:25
@@ -353,7 +353,6 @@ void* target(void* self, uint32_t flags) {
 
 // @f4 0x141aa9690  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMonitorStreamColorTable_ColorPair_clearAndDeallocate {
-
 namespace hkMonitorStreamColorTable
 {
 	struct ColorPair
@@ -365,75 +364,11 @@ namespace hkMonitorStreamColorTable
 	void hknpShapeScalingUtil_ShapePair_dtor(void* apElement);
 
 }
-
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template class hkArrayBase<hkMonitorStreamColorTable::ColorPair>;
 }   // namespace ns_hkArrayBase_hkMonitorStreamColorTable_ColorPair_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkMonitorStreamColorTable_ColorPair_clearAndDeallocate::hkMonitorStreamColorTable::ColorPair>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141aa9720  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkMonitorStreamColorTable_ColorPair_clear {
-
-namespace hkArrayUtil
-{
-    template<typename T>
-    inline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x141aa9720
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 namespace hkMonitorStreamColorTable
 {
     struct ColorPair
@@ -442,9 +377,8 @@ namespace hkMonitorStreamColorTable
         uint32_t    m_color;
     };
 }
-
-template void hkArrayBase<hkMonitorStreamColorTable::ColorPair>::clear();
 }   // namespace ns_hkArrayBase_hkMonitorStreamColorTable_ColorPair_clear
+template void hkArrayBase<ns_hkArrayBase_hkMonitorStreamColorTable_ColorPair_clear::hkMonitorStreamColorTable::ColorPair>::clear();
 
 // @f4 0x142aea1d0  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:120
 namespace ns_init_hkMonitorStreamColorTableClass {

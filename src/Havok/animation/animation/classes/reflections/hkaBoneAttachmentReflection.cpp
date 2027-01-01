@@ -42,7 +42,7 @@ void finishLoadedObjecthkaBoneAttachment(BoneAttachment* p, int finishing)
 
 // @f4 0x1419b38e0  Havok/animation/animation/classes/reflections/hkaBoneAttachmentReflection.cpp:78
 namespace ns_cleanupLoadedObjecthkaBoneAttachment {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkaBoneAttachment;
 

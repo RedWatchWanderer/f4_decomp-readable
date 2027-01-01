@@ -4,6 +4,6 @@
 class OwnedRef {
 public:
     virtual ~OwnedRef();
-    virtual void OnLastReference();
+    virtual void DeleteThis();
     volatile long referenceCount;
 };

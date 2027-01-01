@@ -46,8 +46,8 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 }   // namespace ns_TESValueForm_dtor
 
 // @f4 0x140169a70  shared/formcomponents/TESValueForm.cpp:51
-// src: REASONED sets the field to the observed constant.
-void SetDwordAt8To0(TESValueForm* fields) {
+// src: PDB 1.10.155 name TESValueForm::InitializeDataComponent; description (ours): sets the field to the observed constant.
+void TESValueForm_InitializeDataComponent(TESValueForm* fields) {
     fields->iValue = 0x0;
 }
 
@@ -519,7 +519,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm(void) {
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm
 
 // @f4 0x142b584d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm()
 {
@@ -527,7 +527,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueFor
 
 // @f4 0x142b584e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm()
 {

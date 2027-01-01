@@ -1662,11 +1662,6 @@ unsigned int BSTObjectArena<BSTSmartPointer<BSNavmesh>, BSTObjectArenaScrapAlloc
 
 // @f4 0x14076df00  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_PathingCoverLocation {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 
 template <class T, class A> class BSTArray;
 

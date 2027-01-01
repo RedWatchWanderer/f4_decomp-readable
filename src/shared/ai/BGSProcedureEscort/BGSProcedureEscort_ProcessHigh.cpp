@@ -198,7 +198,7 @@ public:
     virtual void R220(); virtual void R221(); virtual void R222(); virtual void R223(); virtual void R224(); virtual void R225(); virtual void R226(); virtual void R227(); virtual void R228(); virtual void R229();
     virtual void R230(); virtual void R231(); virtual void R232(); virtual void R233(); virtual void R234(); virtual void R235(); virtual void R236(); virtual void R237(); virtual void R238(); virtual void R239();
     virtual void R240(); virtual void R241(); virtual void R242(); virtual void R243(); virtual void R244(); virtual void R245(); virtual void R246(); virtual void R247(); virtual void R248();
-    virtual void InterruptSitSleep();
+    virtual void InitiateGetUpPackage();
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;   // 0x10
     uint32_t iFormID;
@@ -426,7 +426,7 @@ class BGSProcedureEscortExecState
 {
 public:
     virtual void E00();
-    virtual void OnGoalReached(const EscortUpdate& arUpdate);
+    virtual void CleanUp(const EscortUpdate& arUpdate);
     IAIWorldLocation* pDestination;   // 0x8
     BSTArray<ActorHandle, BSTArrayHeapAllocator> escorted;   // 0x10
     BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;   // 0x28
@@ -685,7 +685,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
     BGSProcedureEscortExecState& state = arContext.rExecState;
     int furnState = ractor->actorState.GetLifeState();
     if (ractor->IsInSittingSleepingState(false))
-        ractor->InterruptSitSleep();
+        ractor->InitiateGetUpPackage();
     else if (furnState != 0)
         return;
 
@@ -830,7 +830,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
             else if (state.bEscorterArrived && !state.bWaitingForEscortedActors)
             {
                 EscortUpdate cleanUpContext = { arContext.rParams.pActor, arContext.rParams.pPackage };
-                state.OnGoalReached(cleanUpContext);
+                state.CleanUp(cleanUpContext);
                 state.bSucceeded = true;
                 pproc->SetCurrentActionComplete(true);
                 BGSProcessContext_SetNodeSucceeded(&arContext);
@@ -883,7 +883,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                 {
                     if (ractor->IsInSittingSleepingState(false))
                     {
-                        ractor->InterruptSitSleep();
+                        ractor->InitiateGetUpPackage();
                     }
                     else if (!state.bWaitingForEscortedActors)
                     {

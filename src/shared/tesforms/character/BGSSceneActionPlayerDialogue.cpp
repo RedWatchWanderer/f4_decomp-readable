@@ -74,14 +74,8 @@ struct BGSSceneActionPlayerDialogue
 	char pad08[0x88];
 	volatile unsigned int iDialogueTarget;
 	char pad94[0x4];
-	volatile unsigned __int64 u98;
-	volatile unsigned __int64 ua0;
-	volatile unsigned __int64 ua8;
-	volatile unsigned __int64 ub0;
-	volatile unsigned __int64 ub8;
-	volatile unsigned __int64 uc0;
-	volatile unsigned __int64 uc8;
-	volatile unsigned __int64 ud0;
+	volatile unsigned __int64 pNPCResponseTopicsA[4]; // +0x98
+	volatile unsigned __int64 pNPCResponseSubtypeKeywordsA[4]; // +0xB8
 	volatile unsigned __int64 pTopic;
 	volatile unsigned int ePlayerInput;
 };
@@ -95,14 +89,14 @@ BGSSceneActionPlayerDialogue* BGSSceneActionPlayerDialogue_ctor(BGSSceneActionPl
 	apThis->ePlayerInput = 4;
 	apThis->pVtable = BGSSceneActionPlayerDialogue_vftable;
 	apThis->pTopic = 0;
-	apThis->u98 = 0;
-	apThis->ub8 = 0;
-	apThis->ua0 = 0;
-	apThis->uc0 = 0;
-	apThis->ua8 = 0;
-	apThis->uc8 = 0;
-	apThis->ub0 = 0;
-	apThis->ud0 = 0;
+	apThis->pNPCResponseTopicsA[0] = 0;
+	apThis->pNPCResponseSubtypeKeywordsA[0] = 0;
+	apThis->pNPCResponseTopicsA[1] = 0;
+	apThis->pNPCResponseSubtypeKeywordsA[1] = 0;
+	apThis->pNPCResponseTopicsA[2] = 0;
+	apThis->pNPCResponseSubtypeKeywordsA[2] = 0;
+	apThis->pNPCResponseTopicsA[3] = 0;
+	apThis->pNPCResponseSubtypeKeywordsA[3] = 0;
 	return apThis;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_ctor
@@ -319,14 +313,8 @@ struct BGSSceneActionPlayerDialogue
 	char pad00[0x90];
 	unsigned int iDialogueTarget;
 	char pad94[0x4];
-	unsigned __int64 u98;
-	unsigned __int64 ua0;
-	unsigned __int64 ua8;
-	unsigned __int64 ub0;
-	unsigned __int64 ub8;
-	unsigned __int64 uc0;
-	unsigned __int64 uc8;
-	unsigned __int64 ud0;
+	unsigned __int64 pNPCResponseTopicsA[4]; // +0x98
+	unsigned __int64 pNPCResponseSubtypeKeywordsA[4]; // +0xB8
 };
 
 void BGSSceneActionConversationBase_Copy();
@@ -335,15 +323,15 @@ void BGSSceneActionPlayerDialogue_Copy(BGSSceneActionPlayerDialogue* apThis, Arg
 {
 	BGSSceneActionConversationBase_Copy();
 	apThis->iDialogueTarget = apCopy->iDialogueTarget;
-	apThis->u98 = apCopy->u98;
-	apThis->ub8 = apCopy->ub8;
-	apThis->ua0 = apCopy->ua0;
-	apThis->uc0 = apCopy->uc0;
-	apThis->ua8 = apCopy->ua8;
-	apThis->uc8 = apCopy->uc8;
-	apThis->ub0 = apCopy->ub0;
+	apThis->pNPCResponseTopicsA[0] = apCopy->u98;
+	apThis->pNPCResponseSubtypeKeywordsA[0] = apCopy->ub8;
+	apThis->pNPCResponseTopicsA[1] = apCopy->ua0;
+	apThis->pNPCResponseSubtypeKeywordsA[1] = apCopy->uc0;
+	apThis->pNPCResponseTopicsA[2] = apCopy->ua8;
+	apThis->pNPCResponseSubtypeKeywordsA[2] = apCopy->uc8;
+	apThis->pNPCResponseTopicsA[3] = apCopy->ub0;
 	unsigned __int64 ud02 = apCopy->ud0;
-	apThis->ud0 = ud02;
+	apThis->pNPCResponseSubtypeKeywordsA[3] = ud02;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_Copy
 
@@ -972,17 +960,6 @@ public:
 };
 template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *pObject;
@@ -1028,7 +1005,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >> 11) != iIndex) {
+        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex) {
       spSmartPointerOut = 0;
     }
   } else {
@@ -1676,7 +1653,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b62280
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPlayerDialogue {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPlayerDialogue()
 {
@@ -1685,7 +1662,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAct
 
 // @f4 0x142b62290
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPlayerDialogue {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPlayerDialogue()
 {
@@ -1693,7 +1670,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActi
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPlayerDialogue
 
 // @f4 0x142b622a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPlayerDialogue()
 {
@@ -1701,7 +1678,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPla
 
 // @f4 0x142b622b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPlayerDialogue {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPlayerDialogue()
 {

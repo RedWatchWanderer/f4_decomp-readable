@@ -46,6 +46,18 @@ void* Scaleform_GFx_Stream_ctor_File(Stream* apThis, void* pinput, void* pheap, 
 // @f4 0x1422f9df0  Scaleform/gfx/GFx_Stream.cpp:48
 // src: PC_PDB_2019 0x1422f9df0 (declaration types; members are read and written at byte offsets)
 
+namespace Scaleform
+{
+    namespace GFx
+    {
+        struct ParseControl
+        {
+            char pad0[0x18];
+            uint32_t ParseFlags; // +0x18
+        };
+    }
+}
+
 extern uint8_t Scaleform_GFx_Stream_vftable[];
 void Scaleform_RefCountImpl_Release(uint8_t*);
 void Scaleform_StringDH_ctor_MemoryHeap_SF_String(uint8_t*, uint8_t*);
@@ -75,7 +87,7 @@ uint8_t* Scaleform_GFx_Stream_ctor_uchar(uint8_t* self, uint64_t pbuffer, uint32
     *(uint64_t*)(self + 0x8) = plog;
     *(uint64_t*)(self + 0x10) = pparseControl;
     if ((pparseControl != (uint64_t)0)) {
-        v1 = *(uint32_t*)((uint8_t*)(uint8_t*)pparseControl + 0x18);
+        v1 = ((Scaleform::GFx::ParseControl*)pparseControl)->ParseFlags;
         v2 = pparseControl;
     } else {
         v1 = 0;
@@ -127,7 +139,7 @@ struct MemoryHeap
     virtual void unk50();
     virtual void unk58();
     virtual void unk60();
-    virtual void unk68();
+    virtual void Free();
 };
 
 extern "C" void Scaleform_RefCountImpl_Release(void* owner);
@@ -140,7 +152,7 @@ void Scaleform_GFx_Stream_dtor(Stream* holder)
     if (_InterlockedDecrement(&counted->refCount) == 0)
     {
         MemoryHeap* manager = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
-        manager->unk68();
+        manager->Free();
     }
 
     if (holder->pInput != 0)
@@ -3062,9 +3074,10 @@ void ArrayDataBase<char, AllocatorGH<char, 2>, ArrayDefaultPolicy>::Reserve(cons
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_char
 
 // @f4 0x1422fc0c0  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_char(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_char_AllocatorGH_char_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_char(self, heap, newSize);

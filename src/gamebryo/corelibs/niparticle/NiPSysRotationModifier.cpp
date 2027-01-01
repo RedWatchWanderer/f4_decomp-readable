@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysRotationModifier in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
@@ -10,6 +12,7 @@
 #include "types/NiNode.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c780d0  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:154
 namespace ns_NiPSysRotationModifier_CopyMembers {
@@ -174,26 +177,6 @@ void NiPSysRotationModifier_RegisterStreamables(void)
 // @f4 0x141c78270  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:226
 namespace ns_NiPSysRotationModifier_SaveBinary {
 class LocalStream;
-
-// Byte sink the stream writes to: slot 6 writes a block, position at 0x08.
-class NiBinaryStream {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* buffer, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 class NiStream {
 public:
@@ -460,15 +443,6 @@ protected:
     uint8_t pad08[0x28];
 };
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-
-    float x;
-    float y;
-    float z;
-};
-
 extern NiPoint3 NiPoint3_UNIT_X;
 
 class NiPSysRotationModifier : public NiPSysModifier
@@ -494,7 +468,7 @@ NiPSysRotationModifier::NiPSysRotationModifier()
 }   // namespace ns_NiPSysRotationModifier_ctor
 
 // @f4 0x141c78c30  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:170
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysRotationModifier::Create
 void NiPSysRotationModifier_CreateObject();
 
 void CreateNS_NiPSysRotationModifier_Create(void)

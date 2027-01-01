@@ -160,7 +160,7 @@ namespace SendHUDMessage {
 void SetPowerArmorMode(bool enabled);
 }
 
-void* ResolveExtraOrBaseReferenceData(const void* object);
+void* TESObjectREFR_GetOriginalObjectReference(const void* object);
 PROCESS_TYPE Actor_GetProcessLevel(Actor& actor);
 void BSPrecomputedVisibility_EnableCameraZShift(bool enabled);
 
@@ -203,7 +203,7 @@ void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE 
                     if (actor.GetCanDoFavor(true)) {
                         furniture->SetOwner(PlayerCharacter::GetSingleton()->data_pObjectReference);
                     } else {
-                        furniture->SetOwner(static_cast<TESForm*>(ResolveExtraOrBaseReferenceData(&actor)));
+                        furniture->SetOwner(static_cast<TESForm*>(TESObjectREFR_GetOriginalObjectReference(&actor)));
                     }
                 }
             }

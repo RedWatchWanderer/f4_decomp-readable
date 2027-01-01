@@ -301,7 +301,7 @@ typedef BSTTuple<TESQuest *, unsigned __int64> QuestKey;
 struct PipboyPrimitive {
   struct Methods {
     void *other[5];
-    void (*MarkChanged)(PipboyPrimitive *);
+    void (*OnValueChanged)(PipboyPrimitive *);
   };
   Methods *methods;
   char state[16];
@@ -393,7 +393,7 @@ PipboyQuestData::ProcessEvent(const TESQuestEvent::Event &arEvent,
       PipboyPrimitive *active = PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(pmiscQuestContainer, PipboyQuestData_ActiveKeySC);
       if (active->active != true) {
         active->active = true;
-        active->methods->MarkChanged(active);
+        active->methods->OnValueChanged(active);
       }
     }
   } else {

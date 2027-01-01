@@ -105,6 +105,15 @@ float hkbInternal_hks_endianSwap_float(float value)
 // @f4 0x141a1e170  Havok/script/vm/virtualmachine/visitors/HeapAssertions.cpp:27
 // src: PC_PDB_2019 0x141a1e170 (declaration types; members are read and written at byte offsets)
 
+namespace hkbInternal
+{
+    struct lua_State
+    {
+        char pad0[0x10];
+        uint64_t m_global; // +0x10
+    };
+}
+
 extern uint8_t hkbInternal_hks_Visitor_vftable[];
 extern uint8_t hkbInternal_hks_ReachableChunksAreValid_vftable[];
 void hkbInternal_hks_Visitor_reset(uint8_t*);
@@ -119,7 +128,7 @@ void hkbInternal_hks_HeapAssertions_run(uint8_t* self)
     uint64_t t2;
     t0 = *(uint64_t*)(self);
     if ((t0 != (uint64_t)0)) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
+        t1 = ((hkbInternal::lua_State*)t0)->m_global;
         if (((int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x590) > 0)) {
             *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x594) = (((uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x594))[0] + 1);
             if ((*(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x594) == *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x590))) {

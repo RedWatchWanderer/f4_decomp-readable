@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/AimModelPlayerComponent in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSHandleRefObject.h"
@@ -9,6 +11,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "NiPoint3.h"
 
 // @f4 0x140844cb0  game/ai/combat/AimModelPlayerComponent.cpp:81
 namespace ns_AimModelPlayerComponent_ActorTargetCollector_Initialize {
@@ -42,12 +45,6 @@ struct NiPoint2 {
     }
     return fLength;
   }
-};
-
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
 };
 
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {

@@ -1,4 +1,5 @@
 // Functions of shared/distantterrain/BGSTerrainChunk in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
@@ -14,6 +15,7 @@
 #include "types/BSMultiBound.h"
 #include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "BSFixedString.h"
 
 // @f4 0x1407b8e10  shared/distantterrain/BGSTerrainChunk.cpp:639
 namespace ns_BGSBtrDB_Request {
@@ -884,13 +886,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSBtrDB {
 // src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
-
 namespace BGSBtrDB {
 struct DBTraits {
     struct ArgsType {
@@ -981,12 +976,6 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSRes
 
 // @f4 0x1407be420  bsresource/BSResourceEntryDB.h:768
 namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSBtrDB {
-class BSFixedString {
-public:
-    void* pData;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 namespace BGSBtrDB {
     struct DBTraits {
@@ -1099,13 +1088,6 @@ void BSResource::EntryDBBase<BtrTraits>::ForceLoadEntry(BtrEntry* apEntry, IEntr
 
 // @f4 0x1407be8c0  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSBtrDB {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1707,14 +1689,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 512>::ReleaseRequestList(
 // @f4 0x1407c0010  bsresource/bsresourcestreamer.h:460
 namespace ns_BSResource_Streamer_Request_BGSTerrainChunk {
 namespace BSStringPool { class Entry; }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    BSStringPool::Entry* pData;
-};
-
 
 namespace BGSBtrDB {
     struct DBTraits {

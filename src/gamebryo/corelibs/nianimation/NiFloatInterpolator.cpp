@@ -169,24 +169,6 @@ bool NiFloatInterpolator::NiFloatInterpolator_RegisterStreamables(NiStream& kStr
 
 // @f4 0x141c1dd30  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:271
 namespace ns_NiFloatInterpolator_SaveBinary {
-struct NiBinaryStream {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual size_t DoWrite(const void* data, uint32_t size);
-
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream {
     virtual void Slot0();
     virtual void Slot1();
@@ -660,7 +642,7 @@ NiInterpolator* NiFloatInterpolator::GetSequenceInterpolator(float aStartTime, f
 }   // namespace ns_NiFloatInterpolator_GetSequenceInterpolator
 
 // @f4 0x141c1e320  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:242
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiFloatInterpolator::Create
 void NiFloatInterpolator_CreateObject();
 
 void CreateNS_NiFloatInterpolator_Create(void)
@@ -697,7 +679,7 @@ void NiFloatInterpolator_dtor(NiFloatInterpolator* apThis)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -718,7 +700,7 @@ RefCell42a* NiPointer_NiFloatData_operator_assign_NiFloatInterpolator(RefCell42a
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

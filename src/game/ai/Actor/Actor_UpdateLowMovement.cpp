@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -14,6 +15,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/BGSObjectInstance.h"
 #include "shared/BGSObjectInstanceT.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140d7c920 (function name, parameter and local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -49,7 +51,6 @@ class BSAnimationGraphManager;
 struct BSAnimationUpdateData;
 enum BSEventNotifyControl;
 class BSFaceGenNiNode;
-class BSFixedString;
 struct BSMovementDataChangedEvent;
 class BSPathingLocation;
 class BSPathingRequest;
@@ -263,18 +264,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (members, the constructors, the destructor, the assignment)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& aRhs);
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (member, the size, 0x18)
 struct MovementHandlerOutputDataLargeDelta

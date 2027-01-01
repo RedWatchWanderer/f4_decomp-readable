@@ -23,6 +23,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/ActorMover.h"
 #include "types/BSMovementDataChangedEvent.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140db1240 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and
@@ -105,49 +106,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the assignment from a pointer, the dereference,
-// getPtr, the comparison with a pointer and the conversion, Acquire and Release); the bodies as the game's own
-// copies of the reference instance have them
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!=(TObject* pObject) const { return m_pObject != pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (class, the member at its offset and the size, 0x18)
 class MagicTarget
@@ -205,7 +163,7 @@ public:
             const unsigned int uiEntryIndex = aHandle.iBits & 0x1fffff;
             const unsigned int uiEntryAge = aHandle.iBits & 0x3e00000;
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
-            spSmartPointerOut = rentry.spPointer.getPtr();
+            spSmartPointerOut = rentry.spPointer;
             if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 aHandle.iBits = 0;
@@ -520,30 +478,30 @@ BSContainer::ForEachResult Actor::OnActivateDoor(const MovementMessageActivateDo
                 static_cast<PathingDoor*>(spDoor.GetPtr())->QDoor());
             if (pCurrentProcess->GetDoorActivated() == static_cast<PathingDoor*>(spDoor.GetPtr())->QDoor())
                 return eResult;
-            if (sptesDoor.getPtr())
+            if (sptesDoor)
             {
                 if (GetProcessLevel() == 0 && !pPlayer->IsSleepingorResting())
                 {
-                    TESObjectDOOR* pDoorForm = static_cast<TESObjectDOOR*>(sptesDoor.getPtr()->data.pObjectReference);  // Q14: holds the door base form, kept for the bytes (613 B with it, 590 B without; the PDB lists no such local)
-                    if (sptesDoor.getPtr()->GetTeleport() && !pDoorForm->QHidden() &&
-                        pCurrentProcess->FindSpecialIdletoPlay(*this, DO_ACTION_ACTIVATE, sptesDoor.getPtr()->data.pObjectReference, sptesDoor.getPtr()))
+                    TESObjectDOOR* pDoorForm = static_cast<TESObjectDOOR*>(sptesDoor->data.pObjectReference);  // Q14: holds the door base form, kept for the bytes (613 B with it, 590 B without; the PDB lists no such local)
+                    if (sptesDoor->GetTeleport() && !pDoorForm->QHidden() &&
+                        pCurrentProcess->FindSpecialIdletoPlay(*this, DO_ACTION_ACTIVATE, sptesDoor->data.pObjectReference, sptesDoor))
                     {
-                        pCurrentProcess->SetDoorActivated(sptesDoor.getPtr()->GetHandle(), false);
+                        pCurrentProcess->SetDoorActivated(sptesDoor->GetHandle(), false);
                     }
                     else
                     {
-                        eResult = sptesDoor.getPtr()->ActivateRef(this, 0, 1, false, false, false) ? BSContainer::Continue : BSContainer::Stop;
+                        eResult = sptesDoor->ActivateRef(this, 0, 1, false, false, false) ? BSContainer::Continue : BSContainer::Stop;
                         if (eResult == BSContainer::Stop)
                             uiFlags |= 0x8000000;
                     }
                 }
                 else
                 {
-                    eResult = sptesDoor.getPtr()->ActivateRef(this, 0, 1, false, false, false) ? BSContainer::Continue : BSContainer::Stop;
+                    eResult = sptesDoor->ActivateRef(this, 0, 1, false, false, false) ? BSContainer::Continue : BSContainer::Stop;
                     if (eResult == BSContainer::Stop)
                         uiFlags |= 0x8000000;
                 }
-                if (sptesDoor.getPtr()->GetTeleport() && IsEscortingPlayer())
+                if (sptesDoor->GetTeleport() && IsEscortingPlayer())
                 {
                     ClearPath();
                     eResult = BSContainer::Stop;

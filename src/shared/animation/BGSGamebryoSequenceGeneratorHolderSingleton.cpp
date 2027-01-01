@@ -215,14 +215,14 @@ struct BGSGamebryoSequenceGenerator {
 extern "C" void NiControllerSequence_Update(NiControllerSequence* entity, float value, bool flag);
 
 // The fade alpha accessor, bound in the shared symbol map.  src: RTTI
-float GetFadeAlpha(const BGSGamebryoSequenceGenerator* state);
+float BGSGamebryoSequenceGenerator_GetBlendPercentage(const BGSGamebryoSequenceGenerator* state);
 
 // Applies the fade alpha and reports the fade progress.  src: reasoned name
 bool BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl(BGSGamebryoSequenceGeneratorHolderSingleton* self, const BGSGamebryoSequenceGenerator& arGamebryoSequenceGeneratorC, float* arfSequenceLength)
 {
     NiControllerSequence* psequence = arGamebryoSequenceGeneratorC.m_userData;
     if (psequence != NULL) {
-        float alpha = GetFadeAlpha(&arGamebryoSequenceGeneratorC);
+        float alpha = BGSGamebryoSequenceGenerator_GetBlendPercentage(&arGamebryoSequenceGeneratorC);
         psequence->m_fSeqWeight = alpha;
         if (!(alpha >= 0.0f))
             psequence->m_fSeqWeight = 0.0f;
@@ -456,7 +456,7 @@ public:
     };
 };
 
-// src: reasoned name. An owner holding a counted object at +0x8.
+// src: PDB 1.10.155 (name). An owner holding a counted object at +0x8.
 struct hkbEventProperty {
     char unk00[0x8];
     hkbEventPayload* m_payload;  // 8
@@ -753,7 +753,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGamebryoSequenceGeneratorHolder
 
 // @f4 0x142bc2850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle()
 {

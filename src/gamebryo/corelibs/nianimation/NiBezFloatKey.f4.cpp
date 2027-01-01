@@ -76,6 +76,7 @@ NiAnimationKey* NiBezFloatKey::CreateFromStream(NiStream& stream, unsigned int u
 }   // namespace ns_NiBezFloatKey_CreateFromStream
 
 // @f4 0x141c4afd0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:80
+// src: PDB 1.10.155 name NiBezFloatKey::CreateArray.
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -101,8 +102,7 @@ struct Elem {
 };
 
 // Allocates an array of 16-byte elements initialized to -1.0f using MemoryManager.
-// src: reasoned name
-Elem* AllocFloatElemArray(uint32_t count)
+Elem* NiBezFloatKey_CreateArray(uint32_t count)
 {
     return new Elem[count];
 }

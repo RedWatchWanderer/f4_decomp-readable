@@ -1,4 +1,5 @@
 // Functions of shared/havok/BGSConveyorBelt in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <cstdint>
 #include <xmmintrin.h>
@@ -444,12 +445,6 @@ struct BSTDerivedCreator {
 // BSFixedString::BSFixedString  // src: modding community (Buffout 4 PDB)
 void BSFixedString_ctor(void* string);
 
-// A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSFixedString {
-    BSFixedString() { BSFixedString_ctor(this); }
-
-    const char* pData;
-};
 
 // An action run when an object is set up.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class InitActionI {

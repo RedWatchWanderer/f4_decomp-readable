@@ -694,7 +694,7 @@ public:
   void GetTransform(NiTransform &) const;
 };
 extern float NiPoint3_GetZAngleFromVector(const NiPoint3 *);
-extern bool SolveAcceleratedMove(float, float, float, float *, float *);
+extern bool MovementUtils_ComputeSpeedForSlowDownDistance(float, float, float, float *, float *);
 extern SettingT<INISettingCollection> fMaxOffsetFromPathToIgnoreSqrSC, fPathToAnimLengthMaxMultiplierSC;
 extern float fPathSelectRotationAngleEpsilonSC;
 inline float WrapAngle(float delta) {
@@ -735,7 +735,7 @@ SelectClosestIdleToPath::operator()(const IdleArena &arPotentialIdleA) {
   const float fullSpeed = 1.0f;
   NiTransform actorXForm;
   rState.GetTransform(actorXForm);
-  NiPoint3 actorEuler;
+  NiPoint3A actorEuler;
   rState.DoGetEulerAngles(actorEuler);
   IdleArena::const_iterator it = arPotentialIdleA.begin(),
                             end = arPotentialIdleA.end();
@@ -775,7 +775,7 @@ SelectClosestIdleToPath::operator()(const IdleArena &arPotentialIdleA) {
     float length = _mm_cvtss_f32(magnitude);
     float endSpeedSquared = LengthSquared3(movement.EndVelocity.vector());
     float fignore = 0.0f, fmaxSpeed = FLT_MAX;
-    SolveAcceleratedMove(fDeceleration, fDistanceToGoal - length, fSpeedAtGoal,
+    MovementUtils_ComputeSpeedForSlowDownDistance(fDeceleration, fDistanceToGoal - length, fSpeedAtGoal,
                          &fignore, &fmaxSpeed);
     float fmultiplier = fullSpeed - fTweeningMaxPercentSpeedDeltaSC.uValue.f;
     if (endSpeedSquared >= real_40a00000 &&

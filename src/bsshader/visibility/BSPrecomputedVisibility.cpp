@@ -1,4 +1,5 @@
 // Functions of bsshader/visibility/BSPrecomputedVisibility in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "MemoryManager.h"
@@ -41,6 +42,7 @@
 #include "enums/Umbra_OcclusionBuffer_VisibilityTestResult.h"
 #include "layout/BSTScatterTableKernel_NiAVObject_NiAVObject.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace Umbra { class Tome; }
@@ -415,7 +417,7 @@ void MultiCellVisibilityData::DoDynamicObjectQuery_ShadowCullerExt(unsigned __in
 
 // @f4 0x1427afe60  bsshader/visibility/BSPrecomputedVisibility.cpp:1093
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQueryFn {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQueryFn
 void BSPrecomputedVisibility_BackgroundQuery_Query();
 
 void BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQueryFn(void)
@@ -3693,26 +3695,8 @@ void* BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_sc
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_scalar_deleting_dtor
 
 // @f4 0x1427b4af0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Umbra_Tome_BSScrapArrayAllocator_Add {
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_Umbra_Tome_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Umbra_Tome_BSScrapArrayAllocator_Add
+namespace Umbra { class Tome; }
+template unsigned int BSTArray<Umbra::Tome const*, BSScrapArrayAllocator>::Add(const Umbra::Tome* const&);
 
 // @f4 0x1427b4b50  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSPrecomputedVisibility_CellVisibilityDataRecord_BSPrecomputedVisibility {
@@ -3799,28 +3783,11 @@ uint32_t CellVisibilityDataRecordArray::Add()
 
 // @f4 0x1427b4c20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_Add {
-// One element of the array: two words.  src: reasoned name
-struct ObjectRecord
-{
-    void* pObj;
-    void* second;
+struct ObjectRecord {
+    uint64_t f[2];   // size 0x10
 };
-
-// BSTArray<PairEntry, BSTArrayHeapAllocator>
-struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_Add(PairEntryArray* array, const ObjectRecord& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-        ::new (static_cast<ObjectRecord*>(array->data) + iindex) ObjectRecord(aValue);
-    return iindex;
-}
 }   // namespace ns_BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_Add::ObjectRecord, BSTArrayHeapAllocator>::Add(const ns_BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_Add::ObjectRecord&);
 
 // @f4 0x1427b4c90  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_MultiCellVisibilityData {
@@ -3881,45 +3848,19 @@ unsigned int BSTArray_Add_MultiCellVisibilityData(Object* apThis, PendingDynamic
 
 // @f4 0x1427b4d10  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Add {
-
-// BSTArray<Umbra::Vector3, BSScrapArrayAllocator>
-struct Umbra_Vector3ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const Vector3& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+struct Vector3 {
+    uint32_t f[3];   // size 0xc
 };
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t Umbra_Vector3ArrayScrap::Add(const Vector3& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Vector3));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<Vector3*>(data)[iindex]) Vector3(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Add::Vector3, BSScrapArrayAllocator>::Add(const ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Add::Vector3&);
 
 // @f4 0x1427b4d90  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_Add {
-
-// BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>
-struct Umbra_Vector3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const Vector3& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+struct Vector3 {
+    uint32_t f[3];   // size 0xc
 };
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t Umbra_Vector3Array::Add(const Vector3& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Vector3));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<Vector3*>(data)[iindex]) Vector3(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_Add::Vector3, BSTArrayHeapAllocator>::Add(const ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_Add::Vector3&);
 
 // @f4 0x1427b4e10  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BSPreCulledObjects {
@@ -3952,114 +3893,48 @@ uint32_t BSTObjectArena::BSTObjectArena_Add_BSPreCulledObjects(const ObjectRecor
 }   // namespace ns_BSTObjectArena_Add_BSPreCulledObjects
 
 // @f4 0x1427b4e60  bscore/BSTArray.inl:731
-namespace ns_BSTArray_Umbra_Tome_BSScrapArrayAllocator_AddUninitialized {
-struct Umbra_Tome;  // Umbra::Tome
-class ScrapHeap;
-
-// BSTArray<Umbra::Tome*, BSScrapArrayAllocator>
-struct Umbra_TomePtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Umbra_TomePtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Umbra_Tome*));
-}
-}   // namespace ns_BSTArray_Umbra_Tome_BSScrapArrayAllocator_AddUninitialized
+namespace Umbra { class Tome; }
+template unsigned int BSTArray<Umbra::Tome const*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1427b4ea0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CellVisibilityDataRecord {
-struct BSPrecomputedVisibility_CellVisibilityDataRecord;  // BSPrecomputedVisibility::CellVisibilityDataRecord
-
-// BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord, BSTArrayHeapAllocator>
-struct BSPrecomputedVisibility_CellVisibilityDataRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CellVisibilityDataRecord {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPrecomputedVisibility_CellVisibilityDataRecordArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSPrecomputedVisibility::CellVisibilityDataRecord) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_CellVisibilityDataRecord
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CellVisibilityDataRecord::CellVisibilityDataRecord, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1427b4ee0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSPreCulledObjects {
-struct BSPreCulledObjects_ObjectRecord;  // BSPreCulledObjects::ObjectRecord
-
-// BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>
-struct BSPreCulledObjects_ObjectRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ObjectRecord {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPreCulledObjects_ObjectRecordArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSPreCulledObjects::ObjectRecord) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BSPreCulledObjects
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1427b4f20  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MultiCellVisibilityData {
-struct BSPrecomputedVisibility_MultiCellVisibilityData_PendingDynamicObjectUpdate;  // BSPrecomputedVisibility::MultiCellVisibilityData::PendingDynamicObjectUpdate
-
-// BSTArray<BSPrecomputedVisibility::MultiCellVisibilityData::PendingDynamicObjectUpdate, BSTArrayHeapAllocator>
-struct BSPrecomputedVisibility_MultiCellVisibilityData_PendingDynamicObjectUpdateArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct PendingDynamicObjectUpdate {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPrecomputedVisibility_MultiCellVisibilityData_PendingDynamicObjectUpdateArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSPrecomputedVisibility::MultiCellVisibilityData::PendingDynamicObjectUpdate) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_MultiCellVisibilityData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_MultiCellVisibilityData::PendingDynamicObjectUpdate, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1427b4f60  bscore/BSTArray.inl:731
 namespace ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_AddUninitialized {
-struct Umbra_Vector3;  // Umbra::Vector3
-class ScrapHeap;
-
-// BSTArray<Umbra::Vector3, BSScrapArrayAllocator>
-struct Umbra_Vector3ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Vector3 {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Umbra_Vector3ArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(Umbra::Vector3) */);
-}
 }   // namespace ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_AddUninitialized::Vector3, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1427b4fa0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_AddUninitialized {
-struct Umbra_Vector3;  // Umbra::Vector3
-
-// BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>
-struct Umbra_Vector3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Vector3 {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Umbra_Vector3Array::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(Umbra::Vector3) */);
-}
 }   // namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_AddUninitialized::Vector3, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1427b4fe0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiAVObject_BSTSetKeyValuePolicy {
@@ -4083,30 +3958,8 @@ void* BSTScatterTableHeapAllocator_Allocate_NiAVObject_BSTSetKeyValuePolicy(Arra
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiAVObject_BSTSetKeyValuePolicy
 
 // @f4 0x1427b5070  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Umbra_Tome_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Umbra_Tome_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_Umbra_Tome_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Umbra_Tome_BSScrapArrayAllocator_Clear
+namespace Umbra { class Tome; }
+template void BSTArray<Umbra::Tome const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1427b50a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_CellVisibilityDataRecord {
@@ -4178,29 +4031,11 @@ void BSTArray::BSTArray_Clear_MultiCellVisibilityData(bool abFreeMemory) {
 
 // @f4 0x1427b5160  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct Vector3 {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Clear::Vector3, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1427b51e0  bsshader/visibility/BSPrecomputedVisibility.cpp:1032
 namespace ns_BSPrecomputedVisibility_BackgroundQuery_CombineResult {
@@ -4631,25 +4466,11 @@ void BSTSingletonSDMBase_InitSDM_MultiCellVisibilityData()
 
 // @f4 0x1427b5830  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_InitialReserve {
-// BSTArray_Umbra_Vector3_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 12-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_Umbra_Vector3_BSScrapArrayAllocator_InitialReserve(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
+struct Vector3 {
+    uint32_t f[3];   // size 0xc
 };
-
-void Array::BSTArray_Umbra_Vector3_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 12);
-}
 }   // namespace ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_InitialReserve::Vector3, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1427b5890  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_MultiCellVisibilityData {
@@ -4681,19 +4502,11 @@ void BSTSingletonSDMBase_KillSDM_BSPrecomputedVisibility()
 
 // @f4 0x1427b58f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSPrecomputedVisibility {
-struct BSPrecomputedVisibility_CellVisibilityDataRecord;  // BSPrecomputedVisibility::CellVisibilityDataRecord
-
-// BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord, BSTArrayHeapAllocator>
-struct BSPrecomputedVisibility_CellVisibilityDataRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct CellVisibilityDataRecord {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSPrecomputedVisibility_CellVisibilityDataRecordArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSPrecomputedVisibility::CellVisibilityDataRecord) */);
-}
 }   // namespace ns_BSTArray_MoveItems_BSPrecomputedVisibility
+template void BSTArray<ns_BSTArray_MoveItems_BSPrecomputedVisibility::CellVisibilityDataRecord, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1427b5920  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTSetKeyValuePolicy {
@@ -5029,22 +4842,11 @@ void* BSTObjectArena_Reserve_BSPreCulledObjects(BSTObjectArena* q) {
 
 // @f4 0x1427b5f00  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSPrecomputedVisibility {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BSPrecomputedVisibility(uint32_t count);
+struct CellVisibilityDataRecord {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSPrecomputedVisibility(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
 }   // namespace ns_BSTArray_SetAllocSize_BSPrecomputedVisibility
+template bool BSTArray<ns_BSTArray_SetAllocSize_BSPrecomputedVisibility::CellVisibilityDataRecord, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1427b5f40  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
@@ -5310,7 +5112,7 @@ void InitINISetting_bPreCulledObjectsEnabled_General()
 
 // @f4 0x142c07e50
 namespace ns_atexit_BSPrecomputedVisibility_DoorStateData_ClosedDoorSet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPrecomputedVisibility::DoorStateData::ClosedDoorSet'
 
 extern char BSPrecomputedVisibility_DoorStateData_ClosedDoorSet_at_8;
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(void *object);

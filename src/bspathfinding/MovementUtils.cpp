@@ -12,10 +12,11 @@
 #include <float.h>
 #include "NiMatrix3.h"
 #include "enums/Movement_SPEED_DIRECTION.h"
+#include "NiPoint3A.h"
 
 // @f4 0x1424e9a20  bspathfinding/MovementUtils.cpp:37
 namespace ns_MovementUtils_ComputeRotationFromDelta {
-// MovementUtils_ComputeRotationFromDelta: 152 bytes.
+// MovementUtils::ComputeRotationFromDelta: 152 bytes.
 // Real name (PC_PDB_2019): MovementUtils::ComputeRotationFromDelta
 // Declaration: float MovementUtils::ComputeRotationFromDelta(float afCurrentAngle, float afTargetAngle, float afTimeDelta)
 // Decorated: ?ComputeRotationFromDelta@MovementUtils@@YAMMMM@Z
@@ -384,15 +385,16 @@ bool EstimateTransitionDistance(float afCurrentSpeed, float afTargetSpeed, float
 }   // namespace ns_MovementUtils_EstimateTransitionDistance
 
 // @f4 0x1424eaae0  bspathfinding/MovementUtils.cpp:479
+// src: PDB 1.10.155 name MovementUtils::ComputeSpeedForSlowDownDistance.
 // Solves a constant-acceleration move for its duration and final speed:
 //   distance = afTargetSpeed * t + acceleration * t^2 / 2
 // so t = (sqrt(afTargetSpeed^2 + 2 * acceleration * distance) - afTargetSpeed)
 //     / acceleration, and the final speed is afTargetSpeed + acceleration * t.
 // The move is only solved when the acceleration is at least 5.0 and the
-// radicand is not negative.  src: reasoned name (movement module; the
+// radicand is not negative.  description (ours): (movement module; the
 // neighbouring helpers in this unit are the MovementAgent/MovementArbiter
 // solvers)
-bool SolveAcceleratedMove(float afDeceleration, float afDistance, float afTargetSpeed,
+bool MovementUtils_ComputeSpeedForSlowDownDistance(float afDeceleration, float afDistance, float afTargetSpeed,
                           float* arfOutTime, float* arfOutSpeed)
 {
     bool bret = afDeceleration >= 5.0f;
@@ -827,32 +829,6 @@ namespace MovementUtils
 
 // @f4 0x1424eb490  bspathfinding/MovementUtils.cpp:764
 namespace ns_MovementUtils_DampenMovementVector {
-struct NiPoint3 {
-  float x, y, z;
-
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 v = {x * scale, y * scale, z * scale};
-    return v;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    NiPoint3 v = {x - p.x, y - p.y, z - p.z};
-    return v;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  float dot(const NiPoint3 &p) const { return x * p.x + y * p.y + z * p.z; }
-  float length() const { return sqrtf(dot(*this)); }
-};
 
 struct NiPoint3A {
   union {
@@ -891,10 +867,10 @@ void MovementUtils_DampenMovementVector(const MovementVector &arCurrentVel, cons
   NiPoint3 to = arTargetVel.velocity();
   NiPoint3 change = to - from;
   bool speedingUp =
-      (arCurrentVel.fSpeed == 0 || (arTargetVel.fSpeed > 0 && from.dot(to) > 0)) &&
+      (arCurrentVel.fSpeed == 0 || (arTargetVel.fSpeed > 0 && from.Dot(to) > 0)) &&
       arTargetVel.fSpeed > arCurrentVel.fSpeed;
   float limit = (speedingUp ? afAcceleration : afDeceleration) * afTimeDelta;
-  float length = change.length();
+  float length = change.Length();
   if (length > limit) {
     change *= 1.0f / length;
     change *= limit;
@@ -904,7 +880,7 @@ void MovementUtils_DampenMovementVector(const MovementVector &arCurrentVel, cons
         -atan2f(change.z, sqrtf(change.x * change.x + change.y * change.y));
     arOutVel.EulerAngles.y = 0;
     arOutVel.EulerAngles.z = atan2f(change.x, change.y);
-    arOutVel.fSpeed = change.length();
+    arOutVel.fSpeed = change.Length();
   } else {
     arOutVel.EulerAngles.packed = arTargetVel.EulerAngles.packed;
     arOutVel.fSpeed = arTargetVel.fSpeed;
@@ -1015,7 +991,7 @@ void DampenMovementVector(const MovementVector &arCurrentVel, const MovementVect
     NiPoint3 startDir = direction(yaw);
     NiPoint3A currentVelXY(NiPoint3(startDir.x * planar, startDir.y * planar, 0));
     float goalPlanar = targetVel.XYLength();
-    NiPoint3 targetVelXY = direction(arTargetVel.EulerAngles.z);
+    NiPoint3A targetVelXY = direction(arTargetVel.EulerAngles.z);
     targetVelXY.x *= goalPlanar;
     targetVelXY.y *= goalPlanar;
     // Bound horizontal turning over this time step.

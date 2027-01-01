@@ -125,7 +125,7 @@ NiObject* BSBlastNode_CreateObject()
 }   // namespace ns_BSBlastNode_CreateObject
 
 // @f4 0x141cc04b0  bsmain/BSBlastNode.cpp:134
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSBlastNode::Create
 void BSBlastNode_CreateObject();
 
 void CreateNS_BSBlastNode_Create(void)

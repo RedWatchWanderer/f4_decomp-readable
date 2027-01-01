@@ -2061,14 +2061,14 @@ void BSResource_LooseFileAsyncBase_FunctorType_operator_call(void* self, void* a
 // @f4 0x141b85960  bsresource/bsresourcelocation.h:522
 struct vc0 {
     virtual void s0();
-    virtual void s1();
+    virtual void ProcessName();
 };
 
 
 void BSResource_LocationTraverser_operator_call(__int64 a0)
 {
     (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s1();
+    ((vc0*)((__int64)(a0)))->ProcessName();
     return;
 }
 
@@ -2700,7 +2700,7 @@ struct LooseFileStream {
     bool DoQTaggedPrioritizedReadSupported() const;
 };
 
-// src: reasoned; true when the object has a handle (BSSystemFileStreamer_ID_dtor runs on a scratch -1 first). Name unknown.
+// src: reasoned; true when the object has a handle (BSSystemFileStreamer_ID_dtor runs on a scratch -1 first).
 bool LooseFileStream::DoQTaggedPrioritizedReadSupported() const
 {
     int handle = this->PathID;
@@ -3305,7 +3305,7 @@ struct LooseFileAsyncStream {
 extern "C" uint32_t BSSystemFile_DoTruncate(BSSystemFile* state);
 
 // Updates the state's flag word and maps the value to its result code.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t LooseFileAsyncStream::DoTruncate()
 {
     uint32_t value = BSSystemFile_DoTruncate(&File);

@@ -1,4 +1,10 @@
 // Functions of game/interface/PipboyMapData in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -60,6 +66,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTScatterTableBase_unsigned_int_BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSTTuple_BGSLocationRefType.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct PlayerUpdateEvent;
@@ -2106,7 +2114,7 @@ extern "C" void nsPipboy_LocalMap_GetLocalMapCameraExtents(NiPoint3* c, NiPoint3
 extern "C" void PipboyMapData_UpdateMapExtents(PipboyMapData* self, void* target, NiPoint2* c, NiPoint2* b, NiPoint2* a);
 
 // Projects the three helper points to 2D and forwards them.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void PipboyMapData::UpdateLocalMapExtents()
 {
     NiPoint3 bottomLeft, topRight, topLeft;
@@ -4825,61 +4833,10 @@ Item* std_Allocate_lambda_ed11d247(size_t _Count)
 }   // namespace ns_std_Allocate_lambda_ed11d247
 
 // @f4 0x140c2ba70  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_ctor
+template BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140c2bb60  bscore/bstevent.h:126
-namespace ns_BSTEventSource_PlayerUpdateEvent_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_PlayerUpdateEvent {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_PlayerUpdateEvent();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_PlayerUpdateEvent::BSTEventSource_PlayerUpdateEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_PlayerUpdateEvent_ctor
+template BSTEventSource<PlayerUpdateEvent>::BSTEventSource();
 
 // @f4 0x140c2c2a0  game/interface/PipboyPrimitiveValue.h:72
 namespace ns_PipboyPrimitiveValue_unsigned_char_ctor {
@@ -5024,80 +4981,10 @@ extern "C" void BSScrapList_NiPointer_TESObjectREFR_dtor(BSScrapList* self)
 }   // namespace ns_BSScrapList_NiPointer_TESObjectREFR_dtor
 
 // @f4 0x140c2c870  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkPlayerUpdateEvent;  // BSTEventSink<PlayerUpdateEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkPlayerUpdateEventPtrArray::BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_dtor
+template BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140c2c8b0
-namespace ns_BSTEventSource_PlayerUpdateEvent_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_PlayerUpdateEvent {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_PlayerUpdateEvent_dtor(BSTEventSource_PlayerUpdateEvent* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_PlayerUpdateEvent_dtor
+template BSTEventSource<PlayerUpdateEvent>::~BSTEventSource();
 
 // @f4 0x140c2c950  bscore/bstlist.inl:138
 namespace ns_BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_dtor {
@@ -5819,7 +5706,7 @@ namespace ns_std_function_bool_cdecl_float_float_operator_assign_nullptr_t {
 struct HeldVtbl
 {
     char pad000[0x20];
-    void (*m_pfn20)(void* aSelf, bool aFlag);  // 0x20
+    void (*_Delete_this)(void* aSelf, bool aFlag);  // 0x20
 };
 
 // The held object.  src: reasoned name
@@ -5840,7 +5727,7 @@ struct Self : Held
 Self* std_function_bool_cdecl_float_float_operator_assign_nullptr_t(Self* self)
 {
     if (self->m_p18 != NULL)
-        self->m_p18->m_pVtbl->m_pfn20(self->m_p18, self->m_p18 != self);
+        self->m_p18->m_pVtbl->_Delete_this(self->m_p18, self->m_p18 != self);
     memset(&self->m_p18, 0, sizeof(self->m_p18));
     return self;
 }
@@ -5897,7 +5784,7 @@ namespace std
 struct CallableVtbl
 {
     char pad000[0x10];
-    void (*m_pfn10)(void* aSelf, float* a1, float* a2);  // 0x10
+    void (*_Do_call)(void* aSelf, float* a1, float* a2);  // 0x10
 };
 
 // The callable object.  src: reasoned name
@@ -5921,7 +5808,7 @@ void std_Func_class_operator_call_bool_float(std__Func_class* self, float _Vx0, 
     if (callable == NULL)
         std::_Xbad_function_call();
 
-    callable->m_pVtbl->m_pfn10(callable, &_Vx0, &_Vx1);
+    callable->m_pVtbl->_Do_call(callable, &_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_bool_float
 
@@ -6371,125 +6258,22 @@ void* ScalarDeletingDestructor(PipboyMapData* object, unsigned int flags)
 }   // namespace ns_PipboyMapData_scalar_deleting_dtor
 
 // @f4 0x140c2db80  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSActorCellEvent>* const&);
 
 // @f4 0x140c2dbe0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerUpdateEvent>* const&);
 
 // @f4 0x140c2dc40  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_PipboyObject_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<PipboyObject*, BSTArrayHeapAllocator>::Add(PipboyObject*&&);
 
 // @f4 0x140c2dcb0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSActorCellEvent {
-struct BSTEventSinkBGSActorCellEvent;  // BSTEventSink<BGSActorCellEvent>
-
-// BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSActorCellEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBGSActorCellEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSActorCellEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSActorCellEvent
+template unsigned int BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140c2dcf0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_PlayerUpdateEvent {
-struct BSTEventSinkPlayerUpdateEvent;  // BSTEventSink<PlayerUpdateEvent>
-
-// BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkPlayerUpdateEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkPlayerUpdateEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_PlayerUpdateEvent
+template unsigned int BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140c2dd30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_AddUninitialized {
-struct PipboyObject;  // PipboyObject
-
-// BSTArray<PipboyObject*, BSTArrayHeapAllocator>
-struct PipboyObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t PipboyObjectPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(PipboyObject*));
-}
-}   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<PipboyObject*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140c2dd70  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_MapMarkerData {
@@ -6555,25 +6339,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_TESObjectREFR_BSUnty
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy
 
 // @f4 0x140c2df10  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkPlayerUpdateEvent;  // BSTEventSink<PlayerUpdateEvent>
-
-// BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPlayerUpdateEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140c2e0a0  bscore/bsscraplist.h:58
 namespace ns_BSTListScrapAllocator_NiPointer_TESObjectREFR_Deallocate {
@@ -7116,36 +6882,10 @@ void BSTGlobalEvent_EventSourcePlayerUpdateEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_PlayerUpdateEvent
 
 // @f4 0x140c2ea60  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkBGSActorCellEvent;  // BSTEventSink<BGSActorCellEvent>
-
-// BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSActorCellEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSActorCellEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSActorCellEvent*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140c2ea90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkPlayerUpdateEvent;  // BSTEventSink<PlayerUpdateEvent>
-
-// BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPlayerUpdateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPlayerUpdateEvent*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140c2eac0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyMapData {
@@ -7356,179 +7096,10 @@ bool BSTScatterTableBase_QContainsKeyImpl_BSPointerHandle_PipboyObject(HashTable
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSPointerHandle_PipboyObject
 
 // @f4 0x140c2ed60  bscore/bstevent.h:131
-namespace ns_BSTEventSource_BGSActorCellEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_BGSActorCellEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BGSActorCellEvent_RegisterSink(BSTEventSource_BGSActorCellEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	lists->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BGSActorCellEvent_RegisterSink
+template void BSTEventSource<BGSActorCellEvent>::RegisterSink(BSTEventSink<BGSActorCellEvent>*);
 
 // @f4 0x140c2ef10  bscore/bstevent.h:131
-namespace ns_BSTEventSource_PlayerUpdateEvent_RegisterSink {
-// BSTEventSource<PlayerUpdateEvent>::RegisterSink  // src: PDB 1.10.155
-
-void BSSpinLock_Lock(void* lock, void* param);  // BSSpinLock::Lock  // src: PDB 1.10.155
-
-// BSTArray<BSTEventSink<PlayerUpdateEvent> *,BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct PlayerUpdateSinkArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// BSSpinLock  // src: PDB 1.10.155
-struct BSSpinLock {
-    unsigned int OwningThread;
-    volatile long uiLockCount;
-};
-
-// BSTEventSource<PlayerUpdateEvent>  // src: PDB 1.10.155
-struct BSTEventSource_PlayerUpdateEvent {
-    BSSpinLock mLock;                  // +0x00
-    PlayerUpdateSinkArray pSinksA;               // +0x08
-    PlayerUpdateSinkArray pPendingRegistersA;    // +0x20
-    PlayerUpdateSinkArray pPendingUnregistersA;  // +0x38
-    unsigned char cNotifying;                    // +0x50
-};
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct PlayerUpdateAllocatorFunctor {
-    const void* vftable;
-    BSTArrayHeapAllocator* pAllocator;
-};
-
-// `vftable' of BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>  // src: PDB 1.10.155
-extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-void BSTEventSource_PlayerUpdateEvent_RegisterSink(BSTEventSource_PlayerUpdateEvent* pThis, void* pSink)
-{
-    if (pSink == nullptr)
-        return;
-
-    BSSpinLock_Lock(&pThis->mLock, nullptr);
-
-    PlayerUpdateSinkArray* pArray;
-    if (pThis->cNotifying > 0) {
-        pArray = &pThis->pPendingRegistersA;
-        uint32_t index = 0xFFFFFFFFu;
-        for (uint32_t i = 0; i < pArray->size && index == 0xFFFFFFFFu; ++i) {
-            if (((void**)pArray->data)[i] == pSink)
-                index = i;
-        }
-        if (index == 0xFFFFFFFFu) {
-            PlayerUpdateAllocatorFunctor functor;
-            functor.pAllocator = pArray;
-            functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            uint32_t newIndex = pArray->AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor), pArray->capacity, 8u);
-            if (newIndex != 0xFFFFFFFFu) {
-                void** pSlot = &((void**)pArray->data)[newIndex];
-                if (pSlot != nullptr)
-                    *pSlot = pSink;
-            }
-        }
-    } else {
-        pArray = &pThis->pSinksA;
-        uint32_t index = 0xFFFFFFFFu;
-        for (uint32_t i = 0; i < pArray->size && index == 0xFFFFFFFFu; ++i) {
-            if (((void**)pArray->data)[i] == pSink)
-                index = i;
-        }
-        if (index == 0xFFFFFFFFu) {
-            PlayerUpdateAllocatorFunctor functor;
-            functor.pAllocator = pArray;
-            functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            uint32_t newIndex = pArray->AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor), pArray->capacity, 8u);
-            if (newIndex != 0xFFFFFFFFu) {
-                void** pSlot = &((void**)pArray->data)[newIndex];
-                if (pSlot != nullptr)
-                    *pSlot = pSink;
-            }
-        }
-    }
-
-    uint32_t unregisterCount = pThis->pPendingUnregistersA.size;
-    uint32_t unregisterIndex = 0xFFFFFFFFu;
-    for (uint32_t i = 0; i < unregisterCount && unregisterIndex == 0xFFFFFFFFu; ++i) {
-        if (((void**)pThis->pPendingUnregistersA.data)[i] == pSink)
-            unregisterIndex = i;
-    }
-    if (unregisterIndex != 0xFFFFFFFFu) {
-        uint32_t moveCount = unregisterCount - unregisterIndex - 1;
-        moveCount = moveCount < 1 ? moveCount : 1;
-        pThis->pPendingUnregistersA.MoveItems(pThis->pPendingUnregistersA.data, unregisterIndex,
-            unregisterCount - moveCount, moveCount, 8u);
-        --pThis->pPendingUnregistersA.size;
-    }
-
-    long lockCount = pThis->mLock.uiLockCount;
-    if (lockCount - 1 == 0) {
-        pThis->mLock.OwningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange(&pThis->mLock.uiLockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement(&pThis->mLock.uiLockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_PlayerUpdateEvent_RegisterSink
+template void BSTEventSource<PlayerUpdateEvent>::RegisterSink(BSTEventSink<PlayerUpdateEvent>*);
 
 // @f4 0x140c2f0c0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_MapMarkerData {
@@ -7881,38 +7452,10 @@ Iterator* BSTScatterTableBase_RemoveAtImpl_TESObjectREFR_PipboyObject(BSTScatter
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_TESObjectREFR_PipboyObject
 
 // @f4 0x140c2f510  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140c2f570  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140c2f620  game/interface/PipboyPrimitiveValue.h:159
 namespace ns_PipboyPrimitiveValue_SerialiseString {
@@ -8522,106 +8065,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }   // namespace ns_BSTEventSource_BGSActorCellEvent_UnregisterSink
 
 // @f4 0x140c301a0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_PlayerUpdateEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_RemoveFast(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_RemoveFast(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_PlayerUpdateEvent_UnregisterSink
+template void BSTEventSource<PlayerUpdateEvent>::UnregisterSink(BSTEventSink<PlayerUpdateEvent>*);
 
 // @f4 0x140c30590  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_203712f3 {
@@ -10644,7 +10088,7 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyMapData()
 
 // @f4 0x142bd3830
 namespace ns_atexit_PipboyMapData_CurrCellNameKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::CurrCellNameKeySC'
 
 extern char PipboyMapData_CurrCellNameKeySC;
 void BSFixedString_dtor(void *object);
@@ -10654,7 +10098,7 @@ void atexit_PipboyMapData_CurrCellNameKeySC() { BSFixedString_dtor(&PipboyMapDat
 
 // @f4 0x142bd3840
 namespace ns_atexit_PipboyMapData_CurrWorldspaceNameKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::CurrWorldspaceNameKeySC'
 
 extern char PipboyMapData_CurrWorldspaceNameKeySC;
 void BSFixedString_dtor(void *object);
@@ -10664,7 +10108,7 @@ void atexit_PipboyMapData_CurrWorldspaceNameKeySC() { BSFixedString_dtor(&Pipboy
 
 // @f4 0x142bd3850
 namespace ns_atexit_PipboyMapData_CustomMarkerKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::CustomMarkerKeySC'
 
 extern char PipboyMapData_CustomMarkerKeySC;
 void BSFixedString_dtor(void *object);
@@ -10674,7 +10118,7 @@ void atexit_PipboyMapData_CustomMarkerKeySC() { BSFixedString_dtor(&PipboyMapDat
 
 // @f4 0x142bd3860
 namespace ns_atexit_PipboyMapData_DoorMarkersKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::DoorMarkersKeySC'
 
 extern char PipboyMapData_DoorMarkersKeySC;
 void BSFixedString_dtor(void *object);
@@ -10684,7 +10128,7 @@ void atexit_PipboyMapData_DoorMarkersKeySC() { BSFixedString_dtor(&PipboyMapData
 
 // @f4 0x142bd3870
 namespace ns_atexit_PipboyMapData_DungeonClearedStatusSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::DungeonClearedStatusSC'
 
 extern char PipboyMapData_DungeonClearedStatusSC;
 void BSFixedString_dtor(void *object);
@@ -10714,7 +10158,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 
 // @f4 0x142bd38e0
 namespace ns_atexit_PipboyMapData_LocalMarkerKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::LocalMarkerKeySC'
 
 extern char PipboyMapData_LocalMarkerKeySC;
 void BSFixedString_dtor(void *object);
@@ -10724,7 +10168,7 @@ void atexit_PipboyMapData_LocalMarkerKeySC() { BSFixedString_dtor(&PipboyMapData
 
 // @f4 0x142bd38f0
 namespace ns_atexit_PipboyMapData_LocationDiscoveredFlagKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::LocationDiscoveredFlagKeySC'
 
 extern char PipboyMapData_LocationDiscoveredFlagKeySC;
 void BSFixedString_dtor(void *object);
@@ -10734,7 +10178,7 @@ void atexit_PipboyMapData_LocationDiscoveredFlagKeySC() { BSFixedString_dtor(&Pi
 
 // @f4 0x142bd3900
 namespace ns_atexit_PipboyMapData_LocationFormIdKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::LocationFormIdKeySC'
 
 extern char PipboyMapData_LocationFormIdKeySC;
 void BSFixedString_dtor(void *object);
@@ -10744,7 +10188,7 @@ void atexit_PipboyMapData_LocationFormIdKeySC() { BSFixedString_dtor(&PipboyMapD
 
 // @f4 0x142bd3910
 namespace ns_atexit_PipboyMapData_LocationMarkerFormIdKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::LocationMarkerFormIdKeySC'
 
 extern char PipboyMapData_LocationMarkerFormIdKeySC;
 void BSFixedString_dtor(void *object);
@@ -10754,7 +10198,7 @@ void atexit_PipboyMapData_LocationMarkerFormIdKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3920
 namespace ns_atexit_PipboyMapData_MapExtentsKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MapExtentsKeySC'
 
 extern char PipboyMapData_MapExtentsKeySC;
 void BSFixedString_dtor(void *object);
@@ -10764,7 +10208,7 @@ void atexit_PipboyMapData_MapExtentsKeySC() { BSFixedString_dtor(&PipboyMapData_
 
 // @f4 0x142bd3930
 namespace ns_atexit_PipboyMapData_MapExtentsNorthEastXKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MapExtentsNorthEastXKeySC'
 
 extern char PipboyMapData_MapExtentsNorthEastXKeySC;
 void BSFixedString_dtor(void *object);
@@ -10774,7 +10218,7 @@ void atexit_PipboyMapData_MapExtentsNorthEastXKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3940
 namespace ns_atexit_PipboyMapData_MapExtentsNorthEastYKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MapExtentsNorthEastYKeySC'
 
 extern char PipboyMapData_MapExtentsNorthEastYKeySC;
 void BSFixedString_dtor(void *object);
@@ -10784,7 +10228,7 @@ void atexit_PipboyMapData_MapExtentsNorthEastYKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3950
 namespace ns_atexit_PipboyMapData_MapExtentsNorthWestXKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MapExtentsNorthWestXKeySC'
 
 extern char PipboyMapData_MapExtentsNorthWestXKeySC;
 void BSFixedString_dtor(void *object);
@@ -10794,7 +10238,7 @@ void atexit_PipboyMapData_MapExtentsNorthWestXKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3960
 namespace ns_atexit_PipboyMapData_MapExtentsNorthWestYKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MapExtentsNorthWestYKeySC'
 
 extern char PipboyMapData_MapExtentsNorthWestYKeySC;
 void BSFixedString_dtor(void *object);
@@ -10804,7 +10248,7 @@ void atexit_PipboyMapData_MapExtentsNorthWestYKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3970
 namespace ns_atexit_PipboyMapData_MapExtentsSouthWestXKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MapExtentsSouthWestXKeySC'
 
 extern char PipboyMapData_MapExtentsSouthWestXKeySC;
 void BSFixedString_dtor(void *object);
@@ -10814,7 +10258,7 @@ void atexit_PipboyMapData_MapExtentsSouthWestXKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3980
 namespace ns_atexit_PipboyMapData_MapExtentsSouthWestYKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MapExtentsSouthWestYKeySC'
 
 extern char PipboyMapData_MapExtentsSouthWestYKeySC;
 void BSFixedString_dtor(void *object);
@@ -10824,7 +10268,7 @@ void atexit_PipboyMapData_MapExtentsSouthWestYKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3990
 namespace ns_atexit_PipboyMapData_MarkerHeightStateKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MarkerHeightStateKeySC'
 
 extern char PipboyMapData_MarkerHeightStateKeySC;
 void BSFixedString_dtor(void *object);
@@ -10834,7 +10278,7 @@ void atexit_PipboyMapData_MarkerHeightStateKeySC() { BSFixedString_dtor(&PipboyM
 
 // @f4 0x142bd39a0
 namespace ns_atexit_PipboyMapData_MarkerIconTypeKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MarkerIconTypeKeySC'
 
 extern char PipboyMapData_MarkerIconTypeKeySC;
 void BSFixedString_dtor(void *object);
@@ -10844,7 +10288,7 @@ void atexit_PipboyMapData_MarkerIconTypeKeySC() { BSFixedString_dtor(&PipboyMapD
 
 // @f4 0x142bd39b0
 namespace ns_atexit_PipboyMapData_MarkerNameKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MarkerNameKeySC'
 
 extern char PipboyMapData_MarkerNameKeySC;
 void BSFixedString_dtor(void *object);
@@ -10854,7 +10298,7 @@ void atexit_PipboyMapData_MarkerNameKeySC() { BSFixedString_dtor(&PipboyMapData_
 
 // @f4 0x142bd39c0
 namespace ns_atexit_PipboyMapData_MarkerPositionXKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MarkerPositionXKeySC'
 
 extern char PipboyMapData_MarkerPositionXKeySC;
 void BSFixedString_dtor(void *object);
@@ -10864,7 +10308,7 @@ void atexit_PipboyMapData_MarkerPositionXKeySC() { BSFixedString_dtor(&PipboyMap
 
 // @f4 0x142bd39d0
 namespace ns_atexit_PipboyMapData_MarkerPositionYKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MarkerPositionYKeySC'
 
 extern char PipboyMapData_MarkerPositionYKeySC;
 void BSFixedString_dtor(void *object);
@@ -10874,7 +10318,7 @@ void atexit_PipboyMapData_MarkerPositionYKeySC() { BSFixedString_dtor(&PipboyMap
 
 // @f4 0x142bd39e0
 namespace ns_atexit_PipboyMapData_MarkerRotationKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MarkerRotationKeySC'
 
 extern char PipboyMapData_MarkerRotationKeySC;
 void BSFixedString_dtor(void *object);
@@ -10884,7 +10328,7 @@ void atexit_PipboyMapData_MarkerRotationKeySC() { BSFixedString_dtor(&PipboyMapD
 
 // @f4 0x142bd39f0
 namespace ns_atexit_PipboyMapData_MarkerVisibleKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MarkerVisibleKeySC'
 
 extern char PipboyMapData_MarkerVisibleKeySC;
 void BSFixedString_dtor(void *object);
@@ -10894,7 +10338,7 @@ void atexit_PipboyMapData_MarkerVisibleKeySC() { BSFixedString_dtor(&PipboyMapDa
 
 // @f4 0x142bd3a50
 namespace ns_atexit_PipboyMapData_PlayerMarkerKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::PlayerMarkerKeySC'
 
 extern char PipboyMapData_PlayerMarkerKeySC;
 void BSFixedString_dtor(void *object);
@@ -10904,7 +10348,7 @@ void atexit_PipboyMapData_PlayerMarkerKeySC() { BSFixedString_dtor(&PipboyMapDat
 
 // @f4 0x142bd3a60
 namespace ns_atexit_PipboyMapData_PowerArmorMarkerKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::PowerArmorMarkerKeySC'
 
 extern char PipboyMapData_PowerArmorMarkerKeySC;
 void BSFixedString_dtor(void *object);
@@ -10914,7 +10358,7 @@ void atexit_PipboyMapData_PowerArmorMarkerKeySC() { BSFixedString_dtor(&PipboyMa
 
 // @f4 0x142bd3a70
 namespace ns_atexit_PipboyMapData_QuestMarkerOnDoorFlagSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::QuestMarkerOnDoorFlagSC'
 
 extern char PipboyMapData_QuestMarkerOnDoorFlagSC;
 void BSFixedString_dtor(void *object);
@@ -10924,7 +10368,7 @@ void atexit_PipboyMapData_QuestMarkerOnDoorFlagSC() { BSFixedString_dtor(&Pipboy
 
 // @f4 0x142bd3a80
 namespace ns_atexit_PipboyMapData_QuestMarkerQuestIdSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::QuestMarkerQuestIdSC'
 
 extern char PipboyMapData_QuestMarkerQuestIdSC;
 void BSFixedString_dtor(void *object);
@@ -10934,7 +10378,7 @@ void atexit_PipboyMapData_QuestMarkerQuestIdSC() { BSFixedString_dtor(&PipboyMap
 
 // @f4 0x142bd3a90
 namespace ns_atexit_PipboyMapData_QuestMarkerSharedFlagSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::QuestMarkerSharedFlagSC'
 
 extern char PipboyMapData_QuestMarkerSharedFlagSC;
 void BSFixedString_dtor(void *object);
@@ -10944,7 +10388,7 @@ void atexit_PipboyMapData_QuestMarkerSharedFlagSC() { BSFixedString_dtor(&Pipboy
 
 // @f4 0x142bd3aa0
 namespace ns_atexit_PipboyMapData_QuestMarkersKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::QuestMarkersKeySC'
 
 extern char PipboyMapData_QuestMarkersKeySC;
 void BSFixedString_dtor(void *object);
@@ -10954,7 +10398,7 @@ void atexit_PipboyMapData_QuestMarkersKeySC() { BSFixedString_dtor(&PipboyMapDat
 
 // @f4 0x142bd3ab0
 namespace ns_atexit_PipboyMapData_TravelLocationMarkersKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::TravelLocationMarkersKeySC'
 
 extern char PipboyMapData_TravelLocationMarkersKeySC;
 void BSFixedString_dtor(void *object);
@@ -10964,7 +10408,7 @@ void atexit_PipboyMapData_TravelLocationMarkersKeySC() { BSFixedString_dtor(&Pip
 
 // @f4 0x142bd3ac0
 namespace ns_atexit_PipboyMapData_WorkshopHappinessPctSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::WorkshopHappinessPctSC'
 
 extern char PipboyMapData_WorkshopHappinessPctSC;
 void BSFixedString_dtor(void *object);
@@ -10974,7 +10418,7 @@ void atexit_PipboyMapData_WorkshopHappinessPctSC() { BSFixedString_dtor(&PipboyM
 
 // @f4 0x142bd3ad0
 namespace ns_atexit_PipboyMapData_WorkshopLinkedLocationsSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::WorkshopLinkedLocationsSC'
 
 extern char PipboyMapData_WorkshopLinkedLocationsSC;
 void BSFixedString_dtor(void *object);
@@ -10984,7 +10428,7 @@ void atexit_PipboyMapData_WorkshopLinkedLocationsSC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3ae0
 namespace ns_atexit_PipboyMapData_WorkshopOwnedSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::WorkshopOwnedSC'
 
 extern char PipboyMapData_WorkshopOwnedSC;
 void BSFixedString_dtor(void *object);
@@ -10994,7 +10438,7 @@ void atexit_PipboyMapData_WorkshopOwnedSC() { BSFixedString_dtor(&PipboyMapData_
 
 // @f4 0x142bd3af0
 namespace ns_atexit_PipboyMapData_WorkshopPopulationSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::WorkshopPopulationSC'
 
 extern char PipboyMapData_WorkshopPopulationSC;
 void BSFixedString_dtor(void *object);
@@ -11004,7 +10448,7 @@ void atexit_PipboyMapData_WorkshopPopulationSC() { BSFixedString_dtor(&PipboyMap
 
 // @f4 0x142bd3b00
 namespace ns_atexit_PipboyMapData_WorldMapTextureKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::WorldMapTextureKeySC'
 
 extern char PipboyMapData_WorldMapTextureKeySC;
 void BSFixedString_dtor(void *object);
@@ -11014,7 +10458,7 @@ void atexit_PipboyMapData_WorldMapTextureKeySC() { BSFixedString_dtor(&PipboyMap
 
 // @f4 0x142bd3b10
 namespace ns_atexit_PipboyMapData_WorldMarkerKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::WorldMarkerKeySC'
 
 extern char PipboyMapData_WorldMarkerKeySC;
 void BSFixedString_dtor(void *object);

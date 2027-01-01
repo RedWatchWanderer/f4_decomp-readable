@@ -1,4 +1,5 @@
 // Functions of game/interface/UIUtils in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiAVObject.h"
 #include <stdint.h>
@@ -56,6 +57,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_ActiveEffect.h"
+#include "BSTArray.inl"
 
 class UpdateHPGainFunctor;
 
@@ -2324,19 +2326,19 @@ namespace ns_InitSpecialActorValuePointers_UIUtils {
 struct ActorValue
 {
     char pad0[0x18];
-    void* pAGILITY; // +0x18
+    ActorValueInfo* pAGILITY; // +0x18
     char pad20[0x68];
-    void* pCHARISMA; // +0x88
+    ActorValueInfo* pCHARISMA; // +0x88
     char pad90[0x30];
-    void* pENDURANCE; // +0xC0
+    ActorValueInfo* pENDURANCE; // +0xC0
     char padC8[0x38];
-    void* pINTELLIGENCE; // +0x100
+    ActorValueInfo* pINTELLIGENCE; // +0x100
     char pad108[0x38];
-    void* pLUCK; // +0x140
+    ActorValueInfo* pLUCK; // +0x140
     char pad148[0x28];
-    void* pPERCEPTION; // +0x170
+    ActorValueInfo* pPERCEPTION; // +0x170
     char pad178[0xD0];
-    void* pSTRENGTH; // +0x248
+    ActorValueInfo* pSTRENGTH; // +0x248
 };
 
 extern void* pSPECIAL_ActorValues;
@@ -3966,58 +3968,10 @@ RobotSelectionCallback* RobotSelectionCallback_scalar_deleting_dtor(RobotSelecti
 }   // namespace ns_RobotSelectionCallback_scalar_deleting_dtor
 
 // @f4 0x1412c49b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_Add {
-// A reference-counted engine object stored by pointer.  Only the reference
-// count is touched here; it sits at 0x28 in the engine's layout.
-struct RefObject {
-    void* vtable;              // 0x00
-    uint8_t unk08[0x20];       // 0x08
-    long refCount;             // 0x28
-};
-
-// An engine array of RefObject pointers: the heap allocator first, then the
-// element count.  src: reasoned from the shared BSTArray base types.
-class RefArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// Appends a reference and takes its own reference on it, returning the new
-// element's index (or -1).  src: reasoned name
-uint32_t BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_Add(RefArray* array, RefObject* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(RefObject*));
-    if (index != static_cast<uint32_t>(-1)) {
-        RefObject** slot = reinterpret_cast<RefObject**>(array->data) + index;
-        if (slot) {
-            *slot = aValue;
-            RefObject* object = aValue;
-            if (object) {
-                _InterlockedIncrement(&object->refCount);
-            }
-            *slot = object;
-        }
-    }
-    return index;
-}
-}   // namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<Actor>, BSTArrayHeapAllocator>::Add(const NiPointer<Actor>&);
 
 // @f4 0x1412c4a20  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_AddUninitialized {
-struct NiPointerActor;  // NiPointer<Actor>
-
-// BSTArray<NiPointer<Actor>, BSTArrayHeapAllocator>
-struct NiPointerActorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerActorArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<Actor>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<Actor>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1412c4a60  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_char {
@@ -4041,52 +3995,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_char(ArrayAllocator*
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_char
 
 // @f4 0x1412c4d50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_Clear {
-typedef volatile long AtomicLong;
-
-// A node held by the array: its reference-count sub-object sits at +0x20.
-struct NiRefObject {
-    virtual void unkVirtual();
-    virtual void DeleteThis();
-    uint32_t m_uiRefCount;  // 0x08
-};
-
-struct ArrayNode {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    NiRefObject ref;  // 0x20
-};
-
-// The heap allocator is the leading sub-object, so Deallocate() acts on the
-// array itself and the element count follows it.
-struct BSTArray_NiPointer_Actor : BSTArrayHeapAllocator {
-    uint32_t iSize;  // 0x10
-};
-
-void BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_Clear(BSTArray_NiPointer_Actor* self, bool abFreeMemory) {
-    ArrayNode** elements = static_cast<ArrayNode**>(self->data);
-    if (elements == nullptr) return;
-
-    uint32_t count = self->iSize;
-    if (count != 0) {
-        for (size_t i = count; i != 0; --i) {
-            ArrayNode* node = *elements;
-            if (node != nullptr) {
-                NiRefObject* ref = &node->ref;
-                if ((_InterlockedDecrement((AtomicLong*)&ref->m_uiRefCount) & 0x3ff) == 0) {
-                    ref->DeleteThis();
-                }
-            }
-            ++elements;
-        }
-    }
-
-    if (abFreeMemory) self->Deallocate();
-    self->iSize = 0;
-}
-}   // namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<Actor>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1412c4de0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_char {
@@ -4146,44 +4055,7 @@ unsigned long Scaleform_UTF8Util_DecodeNextChar(char* putf8Buffer)
 }   // namespace ns_Scaleform_UTF8Util_DecodeNextChar
 
 // @f4 0x1412c4e90  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_DestructItems {
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    uint32_t refCount;
-};
-
-struct TESObjectREFR
-{
-    uint64_t unk00;
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint64_t unk18;
-    BSHandleRefObject handleRefObject;
-};
-
-struct BSTArray_NiPointer_Actor
-{
-    TESObjectREFR** pBuffer;
-};
-
-void BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_DestructItems(BSTArray_NiPointer_Actor* array, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    TESObjectREFR** entry = array->pBuffer + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i)
-    {
-        TESObjectREFR* ref = entry[i];
-        if (ref)
-        {
-            BSHandleRefObject* obj = &ref->handleRefObject;
-            if ((_InterlockedDecrement((long*)&obj->refCount) & 0x3FF) == 0)
-                obj->DeleteThis();
-        }
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<NiPointer<Actor>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1412c4f10  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils_2 {
@@ -4942,7 +4814,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf6a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils()
 {
@@ -4951,7 +4823,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils()
 
 // @f4 0x142bf6a50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils()
 {
@@ -4960,7 +4832,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUti
 
 // @f4 0x142bf6a60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils()
 {
@@ -4968,7 +4840,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils
 
 // @f4 0x142bf6a70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils()
 {
@@ -4976,7 +4848,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils()
 
 // @f4 0x142bf6a80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils()
 {
@@ -4985,7 +4857,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils()
 
 // @f4 0x142bf6a90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils()
 {
@@ -4994,7 +4866,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils()
 
 // @f4 0x142bf6aa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils()
 {
@@ -5002,7 +4874,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils
 
 // @f4 0x142bf6ab0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils()
 {
@@ -5010,7 +4882,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils()
 
 // @f4 0x142bf6ac0
 namespace ns_atexit_UIUtils_ButtonCodeToCharMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UIUtils::ButtonCodeToCharMap'
 
 extern char UIUtils_ButtonCodeToCharMap_at_8;
 void BSTScatterTableBase_dtor_BSFixedStringCS_char(void *object);

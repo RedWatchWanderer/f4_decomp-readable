@@ -192,7 +192,7 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x1419b09e0  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.h:32
 namespace ns_hkbCompiledExpressionSet_operator_new_hkbExpressionCondition {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -232,7 +232,7 @@ void hkbCondition_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1419b0a60  Havok/behavior/behavior/condition/expression/hkbExpressionCondition.h:25
@@ -247,7 +247,7 @@ void hkbExpressionCondition_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1419b0ad0

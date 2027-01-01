@@ -1,4 +1,9 @@
 // Functions of shared/tesforms/character/BGSHeadPart in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BaseFormComponent.h"
@@ -24,6 +29,7 @@
 #include "types/BGSHeadPart.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x140566000  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSHeadPart_lambda_3917b636_operator_call {
@@ -572,9 +578,10 @@ bool BGSHeadPart_GetIsValidForRace_Object::BGSHeadPart_GetIsValidForRace() const
 }
 
 // @f4 0x140566c20  shared/tesforms/character/BGSHeadPart.cpp:300
-// True for the values 1-4, 6, 8 and 9.  src: reasoned name
+// src: PDB 1.10.155 name BGSHeadPart::GetMustHeadPartBeUnique.
+// True for the values 1-4, 6, 8 and 9.
 // What the values stand for is not known yet.
-bool IsSelectedValue(int aeType)
+bool BGSHeadPart_GetMustHeadPartBeUnique(int aeType)
 {
     bool result = false;
     if (aeType > 0) {
@@ -859,16 +866,7 @@ bool BSTArray_CopyTo_BGSHeadPart(const Unknown_Array* source, Unknown_Array* arD
 }   // namespace ns_BSTArray_CopyTo_BGSHeadPart
 
 // @f4 0x140567100  bscore/BSTArray.inl:43
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+template BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140567140  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSHeadPart_15_ctor {
@@ -962,29 +960,7 @@ VtableObject* TESModelTri_ctor(VtableObject* object)
 }
 
 // @f4 0x1405671e0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor {
-struct BGSHeadPart;  // BGSHeadPart
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>
-struct BGSHeadPartPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSHeadPartPtrArray::BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor
+template BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140567220  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSHeadPart_15_dtor {
@@ -1090,66 +1066,13 @@ void* TESModelTri_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESModelTri_scalar_deleting_dtor
 
 // @f4 0x140567480  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::Add(BGSHeadPart* const&);
 
 // @f4 0x1405674e0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSHeadPart;  // BGSHeadPart
-
-// BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>
-struct BGSHeadPartPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSHeadPartPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSHeadPart*));
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140567520  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Clear {
-struct BGSHeadPart;  // BGSHeadPart
-
-// BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>
-struct BGSHeadPartPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSHeadPartPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140567560  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSHeadPart_15_Create {
@@ -1200,10 +1123,11 @@ TESForm* BGSHeadPartFormFactory::Create()
 }   // namespace ns_ConcreteFormFactory_BGSHeadPart_15_Create
 
 // @f4 0x1405675c0  shared/tesforms/character/BGSHeadPart.h:184
+// src: PDB 1.10.155 name BGSHeadPart::GetFormEditorID.
 extern const char *BSFixedString_QString(const void *string);
 // src: RTTI for BGSHeadPart, reasoned optional fixed-string name with an empty
 // default.
-const char *GetHeadPartName(const void *part) {
+const char *BGSHeadPart_GetFormEditorID(const void *part) {
   const void *name = static_cast<const uint8_t *>(part) + 0x170;
   if (BSFixedString_QString(name))
     return BSFixedString_QString(name);
@@ -1319,85 +1243,16 @@ OBJECT_TYPE GetObjectType(const BGSHeadPartObjectFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_GetObjectType
 
 // @f4 0x140567670  bscore/BSTArray.inl:763
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* amValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** ploc = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (ploc != nullptr) {
-            *ploc = *amValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Insert
+template bool BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::Insert(unsigned int, BGSHeadPart*&&);
 
 // @f4 0x1405676e0  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_InsertUninitialized {
-uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-uint64_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    localState1.value2 = self;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 8);
-    return callResult1;
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140567720  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_MoveItems {
-struct BGSHeadPart;  // BGSHeadPart
-
-// BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>
-struct BGSHeadPartPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSHeadPartPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSHeadPart*));
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140567790  bscore/BSTArray.inl:1040
-void BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1405677f0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_RemoveAt {
@@ -1448,38 +1303,13 @@ BSTArrayIterator_BGSHeadPart_ptr PointerArray::BSTArray_BGSHeadPart_BSTArrayHeap
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x140567890  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_SetAllocSize {
-struct BGSHeadPart;  // BGSHeadPart
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>
-struct BGSHeadPartPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void BGSHeadPartPtrArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, sizeof(BGSHeadPart*));
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1405678e0  shared/tesforms/character/BGSHeadPart.h:186
 namespace ns_BGSHeadPart_SetFormEditorID {
 // Sets a head part's editor ID: the string takes the text from the string pool.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-// Private stand-ins until include/ has the types; fields after CommonLibF4 BGSHeadPart.h and BSFixedString.h.
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);   // src: the shared symbol map
-
-    const char* pData;
-};
 
 // src: RTTI (BGSHeadPart)
 class BGSHeadPart
@@ -1500,39 +1330,7 @@ bool BGSHeadPart::SetFormEditorID(const char* apEditorID)
 }   // namespace ns_BGSHeadPart_SetFormEditorID
 
 // @f4 0x140567900  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_BGSHeadPart_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1429d3b10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSHeadPart {

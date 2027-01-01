@@ -1,15 +1,9 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arOther);
-    const char* pData;
-};
-
+#include "BSFixedString.h"
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

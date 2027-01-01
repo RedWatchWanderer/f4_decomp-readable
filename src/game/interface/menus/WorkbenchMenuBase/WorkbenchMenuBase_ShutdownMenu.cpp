@@ -1,13 +1,8 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "ActorState.h"
-
-class BSFixedString {
-    void* pData;
-public:
-    BSFixedString(char const* aText) throw();
-    BSFixedString& operator=(BSFixedString const& arOther) throw();
-};
+#include "BSFixedString.h"
 
 class Inventory3DManager {
 public:

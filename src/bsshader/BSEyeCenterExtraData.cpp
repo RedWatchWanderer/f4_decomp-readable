@@ -190,7 +190,7 @@ BSEyeCenterExtraData* BSEyeCenterExtraData_Construct(BSEyeCenterExtraData* data,
 
 // @f4 0x1428a2ac0  bsshader/BSEyeCenterExtraData.cpp:43
 namespace ns_CreateNS_BSEyeCenterExtraData_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSEyeCenterExtraData::Create
 void BSEyeCenterExtraData_CreateObject();
 
 void CreateNS_BSEyeCenterExtraData_Create(void)
@@ -452,7 +452,7 @@ struct MaskArray
     int size;
 };
 
-bool BoxIntersectsClipPlanes(const ClipPlanes& clip, const PlaneList* planes, const __m128& boxMax, const __m128& boxMin);
+bool Umbra_Transformer_frustumTestBoundsFully(const ClipPlanes& clip, const PlaneList* planes, const __m128& boxMax, const __m128& boxMin);
 
 inline __m128 PlaneDistance(const ClipPlanes& clip, int plane, __m128 boxMin, __m128 boxMax)
 {
@@ -521,10 +521,10 @@ __forceinline bool BoxOverlapsPlanes(const ClipPlanes& clip, const PlaneList* pl
 // Q14: by-value forwarder; the game copies both corners to the stack at the call.
 inline bool TestClip(const ClipPlanes& clip, const PlaneList* planes, __m128 boxMax, __m128 boxMin)
 {
-    return BoxIntersectsClipPlanes(clip, planes, boxMax, boxMin);
+    return Umbra_Transformer_frustumTestBoundsFully(clip, planes, boxMax, boxMin);
 }
 
-// Records which clip volumes the box passes; stops at the first one that BoxIntersectsClipPlanes accepts.
+// Records which clip volumes the box passes; stops at the first one that Umbra_Transformer_frustumTestBoundsFully accepts.
 bool Umbra_Transformer_frustumTestBoundsFully_caller(const ClipWorld* world, const __m128& boxMax, const __m128& boxMin, const PlaneList* planeLists, void* resultStorage)
 {
     unsigned int mask = 0;
@@ -758,7 +758,7 @@ void init_BSEyeCenterExtraData_ms_RTTI()
 
 // @f4 0x142c0b6d0
 namespace ns_atexit_BSEyeCenterExtraData_Key {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSEyeCenterExtraData::Key'
 
 extern char BSEyeCenterExtraData_Key;
 void BSFixedString_dtor(void *object);

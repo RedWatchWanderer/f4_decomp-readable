@@ -114,23 +114,6 @@ namespace ns_NiPSysDragFieldModifier_LoadBinary {
 // NiPSysDragFieldModifier::LoadBinary (vtable slot 27): loads the base
 // field-modifier data, the use-direction flag and the direction.
 
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
 	char pad000[0x200];
@@ -426,12 +409,6 @@ extern "C" const float NiPoint3_ZERO;
 extern "C" const float NiPoint3_ZERO_y;
 extern "C" const float NiPoint3_ZERO_z;
 
-// A three-component vector.  src: reasoned name
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 // Scales the vector.  src: reasoned name
 inline NiPoint3 operator*(const NiPoint3& value, float scale)
@@ -444,7 +421,7 @@ inline NiPoint3 operator*(const NiPoint3& value, float scale)
 }
 
 // One particle: its position at 0, and the time offset at 0x14.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiParticleInfo {
     NiPoint3 m_kVelocity;  // 0x00
     float pad0c;    // 0x0c
@@ -455,7 +432,7 @@ struct NiParticleInfo {
 };
 
 // The particle array: a 16-bit count at 0x14 and the data pointer at 0x90.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiPSysData {
     uint8_t pad00[0x14];
     uint16_t m_usActive;        // 0x14
@@ -463,7 +440,7 @@ struct NiPSysData {
     NiParticleInfo* m_pkParticleInfo;   // 0x90
 };
 
-// The effect that scales the particle positions.  src: reasoned name
+// The effect that scales the particle positions.  src: PDB 1.10.155 (name)
 struct NiPSysDragFieldModifier {
     uint8_t pad00[0x38];
     float m_fMagnitude;   // 0x38
@@ -502,7 +479,7 @@ void Effect_FadeParticles(NiPSysDragFieldModifier* self, float fTime, NiPSysData
 }   // namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist
 
 // @f4 0x141c6eec0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:258
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysDragFieldModifier::Create
 void NiPSysDragFieldModifier_CreateObject();
 
 void CreateNS_NiPSysDragFieldModifier_Create(void)

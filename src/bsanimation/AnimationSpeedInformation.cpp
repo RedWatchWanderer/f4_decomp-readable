@@ -166,10 +166,6 @@ struct HeapArray {
     BSTArrayBase base;
 };
 
-struct BSFixedString {
-    void* pData;
-};
-
 struct AnimationSpeedContour {
     void* vtable;
     uint64_t unk08;
@@ -1471,7 +1467,7 @@ void NiStreamLoadBinary_char_uint(NiBinaryStream* binstream, void* value, unsign
 
 // @f4 0x1416ed000  gamebryo/corelibs/nisystem/NiBinaryStream.h:151
 namespace ns_NiStreamLoadBinary_unsigned_char_NiBinaryStream {
-// A byte stream.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1519,7 +1515,7 @@ void NiStreamSaveBinary_char(NiBinaryStream* binstream, const void* value, unsig
 
 // @f4 0x1416ed040  gamebryo/corelibs/nisystem/NiBinaryStream.h:164
 namespace ns_NiStreamSaveBinary_unsigned_char_NiBinaryStream {
-// A byte stream.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -3230,7 +3226,7 @@ void DestroyINISetting_fSameBinAdjustment_Animation()
 
 // @f4 0x142bfc7c0
 namespace ns_atexit_BSTSingletonImplicit_instance_AnimationSpeedContour {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<AnimationSpeedContour>,32,BSTSingletonImplicit> >::Q...'
 
 extern char instance_at_8_AnimationSpeedInformation;
 void BSTScatterTableBase_dtor_AnimationSpeedContour(void *object);

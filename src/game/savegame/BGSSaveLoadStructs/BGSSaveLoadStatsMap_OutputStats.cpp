@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include "shared/BSIntToType.h"
+#include "shared/NiBinaryStream.h"
 
 static inline size_t BSstrlen(const char* apString)
 {
@@ -116,27 +117,6 @@ namespace BSTArrayInternal
 {
     void SwapElements(void* apFirst, void* apSecond, void* apTemp, unsigned int auiSize);
 }
-
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(__int64 aiNumBytes) = 0;
-    virtual unsigned __int64 GetPosition() const;
-    virtual void GetBufferInfo(void* arInfo);
-    virtual unsigned __int64 DoRead(void* apvBuffer, unsigned __int64 auiBytes) = 0;
-    virtual unsigned __int64 DoWrite(const void* apvBuffer, unsigned __int64 auiBytes) = 0;
-
-    unsigned __int64 Write(const void* apvBuffer, unsigned __int64 auiBytes)
-    {
-        unsigned __int64 uiBytesWritten = DoWrite(apvBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesWritten;
-        return uiBytesWritten;
-    }
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-};
 
 class BSFile : public NiBinaryStream
 {

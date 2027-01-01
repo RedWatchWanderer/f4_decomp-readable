@@ -5,7 +5,7 @@
 
 // @f4 0x141dfe980  Havok/cloth/cloth/classes/reflections/hclObjectSpaceSkinPNOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclObjectSpaceSkinPNOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclObjectSpaceSkinPNOperator;
 

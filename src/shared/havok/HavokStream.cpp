@@ -1,4 +1,5 @@
 // Functions of shared/havok/HavokStream in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -39,6 +40,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/hkMap_unsigned_int64.h"
+#include "BSFixedString.h"
 
 // @f4 0x140633160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1181,7 +1183,7 @@ class hkMemoryAllocator
 public:
     virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int32_t bytes);
-    virtual void BlockFree(void* block, int32_t bytes);
+    virtual void blockFree(void* block, int32_t bytes);
 };
 
 struct StackAllocator
@@ -1211,7 +1213,7 @@ void hkError_operator_delete(AllocatedBlock* p, size_t nbytes)
     if (size != 0xffffu)
         nbytes = size;
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return router->heap->BlockFree(p, static_cast<int32_t>(nbytes));
+    return router->heap->blockFree(p, static_cast<int32_t>(nbytes));
 }
 }   // namespace ns_hkError_operator_delete
 
@@ -1358,14 +1360,6 @@ namespace ns_HavokSystem_ApplyEditorDataFunctor_operator_call {
 // BSContainer::ForEachResult HavokSystem::`anonymous namespace'::ApplyEditorDataFunctor::operator()(TESForm* apForm)
 // src: PC_PDB_2019 0x140634ae0
 namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& rhs);
-    const char* pData;
-};
-
 
 class BGSCollisionLayer : public TESForm
 {
@@ -1935,6 +1929,7 @@ void RagdollFurnitureModifierSingleton::KillSDM()
 }
 
 // @f4 0x1406352c0  Havok/common/base/container/array/hkarray.inl:169
+// src: PDB 1.10.155 name hkArrayBase::_clearAndDeallocate.
 struct SixteenByteElementBuffer
 {
     void* m_data;
@@ -1951,8 +1946,8 @@ struct BufferMemoryAllocator
     virtual void bufFree(void* data, unsigned int bytes);
 };
 
-// src: reasoned name; clears a buffer and frees owned storage containing sixteen-byte elements.
-void ClearAndFreeSixteenByteElementBuffer(
+// description (ours): clears a buffer and frees owned storage containing sixteen-byte elements.
+void hkArrayBase_hkFileLine_clearAndDeallocate(
     SixteenByteElementBuffer* buffer, BufferMemoryAllocator* alloc)
 {
     buffer->m_size = 0;
@@ -2063,20 +2058,11 @@ void hknpModifier::cacheReactivatedCallback(
 
 // @f4 0x1406354b0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_HavokError_hkFileLine_clear {
-// hkArrayBase_HavokError_hkFileLine_clear: sets the 32-bit value at +0x08 to zero.
-// src: reasoned (name unknown)
-struct hkArrayBase_HavokError_hkFileLine {
-    uint64_t m_data;  // 00
-    uint32_t m_size;  // 08
-
-    void hkArrayBase_HavokError_hkFileLine_clear();
+struct hkFileLine {
+    uint64_t f[2];   // size 0x10
 };
-
-void hkArrayBase_HavokError_hkFileLine::hkArrayBase_HavokError_hkFileLine_clear()
-{
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_HavokError_hkFileLine_clear
+template void hkArrayBase<ns_hkArrayBase_HavokError_hkFileLine_clear::hkFileLine>::clear();
 
 // @f4 0x1406354c0  Havok/common/base/container/pointermap/hkpointermap.h:281
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_clear {
@@ -2091,25 +2077,11 @@ void hkPointerMap_int_int_hkContainerHeapAllocator_clear(void)
 
 // @f4 0x1406354d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_HavokError {
-struct hkArray_HavokError_hkFileLine {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hkFileLine {
+    uint64_t f[2];   // size 0x10
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_HavokError(hkArray_HavokError_hkFileLine* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_HavokError
+template void hkArray<ns_hkArray_clearAndDeallocate_HavokError::hkFileLine, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x140635530  shared/havok/HavokError.h:375
 namespace ns_HavokError_disableReport {
@@ -2233,16 +2205,11 @@ void hkStreamWriter::flush() {}
 
 // @f4 0x140635780  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_HavokError_hkFileLine_getCapacity {
-struct hkArrayBase_HavokError_hkFileLine {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
+struct hkFileLine {
+    uint64_t f[2];   // size 0x10
 };
-
-uint32_t hkArrayBase_HavokError_hkFileLine_getCapacity(hkArrayBase_HavokError_hkFileLine* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
 }   // namespace ns_hkArrayBase_HavokError_hkFileLine_getCapacity
+template int hkArrayBase<ns_hkArrayBase_HavokError_hkFileLine_getCapacity::hkFileLine>::getCapacity() const;
 
 // @f4 0x140635790  shared/havok/RagdollFurnitureListener.h:31
 namespace ns_RagdollFurnitureModifier_getEnabledFunctions {
@@ -2749,28 +2716,8 @@ struct hkFileLine
 {
     uint8_t data[0x10];
 };
-
-struct hkArray_HavokError_hkFileLine
-{
-    hkFileLine* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-void hkArrayUtil_reserveMore(void* source, hkArray_HavokError_hkFileLine* array, int entrySize);
-
-void hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack(hkArray_HavokError_hkFileLine* array, const hkFileLine* e)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(hkFileLine));
-    hkFileLine* entry = array->m_data + array->m_size;
-    if (entry)
-        *entry = *e;
-    ++array->m_size;
-}
 }   // namespace ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack
+template void hkArray<ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack::hkFileLine, hkContainerHeapAllocator>::pushBack(const ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack::hkFileLine&);
 
 // @f4 0x140635bd0  Havok/common/base/container/pointermap/hkpointermap.h:209
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_remove {
@@ -3147,7 +3094,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b702b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream()
 {
@@ -3156,7 +3103,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream
 
 // @f4 0x142b702c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream()
 {
@@ -3165,7 +3112,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Havok
 
 // @f4 0x142b702d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream()
 {
@@ -3174,7 +3121,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream(
 
 // @f4 0x142b702e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream()
 {
@@ -3183,7 +3130,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream()
 
 // @f4 0x142b702f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream()
 {
@@ -3192,7 +3139,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream()
 
 // @f4 0x142b70300
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream()
 {

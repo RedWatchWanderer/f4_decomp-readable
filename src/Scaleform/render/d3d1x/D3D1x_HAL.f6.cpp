@@ -151,7 +151,7 @@ class RenderTarget : public RefCountVImpl {
 class StereoImplBase : public RefCountImpl {};
 class __declspec(novtable) MatrixState : public RefCountImplCore {
   public:
-    virtual const Matrix2F& GetFullViewportMVP(const Size<int>&);
+    virtual const Matrix2F& GetFullViewportMatrix(const Size<int>&);
     char transforms[0x278];
     StereoImplBase* S3DImpl;
     char viewportState[0x30];
@@ -432,7 +432,7 @@ void ShaderHAL<D3D1x::ShaderManager, D3D1x::ShaderInterface>::drawBlendPrimitive
                                                                                  Texture* blendDest,
                                                                                  Texture* blendAlpha) {
     const Size<int> size = RenderTargetStack.Back().pRenderTarget->ViewRect.GetSize();
-    const Matrix2F& viewport = Matrices->GetFullViewportMVP(size);
+    const Matrix2F& viewport = Matrices->GetFullViewportMatrix(size);
     Texture* ptextures[3];
     ptextures[0] = blendSource;
     ptextures[1] = blendDest;

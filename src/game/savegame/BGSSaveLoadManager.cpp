@@ -1,4 +1,5 @@
 // Functions of game/savegame/BGSSaveLoadManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/loaded_cells.h"
 #include "NiRefObject.h"
@@ -82,6 +83,7 @@
 #include "layout/BSTScatterTableEntry_unsigned_int64.h"
 #include "layout/BSTSmartPointer_BoundScript.h"
 #include "layout/TES.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BGSSaveLoadFileEntry;
@@ -415,14 +417,14 @@ typedef void (*VFn_vtable_entry)(void* self);
 
 struct VTable {
     uint8_t unk00[0x90];
-    VFn_vtable_entry func_0x90;
+    VFn_vtable_entry WarnMinimumDiskSpaceNotMet;
 };
 
 extern "C" void BGSSaveLoadManager_CheckAvailableDiskSpace(BGSSaveLoadManager* self)
 {
     void* ptr = BSSaveDataSystemUtility_QInstance();
     VTable* vt = *(VTable**)ptr;
-    vt->func_0x90(ptr);
+    vt->WarnMinimumDiskSpaceNotMet(ptr);
 }
 }   // namespace ns_BGSSaveLoadManager_CheckAvailableDiskSpace
 
@@ -653,7 +655,7 @@ extern "C" bool BGSSaveLoadManager_SaveGameOnMemory(BGSSaveLoadManager* apThis, 
 namespace ns_BGSSaveLoadManager_SaveGameOnDisk {
 struct Item;
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSSaveLoadManager {
     char unknown000[0x130];
     Item* pSaveLoadFile;
@@ -5720,9 +5722,6 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashVa
 
 // @f4 0x140cf62a0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_uint64_BSFixedString_NoOpPreviousValueFunctor {
-struct BSFixedString {
-    uint64_t pData;
-};
 
 extern "C" {
 void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
@@ -7918,67 +7917,10 @@ int BSprintf(const char* apFormat, ...)
 }   // namespace ns_BSprintf
 
 // @f4 0x140cf92a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_Clear {
-struct BGSSaveLoadFileEntry;  // BGSSaveLoadFileEntry
-
-// BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>
-struct BGSSaveLoadFileEntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSSaveLoadFileEntryPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cf92d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_Clear {
-
-
-// The first base of bhkCharProxyController; it is not identified yet.
-class Unknown_Base
-{
-public:
-    virtual ~Unknown_Base();
-    uint64_t unk08;
-};
-
-
-// The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    void Clear(bool freeMemory);
-};
-
-// Destroys every element, optionally frees the block, and empties the array.
-// src: PC_PDB_2019 0x140cf92d0
-template <class T, class Allocator>
-void BSTArray<T, Allocator>::Clear(bool abFreeMemory)
-{
-    T* items = static_cast<T*>(this->data);
-    if (items) {
-        uint32_t count = size;
-        for (uint32_t i = 0; i < count; ++i) {
-            items[i].~T();
-        }
-        if (abFreeMemory) {
-            this->Deallocate();
-        }
-        size = 0;
-    }
-}
-
 template void BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::Clear(bool);
-}   // namespace ns_BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_Clear
 
 // @f4 0x140cf9350  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Clear {
@@ -8181,25 +8123,7 @@ void BSTScatterTableKernel_DestructEntry_BSFixedString_BSTScatterTableHeapAlloca
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_BSFixedString_BSTScatterTableHeapAllocator
 
 // @f4 0x140cf9710  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_NiPointer_bhkCharProxyController {
-
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(uint32_t first, uint32_t count);
-};
-
-// src: PC_PDB_2019 0x140cf9710
-template <class T, class Allocator>
-void BSTArray<T, Allocator>::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
-{
-    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
-        ploc->~T();
-}
-
-template void BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::DestructItems(uint32_t, uint32_t);
-}   // namespace ns_BSTArray_DestructItems_NiPointer_bhkCharProxyController
+template void BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140cf9760  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_DestructItems {
@@ -8574,7 +8498,7 @@ void BGSSaveLoadFileEntry_GetPlayerLevelProgress(char* self, char* afProgress, c
 
 // @f4 0x140cfa5f0  game/savegame/BGSSaveLoadFile.h:76
 namespace ns_BGSSaveLoadFileEntry_GetPlayerTitle {
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSSaveLoadFileEntry {
     char unknown000[0x10];
     void* pPlayerTitle;
@@ -8614,7 +8538,7 @@ struct BGSSaveLoadFileEntry {
 
 void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* self);
 
-// BGSSaveLoadFileEntry_GetSaveGameNumber: returns the index, computing it on first use (-1 means not computed).  src: reasoned name (placeholder kept)
+// BGSSaveLoadFileEntry::GetSaveGameNumber: returns the index, computing it on first use (-1 means not computed).  src: PDB 1.10.155 (name)
 int BGSSaveLoadFileEntry::GetSaveGameNumber()
 {
     if (uiSaveGameNumber == -1)
@@ -8680,48 +8604,10 @@ void Array::BSTArray_InitialReserve_BSStringT_char_1_DynamicMemoryManagementPol_
 }   // namespace ns_BSTArray_InitialReserve_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator
 
 // @f4 0x140cfa950  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (element != nullptr) {
-            *element = *aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_Insert
+template bool BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>::Insert(unsigned int, BGSSaveLoadFileEntry* const&);
 
 // @f4 0x140cfaa60  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140cfaaa0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BSStringT {
@@ -8810,25 +8696,12 @@ void Data::LoadGame()
 }   // namespace ns_LoadGameJob_Data_LoadGame
 
 // @f4 0x140cfabc0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_MoveItems {
-struct BGSSaveLoadFileEntry;  // BGSSaveLoadFileEntry
-
-// BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>
-struct BGSSaveLoadFileEntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSSaveLoadFileEntryPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSSaveLoadFileEntry*));
-}
-}   // namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140cfabf0  bscore/bstlocklessqueue.h:289
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
 // detach the entry, then advance the reclaim index while released slots are empty.
-// src: reasoned name
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct DshRing {
     void* QueueA[16];
     volatile long uiQueueStart;
@@ -8838,7 +8711,7 @@ struct DshRing {
     volatile long uiQueueEnd;
 };
 
-void* RingQueuePop(DshRing* q)
+void* BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(DshRing* q)
 {
     unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
@@ -9657,23 +9530,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSScript_BoundScript_Release(Bo
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_BoundScript_Release
 
 // @f4 0x140cfbb00  bscore/BSTArray.inl:1040
-void BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140cfbb60  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_uint64_BSFixedString {
@@ -10044,7 +9901,7 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSFixedString_BSTScatterTableHeapAlloc
 
 // @f4 0x140cfc5d0  bssystem/BSTMessageQueue.h:279
 namespace ns_BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPop {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BGSSaveLoadThread(void* ring);
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(void* ring);
 extern "C" void BSFixedString_operator_assign(void* dst, void* src);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BGSSaveLoadThread(void* self, void* item);
@@ -10066,7 +9923,7 @@ extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_Try
 {
     void* pmessage;
     if (self->pLLQueue != nullptr) {
-        pmessage = BSTLocklessQueue_PtrMultiProdCons_Next_BGSSaveLoadThread(self->pLLQueue + 0x100);
+        pmessage = BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(self->pLLQueue + 0x100);
     } else {
         pmessage = nullptr;
     }
@@ -10086,7 +9943,7 @@ extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_Try
 
 // @f4 0x140cfc680  bssystem/BSTMessageQueue.h:253
 namespace ns_BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPush {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BGSSaveLoadThread(void* self);
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(void* self);
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BGSSaveLoadThread(void* self, void* item);
 
@@ -10105,7 +9962,7 @@ struct AsyncRequest {
 
 extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPush(BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8* self, AsyncRequest* aMessage)
 {
-    void* rax = BSTLocklessQueue_PtrMultiProdCons_Next_BGSSaveLoadThread(self->pLLQueue + 0x380);
+    void* rax = BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(self->pLLQueue + 0x380);
     bool bresult = rax != nullptr;
     if (bresult) {
         AsyncRequest* rbx;
@@ -10503,7 +10360,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bd8430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadManager()
 {
@@ -10512,7 +10369,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoad
 
 // @f4 0x142bd8440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadManager()
 {
@@ -10521,7 +10378,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSa
 
 // @f4 0x142bd8450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadManager()
 {
@@ -10530,7 +10387,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadM
 
 // @f4 0x142bd8460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSSaveLoadManager()
 {
@@ -10539,7 +10396,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSSaveLoadManage
 
 // @f4 0x142bd8470
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSaveLoadManager()
 {
@@ -10548,7 +10405,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSaveLoadManage
 
 // @f4 0x142bd8480
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadManager()
 {
@@ -10557,7 +10414,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadMan
 
 // @f4 0x142bd8490
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSSaveLoadManager()
 {
@@ -10566,7 +10423,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSSaveLoadMa
 
 // @f4 0x142bd84a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSSaveLoadManager()
 {
@@ -10575,7 +10432,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSSaveLoa
 
 // @f4 0x142bd84b0
 namespace ns_atexit_IDUpdater {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IDUpdater'
 
 extern char BSTEventSink_PlayerDifficultySettingChanged_Event_vftable;
 extern void* IDUpdater;
@@ -10588,7 +10445,7 @@ void atexit_IDUpdater()
 
 // @f4 0x142bd84c0
 namespace ns_atexit_LoadGameJob_JList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LoadGameJob::JList'
 
 extern char LoadGameJob_JList;
 void BSJobs_JobList_dtor(void *object);
@@ -10627,7 +10484,7 @@ void SettingDestructor_bOutputSaveGameScreenshot_SaveGame()
 
 // @f4 0x142bd8890
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);
@@ -10636,7 +10493,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadManager() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadManager
 
 // @f4 0x142bd88a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);
@@ -10645,7 +10502,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadManager() { BSFixedSt
 
 // @f4 0x142bd8930
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSSaveLoadManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);
@@ -10655,7 +10512,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSSaveLoadManager() { BSFixedStrin
 
 // @f4 0x142bd8940
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSSaveLoadManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);
@@ -10665,7 +10522,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSSaveLoadManager() { BSFixedStri
 
 // @f4 0x142bd8950
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSaveLoadManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);

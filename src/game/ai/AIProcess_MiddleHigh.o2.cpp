@@ -1,4 +1,6 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include <intrin.h>
@@ -50,12 +52,14 @@
 #include "types/AIPerkData.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x140e8af70  bscore/bstarrayalg.h:315
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name IsInObjectArena; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
     void* items[32];
     PointerBlock* next;
@@ -95,8 +99,8 @@ struct SegmentedPointerArray {
     }
 };
 
-// src: reasoned name (true when an element equal to *value is in the array)
-bool SegmentedPointerArray_Contains(SegmentedPointerArray* array, void* const* value,
+// description (ours): (true when an element equal to *value is in the array)
+bool IsInObjectArena_SubgraphIdentifier_ArrayEqualFunctor_SubgraphIdentifier(SegmentedPointerArray* array, void* const* value,
     const ArrayEqualFunctor<SubgraphIdentifier,SubgraphIdentifier>& arFunctor)
 {
     SegmentIterator it = array->Begin();
@@ -247,9 +251,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -271,13 +275,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(Node* node, Context* c
     int econtrol = 0;
     if (node) {
         Node* pcolObj = node->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(context, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = node->vtable->getOwner(node);
+            Node* pnode = node->vtable->IsNode(node);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -1386,7 +1390,7 @@ namespace ns_NiPointer_BSCloneReserver_operator_assign_AIProcess_MiddleHigh {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1407,7 +1411,7 @@ NiPointer_BSCloneReserver* NiPointer_BSCloneReserver_operator_assign_AIProcess_M
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1423,7 +1427,7 @@ namespace ns_NiPointer_EquippedWeaponData_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1444,7 +1448,7 @@ NiPointer_EquippedWeaponData* NiPointer_EquippedWeaponData_operator_assign(NiPoi
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1464,7 +1468,7 @@ OwnedRef** NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1477,7 +1481,7 @@ namespace ns_NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHi
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1498,7 +1502,7 @@ NiPointer_bhkCharacterController* NiPointer_bhkCharacterController_operator_assi
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1982,50 +1986,11 @@ void* SubGraphIdleRootData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_SubGraphIdleRootData_scalar_deleting_dtor
 
 // @f4 0x140e8cd80  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ActorInventoryEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ActorInventoryEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ActorInventoryEvent_BSTArrayHeapAllocator_Add
+struct ActorInventoryEvent;
+template unsigned int BSTArray<BSTEventSink<ActorInventoryEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ActorInventoryEvent>* const&);
 
 // @f4 0x140e8cde0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSClothExtraData_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSClothExtraData*, BSTArrayHeapAllocator>::Add(BSClothExtraData* const&);
 
 // @f4 0x140e8ce40  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_Add {
@@ -2073,46 +2038,7 @@ unsigned int BSTArray_CommandedActorData_BSTArrayHeapAllocator_Add(Object* apThi
 }   // namespace ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_Add
 
 // @f4 0x140e8ceb0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_Add {
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;                           // +0x00
-};
-
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    unsigned int Add(const T& aValue);
-};
-
-// src: PC_PDB_2019 0x140e8ceb0
-template <class T, class Allocator>
-unsigned int BSTArray<T, Allocator>::Add(const T& aValue)
-{
-    BSTArrayAllocatorFunctor<Allocator> functor(this);
-    unsigned int index = AddUninitialized(functor, capacity, sizeof(T));
-    if (index != 0xFFFFFFFF)
-    {
-        T* pNew = &((T*)data)[index];
-        if (pNew)
-        {
-            pNew->m_pObject = aValue.m_pObject;
-            auto pObject = aValue.m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            pNew->m_pObject = pObject;
-        }
-    }
-    return index;
-}
-
-template class BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>;
-}   // namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>::Add(const NiPointer<Actor>&);
 
 // @f4 0x140e8cf20  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_Add {
@@ -2143,101 +2069,36 @@ uint32_t BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Add(Point
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x140e8cf80  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_ActorInventoryEvent(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+struct ActorInventoryEvent;
+template unsigned int BSTArray<BSTEventSink<ActorInventoryEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140e8cfc0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_AddUninitialized {
-struct BSClothExtraData;  // BSClothExtraData
-
-// BSTArray<BSClothExtraData*, BSTArrayHeapAllocator>
-struct BSClothExtraDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSClothExtraDataPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSClothExtraData*));
-}
-}   // namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSClothExtraData*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140e8d000  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_AddUninitialized {
-struct CommandedActorData;  // CommandedActorData
-
-// BSTArray<CommandedActorData, BSTArrayHeapAllocator>
-struct CommandedActorDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CommandedActorData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CommandedActorDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(CommandedActorData) */);
-}
 }   // namespace ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_AddUninitialized::CommandedActorData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140e8d040  bscore/BSTArray.inl:731
 namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_AddUninitialized {
-struct SubGraphIdleRootData;  // SubGraphIdleRootData
-
-// BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>
-struct SubGraphIdleRootDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct SubGraphIdleRootData {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t SubGraphIdleRootDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(SubGraphIdleRootData) */);
-}
 }   // namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_AddUninitialized::SubGraphIdleRootData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140e8d080  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_AddUninitialized {
-struct NiPointerActor;  // NiPointer<Actor>
-class ScrapHeap;
-
-// BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>
-struct NiPointerActorArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerActorArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<Actor>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140e8d0c0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -2253,13 +2114,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_Begin
@@ -2268,7 +2129,7 @@ Cursor* BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_Begin(Contai
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -2284,58 +2145,23 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x140e8d1b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_ActorInventoryEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkActorInventoryEvent;  // BSTEventSink<ActorInventoryEvent>
-
-// BSTArray<BSTEventSink<ActorInventoryEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkActorInventoryEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkActorInventoryEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_ActorInventoryEvent_BSTArrayHeapAllocator_Clear
+struct ActorInventoryEvent;
+template void BSTArray<BSTEventSink<ActorInventoryEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140e8d1e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_Clear {
-struct BSClothExtraData;  // BSClothExtraData
-
-// BSTArray<BSClothExtraData*, BSTArrayHeapAllocator>
-struct BSClothExtraDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSClothExtraDataPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSClothExtraData*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140e8d210  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AnimationStanceFireLocationData_NiPoint3 {
@@ -2375,24 +2201,11 @@ void ElementArray::ClearElements(bool abFreeMemory) {
 
 // @f4 0x140e8d280  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_Clear {
-struct CommandedActorData;  // CommandedActorData
-
-// BSTArray<CommandedActorData, BSTArrayHeapAllocator>
-struct CommandedActorDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CommandedActorData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CommandedActorDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_Clear::CommandedActorData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140e8d2b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_Clear {
@@ -2763,52 +2576,24 @@ extern "C" uint32_t EquippedWeaponData_GetClassType()
 }
 
 // @f4 0x140e8db20  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ActorInventoryEvent {
-struct BSTEventSinkActorInventoryEvent;  // BSTEventSink<ActorInventoryEvent>
-
-// BSTArray<BSTEventSink<ActorInventoryEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkActorInventoryEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkActorInventoryEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkActorInventoryEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_ActorInventoryEvent
+struct ActorInventoryEvent;
+template void BSTArray<BSTEventSink<ActorInventoryEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e8db50  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_MoveItems {
-struct CommandedActorData;  // CommandedActorData
-
-// BSTArray<CommandedActorData, BSTArrayHeapAllocator>
-struct CommandedActorDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct CommandedActorData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void CommandedActorDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(CommandedActorData) */);
-}
 }   // namespace ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_MoveItems::CommandedActorData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e8db80  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_MoveItems {
-struct SubGraphIdleRootData;  // SubGraphIdleRootData
-
-// BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>
-struct SubGraphIdleRootDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct SubGraphIdleRootData {
+    uint64_t f[3];   // size 0x18
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void SubGraphIdleRootDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 24  /* sizeof(SubGraphIdleRootData) */);
-}
 }   // namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_MoveItems::SubGraphIdleRootData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e8dbb0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ActorInventoryEvent_Notify {
@@ -2953,92 +2738,11 @@ void BSTEventSource_ActorInventoryEvent::BSTEventSource_ActorInventoryEvent_Noti
 }   // namespace ns_BSTEventSource_ActorInventoryEvent_Notify
 
 // @f4 0x140e8e0b0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_ActorInventoryEvent_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_ActorInventoryEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_ActorInventoryEvent_RegisterSink(BSTEventSource_ActorInventoryEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_ActorInventoryEvent_RegisterSink
+struct ActorInventoryEvent;
+template void BSTEventSource<ActorInventoryEvent>::RegisterSink(BSTEventSink<ActorInventoryEvent>*);
 
 // @f4 0x140e8e280  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_Remove {
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 struct SubGraphIdleRootData {
     SubgraphIdentifier subGraphID;
@@ -3113,21 +2817,8 @@ Element** BSTArray_SubGraphIdleRootData::BSTArray_SubGraphIdleRootData_BSTArrayH
 }   // namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x140e8e3e0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_ActorInventoryEvent {
-void BSTArray_RemoveFast_ActorInventoryEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_ActorInventoryEvent
+struct ActorInventoryEvent;
+template void BSTArray<BSTEventSink<ActorInventoryEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140e8e440  bscore/BSTArray.inl:1146
 void BSTArray_CommandedActorData_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
@@ -3183,14 +2874,7 @@ BSTArrayIterator_SubGraphIdleRootData EntryArray::BSTArray_SubGraphIdleRootData_
 
 // @f4 0x140e8e530  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_RemoveFast_uint {
-class BSFixedString;
 extern void BSFixedString_dtor(BSFixedString*);
-
-class BSFixedString {
-    const char* pData;
-public:
-    ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 struct SubGraphIdleRootData {
     SubgraphIdentifier subGraphID;
@@ -3230,7 +2914,7 @@ void BSTObjectArena_RemoveHeadPage_BSClothExtraData(NodeQueue* queue, bool abFre
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -3265,7 +2949,7 @@ void BSTObjectArena_RemoveHeadPage_SubgraphIdentifier_32(NodeQueue* queue, bool 
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -3404,180 +3088,17 @@ void BGSSaveGameBuffer_SaveData_hkVector4f(void* a, void* apData, void* auiSize,
 }
 
 // @f4 0x140e8e910  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSClothExtraData_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSClothExtraData_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<BSClothExtraData*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140e8e950  bscore/BSTArray.inl:451
-namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_IKeywordFormBase_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_IKeywordFormBase_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<IKeywordFormBase const*, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140e8ea50  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_BSClothExtraData_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<BSClothExtraData*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140e8eaf0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_ActorInventoryEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_ActorInventoryEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_ActorInventoryEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_ActorInventoryEvent_UnregisterSink
+struct ActorInventoryEvent;
+template void BSTEventSource<ActorInventoryEvent>::UnregisterSink(BSTEventSink<ActorInventoryEvent>*);
 
 // @f4 0x140e8ec90  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hknpMotionCinfo_expandOne {
@@ -3620,7 +3141,7 @@ hknpMotionCinfo& Array::hkArrayBase_hknpMotionCinfo_expandOne(Allocator* alloc)
 namespace ns_BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -3636,13 +3157,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_begin
@@ -3651,7 +3172,7 @@ Cursor* BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_begin(Contai
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -3667,13 +3188,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_begin
@@ -4173,7 +3694,7 @@ void atexit_MiddleHighProcessData_DoorRefListCrime()
 
 // @f4 0x142bdf9f0
 namespace ns_atexit_EditorDeadClothCacheExtraData_ExtraDataStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::EditorDeadClothCacheExtraData::ExtraDataStr'
 
 extern char EditorDeadClothCacheExtraData_ExtraDataStr;
 void BSFixedString_dtor(void *object);
@@ -4199,7 +3720,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bdfac0
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
@@ -4209,7 +3730,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProce
 
 // @f4 0x142bdfad0
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes;
 void BSFixedString_dtor(void *object);
@@ -4219,7 +3740,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIPr
 
 // @f4 0x142bdfae0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
@@ -4229,7 +3750,7 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 
 // @f4 0x142bdfaf0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureSandboxExecState_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureSandboxExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureSandboxExecState;
 void BSFixedString_dtor(void *object);
@@ -4238,7 +3759,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureSandboxExecState_AIProcess_MiddleH
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureSandboxExecState_AIProcess_MiddleHigh
 
 // @f4 0x142bdfb00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
@@ -4247,7 +3768,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_AIProcess_MiddleHigh
 
 // @f4 0x142bdfb10
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandom,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -4257,7 +3778,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 
 // @f4 0x142bdfb20
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandomExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
@@ -4267,7 +3788,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_AIProcess_Midd
 
 // @f4 0x142bdfb30
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequence,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -4277,7 +3798,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 
 // @f4 0x142bdfb40
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequenceExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
 void BSFixedString_dtor(void *object);
@@ -4287,7 +3808,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_AIProcess_Mi
 
 // @f4 0x142bdfb50
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void BSFixedString_dtor(void *object);
@@ -4297,7 +3818,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_AIProcess_MiddleH
 
 // @f4 0x142bdfb60
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
@@ -4307,7 +3828,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_AIProces
 
 // @f4 0x142bdfb70
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStacked,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -4317,7 +3838,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 
 // @f4 0x142bdfb80
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStackedExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);

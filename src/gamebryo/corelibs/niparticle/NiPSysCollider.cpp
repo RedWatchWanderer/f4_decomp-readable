@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysCollider in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -108,23 +110,6 @@ void NiPSysCollider_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kClonin
 namespace ns_NiPSysCollider_LoadBinary {
 // NiPSysCollider::LoadBinary (vtable slot 27): loads the base object data,
 // the bounce factor, the spawn/die flags and three links.
-
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct NiStream
 {
@@ -363,7 +348,7 @@ struct NiPSysCollider
     virtual void unknown128();
     virtual void unknown130();
     virtual void unknown138();
-    virtual void* unknown140(double first, double second, double third, uint16_t value, void* pointer);
+    virtual void* Resolve(double first, double second, double third, uint16_t value, void* pointer);
 };
 
 struct Container
@@ -377,7 +362,7 @@ void* NiPSysCollider_Resolve(Container* container, double fInitialTime, double f
     NiPSysCollider* object = container->object;
     if (object != nullptr)
     {
-        void* result = object->unknown140(fInitialTime, fCollisionTime, pkData, usCurParticle, arPosition);
+        void* result = object->Resolve(fInitialTime, fCollisionTime, pkData, usCurParticle, arPosition);
         if (result != nullptr)
             return result;
     }
@@ -652,15 +637,6 @@ protected:
     uint8_t pad08[0x8];
 };
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-
-    float x;
-    float y;
-    float z;
-};
-
 struct NiPointer_NiPSysCollider
 {
     NiPointer_NiPSysCollider() : unk00(0) {}
@@ -751,7 +727,7 @@ struct NiPSysCollider
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -770,7 +746,7 @@ void* NiPSysCollider_scalar_deleting_dtor(NiPSysCollider* apArg1, int apArg2)
         NiRefObject* value = apArg1->m_spNext;
         if (_InterlockedDecrement((long*)&apArg1->m_spNext->m_uiRefCount) == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     apArg1->m0 = NiRefObject_vftable;

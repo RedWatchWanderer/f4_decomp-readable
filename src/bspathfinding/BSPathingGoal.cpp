@@ -44,6 +44,7 @@ void BSPathingGoal_SetFaceTarget(layout::BSPathingGoal* self, BSPathingFaceTarge
 }
 
 // @f4 0x1425038b0  bspathfinding/BSPathingGoal.cpp:158
+// src: PDB 1.10.155 name BSPathingGoal::ExtractFaceTarget.
 // Fills a light description from a light's settings: the light kind (bits 2-3 of +0x3b) picks the output type
 // (0, 1 with the first value as radius, or 2/3 with the position), and the intensity (+0xc) goes to both output
 // slots. Real names unknown.
@@ -70,7 +71,7 @@ struct LightDesc
     float fAngleToleranceCW;             // 18
 };
 
-void FillLightDesc(const LightSource& light, LightDesc& arOutFaceTarget)
+void BSPathingGoal_ExtractFaceTarget(const LightSource& light, LightDesc& arOutFaceTarget)
 {
     switch (light.flags & 0xc) {
     case 0:

@@ -1,4 +1,5 @@
 // Functions of game/script/BGSGameScriptStore in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -6,6 +7,7 @@
 #include <new>
 #include "types/BSStorage.h"
 #include "enums/BSResource.h"
+#include "BSFixedString.h"
 
 // @f4 0x141357d20  game/script/BGSGameScriptStore.cpp:153
 namespace ns_GameScript_PreloadScriptArchive {
@@ -123,7 +125,7 @@ struct VMMethods {
   bool (*GetScriptObjectType)(IVirtualMachine *, const BSFixedString &,
                               BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &);
   void *scriptOperations[52];
-  void (*PostError)(IVirtualMachine *, const ICachedErrorMessage &, unsigned);
+  void (*PostCachedErrorToLogger)(IVirtualMachine *, const ICachedErrorMessage &, unsigned);
 };
 class IVirtualMachine {
 public:
@@ -182,7 +184,7 @@ void PreloadScriptArchive(BSScript::IVirtualMachine &arkVM) {
     }
   } else {
     BSScript::Internal::CachedErrorMessageImpl<const char *> error("Failed to load script order file - initial load time may be slow");
-    arkVM.methods->PostError(&arkVM, error, 1);
+    arkVM.methods->PostCachedErrorToLogger(&arkVM, error, 1);
   }
 }
 } // namespace GameScript
@@ -390,15 +392,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// Interned string handle; its assignment and constructor are the game's.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_cstr);
-    BSFixedString& operator=(const BSFixedString& a_other);
-
-    BSStringPool::Entry* pData;     // 0x00
-};
 
 namespace BSResource
 {

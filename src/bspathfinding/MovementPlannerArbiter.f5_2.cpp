@@ -233,9 +233,9 @@ struct MovementStateQueries {
   void (*beforeAngles[4])();
   void (*GetEulerAngles)(const IMovementState *, NiPoint3 &);
   void (*beforeParameters[14])();
-  const IMovementParameters *(*GetDefaultParameters)(const IMovementState *);
+  const IMovementParameters *(*DoGetDefaultMovementParameters)(const IMovementState *);
   void (*beforePath[2])();
-  bool (*IsPathFollowing)(const IMovementState *);
+  bool (*DoGetUseVelocityObstacles)(const IMovementState *);
 };
 static inline const MovementStateQueries &Queries(const IMovementState *state) {
   return **reinterpret_cast<const MovementStateQueries *const *>(state);
@@ -313,13 +313,13 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
         normalizedTranslation.Set(arRetUpdateData.Angle, 0.0f);
       arRetUpdateData.Translation.Set(normalizedTranslation.EulerAngles, IMovementState_DenormalizeSpeed(pMovementState, normalizedTranslation.fSpeed));
       ComputeAccelerationDeceleration(*pMovementState,
-                    spparameters.pPtr ? *spparameters.pPtr : *Queries(pMovementState).GetDefaultParameters(pMovementState),
+                    spparameters.pPtr ? *spparameters.pPtr : *Queries(pMovementState).DoGetDefaultMovementParameters(pMovementState),
                     arRetUpdateData.Translation, arRetUpdateData.fMaxAcceleration,
                     arRetUpdateData.fMaxDeceleration, arRetUpdateData.fAngleAcceleration);
       ComputeRotationSpeed(*pMovementState,
-                    spparameters.pPtr ? *spparameters.pPtr : *Queries(pMovementState).GetDefaultParameters(pMovementState),
+                    spparameters.pPtr ? *spparameters.pPtr : *Queries(pMovementState).DoGetDefaultMovementParameters(pMovementState),
                     arRetUpdateData.Translation, arRetUpdateData.MaxRotationSpeed);
-      if (Queries(pMovementState).IsPathFollowing(pMovementState)) {
+      if (Queries(pMovementState).DoGetUseVelocityObstacles(pMovementState)) {
         MovementVector pathVector = arRetUpdateData.Translation;
         if (pRegisterInterface) {
           IMovementQueryPathFollowing *pqueryPath = pRegisterInterface->GetInterface(IMovementQueryPathFollowing_TypeString);
@@ -354,11 +354,11 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
       arRetUpdateData.Angle.x = vec.x;
       arRetUpdateData.Angle.y = vec.y;
       arRetUpdateData.Angle.z = vec.z;
-      const auto *accelerationParams = Queries(pMovementState).GetDefaultParameters(pMovementState);
+      const auto *accelerationParams = Queries(pMovementState).DoGetDefaultMovementParameters(pMovementState);
       ComputeAccelerationDeceleration(*pMovementState, *accelerationParams,
                     arRetUpdateData.Translation, arRetUpdateData.fMaxAcceleration,
                     arRetUpdateData.fMaxDeceleration, arRetUpdateData.fAngleAcceleration);
-      const auto *rotationParams = Queries(pMovementState).GetDefaultParameters(pMovementState);
+      const auto *rotationParams = Queries(pMovementState).DoGetDefaultMovementParameters(pMovementState);
       ComputeRotationSpeed(*pMovementState, *rotationParams,
                     arRetUpdateData.Translation, arRetUpdateData.MaxRotationSpeed);
       State.bArbitrateResults = true;

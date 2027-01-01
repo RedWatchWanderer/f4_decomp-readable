@@ -1,4 +1,5 @@
 // Functions of bsanimation/AnimationSpeedInformationConcreteClasses in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
@@ -28,6 +29,8 @@
 #include "Setting.h"
 #include "shared/BSFixedString_dtor_.h"
 #include "shared/FactoryRegistry.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1416eef60  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:51
 namespace ns_IndividualClipAnimationSpeedContour_ctor {
@@ -270,7 +273,7 @@ public:
 };
 
 // Installs the derived vtable and releases the members in reverse order.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 SpeedSampledAnimationSpeedContour::~SpeedSampledAnimationSpeedContour()
 {
     *(void**)this = SpeedSampledAnimationSpeedContour_vftable;
@@ -577,13 +580,6 @@ void CollectionAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream, u
 
 // @f4 0x1416f0c90  bscore/BSTObjectArena.h:207
 namespace ns_BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment_float {
-// src: PC_PDB_2019 0x1416f0c90
-class BSFixedString {
-public:
-    void* pData;
-
-    BSFixedString(const BSFixedString& other);
-};
 
 class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
@@ -1718,13 +1714,6 @@ void* BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_AnimationSpeedContour(voi
 
 // @f4 0x1416f1b60  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct BSTScatterTableEntry
 {
@@ -1770,15 +1759,6 @@ BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed* BSTTuple_float_Ani
 
 // @f4 0x1416f1be0  bsanimation/AnimationSpeedInformation.h:108
 namespace ns_AnimationSpeedInformationTypes_AnimationStateAdjustment_ctor_float {
-// The engine's interned string; its copy constructor lives in the shared
-// symbol map.  src: reasoned name (shared symbol map)
-class BSFixedString
-{
-public:
-    void* pData;  // 0x00
-
-    __declspec(nothrow) BSFixedString(const BSFixedString& aOther);
-};
 
 // The initialised record.  src: reasoned name
 struct Self : BSFixedString
@@ -2469,34 +2449,11 @@ uint32_t BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::Add(co
 
 // @f4 0x1416f2570  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
-// AnimationSpeedInformationTypes::RequestedSpeed
 struct RequestedSpeed {
-    RequestedSpeed(const RequestedSpeed& other)
-    {
-        value0 = other.value0;
-    }
-
-    uint32_t value0;
+    uint32_t f[1];   // size 0x4
 };
-class ScrapHeap;
-
-// BSTArray<AnimationSpeedInformationTypes::RequestedSpeed, BSScrapArrayAllocator>
-struct AnimationSpeedInformationTypes_RequestedSpeedArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const RequestedSpeed& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t AnimationSpeedInformationTypes_RequestedSpeedArrayScrap::Add(const RequestedSpeed& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(RequestedSpeed));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<RequestedSpeed*>(data)[iindex]) RequestedSpeed(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_Add_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
+template unsigned int BSTArray<ns_BSTArray_Add_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator::RequestedSpeed, BSScrapArrayAllocator>::Add(const ns_BSTArray_Add_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator::RequestedSpeed&);
 
 // @f4 0x1416f25d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimationSpeedInformationConcreteClasses {
@@ -2518,43 +2475,14 @@ uint32_t BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::AddUni
 
 // @f4 0x1416f2610  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
-struct AnimationSpeedInformationTypes_RequestedSpeed;  // AnimationSpeedInformationTypes::RequestedSpeed
-class ScrapHeap;
-
-// BSTArray<AnimationSpeedInformationTypes::RequestedSpeed, BSScrapArrayAllocator>
-struct AnimationSpeedInformationTypes_RequestedSpeedArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct RequestedSpeed {
+    uint32_t f[1];   // size 0x4
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t AnimationSpeedInformationTypes_RequestedSpeedArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(AnimationSpeedInformationTypes::RequestedSpeed) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator::RequestedSpeed, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1416f2660  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_Clear {
-struct BSTTupleFloatFloat;  // BSTTuple<float,float>
-
-// BSTArray<BSTTuple<float,float>, BSTArrayHeapAllocator>
-struct BSTTupleFloatFloatArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleFloatFloatArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTTuple<float,float>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1416f2690  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSSpeedSampleStateData {
@@ -2595,25 +2523,7 @@ void BSTArray_Clear_BSSpeedSampleStateData(BSTArray_BSSpeedSampleStateData_Direc
 }   // namespace ns_BSTArray_Clear_BSSpeedSampleStateData
 
 // @f4 0x1416f2720  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_Clear {
-struct NiPoint2;  // NiPoint2
-
-// BSTArray<NiPoint2, BSTArrayHeapAllocator>
-struct NiPoint2Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiPoint2Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPoint2, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1416f2760  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes {
@@ -2646,7 +2556,7 @@ void BSTScatterTableKernel_ConstructEntry_AnimationSpeedContour_32(ChainTarget* 
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 
 // @f4 0x1416f2800  bssystem/bstcreatefactory.h:110
@@ -2880,9 +2790,7 @@ void BSTDerivedCreator_Destroy_SpeedSampledAnimationSpeedContour(void*, Animatio
 
 // @f4 0x1416f2a30  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<BSTTuple<float,float>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1416f2a40  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSSpeedSampleStateData {
@@ -2921,9 +2829,7 @@ void BSTArray_DestructItems_BSSpeedSampleStateData(BSTArray_BSSpeedSampleStateDa
 
 // @f4 0x1416f2aa0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_NiPoint2_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<NiPoint2, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1416f2ab0  bscore/BSTArray.inl:510
 __int64 BSTArray_GetFirst_BSTTuple(const __int64* value)
@@ -2932,10 +2838,7 @@ __int64 BSTArray_GetFirst_BSTTuple(const __int64* value)
 }
 
 // @f4 0x1416f2ac0  bscore/BSTArray.inl:510
-__int64 BSTArray_NiPoint2_BSTArrayHeapAllocator_GetFirst(const __int64* value)
-{
-    return *value;
-}
+template const NiPoint2& BSTArray<NiPoint2, BSTArrayHeapAllocator>::GetFirst() const;
 
 // @f4 0x1416f2ad0  bscore/BSTArray.inl:537
 uint64_t BSTArray_GetLast_float(uint64_t self)
@@ -2954,23 +2857,7 @@ uint64_t BSTArray_GetLast_BSTSmartPointer(uint64_t self)
 }
 
 // @f4 0x1416f2af0  bscore/BSTArray.inl:537
-namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_GetLast {
-// src: reasoned (an array of pointers: data at 0x00, size at 0x10)
-struct BSTArray_NiPoint2
-{
-    void** BSTArray_NiPoint2_BSTArrayHeapAllocator_GetLast() const;
-
-    void**   pBuffer; // 0x00
-    uint64_t unk08;
-    uint32_t iSize; // 0x10
-};
-
-// back(): the address of the last element.
-void** BSTArray_NiPoint2::BSTArray_NiPoint2_BSTArrayHeapAllocator_GetLast() const
-{
-    return &pBuffer[iSize - 1];
-}
-}   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_GetLast
+template const NiPoint2& BSTArray<NiPoint2, BSTArrayHeapAllocator>::GetLast() const;
 
 // @f4 0x1416f2b00  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<AnimationSpeedContour>*>: one slot of the hash table.
@@ -3197,39 +3084,7 @@ void BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(BSTScatterTableBase*
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcret_2
 
 // @f4 0x1416f2f80  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<BSTTuple<float,float>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1416f3010  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_AnimationSpeedInformationTypes {
@@ -3367,7 +3222,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInforma_2
 
 // @f4 0x142bfc7d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CollectionAnimationSpeedContourNameSC'
 
 extern char CollectionAnimationSpeedContourNameSC;
 void BSFixedString_dtor(void *object);
@@ -3376,7 +3231,7 @@ void atexit_CollectionAnimationSpeedContourNameSC() { BSFixedString_dtor(&Collec
 
 // @f4 0x142bfc7e0
 namespace ns_atexit_IndividualClipAnimationSpeedContourNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IndividualClipAnimationSpeedContourNameSC'
 
 extern char IndividualClipAnimationSpeedContourNameSC;
 void BSFixedString_dtor(void *object);
@@ -3385,7 +3240,7 @@ void atexit_IndividualClipAnimationSpeedContourNameSC() { BSFixedString_dtor(&In
 }   // namespace ns_atexit_IndividualClipAnimationSpeedContourNameSC
 
 // @f4 0x142bfc7f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SpeedSampledAnimationSpeedContourNameSC'
 
 extern char SpeedSampledAnimationSpeedContourNameSC;
 void BSFixedString_dtor(void *object);
@@ -3411,7 +3266,7 @@ void DestroyINISetting_fMaxSpeedAdjustmentPercent_Animation()
 }
 
 // @f4 0x142bfc840
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationSpeedInformationConcreteClasses::InitSDM::registerCollectionAnimationSpeedContour'
 
 extern char IBSTCreator_AnimationSpeedContour_vftable;
 extern void* registerCollectionAnimationSpeedContour;
@@ -3423,7 +3278,7 @@ void atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerCollectionA
 
 // @f4 0x142bfc850
 namespace ns_atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerIndividualClipAnimationSpeedContour {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationSpeedInformationConcreteClasses::InitSDM::registerIndividualClipAnimationSpeedContour'
 
 extern char IBSTCreator_AnimationSpeedContour_vftable;
 extern void* registerIndividualClipAnimationSpeedContour;
@@ -3435,7 +3290,7 @@ void atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerIndividualC
 }   // namespace ns_atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerIndividualClipAnimationSpeedContour
 
 // @f4 0x142bfc860
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationSpeedInformationConcreteClasses::InitSDM::registerSpeedSampledAnimationSpeedContour'
 
 extern char IBSTCreator_AnimationSpeedContour_vftable;
 extern void* registerSpeedSampledAnimationSpeedContour;

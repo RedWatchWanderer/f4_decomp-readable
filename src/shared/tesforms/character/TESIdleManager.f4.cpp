@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESIdleManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -24,17 +25,6 @@
 
 // @f4 0x1405aa020  shared/tesforms/character/TESIdleManager.cpp:53
 namespace ns_IDLE_ANIM_ROOT_ctor {
-
-class BSFixedString
-{
-public:
-	BSFixedString();
-	BSFixedString(const char* apString);
-	~BSFixedString();
-	BSFixedString& operator=(BSFixedString&& arString);
-
-	const char* pData;
-};
 
 template <class T>
 class NiTMallocInterface
@@ -434,13 +424,6 @@ struct Unknown_Functor {
 // BSTArrayBase::SetAllocSize  src: f4decomp_symbols.json
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const Unknown_Functor& functor, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 
 

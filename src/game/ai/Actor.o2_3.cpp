@@ -1,4 +1,7 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include <intrin.h>
@@ -64,6 +67,7 @@
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "layout/DetectionLevels.h"
 #include "layout/NiPointer_Actor.h"
+#include "BSTArray.inl"
 
 template <class T> struct IBSTCreator;
 class BSPathingRequest;
@@ -75,9 +79,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -99,13 +103,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_4f954974(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Actor_lambda_4f954974_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -126,9 +130,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -150,13 +154,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_547add61(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = Actor_lambda_547add61_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -294,9 +298,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -318,13 +322,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_9e0ce77e(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = Actor_lambda_9e0ce77e_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -419,9 +423,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -443,13 +447,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_bfcd35c4(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Actor_lambda_bfcd35c4_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -470,9 +474,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -494,13 +498,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_c16cb036(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Actor_lambda_c16cb036_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -2314,13 +2318,6 @@ BSScrapArray_EquippedWeapon* BSScrapArray_EquippedWeapon_ctor(BSScrapArray_Equip
 
 // @f4 0x140ddffe0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_int_ActorWantBlockChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorWantBlockChannel;
@@ -2364,13 +2361,6 @@ template BSTAnimationGraphDataChannel<Actor, int, ActorWantBlockChannel>::BSTAni
 
 // @f4 0x140de0040  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorCCNormDotUpChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorCCNormDotUpChannel;
@@ -2414,13 +2404,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorCCNormDotUpChannel>::BS
 
 // @f4 0x140de00a0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorDirectionChannel_ctor {
-// src: Bethesda's BSFixedString (copy constructor is an import)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    void* pData;
-};
 
 // src: Bethesda's intrusive reference count base
 struct BSIntrusiveRefCounted
@@ -2481,13 +2464,6 @@ ActorDirectionDataChannel* ActorDirectionDataChannel::BSTAnimationGraphDataChann
 
 // @f4 0x140de0180  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_ActorLeftWeaponSpeedChannel {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorLeftWeaponSpeedChannel;
@@ -2531,13 +2507,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorLeftWeaponSpeedChannel>
 
 // @f4 0x140de01e0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorPitchChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorPitchChannel;
@@ -2581,13 +2550,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorPitchChannel>::BSTAnima
 
 // @f4 0x140de0240  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorPitchDeltaChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorPitchDeltaChannel;
@@ -2631,13 +2593,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorPitchDeltaChannel>::BST
 
 // @f4 0x140de02a0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorRollChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorRollChannel;
@@ -2726,13 +2681,6 @@ void* BSTAnimationGraphDataChannel_Actor_float_ActorSpeedSmoothedChannel_ctor(Ob
 
 // @f4 0x140de03f0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorTimeDeltaChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorTimeDeltaChannel;
@@ -2879,13 +2827,6 @@ void* BSTAnimationGraphDataChannel_ctor_ActorTurnDeltaSmoothedChannel(Object* ar
 
 // @f4 0x140de0540  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorWeaponSpeedChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorWeaponSpeedChannel;
@@ -2929,14 +2870,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorWeaponSpeedChannel>::BS
 
 // @f4 0x140de05a0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_bool_ActorCCOnStairsChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    // members
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorCCOnStairsChannel;
@@ -2980,14 +2913,6 @@ template BSTAnimationGraphDataChannel<Actor, bool, ActorCCOnStairsChannel>::BSTA
 
 // @f4 0x140de0600  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_bool_ActorCCSuportChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    // members
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorCCSuportChannel;
@@ -4975,20 +4900,6 @@ char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* self, c
 
 // @f4 0x140de2540  bspathfinding/IdleSelectionMovementData.h:95
 namespace ns_IdleMovementData_ctor_Actor {
-// src: PC_PDB_2019 (class name)
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-    float x;
-    float y;
-    float z;
-};
 // A point padded to 16 bytes.  src: PC_PDB_2019 (class name NiPoint3A); layout src: reasoned
 class NiPoint3A : public NiPoint3 {
 public:
@@ -6683,7 +6594,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -6839,7 +6750,7 @@ struct BSTObjectArena {
 };
 
 // Drains remaining uint32 items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         Page* cur = pHead;
@@ -7499,7 +7410,7 @@ BSTSmartPointer_bhkRagdollPenetrationUtil* BSTSmartPointer_bhkRagdollPenetration
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -7520,7 +7431,7 @@ RefCell42a* NiPointer_BSShaderTextureSet_operator_assign_Actor(RefCell42a* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -7630,7 +7541,6 @@ void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessage
 // @f4 0x140de59b0  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePathFailed {
 class MovementMessagePathFailed;
-class Actor;
 
 template <int N>
 struct ActorMovementMessageMap
@@ -7647,11 +7557,6 @@ struct ActorMovementMessageMap
 
 class MovementBaseA { public: virtual void a0(); };
 class MovementBaseB { public: virtual void b0(); };
-class Actor : public MovementBaseA, public MovementBaseB
-{
-public:
-    virtual void v0();
-};
 
 template <int N>
 template <class Msg>
@@ -11539,38 +11444,7 @@ uint32_t BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Add(SmallPointerArray* 
 }   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Add
 
 // @f4 0x140de8a20  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Add {
-// The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;                 // 0x00
-    void** data;                // 0x08
-    uint32_t capacity;          // 0x10
-};
-
-class ScrapArray : public BSScrapArrayAllocator
-{
-public:
-    uint32_t BSTArray_TESPackage_BSScrapArrayAllocator_Add(void* const* value);
-
-    BSTArrayBase base;          // 0x18
-};
-
-// Appends a pointer; returns its index (0xFFFFFFFF on failure).
-uint32_t ScrapArray::BSTArray_TESPackage_BSScrapArrayAllocator_Add(void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t iindex = base.AddUninitialized(functor, capacity, sizeof(void*));
-    if (iindex != 0xffffffff)
-    {
-        void** item = data + iindex;
-        if (item)
-            *item = *aValue;
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<TESPackage*, BSScrapArrayAllocator>::Add(TESPackage* const&);
 
 // @f4 0x140de8a80  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_Add {
@@ -11913,42 +11787,15 @@ uint32_t BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_AddUninitialized(SmallA
 }   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_AddUninitialized
 
 // @f4 0x140de8f10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_AddUninitialized {
-struct TESPackage;  // TESPackage
-class ScrapHeap;
-
-// BSTArray<TESPackage*, BSScrapArrayAllocator>
-struct TESPackagePtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESPackagePtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESPackage*));
-}
-}   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<TESPackage*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140de8f50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_AddUninitialized {
-struct BGSObjectInstance;  // BGSObjectInstance
-class ScrapHeap;
-
-// BSTArray<BGSObjectInstance, BSScrapArrayAllocator>
-struct BGSObjectInstanceArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BGSObjectInstance {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSObjectInstanceArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSObjectInstance) */);
-}
 }   // namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_AddUninitialized::BGSObjectInstance, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140de9010  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSResponse {
@@ -12129,25 +11976,7 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_24::BSTArray_float_BSTSmallArrayH
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_Clear
 
 // @f4 0x140de9270  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkActorCPMEvent;  // BSTEventSink<ActorCPMEvent>
-
-// BSTArray<BSTEventSink<ActorCPMEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkActorCPMEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkActorCPMEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<ActorCPMEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140de92a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_Clear {
@@ -12339,46 +12168,11 @@ void BSTEventSinkMurderCrime_EventPtrArray::Clear(bool abFreeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140de9450  bscore/BSTArray.inl:1188
-struct EntryArray
-{
-    void* entries;
-    uint32_t capacity;
-    uint32_t allocatorState;
-    uint32_t count;
-};
-
-void BSTArrayHeapAllocator_Deallocate(EntryArray* array);
-
-void BSTArray_Clear_PerkValueEvents(EntryArray* array, bool releaseStorage)
-{
-    if (array->entries)
-    {
-        if (releaseStorage)
-            BSTArrayHeapAllocator_Deallocate(array);
-        array->count = 0;
-    }
-}
+namespace PerkValueEvents { struct PerkValueChangedEvent; }
+template void BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140de9480  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_MovementMessageUpdateRequestImmediate {
-struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
-
-// BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_MovementMessageUpdateRequestImmediate
+template void BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140de94b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_bhkCharacterStateChangeEvent {
@@ -12438,35 +12232,12 @@ void BSTArray_SpellItem_ptr_BSTSmallArrayHeapAllocator_8::BSTArray_SpellItem_BST
 }   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Clear
 
 // @f4 0x140de9520  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESPackage_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_TESPackage_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Clear
+template void BSTArray<TESPackage*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140de9550  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSPathingRequest {
 // A reference-counted object: vtable at +0x00, count at +0x08.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPathingRequest {
     virtual void Delete(int freeMemory);
     long uiRefCount;   // +0x08
@@ -12598,7 +12369,7 @@ typedef void (*DeleteObjectFn)(void* object, int flags);
 extern "C" void BSScrapArrayAllocator_Deallocate(void* list);
 
 // Deletes every object the list still holds, then optionally releases the
-// storage and resets the count.  src: reasoned name
+// storage and resets the count.  src: PDB 1.10.155 (name)
 void BSTArray::Clear(bool abFreeMemory)
 {
     BSTTuple* entries = pBuffer;
@@ -12649,29 +12420,11 @@ void BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Clear(BSTArray_IDL
 
 // @f4 0x140de9770  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct RequestedSpeed {
+    uint32_t f[1];   // size 0x4
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
+template void BSTArray<ns_BSTArray_Clear_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator::RequestedSpeed, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140de97a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_Clear {
@@ -12735,7 +12488,7 @@ void BSTArray_BGSObjectInstance_BSScrapArrayAllocator::BSTArray_BGSObjectInstanc
 
 // @f4 0x140de9820  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_Clear {
-// The reference type released through vtable slot 1.  src: reasoned name
+// The reference type released through vtable slot 1.  src: PDB 1.10.155 (name)
 class NiRefObject {
 public:
     virtual void Slot0();
@@ -12744,7 +12497,7 @@ public:
     long m_uiRefCount;  // +0x08
 };
 
-// The reference type deleted through vtable slot 0 with a flag.  src: reasoned name
+// The reference type deleted through vtable slot 0 with a flag.  src: PDB 1.10.155 (name)
 class TBO_InstanceData {
 public:
     virtual void DeleteThis(int32_t flags);  // vtable slot 0
@@ -12939,7 +12692,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 16-byte items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -13105,7 +12858,7 @@ struct BSTObjectArena {
 };
 
 // Clears queued uint32 entries and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         Page* cur = pHead;
@@ -13527,12 +13280,8 @@ void BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_DestructItems()
 }
 
 // @f4 0x140dea490  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_TESPackage_BSScrapArrayAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_DestructItems
+template void BSTArray<TESPackage*, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140dea4a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSPathingRequest {

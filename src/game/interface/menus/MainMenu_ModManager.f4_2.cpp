@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/MainMenu_ModManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stddef.h>
@@ -15,6 +16,7 @@
 #include "enums/BSContainer.h"
 #include "Scaleform_GFx_Value.h"
 #include "enums/BSPlatform.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b65b70  game/interface/menus/MainMenu_ModManager.cpp:1337
 namespace ns_ModManager_PopulateModData {
@@ -527,15 +529,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 // A file opened from the system.  src: PC_PDB_2019 (class name); layout src: reasoned (the size of the local, which
 // ends at the saved registers)
@@ -1231,14 +1224,6 @@ extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *, void *, Value *, 
                           size_t, bool) throw();
 extern unsigned Scaleform_GFx_Value_ObjectInterface_GetArraySize(void *, void *) throw();
 extern bool Scaleform_GFx_Value_ObjectInterface_GetElement(void *, void *, unsigned, Value *) throw();
-class BSFixedString {
-public:
-  BSFixedString() throw();
-  BSFixedString(const BSFixedString &) throw();
-  ~BSFixedString() throw();
-  const char *QString() const throw();
-  const char *data;
-};
 class BSSystemFileStorage {
 public:
   BSSystemFileStorage(const char *, unsigned, unsigned) throw();
@@ -1316,7 +1301,7 @@ template <class T> struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase {
     const unsigned count = size;
     unsigned found = ~0u;
     for (unsigned i = 0; i < count && found == ~0u; ++i)
-      if (static_cast<T *>(data)[i].data == item.data)
+      if (static_cast<T *>(data)[i].pData == item.pData)
         found = i;
     if (found == ~0u) {
       struct Functor {
@@ -1687,16 +1672,6 @@ namespace Scaleform {
     }
 }
 
-// src: PC_PDB_2019
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-    // src: PC_PDB_2019 0x141b41fe0
-    const char* QString() const;
-
-    void* pData;
-};
 
 // src: PC_PDB_2019
 class ScrapHeap;

@@ -362,14 +362,6 @@ struct FixedString {
     uint64_t field_8;
 };
 
-struct TESForm {
-    uint64_t field_0;
-    uint64_t SourceFiles;
-    uint64_t field_10;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
-
 extern ScriptVirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
@@ -423,14 +415,6 @@ struct ErrorMessage {
 struct FixedString {
     const char* data;
     uint64_t field_8;
-};
-
-struct TESForm {
-    uint64_t field_0;
-    uint64_t SourceFiles;
-    uint64_t field_10;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
 };
 
 extern ScriptVirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -705,13 +689,13 @@ struct Object;
 struct Operations
 {
     void* preceding[27];
-    void (*invoke)(Object*);
+    void (*GetKnown)(Object*);
 };
 struct Object { Operations* operations; };
 
 void GameScript_BindTESFormToScript_mem_Form_PlayerKnows_Form_PlayerKnows(void*, void*, Object* apSelf)
 {
-    apSelf->operations->invoke(apSelf);
+    apSelf->operations->GetKnown(apSelf);
 }
 }   // namespace ns_GameScript_BindTESFormToScript_mem_Form_PlayerKnows_Form_PlayerKnows
 
@@ -1329,7 +1313,7 @@ uint32_t BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add(PointerBlockP
 namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -1345,13 +1329,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Begin
@@ -2397,7 +2381,7 @@ void BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQu
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -2455,7 +2439,7 @@ void** BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* 
 namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -2471,13 +2455,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_begin
@@ -2567,7 +2551,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFormBindings()
 
 // @f4 0x142bfa040
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2577,7 +2561,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFormBindings() { BSFixedSt
 
 // @f4 0x142bfa050
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2587,7 +2571,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings() { BSFixedSt
 
 // @f4 0x142bfa060
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2597,7 +2581,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESFormBindings() { BSFixedStrin
 
 // @f4 0x142bfa070
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2606,7 +2590,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESFormBindings() { BSFixedStri
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESFormBindings
 
 // @f4 0x142bfa080
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);

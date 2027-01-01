@@ -1187,13 +1187,8 @@ void ExtraDataList::SetProjectedDecalHeightScale(float afScale)
 }   // namespace ns_ExtraDataList_SetProjectedDecalHeightScale
 
 // @f4 0x1400ad0e0  gamebryo/corelibs/nimain/NiPoint3.h:415
-struct Vec3 {
-    float x;
-    float y;
-    float z;
-};
 
-bool NiPoint3_operator_eq(const Vec3* a, const Vec3* pt)
+bool NiPoint3_operator_eq(const NiPoint3* a, const NiPoint3* pt)
 {
     return a->x == pt->x && a->y == pt->y && a->z == pt->z;
 }

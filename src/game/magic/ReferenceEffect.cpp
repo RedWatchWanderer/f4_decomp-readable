@@ -761,7 +761,6 @@ bool ReferenceEffect::GetAttached() const
 
 // @f4 0x140c7c710  game/magic/ReferenceEffect.cpp:385
 namespace ns_ReferenceEffect_GetAimVectorEndpoint {
-class Actor;
 
 
 class NiAVObject
@@ -973,12 +972,6 @@ public:
     unsigned char cFormType;               // +0x1a
     char pad1b[0xd0 - 0x1b];
     NiPoint3 kPosition;                    // +0xd0
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-    float GetHeight() const;
 };
 
 class ReferenceEffect
@@ -1672,7 +1665,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5d40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect()
 {
@@ -1681,7 +1674,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEf
 
 // @f4 0x142bd5d50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect()
 {
@@ -1689,7 +1682,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Refer
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect
 
 // @f4 0x142bd5d60
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect()
 {
@@ -1697,7 +1690,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEff
 
 // @f4 0x142bd5d70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect()
 {
@@ -1706,7 +1699,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffec
 
 // @f4 0x142bd5d80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect()
 {
@@ -1715,7 +1708,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect()
 
 // @f4 0x142bd5d90
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ReferenceEffect {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_ReferenceEffect;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

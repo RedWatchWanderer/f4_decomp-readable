@@ -17,7 +17,7 @@ struct Holder {
 // Reports entry 98 as "ActorValue".  src: STRING "ActorValue"
 void GameScript_BindActorValueTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(98, "ActorValue");
+    holder->pPtr->RegisterObjectType(98, "ActorValue");
 }
 
 // @f4 0x1413a4e40  game/script/bindings/BGSActorValueBindings.cpp:41
@@ -154,7 +154,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings(
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings
 
 // @f4 0x142bf8590
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings()
 {
@@ -162,7 +162,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings()
 
 // @f4 0x142bf85a0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSActorValueBindings;
 void BSFixedString_dtor(void *object);
@@ -172,7 +172,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings() { BSFixe
 
 // @f4 0x142bf85b0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSActorValueBindings;
 void BSFixedString_dtor(void *object);
@@ -182,7 +182,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings() { BSFixe
 
 // @f4 0x142bf85c0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSActorValueBindings;
 void BSFixedString_dtor(void *object);
@@ -191,7 +191,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings
 
 // @f4 0x142bf85d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSActorValueBindings;
 void BSFixedString_dtor(void *object);
@@ -200,7 +200,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSActorValueBindings() { BSFixedS
 
 // @f4 0x142bf85e0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSActorValueBindings;
 void BSFixedString_dtor(void *object);

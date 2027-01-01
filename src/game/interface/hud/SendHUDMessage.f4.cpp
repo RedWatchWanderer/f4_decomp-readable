@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/SendHUDMessage in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -6,6 +7,7 @@
 #include <memory>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140ae1e90  game/interface/hud/SendHUDMessage.cpp:460
 namespace ns_SendHUDMessage_ShowHUDMessage {
@@ -305,13 +307,6 @@ inline MemoryManager* MemoryManager::GetSingleton()
     }
     return &MemoryManager_Instance_cbuffer;
 }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-    const char* pData;
-};
 
 namespace InterfaceStrings {
     const BSFixedString& QHUDMenu();

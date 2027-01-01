@@ -114,6 +114,7 @@ void BGSKeywordForm_InitComponent()
 }
 
 // @f4 0x1401412e0  shared/formcomponents/BGSKeywordForm.cpp:215
+// src: PDB 1.10.155 name BGSKeywordForm::GetInstanceKeywordData.
 inline void *QueryOptionalObject(void *object) {
   if (object) {
     return reinterpret_cast<TBO_InstanceData*>(object)->GetKeywordData();
@@ -122,7 +123,7 @@ inline void *QueryOptionalObject(void *object) {
 }
 
 // src: reasoned optional virtual result with a caller-provided fallback.
-void *QueryObjectOrFallback(void *fallback, void *apData) {
+void *BGSKeywordForm_GetInstanceKeywordData(void *fallback, void *apData) {
   void *pkwform = QueryOptionalObject(apData);
   return pkwform ? pkwform : fallback;
 }
@@ -179,7 +180,7 @@ public:
 // src: PC_PDB_2019 BGSKeywordForm
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
-    virtual BGSKeyword* Unknown38() const;
+    virtual BGSKeyword* GetDefaultKeyword() const;
 
     void CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arOutKeywordA, const TBO_InstanceData* apData) const;
 
@@ -197,7 +198,7 @@ public:
 void BGSKeywordForm::CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arOutKeywordA, const TBO_InstanceData* apData) const
 {
     const BGSKeywordForm* pdata = apData ? GetDataKeywordForm(apData) : this;
-    const BGSKeyword* pDefault = pdata->Unknown38();
+    const BGSKeyword* pDefault = pdata->GetDefaultKeyword();
     if (pDefault) {
         arOutKeywordA.Add(pDefault);
     }
@@ -968,7 +969,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSKeywordForm()
 
 // @f4 0x142b57360
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordForm()
 {
@@ -977,7 +978,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordF
 
 // @f4 0x142b57370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordForm()
 {
@@ -986,7 +987,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordFo
 
 // @f4 0x142b57380
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm()
 {

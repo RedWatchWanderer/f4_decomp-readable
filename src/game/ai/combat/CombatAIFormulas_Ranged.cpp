@@ -514,18 +514,6 @@ class BSPointerHandle : public Handle
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
-
-
-
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
@@ -828,7 +816,7 @@ namespace BSRandom
     float Float(float afMin, float afMax);
 }
 
-float MapRangeClamped(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
+float CombatAIFormulas_Interpolate(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
 
 class CombatAIFormulas
 {
@@ -917,7 +905,7 @@ float CombatAIFormulas::CalcRangedGunBurstFireTime(Actor* apActor, Actor* apTarg
         * fCombatRangedGunBurstFireTimeMaxDistanceMult.uValue.f;
     if (fmaxDistance >= fCombatRangedGunBurstFireTimeMaxDistance.uValue.f)
         fmaxDistance = fCombatRangedGunBurstFireTimeMaxDistance.uValue.f;
-    float fmult = MapRangeClamped(fdistanceSquared, fminDistance * fminDistance,
+    float fmult = CombatAIFormulas_Interpolate(fdistanceSquared, fminDistance * fminDistance,
         fmaxDistance * fmaxDistance, fCombatRangedGunBurstFireTimeDistanceMult.uValue.f,
         -fCombatRangedGunBurstFireTimeDistanceMult.uValue.f);
 
@@ -1303,7 +1291,7 @@ namespace BSRandom {
 }
 
 float LerpByFactor(float factor, float max, float min);
-float MapRangeClamped(float value, float min, float max, float minResult, float maxResult);
+float CombatAIFormulas_Interpolate(float value, float min, float max, float minResult, float maxResult);
 
 extern const float TESObjectWEAP_fDefaultFireSeconds;
 
@@ -1396,7 +1384,7 @@ float CombatAIFormulas::CalcRangedGunCooldownTime(Actor* apActor, const BGSObjec
     float fmovementSpeedMult = 0.0f;
     if (fcurrentSpeed >= fCombatRangedGunMovementSpeedThreshold.uValue.f) {
         const float minMultiplier = fCombatRangedGunCooldownMovementSpeedMultMin.uValue.f;
-        const float maxMultiplier = MapRangeClamped(fcurrentSpeed, fCombatRangedGunMovementSpeedMin.uValue.f,
+        const float maxMultiplier = CombatAIFormulas_Interpolate(fcurrentSpeed, fCombatRangedGunMovementSpeedMin.uValue.f,
             fCombatRangedGunMovementSpeedMax.uValue.f, minMultiplier, fCombatRangedGunCooldownMovementSpeedMultMax.uValue.f);
         fmovementSpeedMult = BSRandom::Float(minMultiplier, maxMultiplier);
     }
@@ -1520,7 +1508,6 @@ void CombatAIFormulas_CalcRangedGunReloadBehindCoverChance()
 
 // @f4 0x141240640  game/ai/combat/CombatAIFormulas_Ranged.cpp:441
 namespace ns_CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged {
-class Actor;
 
 // What the visit callback captures: the actor and the running minimum.
 struct MinimumCaptures
@@ -1536,13 +1523,6 @@ struct MinimumVisitor
 
 
 void AIProcess_ForEachEquippedItem_lambda_4a42bf54(void* manager, char type, MinimumVisitor* visitor);
-
-class Actor
-{
-public:
-    char pad000[0x300];
-    AIProcess* pCurrentProcess;              // 0x300
-};
 
 // The smallest value the visitor finds among the manager's type-0x2B entries (FLT_MAX when none).
 float CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged(Actor* apActor)
@@ -1955,12 +1935,6 @@ namespace ns_CombatAIFormulas_Ranged_lambda_0ace15a6_operator_call {
 // src: reasoned name. Per-entry callback: for entries whose form has the wanted form type, computes a value through CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT and
 // keeps the smallest one seen; always continues.
 
-struct TESForm
-{
-    char unk00[0x1a];
-    uint8_t cFormType;   // 1a
-};
-
 struct EquippedItem
 {
     TESForm* Item_pObject;          // 00
@@ -2212,7 +2186,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bee380
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged()
 {
@@ -2220,7 +2194,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFor
 
 // @f4 0x142bee390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged()
 {
@@ -2228,7 +2202,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIForm
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged
 
 // @f4 0x142bee3a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged()
 {
@@ -2236,7 +2210,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_
 
 // @f4 0x142bee3b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged()
 {

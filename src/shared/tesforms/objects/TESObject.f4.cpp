@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/TESObject in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -12,6 +13,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "TESObjectREFR.h"
+#include "BSFixedString.h"
 
 // @f4 0x140324310  shared/tesforms/objects/TESObject.cpp:780
 namespace ns_TESBoundObject_ctor {
@@ -93,17 +95,6 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    uint32_t QLength() const;
-    const char* QString() const;
-    void* pData;
-};
-
 
 template<class K> struct BSTScatterTableDefaultHashPolicy;
 template<class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits;

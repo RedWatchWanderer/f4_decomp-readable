@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatPathingRequest in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include <intrin.h>
@@ -65,6 +68,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1411ed3e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPathingRequest_lambda_3917b636_operator_call {
@@ -575,6 +580,7 @@ void* CombatPathingRequest::AddAvoidNode(void* arAvoidNode)
 }   // namespace ns_CombatPathingRequest_AddAvoidNode
 
 // @f4 0x1411edc50  game/ai/combat/CombatPathingRequest.cpp:174
+// src: PDB 1.10.155 name CombatPathingRequest::GetSpeed.
 class PathValueContext;
 
 class PathValueSource {
@@ -584,8 +590,8 @@ public:
 };
 
 
-// src: reasoned name from forwarding the value query or returning the default.
-float QueryPathValueOrDefault(const PathValueContext* context)
+// description (ours): from forwarding the value query or returning the default.
+float CombatPathingRequest_GetSpeed(const PathValueContext* context)
 {
     PathValueSource* source = *reinterpret_cast<PathValueSource* const*>(
         reinterpret_cast<const unsigned char*>(context) + 0x100);
@@ -1154,7 +1160,7 @@ extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_
 struct PathingStreamSaveGame {
   struct Methods {
     void *baseMethods[13];
-    void (*writePath)(PathingStreamSaveGame *, const void *);
+    void (*DoWritePathingSolution)(PathingStreamSaveGame *, const void *);
   } *methods;
   BGSSaveGameBuffer *apSaveGameBuffer;
 };
@@ -1200,7 +1206,7 @@ void CombatPathingRequest::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
   apSaveGameBuffer->SaveData(&fSearchRadius, sizeof(fSearchRadius));
   apSaveGameBuffer->SaveData(&fSearchDistance, sizeof(fSearchDistance));
   CombatObjectT_Save_CombatObject(apSaveGameBuffer, spSearchArea);
-  stream.methods->writePath(&stream, &spUpdatingPath);
+  stream.methods->DoWritePathingSolution(&stream, &spUpdatingPath);
   CombatObjectT_Save_CombatObject(apSaveGameBuffer, 0);
   PathingStreamSaveGame_dtor(&stream);
 }
@@ -1397,7 +1403,7 @@ class BGSSaveGameBuffer;
 
 class BSPathingStreamWrite {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void V01();
     virtual void V02();
     virtual void V03();
@@ -4175,24 +4181,6 @@ namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPa
 
 class CombatNavmeshSearch;
 
-// src: Gamebryo (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt)
-    {
-        x = kPt.x;
-        y = kPt.y;
-        z = kPt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019
 struct BSTSmartPointerIntrusiveRefCount;
@@ -4699,7 +4687,7 @@ void CombatPathBuilderT_dtor_CombatPathingGoalPolicyMultiGoal(void* apArg1)
 
 // @f4 0x1411f27d0
 namespace ns_CombatPathingRequestAdapter_dtor {
-// An object holding a counted pointer at +0x168.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatPathingRequestAdapter {
     char unknown000[0x168];
     RefObject* spRequest;
@@ -6079,109 +6067,30 @@ void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyMultiGoal(Handler
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyMultiGoal
 
 // @f4 0x1411f4580  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_Clear {
-struct CombatPathingDebugData_PathData;  // CombatPathingDebugData::PathData
-
-// BSTArray<CombatPathingDebugData::PathData*, BSTArrayHeapAllocator>
-struct CombatPathingDebugData_PathDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatPathingDebugData_PathDataPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_Clear { struct PathData; }   // CombatPathingDebugData::PathData
+template void BSTArray<ns_BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_Clear::PathData*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1411f45b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSNavmeshTriLocation_uchar {
-struct BSTTupleBSTTupleBSNavmeshTriLocationBSNavmeshTriLocationBSTTupleUcharUchar;  // BSTTuple<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>,BSTTuple<uchar,uchar>>
-
-// BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>,BSTTuple<uchar,uchar>>, BSTArrayHeapAllocator>
-struct BSTTupleBSTTupleBSNavmeshTriLocationBSNavmeshTriLocationBSTTupleUcharUcharArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleBSTTupleBSNavmeshTriLocationBSNavmeshTriLocationBSTTupleUcharUcharArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSNavmeshTriLocation_uchar
+template void BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>,BSTTuple<unsigned char,unsigned char>>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1411f45e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTTuple_BSNavmeshTriLocation {
-struct BSTTupleBSNavmeshTriLocationBSNavmeshTriLocation;  // BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>
-
-// BSTArray<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>, BSTArrayHeapAllocator>
-struct BSTTupleBSNavmeshTriLocationBSNavmeshTriLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleBSNavmeshTriLocationBSNavmeshTriLocationArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTTuple_BSNavmeshTriLocation
+template void BSTArray<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1411f4610  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSNavmeshEdgeHandle_BSTArrayHeapAllocator_Clear {
-struct BSNavmeshEdgeHandle;  // BSNavmeshEdgeHandle
-
-// BSTArray<BSNavmeshEdgeHandle, BSTArrayHeapAllocator>
-struct BSNavmeshEdgeHandleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSNavmeshEdgeHandleArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSNavmeshEdgeHandle_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSNavmeshEdgeHandle_BSTArrayHeapAllocator_Clear::BSNavmeshEdgeHandle, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1411f4640  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSNavmeshTriLocation_BSTArrayHeapAllocator_Clear {
-struct BSNavmeshTriLocation;  // BSNavmeshTriLocation
-
-// BSTArray<BSNavmeshTriLocation, BSTArrayHeapAllocator>
-struct BSNavmeshTriLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshTriLocation {
+    uint64_t f[4];   // size 0x20
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSNavmeshTriLocationArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSNavmeshTriLocation_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSNavmeshTriLocation_BSTArrayHeapAllocator_Clear::BSNavmeshTriLocation, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1411f4670  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_Clear {
@@ -6622,15 +6531,11 @@ void BSTArray_DestructItems_CombatPathingDebugData()
 
 // @f4 0x1411f5440  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSNavmeshTriLocation_uchar()
-{
-}
+template void BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>,BSTTuple<unsigned char,unsigned char>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1411f5450  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSTTuple_BSNavmeshTriLocation()
-{
-}
+template void BSTArray<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1411f5460  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -6640,9 +6545,7 @@ void BSTArray_BSNavmeshEdgeHandle_BSTArrayHeapAllocator_DestructItems()
 
 // @f4 0x1411f5470  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BSNavmeshTriLocation_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<BSNavmeshTriLocation, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1411f5480  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_DestructItems {
@@ -7622,260 +7525,45 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicy
 
 // @f4 0x1411f6fe0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_CombatPathingLocationWeightedGoal {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_CombatPathingLocationWeightedGoal(uint32_t count);
+struct CombatPathingLocationWeightedGoal {
+    uint64_t f[8];   // size 0x40
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_CombatPathingLocationWeightedGoal(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 64);
-}
 }   // namespace ns_BSTArray_SetAllocSize_CombatPathingLocationWeightedGoal
+template bool BSTArray<ns_BSTArray_SetAllocSize_CombatPathingLocationWeightedGoal::CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1411f7060  bscore/BSTArray.inl:380
-namespace ns_BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_SetSize
+namespace ns_BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_SetSize { struct PathData; }   // CombatPathingDebugData::PathData
+template bool BSTArray<ns_BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_SetSize::PathData*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1411f70f0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_SetSize_BSNavmeshTriLocation_uchar {
-struct Array
-{
-    void* entries;
-    uint32_t capacity;
-    uint32_t growth;
-    uint32_t size;
-};
-
-bool BSTArrayHeapAllocator_Allocate(Array* array, uint32_t capacity, uint32_t entrySize);
-bool BSTArrayHeapAllocator_Reallocate(Array* array, uint32_t capacity, uint32_t size,
-                  uint32_t start, uint32_t offset, uint32_t entrySize);
-
-bool BSTArray_SetSize_BSNavmeshTriLocation(Array* array, uint32_t aiNewSize)
-{
-    const uint32_t entrySize = 0x48;
-    bool bres = true;
-    if (!aiNewSize)
-    {
-        if (array->entries)
-            array->size = aiNewSize;
-    }
-    else
-    {
-        const uint32_t size = array->size;
-        if (aiNewSize == size)
-        {
-            bres = aiNewSize == size;
-        }
-        else if (aiNewSize > array->capacity)
-        {
-            if (!array->capacity)
-                bres = BSTArrayHeapAllocator_Allocate(array, aiNewSize, entrySize);
-            else
-                bres = BSTArrayHeapAllocator_Reallocate(array, aiNewSize, size, 0, 0, entrySize);
-        }
-    }
-    if (bres)
-        array->size = aiNewSize;
-    return bres;
-}
-}   // namespace ns_BSTArray_SetSize_BSNavmeshTriLocation_uchar
+template bool BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>,BSTTuple<unsigned char,unsigned char>>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1411f7180  bscore/BSTArray.inl:380
-namespace ns_BSTArray_SetSize_BSTTuple_BSNavmeshTriLocation {
-struct BSTTupleBSNavmeshTriLocationBSNavmeshTriLocation;  // BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>, BSTArrayHeapAllocator>
-struct BSTTupleBSNavmeshTriLocationBSNavmeshTriLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSTTupleBSNavmeshTriLocationBSNavmeshTriLocationArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 64  /* sizeof(BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 64  /* sizeof(BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_SetSize_BSTTuple_BSNavmeshTriLocation
+template bool BSTArray<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1411f7210  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_SetSize {
-struct BSFastNavmeshTriLocation;  // BSFastNavmeshTriLocation
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>
-struct BSFastNavmeshTriLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct BSFastNavmeshTriLocation {
+    uint64_t f[4];   // size 0x20
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSFastNavmeshTriLocationArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 32  /* sizeof(BSFastNavmeshTriLocation) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 32  /* sizeof(BSFastNavmeshTriLocation) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_SetSize::BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1411f72a0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSNavmeshEdgeHandle_BSTArrayHeapAllocator_SetSize {
-struct BSNavmeshEdgeHandle;  // BSNavmeshEdgeHandle
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSNavmeshEdgeHandle, BSTArrayHeapAllocator>
-struct BSNavmeshEdgeHandleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSNavmeshEdgeHandleArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(BSNavmeshEdgeHandle) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(BSNavmeshEdgeHandle) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_BSNavmeshEdgeHandle_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_BSNavmeshEdgeHandle_BSTArrayHeapAllocator_SetSize::BSNavmeshEdgeHandle, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1411f7330  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSNavmeshTriLocation_BSTArrayHeapAllocator_SetSize {
-struct RecordArray;
-bool BSTArrayHeapAllocator_Allocate(RecordArray* array, uint32_t capacity, uint32_t elementSize);
-bool BSTArrayHeapAllocator_Reallocate(RecordArray* array, uint32_t capacity, uint32_t usedCount, uint32_t first,
-                   uint32_t last, uint32_t elementSize);
-
-struct RecordArray
-{
-    void* data;
-    uint32_t capacity;
-    uint32_t allocatorFlags;
-    uint32_t size;
-
-    bool BSTArray_BSNavmeshTriLocation_BSTArrayHeapAllocator_SetSize(uint32_t newSize);
+struct BSNavmeshTriLocation {
+    uint64_t f[4];   // size 0x20
 };
-
-// Sets the element count, growing the allocation when it is too small.
-bool RecordArray::BSTArray_BSNavmeshTriLocation_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0)
-    {
-        if (data)
-        {
-            size = aiNewSize;
-        }
-    }
-    else if (aiNewSize == size)
-    {
-        bres = true;
-    }
-    else if (aiNewSize > capacity)
-    {
-        if (capacity == 0)
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x20);
-        else
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 0x20);
-    }
-    if (bres)
-        size = aiNewSize;
-    return bres;
-}
 }   // namespace ns_BSTArray_BSNavmeshTriLocation_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_BSNavmeshTriLocation_BSTArrayHeapAllocator_SetSize::BSNavmeshTriLocation, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1411f73c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatPathingLocationWeightedGoal_BSTArrayHeapAllocator_SetSize {
@@ -8404,7 +8092,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142beda00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingRequest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingRequest()
 {
@@ -8413,7 +8101,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathi
 
 // @f4 0x142beda10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingRequest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingRequest()
 {
@@ -8422,7 +8110,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathin
 
 // @f4 0x142beda20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingRequest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingRequest()
 {
@@ -8431,7 +8119,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingRequest
 
 // @f4 0x142beda30
 namespace ns_atexit_autoRegisterCombatPathingRequestAdapter {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestAdapter'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterCombatPathingRequestAdapter;
@@ -8444,7 +8132,7 @@ void atexit_autoRegisterCombatPathingRequestAdapter()
 
 // @f4 0x142beda40
 namespace ns_atexit_autoRegisterCombatPathingRequestMultiGoal {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestMultiGoal'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterCombatPathingRequestMultiGoal;
@@ -8457,7 +8145,7 @@ void atexit_autoRegisterCombatPathingRequestMultiGoal()
 
 // @f4 0x142beda50
 namespace ns_atexit_autoRegisterCombatPathingRequestMultiGoalBuilder {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestMultiGoalBuilder'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterCombatPathingRequestMultiGoalBuilder;
@@ -8470,7 +8158,7 @@ void atexit_autoRegisterCombatPathingRequestMultiGoalBuilder()
 
 // @f4 0x142beda60
 namespace ns_atexit_autoRegisterCombatPathingRequestStandard {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestStandard'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterCombatPathingRequestStandard;
@@ -8483,7 +8171,7 @@ void atexit_autoRegisterCombatPathingRequestStandard()
 
 // @f4 0x142beda70
 namespace ns_atexit_autoRegisterCombatPathingRequestStandardBuilder {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestStandardBuilder'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterCombatPathingRequestStandardBuilder;
@@ -8496,7 +8184,7 @@ void atexit_autoRegisterCombatPathingRequestStandardBuilder()
 
 // @f4 0x142beda80
 namespace ns_atexit_registerCombatPathingDebugData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatPathingDebugData'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatPathingDebugData;
@@ -8509,7 +8197,7 @@ void atexit_registerCombatPathingDebugData()
 
 // @f4 0x142beda90
 namespace ns_atexit_registerCombatPathingSearchArea {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatPathingSearchArea'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatPathingSearchArea;

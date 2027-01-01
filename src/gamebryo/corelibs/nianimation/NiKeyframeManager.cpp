@@ -175,7 +175,7 @@ struct NiKeyframeManager
     bool Add(NiSequence* object);
 };
 
-// src: reasoned name — adds a referenced value to the container at +0x48.
+// src: PDB 1.10.155 (name) — adds a referenced value to the container at +0x48.
 bool NiKeyframeManager::Add(NiSequence* pkSequence)
 {
     void* pcName = pkSequence->m_pcName;
@@ -187,7 +187,7 @@ bool NiKeyframeManager::Add(NiSequence* pkSequence)
 }   // namespace ns_NiKeyframeManager_Add_NiSequence
 
 // @f4 0x141c3b670  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:67
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiKeyframeManager::Create
 void NiKeyframeManager_CreateObject();
 
 void CreateNS_NiKeyframeManager_Create(void)
@@ -494,7 +494,7 @@ OwnedRef** NiPointer_NiSequence_operator_assign_NiKeyframeManager(OwnedRef** des
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -507,7 +507,7 @@ OwnedRef** NiPointer_NiSequence_operator_assign_NiKeyframeManager(OwnedRef** des
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -528,7 +528,7 @@ RefCell42a* NiPointer_NiSequence_operator_assign_NiKeyframeManager_2(RefCell42a*
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

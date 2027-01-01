@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/NiTransform in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <windows.h>
@@ -13,19 +14,6 @@
 
 // @f4 0x141b8fdd0  gamebryo/corelibs/nimain/NiTransform.cpp:38
 namespace ns_NiTransform_MakeIdentity {
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& arPt)
-    {
-        x = arPt.x;
-        y = arPt.y;
-        z = arPt.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
 
@@ -175,7 +163,7 @@ extern "C" void NiPoint3_SaveBinary(void* self, void* param);
 
 struct VTable {
     void* entries[6];
-    uint64_t (*func30)(void* self, void* dest, uint32_t size);
+    uint64_t (*DoWrite)(void* self, void* dest, uint32_t size);
 };
 
 struct Object {
@@ -205,7 +193,7 @@ extern "C" void NiTransform_SaveBinary(Target* self, Arg* arg)
     NiMatrix3_SaveBinary(self);
     NiPoint3_SaveBinary(&self->unk30, arg);
     Stream* stream = arg->m_pkOstr;
-    uint64_t written = stream->vtable->func30(stream, &self->m_fScale, 4);
+    uint64_t written = stream->vtable->DoWrite(stream, &self->m_fScale, 4);
     stream->offset += written;
 }
 

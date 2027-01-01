@@ -609,16 +609,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hclActionSpuDispatchId_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hclActionSpuDispatchId_hkContainerHeapAllocator_dtor
 
@@ -635,6 +635,13 @@ struct hclCollidable {
 };
 
 
+struct hclShape {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void deleteThisReferencedObject();
+};
+
 extern "C" void hclCollidable_dtor(hclCollidable* self)
 {
     self->vtable = &hclCollidable_vftable;
@@ -649,8 +656,7 @@ extern "C" void hclCollidable_dtor(hclCollidable* self)
             val = (val & 0xffff) ^ old;
         } while (_InterlockedCompareExchange(&rc->refCount, val, old) != old);
         if ((val & 0xffff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[3])(rc);
+            reinterpret_cast<hclShape*>(rc)->deleteThisReferencedObject();
         }
     }
     hkStringPtr_dtor(&self->unk08[8]);
@@ -866,60 +872,15 @@ void* hclSimClothInstance_dtor_::hclSimClothInstance_scalar_deleting_dtor(uint32
 }   // namespace ns_hclSimClothInstance_scalar_deleting_dtor
 
 // @f4 0x141ddbb50  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hclCollidable_clearAndDeallocate_hclSimClothInstance {
-typedef void* Element;
-struct hkMemoryAllocator {
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hclCollidable_ptr {
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclCollidable_clearAndDeallocate_hclSimClothInstance(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void hkArrayBase_hclCollidable_ptr::hkArrayBase_hclCollidable_clearAndDeallocate_hclSimClothInstance(hkMemoryAllocator& alloc) {
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArrayBase_hclCollidable_clearAndDeallocate_hclSimClothInstance
+template void hkArrayBase<hclCollidable*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ddbbb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hclSimClothInstance {
-struct ConstraintInstanceData { void* agent; void* m_data; };
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
+struct ConstraintInstanceData {
+    uint64_t f[2];   // size 0x10
 };
-struct hkArrayBase_hclSimClothInstance_ConstraintInstanceData
-{
-    ConstraintInstanceData* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_clearAndDeallocate_hclSimClothInstance(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hclSimClothInstance_ConstraintInstanceData::hkArrayBase_clearAndDeallocate_hclSimClothInstance(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(ConstraintInstanceData));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hclSimClothInstance
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hclSimClothInstance::ConstraintInstanceData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ddbc10  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclActionSpuDispatchId_clearAndDeallocate {
@@ -975,86 +936,19 @@ ConstraintInstanceData& Array::hkArrayBase_hclSimClothInstance_ConstraintInstanc
 }   // namespace ns_hkArrayBase_hclSimClothInstance_ConstraintInstanceData_expandOne
 
 // @f4 0x141ddbcc0  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hclCollidable_pushBack_hclSimClothInstance {
-// src: New Vegas reference; FO4 target uses its address-specific name.
-typedef void* Element;
-template<class T> inline void ConstructWithCopy(T* destination, int count, const T& value) {
- for(int i=0; i<count; ++i) destination[i]=value;
-}
-struct Allocator;
-extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct hkArrayBase_hclCollidable_ptr {
- Element* m_data; int m_size; int m_capacityAndFlags;
- void hkArrayBase_hclCollidable_pushBack_hclSimClothInstance(Allocator& allocator, const Element& value);
-};
-void hkArrayBase_hclCollidable_ptr::hkArrayBase_hclCollidable_pushBack_hclSimClothInstance(Allocator& alloc, const Element& t) {
- if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(m_data+m_size,1,t);
- ++m_size;
-}
-}   // namespace ns_hkArrayBase_hclCollidable_pushBack_hclSimClothInstance
+template void hkArrayBase<hclCollidable*>::_pushBack(hkMemoryAllocator&, hclCollidable* const&);
 
 // @f4 0x141ddbd50  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hclCollidable_hkContainerHeapAllocator_clearAndDeallocate_hclSimClothInstance {
-struct hkArray_hclCollidable_ptr {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclCollidable_hkContainerHeapAllocator_clearAndDeallocate_hclSimClothInstance(hkArray_hclCollidable_ptr* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
-}   // namespace ns_hkArray_hclCollidable_hkContainerHeapAllocator_clearAndDeallocate_hclSimClothInstance
+template void hkArray<hclCollidable*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ddbdb0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclSimClothInstance {
-// The Havok container heap allocator; slot 4 frees a buffer.
-struct hkMemoryAllocator {
-    virtual void Slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* buffer, int32_t bytes);
-};
-// The allocator instance (hkContainerHeapAllocator::s_alloc).
-extern char hkContainerHeapAllocator_s_alloc[];
-
 // A 16-byte element.
 struct ConstraintInstanceData {
     float v[4];
 };
-
-// hkArray<Item>: data, size, capacity (top bit = buffer not owned).
-struct hkArray_hclSimClothInstance_ConstraintInstanceData {
-    ConstraintInstanceData* m_data;  // 00
-    int32_t m_size;         // 08
-    int32_t m_capacityAndFlags;     // 0C
-
-    void hkArray_clearAndDeallocate_hclSimClothInstance();
-};
-
-// hkArray::clearAndDeallocate.
-void hkArray_hclSimClothInstance_ConstraintInstanceData::hkArray_clearAndDeallocate_hclSimClothInstance()
-{
-    m_size = 0;
-    if (m_capacityAndFlags >= 0)
-    {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(ConstraintInstanceData)));
-    }
-    m_data = NULL;
-    m_capacityAndFlags = static_cast<int32_t>(0x80000000);
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclSimClothInstance
+template void hkArray<ns_hkArray_clearAndDeallocate_hclSimClothInstance::ConstraintInstanceData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ddbe10  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclActionSpuDispatchId {
@@ -1085,24 +979,8 @@ struct ConstraintInstanceData
     uint64_t first;
     uint64_t m_data;
 };
-
-struct hkArray_hclSimClothInstance_ConstraintInstanceData
-{
-    ConstraintInstanceData *m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern char hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void *allocator, hkArray_hclSimClothInstance_ConstraintInstanceData *array, unsigned int elementSize);
-
-ConstraintInstanceData *hkArray_expandOne_hclSimClothInstance(hkArray_hclSimClothInstance_ConstraintInstanceData *array)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 16);
-    return &array->m_data[array->m_size++];
-}
 }   // namespace ns_hkArray_expandOne_hclSimClothInstance
+template ns_hkArray_expandOne_hclSimClothInstance::ConstraintInstanceData& hkArray<ns_hkArray_expandOne_hclSimClothInstance::ConstraintInstanceData, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141ddbf60  Havok/cloth/cloth/simcloth/hclSimClothInstance.inl:66
 namespace ns_hclSimClothInstance_isLandscapeCollisionEnabled {
@@ -1147,65 +1025,4 @@ bool hclSimClothInstance::isLandscapeCollisionEnabled() const
 }   // namespace ns_hclSimClothInstance_isLandscapeCollisionEnabled
 
 // @f4 0x141ddbfd0  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hclCollidable_hkContainerHeapAllocator_pushBack_hclSimClothInstance {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_hclCollidable_hkContainerHeapAllocator_pushBack_hclSimClothInstance
+template void hkArray<hclCollidable*, hkContainerHeapAllocator>::pushBack(hclCollidable* const&);

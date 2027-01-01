@@ -813,8 +813,8 @@ const char* BSUtilityShaderPixelConstants_GetString(uint32_t index)
 
 // @f4 0x14291b4a0  bsshader/shaders/BSUtilityShaderCommon.cpp:112
 // Maps a node kind to its code.
-// src: reasoned name
-int MapKind(unsigned int kind)
+// src: PDB 1.10.155 name BSUtilityShaderPixelConstants::GetSize.
+int BSUtilityShaderPixelConstants_GetSize(unsigned int kind)
 {
     switch (kind) {
     case 0:

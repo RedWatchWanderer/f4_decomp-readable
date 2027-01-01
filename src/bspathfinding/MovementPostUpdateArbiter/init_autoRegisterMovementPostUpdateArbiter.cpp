@@ -1,12 +1,8 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "shared/NoOpPreviousValueFunctor.h"
-
-class BSFixedString {
-public:
-    const char* pData;
-    BSFixedString(const char* str);
-};
+#include "BSFixedString.h"
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);

@@ -388,9 +388,9 @@ class CombatActor
 {
 public:
     BSPointerHandle<Actor> hActor;      // 00
-    float fWeightedDPS;                 // 04  src: reasoned name
+    float fWeightedDPS;                 // 04  src: PDB 1.10.155 (name)
     float fCombatStrength;                   // 08
-    uint32_t Flags;                   // 0c  src: reasoned name
+    uint32_t Flags;                   // 0c  src: PDB 1.10.155 (name)
 
     // src: reasoned names (flag bits 17 and 20)
     bool IsFlagSet17() const { return static_cast<bool>((Flags >> 17) & 1); }
@@ -994,8 +994,8 @@ extern float AITimer_fTimer;  // current AI time
 class AITimer
 {
 public:
-    float fStartTime;  // name inferred
-    float fTargetTime;   // name inferred
+    float fStartTime;  // src: PDB 1.10.155 (name)
+    float fTargetTime;   // src: PDB 1.10.155 (name)
 
     bool IsExpired() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 

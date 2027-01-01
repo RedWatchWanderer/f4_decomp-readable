@@ -1,4 +1,9 @@
 // Functions of shared/tesforms/world/TESWorldSpace in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
@@ -74,6 +79,8 @@
 #include "layout/NiTMapBase_DFALL_NiTMapItem_TESFile.h"
 #include "layout/TESObjectREFR.h"
 #include "layout/TESWorldSpace.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x140490160  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWorldSpace_lambda_3917b636_operator_call {
@@ -459,8 +466,8 @@ extern uint32_t formEnumString_63_iFormString;
 extern uint32_t formEnumString_77_iFormString;
 }
 
-unsigned int PackCellBlockCoordinates(int aiX, int aiY);
-unsigned int PackCellSubBlockCoordinates(int aiX, int aiY);
+unsigned int TESObjectCELL_CalcExtGroupBlockKey(int aiX, int aiY);
+unsigned int TESObjectCELL_CalcExtGroupSubBlockKey(int aiX, int aiY);
 
 struct FileBlock64 {
     uint64_t Q0;
@@ -558,8 +565,8 @@ bool TESWorldSpace::FindCellInFile(TESFile* apFile, int aiX, int aiY) {
     }
 
     bool bFound = false;
-    uint32_t iblockkey = PackCellBlockCoordinates(aiX, aiY);
-    uint32_t isubblockkey = PackCellSubBlockCoordinates(aiX, aiY);
+    uint32_t iblockkey = TESObjectCELL_CalcExtGroupBlockKey(aiX, aiY);
+    uint32_t isubblockkey = TESObjectCELL_CalcExtGroupSubBlockKey(aiX, aiY);
 
     if (apFile != NULL && apFile->FindForm(this)) {
         apFile->NextForm(true);
@@ -1135,8 +1142,8 @@ bool TESWorldSpace::CantTravelFrom() const
 }   // namespace ns_TESWorldSpace_CantTravelFrom
 
 // @f4 0x140493180  shared/tesforms/world/TESWorldSpace.cpp:2399
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask2(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetCantTravelFrom; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetCantTravelFrom(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x2;
     } else {
@@ -1195,8 +1202,8 @@ bool TESWorldSpace::TESWorldSpace_PlayerFollowersCantWarpHere() const
 }   // namespace ns_TESWorldSpace_PlayerFollowersCantWarpHere
 
 // @f4 0x1404931e0  shared/tesforms/world/TESWorldSpace.cpp:2420
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt8CMask1(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetPlayerFollowersCantWarpHere; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetPlayerFollowersCantWarpHere(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[140] |= 0x1;
     } else {
@@ -1361,8 +1368,8 @@ bool TESWorldSpace::GetNoLODWater() const
 }   // namespace ns_TESWorldSpace_GetNoLODWater
 
 // @f4 0x1404932d0  shared/tesforms/world/TESWorldSpace.cpp:2502
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask8(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetNoLODWater; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetNoLODWater(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x8;
     } else {
@@ -1372,7 +1379,7 @@ void SetByteBitAt88Mask8(uint8_t* fields, bool enabled) {
 
 // @f4 0x1404932f0  shared/tesforms/world/TESWorldSpace.cpp:2512
 namespace ns_TESWorldSpace_GetNoLand {
-// An object with packed flags at +0x88.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char unknown000[0x88];
     uint8_t cFlags;
@@ -1388,8 +1395,8 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoLand() const
 }   // namespace ns_TESWorldSpace_GetNoLand
 
 // @f4 0x140493310  shared/tesforms/world/TESWorldSpace.cpp:2519
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask10(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetNoLand; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetNoLand(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x10;
     } else {
@@ -1399,7 +1406,7 @@ void SetByteBitAt88Mask10(uint8_t* fields, bool enabled) {
 
 // @f4 0x140493330  shared/tesforms/world/TESWorldSpace.cpp:2529
 namespace ns_TESWorldSpace_GetNoSky {
-// An object with packed flags at +0x88.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char unknown000[0x88];
     uint8_t cFlags;
@@ -1415,8 +1422,8 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoSky() const
 }   // namespace ns_TESWorldSpace_GetNoSky
 
 // @f4 0x140493350  shared/tesforms/world/TESWorldSpace.cpp:2536
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask20(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetNoSky; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetNoSky(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x20;
     } else {
@@ -1425,14 +1432,14 @@ void SetByteBitAt88Mask20(uint8_t* fields, bool enabled) {
 }
 
 // @f4 0x140493370  shared/tesforms/world/TESWorldSpace.cpp:2546
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightByteAt88By7(const layout::TESWorldSpace* fields) {
+// src: PDB 1.10.155 name TESWorldSpace::GetNoGrass; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESWorldSpace_GetNoGrass(const layout::TESWorldSpace* fields) {
     return static_cast<uint32_t>(fields->cFlags) >> 0x7;
 }
 
 // @f4 0x140493390  shared/tesforms/world/TESWorldSpace.cpp:2553
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask80(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetNoGrass; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetNoGrass(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x80;
     } else {
@@ -2758,7 +2765,7 @@ struct Manager {
 
 struct DispatchTable {
     char pad[0x208];
-    void (*dispatch)(Manager* manager, int code, void* item);
+    void (*SetAt)(Manager* manager, int code, void* item);
 };
 
 extern "C" Manager* BSShaderManager_St;
@@ -2776,12 +2783,12 @@ void TESWorldSpace::AttachPortalGraph()
     void* a = spMultiboundNode;
     if (a) {
         Manager* manager = BSShaderManager_St;
-        manager->table->dispatch(manager, 8, a);
+        manager->table->SetAt(manager, 8, a);
     }
     void* b = spPortalSharedNode;
     if (b) {
         Manager* manager = BSShaderManager_St;
-        manager->table->dispatch(manager, 9, b);
+        manager->table->SetAt(manager, 9, b);
     }
 }
 }   // namespace ns_TESWorldSpace_AttachPortalGraph
@@ -2797,17 +2804,82 @@ struct TESWorldSpace {
     NiNode* spPortalSharedNode;
 };
 
+struct ShadowSceneNode {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void DetachChild(void*);
+};
+
 extern "C" void TESWorldSpace_DetachPortalGraph(TESWorldSpace* self)
 {
     if (self->spMultiboundNode != nullptr) {
         void* obj = BSShaderManager_St;
         void** vtable = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, void*)>(vtable[0x1e8 / 8])(obj, self->spMultiboundNode);
+        reinterpret_cast<ShadowSceneNode*>(obj)->DetachChild(self->spMultiboundNode);
     }
     if (self->spPortalSharedNode != nullptr) {
         void* obj = BSShaderManager_St;
         void** vtable = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, void*)>(vtable[0x1e8 / 8])(obj, self->spPortalSharedNode);
+        reinterpret_cast<ShadowSceneNode*>(obj)->DetachChild(self->spPortalSharedNode);
     }
 }
 }   // namespace ns_TESWorldSpace_DetachPortalGraph
@@ -2894,17 +2966,9 @@ Reference* TESWorldSpace_FindClosestLandingZone(ReferenceSearch* search, const P
 
 // @f4 0x1404958a0  shared/tesforms/world/TESWorldSpace.cpp:3477
 namespace ns_TESWorldSpace_FindClosestLandingZones {
-struct NiPoint3;
 struct Localm38;
 struct Arg2;
 struct Arg3;
-
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
 struct Localm38
 {
@@ -2952,6 +3016,7 @@ void TESWorldSpace_FindClosestLandingZones(void*, NiPoint3* arLocation, Arg2* ar
 }   // namespace ns_TESWorldSpace_FindClosestLandingZones
 
 // @f4 0x140495920  shared/tesforms/world/TESWorldSpace.cpp:3560
+// src: PDB 1.10.155 name TESWorldSpace::FindClosestPerch.
 struct __declspec(align(16)) QueryPoint4 {
   float x;
   float y;
@@ -2964,7 +3029,7 @@ struct PositionQuery {
 };
 extern void TESWorldSpace_ForEachPerch_FindClosestPerchFunctor(void *owner, PositionQuery *query);
 // src: reasoned — resolves a result from a position and the shared query scale.
-void *QueryResultAtPosition(void *owner, const float *arLocation) {
+void *TESWorldSpace_FindClosestPerch(void *owner, const float *arLocation) {
   PositionQuery functor = {{arLocation[0], arLocation[1], arLocation[2], FLT_MAX},
                          0};
   TESWorldSpace_ForEachPerch_FindClosestPerchFunctor(owner, &functor);
@@ -4711,14 +4776,14 @@ struct Record {
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(DispatchSink* sink, Record* record);
 
 bool TESWorldSpace_lambda_5f31e5a4_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(&dispatcher->sink, record);
         record->Ctrl;
     }
     return true;
@@ -4729,7 +4794,7 @@ bool TESWorldSpace_lambda_5f31e5a4_operator_call(void* unused, Record** aHandle)
 namespace ns_TESWorldSpace_lambda_5f31e5a4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESWorldSpace_lambda_5f31e5a4_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -4738,7 +4803,7 @@ bool TESWorldSpace_lambda_5f31e5a4_helper_func_cdecl(ManagedObject* const& aHand
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -5560,13 +5625,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-    uint8_t pad1B[0x5];
-};
 
 // Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
 enum ENUM_FORM_ID {
@@ -5591,7 +5649,7 @@ namespace {
 struct PutWorldFullLODRefsInSkyFunc {
     BSContainer::ForEachResult operator()(TESForm* form)
     {
-        if (form->formType == WRLD_ID) {
+        if (form->cFormType == WRLD_ID) {
             TESWorldSpace* world = static_cast<TESWorldSpace*>(form);
             TESObjectCELL* persistent = world->pPersistentCell;
             if (persistent) {
@@ -6885,30 +6943,7 @@ Cls* Cls::BSScrapArray_WorldSkyCellSaveData_ctor_TESWorldSpace()
 }   // namespace ns_BSScrapArray_WorldSkyCellSaveData_ctor_TESWorldSpace
 
 // @f4 0x14049a6f0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_NiPoint3_ctor_TESWorldSpace {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_NiPoint3 {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_NiPoint3* BSScrapArray_NiPoint3_ctor_TESWorldSpace();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_NiPoint3* BSScrapArray_NiPoint3::BSScrapArray_NiPoint3_ctor_TESWorldSpace()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_NiPoint3_ctor_TESWorldSpace
+template BSScrapArray<NiPoint3>::BSScrapArray();
 
 // @f4 0x14049a720  bscore/BSTArray.inl:72
 namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_ctor_uint {
@@ -6963,30 +6998,7 @@ Cls* Cls::BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_ctor_TESWorldSpace
 }   // namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_ctor_TESWorldSpace
 
 // @f4 0x14049a7a0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_TESWorldSpace {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTArray_NiPoint3_BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSTArray_NiPoint3_BSScrapArrayAllocator* BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_TESWorldSpace();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSTArray_NiPoint3_BSScrapArrayAllocator* BSTArray_NiPoint3_BSScrapArrayAllocator::BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_TESWorldSpace()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_TESWorldSpace
+template BSTArray<NiPoint3, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x14049a7d0  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_int_TESObjectCELL_ctor {
@@ -7230,28 +7242,7 @@ void Anonymous_namespace_WorldSkyCellSaveDataArrayScrap::BSScrapArray_WorldSkyCe
 }   // namespace ns_BSScrapArray_WorldSkyCellSaveData_dtor
 
 // @f4 0x14049af40
-namespace ns_BSScrapArray_NiPoint3_dtor {
-struct NiPoint3;  // NiPoint3
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<NiPoint3, BSScrapArrayAllocator>
-struct NiPoint3ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_NiPoint3_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void NiPoint3ArrayScrap::BSScrapArray_NiPoint3_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_NiPoint3_dtor
+template BSScrapArray<NiPoint3>::~BSScrapArray();
 
 // @f4 0x14049af70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_dtor {
@@ -7280,30 +7271,7 @@ void AllocatorArray::BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_dtor()
 }   // namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_dtor
 
 // @f4 0x14049afa0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_dtor {
-struct BSTArray_NiPoint3_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_NiPoint3_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_NiPoint3_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_NiPoint3_BSScrapArrayAllocator::BSTArray_NiPoint3_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_dtor
+template BSTArray<NiPoint3, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x14049b0d0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_int_TESObjectCELL {
@@ -8817,32 +8785,7 @@ void NiCamera::BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear(bool ab
 }   // namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear
 
 // @f4 0x14049c6c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Clear {
-// Array whose storage lives behind an allocator header.
-struct BSTArray_NiPoint3_BSScrapArrayAllocator
-{
-    void* pScrapHeap;    // 0x00
-    void* pBuffer;         // 0x08
-    uint32_t uiAllocSize;  // 0x10
-    uint32_t pad14;
-    uint32_t iSize;      // 0x18
-
-    void BSTArray_NiPoint3_BSScrapArrayAllocator_Clear(bool freeMemory);
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_NiPoint3_BSScrapArrayAllocator* array);
-
-// Empties the array, releasing its block first when asked to.
-void BSTArray_NiPoint3_BSScrapArrayAllocator::BSTArray_NiPoint3_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (pBuffer)
-    {
-        if (abFreeMemory)
-            BSScrapArrayAllocator_Deallocate(this);
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Clear
+template void BSTArray<NiPoint3, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14049c720  gamebryo/corelibs/nimain/nitmapbase.inl:197
 class WorldSpaceOffsetMap
@@ -9432,7 +9375,7 @@ struct Part {
     Member member;
 };
 
-// An object with an optional part at +0x2c8.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char unknown000[0x2c8];
     Part* pMaxHeightData;
@@ -12073,7 +12016,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6ae80
 namespace ns_atexit_WorldSpaceDLC03_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorldSpaceDLC03_DO'
 
 extern char WorldSpaceDLC03_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -12226,7 +12169,7 @@ void DestroyINISetting_bExternalLODDataFiles_General()
 }   // namespace ns_atexit_bExternalLODDataFiles
 
 // @f4 0x142b6afd0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESWorldSpace::GetMapNameForLocation::lastMapName'
 
 extern char lastMapName;
 void BSFixedStringCS_dtor(void *object);
@@ -12235,7 +12178,7 @@ void atexit_TESWorldSpace_GetMapNameForLocation_lastMapName() { BSFixedStringCS_
 
 // @f4 0x142b6afe0
 namespace ns_atexit_pLowDrawName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pLowDrawName'
 
 extern char pLowDrawName;
 void BSFixedString_dtor(void *object);
@@ -12245,7 +12188,7 @@ void atexit_pLowDrawName() { BSFixedString_dtor(&pLowDrawName); }
 
 // @f4 0x142b6aff0
 namespace ns_atexit_pLowMaxHeightPath {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pLowMaxHeightPath'
 
 extern char pLowMaxHeightPath;
 void BSFixedString_dtor(void *object);

@@ -468,13 +468,14 @@ void* TESSoulGem_GetDefaultKeyword()
 }
 
 // @f4 0x14035b950  shared/tesforms/objects/TESSoulGem.cpp:151
+// src: PDB 1.10.155 name TESSoulGem::GetSoulLevelValue.
 extern uint32_t TESSoulGem_iSoulLevelValuePetty_uValue_str;
 extern uint32_t TESSoulGem_iSoulLevelValueLesser_uValue_str;
 extern uint32_t TESSoulGem_iSoulLevelValueCommon_uValue_str;
 extern uint32_t TESSoulGem_iSoulLevelValueGreater_uValue_str;
 extern uint32_t TESSoulGem_iSoulLevelValueGrand_uValue_str;
 // src: reasoned selection of a configured value by its one-based category.
-uint32_t GetConfiguredCategoryValue(uint32_t aeVal) {
+uint32_t TESSoulGem_GetSoulLevelValue(uint32_t aeVal) {
   uint32_t value = 0;
   switch (aeVal) {
   case SOUL_PETTY:
@@ -499,13 +500,14 @@ uint32_t GetConfiguredCategoryValue(uint32_t aeVal) {
 }
 
 // @f4 0x14035b990  shared/tesforms/objects/TESSoulGem.cpp:65
-// The parsed record the chunk handler reads from.  src: reasoned name
+// src: PDB 1.10.155 name TESSoulGem::LoadImpl.
+// The parsed record the chunk handler reads from.
 struct Record {
     uint8_t m_pad00[0x2b8];
     uint32_t m_actualChunkSize;  // +0x2b8
 };
 
-// The object the chunk data is stored on.  src: reasoned name
+// The object the chunk data is stored on.
 struct ChunkTarget {
     uint8_t m_pad00[0x168];
     uint64_t pLinkedSoulGem;  // +0x168
@@ -518,8 +520,8 @@ extern "C" int TESFile_GetTESForm(Record* record);
 // Reads a chunk payload into a buffer.  src: traced callee
 extern "C" void TESFile_GetChunkData_uint(Record* record, void* buffer, int size);
 
-// Handles the sound chunks of a record.  src: reasoned name
-void HandleSoundChunk(ChunkTarget* self, Record* record, uint32_t chunkType)
+// Handles the sound chunks of a record.
+void TESSoulGem_LoadImpl(ChunkTarget* self, Record* record, uint32_t chunkType)
 {
     if (record == 0)
         return;
@@ -1216,7 +1218,7 @@ struct CollectionDispatch
 {
     void (*destroy)(GameSettingCollection* collection, uint32_t flags);
     void (*add)(GameSettingCollection* collection, GameSetting* setting);
-    void (*remove)(GameSettingCollection* collection, GameSetting* setting);
+    void (*Remove)(GameSettingCollection* collection, GameSetting* setting);
 };
 
 struct GameSettingCollection
@@ -1236,7 +1238,7 @@ void atexit_TESSoulGem_iSoulLevelValueGreater()
     TESSoulGem_iSoulLevelValueGreater.dispatch = SettingT_GameSettingCollection_vftable;
     SettingT_GameSettingCollection_InitCollection();
     GameSettingCollection* collection = SettingT_GameSettingCollection_pCollection;
-    collection->dispatch->remove(collection, &TESSoulGem_iSoulLevelValueGreater);
+    collection->dispatch->Remove(collection, &TESSoulGem_iSoulLevelValueGreater);
     return Setting_dtor(&TESSoulGem_iSoulLevelValueGreater);
 }
 }   // namespace ns_atexit_TESSoulGem_iSoulLevelValueGreater

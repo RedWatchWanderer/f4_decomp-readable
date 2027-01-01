@@ -425,7 +425,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalIFuncC
 
 // @f4 0x142c07c80
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalIFuncCallQuery {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptInternalIFuncCallQuery;
 void BSFixedString_dtor(void *object);
@@ -435,7 +435,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalIFuncCallQuery()
 
 // @f4 0x142c07c90
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptInternalIFuncCallQuery;
 void BSFixedString_dtor(void *object);
@@ -444,7 +444,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery()
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery
 
 // @f4 0x142c07ca0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptInternalIFuncCallQuery;
 void BSFixedString_dtor(void *object);
@@ -453,7 +453,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalIFuncCallQuery() { 
 
 // @f4 0x142c07cb0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalIFuncCallQuery {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptInternalIFuncCallQuery;
 void BSFixedString_dtor(void *object);
@@ -463,7 +463,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalIFuncCallQuery() {
 
 // @f4 0x142c07cc0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery;
 void BSFixedString_dtor(void *object);

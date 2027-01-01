@@ -1951,7 +1951,7 @@ struct TESForm {
 struct HandlePolicy;
 struct HandleMethods {
   void (*precedingMethods[7])();
-  uint64_t (*getHandle)(const HandlePolicy *, unsigned, const void *);
+  uint64_t (*GetHandleForObject)(const HandlePolicy *, unsigned, const void *);
 };
 struct HandlePolicy {
   const HandleMethods *methods;
@@ -2081,7 +2081,7 @@ struct TESQuest : TESForm {
 struct VirtualMachine;
 struct VirtualMethods {
   void (*other[33])();
-  void (*reset)(VirtualMachine *, uint64_t);
+  void (*ResetAllBoundObjects)(VirtualMachine *, uint64_t);
 };
 struct VirtualMachine {
   VirtualMethods *methods;
@@ -2123,15 +2123,15 @@ BSEventNotifyControl GameScript::BasicEventHandler::ProcessEvent(
   if (form && form->cFormType == 80) {
     TESQuest *quest = static_cast<TESQuest *>(form);
     uint64_t handle =
-        rHandlePolicy->methods->getHandle(rHandlePolicy, 80, quest);
+        rHandlePolicy->methods->GetHandleForObject(rHandlePolicy, 80, quest);
     bool breset = !(quest->initFlags & 1);
     if (breset) {
-      pVM->methods->reset(pVM, handle);
+      pVM->methods->ResetAllBoundObjects(pVM, handle);
       for (auto iter = quest->pAliasesA.begin(), last = quest->pAliasesA.end();
            iter != last; ++iter) {
         uint64_t alias =
-            rHandlePolicy->methods->getHandle(rHandlePolicy, 160, *iter);
-        pVM->methods->reset(pVM, alias);
+            rHandlePolicy->methods->GetHandleForObject(rHandlePolicy, 160, *iter);
+        pVM->methods->ResetAllBoundObjects(pVM, alias);
       }
     }
     {
@@ -4446,7 +4446,7 @@ struct SinkVTable {
     void* slot_20;
     void* slot_28;
     void* (*current)(IObjectHandlePolicy* self);
-    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
+    void* (*GetHandleForObject)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
 struct IObjectHandlePolicy {
     SinkVTable* vtable;
@@ -4466,7 +4466,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
+    bool (*GetTypeIDForScriptObject)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -4507,7 +4507,7 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(IVirtualMachine* self);
+    void* (*GetObjectBindPolicy)(IVirtualMachine* self);
 };
 struct IVirtualMachine {
     SourceVTable* vtable;
@@ -4524,10 +4524,10 @@ void BSScript_Internal_BindCObject_Actor_BGSGameScriptBasicEventHandler(BSTSmart
         held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
-        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+    if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
         }
     }
     if (held) {
@@ -4762,7 +4762,7 @@ class IObjectHandlePolicy {
 public:
     virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t typeId, uint64_t handle);
-    virtual bool IsHandleObjectAvailable(uint64_t handle);
+    virtual bool GetHandleType(uint64_t handle, uint32_t& typeId);
     virtual bool Unk03();
     virtual bool Unk04();
     virtual bool Unk05();
@@ -13748,7 +13748,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bfb4e0
 namespace ns_atexit_PickPocketFailedEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PickPocketFailedEventC'
 
 extern char PickPocketFailedEventC;
 void BSFixedString_dtor(void *object);
@@ -13758,7 +13758,7 @@ void atexit_PickPocketFailedEventC() { BSFixedString_dtor(&PickPocketFailedEvent
 
 // @f4 0x142bfb4f0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBasicEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptBasicEventHandler;
 void BSFixedString_dtor(void *object);
@@ -13768,7 +13768,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBasicEventHandler()
 
 // @f4 0x142bfb500
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptBasicEventHandler;
 void BSFixedString_dtor(void *object);
@@ -13778,7 +13778,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler()
 
 // @f4 0x142bfb510
 namespace ns_atexit_sOnActivateEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnActivateEventC'
 
 extern char sOnActivateEventC;
 void BSFixedString_dtor(void *object);
@@ -13788,7 +13788,7 @@ void atexit_sOnActivateEventC() { BSFixedString_dtor(&sOnActivateEventC); }
 
 // @f4 0x142bfb520
 namespace ns_atexit_sOnAliasInitEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnAliasInitEventC'
 
 extern char sOnAliasInitEventC;
 void BSFixedString_dtor(void *object);

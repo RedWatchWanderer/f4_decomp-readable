@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -6,19 +7,12 @@
 #include "BSScrapArray.h"
 #include "SEX.h"
 #include "types/BGSDialogueBranch.h"
+#include "BSFixedString.h"
 
 namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 template <class T, class AllocatorT = BSTArrayHeapAllocator>
 class BSTArray : public AllocatorT, public BSTArrayBase

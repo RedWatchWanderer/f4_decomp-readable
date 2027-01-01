@@ -1,4 +1,6 @@
 // Functions of game/interface/Inventory3DManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
@@ -86,6 +88,8 @@
 #include "layout/Inventory3DManager.h"
 #include "layout/NiPointer_NewInventoryMenuItemLoadTask.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x141289b70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Inventory3DManager_lambda_3917b636_operator_call {
@@ -820,7 +824,7 @@ public:
     virtual void unresolved_vfunc_133();
     virtual void unresolved_vfunc_134();
     virtual void unresolved_vfunc_135();
-    virtual void unresolved_vfunc_136(void *apNew3D, bool abFlag);
+    virtual void Set3D(void *apNew3D, bool abFlag);
     RefHandle GetHandle();
 };
 
@@ -916,7 +920,7 @@ void Inventory3DManager::End3D() {
         pRenderer->Offscreen_ClearLights();
         AddedLightsToScene = false;
         if (pTempRef)
-            pTempRef->unresolved_vfunc_136(0, true);
+            pTempRef->Set3D(0, true);
     }
     LoadedInventoryModel *it = LoadedModelsA.begin();
     LoadedInventoryModel *last = LoadedModelsA.end();
@@ -970,7 +974,7 @@ public:
 };
 
 extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-void* GetIndexedStackNodeValue(const void* item, unsigned int index);
+void* BGSInventoryItem_GetExtraDataAt(const void* item, unsigned int index);
 
 class InventoryUserUIInterfaceEntry {
     class StackIndexArray {
@@ -1055,7 +1059,7 @@ void Inventory3DManager::LoadInventoryItem(const InventoryUserUIInterfaceEntry& 
         const unsigned int stackIndex = arEntry.usStackIndexA[0];
         TESForm* form = apItem->pObject;
         const unsigned int itemCount = count;
-        const ExtraDataList* stackExtra = static_cast<const ExtraDataList*>(GetIndexedStackNodeValue(apItem, stackIndex));
+        const ExtraDataList* stackExtra = static_cast<const ExtraDataList*>(BGSInventoryItem_GetExtraDataAt(apItem, stackIndex));
         LoadInventoryItem(form, stackExtra, itemCount);
     }
 }
@@ -1828,8 +1832,8 @@ void Inventory3DManager::StartMouseRotation()
 }   // namespace ns_Inventory3DManager_StartMouseRotation
 
 // @f4 0x14128b830  game/interface/Inventory3DManager.cpp:886
-// src: REASONED sets the field to the observed constant.
-void SetByteAt139To0(layout::Inventory3DManager* fields) {
+// src: PDB 1.10.155 name Inventory3DManager::StopMouseRotation; description (ours): sets the field to the observed constant.
+void Inventory3DManager_StopMouseRotation(layout::Inventory3DManager* fields) {
     fields->bMouseRotation = false;
 }
 
@@ -3877,17 +3881,6 @@ int32_t EntryVisitor::Inventory3DManager_lambda_1eff7c84_operator_call(const BGS
 
 // @f4 0x141290610  bsmenu/bstinterpolator.h:139
 namespace ns_GetCurrentRotationPositionFunctor_RotationPositionInfo_operator_call {
-// src: PC_PDB_2019 0x141290610
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator+(const NiPoint3& p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
-    NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
-    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-};
 
 
 struct RotationPositionInfo
@@ -3899,7 +3892,7 @@ struct RotationPositionInfo
 template <class T> class GetCurrentRotationPositionFunctor
 {
 public:
-    template <class U> void operator()(U& afCurrent, U afStart, U afFinish, float afPercent) const
+    template <class U> void operator()(RotationPositionInfo& afCurrent, U afStart, U afFinish, float afPercent) const
     {
         afCurrent.kRotation.Slerp(afPercent, afStart.kRotation, afFinish.kRotation);
         afCurrent.kPosition = afStart.kPosition + (afFinish.kPosition - afStart.kPosition) * afPercent;
@@ -6272,7 +6265,7 @@ InitObject* BSTScrapHashMap_NiPointer_NiAVObject_NiNode_ctor(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7643,22 +7636,7 @@ uint32_t BSTArray_Add_BSMaterialDB_24(BSTArray* aArray, HandleEntry* amValue)
 }   // namespace ns_BSTArray_Add_BSMaterialDB_24
 
 // @f4 0x141294850  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSFixedString_bool {
-struct BSTTupleBSFixedStringBool;  // BSTTuple<BSFixedString,bool>
-
-// BSTArray<BSTTuple<BSFixedString,bool>, BSTArrayHeapAllocator>
-struct BSTTupleBSFixedStringBoolArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleBSFixedStringBoolArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<BSFixedString,bool>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSFixedString_bool
+template unsigned int BSTArray<BSTTuple<BSFixedString,bool>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141294890  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSMaterialDB_1 {
@@ -7715,22 +7693,7 @@ uint32_t Array::BSTArray_AddUninitialized_BSTextureDB_1()
 }   // namespace ns_BSTArray_AddUninitialized_BSTextureDB_1
 
 // @f4 0x141294910  bscore/BSTArray.inl:731
-namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_AddUninitialized {
-struct LoadedInventoryModel;  // LoadedInventoryModel
-
-// BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>
-struct LoadedInventoryModelArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t LoadedInventoryModelArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 160  /* sizeof(LoadedInventoryModel) */);
-}
-}   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141294950  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_Inventory3DManager {
@@ -8467,40 +8430,10 @@ uint32_t BSTScatterTableDefaultHashPolicy_Inventory3DManager_Hash(void* unused, 
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_Inventory3DManager_Hash
 
 // @f4 0x1412956a0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 160);
-}
-}   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141295740  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_MoveItems {
-struct LoadedInventoryModel;  // LoadedInventoryModel
-
-// BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>
-struct LoadedInventoryModelArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void LoadedInventoryModelArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 160  /* sizeof(LoadedInventoryModel) */);
-}
-}   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141295770  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_Inventory3DManager {
@@ -9523,7 +9456,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bf25f0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3DManager()
 {
@@ -9531,7 +9464,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3D
 
 // @f4 0x142bf2600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager()
 {
@@ -9540,7 +9473,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DM
 
 // @f4 0x142bf2610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager()
 {
@@ -9549,7 +9482,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManage
 
 // @f4 0x142bf2620
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager()
 {
@@ -9558,7 +9491,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DMa
 
 // @f4 0x142bf2630
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager()
 {
@@ -9567,7 +9500,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3
 
 // @f4 0x142bf2640
 namespace ns_atexit_nsInventory3DManager_Active3DManagers {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsInventory3DManager::Active3DManagers'
 
 extern char nsInventory3DManager_Active3DManagers_at_8;
 void BSTScatterTableBase_dtor_Inventory3DManager(void *object);

@@ -717,77 +717,12 @@ void* hkbEventRaisedInfo::hkbEventRaisedInfo_scalar_deleting_dtor(unsigned int a
 
 // @f4 0x141ded440  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBehaviorInfo_IdToNamePair_clearAndDeallocate {
-
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-    static __forceinline void destruct(T* p, int n) {
-        for (int i = n - 1; i >= 0; --i)
-            p[i].~T();
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 struct hkbBehaviorInfo { struct IdToNamePair { hkStringPtr m_behaviorName; hkStringPtr m_nodeName; int16_t m_toolType; int16_t m_id; }; };
-
-// src: PC_PDB_2019 0x141ded440
-template <>
-void hkArrayBase<hkbBehaviorInfo::IdToNamePair>::_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    destruct(m_data, m_size);
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc.bufFree(m_data, getCapacity() * sizeof(hkbBehaviorInfo::IdToNamePair));
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_hkbBehaviorInfo_IdToNamePair_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkbBehaviorInfo_IdToNamePair_clearAndDeallocate::hkbBehaviorInfo::IdToNamePair>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ded670  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbBehaviorInfo_IdToNamePair_clear {
-
-namespace hkArrayUtil
-{
-    template<typename T>
-    inline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x141ded670
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 namespace hkbBehaviorInfo { struct IdToNamePair
 {
     hkStringPtr m_string00;
@@ -795,61 +730,18 @@ namespace hkbBehaviorInfo { struct IdToNamePair
     uint64_t unk10;
 };
 }
-
-template void hkArrayBase<hkbBehaviorInfo::IdToNamePair>::clear();
 }   // namespace ns_hkArrayBase_hkbBehaviorInfo_IdToNamePair_clear
+template void hkArrayBase<ns_hkArrayBase_hkbBehaviorInfo_IdToNamePair_clear::hkbBehaviorInfo::IdToNamePair>::clear();
 
 // @f4 0x141ded830  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbBehaviorInfo {
-// src: PC_PDB_2019 0x141ded830
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-struct Elem
+struct IdToNamePair
 {
 	hkStringPtr m_name;
 	hkStringPtr m_value;
 	char m_tail[8];
 
-	~Elem() {}
+	~IdToNamePair() {}
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x141ded830
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template void hkArray<Elem, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_hkbBehaviorInfo
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbBehaviorInfo::IdToNamePair, hkContainerHeapAllocator>::clearAndDeallocate();

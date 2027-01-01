@@ -602,7 +602,7 @@ releaseController:
 
 // @f4 0x140f1f820  game/ai/movement/ActorMover.cpp:289
 namespace ns_ActorMover_ClearPath {
-// ActorMover_ClearPath: ActorMover::ClearPath  // src: PDB 1.10.155
+// ActorMover::ClearPath: ActorMover::ClearPath  // src: PDB 1.10.155
 
 
 struct ActorMover { // src: PDB 1.10.155
@@ -659,7 +659,7 @@ public:
     void SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW, float afToleranceCW, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration);
 };
 
-extern uint8_t IMovementSetState_TypeString;
+extern BSFixedString IMovementSetState_TypeString;
 uint8_t * Actor_QMovementControllerNPC(uint8_t *);
 
 // src: PC_PDB_2019 0x140f1f920
@@ -677,7 +677,7 @@ void ActorMover::SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW,
         if (v1 != (int64_t *)0x0) {
             _InterlockedIncrement((long *)&*(int *)(v1 + 1));
             if (v1 > 0) {
-                v3 = (int64_t *)((MovementControllerNPC *)v1)->GetInterface(*(const BSFixedString *)&IMovementSetState_TypeString);
+                v3 = (int64_t *)((MovementControllerNPC *)v1)->GetInterface(IMovementSetState_TypeString);
                 if (v3 != (int64_t *)0x0) {
                     struct { uint32_t f0; float f1; float f2; float f3; float f4; float f5; float f6; } ft;
                     ft.f1 = *(float *)a1;
@@ -757,7 +757,7 @@ public:
 extern float NiPoint3_INFINITY_POINT3;
 extern float NiPoint3_INFINITY_POINT3_y;
 extern float NiPoint3_INFINITY_POINT3_z;
-extern uint8_t IMovementSetState_TypeString;
+extern BSFixedString IMovementSetState_TypeString;
 uint8_t * Actor_QMovementControllerNPC(uint8_t *);
 
 // src: PC_PDB_2019 0x140f1fbc0
@@ -773,7 +773,7 @@ void ActorMover::ClearLookAtTarget()
     if (v1 != (int64_t *)0x0) {
         _InterlockedIncrement((long *)&*(int *)(v1 + 1));
         if (v1 > 0) {
-            v3 = (int64_t *)((MovementControllerNPC *)v1)->GetInterface(*(const BSFixedString *)&IMovementSetState_TypeString);
+            v3 = (int64_t *)((MovementControllerNPC *)v1)->GetInterface(IMovementSetState_TypeString);
             if (v3 != (int64_t *)0x0) {
                 struct { uint32_t f0; float f1; float f2; float f3; float f4; uint32_t f5; uint32_t f6; } none;
                 none.f0 = 0;
@@ -1065,7 +1065,7 @@ struct ControllerOperations
     void (*destroy)(Controller*, uint32_t);
     void (*retainResources)(Controller*);
     void (*releaseResources)(Controller*);
-    ControllerState* (*query)(Controller*, const InterfaceId&);
+    ControllerState* (*GetInterface)(Controller*, const InterfaceId&);
 };
 
 struct Controller
@@ -1118,7 +1118,7 @@ bool ActorMover::ActorMover_IsWaitingOnPath()
     ControllerReference retained(Actor_QMovementControllerNPC(pActor));
     if (retained.controller)
     {
-        ControllerState* pqueryPathingState = retained.controller->operations->query(retained.controller, IMovementQueryPathingState_TypeString);
+        ControllerState* pqueryPathingState = retained.controller->operations->GetInterface(retained.controller, IMovementQueryPathingState_TypeString);
         if (pqueryPathingState)
             bresult = pqueryPathingState->operations->isReady(pqueryPathingState);
         retained.ReleaseNonNull();
@@ -3762,7 +3762,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be4dc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover()
 {
@@ -3771,7 +3771,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover(
 
 // @f4 0x142be4dd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover()
 {
@@ -3780,7 +3780,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover()
 
 // @f4 0x142be4de0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover()
 {
@@ -3789,7 +3789,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover()
 
 // @f4 0x142be4df0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover()
 {
@@ -3797,7 +3797,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover
 
 // @f4 0x142be4e00
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementParameters'
 
 extern char IBSTCreator_IMovementParameters_vftable;
 extern void* autoRegisterMovementParameters;
@@ -3809,7 +3809,7 @@ void atexit_autoRegisterMovementParameters()
 
 // @f4 0x142be4e10
 namespace ns_atexit_autoRegisterMovementParametersFixed {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementParametersFixed'
 
 extern char IBSTCreator_IMovementParameters_vftable;
 extern void* autoRegisterMovementParametersFixed;
@@ -3822,7 +3822,7 @@ void atexit_autoRegisterMovementParametersFixed()
 
 // @f4 0x142be4f20
 namespace ns_atexit_BSTSingletonImplicit_instance_IMovementParameters {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IMovementParameters>,64,BSTSingletonImplicit> >::QIns...'
 
 extern char instance_at_8_ActorMover;
 void BSTScatterTableBase_dtor_IMovementParameters(void *object);

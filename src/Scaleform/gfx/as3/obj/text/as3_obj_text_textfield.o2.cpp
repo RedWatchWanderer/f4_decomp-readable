@@ -637,7 +637,7 @@ struct TextSnapshot
 };
 
 // Applies the requested count and stores the result.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TextSnapshot::getSelected(bool* result, long beginIndex, long endIndex)
 {
     int count = (endIndex > beginIndex) ? endIndex : (beginIndex + 1);
@@ -1092,7 +1092,7 @@ void TextField::htmlTextSet(const Value&, const ASString& value)
 
 // @f4 0x1423b6890  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:226
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentGet {
-// Same code as 0x141f92bb0 (matched). Original name unknown.
+// Same code as 0x141f92bb0 (matched).
 
 struct TextFormat;
 
@@ -3020,7 +3020,7 @@ struct TextFormat
 };
 
 // Copies the owner's tagged slot into another slot, taking one reference on the
-// new object and releasing the slot's old value.  src: reasoned name
+// new object and releasing the slot's old value.  src: PDB 1.10.155 (name)
 void TextFormat::tabStopsGet(layout::AS3_SPtr_Array* result)
 {
     if (&mTabStops != reinterpret_cast<void**>(result)) {

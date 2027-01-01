@@ -1,7 +1,9 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // The game heap: a static buffer that is set up on first use.
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
@@ -109,15 +111,6 @@ protected:
     volatile long m_uiRefCount;   // 30
 };
 
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-protected:
-    const char* pData;
-};
 
 namespace BSAttachTechniques
 {

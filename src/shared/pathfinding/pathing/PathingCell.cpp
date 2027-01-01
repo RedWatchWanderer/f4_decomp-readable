@@ -218,19 +218,24 @@ struct Cls {
     uint32_t field14;
 };
 
+struct BSPathingNumericIDVisitor {
+    virtual void Unk00();
+    virtual void FixupNumericID(uint32_t*);
+};
+
 extern "C" void PathingCell_FixupNumericID(Cls* self, void* arVisitor)
 {
     uint32_t id = self->Info_WorldSpaceID;
     if (id != 0) {
         void** vtable = *reinterpret_cast<void***>(arVisitor);
         typedef void (*Fn)(void*, uint32_t*);
-        reinterpret_cast<Fn>(vtable[1])(arVisitor, &id);
+        reinterpret_cast<BSPathingNumericIDVisitor*>(arVisitor)->FixupNumericID(&id);
         self->Info_WorldSpaceID = id;
     } else {
         id = self->field14;
         void** vtable = *reinterpret_cast<void***>(arVisitor);
         typedef void (*Fn)(void*, uint32_t*);
-        reinterpret_cast<Fn>(vtable[1])(arVisitor, &id);
+        reinterpret_cast<BSPathingNumericIDVisitor*>(arVisitor)->FixupNumericID(&id);
         self->field14 = id;
     }
 }
@@ -497,7 +502,7 @@ namespace ns_PathingCell_QLoaded {
 // Returns the current object.  src: reasoned name
 extern "C" void* PathingCell_GetCell();
 
-// The object being tested.  src: reasoned name
+// The object being tested.  src: PDB 1.10.155 (name)
 struct TESObjectCELL
 {
     char pad000[0x44];
@@ -1584,7 +1589,7 @@ void init_registerPathingCell() {
 
 // @f4 0x142bbe020
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingCell {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingCell()
 {
@@ -1593,7 +1598,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingCell
 
 // @f4 0x142bbe030
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathingCell {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathingCell()
 {
@@ -1602,7 +1607,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Pathi
 
 // @f4 0x142bbe040
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathingCell {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathingCell()
 {
@@ -1611,7 +1616,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathingCell()
 
 // @f4 0x142bbe050
 namespace ns_atexit_BSTSingletonImplicit_instance_BSPathingCell {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingCell>,64,BSTSingletonImplicit> >::QInstance:...'
 
 extern char instance_at_8_PathingCell;
 void BSTScatterTableBase_dtor_BSPathingCell(void *object);
@@ -1621,7 +1626,7 @@ void atexit_BSTSingletonImplicit_instance_BSPathingCell() { BSTScatterTableBase_
 
 // @f4 0x142bbe060
 namespace ns_atexit_registerPathingCell {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerPathingCell'
 
 extern char IBSTCreator_BSPathingCell_vftable;
 extern void* registerPathingCell;

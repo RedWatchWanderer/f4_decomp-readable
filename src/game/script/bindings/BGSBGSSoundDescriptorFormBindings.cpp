@@ -586,7 +586,7 @@ struct Holder {
 // Reports entry 132 as "Sound".  src: STRING "Sound"
 void GameScript_BindBGSSoundDescriptorFormTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(132, "Sound");
+    holder->pPtr->RegisterObjectType(132, "Sound");
 }
 
 // @f4 0x14144d980  game/script/bindings/BGSBGSSoundDescriptorFormBindings.cpp:148
@@ -601,7 +601,7 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
   void (*precedingMethods[27])();
-  void (*bindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
+  void (*BindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
 };
 struct PapyrusVM {
   const VMDispatch *methods;
@@ -725,11 +725,11 @@ void GameScript_BindBGSSoundDescriptorFormToScript(PapyrusVM** apVM) {
         BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr = GameScript_SoundCallbackMgr_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_SoundCallbackMgr);
     void* storage = NativeFunctionBase::operator new(sizeof(PlayNative));
     NativeFunctionBase* play = storage ? BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm(storage, "Play", "Sound", GameScript_mem_Sound_Play, apVM) : 0;
-    (*apVM)->methods->bindNativeMethod(*apVM, play);
-    (*apVM)->methods->bindNativeMethod(*apVM, new WaitNative(apVM));
-    (*apVM)->methods->bindNativeMethod(*apVM,
+    (*apVM)->methods->BindNativeMethod(*apVM, play);
+    (*apVM)->methods->BindNativeMethod(*apVM, new WaitNative(apVM));
+    (*apVM)->methods->BindNativeMethod(*apVM,
         new StaticSoundNative<decltype(&GameScript_st_Sound_StopInstance)>("StopInstance", GameScript_st_Sound_StopInstance, BSScript_NativeFunction1_vftable_StaticFunctionTag_uint_2, 1));
-    (*apVM)->methods->bindNativeMethod(*apVM,
+    (*apVM)->methods->BindNativeMethod(*apVM,
         new StaticSoundNative<decltype(&GameScript_st_Sound_SetInstanceVolume)>("SetInstanceVolume", GameScript_st_Sound_SetInstanceVolume, BSScript_NativeFunction2_vftable_uint_float, 2));
     registration.restore();
 }
@@ -1702,7 +1702,7 @@ void atexit_GameScript_bScriptSoundsEnabled(void)
 
 // @f4 0x142bfb100
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1711,7 +1711,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundDescriptorFormBinding
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings
 
 // @f4 0x142bfb110
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1720,7 +1720,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBinding
 
 // @f4 0x142bfb120
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundDescriptorFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSSoundDescriptorFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1730,7 +1730,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundDescriptorFormBindings()
 
 // @f4 0x142bfb130
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundDescriptorFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSSoundDescriptorFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1740,7 +1740,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundDescriptorFormBindings(
 
 // @f4 0x142bfb140
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings;
 void BSFixedString_dtor(void *object);

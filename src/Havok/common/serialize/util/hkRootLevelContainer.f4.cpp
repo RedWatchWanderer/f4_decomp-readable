@@ -240,70 +240,6 @@ template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 
 // @f4 0x1417494a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRootLevelContainer_NamedVariant_clearAndDeallocate {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-
-namespace hkArrayUtil
-{
-    // (Havok declares this HK_FORCE_INLINE.)
-    template<typename T>
-    __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    // src: PC_PDB_2019 0x1417494a0
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
-
-
-
-
-
 class hkRootLevelContainer
 {
 public:
@@ -314,49 +250,11 @@ public:
         hkRefVariant m_variant;
     };
 };
-
-template void hkArrayBase<hkRootLevelContainer::NamedVariant>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkRootLevelContainer_NamedVariant_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkRootLevelContainer_NamedVariant_clearAndDeallocate::hkRootLevelContainer::NamedVariant>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141749590  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRootLevelContainer_NamedVariant_clear {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-
-
-namespace hkArrayUtil
-{
-    // (Havok declares this HK_FORCE_INLINE.)
-    template<typename T>
-    __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x141749590
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 class hkRootLevelContainer
 {
 public:
@@ -367,27 +265,11 @@ public:
         hkRefVariant m_variant;
     };
 };
-
-template void hkArrayBase<hkRootLevelContainer::NamedVariant>::clear();
 }   // namespace ns_hkArrayBase_hkRootLevelContainer_NamedVariant_clear
+template void hkArrayBase<ns_hkArrayBase_hkRootLevelContainer_NamedVariant_clear::hkRootLevelContainer::NamedVariant>::clear();
 
 // @f4 0x141749660  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkRootLevelContainer {
-// src: PC_PDB_2019 0x141749660
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-
 class RefHolder
 {
 public:
@@ -400,40 +282,11 @@ public:
 		m_p = 0;
 	}
 };
-
-struct Elem
+struct NamedVariant
 {
 	hkStringPtr m_a;
 	hkStringPtr m_b;
 	RefHolder m_ref;
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-};
-
-// src: PC_PDB_2019 0x141749660
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_hkRootLevelContainer
+template void hkArray<ns_hkArray_clearAndDeallocate_hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>::clearAndDeallocate();

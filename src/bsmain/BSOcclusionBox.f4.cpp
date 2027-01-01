@@ -1,4 +1,5 @@
 // Functions of bsmain/BSOcclusionBox in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
@@ -15,14 +16,6 @@
 
 // @f4 0x141cc7bd0  bsmain/BSOcclusionBox.cpp:62
 namespace ns_BSOcclusionBox_ctor {
-class NiPoint3
-{
-public:
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) { x = fX; y = fY; z = fZ; }
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {

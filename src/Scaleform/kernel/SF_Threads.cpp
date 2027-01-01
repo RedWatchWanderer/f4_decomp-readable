@@ -369,7 +369,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual HandlerArray* vf10(int size, int param);
+    virtual HandlerArray* Alloc(int size, int param);
 };
 
 struct HandlerArray
@@ -404,7 +404,7 @@ Waitable* Scaleform_Waitable_ctor(Waitable* p, bool enable)
     p->vtable = Scaleform_Waitable_vftable;
     if (enable)
     {
-        HandlerArray* handlers = Scaleform_Memory_pGlobalHeap->vf10(0x48, 0);
+        HandlerArray* handlers = Scaleform_Memory_pGlobalHeap->Alloc(0x48, 0);
         if (handlers)
         {
             handlers->RefCount;
@@ -1666,7 +1666,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(int, int);
+    virtual void* Alloc(int, int);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1674,7 +1674,7 @@ void* Scaleform_SemaphoreWaitableIncrement_ctor(void*, void*, int);
 
 void* Scaleform_Semaphore_CreateWaitableIncrement(void* apArg1, int count)
 {
-    void* result = Scaleform_Memory_pGlobalHeap->vf10(0 + 0x30, 0);
+    void* result = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x30, 0);
     if (result != 0)
     {
         return Scaleform_SemaphoreWaitableIncrement_ctor(result, apArg1, count);
@@ -2562,10 +2562,11 @@ void Scaleform_ArrayData_Resize_Waitable(Scaleform_ArrayData* array, uint64_t ne
 }   // namespace ns_Scaleform_ArrayData_Resize_Waitable
 
 // @f4 0x14203df80  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_Waitable(ArrData* self, void* heap, uint64_t newCap);
 
 // src: PC_PDB_2019 0x14203df80
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_HandlerStruct_AllocatorGH_HandlerStruct_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_Waitable(self, heap, newSize);
@@ -2577,7 +2578,7 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 }
 
 // @f4 0x14203dfe0  Scaleform/kernel/SF_Threads.cpp:874
-// Same code as 0x142730650 (matched). Original name unknown.
+// Same code as 0x142730650 (matched). Original: Scaleform::SemaphoreWaitableIncrement_SemaphoreWaitHandler
 
 void Scaleform_Waitable_HandlerArray_CallWaitHandlers(void* apObject);
 
@@ -2878,7 +2879,7 @@ void Scaleform_Waitable_SingleWaitHandler(Outer* self)
 }
 
 // @f4 0x142c00ac0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::DefaultAcquireInterface::GetDefaultAcquireInterface::di'
 
 extern char Scaleform_AcquireInterface_vftable;
 extern void* di_SF_Threads;

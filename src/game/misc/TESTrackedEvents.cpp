@@ -1,4 +1,5 @@
 // Functions of game/misc/TESTrackedEvents in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
@@ -31,6 +32,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTEventSource.inl"
 #include "IKeywordFormBase.h"
 
 // @f4 0x140d65af0  bsmain/BSQueuedResourceCollection.h:216
@@ -4756,186 +4758,12 @@ extern "C" int32_t TrespassToMiscStatHandler_ProcessEvent(void* self, void* arEv
 }   // namespace ns_TrespassToMiscStatHandler_ProcessEvent
 
 // @f4 0x140d69360  bscore/bstevent.h:131
-namespace ns_BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_InventoryInterface_CountChangedEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink(BSTEventSource_InventoryInterface_CountChangedEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink
+namespace InventoryInterface { struct CountChangedEvent; }
+template void BSTEventSource<InventoryInterface::CountChangedEvent>::RegisterSink(BSTEventSink<InventoryInterface::CountChangedEvent>*);
 
 // @f4 0x140d69510  bscore/bstevent.h:166
-namespace ns_BSTEventSource_InventoryInterface_CountChangedEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_CountChangedEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_CountChangedEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_InventoryInterface_CountChangedEvent_UnregisterSink
+namespace InventoryInterface { struct CountChangedEvent; }
+template void BSTEventSource<InventoryInterface::CountChangedEvent>::UnregisterSink(BSTEventSink<InventoryInterface::CountChangedEvent>*);
 
 // @f4 0x140d696b0  game/misc/TESTrackedEvents.cpp:421
 namespace ns_InventoryToMiscStatHandler_UpdateMaxGold {
@@ -5691,7 +5519,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bdc850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrackedEvents {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrackedEvents()
 {
@@ -5700,7 +5528,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrackedE
 
 // @f4 0x142bdc860
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrackedEvents {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrackedEvents()
 {
@@ -5709,7 +5537,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTr
 
 // @f4 0x142bdc870
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrackedEvents {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrackedEvents()
 {
@@ -5718,7 +5546,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrackedEv
 
 // @f4 0x142bdc880
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESTrackedEvents {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESTrackedEvents()
 {
@@ -5727,7 +5555,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESTrackedEvents(
 
 // @f4 0x142bdc890
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrackedEvents {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrackedEvents()
 {
@@ -5736,7 +5564,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrackedEven
 
 // @f4 0x142bdc8a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrackedEvents {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrackedEvents()
 {
@@ -5745,7 +5573,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrackedEvents()
 
 // @f4 0x142bdc8b0
 namespace ns_atexit_ActorItemEquippedHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActorItemEquippedHandler'
 
 extern char BSTEventSink_ActorItemEquipped_Event_vftable;
 extern void* ActorItemEquippedHandler;
@@ -5757,7 +5585,7 @@ void atexit_ActorItemEquippedHandler()
 }   // namespace ns_atexit_ActorItemEquippedHandler
 
 // @f4 0x142bdc8c0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActorKillHandler'
 
 extern char BSTEventSink_ActorKill_Event_vftable;
 extern void* ActorKillHandler;
@@ -5769,7 +5597,7 @@ void atexit_ActorKillHandler()
 
 // @f4 0x142bdc8d0
 namespace ns_atexit_AssaultsMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AssaultsMiscHandler'
 
 extern char BSTEventSink_AssaultCrime_Event_vftable;
 extern void* AssaultsMiscHandler;
@@ -5782,7 +5610,7 @@ void atexit_AssaultsMiscHandler()
 
 // @f4 0x142bdc8e0
 namespace ns_atexit_BobbleheadCollectedMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::BobbleheadCollectedMiscHandler'
 
 extern char BSTEventSink_BobbleheadCollected_Event_vftable;
 extern void* BobbleheadCollectedMiscHandler;
@@ -5795,7 +5623,7 @@ void atexit_BobbleheadCollectedMiscHandler()
 
 // @f4 0x142bdc8f0
 namespace ns_atexit_BookReadHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::BookReadHandler'
 
 extern char BSTEventSink_BooksRead_Event_vftable;
 extern void* BookReadHandler;
@@ -5808,7 +5636,7 @@ void atexit_BookReadHandler()
 
 // @f4 0x142bdc900
 namespace ns_atexit_ChestLootedHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ChestLootedHandler'
 
 extern char BSTEventSink_ChestLooted_Event_vftable;
 extern void* ChestLootedHandler;
@@ -5821,7 +5649,7 @@ void atexit_ChestLootedHandler()
 
 // @f4 0x142bdc910
 namespace ns_atexit_CorpseEatenMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CorpseEatenMiscHandler'
 
 extern char BSTEventSink_CorpseEaten_Event_vftable;
 extern void* CorpseEatenMiscHandler;
@@ -5834,7 +5662,7 @@ void atexit_CorpseEatenMiscHandler()
 
 // @f4 0x142bdc920
 namespace ns_atexit_CriticalHitMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CriticalHitMiscHandler'
 
 extern char BSTEventSink_CriticalHitEvent_Event_vftable;
 extern void* CriticalHitMiscHandler;
@@ -5847,7 +5675,7 @@ void atexit_CriticalHitMiscHandler()
 
 // @f4 0x142bdc930
 namespace ns_atexit_DaysPassedMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DaysPassedMiscHandler'
 
 extern char BSTEventSink_DaysPassed_Event_vftable;
 extern void* DaysPassedMiscHandler;
@@ -5859,7 +5687,7 @@ void atexit_DaysPassedMiscHandler()
 }   // namespace ns_atexit_DaysPassedMiscHandler
 
 // @f4 0x142bdc940
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DisarmedMiscHandler'
 
 extern char BSTEventSink_DisarmedEvent_Event_vftable;
 extern void* DisarmedMiscHandler;
@@ -5871,7 +5699,7 @@ void atexit_DisarmedMiscHandler()
 
 // @f4 0x142bdc950
 namespace ns_atexit_DungeonClearedHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DungeonClearedHandler'
 
 extern char BSTEventSink_LocationCleared_Event_vftable;
 extern void* DungeonClearedHandler;
@@ -5884,7 +5712,7 @@ void atexit_DungeonClearedHandler()
 
 // @f4 0x142bdc960
 namespace ns_atexit_FatmanDeathsHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FatmanDeathsHandler'
 
 extern char BSTEventSink_FatmanDeaths_Event_vftable;
 extern void* FatmanDeathsHandler;
@@ -5897,7 +5725,7 @@ void atexit_FatmanDeathsHandler()
 
 // @f4 0x142bdc970
 namespace ns_atexit_FusionCoreConsumedHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FusionCoreConsumedHandler'
 
 extern char BSTEventSink_FusionCoreConsumed_Event_vftable;
 extern void* FusionCoreConsumedHandler;
@@ -5910,7 +5738,7 @@ void atexit_FusionCoreConsumedHandler()
 
 // @f4 0x142bdc980
 namespace ns_atexit_FusionCoreEjectedHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FusionCoreEjectedHandler'
 
 extern char BSTEventSink_FusionCoreEjected_Event_vftable;
 extern void* FusionCoreEjectedHandler;
@@ -5923,7 +5751,7 @@ void atexit_FusionCoreEjectedHandler()
 
 // @f4 0x142bdc990
 namespace ns_atexit_HarvestHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HarvestHandler'
 
 extern char BSTEventSink_TESHarvestEvent_ItemHarvested_vftable;
 extern void* HarvestHandler;
@@ -5936,7 +5764,7 @@ void atexit_HarvestHandler()
 
 // @f4 0x142bdc9a0
 namespace ns_atexit_HoursPassedHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HoursPassedHandler'
 
 extern char BSTEventSink_HoursPassed_Event_vftable;
 extern void* HoursPassedHandler;
@@ -5949,7 +5777,7 @@ void atexit_HoursPassedHandler()
 
 // @f4 0x142bdc9b0
 namespace ns_atexit_InventoryKillHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::InventoryKillHandler'
 
 extern char BSTEventSink_InventoryKill_Event_vftable;
 extern void* InventoryKillHandler;
@@ -5961,7 +5789,7 @@ void atexit_InventoryKillHandler()
 }   // namespace ns_atexit_InventoryKillHandler
 
 // @f4 0x142bdc9c0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::InventoryMiscStatHandler'
 
 extern char BSTEventSink_InventoryInterface_CountChangedEvent_vftable;
 extern void* InventoryMiscStatHandler;
@@ -5973,7 +5801,7 @@ void atexit_InventoryMiscStatHandler()
 
 // @f4 0x142bdc9d0
 namespace ns_atexit_InvestmentMadeHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::InvestmentMadeHandler'
 
 extern char BSTEventSink_InvestmentMade_Event_vftable;
 extern void* InvestmentMadeHandler;
@@ -5986,7 +5814,7 @@ void atexit_InvestmentMadeHandler()
 
 // @f4 0x142bdc9e0
 namespace ns_atexit_ItemCraftedMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ItemCraftedMiscHandler'
 
 extern char BSTEventSink_ItemCrafted_Event_vftable;
 extern void* ItemCraftedMiscHandler;
@@ -5999,7 +5827,7 @@ void atexit_ItemCraftedMiscHandler()
 
 // @f4 0x142bdc9f0
 namespace ns_atexit_ItemPlacedMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ItemPlacedMiscHandler'
 
 extern char BSTEventSink_Workshop_ItemPlacedEvent_vftable;
 extern void* ItemPlacedMiscHandler;
@@ -6012,7 +5840,7 @@ void atexit_ItemPlacedMiscHandler()
 
 // @f4 0x142bdca00
 namespace ns_atexit_ItemScrappedMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ItemScrappedMiscHandler'
 
 extern char BSTEventSink_Workshop_ItemScrappedEvent_vftable;
 extern void* ItemScrappedMiscHandler;
@@ -6025,7 +5853,7 @@ void atexit_ItemScrappedMiscHandler()
 
 // @f4 0x142bdca10
 namespace ns_atexit_ItemsPickpocketedMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ItemsPickpocketedMiscHandler'
 
 extern char BSTEventSink_ItemPickpocketed_Event_vftable;
 extern void* ItemsPickpocketedMiscHandler;
@@ -6038,7 +5866,7 @@ void atexit_ItemsPickpocketedMiscHandler()
 
 // @f4 0x142bdca20
 namespace ns_atexit_ItemsStolenMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ItemsStolenMiscHandler'
 
 extern char BSTEventSink_ItemSteal_Event_vftable;
 extern void* ItemsStolenMiscHandler;
@@ -6051,7 +5879,7 @@ void atexit_ItemsStolenMiscHandler()
 
 // @f4 0x142bdca30
 namespace ns_atexit_JunkItemFoundHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::JunkItemFoundHandler'
 
 extern char BSTEventSink_JunkItemFound_Event_vftable;
 extern void* JunkItemFoundHandler;
@@ -6063,7 +5891,7 @@ void atexit_JunkItemFoundHandler()
 }   // namespace ns_atexit_JunkItemFoundHandler
 
 // @f4 0x142bdca40
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::LevelIncreaseMiscHandler'
 
 extern char BSTEventSink_LevelIncrease_Event_vftable;
 extern void* LevelIncreaseMiscHandler;
@@ -6075,7 +5903,7 @@ void atexit_LevelIncreaseMiscHandler()
 
 // @f4 0x142bdca50
 namespace ns_atexit_LocationDiscoveryHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::LocationDiscoveryHandler'
 
 extern char BSTEventSink_TravelMarkerStateChange_Event_vftable;
 extern void* LocationDiscoveryHandler;
@@ -6088,7 +5916,7 @@ void atexit_LocationDiscoveryHandler()
 
 // @f4 0x142bdca60
 namespace ns_atexit_LocksPickedMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::LocksPickedMiscHandler'
 
 extern char BSTEventSink_LocksPicked_Event_vftable;
 extern void* LocksPickedMiscHandler;
@@ -6101,7 +5929,7 @@ void atexit_LocksPickedMiscHandler()
 
 // @f4 0x142bdca70
 namespace ns_atexit_MineDisarmedMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MineDisarmedMiscHandler'
 
 extern char BSTEventSink_MineDisarmed_Event_vftable;
 extern void* MineDisarmedMiscHandler;
@@ -6114,7 +5942,7 @@ void atexit_MineDisarmedMiscHandler()
 
 // @f4 0x142bdca80
 namespace ns_atexit_MurdersMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MurdersMiscHandler'
 
 extern char BSTEventSink_MurderCrime_Event_vftable;
 extern void* MurdersMiscHandler;
@@ -6127,7 +5955,7 @@ void atexit_MurdersMiscHandler()
 
 // @f4 0x142bdca90
 namespace ns_atexit_MysteriousStrangerMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MysteriousStrangerMiscHandler'
 
 extern char BSTEventSink_MysteriousStrangerVisits_Event_vftable;
 extern void* MysteriousStrangerMiscHandler;
@@ -6140,7 +5968,7 @@ void atexit_MysteriousStrangerMiscHandler()
 
 // @f4 0x142bdcaa0
 namespace ns_atexit_ObjectiveStateHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ObjectiveStateHandler'
 
 extern char BSTEventSink_ObjectiveState_Event_vftable;
 extern void* ObjectiveStateHandler;
@@ -6153,7 +5981,7 @@ void atexit_ObjectiveStateHandler()
 
 // @f4 0x142bdcab0
 namespace ns_atexit_PlayerAddictedHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlayerAddictedHandler'
 
 extern char BSTEventSink_PlayerAddicted_Event_vftable;
 extern void* PlayerAddictedHandler;
@@ -6165,7 +5993,7 @@ void atexit_PlayerAddictedHandler()
 }   // namespace ns_atexit_PlayerAddictedHandler
 
 // @f4 0x142bdcac0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QuestStatusHandler'
 
 extern char BSTEventSink_QuestStatus_Event_vftable;
 extern void* QuestStatusHandler;
@@ -6177,7 +6005,7 @@ void atexit_QuestStatusHandler()
 
 // @f4 0x142bdcad0
 namespace ns_atexit_RicochetHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RicochetHandler'
 
 extern char BSTEventSink_RicochetHit_Event_vftable;
 extern void* RicochetHandler;
@@ -6190,7 +6018,7 @@ void atexit_RicochetHandler()
 
 // @f4 0x142bdcae0
 namespace ns_atexit_SandmanKillMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SandmanKillMiscHandler'
 
 extern char BSTEventSink_SandmanKill_Event_vftable;
 extern void* SandmanKillMiscHandler;
@@ -6203,7 +6031,7 @@ void atexit_SandmanKillMiscHandler()
 
 // @f4 0x142bdcaf0
 namespace ns_atexit_SpeechChallengeSucceededMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SpeechChallengeSucceededMiscHandler'
 
 extern char BSTEventSink_SpeechChallengeSucceeded_Event_vftable;
 extern void* SpeechChallengeSucceededMiscHandler;
@@ -6216,7 +6044,7 @@ void atexit_SpeechChallengeSucceededMiscHandler()
 
 // @f4 0x142bdcb00
 namespace ns_atexit_TerminalsHackedMiscHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TerminalsHackedMiscHandler'
 
 extern char BSTEventSink_TerminalHacked_Event_vftable;
 extern void* TerminalsHackedMiscHandler;
@@ -6229,7 +6057,7 @@ void atexit_TerminalsHackedMiscHandler()
 
 // @f4 0x142bdcb10
 namespace ns_atexit_TrespassHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TrespassHandler'
 
 extern char BSTEventSink_Trespass_Event_vftable;
 extern void* TrespassHandler;

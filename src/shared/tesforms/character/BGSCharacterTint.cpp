@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/character/BGSCharacterTint in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -40,6 +42,7 @@
 #include "types/BGSCharacterTint_PaletteEntry.h"
 #include "enums/BGSCharacterTint_EntryType.h"
 #include "types/ScrapHeap.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -94,10 +97,11 @@ bool BGSCharacterTint_CheckTypes(unsigned int left, unsigned int right)
 }
 
 // @f4 0x1402a4590  shared/tesforms/character/BGSCharacterTint.cpp:62
+// src: PDB 1.10.155 name BGSCharacterTint::GetSlotName.
 extern const char* const BGSCharacterTint_ppSlotNamesA[26];
 
 // src: the tint category table includes Forehead mask, Lip color and Eyeliner.
-const char* GetFaceTintCategoryName(int aSlot)
+const char* BGSCharacterTint_GetSlotName(int aSlot)
 {
     return aSlot < 26 ? BGSCharacterTint_ppSlotNamesA[aSlot] : 0;
 }
@@ -1926,12 +1930,6 @@ extern "C" void BGSCharacterTint_Template_Mask_CopyData(Cls* self, Cls* arCopy)
 
 // @f4 0x1402a61f0  shared/tesforms/character/BGSCharacterTint.cpp:868
 namespace ns_BGSCharacterTint_Template_Mask_LoadImpl {
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* text);
-
-    const char* pData;
-};
 
 struct TESFile;
 uint32_t TESFile_GetTESChunk(TESFile* file);
@@ -1983,8 +1981,8 @@ namespace BSStreamer
 
         void* BufferA;
         void* unk08;
-        mutable const uint8_t* pLoc; // src: reasoned name
-        uint16_t usVersion;               // src: reasoned name
+        mutable const uint8_t* pLoc; // src: PDB 1.10.155 (name)
+        uint16_t usVersion;               // src: PDB 1.10.155 (name)
     };
 }
 
@@ -2003,10 +2001,10 @@ namespace BGSCharacterTint
                 // src: PC_PDB_2019 0x1402a62b0
                 void LoadFrom(const BSStreamer::ScrapStreamer& stream);
 
-                uint64_t pColor;      // src: reasoned name
-                float fValue;         // src: reasoned name
-                uint32_t eBlendOp;    // src: reasoned name
-                uint16_t usSwatchID;      // src: reasoned name
+                uint64_t pColor;      // src: PDB 1.10.155 (name)
+                float fValue;         // src: PDB 1.10.155 (name)
+                uint32_t eBlendOp;    // src: PDB 1.10.155 (name)
+                uint16_t usSwatchID;      // src: PDB 1.10.155 (name)
             };
         };
     }
@@ -2252,13 +2250,6 @@ extern "C" void BGSCharacterTint_Template_Palette_CopyData(Cls* self, Cls* arCop
 
 // @f4 0x1402a6800  shared/tesforms/character/BGSCharacterTint.cpp:1047
 namespace ns_BGSCharacterTint_Template_Palette_LoadImpl {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString::operator=)
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* text);
-
-    const char* pData;
-};
 
 // A plugin file being read chunk by chunk.
 class TESFile;
@@ -3586,7 +3577,7 @@ struct ColorArray : BSTArrayHeapAllocator, BSTArrayBase
 
 struct FileHolder
 {
-    TESFile* file;
+    TESForm* form;
 };
 
 struct Palette
@@ -3611,7 +3602,7 @@ struct ResolveContext
     Palette* __this;
 };
 
-void* TESForm_GetFile(TESFile* file, int32_t index);
+void* TESForm_GetFile(TESForm* form, int32_t index);
 void TESForm_AddCompileIndex(uint32_t* formID, void* fileInfo);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
@@ -3626,11 +3617,11 @@ void BSTArray_ConditionalRemove_Template(ColorArray* list, ResolveContext* aFunc
         formID = entryID;
         if (entryID != 0)
         {
-            TESFile* file = aFunctor->apOwnerForm->file;
+            TESForm* form = aFunctor->apOwnerForm->form;
             formID = entryID;
-            if (!file)
+            if (!form)
                 goto next;
-            TESForm_AddCompileIndex(&formID, TESForm_GetFile(file, -1));
+            TESForm_AddCompileIndex(&formID, TESForm_GetFile(form, -1));
             it.entry->form = dynamic_cast<BGSColorForm*>(TESForm_GetFormByNumericID(formID));
             if (it.entry->form)
                 goto next;
@@ -5151,7 +5142,7 @@ InitObject* BSTHashMapBase_ctor_BGSCharacterTint(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BGSCharacterTint_Entry;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5226,7 +5217,7 @@ InitObject* BSTScrapHashMap_BGSCharacterTint_Entry_unsigned_int_ctor(InitObject*
     self->vtable = &BSTScatterTableKernel_deadbeef_BGSCharacterTint_Entry;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6080,271 +6071,68 @@ void* BGSCharacterTint_TextureSetEntry_scalar_deleting_dtor(PolymorphicObject* o
 }   // namespace ns_BGSCharacterTint_TextureSetEntry_scalar_deleting_dtor
 
 // @f4 0x1402aa5e0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+namespace BGSCharacterTint { class Entry; }
+template unsigned int BSTArray<BGSCharacterTint::Entry*, BSTArrayHeapAllocator>::Add(BGSCharacterTint::Entry*&&);
 
 // @f4 0x1402aa640  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Add_2 {
-struct BGSCharacterTint_Entry;  // BGSCharacterTint::Entry
-
-// BSTArray<BGSCharacterTint::Entry*, BSTArrayHeapAllocator>
-struct BGSCharacterTint_EntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Add_2(BGSCharacterTint_Entry* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BGSCharacterTint_EntryPtrArray::BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Add_2(BGSCharacterTint_Entry* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BGSCharacterTint_Entry*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BGSCharacterTint_Entry**>(data)[iindex]) BGSCharacterTint_Entry*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Add_2
+namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Add_2 { class Entry; }   // BGSCharacterTint::Entry
+template unsigned int BSTArray<ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Add_2::Entry*, BSTArrayHeapAllocator>::Add(ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Add_2::Entry* const&);
 
 // @f4 0x1402aa6a0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Add {
-struct BGSCharacterTint_Template_Entry;  // BGSCharacterTint::Template::Entry
-
-// BSTArray<BGSCharacterTint::Template::Entry*, BSTArrayHeapAllocator>
-struct BGSCharacterTint_Template_EntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Add(BGSCharacterTint_Template_Entry* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BGSCharacterTint_Template_EntryPtrArray::BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Add(BGSCharacterTint_Template_Entry* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BGSCharacterTint_Template_Entry*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BGSCharacterTint_Template_Entry**>(data)[iindex]) BGSCharacterTint_Template_Entry*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Add { class Entry; }   // BGSCharacterTint::Template::Entry
+template unsigned int BSTArray<ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Add::Entry*, BSTArrayHeapAllocator>::Add(ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Add::Entry* const&);
 
 // @f4 0x1402aa700  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add {
-struct BGSCharacterTint_Template_Group;  // BGSCharacterTint::Template::Group
-
-// BSTArray<BGSCharacterTint::Template::Group*, BSTArrayHeapAllocator>
-struct BGSCharacterTint_Template_GroupPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add(BGSCharacterTint_Template_Group* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BGSCharacterTint_Template_GroupPtrArray::BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add(BGSCharacterTint_Template_Group* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BGSCharacterTint_Template_Group*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BGSCharacterTint_Template_Group**>(data)[iindex]) BGSCharacterTint_Template_Group*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add { class Group; }   // BGSCharacterTint::Template::Group
+template unsigned int BSTArray<ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add::Group*, BSTArrayHeapAllocator>::Add(ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add::Group* const&);
 
 // @f4 0x1402aa760  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_Palette {
-// BGSCharacterTint::Template::Palette::ColorValue
 struct ColorValue {
-    uint64_t pColor;
-    uint64_t value1;
-    uint64_t value2;
+    uint64_t f[3];   // size 0x18
 };
-
-// BSTArray<BGSCharacterTint::Template::Palette::ColorValue, BSTArrayHeapAllocator>
-struct BGSCharacterTint_Template_Palette_ColorValueArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const ColorValue& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BGSCharacterTint_Template_Palette_ColorValueArray::Add(const ColorValue& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ColorValue));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<ColorValue*>(data)[iindex]) ColorValue(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_Add_Palette
+template unsigned int BSTArray<ns_BSTArray_Add_Palette::ColorValue, BSTArrayHeapAllocator>::Add(const ns_BSTArray_Add_Palette::ColorValue&);
 
 // @f4 0x1402aa7e0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSCharacterTint_Entry;  // BGSCharacterTint::Entry
-
-// BSTArray<BGSCharacterTint::Entry*, BSTArrayHeapAllocator>
-struct BGSCharacterTint_EntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSCharacterTint_EntryPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSCharacterTint_Entry*));
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_AddUninitialized
+namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_AddUninitialized { class Entry; }   // BGSCharacterTint::Entry
+template unsigned int BSTArray<ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_AddUninitialized::Entry*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402aa820  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Entry_BGSCharacterTint {
-struct BGSCharacterTint_Template_Entry;  // BGSCharacterTint::Template::Entry
-
-// BSTArray<BGSCharacterTint::Template::Entry*, BSTArrayHeapAllocator>
-struct BGSCharacterTint_Template_EntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSCharacterTint_Template_EntryPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSCharacterTint_Template_Entry*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Entry_BGSCharacterTint
+namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Entry_BGSCharacterTint { class Entry; }   // BGSCharacterTint::Template::Entry
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Entry_BGSCharacterTint::Entry*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402aa860  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Group_BGSCharacterTint {
-struct BGSCharacterTint_Template_Group;  // BGSCharacterTint::Template::Group
-
-// BSTArray<BGSCharacterTint::Template::Group*, BSTArrayHeapAllocator>
-struct BGSCharacterTint_Template_GroupPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSCharacterTint_Template_GroupPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSCharacterTint_Template_Group*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Group_BGSCharacterTint
+namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Group_BGSCharacterTint { class Group; }   // BGSCharacterTint::Template::Group
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Group_BGSCharacterTint::Group*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402aa8a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Palette {
-struct BGSCharacterTint_Template_Palette_ColorValue;  // BGSCharacterTint::Template::Palette::ColorValue
-
-// BSTArray<BGSCharacterTint::Template::Palette::ColorValue, BSTArrayHeapAllocator>
-struct BGSCharacterTint_Template_Palette_ColorValueArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ColorValue {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSCharacterTint_Template_Palette_ColorValueArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BGSCharacterTint::Template::Palette::ColorValue) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_Palette
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_Palette::ColorValue, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402aa900  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Clear {
-struct BGSCharacterTint_Entry;  // BGSCharacterTint::Entry
-
-// BSTArray<BGSCharacterTint::Entry*, BSTArrayHeapAllocator>
-struct BGSCharacterTint_EntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSCharacterTint_EntryPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Clear { class Entry; }   // BGSCharacterTint::Entry
+template void BSTArray<ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Clear::Entry*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402aa930  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Clear {
-struct BGSCharacterTint_Template_Entry;  // BGSCharacterTint::Template::Entry
-
-// BSTArray<BGSCharacterTint::Template::Entry*, BSTArrayHeapAllocator>
-struct BGSCharacterTint_Template_EntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSCharacterTint_Template_EntryPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Clear { class Entry; }   // BGSCharacterTint::Template::Entry
+template void BSTArray<ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Clear::Entry*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402aa960  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Clear {
-struct BGSCharacterTint_Template_Group;  // BGSCharacterTint::Template::Group
-
-// BSTArray<BGSCharacterTint::Template::Group*, BSTArrayHeapAllocator>
-struct BGSCharacterTint_Template_GroupPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSCharacterTint_Template_GroupPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Clear { class Group; }   // BGSCharacterTint::Template::Group
+template void BSTArray<ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Clear::Group*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402aa990  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_Palette {
-struct BGSCharacterTint_Template_Palette_ColorValue;  // BGSCharacterTint::Template::Palette::ColorValue
-
-// BSTArray<BGSCharacterTint::Template::Palette::ColorValue, BSTArrayHeapAllocator>
-struct BGSCharacterTint_Template_Palette_ColorValueArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct ColorValue {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSCharacterTint_Template_Palette_ColorValueArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_Palette
+template void BSTArray<ns_BSTArray_Clear_Palette::ColorValue, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402aa9c0  shared/tesforms/character/BGSCharacterTint.h:61
 namespace ns_BGSCharacterTint_Entries_Clear {
@@ -6431,21 +6219,18 @@ void BSTScatterTableKernel_DestructEntry_BGSCharacterTint(void* apEntry)
 
 // @f4 0x1402aaac0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_DestructItems()
-{
-}
+namespace BGSCharacterTint { class Entry; }
+template void BSTArray<BGSCharacterTint::Entry*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1402aaad0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BGSCharacterTint_Entry()
-{
-}
+namespace BGSCharacterTint { namespace Template { class Entry; } }
+template void BSTArray<BGSCharacterTint::Template::Entry*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1402aaae0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_Group()
-{
-}
+namespace BGSCharacterTint { namespace Template { class Group; } }
+template void BSTArray<BGSCharacterTint::Template::Group*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1402aaaf0  bscore/BSTArray.inl:1452
 // Empty function: no references from any vtable, purpose unknown.
@@ -6623,80 +6408,24 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSCharacterTint_Entry_Hash(Context* c
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSCharacterTint_Entry_Hash
 
 // @f4 0x1402aad90  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (element != nullptr) {
-            *element = *aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Insert
+namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Insert { class Entry; }   // BGSCharacterTint::Entry
+template bool BSTArray<ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Insert::Entry*, BSTArrayHeapAllocator>::Insert(unsigned int, ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Insert::Entry* const&);
 
 // @f4 0x1402aae00  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_InsertUninitialized_BGSCharacterTint {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InsertUninitialized_BGSCharacterTint(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_BGSCharacterTint(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_InsertUninitialized_BGSCharacterTint
+namespace ns_BSTArray_InsertUninitialized_BGSCharacterTint { class Entry; }   // BGSCharacterTint::Entry
+template bool BSTArray<ns_BSTArray_InsertUninitialized_BGSCharacterTint::Entry*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1402aae40  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_MoveItems {
-struct BGSCharacterTint_Entry;  // BGSCharacterTint::Entry
-
-// BSTArray<BGSCharacterTint::Entry*, BSTArrayHeapAllocator>
-struct BGSCharacterTint_EntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSCharacterTint_EntryPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSCharacterTint_Entry*));
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_MoveItems
+namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_MoveItems { class Entry; }   // BGSCharacterTint::Entry
+template void BSTArray<ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_MoveItems::Entry*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1402aae70  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSCharacterTint {
-struct BGSCharacterTint_Template_Palette_ColorValue;  // BGSCharacterTint::Template::Palette::ColorValue
-
-// BSTArray<BGSCharacterTint::Template::Palette::ColorValue, BSTArrayHeapAllocator>
-struct BGSCharacterTint_Template_Palette_ColorValueArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct ColorValue {
+    uint64_t f[3];   // size 0x18
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSCharacterTint_Template_Palette_ColorValueArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 24  /* sizeof(BGSCharacterTint::Template::Palette::ColorValue) */);
-}
 }   // namespace ns_BSTArray_MoveItems_BGSCharacterTint
+template void BSTArray<ns_BSTArray_MoveItems_BGSCharacterTint::ColorValue, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1402aaea0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Entry {
@@ -6979,23 +6708,8 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_BGSCharacterTint_Entry()
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSCharacterTint_Entry
 
 // @f4 0x1402ab090  bscore/BSTArray.inl:1040
-void BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+namespace BGSCharacterTint { class Entry; }
+template void BSTArray<BGSCharacterTint::Entry*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1402ab0f0  bscore/BSTArray.inl:1040
 void BSTArray_Remove_BGSCharacterTint(void* storage, uint32_t first, uint32_t count)
@@ -7094,8 +6808,8 @@ Iter NodeArray::BSTArray_RemoveAt_BGSCharacterTint(const VoltIter& aWhere)
 }   // namespace ns_BSTArray_RemoveAt_BGSCharacterTint
 
 // @f4 0x1402ab2b0  shared/tesforms/character/BGSCharacterTint.h:65
-// src: REASONED from the item movement and count update.
-void EraseArrayElements(uint8_t* fields, uint32_t first) {
+// src: PDB 1.10.155 name BGSCharacterTint::Entries::RemoveAt; description (ours): from the item movement and count update.
+void BGSCharacterTint_Entries_RemoveAt(uint8_t* fields, uint32_t first) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t oldCount = entries->size;
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
@@ -7144,23 +6858,8 @@ BSTArrayIterator_BGSCharacterTint_Entry_ptr PointerArray::BSTArray_BGSCharacterT
 }   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x1402ab390  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_uint {
-struct BGSCharacterTint_Entry;  // BGSCharacterTint::Entry
-
-// BSTArray<BGSCharacterTint::Entry*, BSTArrayHeapAllocator>
-struct BGSCharacterTint_EntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BGSCharacterTint_EntryPtrArray::BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BGSCharacterTint_Entry*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_uint
+namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_uint { class Entry; }   // BGSCharacterTint::Entry
+template void BSTArray<ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_uint::Entry*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1402ab3f0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BGSCharacterTint_Template_Palette_ColorValue_BSTArrayIterator {
@@ -7195,41 +6894,19 @@ Item** BSTArray_RemoveFast_BGSCharacterTint_Template_Palette_ColorValue_BSTArray
 
 // @f4 0x1402ab4a0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSCharacterTint_Template_Palette_ColorValue_uint {
-struct BGSCharacterTint_Template_Palette_ColorValue;  // BGSCharacterTint::Template::Palette::ColorValue
-
-// BSTArray<BGSCharacterTint::Template::Palette::ColorValue, BSTArrayHeapAllocator>
-struct BGSCharacterTint_Template_Palette_ColorValueArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_BGSCharacterTint_Template_Palette_ColorValue_uint(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+struct ColorValue {
+    uint64_t f[3];   // size 0x18
 };
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BGSCharacterTint_Template_Palette_ColorValueArray::BSTArray_RemoveFast_BGSCharacterTint_Template_Palette_ColorValue_uint(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, 24  /* sizeof(BGSCharacterTint::Template::Palette::ColorValue) */);
-    size -= aiHowMany;
-}
 }   // namespace ns_BSTArray_RemoveFast_BGSCharacterTint_Template_Palette_ColorValue_uint
+template void BSTArray<ns_BSTArray_RemoveFast_BGSCharacterTint_Template_Palette_ColorValue_uint::ColorValue, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1402ab500  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BGSCharacterTint {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BGSCharacterTint(uint32_t count);
+struct ColorValue {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BGSCharacterTint(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
-}
 }   // namespace ns_BSTArray_SetAllocSize_BGSCharacterTint
+template bool BSTArray<ns_BSTArray_SetAllocSize_BGSCharacterTint::ColorValue, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1402ab550  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2 {

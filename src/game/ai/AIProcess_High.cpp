@@ -499,8 +499,8 @@ void AIProcess::SetActivateReady(bool abFlag) { if (pHigh) pHigh[0x57c] = abFlag
 }   // namespace ns_AIProcess_SetActivateReady
 
 // @f4 0x140e35290  game/ai/AIProcess_High.cpp:10054
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset57C(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::QActivateReady; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_QActivateReady(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1404]) {
         return true;
@@ -521,7 +521,7 @@ struct HighProcessData {
     Member member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -562,13 +562,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x571.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x571];
     bool bPickNewIdle;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -612,13 +612,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x59c.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x59c];
     bool bDonotInterruptAnimation;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -640,13 +640,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x59d.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x59d];
     bool bDialogueInterruptQueued;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -690,13 +690,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x572.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x572];
     bool bSkipVoiceEndIdleStop;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -720,7 +720,7 @@ struct HighProcessData {
     void* pLastCrippleValue;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -745,7 +745,7 @@ struct HighProcessData {
     ActorValueInfo* pLastCrippleValue;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -954,8 +954,8 @@ void AIProcess::AIProcess_SetReturnFaceTimer(float afDelay)
 }   // namespace ns_AIProcess_SetReturnFaceTimer
 
 // @f4 0x140e35ed0  game/ai/AIProcess_High.cpp:2180
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset544(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetReturnFaceTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetReturnFaceTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[337];
@@ -1201,13 +1201,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x548.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x548];
     float fTryTalkIdleTimer;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -1655,7 +1655,7 @@ struct HighProcessData {
     void* pSandBoxLocation;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -1672,8 +1672,8 @@ void AIProcess::AIProcess_SetSandboxLocation(void* apLocation)
 }   // namespace ns_AIProcess_SetSandboxLocation
 
 // @f4 0x140e37890  game/ai/AIProcess_High.cpp:2791
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset384(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetSocialTalkTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetSocialTalkTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[225];
@@ -1819,8 +1819,8 @@ void AIProcess::AIProcess_SetSocialTalkTimer(float afTime)
 }   // namespace ns_AIProcess_SetSocialTalkTimer
 
 // @f4 0x140e378d0  game/ai/AIProcess_High.cpp:2803
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset573(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetDetectAlert; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetDetectAlert(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1395]) {
         return true;
@@ -1852,13 +1852,13 @@ void AIProcess::SetFistsDrawn(bool abFistsDrawn) { if (pHigh) pHigh[0x58b] = abF
 
 // @f4 0x140e37e80  game/ai/AIProcess_High.cpp:2875
 namespace ns_AIProcess_ResetSearchChatterTimer {
-// The part's setting at +0x36c.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x36c];
     uint32_t fIdleChatterTimer;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -1975,13 +1975,13 @@ void AIProcess::CheckForExpiredDetectionEvent()
 
 // @f4 0x140e380b0  game/ai/AIProcess_High.cpp:2928
 namespace ns_AIProcess_ResetDelayTimer {
-// The part's setting at +0x398.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x398];
     float fDelayTimer;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -2344,8 +2344,8 @@ bool AIProcess::AIProcess_LoadInstantInteractionAnimations(Actor& arActor)
 }   // namespace ns_AIProcess_LoadInstantInteractionAnimations
 
 // @f4 0x140e38a80  game/ai/AIProcess_High.cpp:3346
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt8Offset4B8(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::IsInstantInteractionInProgress; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_IsInstantInteractionInProgress(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
     if (values && values[1208]) {
         return true;
@@ -2647,8 +2647,8 @@ unsigned char AIProcess::HasDefaultAnimationSet()
 }   // namespace ns_AIProcess_HasDefaultAnimationSet
 
 // @f4 0x140e38d20  game/ai/AIProcess_High.cpp:3496
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalDwordAt8Offset308(const uint32_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::CurrentlyLoadingDefaultSet; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_CurrentlyLoadingDefaultSet(const uint32_t* const* fields) {
     const uint32_t* values = fields[1];
     if (values && values[194]) {
         return true;
@@ -2866,8 +2866,8 @@ void AIProcess_ClearUnusedWeaponAnimationSet(uint64_t self, uint64_t arActor)
 }
 
 // @f4 0x140e38f20  game/ai/AIProcess_High.cpp:3502
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalDwordAt8Offset348(const uint32_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::CurrentlyLoadingWeaponSet; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_CurrentlyLoadingWeaponSet(const uint32_t* const* fields) {
     const uint32_t* values = fields[1];
     if (values && values[210]) {
         return true;
@@ -2940,8 +2940,8 @@ extern "C" bool AIProcess_QueueItemEquip(AIProcess* self)
 }   // namespace ns_AIProcess_QueueItemEquip
 
 // @f4 0x140e38ff0  game/ai/AIProcess_High.cpp:3523
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset594(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::IsItemEquipQueued; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_IsItemEquipQueued(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1428]) {
         return true;
@@ -2951,13 +2951,13 @@ bool HasOptionalByteAt10Offset594(const uint8_t* const* fields) {
 
 // @f4 0x140e39010  game/ai/AIProcess_High.cpp:3528
 namespace ns_AIProcess_ClearItemEquipQueued {
-// The part's setting at +0x594.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x594];
     uint8_t bItemEquipQueued;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -2985,8 +2985,8 @@ void AIProcess::SetProcessingForceEquip(bool abProcessingC) { if (pHigh) pHigh[0
 }   // namespace ns_AIProcess_SetProcessingForceEquip
 
 // @f4 0x140e39050  game/ai/AIProcess_High.cpp:3542
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset599(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::IsProcessingForceEquip; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_IsProcessingForceEquip(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1433]) {
         return true;
@@ -2995,8 +2995,8 @@ bool HasOptionalByteAt10Offset599(const uint8_t* const* fields) {
 }
 
 // @f4 0x140e39070  game/ai/AIProcess_High.cpp:3556
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset595(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::IsDoingCommand; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_IsDoingCommand(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1429]) {
         return true;
@@ -3022,13 +3022,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x596.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x596];
     bool bpCapLineFired;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -3061,13 +3061,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x59a.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x59a];
     bool bpCapLinePlaying;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -3100,13 +3100,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x59e.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x59e];
     bool bpCapLineFailed;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -3232,7 +3232,7 @@ struct MiddleHighProcessData
     void* SubGraphHandleA_pBuffer;  // +0x2B8
 };
 
-// The owner of the attachment target.  src: reasoned name
+// The owner of the attachment target.  src: PDB 1.10.155 (name)
 struct AIProcess
 {
     char pad0[8];
@@ -3244,7 +3244,7 @@ struct AIProcess
 extern "C" void BGSAnimationSystemUtils_ReleaseSubGraph(void* aObject, void* aPoint, bool aFlag);
 
 // Applies the two requested attachment points.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void AIProcess::ReleaseFurnitureSubGraphs(void* arActor, bool aReleaseLoading, bool aReleaseCurrent)
 {
     MiddleHighProcessData* target = pMiddleHigh;
@@ -3480,8 +3480,8 @@ void AIProcess::RunQueuedAnimationActionAndAdjustments(Actor& arActor) {
 }   // namespace ns_AIProcess_RunQueuedAnimationActionAndAdjustments
 
 // @f4 0x140e398c0  game/ai/AIProcess_High.cpp:3821
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset3F8(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetAwarePlayerTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetAwarePlayerTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[254];
@@ -3651,8 +3651,8 @@ void AIProcess::AIProcess_SetAwarePlayerTimer(float afTimer)
 }   // namespace ns_AIProcess_SetAwarePlayerTimer
 
 // @f4 0x140e39930  game/ai/AIProcess_High.cpp:3803
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset3FC(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetHelloTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetHelloTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[255];
@@ -4479,264 +4479,6 @@ bool __fastcall AIProcess_IsActorInsideAmbushArea(AIProcess* thisPtr, Actor* apA
 
 // @f4 0x140e39e10  game/ai/AIProcess_High.cpp:3957
 namespace ns_AIProcess_CheckIfThereSomeoneTalkWith {
-struct Actor
-{
-    virtual void Unk000();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk005();
-    virtual void Unk006();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void Unk032();
-    virtual void Unk033();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void Unk04c();
-    virtual void Unk04d();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC();
-    virtual void GetPreviousDynamicIdleCRCS();
-    virtual void GetFullLODRef();
-    virtual void SetFullLODRef();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void* GetCurrentScene();         // 0x2e0
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetActorWidthOrRefDiameter();
-    virtual void GetActorHeightOrRefBound();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void AddWornOutfitImpl();
-    virtual void AddWornItem();
-    virtual void Unk070();
-    virtual void Unk071();
-    virtual void SetEquipStateLocked();
-    virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject();
-    virtual void Set3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer();
-    virtual void GetLookingAtLocation();
-    virtual void GetMagicCaster();
-    virtual void GetMagicTarget();
-    virtual void IsChild();
-    virtual void GetTemplateActorBase();
-    virtual void SetTemplateActorBase();
-    virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode();
-    virtual void ClampToGround();
-    virtual void DetachHavok();
-    virtual void InitHavok();
-    virtual void Load3D();
-    virtual void Release3DRelatedData();
-    virtual void Set3D();
-    virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach();
-    virtual void Unk08b();
-    virtual void Unk08c();
-    virtual void GetFullyLoaded3D();
-    virtual void Is3rdPersonVisible();
-    virtual void PopulateGraphProjectsToLoad();
-    virtual void GetTESModel();
-    virtual void GetVisualsRace();
-    virtual void GetPhysicsTransform();
-    virtual void GetBoundMin();
-    virtual void GetBoundMax();
-    virtual void GetBehaviorRootNameOverrides();
-    virtual void GetBehaviorRootNameReplacement();
-    virtual void GetBehaviorRootData();
-    virtual void OnHeadInitialized();
-    virtual void InitNonNPCAnimation();
-    virtual void CheckAndFixSkinAndBoneOrder();
-    virtual void ModifyAnimationUpdateData();
-    virtual void ShouldSaveAnimationOnUnloading();
-    virtual void ShouldSaveAnimationOnSaving();
-    virtual void ShouldPerformRevert();
-    virtual void UpdateAnimation();
-    virtual void CollectPickNodes();
-    virtual void Unk0a1();
-    virtual void Unk0a2();
-    virtual void GetCurrentBiped();
-    virtual void SetBiped();
-    virtual void AttachWeapon();
-    virtual void RemoveWeapon();
-    virtual void CreateInventoryList();
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow();
-    virtual void SetObjectReference();
-    virtual void MoveHavok();
-    virtual void GetLinearVelocity();
-    virtual void ApplyMovementDelta();
-    virtual void SetActionComplete();
-    virtual void SetMovementComplete();
-    virtual void Disable();
-    virtual void ResetInventory();
-    virtual void GetCurrent3D();
-    virtual void Unk0b3();
-    virtual void Unk0b4();
-    virtual void Unk0b5();
-    virtual void Unk0b6();
-    virtual void OnAddCellPerformQueueReference();
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual void TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry();
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual void GetSaveParentCell();
-    virtual void SetParentCell();
-    virtual void IsDead();
-    virtual void ProcessInWater();
-    virtual void ApplyCurrent();
-    virtual void GetDecalGroup();
-    virtual void InitDefaultWornImpl();
-    virtual void HasKeywordHelper();
-    virtual void PlayPickUpSound();
-    virtual void GetHeading();
-    virtual void SetAvoidanceDisabled();
-    virtual void DrawWeaponMagicHands();
-    virtual void SetPosition();
-    virtual void KillDying();
-    virtual void Resurrect();
-    virtual void PutActorInChairBedQuick();
-    virtual void PutActorOnMountQuick();
-    virtual void Update();
-    virtual void UpdateNoAI();
-    virtual void UpdateMotionDrivenState();
-    virtual void UpdateCharacterControllerSimulationSettings();
-    virtual void PotentiallyFixRagdollState();
-    virtual void UpdateNonRenderSafe();
-    virtual void ShouldHandleEquipNow();
-    virtual void SetCrimeGoldValue();
-    virtual void ModCrimeGoldValue();
-    virtual void RemoveCrimeGoldValue();
-    virtual void GetCrimeGoldValue();
-    virtual void GoToPrison();
-    virtual void ServePrisonTime();
-    virtual void PayFine();
-    virtual void GetCurrentEyeLevel();
-    virtual void SetInDialoguewithPlayer();
-    virtual void GetCannibal();
-    virtual void SetCannibal();
-    virtual void GetVampireFeed();
-    virtual void SetVampireFeed();
-    virtual void InitiateVampireFeedPackage();
-    virtual void InitiateCannibalPackage();
-    virtual void GetEyeHeading();
-    virtual void GetEyeAngles();
-    virtual void GetEyeVector();
-    virtual void SetRefraction();
-    virtual void GetAcrobatics();
-    virtual void Get3DUpdateFlag();
-    virtual void DropObject();
-    virtual void PickUpObject();
-    virtual void AttachArrow();
-    virtual void DetachArrow();
-    virtual void ReloadWeapon();
-    virtual void UseAmmo();
-    virtual void CalculateCachedOwnerIsInCombatantFaction();
-    virtual void GetCombatGroup();
-    virtual void SetCombatGroup();
-    virtual void CheckValidTarget();
-    virtual void InitiateDialogue();
-    virtual void EndDialogue();
-    virtual void SetUpTalkingActivatorActor();
-    virtual void InitiateFlee();
-    virtual void InitiateGetUpPackage();
-    virtual void PutCreatedPackage();
-    virtual void UpdateAlpha();
-    virtual void SetAlpha();
-    virtual void GetAlpha();
-    virtual bool IsInCombat();                    // 0x7f0
-};
 
 struct HighProcessData
 {
@@ -5134,13 +4876,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x254.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x254];
     float fHeadTrackTargetTimer;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -5175,8 +4917,8 @@ void AIProcess_SetHeadTrackChangeTimer(Container* self, float value) {
 }
 
 // @f4 0x140e3a470  game/ai/AIProcess_High.cpp:4178
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset17C(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetActivationHeight; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetActivationHeight(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[95];
@@ -5337,13 +5079,13 @@ extern "C" void AIProcess_QueueDeathDialogue(AIProcess* self, Actor* apActor)
 
 // @f4 0x140e3a7b0  game/ai/AIProcess_High.cpp:5345
 namespace ns_AIProcess_ClearDeathDialogue {
-// The part's setting at +0x58a.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x58a];
     uint8_t bSpeakingDeathLine;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -5362,7 +5104,6 @@ void AIProcess::AIProcess_ClearDeathDialogue()
 // @f4 0x140e3a9c0  game/ai/AIProcess_High.cpp:5390
 namespace ns_AIProcess_PlayQueuedGreeting {
 struct AIProcess;
-struct Actor;
 struct HighProcessData;
 struct BSTArray_QueuedDialogueType_ptr;
 struct Object5;
@@ -5373,89 +5114,6 @@ struct AIProcess
     uint8_t pad0[0x10];
     HighProcessData* pHigh;
     void PlayQueuedGreeting(Actor* apArg2);
-};
-
-struct Actor
-{
-    virtual void vf0();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void vf76();
-    virtual void vf77();
-    virtual unsigned char IsTalking();
 };
 
 struct HighProcessData
@@ -5543,8 +5201,8 @@ extern "C" void AIProcess_ClearQueueofGreetings(AIProcess_ClearQueueofGreetings_
 }
 
 // @f4 0x140e3ab10  game/ai/AIProcess_High.cpp:5423
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalDwordAt10Offset318(const uint32_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetGreetingsQueued; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetGreetingsQueued(const uint32_t* const* fields) {
     const uint32_t* values = fields[2];
     if (values && values[198]) {
         return true;
@@ -5579,7 +5237,7 @@ struct AIProcess
     DialogueItem* GetGreetingInfo();
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 DialogueItem* AIProcess::GetGreetingInfo()
 {
     HighProcessData* node = pHigh;
@@ -5931,8 +5589,8 @@ void AIProcess::SetCommandState(bool abFlag, bool abWorkshopMode, Actor* apActor
 }   // namespace ns_AIProcess_SetCommandState
 
 // @f4 0x140e3b010  game/ai/AIProcess_High.cpp:5562
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset575(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetCommandState; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetCommandState(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1397]) {
         return true;
@@ -5941,8 +5599,8 @@ bool HasOptionalByteAt10Offset575(const uint8_t* const* fields) {
 }
 
 // @f4 0x140e3b030  game/ai/AIProcess_High.cpp:5569
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset576(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetCommandWorkShopState; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetCommandWorkShopState(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1398]) {
         return true;
@@ -6094,7 +5752,7 @@ struct HighProcessData
     TESPackage* pCommandPackage;                 // +0x430
 };
 
-// The owner of the state pointer.  src: reasoned name
+// The owner of the state pointer.  src: PDB 1.10.155 (name)
 struct AIProcess
 {
     uint64_t pMiddleLow;                 // +0x00
@@ -6166,13 +5824,13 @@ int AIProcess::QCommandType() { return pHigh ? *(int*)(pHigh + 0x55c) : 0; }
 
 // @f4 0x140e3b0d0  game/ai/AIProcess_High.cpp:5603
 namespace ns_AIProcess_SetCommandType {
-// The part's setting at +0x55c.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x55c];
     uint32_t eCommandType;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -6222,7 +5880,7 @@ struct HighProcessData {
     TESForm* pRetrieveTarget;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -6481,8 +6139,8 @@ void AIProcess::SetQueuedDialogueTarget(BSPointerHandle<Actor> ahActor)
 }   // namespace ns_AIProcess_SetQueuedDialogueTarget
 
 // @f4 0x140e3b270  game/ai/AIProcess_High.cpp:6494
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset574(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::QTalkingtoPC; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_QTalkingtoPC(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1396]) {
         return true;
@@ -6658,13 +6316,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x3ec.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x3ec];
     float fBreathTimer;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -6680,8 +6338,8 @@ float AIProcess::AIProcess_GetBreathTimer() const
 }   // namespace ns_AIProcess_GetBreathTimer
 
 // @f4 0x140e3b300  game/ai/AIProcess_High.cpp:6519
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset570(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetGreetingFlag; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetGreetingFlag(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1392]) {
         return true;
@@ -6701,8 +6359,8 @@ void AIProcess::SetGreetingFlag(bool abFlag) { if (pHigh) pHigh[0x570] = abFlag;
 }   // namespace ns_AIProcess_SetGreetingFlag
 
 // @f4 0x140e3b340  game/ai/AIProcess_High.cpp:6531
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset3C8(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetSoundDelay; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetSoundDelay(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[242];
@@ -7319,8 +6977,8 @@ void AIProcess::AIProcess_SetStaggerDirection(float afStaggerDirection)
 }   // namespace ns_AIProcess_SetStaggerDirection
 
 // @f4 0x140e3ba80  game/ai/AIProcess_High.cpp:7000
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset358(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetStaggerDirection; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetStaggerDirection(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[214];
@@ -7461,8 +7119,8 @@ void AIProcess::AIProcess_SetStaggerMagnitude(float afStaggerMagnitude)
 }   // namespace ns_AIProcess_SetStaggerMagnitude
 
 // @f4 0x140e3bac0  game/ai/AIProcess_High.cpp:7012
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset35C(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetStaggerMagnitude; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetStaggerMagnitude(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[215];
@@ -7653,8 +7311,8 @@ void AIProcess_SetEvalTimer(ControlledObjectOwner* owner, float value)
 }
 
 // @f4 0x140e3bfc0  game/ai/AIProcess_High.cpp:7142
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset380(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetProcedureEvalTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetProcedureEvalTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[224];
@@ -7801,14 +7459,12 @@ void AIProcess::AIProcess_SetProcedureEvalTimer(float afTime)
 // @f4 0x140e3c000  game/ai/AIProcess_High.cpp:7167
 namespace ns_AIProcess_FinishDying {
 // src: PC_PDB_2019 0x140e3c000
-class TESForm;
 class ExtraDataList;
 class Actor;
 class Calendar;
 class bhkWorld;
 extern "C" float Calendar_GetHour(void* p);
 extern "C" Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
-class TESForm { public: void SetHavokDeath(bool b); };
 class ExtraDataList { public: void SetRagDollData(TESObjectREFR* p); };
 class Calendar { public: float GetTimeScale() const; };
 class bhkWorld { public: static bool IsActive(NiAVObject* obj, bool a, bool b); };
@@ -8079,7 +7735,7 @@ struct HighProcessData {
     Member member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -8319,8 +7975,8 @@ void AIProcess::SetPlantedExplosive(bool abFlag) { if (pHigh) pHigh[0x57e] = abF
 }   // namespace ns_AIProcess_SetPlantedExplosive
 
 // @f4 0x140e3c420  game/ai/AIProcess_High.cpp:7283
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset57E(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetPlantedExplosive; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetPlantedExplosive(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1406]) {
         return true;
@@ -8335,13 +7991,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x592.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x592];
     bool bStartingAggroRadius;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -8376,7 +8032,7 @@ struct HighProcessData {
     BGSSoundOutput* pOutputModel;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -8400,7 +8056,7 @@ struct HighProcessData {
     void* pOutputModel;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -8417,8 +8073,8 @@ void AIProcess::AIProcess_SetSoundOutPutModel(BGSSoundOutput* apModel)
 }   // namespace ns_AIProcess_SetSoundOutPutModel
 
 // @f4 0x140e3c4c0  game/ai/AIProcess_High.cpp:7289
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset57D(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetIsDualCasting; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetIsDualCasting(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1405]) {
         return true;
@@ -8486,8 +8142,8 @@ extern "C" void AIProcess_SetLookAt(AIProcess* self, Actor* apActor, void* arTar
 }   // namespace ns_AIProcess_SetLookAt
 
 // @f4 0x140e3c5b0  game/ai/AIProcess_High.cpp:8791
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt8Offset4AA(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetLookAt; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetLookAt(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
     if (values && values[1194]) {
         return true;
@@ -8509,7 +8165,7 @@ struct MiddleHighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -8649,8 +8305,8 @@ extern "C" void AIProcess_ClearHeadTrackFaceTarget(AIProcess* self, Actor& arAct
 }   // namespace ns_AIProcess_ClearHeadTrackFaceTarget
 
 // @f4 0x140e3c710  game/ai/AIProcess_High.cpp:8836
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt8Offset4BB(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::IsHeadTrackPathingToFaceTarget; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_IsHeadTrackPathingToFaceTarget(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
     if (values && values[1211]) {
         return true;
@@ -8659,8 +8315,8 @@ bool HasOptionalByteAt8Offset4BB(const uint8_t* const* fields) {
 }
 
 // @f4 0x140e3c730  game/ai/AIProcess_High.cpp:7330
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset56F(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetAutomaticFireAtLeastOnce; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetAutomaticFireAtLeastOnce(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1391]) {
         return true;
@@ -8890,13 +8546,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x55a.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x55a];
     bool ucTracerCounter;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -9141,8 +8797,8 @@ extern "C" void AIProcess_StartTorchSound(AIProcess* self, Actor* apActor)
 }   // namespace ns_AIProcess_StartTorchSound
 
 // @f4 0x140e3cc50  game/ai/AIProcess_High.cpp:7839
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset579(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetMovementStopped; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetMovementStopped(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1401]) {
         return true;
@@ -9152,13 +8808,13 @@ bool HasOptionalByteAt10Offset579(const uint8_t* const* fields) {
 
 // @f4 0x140e3cc70  game/ai/AIProcess_High.cpp:7845
 namespace ns_AIProcess_ClearMovementStopped {
-// The part's setting at +0x579.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x579];
     uint8_t bStop;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -9227,8 +8883,8 @@ void AIProcess_SetDetectionModifier(uint64_t self, float afvalue)
 }
 
 // @f4 0x140e3ce30  game/ai/AIProcess_High.cpp:7898
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset488(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetDetectionModifier; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetDetectionModifier(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[290];
@@ -9244,7 +8900,7 @@ struct HighProcessData {
     uint32_t UpdateDetectionTimer_fTargetTime;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -9261,8 +8917,8 @@ void AIProcess::AIProcess_ForceDetectionUpdate()
 }   // namespace ns_AIProcess_ForceDetectionUpdate
 
 // @f4 0x140e3ce70  game/ai/AIProcess_High.cpp:7910
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset3DC(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetGreetingTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetGreetingTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[247];
@@ -9427,7 +9083,7 @@ struct HighProcessData {
     TESTopicInfo* pLastGreeting;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -9451,7 +9107,7 @@ struct HighProcessData {
     void* pLastGreeting;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -9476,7 +9132,7 @@ struct HighProcessData {
     TESTopicInfo* pNextGreeting;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -9500,7 +9156,7 @@ struct HighProcessData {
     void* pNextGreeting;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -9517,8 +9173,8 @@ void AIProcess::AIProcess_SetNextGreeting(TESTopicInfo* apInfo)
 }   // namespace ns_AIProcess_SetNextGreeting
 
 // @f4 0x140e3cf30  game/ai/AIProcess_High.cpp:7962
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset3E0(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetExclusiveTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetExclusiveTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[248];
@@ -9675,8 +9331,8 @@ void AIProcess::AIProcess_SetExclusiveTimer(float afTimer)
 }   // namespace ns_AIProcess_SetExclusiveTimer
 
 // @f4 0x140e3cf70  game/ai/AIProcess_High.cpp:7922
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset3F4(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetDyingTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetDyingTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[253];
@@ -9836,8 +9492,8 @@ void AIProcess::AIProcess_SetDyingTimer(float afTimer)
 }   // namespace ns_AIProcess_SetDyingTimer
 
 // @f4 0x140e3d0a0  game/ai/AIProcess_High.cpp:8000
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset577(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::ContinuingPackageforPC; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_ContinuingPackageforPC(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1399]) {
         return true;
@@ -9881,13 +9537,13 @@ AITimeStamp AIProcess::GetLightLevelTimeStamp() const {
 
 // @f4 0x140e3d120  game/ai/AIProcess_High.cpp:8016
 namespace ns_AIProcess_SetLightLevelTimeStamp {
-// The part's setting at +0x49c.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x49c];
     uint32_t fLightLevelTimeStamp;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -10066,8 +9722,8 @@ void AIProcess::AIProcess_SetPackageEndTimerValue(float afTime)
 }   // namespace ns_AIProcess_SetPackageEndTimerValue
 
 // @f4 0x140e3d160  game/ai/AIProcess_High.cpp:8028
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset450(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetPackageEndTimerValue; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetPackageEndTimerValue(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[276];
@@ -10117,16 +9773,6 @@ struct MiddleLowProcessData;
 struct MiddleHighProcessData;
 struct HighProcessData;
 struct BGSSaveFormBuffer;
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-    NiPoint3& operator=(const NiPoint3& point) {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-};
 struct __declspec(align(16)) NiPoint3A { float x, y, z, w; };
 struct ActorMovementData {
     NiPoint3A movementRotation, rotationSpeed;
@@ -12384,8 +12030,8 @@ void AIProcess::AIProcess_ChangePackage(Actor* apActor, TESPackage* apPack)
 }   // namespace ns_AIProcess_ChangePackage
 
 // @f4 0x140e43eb0  game/ai/AIProcess_High.cpp:8048
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset494(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetSceneHeadTrackTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetSceneHeadTrackTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[293];
@@ -12403,8 +12049,8 @@ void AIProcess_SetSceneHeadTrackTimer(layout::AIProcess* self, float afTime)
 }
 
 // @f4 0x140e43ef0  game/ai/AIProcess_High.cpp:8061
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset498(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetPCapVoiceFailsafeTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetPCapVoiceFailsafeTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[294];
@@ -12618,13 +12264,13 @@ void AIProcess_ModNumberGuardsArresting_Owner::AIProcess_ModNumberGuardsArrestin
 
 // @f4 0x140e43f70  game/ai/AIProcess_High.cpp:8221
 namespace ns_AIProcess_SetNumberGuardsArresting {
-// The part's setting at +0x478.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x478];
     uint32_t iNumberGuardsPursuing;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -12652,8 +12298,8 @@ void AIProcess::SetArrested(bool abFlag) { if (pHigh) pHigh[0x581] = abFlag; }
 }   // namespace ns_AIProcess_SetArrested
 
 // @f4 0x140e447f0  game/ai/AIProcess_High.cpp:8276
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset581(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetArrested; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetArrested(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1409]) {
         return true;
@@ -12663,13 +12309,13 @@ bool HasOptionalByteAt10Offset581(const uint8_t* const* fields) {
 
 // @f4 0x140e44890  game/ai/AIProcess_High.cpp:8313
 namespace ns_AIProcess_SetBumped {
-// The part's setting at +0x2c8.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x2c8];
     uint32_t eBumped;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -12841,13 +12487,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x224.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x224];
     float fFadeAlpha;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -12904,262 +12550,6 @@ struct AIProcess
     HighProcessData* pHigh;
 };
 
-struct Actor
-{
-    virtual void unknown000();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void unknown260();
-    virtual void unknown268();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC();
-    virtual void GetPreviousDynamicIdleCRCS();
-    virtual void GetFullLODRef();
-    virtual void SetFullLODRef();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void GetCurrentScene();
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetActorWidthOrRefDiameter();
-    virtual void GetActorHeightOrRefBound();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void AddWornOutfitImpl();
-    virtual void AddWornItem();
-    virtual void unknown380();
-    virtual void unknown388();
-    virtual void SetEquipStateLocked();
-    virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject();
-    virtual void Set3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer();
-    virtual void GetLookingAtLocation();
-    virtual void GetMagicCaster();
-    virtual void GetMagicTarget();
-    virtual void IsChild();
-    virtual void GetTemplateActorBase();
-    virtual void SetTemplateActorBase();
-    virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode();
-    virtual void ClampToGround();
-    virtual void DetachHavok();
-    virtual void InitHavok();
-    virtual void Load3D();
-    virtual void Release3DRelatedData();
-    virtual void Set3D();
-    virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach();
-    virtual void unknown458();
-    virtual void unknown460();
-    virtual void GetFullyLoaded3D();
-    virtual void Is3rdPersonVisible();
-    virtual void PopulateGraphProjectsToLoad();
-    virtual void GetTESModel();
-    virtual void GetVisualsRace();
-    virtual void GetPhysicsTransform();
-    virtual void GetBoundMin();
-    virtual void GetBoundMax();
-    virtual void GetBehaviorRootNameOverrides();
-    virtual void GetBehaviorRootNameReplacement();
-    virtual void GetBehaviorRootData();
-    virtual void OnHeadInitialized();
-    virtual void InitNonNPCAnimation();
-    virtual void CheckAndFixSkinAndBoneOrder();
-    virtual void ModifyAnimationUpdateData();
-    virtual void ShouldSaveAnimationOnUnloading();
-    virtual void ShouldSaveAnimationOnSaving();
-    virtual void ShouldPerformRevert();
-    virtual void UpdateAnimation();
-    virtual void CollectPickNodes();
-    virtual void unknown508();
-    virtual void unknown510();
-    virtual void GetCurrentBiped();
-    virtual void SetBiped();
-    virtual void AttachWeapon();
-    virtual void RemoveWeapon();
-    virtual void CreateInventoryList();
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow();
-    virtual void SetObjectReference();
-    virtual void MoveHavok();
-    virtual void GetLinearVelocity();
-    virtual void ApplyMovementDelta();
-    virtual void SetActionComplete();
-    virtual void SetMovementComplete();
-    virtual void Disable();
-    virtual void ResetInventory();
-    virtual void GetCurrent3D();
-    virtual void unknown598();
-    virtual void unknown5a0();
-    virtual void unknown5a8();
-    virtual void unknown5b0();
-    virtual void OnAddCellPerformQueueReference();
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual void TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry();
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual void GetSaveParentCell();
-    virtual void SetParentCell();
-    virtual void IsDead();
-    virtual void ProcessInWater();
-    virtual void ApplyCurrent();
-    virtual void GetDecalGroup();
-    virtual void InitDefaultWornImpl();
-    virtual void HasKeywordHelper();
-    virtual void PlayPickUpSound();
-    virtual void GetHeading();
-    virtual void SetAvoidanceDisabled();
-    virtual void DrawWeaponMagicHands();
-    virtual void SetPosition();
-    virtual void KillDying();
-    virtual void Resurrect();
-    virtual void PutActorInChairBedQuick();
-    virtual void PutActorOnMountQuick();
-    virtual void Update();
-    virtual void UpdateNoAI();
-    virtual void UpdateMotionDrivenState();
-    virtual void UpdateCharacterControllerSimulationSettings();
-    virtual void PotentiallyFixRagdollState();
-    virtual void UpdateNonRenderSafe();
-    virtual void ShouldHandleEquipNow();
-    virtual void SetCrimeGoldValue();
-    virtual void ModCrimeGoldValue();
-    virtual void RemoveCrimeGoldValue();
-    virtual void GetCrimeGoldValue();
-    virtual void GoToPrison();
-    virtual void ServePrisonTime();
-    virtual void PayFine();
-    virtual void GetCurrentEyeLevel();
-    virtual void SetInDialoguewithPlayer();
-    virtual void GetCannibal();
-    virtual void SetCannibal();
-    virtual void GetVampireFeed();
-    virtual void SetVampireFeed();
-    virtual void InitiateVampireFeedPackage();
-    virtual void InitiateCannibalPackage();
-    virtual void GetEyeHeading();
-    virtual void GetEyeAngles();
-    virtual void GetEyeVector();
-    virtual void SetRefraction();
-    virtual void GetAcrobatics();
-    virtual void Get3DUpdateFlag();
-    virtual void DropObject();
-    virtual void PickUpObject();
-    virtual void AttachArrow();
-    virtual void DetachArrow();
-    virtual void ReloadWeapon();
-    virtual void UseAmmo();
-    virtual void CalculateCachedOwnerIsInCombatantFaction();
-    virtual void GetCombatGroup();
-    virtual void SetCombatGroup();
-    virtual void CheckValidTarget();
-    virtual void InitiateDialogue();
-    virtual void EndDialogue();
-    virtual void SetUpTalkingActivatorActor();
-    virtual void InitiateFlee();
-    virtual void InitiateGetUpPackage();
-    virtual void PutCreatedPackage();
-    virtual void UpdateAlpha();
-};
-
 void AIProcess_ForceFadeToNormal(AIProcess* object, Actor* apActor)
 {
     if (object->pHigh != NULL)
@@ -13172,8 +12562,8 @@ void AIProcess_ForceFadeToNormal(AIProcess* object, Actor* apActor)
 }   // namespace ns_AIProcess_ForceFadeToNormal
 
 // @f4 0x140e451b0  game/ai/AIProcess_High.cpp:8386
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset230(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetElevatorFadeTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetElevatorFadeTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[140];
@@ -14158,8 +13548,8 @@ const char* ProcessHolder::AIProcess_GetCurrentHeadTrackTypeString() const {
 }
 
 // @f4 0x140e45ec0  game/ai/AIProcess_High.cpp:9070
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset589(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetForceRotate; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetForceRotate(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1417]) {
         return true;
@@ -14195,13 +13585,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x354.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x354];
     float fDeathForce;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -14380,7 +13770,7 @@ struct HighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -14472,7 +13862,7 @@ struct HighProcessData {
     TESIdleForm* pIdleToPlay;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -14488,6 +13878,7 @@ TESIdleForm* AIProcess::AIProcess_GetCurrentProcessIdle() const
 }   // namespace ns_AIProcess_GetCurrentProcessIdle
 
 // @f4 0x140e46050  game/ai/AIProcess_High.cpp:9141
+// src: PDB 1.10.155 name AIProcess::SetCurrentProcessIdle.
 struct HandlerTarget
 {
     char pad000[0x410];
@@ -14500,8 +13891,8 @@ struct HandlerOwner
     HandlerTarget* pHigh;
 };
 
-// src: reasoned name (stores the handler on the target when one is attached)
-void SetTargetHandler(HandlerOwner* owner, void* handler)
+// description (ours): (stores the handler on the target when one is attached)
+void AIProcess_SetCurrentProcessIdle(HandlerOwner* owner, void* handler)
 {
     if (owner->pHigh)
         owner->pHigh->pIdleToPlay = handler;
@@ -14555,8 +13946,8 @@ extern "C" void AIProcess_SetCurrentProcessIdleTarget(AIProcess_SetCurrentProces
 }
 
 // @f4 0x140e460c0  game/ai/AIProcess_High.cpp:9159
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset490(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetActorLightLevel; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetActorLightLevel(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[292];
@@ -14741,13 +14132,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x59b.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x59b];
     bool bFaceGenLoadPending;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -14941,7 +14332,7 @@ void* GetActorKnowledge_Util(Part* part, void* target)
 int GetActorKnowledge_Util(Part* part);
 #endif
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     Part* pHigh;
@@ -15181,13 +14572,13 @@ int AIProcess::GetCurrentVoiceState() { return pHigh ? *(int*)(pHigh + 0x40) : 0
 
 // @f4 0x140e46e80  game/ai/AIProcess_High.cpp:9839
 namespace ns_AIProcess_SetCurrentVoiceState {
-// The part's setting at +0x40.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x40];
     uint32_t eVoiceState;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -15248,13 +14639,13 @@ extern "C" uint32_t AIProcess_GetCurrentShoutVariation(const AIProcess* self)
 
 // @f4 0x140e46ee0  game/ai/AIProcess_High.cpp:9857
 namespace ns_AIProcess_SetCurrentShoutVariation {
-// The part's setting at +0x50.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x50];
     uint32_t eCurrentShoutVariation;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -15271,8 +14662,8 @@ void AIProcess::AIProcess_SetCurrentShoutVariation(uint32_t aeVariation)
 }   // namespace ns_AIProcess_SetCurrentShoutVariation
 
 // @f4 0x140e46f00  game/ai/AIProcess_High.cpp:9863
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset54(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetVoiceTimeElapsed; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetVoiceTimeElapsed(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[21];
@@ -15316,8 +14707,8 @@ void AIProcess::AIProcess_SetVoiceTimeElapsed(float afTime)
 }   // namespace ns_AIProcess_SetVoiceTimeElapsed
 
 // @f4 0x140e46f40  game/ai/AIProcess_High.cpp:9875
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset58(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetVoiceRecoveryTime; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetVoiceRecoveryTime(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[22];
@@ -15454,7 +14845,7 @@ struct HighProcessData {
     Member member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -15496,10 +14887,6 @@ public:
     T* operator->() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-struct BSFixedString {
-    const char* pData;
 };
 
 class LocalBGSAttackData : public NiRefObject {
@@ -15582,8 +14969,8 @@ void AIProcess::ClearAttackData()
 }   // namespace ns_AIProcess_ClearAttackData
 
 // @f4 0x140e47430  game/ai/AIProcess_High.cpp:10036
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset57B(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::QAllowForceReadyWeapon; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_QAllowForceReadyWeapon(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1403]) {
         return true;
@@ -15603,8 +14990,8 @@ void AIProcess::SetAllowForceReadyWeapon(bool abFlag) { if (pHigh) pHigh[0x57b] 
 }   // namespace ns_AIProcess_SetAllowForceReadyWeapon
 
 // @f4 0x140e47470  game/ai/AIProcess_High.cpp:10061
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset588(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::QProcedureDoesEquip; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_QProcedureDoesEquip(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1416]) {
         return true;
@@ -15647,12 +15034,13 @@ bool AIProcess_GetDialogueQueueEmpty_Owner::AIProcess_GetDialogueQueueEmpty() co
 }
 
 // @f4 0x140e474d0  game/ai/AIProcess_High.cpp:10080
+// src: PDB 1.10.155 name AIProcess::UpdatePassByCameraEffects.
 extern void IMovementState_GetDirectionVector(void *component, NiPoint3 *point, bool alternate);
 extern void IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3(void *component, const void *key, const NiPoint3 *point);
 extern uint8_t FixedStrings_strMovementDirection;
 
 // src: reasoned update of a reference property from its active motion state.
-void UpdateReferenceMotionPoint(const layout::AIProcess* capture, void *reference) {
+void AIProcess_UpdatePassByCameraEffects(const layout::AIProcess* capture, void *reference) {
   if (capture->pHigh) {
     uint8_t *data = static_cast<uint8_t *>(reference);
     void *motion = data + 0x128;
@@ -15681,13 +15069,13 @@ int AIProcess::GetPlayerActionReactionType() { return pHigh ? *(int*)(pHigh + 0x
 
 // @f4 0x140e47550  game/ai/AIProcess_High.cpp:10100
 namespace ns_AIProcess_SetPlayerActionReactionType {
-// The part's setting at +0x2dc.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x2dc];
     uint32_t ePlayerActionReactionType;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -15775,8 +15163,8 @@ void AIProcess::AIProcess_SetLastBumpDirection(float afDirection)
 }   // namespace ns_AIProcess_SetLastBumpDirection
 
 // @f4 0x140e47920  game/ai/AIProcess_High.cpp:10189
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset174(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetLastBumpDirection; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetLastBumpDirection(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[93];
@@ -15796,8 +15184,8 @@ void AIProcess::QueueUpdateMovmentTypeCache(bool abShouldQueue) { if (pHigh) pHi
 }   // namespace ns_AIProcess_QueueUpdateMovmentTypeCache
 
 // @f4 0x140e47960  game/ai/AIProcess_High.cpp:10202
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset597(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::ShouldPerformQueuedMovmentTypeCache; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_ShouldPerformQueuedMovmentTypeCache(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1431]) {
         return true;
@@ -15969,7 +15357,7 @@ struct HighProcessData {
     Crime* pCrimeToReactTo;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -15985,8 +15373,8 @@ Crime* AIProcess::AIProcess_GetCrimeReaction() const
 }   // namespace ns_AIProcess_GetCrimeReaction
 
 // @f4 0x140e47ab0  game/ai/AIProcess_High.cpp:10238
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset58C(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetFreezeGraphLocomotionChannel; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetFreezeGraphLocomotionChannel(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1420]) {
         return true;
@@ -16006,8 +15394,8 @@ void AIProcess::FreezeGraphLocomotionChannel(bool abFreeze) { if (pHigh) pHigh[0
 }   // namespace ns_AIProcess_FreezeGraphLocomotionChannel
 
 // @f4 0x140e47af0  game/ai/AIProcess_High.cpp:10253
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset58D(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetFreezeGraphLocomotionEvents; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetFreezeGraphLocomotionEvents(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1421]) {
         return true;
@@ -16073,8 +15461,8 @@ extern "C" void AIProcess_SetLastGraphMotionVariables(AIProcess_SetLastGraphMoti
 }
 
 // @f4 0x140e47ba0  game/ai/AIProcess_High.cpp:10288
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset53C(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetAbsorbTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetAbsorbTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[335];
@@ -16083,10 +15471,11 @@ float ReadOptionalFloatAt10Offset53C(const float* const* pointers) {
 }
 
 // @f4 0x140e47bc0  game/ai/AIProcess_High.cpp:10295
+// src: PDB 1.10.155 name AIProcess::SetAbsorbTimer.
 // name: clamp >= 0 store
 
-// src: reasoned name (stores a clamped-to-nonnegative float into a node's field when the node exists)
-void SetNonNegativeFloat(layout::AIProcess* self, float value)
+// description (ours): (stores a clamped-to-nonnegative float into a node's field when the node exists)
+void AIProcess_SetAbsorbTimer(layout::AIProcess* self, float value)
 {
     HighProcessData* node = self->pHigh;
     if (node) {
@@ -16427,7 +15816,7 @@ struct HighProcessData {
     MagicItem* MyReanimateData_pReanimateSpell;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -16487,8 +15876,8 @@ void AIProcess::SetFarGeometry(bool abFlags) { if (pHigh) pHigh[0x587] = abFlags
 }   // namespace ns_AIProcess_SetFarGeometry
 
 // @f4 0x140e48330  game/ai/AIProcess_High.cpp:10513
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset587(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::QFarGeometry; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_QFarGeometry(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1415]) {
         return true;
@@ -16503,13 +15892,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x2bc.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x2bc];
     float fCachedActorHeight;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -16698,8 +16087,8 @@ void AIProcess::SetAnimationGraphDelta(const Point3* arAnimDelta, float afTimeDe
 }   // namespace ns_AIProcess_SetAnimationGraphDelta
 
 // @f4 0x140e48430  game/ai/AIProcess_High.cpp:10560
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset534(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::QAnimationHeadingMod; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_QAnimationHeadingMod(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[333];
@@ -16899,8 +16288,8 @@ void AIProcess::AIProcess_SetAnimationHeadingMod(float afAnimationHeadingMod)
 }   // namespace ns_AIProcess_SetAnimationHeadingMod
 
 // @f4 0x140e48470  game/ai/AIProcess_High.cpp:10570
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset52C(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::QAnimationPitchMod; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_QAnimationPitchMod(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[331];
@@ -17099,8 +16488,8 @@ void AIProcess::AIProcess_SetAnimationPitchMod(float afAnimationPitchMod)
 }   // namespace ns_AIProcess_SetAnimationPitchMod
 
 // @f4 0x140e484b0  game/ai/AIProcess_High.cpp:10580
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset530(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::QAnimationRollMod; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_QAnimationRollMod(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[332];
@@ -17312,7 +16701,7 @@ struct HighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -17564,7 +16953,7 @@ struct ValueTarget
     uint32_t m_uiField2C0;  // 0x2c0
 };
 
-// src: reasoned name — copies the global float's bit pattern into the target word.
+// src: PDB 1.10.155 (name) — copies the global float's bit pattern into the target word.
 void AIProcess::ResetBumpTimer()
 {
     ValueTarget* target = (ValueTarget*)pHigh;
@@ -17748,8 +17137,8 @@ void AIProcess::AIProcess_SetVoiceTimer(float afTime)
 }   // namespace ns_AIProcess_SetVoiceTimer
 
 // @f4 0x140e485e0  game/ai/AIProcess_High.cpp:10595
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset3F0(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetVoiceTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetVoiceTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[252];
@@ -17950,8 +17339,8 @@ void AIProcess::AIProcess_SetHitReactionTimer(float afTime)
 }   // namespace ns_AIProcess_SetHitReactionTimer
 
 // @f4 0x140e48620  game/ai/AIProcess_High.cpp:1983
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset540(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetHitReactionTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetHitReactionTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[336];
@@ -17960,8 +17349,8 @@ float ReadOptionalFloatAt10Offset540(const float* const* pointers) {
 }
 
 // @f4 0x140e48640  game/ai/AIProcess_High.cpp:10658
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset56E(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetSkippedLastUpdate; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetSkippedLastUpdate(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1390]) {
         return true;
@@ -17982,14 +17371,14 @@ void AIProcess::SetSkippedLastUpdate(bool abVal) { if (pHigh) pHigh[0x56e] = abV
 
 // @f4 0x140e48680  game/ai/AIProcess_High.cpp:3999
 // Sets a flag and optionally copies a dword value from a source structure.
-// src: reasoned name
+// src: PDB 1.10.155 name AIProcess::QueuePlayerActivation.
 struct AIProcess
 {
     char pad0[0x10];
-    void* pHigh; // +0x10
+    HighProcessData* pHigh; // +0x10
 };
 
-void SetFlagAndCopyValue(void* pThis, unsigned char flag, void* pSrc)
+void AIProcess_QueuePlayerActivation(void* pThis, unsigned char flag, void* pSrc)
 {
     void* pTarget = *(void**)((char*)pThis + 0x10);
     if (pTarget == 0)
@@ -18013,13 +17402,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x583.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x583];
     bool bQueuedActivation;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18047,7 +17436,7 @@ struct HighProcessData {
     BGSAnimationSequencer member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18101,13 +17490,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x374.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x374];
     float fMaxAlpha;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18129,13 +17518,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x593.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x593];
     bool bPlayerActivated;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18820,7 +18209,7 @@ struct HighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18849,7 +18238,7 @@ struct HighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18878,7 +18267,7 @@ struct HighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18907,7 +18296,7 @@ struct HighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18936,7 +18325,7 @@ struct HighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18986,8 +18375,8 @@ extern "C" bool AIProcess_QPathingIdleSelectionEnums(const AIProcess* self, Idle
 }   // namespace ns_AIProcess_QPathingIdleSelectionEnums
 
 // @f4 0x140e48e90  game/ai/AIProcess_High.cpp:10777
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset59F(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetPathingRequestedQuickTurn; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetPathingRequestedQuickTurn(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1439]) {
         return true;
@@ -19044,8 +18433,8 @@ void AIProcess_ClearCachedPathingLocation(Outer* self)
 }
 
 // @f4 0x140e492d0  game/ai/AIProcess_High.cpp:18742
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset57F(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetApproachingAutoTeleportDoor; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetApproachingAutoTeleportDoor(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1407]) {
         return true;
@@ -19161,7 +18550,7 @@ struct HighProcessData {
     TESIdleForm* pTalkIdle;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -19575,8 +18964,8 @@ void AIProcess::AIProcess_SetIdleChatterTimer(float afTimer)
 }   // namespace ns_AIProcess_SetIdleChatterTimer
 
 // @f4 0x140e49fe0  game/ai/AIProcess_High.cpp:18881
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset36C(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetIdleChatterTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetIdleChatterTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[219];

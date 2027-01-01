@@ -369,7 +369,7 @@ extern "C" {
 // Stand-in interfaces: the second virtual slot is the one the engine calls here.
 struct IScaleQuery {
     virtual float slot0() { return 0.0f; }
-    virtual float slot1(void* guard) { return 0.0f; }
+    virtual float GetActorValue(void* guard) { return 0.0f; }
 };
 
 struct IStateQuery {
@@ -446,7 +446,7 @@ void BGSEntryPointFunction_SetToActorValueMultFunction(SourceObj* source, uint32
 
     if (matched != nullptr && pinfo != nullptr)
     {
-        const float value = matched->scalePart.slot1(pinfo) * fmult;
+        const float value = matched->scalePart.GetActorValue(pinfo) * fmult;
         *static_cast<float*>(first) = value;
         SendPerkEntryRun(context, nullptr, source);
     }
@@ -3141,7 +3141,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142b6d2a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction()
 {
@@ -3149,7 +3149,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPoi
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction
 
 // @f4 0x142b6d2b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction()
 {
@@ -3157,7 +3157,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPoin
 
 // @f4 0x142b6d2c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction()
 {

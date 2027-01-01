@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSMovementType in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
@@ -1136,13 +1137,6 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_ctor(void* a
 
 // @f4 0x14056d540  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BGSMovementType {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr
 {
@@ -1445,7 +1439,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSMovementType(ChainTarget* apEntry, 
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSMovementType
 
@@ -1772,12 +1766,13 @@ void BSTScatterTableKernel_InitializeTable_BGSMovementType(ArrayObject* obj, voi
 }
 
 // @f4 0x14056dd60  bspathfinding/MovementDefines.h:119
+// src: PDB 1.10.155 name Movement::MaxSpeeds::ModifyAllSpeeds.
 struct WeightTable {
     float Speeds[7][4];
 };
 
-// src: reasoned name (scales a 7x4 weight table by a non-negative factor)
-void ScaleWeightTable(WeightTable* table, float afMultiplier)
+// description (ours): (scales a 7x4 weight table by a non-negative factor)
+void Movement_MaxSpeeds_ModifyAllSpeeds(WeightTable* table, float afMultiplier)
 {
     if (afMultiplier >= 0.0f) {
         for (int i = 0; i < 7; ++i)
@@ -2182,7 +2177,7 @@ void init_sMovementTypeFactory()
 
 // @f4 0x142b6d470
 namespace ns_atexit_BGSMovementType_MovementTypeMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMovementType::MovementTypeMap'
 
 extern char BGSMovementType_MovementTypeMap_at_8;
 void BSTScatterTableBase_dtor_BGSMovementType(void *object);

@@ -1733,7 +1733,7 @@ void BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTArray(ChainTarget* ap
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTArray
 
@@ -2588,7 +2588,7 @@ void init_ProjectFileInfoRootPathSC()
 
 // @f4 0x142bfc6f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationFileLookupSingleton {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationFileLookupSingleton()
 {
@@ -2626,7 +2626,7 @@ extern "C" void atexit_EmptyAS()
 
 // @f4 0x142bfc770
 namespace ns_atexit_ProjectFileInfoRootPathSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ProjectFileInfoRootPathSC'
 
 extern char ProjectFileInfoRootPathSC;
 void BSFixedString_dtor(void *object);

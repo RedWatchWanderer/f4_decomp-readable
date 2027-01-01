@@ -17,7 +17,7 @@ void cleanupLoadedObjecthclVolumeConstraintApplyData()
 
 // @f4 0x141e04b40  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintReflection.cpp:172
 namespace ns_cleanupLoadedObjecthclVolumeConstraint {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclVolumeConstraint;
 
@@ -202,102 +202,30 @@ void* DeletehclVolumeConstraint(void* object, uint32_t flags) {
 // @f4 0x141e04e50  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate {
 struct ApplyData { const char* name; int type; const char* valueClass; int flags; };
-struct hkMemoryAllocator {
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hclVolumeConstraint_ApplyData {
-    ApplyData* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void hkArrayBase_hclVolumeConstraint_ApplyData::hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(ApplyData));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate::ApplyData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141e04eb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate {
 struct FrameData { const char* name; int type; const char* valueClass; int flags; };
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hclVolumeConstraint_FrameData
-{
-    FrameData* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hclVolumeConstraint_FrameData::hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(FrameData));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate::FrameData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141e04f30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ApplyData {
-struct hkArray_hclVolumeConstraint_ApplyData {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct ApplyData {
+    uint64_t f[4];   // size 0x20
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_ApplyData(hkArray_hclVolumeConstraint_ApplyData* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 32);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_ApplyData
+template void hkArray<ns_hkArray_clearAndDeallocate_ApplyData::ApplyData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141e04f90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_FrameData {
-struct hkArray_hclVolumeConstraint_FrameData {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct FrameData {
+    uint64_t f[4];   // size 0x20
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_FrameData(hkArray_hclVolumeConstraint_FrameData* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 32);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_FrameData
+template void hkArray<ns_hkArray_clearAndDeallocate_FrameData::FrameData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0feb0  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintReflection.cpp:107
 extern unsigned char hclVolumeConstraint_ApplyDataClass_Members[];

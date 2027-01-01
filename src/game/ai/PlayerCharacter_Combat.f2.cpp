@@ -1,4 +1,7 @@
 // Functions of game/ai/PlayerCharacter_Combat in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -416,31 +419,6 @@ class ActorStance {
 public:
     bool ucStance, ucStanceModifier, bMirrored;
     ActorStance(bool x, bool y, bool z) : ucStance(x), ucStanceModifier(y), bMirrored(z) {}
-};
-
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3(const NiPoint3 &o) : x(o.x), y(o.y), z(o.z) {}
-    NiPoint3 &operator=(const NiPoint3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-    NiPoint3 operator+(const NiPoint3 &o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
-    NiPoint3 operator-(const NiPoint3 &o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    NiPoint3 operator*(float s) const { return NiPoint3(x * s, y * s, z * s); }
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 Cross(const NiPoint3 &o) const { return NiPoint3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-    float Unitize() {
-        float len = Length();
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv; y *= inv; z *= inv;
-            return len;
-        }
-        x = 0.0f; y = 0.0f; z = 0.0f;
-        return 0.0f;
-    }
 };
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {

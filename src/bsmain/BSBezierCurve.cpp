@@ -1,4 +1,5 @@
 // Functions of bsmain/BSBezierCurve in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -13,6 +14,7 @@
 #include "BSFixedString.h"
 #include "shared/Member18_Object.h"
 #include "types/BSBezierCurve.h"
+#include "BSTArray.inl"
 
 // @f4 0x141cf7a60  bsmain/BSBezierCurve.cpp:48
 namespace ns_BSBezierCurve_ctor {
@@ -266,21 +268,11 @@ uint32_t BezierSampleArray::Add()
 
 // @f4 0x141cf8a80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_AddUninitialized {
-struct BSBezierCurve_Sample;  // BSBezierCurve::Sample
-
-// BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator>
-struct BSBezierCurve_SampleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Sample {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSBezierCurve_SampleArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSBezierCurve::Sample) */);
-}
 }   // namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_AddUninitialized::Sample, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141cf8ac0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSBezierCurve {
@@ -335,8 +327,8 @@ void BSBezierCurve_Sample_SetApproximateDistance(void* self, float afApprox)
 }
 
 // @f4 0x141cf8b20  bsmain/BSBezierCurve.h:52
-// src: REASONED copies the observed fields in order.
-void CopyDword0To0And4To4And8To8(uint32_t* dest, const uint32_t* arPos) {
+// src: PDB 1.10.155 name BSBezierCurve::Sample::SetPosition; description (ours): copies the observed fields in order.
+void BSBezierCurve_Sample_SetPosition(uint32_t* dest, const uint32_t* arPos) {
     dest[0] = arPos[0];
     dest[1] = arPos[1];
     dest[2] = arPos[2];

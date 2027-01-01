@@ -11,7 +11,7 @@ struct SourceVTable {
     void (*GetText)(void* self, class BSFixedString* text);  // 0x08
 };
 
-// A one-pointer string value.  src: reasoned name
+// A one-pointer string value.  src: PDB 1.10.155 (name)
 class BSFixedString {
 public:
     BSFixedString& operator=(const char* text) throw();

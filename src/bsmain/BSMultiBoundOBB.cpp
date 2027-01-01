@@ -1,4 +1,7 @@
 // Functions of bsmain/BSMultiBoundOBB in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -296,34 +299,6 @@ unsigned int BSMultiBoundOBB_QType(const BSMultiBoundOBB*)
 
 // @f4 0x141cacc90  bsmain/BSMultiBoundOBB.cpp:180
 namespace ns_BSMultiBoundOBB_GetVertices {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator*=(float factor) {
-    x *= factor;
-    y *= factor;
-    z *= factor;
-    return *this;
-  }
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  void operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-  }
-  void operator-=(const NiPoint3 &p) {
-    x -= p.x;
-    y -= p.y;
-    z -= p.z;
-  }
-  NiPoint3(float xValue, float yValue, float zValue)
-      : x(xValue), y(yValue), z(zValue) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 struct BoxVector {
   NiPoint3 value;
   float w;
@@ -503,7 +478,7 @@ class BSMultiBoundOBB;
 struct VTable
 {
     void* unk00[0x30];
-    void (*transform)(BSMultiBoundOBB* object, NiPoint3A* point);
+    void (*SetCenter)(BSMultiBoundOBB* object, NiPoint3A* point);
 };
 
 struct BoundBase { virtual ~BoundBase(); };
@@ -556,7 +531,7 @@ bool BSMultiBoundOBB::MoveToWorld(const NiTransform& akWorld)
 
     __m128 result = vy;
     VTable* vtable = *reinterpret_cast<VTable**>(this);
-    vtable->transform(this, reinterpret_cast<NiPoint3A*>(&result));
+    vtable->SetCenter(this, reinterpret_cast<NiPoint3A*>(&result));
 
     __m128 scale = _mm_set_ps1(akWorld.m_fScale);
     __m128 scaled = _mm_load_ps(&HalfExtents.x);

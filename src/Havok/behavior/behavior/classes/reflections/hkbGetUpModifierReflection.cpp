@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 // @f4 0x141de4220  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierReflection.cpp:185
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbGetUpModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbGetUpModifier(void* apThis)
 
 // @f4 0x141de4240  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierReflection.cpp:191
 namespace ns_cleanupLoadedObjecthkbGetUpModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbGetUpModifier;
 

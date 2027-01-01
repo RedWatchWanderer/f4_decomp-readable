@@ -53,6 +53,7 @@ Object* bnet_Network_ThreadContainer_ThreadAllocator_ctor_NetworkLoop(Object* ap
 }   // namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_ctor_NetworkLoop
 
 // @f4 0x1425f5320
+// src: PDB 1.10.155 name bnet::Network::ThreadContainer::ThreadAllocator::NewArray.
 struct Entry
 {
     char data[0xd588];
@@ -101,8 +102,8 @@ struct Context
 
 extern void* (*bnet_impl_Memory_s_allocator)(uint64_t size);
 
-// src: reasoned name (allocates count results, constructs each from its table entry and caches the result value in the entry) 0x1425f5320
-bnet_Thread_ctor_NetworkLoop::Result* BuildEntryResults(Context* ctx, uint64_t count)
+// description (ours): (allocates count results, constructs each from its table entry and caches the result value in the entry) 0x1425f5320
+bnet_Thread_ctor_NetworkLoop::Result* bnet_Network_ThreadContainer_ThreadAllocator_NewArray(Context* ctx, uint64_t count)
 {
     if (!ctx->table)
         return 0;

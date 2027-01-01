@@ -38,7 +38,7 @@
 class hkaAnimation;
 
 // @f4 0x1418aa030  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1864
-// Same code as 0x1400d9fc0 (matched). Original name unknown.
+// Same code as 0x1400d9fc0 (matched). Original: hkbClipTrigger::hkbClipTrigger
 void* hkbClipTrigger_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
@@ -3266,7 +3266,7 @@ void target(hkbClipTrigger* self) {
 
 // @f4 0x1418af4c0  Havok/animation/animation/animation/hkaAnimationBinding.h:28
 namespace ns_hkaAnimationBinding_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3296,7 +3296,7 @@ void hkaAnimationBinding_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418af4f0  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.h:221
 namespace ns_hkaDefaultAnimationControlMapperData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3326,7 +3326,7 @@ void hkaDefaultAnimationControlMapperData_operator_new(unsigned long long nbytes
 
 // @f4 0x1418af520  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.h:20
 namespace ns_hkaReferencePoseAnimation_operator_new_hkbClipGenerator {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3356,7 +3356,7 @@ void hkaReferencePoseAnimation_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418af550  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:110
 namespace ns_hkbClipGenerator_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3386,7 +3386,7 @@ void hkbClipGenerator_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418af580  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:90
 namespace ns_hkbClipTriggerArray_operator_new_hkbClipGenerator {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3455,7 +3455,7 @@ void hkaAnimationBinding_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418af640  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:110
@@ -3470,7 +3470,7 @@ void hkbClipGenerator_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418af690  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:34
@@ -3502,7 +3502,7 @@ void hkbClipTriggerArray_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418af930  Havok/common/base/types/hkrefptr.inl:109
@@ -3966,8 +3966,6 @@ void hkArrayBase_hkbClipGenerator_Echo_clearAndDeallocate(PooledPairArray* array
 
 // @f4 0x1418b0000  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbClipTrigger_clearAndDeallocate {
-
-
 // class key unknown (no RTTI)
 class hkbClipTrigger {
 public:
@@ -3975,56 +3973,16 @@ public:
     hkRefPtr<hkReferencedObject> m_object;  // src: reasoned (the one member with a destructor)
     uint8_t pad18[0x8];  // src: reasoned (the loop step)
 };
-
-// Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
-namespace hkTrait {
-template <int VALUE>
-struct TraitBool {
-};
-}
-
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void clear();
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Destroys every item and frees the heap block (unless the array does not own it).  src: modding community (Buffout 4 PDB)
-template <>
-void hkArrayBase<hkbClipTrigger>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    hkbClipTrigger* elements = m_data;
-    for (int i = m_size - 1; i >= 0; i--) {
-        elements[i].~hkbClipTrigger();
-    }
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hkbClipTrigger)));
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_hkbClipTrigger_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkbClipTrigger_clearAndDeallocate::hkbClipTrigger>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418b00e0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbClipTrigger_pushBack {
-extern "C" void hkArrayUtil_reserveMore(hkMemoryAllocator& alloc, void* array, int size);
-
 class hkbEventPayload : public hkReferencedObject
 {
 public:
     virtual ~hkbEventPayload();
 };
-
 struct hkbEventBase
 {
     int m_id;
@@ -4042,7 +4000,6 @@ struct hkbEventBase
         m_payload = newPayload;
     }
 };
-
 struct hkbEventProperty : public hkbEventBase
 {
     __forceinline __declspec(nothrow) hkbEventProperty(const hkbEventProperty& other)
@@ -4050,7 +4007,6 @@ struct hkbEventProperty : public hkbEventBase
     {
     }
 };
-
 struct hkbClipTrigger
 {
     float m_localTime;
@@ -4068,91 +4024,32 @@ struct hkbClipTrigger
     {
     }
 };
-
-class hkArrayBase_hkbClipTrigger
-{
-public:
-    void hkArrayBase_hkbClipTrigger_pushBack(hkMemoryAllocator& alloc, const hkbClipTrigger& t);
-
-private:
-    hkbClipTrigger* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayBase_hkbClipTrigger::hkArrayBase_hkbClipTrigger_pushBack(hkMemoryAllocator& alloc, const hkbClipTrigger& t)
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-    {
-        hkArrayUtil_reserveMore(alloc, this, sizeof(hkbClipTrigger));
-    }
-    hkbClipTrigger* const dst = m_data + m_size;
-    if (dst)
-    {
-        new (dst) hkbClipTrigger(t);
-    }
-    ++m_size;
-}
 }   // namespace ns_hkArrayBase_hkbClipTrigger_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkbClipTrigger_pushBack::hkbClipTrigger>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkbClipTrigger_pushBack::hkbClipTrigger&);
 
 // @f4 0x1418b01f0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbClipGenerator_Echo_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hkbClipGenerator_Echo {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Echo {
+    uint64_t f[2];   // size 0x10
 };
-
-int32_t* hkArrayBase_hkbClipGenerator_Echo_reserve(hkArrayBase_hkbClipGenerator_Echo* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x10);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hkbClipGenerator_Echo_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbClipGenerator_Echo_reserve::Echo>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418b0240  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbClipTrigger_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hkbClipTrigger {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hkbClipTrigger {
+    uint64_t f[4];   // size 0x20
 };
-
-int32_t* hkArrayBase_hkbClipTrigger_reserve(hkArrayBase_hkbClipTrigger* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x20);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hkbClipTrigger_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbClipTrigger_reserve::hkbClipTrigger>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418b0290  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbClipGenerator_Echo_setSize {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-struct hkArrayBase_hkbClipGenerator_Echo { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArrayBase_hkbClipGenerator_Echo_setSize(hkArrayBase_hkbClipGenerator_Echo* self, void* alloc, int numElem) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
-        int32_t res;
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
-    }
-    self->m_size = numElem;
-}
+struct Echo {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_hkArrayBase_hkbClipGenerator_Echo_setSize
+template void hkArrayBase<ns_hkArrayBase_hkbClipGenerator_Echo_setSize::Echo>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1418b0440  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbClipTrigger_clear {
@@ -4190,8 +4087,6 @@ public:
         };
     };
 };
-
-
 // class key unknown (no RTTI)
 class hkbClipTrigger {
 public:
@@ -4199,90 +4094,24 @@ public:
     hkRefPtr<hkReferencedObject> m_object;  // src: reasoned (the one member with a destructor)
     uint8_t pad18[0x8];  // src: reasoned (the loop step)
 };
-
-// Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
-namespace hkTrait {
-template <int VALUE>
-struct TraitBool {
-};
-}
-
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void clear();
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Destroys every item; keeps the block.  src: modding community (Buffout 4 PDB)
-template <>
-void hkArrayBase<hkbClipTrigger>::clear()
-{
-    hkbClipTrigger* elements = m_data;
-    for (int i = m_size - 1; i >= 0; i--) {
-        elements[i].~hkbClipTrigger();
-    }
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hkbClipTrigger_clear
+template void hkArrayBase<ns_hkArrayBase_hkbClipTrigger_clear::hkbClipTrigger>::clear();
 
 // @f4 0x1418b04f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaAnimationSampleOnlyJob {
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkaAnimationSampleOnlyJob_AnimationData {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    // Resets element count to zero and deallocates owned array storage.
-    // src: reasoned name
-    void ClearAndDeallocate();
+struct AnimationData {
+    uint64_t f[30];   // size 0xf0
 };
-
-void hkArray_hkaAnimationSampleOnlyJob_AnimationData::ClearAndDeallocate() {
-    int32_t cap = m_capacityAndFlags;
-    m_size = 0;
-    if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0xf0);
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    } else {
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    }
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkaAnimationSampleOnlyJob
+template void hkArray<ns_hkArray_clearAndDeallocate_hkaAnimationSampleOnlyJob::AnimationData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418b0560  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbClipGenerator {
-struct hkArray_hkbClipGenerator_Echo {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Echo {
+    uint64_t f[2];   // size 0x10
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hkbClipGenerator(hkArray_hkbClipGenerator_Echo* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkbClipGenerator
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbClipGenerator::Echo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418b05c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_clearAndDeallocate {
@@ -4417,7 +4246,7 @@ struct hkbClipGenerator {
     float getEndOfClipLocalTime();
 };
 
-// src: reasoned; hkbClipGenerator_getDurationLocalTime's value plus the data +0x9c bonus. Name unknown.
+// src: reasoned; hkbClipGenerator_getDurationLocalTime's value plus the data +0x9c bonus.
 float hkbClipGenerator::getEndOfClipLocalTime()
 {
     return hkbClipGenerator_getDurationLocalTime(this) + m_animationControl->m_cropStartAmountLocalTime;
@@ -4667,19 +4496,11 @@ void hkRefPtr_hkbClipTriggerArray_setAndDontIncrementRefCount(hkbClipTriggerArra
 
 // @f4 0x1418b0e60  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_setSize {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray_hkbClipGenerator_Echo { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_setSize(hkArray_hkbClipGenerator_Echo* self, int numElem) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
-        int32_t res;
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
-    }
-    self->m_size = numElem;
-}
+struct Echo {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_setSize::Echo, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x1418b0ec0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_setSize {

@@ -609,7 +609,7 @@ public:
     virtual void* GetParentCell() const;
     virtual void* GetWorldSpace() const;
     virtual void unknownVirtual050();
-    virtual float unknown058() const;
+    virtual float GetRadius() const;
     virtual void unknownVirtual060();
     virtual bool GetPathingShouldOrientAtEnd() const;
     virtual void unknownVirtual070();
@@ -1106,7 +1106,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                                 bpreferred = initActorLocationVisitor.bPreferredTrisOnly;
                                 if (pintcell || pworld)
                                 {
-                                    float fResultDistance = plocation->unknown058();
+                                    float fResultDistance = plocation->GetRadius();
                                     fVisitDistance = fResultDistance > 5000.0f ? 5000.0f : fResultDistance;
                                 }
                             }

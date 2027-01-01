@@ -124,7 +124,7 @@ struct IVirtualMachine
 struct CastSpellVtbl
 {
     void* pad[0x67];
-    uint32_t (*GetCastingType)(CastSpell* spell);
+    uint32_t (*GetSpellType)(CastSpell* spell);
 };
 
 struct CastSpell
@@ -173,7 +173,7 @@ void GameScript_CastHelper(CastSpell* apSpell, TESObjectREFR* apCaster, TESObjec
 {
     if (apCaster)
     {
-        uint32_t type = apSpell->vt->GetCastingType(apSpell);
+        uint32_t type = apSpell->vt->GetSpellType(apSpell);
         if (type == 1 || type == 4 || type == 10)
         {
             GameScript_LogFormError_TESForm(apSpell, "Spell is permanent (e.g. an ability/addiction/disease) and cannot be Cast.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
@@ -437,7 +437,7 @@ struct Holder {
 // Reports entry 25 as "Spell".  src: STRING "Spell"
 void GameScript_BindSpellItemTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(25, "Spell");
+    holder->pPtr->RegisterObjectType(25, "Spell");
 }
 
 // @f4 0x1413e7a90  game/script/bindings/BGSSpellItemBindings.cpp:232
@@ -449,9 +449,9 @@ struct SpellNative;
 struct PapyrusVM;
 struct VMDispatch {
     void (*operations[27])();
-    void (*bind)(PapyrusVM*, SpellNative*);
+    void (*BindNativeMethod)(PapyrusVM*, SpellNative*);
     void (*reserved)();
-    void (*setTaskletCallable)(PapyrusVM*, const char*, const char*, bool);
+    void (*SetCallableFromTasklets)(PapyrusVM*, const char*, const char*, bool);
 };
 struct PapyrusVM { VMDispatch* methods; };
 
@@ -540,13 +540,13 @@ struct HostileNative : SpellNative {
 void GameScript_BindSpellItemToScript(PapyrusVM** apVM) {
     HeapContext context(23);
     SpellNative *cast = new CastNative(apVM);
-    (*apVM)->methods->bind(*apVM, cast);
-    (*apVM)->methods->setTaskletCallable(*apVM, "Spell", "Cast", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, cast);
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, "Spell", "Cast", true);
     SpellNative *remote = new RemoteCastNative(apVM);
-    (*apVM)->methods->bind(*apVM, remote);
-    (*apVM)->methods->setTaskletCallable(*apVM, "Spell", "RemoteCast", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, remote);
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, "Spell", "RemoteCast", true);
     SpellNative *hostile = new HostileNative("IsHostile", GameScript_BindSpellItemToScript_mem_Spell_IsHostile_Spell_IsHostile);
-    (*apVM)->methods->bind(*apVM, hostile);
+    (*apVM)->methods->BindNativeMethod(*apVM, hostile);
     context.restore();
 }
 }   // namespace ns_GameScript_BindSpellItemToScript
@@ -1995,7 +1995,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf9c40
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSSpellItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSSpellItemBindings;
 void BSFixedString_dtor(void *object);
@@ -2028,7 +2028,7 @@ void CastFunctorFactory_DestroyGlobal()
 
 // @f4 0x142bf9c80
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSSpellItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSSpellItemBindings;
 void BSFixedString_dtor(void *object);
@@ -2038,7 +2038,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSSpellItemBindings() { BSFixed
 
 // @f4 0x142bf9c90
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSSpellItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSSpellItemBindings;
 void BSFixedString_dtor(void *object);
@@ -2048,7 +2048,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSSpellItemBindings() { BSFixedStr
 
 // @f4 0x142bf9ca0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSSpellItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSSpellItemBindings;
 void BSFixedString_dtor(void *object);
@@ -2058,7 +2058,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSSpellItemBindings() { BSFixedSt
 
 // @f4 0x142bf9cb0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSpellItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSSpellItemBindings;
 void BSFixedString_dtor(void *object);
@@ -2068,7 +2068,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSpellItemBindings
 
 // @f4 0x142bf9cc0
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSSpellItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSSpellItemBindings;
 void BSFixedString_dtor(void *object);

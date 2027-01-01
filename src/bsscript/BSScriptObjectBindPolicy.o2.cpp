@@ -9011,6 +9011,7 @@ void BSScript_IVMObjectBindInterface_dtor(void* self)
 }
 
 // @f4 0x1426e2180  bsscript/BSScriptObjectBindPolicy.cpp:470
+// src: PDB 1.10.155 name BSScript::ObjectBindPolicy::~ObjectBindPolicy.
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -9030,7 +9031,7 @@ extern uint8_t BSTScatterTableKernel_NoOpFunctor_BSTSmallSharedArray_BoundScript
 extern "C" void __fastcall BSTScatterTableBase_KillTable_ClearAttachedScriptsFunctor(void* sub, uint64_t* tmp, uint8_t flag);
 extern "C" void __fastcall BSTScatterTableBase_KillTable_BSTSmallSharedArray_BoundScript(void* sub, void* fn, uint8_t flag);
 
-void __fastcall LocalTarget(Obj_26e2180* self) {
+void __fastcall BSScript_ObjectBindPolicy_dtor(Obj_26e2180* self) {
     self->vtbl = &BSScript_ObjectBindPolicy_vftable;
     {
         LockGuard guard(&self->kAttachedScriptsLock);
@@ -11804,7 +11805,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptO
     self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -12364,7 +12365,7 @@ InitObject* BSTScrapHashMap_ctor_BSFixedString_BoundScript(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

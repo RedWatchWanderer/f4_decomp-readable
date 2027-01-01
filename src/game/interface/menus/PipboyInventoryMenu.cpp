@@ -2030,7 +2030,7 @@ struct ObjectWithValue28 {
     uint32_t value;
 };
 
-uint32_t ReadValue28(const ObjectWithValue28* object);
+uint32_t PipboyArray_GetSize(const ObjectWithValue28* object);
 
 void BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(BSTArrayHeapAllocator* array, uint32_t count);
 
@@ -2042,11 +2042,11 @@ void PipboyArray_CopyPrimitivesTo_unsigned_int(ObjectWithValue28* object, BSTArr
         *(uint32_t*)((char*)array + 0x10) = 0;
     }
 
-    uint32_t count = ReadValue28(object);
+    uint32_t count = PipboyArray_GetSize(object);
     BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(array, count);
 
     uint32_t i = 0;
-    uint32_t limit = ReadValue28(object);
+    uint32_t limit = PipboyArray_GetSize(object);
     if (limit != 0)
     {
         do
@@ -2059,7 +2059,7 @@ void PipboyArray_CopyPrimitivesTo_unsigned_int(ObjectWithValue28* object, BSTArr
                 dest[i] = item->value;
             }
             ++i;
-            limit = ReadValue28(object);
+            limit = PipboyArray_GetSize(object);
         } while (i < limit);
     }
 }
@@ -3561,7 +3561,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 
 // @f4 0x142bced70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyInventoryMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyInventoryMenu()
 {
@@ -3570,7 +3570,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyInven
 
 // @f4 0x142bced80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyInventoryMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyInventoryMenu()
 {
@@ -3579,7 +3579,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyInvent
 
 // @f4 0x142bced90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyInventoryMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyInventoryMenu()
 {
@@ -3588,7 +3588,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyInventoryMe
 
 // @f4 0x142bceda0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyInventoryMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyInventoryMenu()
 {
@@ -3597,7 +3597,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyInventoryMe
 
 // @f4 0x142bcedb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyInventoryMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyInventoryMenu()
 {
@@ -3606,7 +3606,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyInvento
 
 // @f4 0x142bcedc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyInventoryMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyInventoryMenu()
 {
@@ -3615,7 +3615,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyInve
 
 // @f4 0x142bcedd0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformAmmoCountKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformAmmoCountKeySC'
 
 extern char PipboyInventoryMenu_ScaleformAmmoCountKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3625,7 +3625,7 @@ void atexit_PipboyInventoryMenu_ScaleformAmmoCountKeySC() { BSFixedStringCS_dtor
 
 // @f4 0x142bcede0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformAmmoTextKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformAmmoTextKeySC'
 
 extern char PipboyInventoryMenu_ScaleformAmmoTextKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3635,7 +3635,7 @@ void atexit_PipboyInventoryMenu_ScaleformAmmoTextKeySC() { BSFixedStringCS_dtor(
 
 // @f4 0x142bcedf0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformCanFavoriteKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformCanFavoriteKeySC'
 
 extern char PipboyInventoryMenu_ScaleformCanFavoriteKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3645,7 +3645,7 @@ void atexit_PipboyInventoryMenu_ScaleformCanFavoriteKeySC() { BSFixedStringCS_dt
 
 // @f4 0x142bcee00
 namespace ns_atexit_PipboyInventoryMenu_ScaleformComponentFormIDKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformComponentFormIDKeySC'
 
 extern char PipboyInventoryMenu_ScaleformComponentFormIDKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3655,7 +3655,7 @@ void atexit_PipboyInventoryMenu_ScaleformComponentFormIDKeySC() { BSFixedStringC
 
 // @f4 0x142bcee10
 namespace ns_atexit_PipboyInventoryMenu_ScaleformComponentOwnersKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformComponentOwnersKeySC'
 
 extern char PipboyInventoryMenu_ScaleformComponentOwnersKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3665,7 +3665,7 @@ void atexit_PipboyInventoryMenu_ScaleformComponentOwnersKeySC() { BSFixedStringC
 
 // @f4 0x142bcee20
 namespace ns_atexit_PipboyInventoryMenu_ScaleformComponentsKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformComponentsKeySC'
 
 extern char PipboyInventoryMenu_ScaleformComponentsKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3675,7 +3675,7 @@ void atexit_PipboyInventoryMenu_ScaleformComponentsKeySC() { BSFixedStringCS_dto
 
 // @f4 0x142bcee30
 namespace ns_atexit_PipboyInventoryMenu_ScaleformCountKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformCountKeySC'
 
 extern char PipboyInventoryMenu_ScaleformCountKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3685,7 +3685,7 @@ void atexit_PipboyInventoryMenu_ScaleformCountKeySC() { BSFixedStringCS_dtor(&Pi
 
 // @f4 0x142bcee40
 namespace ns_atexit_PipboyInventoryMenu_ScaleformDamageTypeKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformDamageTypeKeySC'
 
 extern char PipboyInventoryMenu_ScaleformDamageTypeKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3695,7 +3695,7 @@ void atexit_PipboyInventoryMenu_ScaleformDamageTypeKeySC() { BSFixedStringCS_dto
 
 // @f4 0x142bcee50
 namespace ns_atexit_PipboyInventoryMenu_ScaleformDiffRatingKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformDiffRatingKeySC'
 
 extern char PipboyInventoryMenu_ScaleformDiffRatingKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3705,7 +3705,7 @@ void atexit_PipboyInventoryMenu_ScaleformDiffRatingKeySC() { BSFixedStringCS_dto
 
 // @f4 0x142bcee60
 namespace ns_atexit_PipboyInventoryMenu_ScaleformDifferenceKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformDifferenceKeySC'
 
 extern char PipboyInventoryMenu_ScaleformDifferenceKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3715,7 +3715,7 @@ void atexit_PipboyInventoryMenu_ScaleformDifferenceKeySC() { BSFixedStringCS_dto
 
 // @f4 0x142bcee70
 namespace ns_atexit_PipboyInventoryMenu_ScaleformDurationKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformDurationKeySC'
 
 extern char PipboyInventoryMenu_ScaleformDurationKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3725,7 +3725,7 @@ void atexit_PipboyInventoryMenu_ScaleformDurationKeySC() { BSFixedStringCS_dtor(
 
 // @f4 0x142bcee80
 namespace ns_atexit_PipboyInventoryMenu_ScaleformEquipStateKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformEquipStateKeySC'
 
 extern char PipboyInventoryMenu_ScaleformEquipStateKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3735,7 +3735,7 @@ void atexit_PipboyInventoryMenu_ScaleformEquipStateKeySC() { BSFixedStringCS_dto
 
 // @f4 0x142bcee90
 namespace ns_atexit_PipboyInventoryMenu_ScaleformFavIconTypeKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformFavIconTypeKeySC'
 
 extern char PipboyInventoryMenu_ScaleformFavIconTypeKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3745,7 +3745,7 @@ void atexit_PipboyInventoryMenu_ScaleformFavIconTypeKeySC() { BSFixedStringCS_dt
 
 // @f4 0x142bceea0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformFavoriteItemsKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformFavoriteItemsKeySC'
 
 extern char PipboyInventoryMenu_ScaleformFavoriteItemsKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3755,7 +3755,7 @@ void atexit_PipboyInventoryMenu_ScaleformFavoriteItemsKeySC() { BSFixedStringCS_
 
 // @f4 0x142bceeb0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformFavoriteKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformFavoriteKeySC'
 
 extern char PipboyInventoryMenu_ScaleformFavoriteKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3765,7 +3765,7 @@ void atexit_PipboyInventoryMenu_ScaleformFavoriteKeySC() { BSFixedStringCS_dtor(
 
 // @f4 0x142bceec0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformFilterFlagKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformFilterFlagKeySC'
 
 extern char PipboyInventoryMenu_ScaleformFilterFlagKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3774,7 +3774,7 @@ void atexit_PipboyInventoryMenu_ScaleformFilterFlagKeySC() { BSFixedStringCS_dto
 }   // namespace ns_atexit_PipboyInventoryMenu_ScaleformFilterFlagKeySC
 
 // @f4 0x142bceed0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformFormIDKeySC'
 
 extern char PipboyInventoryMenu_ScaleformFormIDKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3783,7 +3783,7 @@ void atexit_PipboyInventoryMenu_ScaleformFormIDKeySC() { BSFixedStringCS_dtor(&P
 
 // @f4 0x142bceee0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformHPGainKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformHPGainKeySC'
 
 extern char PipboyInventoryMenu_ScaleformHPGainKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3793,7 +3793,7 @@ void atexit_PipboyInventoryMenu_ScaleformHPGainKeySC() { BSFixedStringCS_dtor(&P
 
 // @f4 0x142bceef0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformHolotapeKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformHolotapeKeySC'
 
 extern char PipboyInventoryMenu_ScaleformHolotapeKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3803,7 +3803,7 @@ void atexit_PipboyInventoryMenu_ScaleformHolotapeKeySC() { BSFixedStringCS_dtor(
 
 // @f4 0x142bcef00
 namespace ns_atexit_PipboyInventoryMenu_ScaleformInvComponentKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformInvComponentKeySC'
 
 extern char PipboyInventoryMenu_ScaleformInvComponentKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3813,7 +3813,7 @@ void atexit_PipboyInventoryMenu_ScaleformInvComponentKeySC() { BSFixedStringCS_d
 
 // @f4 0x142bcef10
 namespace ns_atexit_PipboyInventoryMenu_ScaleformInvFilterNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformInvFilterNameSC'
 
 extern char PipboyInventoryMenu_ScaleformInvFilterNameSC;
 void BSFixedStringCS_dtor(void *object);
@@ -3823,7 +3823,7 @@ void atexit_PipboyInventoryMenu_ScaleformInvFilterNameSC() { BSFixedStringCS_dto
 
 // @f4 0x142bcef20
 namespace ns_atexit_PipboyInventoryMenu_ScaleformInvSelectedItemSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformInvSelectedItemSC'
 
 extern char PipboyInventoryMenu_ScaleformInvSelectedItemSC;
 void BSFixedStringCS_dtor(void *object);
@@ -3833,7 +3833,7 @@ void atexit_PipboyInventoryMenu_ScaleformInvSelectedItemSC() { BSFixedStringCS_d
 
 // @f4 0x142bcef30
 namespace ns_atexit_PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformInventoryRootObjectNameSC'
 
 extern char PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC;
 void BSFixedStringCS_dtor(void *object);
@@ -3843,7 +3843,7 @@ void atexit_PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC() { BSFixedSt
 
 // @f4 0x142bcef40
 namespace ns_atexit_PipboyInventoryMenu_ScaleformIsLegendaryKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformIsLegendaryKeySC'
 
 extern char PipboyInventoryMenu_ScaleformIsLegendaryKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3853,7 +3853,7 @@ void atexit_PipboyInventoryMenu_ScaleformIsLegendaryKeySC() { BSFixedStringCS_dt
 
 // @f4 0x142bcef50
 namespace ns_atexit_PipboyInventoryMenu_ScaleformItemCardAccuracyKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformItemCardAccuracyKeySC'
 
 extern char PipboyInventoryMenu_ScaleformItemCardAccuracyKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3863,7 +3863,7 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardAccuracyKeySC() { BSFixedString
 
 // @f4 0x142bcef60
 namespace ns_atexit_PipboyInventoryMenu_ScaleformItemCardChargeKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformItemCardChargeKeySC'
 
 extern char PipboyInventoryMenu_ScaleformItemCardChargeKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3873,7 +3873,7 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardChargeKeySC() { BSFixedStringCS
 
 // @f4 0x142bcef70
 namespace ns_atexit_PipboyInventoryMenu_ScaleformItemCardDamageKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformItemCardDamageKeySC'
 
 extern char PipboyInventoryMenu_ScaleformItemCardDamageKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3883,7 +3883,7 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardDamageKeySC() { BSFixedStringCS
 
 // @f4 0x142bcef80
 namespace ns_atexit_PipboyInventoryMenu_ScaleformItemCardDefenseRatingKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformItemCardDefenseRatingKeySC'
 
 extern char PipboyInventoryMenu_ScaleformItemCardDefenseRatingKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3893,7 +3893,7 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardDefenseRatingKeySC() { BSFixedS
 
 // @f4 0x142bcef90
 namespace ns_atexit_PipboyInventoryMenu_ScaleformItemCardHPKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformItemCardHPKeySC'
 
 extern char PipboyInventoryMenu_ScaleformItemCardHPKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3903,7 +3903,7 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardHPKeySC() { BSFixedStringCS_dto
 
 // @f4 0x142bcefa0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformItemCardHealthKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformItemCardHealthKeySC'
 
 extern char PipboyInventoryMenu_ScaleformItemCardHealthKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3913,7 +3913,7 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardHealthKeySC() { BSFixedStringCS
 
 // @f4 0x142bcefb0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformItemCardRangeKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformItemCardRangeKeySC'
 
 extern char PipboyInventoryMenu_ScaleformItemCardRangeKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3923,7 +3923,7 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardRangeKeySC() { BSFixedStringCS_
 
 // @f4 0x142bcefc0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformItemCardRatioFormatSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformItemCardRatioFormatSC'
 
 extern char PipboyInventoryMenu_ScaleformItemCardRatioFormatSC;
 void BSFixedStringCS_dtor(void *object);
@@ -3933,7 +3933,7 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardRatioFormatSC() { BSFixedString
 
 // @f4 0x142bcefd0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformItemCardRoFKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformItemCardRoFKeySC'
 
 extern char PipboyInventoryMenu_ScaleformItemCardRoFKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3943,7 +3943,7 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardRoFKeySC() { BSFixedStringCS_dt
 
 // @f4 0x142bcefe0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformItemCardValueKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformItemCardValueKeySC'
 
 extern char PipboyInventoryMenu_ScaleformItemCardValueKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3953,7 +3953,7 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardValueKeySC() { BSFixedStringCS_
 
 // @f4 0x142bceff0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformItemCardWeightKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformItemCardWeightKeySC'
 
 extern char PipboyInventoryMenu_ScaleformItemCardWeightKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3963,7 +3963,7 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardWeightKeySC() { BSFixedStringCS
 
 // @f4 0x142bcf000
 namespace ns_atexit_PipboyInventoryMenu_ScaleformNodeIDKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformNodeIDKeySC'
 
 extern char PipboyInventoryMenu_ScaleformNodeIDKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3973,7 +3973,7 @@ void atexit_PipboyInventoryMenu_ScaleformNodeIDKeySC() { BSFixedStringCS_dtor(&P
 
 // @f4 0x142bcf010
 namespace ns_atexit_PipboyInventoryMenu_ScaleformPaperdollKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformPaperdollKeySC'
 
 extern char PipboyInventoryMenu_ScaleformPaperdollKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3983,7 +3983,7 @@ void atexit_PipboyInventoryMenu_ScaleformPaperdollKeySC() { BSFixedStringCS_dtor
 
 // @f4 0x142bcf020
 namespace ns_atexit_PipboyInventoryMenu_ScaleformPrecisionKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformPrecisionKeySC'
 
 extern char PipboyInventoryMenu_ScaleformPrecisionKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -3993,7 +3993,7 @@ void atexit_PipboyInventoryMenu_ScaleformPrecisionKeySC() { BSFixedStringCS_dtor
 
 // @f4 0x142bcf030
 namespace ns_atexit_PipboyInventoryMenu_ScaleformScaleWithDurationKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformScaleWithDurationKeySC'
 
 extern char PipboyInventoryMenu_ScaleformScaleWithDurationKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -4003,7 +4003,7 @@ void atexit_PipboyInventoryMenu_ScaleformScaleWithDurationKeySC() { BSFixedStrin
 
 // @f4 0x142bcf040
 namespace ns_atexit_PipboyInventoryMenu_ScaleformShowAsDescriptionKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformShowAsDescriptionKeySC'
 
 extern char PipboyInventoryMenu_ScaleformShowAsDescriptionKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -4013,7 +4013,7 @@ void atexit_PipboyInventoryMenu_ScaleformShowAsDescriptionKeySC() { BSFixedStrin
 
 // @f4 0x142bcf050
 namespace ns_atexit_PipboyInventoryMenu_ScaleformShowAsPercentKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformShowAsPercentKeySC'
 
 extern char PipboyInventoryMenu_ScaleformShowAsPercentKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -4023,7 +4023,7 @@ void atexit_PipboyInventoryMenu_ScaleformShowAsPercentKeySC() { BSFixedStringCS_
 
 // @f4 0x142bcf060
 namespace ns_atexit_PipboyInventoryMenu_ScaleformSortModeSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformSortModeSC'
 
 extern char PipboyInventoryMenu_ScaleformSortModeSC;
 void BSFixedStringCS_dtor(void *object);
@@ -4033,7 +4033,7 @@ void atexit_PipboyInventoryMenu_ScaleformSortModeSC() { BSFixedStringCS_dtor(&Pi
 
 // @f4 0x142bcf070
 namespace ns_atexit_PipboyInventoryMenu_ScaleformTaggedForSearchKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformTaggedForSearchKeySC'
 
 extern char PipboyInventoryMenu_ScaleformTaggedForSearchKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -4043,7 +4043,7 @@ void atexit_PipboyInventoryMenu_ScaleformTaggedForSearchKeySC() { BSFixedStringC
 
 // @f4 0x142bcf080
 namespace ns_atexit_PipboyInventoryMenu_ScaleformTextKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformTextKeySC'
 
 extern char PipboyInventoryMenu_ScaleformTextKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -4053,7 +4053,7 @@ void atexit_PipboyInventoryMenu_ScaleformTextKeySC() { BSFixedStringCS_dtor(&Pip
 
 // @f4 0x142bcf090
 namespace ns_atexit_PipboyInventoryMenu_ScaleformUnderwearKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformUnderwearKeySC'
 
 extern char PipboyInventoryMenu_ScaleformUnderwearKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -4063,7 +4063,7 @@ void atexit_PipboyInventoryMenu_ScaleformUnderwearKeySC() { BSFixedStringCS_dtor
 
 // @f4 0x142bcf0a0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformValueKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyInventoryMenu::ScaleformValueKeySC'
 
 extern char PipboyInventoryMenu_ScaleformValueKeySC;
 void BSFixedStringCS_dtor(void *object);

@@ -8,6 +8,7 @@
 #include <stdarg.h>
 #include "shared/HandleManager.h"
 #include "types/BGSKeyword.h"
+#include "NiPointer.h"
 
 // The shared empty string handed out instead of a null pointer.
 // ": " separator before a keyword's editor ID.
@@ -112,38 +113,6 @@ public:
     unsigned short sMaxLen;
 };
 // src: PC_PDB_2019 0x14000a2c0, 0x14000a3b0; src: PDB 1.10.155 (NiPointer<TESObjectREFR>: member, constructors, conversion and dereference)
-template <class T> class NiPointer
-{
-public:
-	NiPointer() : m_pObject(0) {}
-	NiPointer(T* apObject) : m_pObject(apObject)
-	{
-		if (m_pObject)
-			m_pObject->IncRefCount();
-	}
-	~NiPointer()
-	{
-		if (m_pObject)
-			m_pObject->DecRefCount();
-	}
-	NiPointer& operator=(T* apObject)
-	{
-		T* pOld = m_pObject;
-		if (pOld != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 
 // src: PC_PDB_2019 0x14000ac90; src: PDB 1.10.155 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer, the const-reference overload)
@@ -181,7 +150,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 		const unsigned int uiIndex = aHandle.iBits & 0x1fffff;
 		const unsigned int uiAge = aHandle.iBits & 0x3e00000;
 		const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-		spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+		spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
 		if (!rEntry.IsValid(uiAge) || spSmartPointerOut->m_uiRefCount >> 11 != uiIndex)
 			spSmartPointerOut = 0;
 	}
@@ -189,7 +158,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 	{
 		spSmartPointerOut = 0;
 	}
-	return spSmartPointerOut.m_pObject != 0;
+	return spSmartPointerOut != 0;
 }
 
 template <class Interface> class BSPointerHandleSmartPointer;

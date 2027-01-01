@@ -6,7 +6,7 @@
 #include <stdint.h>
 
 // @f4 0x141e03cd0  Havok/physics/physics/classes/reflections/hknpBreakableConstraintDataReflection.cpp:67
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthknpBreakableConstraintData(void* apThis)
 
 // @f4 0x141e03cf0  Havok/physics/physics/classes/reflections/hknpBreakableConstraintDataReflection.cpp:73
 namespace ns_cleanupLoadedObjecthknpBreakableConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpBreakableConstraintData;
 

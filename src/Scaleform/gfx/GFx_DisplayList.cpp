@@ -2865,7 +2865,7 @@ public:
     void *prefix[66];
     void *(*movieDef)(DisplayObjectBase *);
     void *transform[2];
-    Render::TreeContainer *(*container)(DisplayObjectBase *);
+    Render::TreeContainer *(*GetRenderContainer)(DisplayObjectBase *);
   };
   Methods *methods;
   char objectData[24];
@@ -2904,7 +2904,7 @@ void DisplayList::RemoveFromRenderTree(DisplayObjectBase *owner, size_t index) {
     void *movie = entry.pCharacter->Movie();
     Scaleform_GFx_MovieImpl_AddMovieDefToKillList(movie, entry.pCharacter->GetMovieDef());
   }
-  TreeContainer *container = owner->methods->container(owner);
+  TreeContainer *container = owner->methods->GetRenderContainer(owner);
 
   if (entry.MaskTreeIndex == invalid) {
 
@@ -4113,9 +4113,10 @@ void Scaleform_ArrayData_Resize_DisplayEntry(Scaleform_ArrayData* array, uint64_
 }   // namespace ns_Scaleform_ArrayData_Resize_DisplayEntry
 
 // @f4 0x142207a20  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_DisplayList(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_DepthToIndexMapElem_AllocatorLH_DepthToIndexMapElem_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_DisplayList(self, heap, newSize);

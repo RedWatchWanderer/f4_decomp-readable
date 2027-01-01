@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -14,20 +15,13 @@
 #include <new>
 #include "BSHandleRefObject.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "BSFixedString.h"
 
 namespace BSStringPool
 {
     class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString: the interned string handle; the constructor from text is bound in the map)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apText);
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 class NiAVObject;
 class TESObjectCELL;

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/TESObjectWEAP in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -103,6 +104,7 @@
 #include "layout/TESObjectWEAP.h"
 #include "layout/TESObjectWEAP_Data.h"
 #include "layout/TESObjectWEAP_InstanceData.h"
+#include "BSTArray.inl"
 
 // @f4 0x140347f60  bsmain/BSModelDB.h:365
 namespace ns_TESObjectWEAP_lambda_3763db3e_ctor {
@@ -1902,7 +1904,7 @@ enum COMPONENT_ID
     COMPONENT_ID_CKWD = 0x44574b43,   // the keywords
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a weapon, or null.
 BaseFormComponent* GetComponentsWEAP(TESForm* apForm, unsigned int auiType)
 {
@@ -2184,13 +2186,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
-// The member at 0x08 of the extra data; the class is not identified yet.
-class BSFixedString {
-public:
-    int BSFixedString_QLength();
-
-    void* pData;
-};
 
 // Extra data the object owns at 0x2d0 (0x40 bytes); the class is not identified yet.
 class BGSModelMaterialSwap {
@@ -2330,7 +2325,7 @@ public:
 void TESObjectWEAP::TESObjectWEAP_CopyHelper(TESObjectWEAP* apCopy)
 {
     pEmbeddedWeaponMod = apCopy->pEmbeddedWeaponMod;
-    if (IsFlag14Set() || (apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.BSFixedString_QLength() != 0)) {
+    if (IsFlag14Set() || (apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.QLength() != 0)) {
         if (!p1stPersonModel) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2338,11 +2333,11 @@ void TESObjectWEAP::TESObjectWEAP_CopyHelper(TESObjectWEAP* apCopy)
             void* memory = MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false);
             p1stPersonModel = memory ? BGSModelMaterialSwap_ctor(memory) : nullptr;
         }
-    } else if (!IsFlag14Set() && p1stPersonModel && !(apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.BSFixedString_QLength() != 0)) {
+    } else if (!IsFlag14Set() && p1stPersonModel && !(apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.QLength() != 0)) {
         delete p1stPersonModel;
         p1stPersonModel = nullptr;
     }
-    if (p1stPersonModel && (apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.BSFixedString_QLength() != 0)) {
+    if (p1stPersonModel && (apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.QLength() != 0)) {
         p1stPersonModel->CopyComponent(apCopy->p1stPersonModel);
     }
     if (!IsFlag3Set()) {
@@ -3001,13 +2996,14 @@ float TESObjectWEAP_QDefaultFOVMult()
 }   // namespace ns_TESObjectWEAP_QDefaultFOVMult
 
 // @f4 0x14034cab0  shared/tesforms/objects/TESObjectWEAP.cpp:3682
+// src: PDB 1.10.155 name TESObjectWEAP::CollectSoundKeywords.
 struct FoundPointerArgument {
   void *arOutArray;
 };
 extern void *BGSKeywordForm_GetInstanceKeywordData(void *collection, const void *key);
 extern void BGSKeywordForm_ForEachKeyword_lambda_dcb01f63(void *object, const FoundPointerArgument *argument);
 // src: reasoned — finds a collection entry and forwards a captured pointer.
-void UpdateFoundCollectionEntry(void *owner, void *value, const void *key) {
+void TESObjectWEAP_CollectSoundKeywords(void *owner, void *value, const void *key) {
   void *pkeyworddata = BGSKeywordForm_GetInstanceKeywordData(static_cast<uint8_t *>(owner) + 0x150, key);
   if (pkeyworddata) {
     FoundPointerArgument argument = {value};
@@ -3225,10 +3221,11 @@ int TESObjectWEAP::GetDamagePerSecond(InstanceData* apData) {
 }   // namespace ns_TESObjectWEAP_GetDamagePerSecond
 
 // @f4 0x14034cdd0  shared/tesforms/objects/TESObjectWEAP.cpp:2634
+// src: PDB 1.10.155 name TESObjectWEAP::GetSoundLevelValue.
 extern int AiFormulas_GetSoundLevelValue(uint32_t mode, float value);
 // src: reasoned — evaluates mode and scalar parameters from instance or base
 // data.
-int EvaluateInstanceOrBaseScalar(const void *owner, const void *instance) {
+int TESObjectWEAP_GetSoundLevelValue(const void *owner, const void *instance) {
   if (instance) {
     const uint8_t *data = static_cast<const uint8_t *>(instance);
     return AiFormulas_GetSoundLevelValue(*reinterpret_cast<const uint32_t *>(data + 0x114),
@@ -3551,7 +3548,7 @@ extern "C" bool BSFlattenedBoneTree_ForEachChild_lambda_78d495c7(NiAVObject* pNo
 extern "C" NiAVObject* BSFlattenedBoneTree_GetOrCreateBoneNode_int(NiAVObject* pNode, int32_t iIndex, bool* pbFlag);
 
 // Returns the projectile node for the object.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* pObject, NiAVObject* apWeaponBone, bool abActorShooter)
 {
     NiAVObject* pChosen = apWeaponBone != NULL ? apWeaponBone : pObject;
@@ -3595,13 +3592,14 @@ NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* pObject, NiAVObject* apWeapon
 }   // namespace ns_TESObjectWEAP_GetFireNode
 
 // @f4 0x14034d040  shared/tesforms/objects/TESObjectWEAP.cpp:2718
+// src: PDB 1.10.155 name TESObjectWEAP::GetSneakAttackMultiplier.
 struct ScalarSetting {
   const char *name;
   float value;
 };
 extern const ScalarSetting *CombatSneakAttackMultipliersA[];
 // src: reasoned — resolves one of twelve category settings with a unit default.
-float GetObjectCategoryFactor(const layout::TESObjectWEAP* object) {
+float TESObjectWEAP_GetSneakAttackMultiplier(const layout::TESObjectWEAP* object) {
   int8_t category = object->WeaponData.eType;
   if (static_cast<uint8_t>(category) <= 11)
     return CombatSneakAttackMultipliersA[category]->value;
@@ -4947,13 +4945,6 @@ bool TESNPC::WeaponUtils_HasObject(uint32_t aiFormID)
 
 // @f4 0x14034e460  shared/tesforms/objects/TESObjectWEAP.cpp:513
 namespace ns_WeaponUtils_FindImportantWeaponSubgraphs {
-class TESForm {
-public:
-  char pad00[0x14];
-  unsigned int iFormID;
-  char pad18[2];
-  unsigned char cFormType;
-};
 class TESRace : public TESForm {};
 template <class T> class BSTScrapSet;
 
@@ -5591,7 +5582,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x2b8];
-    void* (__fastcall* fn2b8)(void*);
+    void* (__fastcall* GetBaseInstanceData)(void*);
 };
 
 struct Obj {
@@ -5608,7 +5599,7 @@ extern "C" void WeaponProperties_GetOriginalRangedData(Cls* arData, Obj* apObj)
     if (apObj == nullptr) {
         return;
     }
-    Res* res = static_cast<Res*>(apObj->vtable->fn2b8(apObj));
+    Res* res = static_cast<Res*>(apObj->vtable->GetBaseInstanceData(apObj));
     Cls* porigranged = res->ptr98;
     if (porigranged != nullptr) {
         arData->unk00 = porigranged->unk00;
@@ -7500,7 +7491,7 @@ struct WeaponProperties_ModfDamageToWeaponMult_Sub {
 
 struct WeaponProperties_ModfDamageToWeaponMult_Vtbl {
     uint8_t unk00[0x2b8];
-    WeaponProperties_ModfDamageToWeaponMult_Sub* (__fastcall* func2b8)(void*);
+    WeaponProperties_ModfDamageToWeaponMult_Sub* (__fastcall* GetBaseInstanceData)(void*);
 };
 
 struct TESBoundObject {
@@ -7511,9 +7502,9 @@ extern "C" void WeaponProperties_ModfDamageToWeaponMult(InstanceData* arData, vo
 {
     float xmm2;
     if (apObj != nullptr) {
-        WeaponProperties_ModfDamageToWeaponMult_Sub* result = apObj->vtable->func2b8(apObj);
+        WeaponProperties_ModfDamageToWeaponMult_Sub* result = apObj->vtable->GetBaseInstanceData(apObj);
         if (result != nullptr) {
-            WeaponProperties_ModfDamageToWeaponMult_Sub* result2 = apObj->vtable->func2b8(apObj);
+            WeaponProperties_ModfDamageToWeaponMult_Sub* result2 = apObj->vtable->GetBaseInstanceData(apObj);
             xmm2 = result2->unkdc;
         } else {
             xmm2 = 0.0f;
@@ -17387,7 +17378,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_d3dcc050(NiAVObject* ap3D, Visit
 
 // @f4 0x140357d50  bsmain/bspointerhandlesmartpointer.h:79
 extern "C" {
-    void BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_TESObjectWEAP(void* param1, void* param2);
+    void BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(void* param1, void* param2);
 }
 
 struct TargetObject {
@@ -17396,7 +17387,7 @@ struct TargetObject {
 
 TargetObject* BSPointerHandleSmartPointer_ctor_TESObjectWEAP(TargetObject* self, void* unk_arg1) {
     self->m_pObject = nullptr;
-    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_TESObjectWEAP(unk_arg1, self);
+    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(unk_arg1, self);
     return self;
 }
 
@@ -18430,112 +18421,21 @@ void* TESObjectWEAP_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESObjectWEAP_scalar_deleting_dtor
 
 // @f4 0x140358f70  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add
+class WeaponFiredEvent;
+template unsigned int BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<WeaponFiredEvent>* const&);
 
 // @f4 0x140358fd0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add {
-uint32_t BSTArrayBase_AddUninitialized( void* base, void* functor, uint32_t capacity, uint32_t elemSize );
-
-
-template <class T>
-struct ScrapArray : BSScrapArrayAllocator // src: reasoned
-{
-    BSTArrayBase base;
-
-    uint32_t BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add( const T& item );
-};
-
-template <class T>
-uint32_t ScrapArray<T>::BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add( const T& aValue )
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor( this );
-    uint32_t iindex = BSTArrayBase_AddUninitialized( &base, &functor, capacity, sizeof( T ) );
-    if ( iindex != static_cast<uint32_t>( -1 ) )
-    {
-        T* entries = static_cast<T*>( data );
-        new ( &entries[iindex] ) T( aValue );
-    }
-    return iindex;
-}
-
-template struct ScrapArray<uint64_t>;
-}   // namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<TESObjectWEAP*, BSScrapArrayAllocator>::Add(TESObjectWEAP* const&);
 
 // @f4 0x140359040  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_WeaponFiredEvent {
-struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
-
-// BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkWeaponFiredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkWeaponFiredEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkWeaponFiredEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_WeaponFiredEvent
+class WeaponFiredEvent;
+template unsigned int BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140359080  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_AddUninitialized {
-struct TESObjectWEAP;  // TESObjectWEAP
-class ScrapHeap;
-
-// BSTArray<TESObjectWEAP*, BSScrapArrayAllocator>
-struct TESObjectWEAPPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESObjectWEAPPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectWEAP*));
-}
-}   // namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<TESObjectWEAP*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1403590c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_AddUninitialized {
-struct NiPointerProjectile;  // NiPointer<Projectile>
-class ScrapHeap;
-
-// BSTArray<NiPointer<Projectile>, BSScrapArrayAllocator>
-struct NiPointerProjectileArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerProjectileArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<Projectile>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<Projectile>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140359100  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_SubgraphIdentifier {
@@ -18657,22 +18557,5 @@ void BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_Mod(void* apThi
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_Mod
 
 // @f4 0x1403592b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
-
-// BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkWeaponFiredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkWeaponFiredEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Clear
+class WeaponFiredEvent;
+template void BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::Clear(bool);

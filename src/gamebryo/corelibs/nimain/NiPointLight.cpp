@@ -33,25 +33,6 @@ extern "C" void NiPointLight_CopyMembers(NiPointLight* self, NiPointLight* pDest
 
 // @f4 0x141ba8520  gamebryo/corelibs/nimain/NiPointLight.cpp:57
 namespace ns_NiPointLight_LoadBinary {
-// The scene-side accumulator stored in the lighting context at +0x398.  src: RTTI (vtable, count at +0x08)
-struct NiBinaryStream
-{
-    virtual void Slot00() = 0;
-    virtual void Slot01() = 0;
-    virtual void Seek() = 0;
-    virtual void GetPosition() = 0;
-    virtual void GetBufferInfo() = 0;
-    virtual uint64_t DoRead(const void* value, uint32_t byteSize) = 0;
-
-    uint64_t m_uiAbsoluteCurrentPos;                                  // +0x08
-    uint64_t Read(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The point-light object; only the three trailing parameters are needed here.  src: RTTI
 struct NiPointLight
 {
@@ -293,7 +274,7 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>

@@ -6060,10 +6060,6 @@ bool BSTScatterTableBase_GetAtImpl_EventRegistrationObjectList(BSTScatterTableBa
 
 // @f4 0x14133e030  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4cddb4c3_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -6253,7 +6249,7 @@ BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSm
 
 // @f4 0x14133e3c0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_EventRegistrationObjectList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<GameScript::Internal::EventRegistrationObje...
 
 void BSTScatterTableKernel_NoOpFunctor_EventRegistrationObjectList()
 {

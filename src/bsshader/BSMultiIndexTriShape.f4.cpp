@@ -1,4 +1,6 @@
 // Functions of bsshader/BSMultiIndexTriShape in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -8,6 +10,7 @@
 #include "NiPointer.h"
 #include "types/BSShaderProperty.h"
 #include "types/BSGeometry.h"
+#include "NiPoint3.h"
 
 // @f4 0x1428bdd40  bsshader/BSMultiIndexTriShape.cpp:37
 namespace ns_BSMultiIndexTriShape_CreateClone {
@@ -75,17 +78,6 @@ NiObject* BSMultiIndexTriShape::CreateClone(NiCloningProcess& kCloning)
 // @f4 0x1428bdeb0  bsshader/BSMultiIndexTriShape.cpp:75
 namespace ns_BSMultiIndexTriShape_ctor_BSTriShape {
 // src: PC_PDB_2019 0x1428bdeb0
-
-struct NiPoint3
-{
-    float fX;
-    float fY;
-    float fZ;
-
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : fX(x), fY(y), fZ(z) {}
-    NiPoint3& operator=(const NiPoint3& rhs) { fX = rhs.fX; fY = rhs.fY; fZ = rhs.fZ; return *this; }
-};
 
 struct NiColorA
 {

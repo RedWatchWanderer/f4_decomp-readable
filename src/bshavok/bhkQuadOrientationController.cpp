@@ -27,8 +27,9 @@ void bhkQuadOrientationController_SetSizeImpl(bhkQuadOrientationController* obje
 }   // namespace ns_bhkQuadOrientationController_SetSizeImpl
 
 // @f4 0x141e168d0  bshavok/bhkQuadOrientationController.cpp:170
+// src: PDB 1.10.155 name bhkQuadOrientationController::UpdateSupportQueryLocationsImpl.
 
-// Four floats in one 16-byte record.  src: reasoned name
+// Four floats in one 16-byte record.
 struct Vec4 {
     float x;  // 0x00
     float y;  // 0x04
@@ -44,7 +45,7 @@ struct UpdateTarget {
     Vec4 SupportQueryPosA_BS[4];                // 0x50
 };
 
-// The object the transform is taken from.  src: reasoned name
+// The object the transform is taken from.
 struct GameObject {
     void** vtbl;                 // 0x000
     unsigned char unknown08[0x41c];
@@ -57,8 +58,8 @@ extern "C" void hkVector4f_setTransformedPos_hkTransformf(float* out, float* mat
 typedef void (*TransformFn)(GameObject*, Matrix*);
 
 // Transforms the four offset vectors by the object's current transform and shifts
-// their third component by the object's scale.  src: reasoned name
-void UpdateVectors(UpdateTarget* target, GameObject* obj)
+// their third component by the object's scale.
+void bhkQuadOrientationController_UpdateSupportQueryLocationsImpl(UpdateTarget* target, GameObject* obj)
 {
     if (!bhkCharacterController_GetShape(obj))
         return;
@@ -805,7 +806,7 @@ void init_bhkConvert_vBS2HkScaleSC_bhkQuadOrientationController()
 
 // @f4 0x142c00a20
 namespace ns_atexit_StabilityBackC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StabilityBackC'
 
 extern char StabilityBackC;
 void BSFixedString_dtor(void *object);
@@ -814,7 +815,7 @@ void atexit_StabilityBackC() { BSFixedString_dtor(&StabilityBackC); }
 }   // namespace ns_atexit_StabilityBackC
 
 // @f4 0x142c00a30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StabilityFrontC'
 
 extern char StabilityFrontC;
 void BSFixedString_dtor(void *object);
@@ -823,7 +824,7 @@ void atexit_StabilityFrontC() { BSFixedString_dtor(&StabilityFrontC); }
 
 // @f4 0x142c00a40
 namespace ns_atexit_StabilityLeftC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StabilityLeftC'
 
 extern char StabilityLeftC;
 void BSFixedString_dtor(void *object);
@@ -832,7 +833,7 @@ void atexit_StabilityLeftC() { BSFixedString_dtor(&StabilityLeftC); }
 }   // namespace ns_atexit_StabilityLeftC
 
 // @f4 0x142c00a50
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StabilityRightC'
 
 extern char StabilityRightC;
 void BSFixedString_dtor(void *object);

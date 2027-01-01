@@ -200,7 +200,7 @@ typedef BSResource::RHandleType<AnimationEntry, Database> RootHandle;
 BSResource::ErrorCode Request(const BSResource::ID &, RootHandle &, bool, unsigned, const DBTraits::ArgsType &);
 }
 
-extern BShkbHkxDB::Database *BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+extern BSResource::EntryDB<BShkbHkxDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 namespace BSResource {
 template <> class EntryDB<BShkbHkxDB::DBTraits> {
   char cacheData[0x22700];
@@ -345,14 +345,6 @@ void LinkSubBehaviorSymbols(hkbBehaviorGraph &arRootSubBehavior,
 
 // @f4 0x141703c80  bsanimation/BShkbUtils.cpp:580
 namespace ns_BShkbUtils_RetrieveEventNamesAndIDsFromSymbolLinker {
-class BSFixedString {
-public:
-  BSFixedString(const char *);
-  BSFixedString(const BSFixedString &);
-  BSFixedString &operator=(const BSFixedString &);
-  ~BSFixedString();
-  const char *pData;
-};
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData,
                           unsigned int aInitialValue);
@@ -485,13 +477,6 @@ void RetrieveEventNamesAndIDsFromSymbolLinker(
 
 // @f4 0x141703ed0  bsanimation/BShkbUtils.cpp:598
 namespace ns_BShkbUtils_RetrieveVariableNamesAndIDsFromSymbolLinker {
-class BSFixedString {
-public:
-  BSFixedString(const char *);
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-  const char *pData;
-};
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 extern void BSTScatterTableBase_Rehash_BSFixedString_int(void *self);
