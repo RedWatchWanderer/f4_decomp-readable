@@ -52662,7 +52662,7 @@
 },
 {
 "address":"0x140549a60",
-"symbol":"?BSScript_Variable_ctor@ns_BSScript_Variable_ctor@@YAPEAXPEAXAEBUVariable@BSScript@@@Z",
+"symbol":"?BSScript_Variable_ctor@ns_BSScript_Variable_ctor@@YAPEAXPEAXAEBUVariable@BSScript@1@@Z",
 "size":34
 },
 {
@@ -53129,7 +53129,7 @@
 "?BSScript_ObjectTypeInfo_GetVariableIsConst@ns_PrintPapyrusVariableToConsole@@YA_NPEAXI_N@Z":"0x1426f36a0",
 "?BSScript_Object_IncRef@@YAXPEAULockedRefObject@@@Z":"0x1426ed160",
 "?BSScript_Object_IncRef@ns_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_ctor_TESScriptFunctions_Console@@YAXPEAULockedRefObject@1@@Z":"0x1426ed160",
-"?BSScript_Variable_Assign@ns_BSScript_Variable_ctor@@YAXPEAXAEBVVariable@BSScript@@@Z":"0x1426f0fb0",
+"?BSScript_Variable_Assign@ns_BSScript_Variable_ctor@@YAXPEAXAEBUVariable@BSScript@1@@Z":"0x1426f0fb0",
 "?BSScript_Variable_Assign@ns_BSTArray_ConstructItems_BSScript_Variable_BSScrapArrayAllocator@@YAXPEAUVariable@BSScript@1@PEAX@Z":"0x1426f0fb0",
 "?BSScript_Variable_CastToString@ns_PrintPapyrusVariableToConsole@@YAXPEBUVariable@1@PEADI_N2@Z":"0x1426f03e0",
 "?BSScript_Variable_Cleanup@ns_BSScrapArray_BSScript_Variable_dtor@@YAXPEAUEntry@1@@Z":"0x1426f0960",
