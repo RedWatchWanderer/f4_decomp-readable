@@ -6688,6 +6688,7 @@ uint8_t CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestStandard_Com
 
 // @f4 0x141233910  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
+struct CombatPath;
 struct PathRegistry;
 
 struct BSPathingRequest {
@@ -6713,7 +6714,7 @@ struct DestinationReference {
     }
 };
 
-struct CombatCoveredPath {
+struct CombatPathT {
     unsigned char pathState[0xb0];
     DestinationReference spRequest;
 
@@ -6722,12 +6723,12 @@ struct CombatCoveredPath {
 
 extern PathRegistry* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-bool CombatPathManager_QueuePath(PathRegistry* registry, CombatCoveredPath* path, DestinationReference* destination);
+bool CombatPathManager_QueuePath(PathRegistry* registry, CombatPath* path, DestinationReference* destination);
 
-bool CombatCoveredPath::CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef()
+bool CombatPathT::CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef()
 {
     DestinationReference destination(spRequest);
-    const bool result = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &destination);
+    const bool result = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, reinterpret_cast<CombatPath*>(this), &destination);
     destination.Release();
     return result;
 }

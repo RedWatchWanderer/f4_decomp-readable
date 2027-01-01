@@ -9578,12 +9578,12 @@ extern "C" {
     void BSFixedString_ctor_2(void* this_ptr);
 }
 
-struct BSFixedString {
+struct MenuModeCounterChangedEvent {
     uint64_t MenuName;
     uint8_t Incrementing;
 };
 
-BSFixedString* MenuModeCounterChangedEvent_ctor(BSFixedString* self, void* arName, bool aIncrementing) {
+MenuModeCounterChangedEvent* MenuModeCounterChangedEvent_ctor(MenuModeCounterChangedEvent* self, void* arName, bool aIncrementing) {
     BSFixedString_ctor_2(self);
     self->Incrementing = aIncrementing;
     return self;

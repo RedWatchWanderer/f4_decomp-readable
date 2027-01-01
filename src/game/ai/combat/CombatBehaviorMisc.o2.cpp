@@ -5370,7 +5370,7 @@ public: // members
     BSPathingRequest* pPtr;
 };
 
-struct CombatPath {
+struct CombatPathT {
     const void* const* vtable;
     uint8_t unknown08[0x90];
     BSPathingRequest* spRequest;
@@ -5378,10 +5378,10 @@ struct CombatPath {
 
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-bool CombatPathManager_QueuePath(void* manager, CombatPath* path, BSTSmartPointer_BSPathingRequest* request) throw();
+bool CombatPathManager_QueuePath(void* manager, CombatPathT* path, BSTSmartPointer_BSPathingRequest* request) throw();
 
 // src: reasoned name (hands the path and its current request to the global pathing manager)
-bool CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation(CombatPath* path)
+bool CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation(CombatPathT* path)
 {
     BSTSmartPointer_BSPathingRequest request(path->spRequest);
     return CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, path, &request);
@@ -5418,7 +5418,7 @@ public: // members
     BSPathingRequest* pPtr;
 };
 
-struct CombatPath {
+struct CombatPathT {
     const void* const* vtable;
     uint8_t unknown08[0x90];
     BSPathingRequest* spRequest;
@@ -5426,10 +5426,10 @@ struct CombatPath {
 
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-bool CombatPathManager_QueuePath(void* manager, CombatPath* path, BSTSmartPointer_BSPathingRequest* request) throw();
+bool CombatPathManager_QueuePath(void* manager, CombatPathT* path, BSTSmartPointer_BSPathingRequest* request) throw();
 
 // src: reasoned name (hands the path and its current request to the global pathing manager)
-bool CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea(CombatPath* path)
+bool CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea(CombatPathT* path)
 {
     BSTSmartPointer_BSPathingRequest request(path->spRequest);
     return CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, path, &request);
@@ -5438,6 +5438,7 @@ bool CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGene
 
 // @f4 0x141181c80  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
+struct CombatPath;
 class BSPathingRequest
 {
 public:
@@ -5463,7 +5464,7 @@ struct BSTSmartPointer_BSPathingRequest
     }
 };
 
-class CombatPath;
+class CombatPathT;
 
 class CombatPathManager
 {
@@ -5473,7 +5474,7 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-class CombatPath
+class CombatPathT
 {
 public:
     const void* const* vtable;
@@ -5497,10 +5498,10 @@ public:
 };
 
 // Passes a counted reference to the path data at +0x78 to the path manager.
-bool CombatPath::CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation()
+bool CombatPathT::CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation()
 {
     BSTSmartPointer_BSPathingRequest current(spRequest);
-    bool result = BSTSingletonSDMBase_pinstanceS_CombatPathManager->CombatPathManager_QueuePath(this, current);
+    bool result = BSTSingletonSDMBase_pinstanceS_CombatPathManager->CombatPathManager_QueuePath(reinterpret_cast<CombatPath*>(this), current);
     current.Release();
     return result;
 }
@@ -5556,6 +5557,7 @@ bool CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 // @f4 0x141181d40  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
 // A reference-counted object; slot 0 deletes it.  src: PDB 1.10.155 (name)
+struct CombatPath;
 struct BSPathingRequest {
     virtual void DeleteThis(uint32_t freeMemory);
     volatile long uiRefCount;   // +0x08
@@ -5571,7 +5573,7 @@ struct BSPathingRequest {
 
 // The combat path that owns a counted destination record.  src: RTTI
 // (?$CombatPathT@... virtual function slot 26)
-struct CombatPath {
+struct CombatPathT {
     char pad00[0x40];         // +0x00
     BSPathingRequest* spRequest;  // +0x40
 };
@@ -5580,13 +5582,13 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 extern "C" bool CombatPathManager_QueuePath(void* manager, CombatPath* self, BSPathingRequest** destination);
 
 // Finds a valid destination and stores it in the path.  src: reasoned name
-bool FindDestination(CombatPath* self)
+bool FindDestination(CombatPathT* self)
 {
     BSPathingRequest* destination = self->spRequest;
     if (destination != NULL)
         destination->IncRef();
 
-    bool found = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, self, &destination);
+    bool found = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, reinterpret_cast<CombatPath*>(self), &destination);
 
     if (destination != NULL)
         destination->DecRef();

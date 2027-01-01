@@ -13289,6 +13289,8 @@ void CombatPath::CombatPathT_dtor_CombatPathingGoalPolicyFlank()
 // @f4 0x141125590  game/ai/combat/CombatPath.h:257
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant {
 // vftable of CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
+struct CombatCoveredPath;
+struct CombatPath;
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
@@ -13297,7 +13299,7 @@ struct CombatPathingRequest {
     volatile long uiRefCount;  // 08
 };
 
-struct CombatPath {
+struct CombatPathT {
     const void* const* vftable;  // 00
     char pad08[0xc];
     uint32_t eState;              // 14
@@ -13309,22 +13311,22 @@ struct CombatPath {
 // Stop the path while it is pending or running.
 void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
-void CombatCoveredPath_dtor(CombatPath* path);
+void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
 // src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
-void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant()
+void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant;
     if (eState >= 1 && eState <= 4)
     {
-        CombatPath_Fail(this);
+        CombatPath_Fail(reinterpret_cast<CombatPath*>(this));
     }
     CombatPathingRequest* object = spRequest;
     if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0)
     {
         delete object;
     }
-    CombatCoveredPath_dtor(this);
+    CombatCoveredPath_dtor(reinterpret_cast<CombatCoveredPath*>(this));
 }
 }   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 

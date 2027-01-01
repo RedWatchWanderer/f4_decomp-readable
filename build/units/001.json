@@ -141739,12 +141739,12 @@
 },
 {
 "address":"0x142047340",
-"symbol":"?MenuModeChangeEvent_ctor@ns_MenuModeChangeEvent_ctor@@YAPEAUBSFixedString@1@PEAU21@PEAX_N@Z",
+"symbol":"?MenuModeChangeEvent_ctor@ns_MenuModeChangeEvent_ctor@@YAPEAUMenuModeChangeEvent@1@PEAU21@PEAX_N@Z",
 "size":40
 },
 {
 "address":"0x142047370",
-"symbol":"?MenuOpenCloseEvent_ctor@ns_MenuOpenCloseEvent_ctor@@YAPEAUBSFixedString@1@PEAU21@PEAX_N@Z",
+"symbol":"?MenuOpenCloseEvent_ctor@ns_MenuOpenCloseEvent_ctor@@YAPEAUMenuOpenCloseEvent@1@PEAU21@PEAX_N@Z",
 "size":40
 },
 {

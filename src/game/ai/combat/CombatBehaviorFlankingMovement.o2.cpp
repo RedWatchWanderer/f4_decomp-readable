@@ -11985,7 +11985,8 @@ extern "C" bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyD
 namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFlank {
 // Layout of the combat pathing request: only the policy subobjects this method touches are named.
 // src: RTTI, ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank
-struct CombatPathingRequest {
+// The original class is not known: the object is bigger than a CombatPathingRequest (0x168 bytes).
+struct UnknownObject_0x1a8 {
     char reserved[0x168];
     void* goalPolicy;   // +0x168
     char reserved2[0x30];
@@ -12000,7 +12001,7 @@ void CombatPathingSearchPolicyFlank_operator_assign(void* a1, void* a2);
 
 bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFlank(void* self, void* apSearch)
 {
-    CombatPathingRequest* request = (CombatPathingRequest*)self;
+    UnknownObject_0x1a8* request = (UnknownObject_0x1a8*)self;
     const bool bresult = CombatPathingRequest_SetupSearch(self, apSearch);
     if (bresult) {
         void* pgoalPolicy = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFlank(apSearch);

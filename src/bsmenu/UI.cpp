@@ -4444,12 +4444,12 @@ extern "C" {
     void BSFixedString_ctor_2(void* this_ptr);
 }
 
-struct BSFixedString {
+struct MenuModeChangeEvent {
     uint64_t MenuName;
     uint8_t bEnteringMenuMode;
 };
 
-BSFixedString* MenuModeChangeEvent_ctor(BSFixedString* self, void* arName, bool abEnteringMenuMode) {
+MenuModeChangeEvent* MenuModeChangeEvent_ctor(MenuModeChangeEvent* self, void* arName, bool abEnteringMenuMode) {
     BSFixedString_ctor_2(self);
     self->bEnteringMenuMode = abEnteringMenuMode;
     return self;
@@ -4462,12 +4462,12 @@ extern "C" {
     void BSFixedString_ctor_2(void* this_ptr);
 }
 
-struct BSFixedString {
+struct MenuOpenCloseEvent {
     uint64_t MenuName;
     uint8_t bOpening;
 };
 
-BSFixedString* MenuOpenCloseEvent_ctor(BSFixedString* self, void* arName, bool abOpening) {
+MenuOpenCloseEvent* MenuOpenCloseEvent_ctor(MenuOpenCloseEvent* self, void* arName, bool abOpening) {
     BSFixedString_ctor_2(self);
     self->bOpening = abOpening;
     return self;

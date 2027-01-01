@@ -12141,13 +12141,14 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindAtta
 // @f4 0x141114aa0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindLateralAttackLocation {
 // Byte stack the behavior tree builds its contexts on.
-struct CombatBehaviorStack
+struct CombatBehaviorStack;
+struct CombatBehaviorThread
 {
-    uint8_t* data;        // 0x00
-    uint32_t capacity;    // 0x08
-    uint32_t top;         // 0x0c
+    uint8_t* Stack_pBuffer;        // 0x00
+    uint32_t Stack_uiBufferSize;    // 0x08
+    uint32_t Stack_uiSize;         // 0x0c
     uint8_t pad10[0x110];
-    uint32_t nodeOffset;  // 0x120
+    uint32_t uiStackPosition;  // 0x120
 
     uint32_t Allocate(uint32_t size);
 };
@@ -12155,12 +12156,12 @@ struct CombatBehaviorStack
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* stack, uint32_t size);
 
 // Reserves size bytes on top of the stack and returns their offset.
-inline uint32_t CombatBehaviorStack::Allocate(uint32_t size)
+inline uint32_t CombatBehaviorThread::Allocate(uint32_t size)
 {
-    uint32_t newTop = top + size;
-    CombatBehaviorStack_CheckBuffer(this, newTop);
-    uint32_t offset = top;
-    top = newTop;
+    uint32_t newTop = Stack_uiSize + size;
+    CombatBehaviorStack_CheckBuffer(reinterpret_cast<CombatBehaviorStack*>(this), newTop);
+    uint32_t offset = Stack_uiSize;
+    Stack_uiSize = newTop;
     return offset;
 }
 
@@ -12179,15 +12180,15 @@ void CombatBehaviorFindLateralAttackLocation_LoadGame(void* node, void* source);
 
 struct FindLateralAttackLocationNode
 {
-    void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindLateralAttackLocation(CombatBehaviorStack* stack, void* source);
+    void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindLateralAttackLocation(CombatBehaviorThread* apThread, void* source);
 };
 
 // Pushes fresh search state onto the stack, then hands over to the node recorded on the stack.
-void FindLateralAttackLocationNode::CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindLateralAttackLocation(CombatBehaviorStack* apThread, void* apLoadGameBuffer)
+void FindLateralAttackLocationNode::CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindLateralAttackLocation(CombatBehaviorThread* apThread, void* apLoadGameBuffer)
 {
     uint32_t offset = apThread->Allocate(sizeof(LateralAttackLocationData));
-    new (apThread->data + offset) LateralAttackLocationData();
-    CombatBehaviorFindLateralAttackLocation_LoadGame(apThread->data + apThread->nodeOffset, apLoadGameBuffer);
+    new (apThread->Stack_pBuffer + offset) LateralAttackLocationData();
+    CombatBehaviorFindLateralAttackLocation_LoadGame(apThread->Stack_pBuffer + apThread->uiStackPosition, apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindLateralAttackLocation
 

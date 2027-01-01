@@ -55395,7 +55395,7 @@
 },
 {
 "address":"0x140c97a10",
-"symbol":"?MenuModeCounterChangedEvent_ctor@ns_MenuModeCounterChangedEvent_ctor@@YAPEAUBSFixedString@1@PEAU21@PEAX_N@Z",
+"symbol":"?MenuModeCounterChangedEvent_ctor@ns_MenuModeCounterChangedEvent_ctor@@YAPEAUMenuModeCounterChangedEvent@1@PEAU21@PEAX_N@Z",
 "size":40
 },
 {

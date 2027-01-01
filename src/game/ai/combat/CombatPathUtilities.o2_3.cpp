@@ -7990,7 +7990,7 @@ uint32_t CombatPathingTweener_GetClassType() {
 namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel {
 // src: reasoned name - lazily resolved goal-policy type ID for a combat navmesh search.
 // The search object embeds its follow goal policy at offset 0x1d0.
-struct CombatNavmeshSearch
+struct CombatNavmeshSearchT
 {
     uint64_t unk000;
     uint64_t unk008;
@@ -8050,7 +8050,7 @@ struct CombatNavmeshSearch
     uint64_t unk1B8;
     uint64_t pAlternateGoalNode;
     uint64_t unk1C8;
-    void* followGoalPolicy; // +0x1d0
+    void* pSearch; // +0x1d0
 };
 
 // Cached hash of "CombatPathingGoalPolicyFollow" and the one-time initialization flag.
@@ -8060,7 +8060,7 @@ extern uint32_t CombatPathingGoalPolicyFollow_GetClassType_local_static_guard;
 // String hash: stores the hash of name into out and returns the number of characters consumed.
 extern uint32_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* out, const char* name, int caseMode, uint32_t seed);
 
-void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(CombatNavmeshSearch* self, uint32_t policyId)
+void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchT* self, uint32_t policyId)
 {
     uint32_t flags = CombatPathingGoalPolicyFollow_GetClassType_local_static_guard;
     uint32_t hash;
@@ -8079,7 +8079,7 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPat
     }
 
     if (hash == policyId && self != nullptr)
-        return &self->followGoalPolicy;
+        return &self->pSearch;
     return nullptr;
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel

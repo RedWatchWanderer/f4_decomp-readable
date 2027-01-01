@@ -10905,9 +10905,9 @@ uint32_t TESQuest_lambda_fc6c46d6_operator_call(void* self, TESTopic* apTopic)
 
 // @f4 0x1405e4930  shared/tesforms/character/TESQuest.cpp:7684
 namespace ns_TESQuest_lambda_fc6c46d6_helper_func_cdecl {
-struct TESForm
+struct TESTopic
 {
-  virtual ~TESForm();
+  virtual ~TESTopic();
 
   uint8_t pad[0x38];
   uint64_t pOwnerQuest;
@@ -10916,7 +10916,7 @@ struct TESForm
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void TESDataHandler_ReleaseForm(uint64_t, uint64_t);
 
-uint64_t TESQuest_lambda_fc6c46d6_helper_func_cdecl(TESForm *apTopic)
+uint64_t TESQuest_lambda_fc6c46d6_helper_func_cdecl(TESTopic *apTopic)
 {
   if (apTopic) {
     TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, (uint64_t)(apTopic));

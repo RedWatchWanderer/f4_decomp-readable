@@ -3388,7 +3388,7 @@ PoolBlock* BSTObjectArena_Reserve_SavedDirectAtModifierData(BSTObjectArena* pool
 namespace ns_BSTObjectArena_Reserve_SavedLayerGeneratorData {
 // src: PC_PDB_2019 0x1417340b0
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3401,7 +3401,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedLayerGeneratorData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedLayerGeneratorData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0x200;
     const uint32_t elem = 0x10;
@@ -3450,7 +3450,7 @@ void* BSTObjectArena_Reserve_SavedLayerGeneratorData(BSTObjectArenaScrapAlloc* s
 namespace ns_BSTObjectArena_Reserve_SavedLookAtModifierData {
 // src: PC_PDB_2019 0x141734140
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3463,7 +3463,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedLookAtModifierData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedLookAtModifierData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0xb00;
     const uint32_t elem = 0x58;
@@ -3588,7 +3588,7 @@ template class BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedManualSel
 namespace ns_BSTObjectArena_Reserve_SavedPoseMatchingGenData {
 // src: PC_PDB_2019 0x141734260
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3601,7 +3601,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedPoseMatchingGenData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedPoseMatchingGenData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0x400;
     const uint32_t elem = 0x20;
@@ -3650,7 +3650,7 @@ void* BSTObjectArena_Reserve_SavedPoseMatchingGenData(BSTObjectArenaScrapAlloc* 
 namespace ns_BSTObjectArena_Reserve_SavedStateMachineData {
 // src: PC_PDB_2019 0x1417342f0
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3663,7 +3663,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedStateMachineData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedStateMachineData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0x500;
     const uint32_t elem = 0x28;
@@ -3712,7 +3712,7 @@ void* BSTObjectArena_Reserve_SavedStateMachineData(BSTObjectArenaScrapAlloc* sel
 namespace ns_BSTObjectArena_Reserve_SavedTweenerModifierData {
 // src: PC_PDB_2019 0x141734380
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3725,7 +3725,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedTweenerModifierData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedTweenerModifierData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0xe00;
     const uint32_t elem = 0x70;
