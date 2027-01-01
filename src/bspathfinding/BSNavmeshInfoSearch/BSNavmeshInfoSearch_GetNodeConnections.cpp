@@ -141,7 +141,7 @@ class BSPathingLockData {
     virtual void GetType();
     virtual void Unk02();
     virtual bool CanTraverseDoor(const BSTSmartPointer<BSPathingDoor> &aspDoor, float &afCost) const;
-    virtual bool CanUnlockDoor(const BSTSmartPointer<BSPathingDoor> &aspDoor) const;
+    virtual bool CanTraverse(const BSTSmartPointer<BSPathingDoor> &aspDoor) const;
 };
 
 class BSNavmeshInfoMap {
@@ -373,7 +373,7 @@ bool BSNavmeshInfoSearch::GetNodeConnections(const Node *apNode, Connections &aR
                 if (bReverseDoorLockCheck)
                     spdoorToCheck->GetLockedDoor(spLockedDoor);
                 if (spLockedDoor) {
-                    if (!pActorLockData->CanUnlockDoor(spLockedDoor)) {
+                    if (!pActorLockData->CanTraverse(spLockedDoor)) {
                         switch (DoorLockDisposition) {
                         case BSPathing::SkipLockedDoors:
                             continue;

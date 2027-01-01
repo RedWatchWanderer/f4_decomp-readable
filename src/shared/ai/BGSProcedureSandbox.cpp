@@ -1551,7 +1551,7 @@ struct ProcedureMethods {
 struct Procedure { ProcedureMethods* methods; };
 struct PathMethods {
     void* inherited[13];
-    void (*readPath)(PathReader*, void*);
+    void (*DoReadPathingRequest)(PathReader*, void*);
 };
 
 void BGSProcedureSandboxExecState_LoadGame(BGSProcedureSandboxExecState* state, SaveReader* apLoadGameBuffer, LoadContext* apCustomData)
@@ -1620,7 +1620,7 @@ void BGSProcedureSandboxExecState_LoadGame(BGSProcedureSandboxExecState* state, 
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &member<unsigned>(state, 0x64), 4, 4);
     PathReader stream;
     PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
-    reinterpret_cast<PathMethods*>(stream.methods)->readPath(&stream, &member<char>(state, 0x50));
+    reinterpret_cast<PathMethods*>(stream.methods)->DoReadPathingRequest(&stream, &member<char>(state, 0x50));
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &member<unsigned>(state, 0xd4), 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &member<unsigned char>(state, 0xe9), 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &member<unsigned char>(state, 0xeb), 1, 1);

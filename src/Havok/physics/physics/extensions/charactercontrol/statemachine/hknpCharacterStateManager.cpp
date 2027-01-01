@@ -20,6 +20,7 @@ uint64_t hknpCharacterStateManager_ctor(uint64_t self)
 }
 
 // @f4 0x1417210c0  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterStateManager.cpp:34
+// src: PDB 1.10.155 name hknpCharacterStateManager::registerState.
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -42,8 +43,8 @@ struct HavokReferenceSlots {
     LocalHkRefPtr slots[1];
 };
 
-// src: reasoned name (stores a reference to object in slot index)
-void SetHavokReferenceSlot(HavokReferenceSlots* owner, hkReferencedObject& object, int index)
+// description (ours): (stores a reference to object in slot index)
+void hknpCharacterStateManager_registerState(HavokReferenceSlots* owner, hkReferencedObject& object, int index)
 {
     object.addReference();
     LocalHkRefPtr& slot = owner->slots[index];

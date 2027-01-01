@@ -1451,7 +1451,7 @@ struct TESForm;
 struct Matcher;
 struct Matcher_Vtbl {
     void* unk00;
-    bool (*Matches)(Matcher* self, TESForm* form, void* context);
+    bool (*HasKeyword)(Matcher* self, TESForm* form, void* context);
 };
 struct Matcher {
     Matcher_Vtbl* vtbl;
@@ -1481,7 +1481,7 @@ struct Process {
 
 struct Form_Vtbl {
     void* unk000[0x190 / 8];
-    void* (*GetData190)(TESForm* self);
+    void* (*IsReference)(TESForm* self);
     void* unk198[(0x850 - 0x198) / 8];
     bool (*Contains850)(TESForm* self, TESForm* form);
 };
@@ -1508,15 +1508,15 @@ bool GameScript_SimpleFormPassesFilter(TESForm* aFormToCheck, TESForm* apFormToC
             int type = apFormToCheckAgainst->cFormType;
             switch (type) {
             case 4: {
-                MatcherOwner* prefr = (MatcherOwner*)aFormToCheck->vtbl->GetData190(aFormToCheck);
+                MatcherOwner* prefr = (MatcherOwner*)aFormToCheck->vtbl->IsReference(aFormToCheck);
                 if (prefr) {
-                    bretVal = prefr->matcher.vtbl->Matches(&prefr->matcher, apFormToCheckAgainst, 0);
+                    bretVal = prefr->matcher.vtbl->HasKeyword(&prefr->matcher, apFormToCheckAgainst, 0);
                     if (bretVal)
                         break;
                 }
                 BGSKeywordForm* pkeywordForm = BGSKeywordForm_GetFormAsKeywordFormConst(aFormToCheck);
                 if (pkeywordForm)
-                    bretVal = pkeywordForm->matcher.vtbl->Matches(&pkeywordForm->matcher, apFormToCheckAgainst, 0);
+                    bretVal = pkeywordForm->matcher.vtbl->HasKeyword(&pkeywordForm->matcher, apFormToCheckAgainst, 0);
                 break;
             }
             case 0xe: {
@@ -1526,7 +1526,7 @@ bool GameScript_SimpleFormPassesFilter(TESForm* aFormToCheck, TESForm* apFormToC
                 break;
             }
             default: {
-                Process* prefr = (Process*)aFormToCheck->vtbl->GetData190(aFormToCheck);
+                Process* prefr = (Process*)aFormToCheck->vtbl->IsReference(aFormToCheck);
                 if (prefr) {
                     TESActorBase* pleveledBase = ExtraDataList_GetLevCreaOriginalBase(prefr->lookup);
                     if ((pleveledBase && pleveledBase->iFormID == uiformIDToCheckAgainst) || (prefr->current && prefr->current->iFormID == uiformIDToCheckAgainst))

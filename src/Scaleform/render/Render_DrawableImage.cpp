@@ -2029,7 +2029,7 @@ struct DICommand_Clear
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1(DICommand_Clear*);
+    virtual void AddRef(DICommand_Clear*);
 };
 
 extern unsigned char Scaleform_Render_DICommand_vftable[];
@@ -2042,7 +2042,7 @@ void* Scaleform_Construct_Scaleform_Render_DICommand_Clear(Scaleform_Render_DICo
         p->m0 = Scaleform_Render_DICommand_vftable;
         if (source->pImage_pObject != 0)
         {
-            source->pImage_pObject->vf1(source);
+            source->pImage_pObject->AddRef(source);
         }
         p->pImage = source->pImage_pObject;
         p->m0 = Scaleform_Render_DICommand_Clear_vftable;
@@ -2254,7 +2254,7 @@ struct DICommand_CreateTexture
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void* vf1(DICommand_CreateTexture*);
+    virtual void* AddRef(DICommand_CreateTexture*);
 };
 
 extern unsigned char Scaleform_Render_DICommand_vftable[];
@@ -2267,7 +2267,7 @@ void* Scaleform_Construct_Scaleform_Render_DICommand_CreateTexture(Scaleform_Ren
         p->m0 = Scaleform_Render_DICommand_vftable;
         if (source->pImage != 0)
         {
-            source->pImage->vf1(source);
+            source->pImage->AddRef(source);
         }
         p->pImage = source->pImage;
         p->m0 = Scaleform_Render_DICommand_CreateTexture_vftable;
@@ -2304,7 +2304,7 @@ struct DICommand_FloodFill
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1(DICommand_FloodFill*);
+    virtual void AddRef(DICommand_FloodFill*);
 };
 
 extern unsigned char Scaleform_Render_DICommand_vftable[];
@@ -2317,7 +2317,7 @@ void* Scaleform_Construct_Scaleform_Render_DICommand_FloodFill(Scaleform_Render_
         p->m0 = Scaleform_Render_DICommand_vftable;
         if (source->pImage != 0)
         {
-            source->pImage->vf1(source);
+            source->pImage->AddRef(source);
         }
         p->pImage = source->pImage;
         p->m0 = Scaleform_Render_DICommand_FloodFill_vftable;
@@ -2358,7 +2358,7 @@ struct DICommand_GetPixel32
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void* vf1(DICommand_GetPixel32*);
+    virtual void* AddRef(DICommand_GetPixel32*);
 };
 
 extern unsigned char Scaleform_Render_DICommand_vftable[];
@@ -2371,7 +2371,7 @@ void* Scaleform_Construct_Scaleform_Render_DICommand_GetPixel32(Scaleform_Render
         p->m0 = Scaleform_Render_DICommand_vftable;
         if (source->pImage != 0)
         {
-            source->pImage->vf1(source);
+            source->pImage->AddRef(source);
         }
         p->pImage = source->pImage;
         p->m0 = Scaleform_Render_DICommand_GetPixel32_vftable;
@@ -6287,7 +6287,7 @@ struct DrawableImage
     virtual void Release();
     virtual void vf3();
     virtual void vf4();
-    virtual Object2* vf5(Object2*, Object4*, Object5*) throw();
+    virtual Object2* GetSize(Object2*, Object4*, Object5*) throw();
 };
 
 struct Object4
@@ -6332,7 +6332,7 @@ static __forceinline Object4* addref4(Object4* p)
 DICommand_Compare* DICommand_Compare::Scaleform_Render_DICommand_Compare_ctor_DrawableImage(DrawableImage* image, Object4* cmp0, Object5* cmp1)
 {
     Object2 tmp;
-    Object2* result = image->vf5(&tmp, cmp0, cmp1);
+    Object2* result = image->GetSize(&tmp, cmp0, cmp1);
     int value2 = result->m0;
     int value3 = result->m4;
     this->m0 = Scaleform_Render_DICommand_vftable;
@@ -6973,7 +6973,7 @@ struct DICommand_FloodFill
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1(DrawableImage*, void*, void*);
+    virtual void AddRef(DrawableImage*, void*, void*);
 };
 
 struct Scaleform_Render_Point_long
@@ -6995,7 +6995,7 @@ void* Scaleform_Render_DICommand_FloodFill_ctor_DrawableImage(DICommand_FloodFil
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
     if (image != 0)
     {
-        image->vf1(image, pt, color);
+        image->AddRef(image, pt, color);
     }
     apArg1->pImage = image;
     apArg1->m0 = Scaleform_Render_DICommand_FloodFill_vftable;
@@ -7351,6 +7351,24 @@ typedef uint64_t vfunc_t(...);
 extern uint8_t Scaleform_Render_DICommand_vftable;
 extern uint8_t Scaleform_Render_DICommand_HitTest_vftable;
 
+namespace Scaleform {
+namespace Render {
+struct DrawableImage {
+    virtual void Unk00();
+    virtual void AddRef();
+};
+}
+}
+
+namespace Scaleform {
+namespace Render {
+struct Image {
+    virtual void Unk00();
+    virtual void AddRef();
+};
+}
+}
+
 DICommand_HitTest* Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(DICommand_HitTest* self,DICommand_HitTest* a1)
 {
     uint32_t v1;
@@ -7359,12 +7377,12 @@ DICommand_HitTest* Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(DIC
 
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
     if (a1->pImage.pObject != 0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pImage.pObject));
+        reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pImage.pObject)->AddRef();
     }
     self->pImage.pObject = a1->pImage.pObject;
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_HitTest_vftable);
     if (a1->SecondImage.pObject != 0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->SecondImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->SecondImage.pObject));
+        reinterpret_cast<Scaleform::Render::Image*>(a1->SecondImage.pObject)->AddRef();
     }
     self->SecondImage.pObject = a1->SecondImage.pObject;
     v2 = a1->SecondArea.y2;
@@ -7915,6 +7933,15 @@ typedef uint64_t vfunc_t(...);
 extern uint8_t Scaleform_Render_DICommand_vftable;
 extern uint8_t Scaleform_Render_DICommand_PixelDissolve_vftable;
 
+namespace Scaleform {
+namespace Render {
+struct DrawableImage {
+    virtual void Unk00();
+    virtual void AddRef();
+};
+}
+}
+
 DICommand_PixelDissolve* Scaleform_Render_DICommand_PixelDissolve_ctor(DICommand_PixelDissolve* self,DICommand_PixelDissolve* a1)
 {
     uint32_t v1;
@@ -7923,12 +7950,12 @@ DICommand_PixelDissolve* Scaleform_Render_DICommand_PixelDissolve_ctor(DICommand
 
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
     if (a1->pImage.pObject != 0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pImage.pObject));
+        reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pImage.pObject)->AddRef();
     }
     self->pImage.pObject = a1->pImage.pObject;
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_PixelDissolve_vftable);
     if (a1->pSource.pObject != 0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pSource.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pSource.pObject));
+        reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pSource.pObject)->AddRef();
     }
     self->pSource.pObject = a1->pSource.pObject;
     v2 = a1->SourceRect.y2;
@@ -8101,6 +8128,15 @@ typedef uint64_t vfunc_t(...);
 extern uint8_t Scaleform_Render_DICommand_vftable;
 extern uint8_t Scaleform_Render_DICommand_SetPixels_vftable;
 
+namespace Scaleform {
+namespace Render {
+struct DrawableImage {
+    virtual void Unk00();
+    virtual void AddRef();
+};
+}
+}
+
 DICommand_SetPixels* Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(DICommand_SetPixels* self,DICommand_SetPixels* a1)
 {
     uint32_t v1;
@@ -8109,7 +8145,7 @@ DICommand_SetPixels* Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixe
 
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
     if (a1->pImage.pObject != 0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pImage.pObject));
+        reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pImage.pObject)->AddRef();
     }
     self->pImage.pObject = a1->pImage.pObject;
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_SetPixels_vftable);
@@ -8172,6 +8208,15 @@ typedef uint64_t vfunc_t(...);
 extern uint8_t Scaleform_Render_DICommand_vftable;
 extern uint8_t Scaleform_Render_DICommand_SourceRect_vftable;
 
+namespace Scaleform {
+namespace Render {
+struct DrawableImage {
+    virtual void Unk00();
+    virtual void AddRef();
+};
+}
+}
+
 DICommand_SourceRect* Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(DICommand_SourceRect* self,DICommand_SourceRect* a1)
 {
     uint32_t v1;
@@ -8180,12 +8225,12 @@ DICommand_SourceRect* Scaleform_Render_DICommand_SourceRect_ctor_DICommand_Sourc
 
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
     if (a1->pImage.pObject != 0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pImage.pObject));
+        reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pImage.pObject)->AddRef();
     }
     self->pImage.pObject = a1->pImage.pObject;
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_SourceRect_vftable);
     if (a1->pSource.pObject != 0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pSource.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pSource.pObject));
+        reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pSource.pObject)->AddRef();
     }
     self->pSource.pObject = a1->pSource.pObject;
     v2 = a1->SourceRect.y2;
@@ -9149,7 +9194,7 @@ struct DrawableImage
 {
     virtual void vf0();
     virtual void AddRef();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 extern unsigned char Scaleform_Render_DICommand_vftable[];
@@ -9160,7 +9205,7 @@ void* Scaleform_Render_DICommandImpl_scalar_deleting_dtor_DICommand_GetPixels(Sc
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -9257,7 +9302,7 @@ struct DrawableImage
 {
     virtual void vf0();
     virtual void AddRef();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 extern unsigned char Scaleform_Render_DICommand_vftable[];
@@ -9268,7 +9313,7 @@ void* Scaleform_Render_DICommandImpl_scalar_deleting_dtor_DICommand_Noise(Scalef
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -9862,7 +9907,7 @@ struct DrawableImage
 {
     virtual void vf0();
     virtual void AddRef();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 extern unsigned char Scaleform_Render_DICommand_vftable[];
@@ -9873,7 +9918,7 @@ void* Scaleform_Render_DICommand_GetColorBoundsRect_scalar_deleting_dtor(DIComma
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -9898,7 +9943,7 @@ struct DrawableImage
 {
     virtual void vf0();
     virtual void AddRef();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 extern unsigned char Scaleform_Render_DICommand_vftable[];
@@ -9909,7 +9954,7 @@ void* Scaleform_Render_DICommand_GetPixel32_scalar_deleting_dtor(DICommand_GetPi
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -9934,7 +9979,7 @@ struct DrawableImage
 {
     virtual void vf0();
     virtual void AddRef();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 extern unsigned char Scaleform_Render_DICommand_vftable[];
@@ -9945,7 +9990,7 @@ void* Scaleform_Render_DICommand_GetPixels_scalar_deleting_dtor(DICommand_GetPix
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -9970,7 +10015,7 @@ struct DrawableImage
 {
     virtual void vf0();
     virtual void AddRef();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 extern unsigned char Scaleform_Render_DICommand_vftable[];
@@ -9981,7 +10026,7 @@ void* Scaleform_Render_DICommand_Histogram_scalar_deleting_dtor(DICommand_Histog
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -10006,7 +10051,7 @@ struct DrawableImage
 {
     virtual void vf0();
     virtual void AddRef();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 extern unsigned char Scaleform_Render_DICommand_vftable[];
@@ -10017,7 +10062,7 @@ void* Scaleform_Render_DICommand_Noise_scalar_deleting_dtor(DICommand_Noise* apA
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -10056,7 +10101,7 @@ struct DrawableImage
 {
     virtual void vf0();
     virtual void AddRef();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 extern unsigned char Scaleform_Render_DICommand_vftable[];
@@ -10067,7 +10112,7 @@ void* Scaleform_Render_DICommand_PerlinNoise_scalar_deleting_dtor(DICommand_Perl
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -10092,7 +10137,7 @@ struct DrawableImage
 {
     virtual void vf0();
     virtual void AddRef();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 extern unsigned char Scaleform_Render_DICommand_vftable[];
@@ -10103,7 +10148,7 @@ void* Scaleform_Render_DICommand_SetPixel32_scalar_deleting_dtor(DICommand_SetPi
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -10128,7 +10173,7 @@ struct DrawableImage
 {
     virtual void vf0();
     virtual void AddRef();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 extern unsigned char Scaleform_Render_DICommand_vftable[];
@@ -10139,7 +10184,7 @@ void* Scaleform_Render_DICommand_SetPixels_scalar_deleting_dtor(DICommand_SetPix
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -13022,7 +13067,7 @@ struct ContextVtable
     void* unk00;
     void* unk08;
     void* unk10;
-    uint8_t (*unk18)(Context* context);
+    uint8_t (*GetRenderCaps)(Context* context);
 };
 
 struct DICommandQueue
@@ -13108,7 +13153,7 @@ void Scaleform_Render_DrawableImage_Noise(DrawableImage* obj, uint32_t randomSee
             entry->a5 = context.a5;
             entry->a6 = context.a6;
         }
-        uint8_t flags = context.header->unk18(&context);
+        uint8_t flags = context.header->GetRenderCaps(&context);
         if ((flags & 0x10) != 0)
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(obj->pQueue);
     }
@@ -13585,9 +13630,10 @@ namespace Scaleform
 }   // namespace ns_Scaleform_ArrayData_Resize_TreeRoot
 
 // @f4 0x1422db9b0  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_TreeRoot(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_TreeRoot_ptr_AllocatorLH_TreeRoot_ptr_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_TreeRoot(self, heap, newSize);

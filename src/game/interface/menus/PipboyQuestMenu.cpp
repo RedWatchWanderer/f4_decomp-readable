@@ -789,7 +789,7 @@ struct PipboyArray
     void** Elements_pBuffer;           // 0x18
 };
 
-uint32_t ReadValue28(const PipboyArray* object) throw();
+uint32_t PipboyArray_GetSize(const PipboyArray* object) throw();
 
 void PipboyQuestMenu_lambda_28924bb7_operator_call(void* target, void* item) throw();
 
@@ -804,7 +804,7 @@ public:
 
 void PipboyQuestData::PipboyQuestData_ForEachQuest_lambda_28924bb7(void* arFunc)
 {
-    for (uint32_t i = 0; i < ReadValue28(rQuestArray); ++i)
+    for (uint32_t i = 0; i < PipboyArray_GetSize(rQuestArray); ++i)
         PipboyQuestMenu_lambda_28924bb7_operator_call(arFunc, rQuestArray->Elements_pBuffer[i]);
 }
 }   // namespace ns_PipboyQuestData_ForEachQuest_lambda_28924bb7

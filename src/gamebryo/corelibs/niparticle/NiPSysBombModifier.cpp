@@ -65,23 +65,6 @@ namespace ns_NiPSysBombModifier_LoadBinary {
 // NiPSysBombModifier::LoadBinary (vtable slot 27): loads the base modifier
 // data, the bomb object link, the axis, decay, delta-v and decay/symmetry types.
 
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
 	char pad000[0x200];
@@ -519,7 +502,7 @@ struct NiStream
 void NiStreamSaveEnum_NiPSysBombModifier_DecayType(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveEnum_NiPSysBombModifier_DecayType
@@ -535,7 +518,7 @@ struct NiStream
 void NiStreamSaveEnum_NiPSysBombModifier_SymmType(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveEnum_NiPSysBombModifier_SymmType

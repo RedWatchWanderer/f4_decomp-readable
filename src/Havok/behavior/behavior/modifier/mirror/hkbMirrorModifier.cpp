@@ -150,13 +150,13 @@ struct hkbMirrorModifier
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23();
+    virtual void modify();
 };
 
 
 void hkbMirrorModifier_predictiveModify(hkbMirrorModifier* apArg1)
 {
-    apArg1->vf23();
+    apArg1->modify();
 }
 }   // namespace ns_hkbMirrorModifier_predictiveModify
 
@@ -251,7 +251,7 @@ void hkbMirrorModifier_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141eef600

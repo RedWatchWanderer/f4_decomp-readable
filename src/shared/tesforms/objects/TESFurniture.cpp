@@ -571,8 +571,8 @@ bool TESFurniture::GetMarkerEnabled(uint32_t aiMarkerIndex)
 }   // namespace ns_TESFurniture_GetMarkerEnabled
 
 // @f4 0x1403151a0  shared/tesforms/objects/TESFurniture.cpp:862
-// src: reasoned — updates one of the object's 22 category bits.
-void SetObjectCategoryBit(void *object, uint32_t category, bool enabled) {
+// src: PDB 1.10.155 name TESFurniture::SetMarkerEnabled; description (ours): — updates one of the object's 22 category bits.
+void TESFurniture_SetMarkerEnabled(void *object, uint32_t category, bool enabled) {
   if (category < 22) {
     uint32_t iflag = 1u << category;
     uint32_t *flags =
@@ -1430,8 +1430,8 @@ void TESFurniture::ClearContainer()
 }   // namespace ns_TESFurniture_ClearContainer
 
 // @f4 0x140316cc0  shared/tesforms/objects/TESFurniture.cpp:767
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt17CMask40000000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESFurniture::SetCanSitOn; description (ours): sets or clears one field bit according to the requested state.
+void TESFurniture_SetCanSitOn(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[95] |= 0x40000000;
     } else {
@@ -1440,8 +1440,8 @@ void SetDwordBitAt17CMask40000000(uint32_t* fields, bool enabled) {
 }
 
 // @f4 0x140316ce0  shared/tesforms/objects/TESFurniture.cpp:783
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt17CMask80000000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESFurniture::SetCanSleepOn; description (ours): sets or clears one field bit according to the requested state.
+void TESFurniture_SetCanSleepOn(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[95] |= 0x80000000;
     } else {
@@ -4547,12 +4547,12 @@ class BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_O
 public:
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
-    virtual BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* unknown010() = 0;
+    virtual BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* GetPropertyName() = 0;
 };
 
 BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName(BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Object* object)
 {
-    BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* result = object->unknown010();
+    BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* result = object->GetPropertyName();
     uint8_t code = result->unknown000;
     if (code == 0x65 || code == 0x70 || code == 0x76)
         return result + 2;

@@ -300,7 +300,7 @@ public:
 class Actor {
   struct Methods {
     void *beforeView[142];
-    bool (*IsThirdPerson)(Actor *);
+    bool (*Is3rdPersonVisible)(Actor *);
   };
 
 public:
@@ -423,7 +423,7 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
       break;
     case kShow:
       if (pmessageData) {
-        bWasIn3rdPerson = pPlayer->methods->IsThirdPerson(pPlayer);
+        bWasIn3rdPerson = pPlayer->methods->Is3rdPersonVisible(pPlayer);
         BGSObjectInstanceT<TESObjectWEAP> weapon =
             pPlayer->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         BGSZoomData *zoom = weapon.pObject

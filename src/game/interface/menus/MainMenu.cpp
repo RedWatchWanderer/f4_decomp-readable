@@ -1527,7 +1527,7 @@ struct AuthResult
 struct AuthProviderVtable
 {
     void* unk00;
-    void (__fastcall *GetAuth)(void* provider, AuthResult** result, uint64_t* size);
+    void (__fastcall *GetAuthenticationInfo)(void* provider, AuthResult** result, uint64_t* size);
 };
 
 struct AuthProvider
@@ -1572,7 +1572,7 @@ void LoginFunctions::SteamAuthLinkCallback(int)
     AuthResult* strAuthID;
     uint64_t AuthIDSize;
 
-    provider->vtable->GetAuth(provider, &strAuthID, &AuthIDSize);
+    provider->vtable->GetAuthenticationInfo(provider, &strAuthID, &AuthIDSize);
 
     if (strAuthID && strAuthID->valid)
     {

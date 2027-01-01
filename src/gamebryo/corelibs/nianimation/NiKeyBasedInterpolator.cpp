@@ -371,7 +371,7 @@ struct Iface {
     virtual uint32_t GetKeyCount(uint16_t id);
     virtual uint32_t GetKeyType(uint16_t id);
     virtual void v63a();
-    virtual uint32_t Get200(uint16_t id);
+    virtual uint32_t GetKeyArray(uint16_t id);
     virtual uint8_t GetKeyStride(uint16_t id);
 };
 
@@ -380,7 +380,7 @@ uint32_t NiKeyBasedInterpolator_GetAnim(Iface* self, uint32_t* a, uint32_t* b, u
     *a = self->GetKeyCount(id);
     *b = self->GetKeyType(id);
     *c = self->GetKeyStride(id);
-    return self->Get200(id);
+    return self->GetKeyArray(id);
 }
 
 // @f4 0x141c2cc50  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:26

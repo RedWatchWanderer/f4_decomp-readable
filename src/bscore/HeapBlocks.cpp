@@ -388,8 +388,8 @@ void ReplaceTreeNode(Tree_141b1fa70* arpTreeRoot, HeapBlockFreeHead* apOldNode, 
 }   // namespace ns_ReplaceTreeNode
 
 // @f4 0x141b1fb10  bscore/BSCoreUtils.h:112
-// src: REASONED exchanges the selected fields after reading both values.
-void ExchangeQwordFieldsAt0And0_141b1fb10(uint64_t* at1, uint64_t* at2) {
+// src: PDB 1.10.155 name BSSwap; description (ours): exchanges the selected fields after reading both values.
+void BSSwap_HeapBlockFreeHead_ptr(uint64_t* at1, uint64_t* at2) {
     const uint64_t first = at1[0];
     const uint64_t temp = at2[0];
     at2[0] = first;

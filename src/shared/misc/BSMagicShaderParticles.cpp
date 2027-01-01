@@ -1282,7 +1282,7 @@ struct Obj;
 
 struct Vtbl {
     void* unk00[18];
-    void* (__fastcall* GetSomething)(Obj* self);
+    void* (__fastcall* IsParticleSystem)(Obj* self);
 };
 
 struct Obj {
@@ -1293,9 +1293,9 @@ struct Obj {
 
 extern "C" void* BSMagicShaderParticles_lambda_6d1d8229_operator_call(Obj* self, Obj* apObj)
 {
-    void* p = apObj->vtable->GetSomething(apObj);
+    void* p = apObj->vtable->IsParticleSystem(apObj);
     if (p != nullptr) {
-        Obj* q = static_cast<Obj*>(apObj->vtable->GetSomething(apObj));
+        Obj* q = static_cast<Obj*>(apObj->vtable->IsParticleSystem(apObj));
         q->unk194 = 0;
     }
     return nullptr;

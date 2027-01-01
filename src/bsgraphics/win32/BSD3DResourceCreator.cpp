@@ -2932,7 +2932,7 @@ struct ID3D11Device {
     virtual void CreateTexture1D() = 0;
     virtual void CreateTexture2D() = 0;
     virtual void CreateTexture3D() = 0;
-    virtual void submit(void* source, D3D11_SHADER_RESOURCE_VIEW_DESC* record, void* completion) = 0;
+    virtual void CreateShaderResourceView(void* source, D3D11_SHADER_RESOURCE_VIEW_DESC* record, void* completion) = 0;
 };
 
 extern "C" volatile uint32_t BSGraphics_PresentBarrier;
@@ -2954,7 +2954,7 @@ void BSD3DResourceCreator_CreateSRVRequested(BSD3DResourceCreator* unused, Buffe
         while (BSGraphics_PresentBarrier)
             Sleep(1);
 
-        pDeviceProxy->submit(apBuffer->pBuffer, &srvDesc, &apBuffer->pShaderResource);
+        pDeviceProxy->CreateShaderResourceView(apBuffer->pBuffer, &srvDesc, &apBuffer->pShaderResource);
     }
     _InterlockedDecrement(&apBuffer->PendingRequests);
 }
@@ -3601,6 +3601,18 @@ struct BSD3DResourceCreator {
     void* DeferredTextureCopyCache_pAlloc;
 };
 
+struct ID3D11ShaderResourceView {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Release();
+};
+
+struct ID3D11Texture2D {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Release();
+};
+
 extern "C" void BSD3DResourceCreator_ReleaseDeferredTextureCopy(BSD3DResourceCreator* self, DeferredTextureCopyInfo* apDeferredTextureCopyInfo)
 {
     if (apDeferredTextureCopyInfo->pNewSRView != nullptr) {
@@ -3608,7 +3620,7 @@ extern "C" void BSD3DResourceCreator_ReleaseDeferredTextureCopy(BSD3DResourceCre
             Sleep(1);
         }
         void** vtbl = *reinterpret_cast<void***>(apDeferredTextureCopyInfo->pNewSRView);
-        reinterpret_cast<void(*)(void*)>(vtbl[2])(apDeferredTextureCopyInfo->pNewSRView);
+        reinterpret_cast<ID3D11ShaderResourceView*>(apDeferredTextureCopyInfo->pNewSRView)->Release();
         apDeferredTextureCopyInfo->pNewSRView = nullptr;
     }
     if (apDeferredTextureCopyInfo->pNewTexture2D != nullptr) {
@@ -3617,7 +3629,7 @@ extern "C" void BSD3DResourceCreator_ReleaseDeferredTextureCopy(BSD3DResourceCre
             Sleep(1);
         }
         void** vtbl = *reinterpret_cast<void***>(apDeferredTextureCopyInfo->pNewTexture2D);
-        reinterpret_cast<void(*)(void*)>(vtbl[2])(apDeferredTextureCopyInfo->pNewTexture2D);
+        reinterpret_cast<ID3D11Texture2D*>(apDeferredTextureCopyInfo->pNewTexture2D)->Release();
         apDeferredTextureCopyInfo->pNewTexture2D = nullptr;
     }
     BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, apDeferredTextureCopyInfo->pOriginalTexture);
@@ -7339,6 +7351,7 @@ extern "C" void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_DeleteActiveS
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_DeleteActiveStoreBlock
 
 // @f4 0x141d4e5d0  bsgraphics/win32/BSD3DResourceCreator.cpp:385
+// src: PDB 1.10.155 name BSD3DResourceCreator::BufferAllocator::D3DBufferHeap::FindBestBlock.
 // src: PC_PDB_2019 0x141d4e5d0
 
 struct Node {
@@ -7377,7 +7390,7 @@ static __forceinline Node* findTreeCand(Node* tree, unsigned int sizeAndBucket) 
     return cand;
 }
 
-Node* LocalFn(Heap* self, unsigned int alignMask, unsigned int alignAdd, unsigned int sizeAndBucket) {
+Node* BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_FindBestBlock(Heap* self, unsigned int alignMask, unsigned int alignAdd, unsigned int sizeAndBucket) {
     unsigned int bucketIdx = (sizeAndBucket >> 8) - 1;
     Node* best = 0;
     if (bucketIdx < 16) {

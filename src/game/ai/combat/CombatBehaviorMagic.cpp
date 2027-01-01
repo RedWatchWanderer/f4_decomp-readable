@@ -759,7 +759,7 @@ extern "C" float fCombatMagicDualCastChance_uValue_str;
 // Virtual table of the first object.  src: reasoned name
 struct FirstVtbl {
     void* pad000[0x16];                 // +0x00 .. +0xaf
-    int (*isReady)(void* self);         // +0xb0
+    int (*GetCastingSource)(void* self);         // +0xb0
 };
 
 struct ActorMagicCaster {
@@ -769,7 +769,7 @@ struct ActorMagicCaster {
 // Virtual table of the second object.  src: reasoned name
 struct SecondVtbl {
     void* pad000[8];                            // +0x00 .. +0x3f
-    float (*sample)(void* self, void* context); // +0x40
+    float (*CalcCastMagicChance)(void* self, void* context); // +0x40
 };
 
 struct CombatMagicCaster {
@@ -788,13 +788,13 @@ struct CombatBehaviorContextMagic {
 float CombatBehaviorContextMagic::CalcDualCastMagicChance()
 {
     ActorMagicCaster* first = pMagicCaster;
-    if (!first->vtable->isReady(first)) {
+    if (!first->vtable->GetCastingSource(first)) {
         float scale = fCombatMagicDualCastChance_uValue_str;
         CombatMagicCaster* second = spCaster;
         void* world = CombatBehaviorController_pCurrentThread;
         void* holder = *(void**)((char*)world + 0x158);
         void* context = *(void**)((char*)holder + 0x68);
-        return second->vtable->sample(second, context) * scale;
+        return second->vtable->CalcCastMagicChance(second, context) * scale;
     }
     return 0.0f;
 }
@@ -3555,7 +3555,7 @@ void CombatBehaviorContext_CombatBehaviorContextMagic_dtor(void* object) {
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -3576,7 +3576,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextMagic(void* object
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -4114,6 +4114,7 @@ void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContext
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Abort
 
 // @f4 0x1411633c0  game/ai/combat/CombatBehaviorTreeNode.inl:48
+// src: PDB 1.10.155 name CombatBehaviorTreeNodeObjectBase::Abort.
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4132,7 +4133,7 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);  // makes the cu
 
 // src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>'s vtable) and a reasoned name: the node is done, so the running behavior
 // thread goes back to its parent node.
-void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>* node)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastConcentrationSpell_Abort(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>* node)
 {
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
@@ -5763,7 +5764,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -5798,7 +5799,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(Owner* owner, BG
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }

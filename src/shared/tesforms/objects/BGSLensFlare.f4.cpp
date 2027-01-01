@@ -443,7 +443,7 @@ namespace ns_BGSLensFlare_InitItemImpl {
 extern __declspec(thread) int32_t etMemContextS;
 
 // Sets a flag bit on the form's flags word.  src: reasoned
-void SetDwordBitAt10Mask8(uint32_t* form, bool value);
+void TESForm_SetInitialized(uint32_t* form, bool value);
 
 // Sets the thread's allocation context until it is restored.  src: reasoned
 struct MemoryContextScope {
@@ -469,7 +469,7 @@ void BGSLensFlare::InitItemImpl()
 {
     MemoryContextScope scope(0x62);
     if (!IsInitialized()) {
-        SetDwordBitAt10Mask8(reinterpret_cast<uint32_t*>(this), true);
+        TESForm_SetInitialized(reinterpret_cast<uint32_t*>(this), true);
     }
 }
 }   // namespace ns_BGSLensFlare_InitItemImpl

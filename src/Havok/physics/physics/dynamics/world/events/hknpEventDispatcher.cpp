@@ -2257,7 +2257,7 @@ void hknpEventDispatcher_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141773db0
@@ -2275,7 +2275,7 @@ struct Vtable
 {
     void* unk00;
     void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
+    void (*blockFree)(void* allocator, void* object, uint32_t size);
 };
 
 struct ThreadState
@@ -2303,7 +2303,7 @@ void* hknpEventDispatcher_Entry_scalar_deleting_dtor(void* object, uint32_t flag
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         Object* allocator = ((ThreadState*)tls)->allocator;
         Vtable* vtable = (Vtable*)allocator->vtable;
-        vtable->deallocate(allocator, object, 0x10);
+        vtable->blockFree(allocator, object, 0x10);
     }
 
     return object;

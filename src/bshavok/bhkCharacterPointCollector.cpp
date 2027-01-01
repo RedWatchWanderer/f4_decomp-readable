@@ -1022,11 +1022,12 @@ void* bhkCharacterPointCollector_scalar_deleting_dtor(void* p, uint32_t flags) {
 }   // namespace ns_bhkCharacterPointCollector_scalar_deleting_dtor
 
 // @f4 0x141e1c780  bscore/BSTArray.inl:584
+// src: PDB 1.10.155 name BSTArray::Add.
 extern void BSTArray_ConstructItems_bhkCharacterPointCollector(uint8_t*, uint32_t, uint32_t, const void*);
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertAlignedArrayValueOfSize80(uint8_t* fields, const void* value) {
+uint32_t BSTArray_CollisionData_Allocator_Add(uint8_t* fields, const void* value) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields + 8);
     const void* callback[] = {BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable, fields};
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);

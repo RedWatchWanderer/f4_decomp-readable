@@ -422,9 +422,10 @@ hkResult hclCopyVerticesOperator::_execute_float_PN(const hclBuffer& meshIn, con
 }   // namespace ns_hclCopyVerticesOperator_execute_float_PN
 
 // @f4 0x141e27c70  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperator.inl:11
+// src: PDB 1.10.155 name hclCopyVerticesOperator::_copyVertices_simd_P.
 // The strided-buffer job this Havok Cloth helper works on; only the fields it reads are known.
 struct PositionTransformJob {
-    void TransformPositions();
+    void _copyVertices_simd_P();
 
     int32_t m_inputPosStride;      // 00
     const char* m_inputPosBuf;        // 08
@@ -439,9 +440,9 @@ struct PositionTransformJob {
     __m128 m_outputFromInput_m_col3;        // 80
 };
 
-// src: reasoned name. Transforms count positions from the source buffer by the affine matrix and writes them to the
+// description (ours): . Transforms count positions from the source buffer by the affine matrix and writes them to the
 // destination buffer, both walked with their own byte strides.
-void PositionTransformJob::TransformPositions()
+void PositionTransformJob::_copyVertices_simd_P()
 {
     int n = m_numberOfVertices;
     const char* src = m_inputPosBuf;

@@ -851,8 +851,8 @@ float TESRegionObject::GetSizeVariance()
 }   // namespace ns_TESRegionObject_GetSizeVariance
 
 // @f4 0x140295a00  shared/regions/TESRegionObject.h:244
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt38ByFFFFFF(const layout::TESRegionObject* fields) {
+// src: PDB 1.10.155 name TESRegionObject::GetVertColor; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESRegionObject_GetVertColor(const layout::TESRegionObject* fields) {
     return static_cast<uint32_t>(fields->Data.dVertexColor) & 0xffffff;
 }
 

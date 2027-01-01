@@ -540,7 +540,7 @@ class bhkNPCollisionObject {
 public:
   struct Methods {
     void *other[48];
-    void (*setFilter)(bhkNPCollisionObject *, unsigned);
+    void (*SetCollisionFilterInfo)(bhkNPCollisionObject *, unsigned);
   } *methods;
   CFilter GetCollisionFilterInfo() const;
 };
@@ -751,7 +751,7 @@ bool BGSSynchronizedAnimationInstance::AddCharactersToScene() {
           CFilter cfilter = pcon->GetCollisionFilterInfo();
           cfilter.uiFilter = (cfilter.uiFilter & 0xffff) |
                              (pLeadCharacter->uiStoredCollisionGroup << 16);
-          pcon->methods->setFilter(pcon, cfilter.uiFilter);
+          pcon->methods->SetCollisionFilterInfo(pcon, cfilter.uiFilter);
         }
       }
     }

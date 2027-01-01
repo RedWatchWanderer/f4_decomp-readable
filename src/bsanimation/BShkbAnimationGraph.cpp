@@ -4019,7 +4019,7 @@ struct IAnimationStreamWrite
     virtual void WriteInt32(int32_t value) = 0;                            // 0x08
     virtual void WriteMatrix3(const hkMatrix3& value) = 0;                 // 0x10
     virtual void WriteQuaternion(const hkQuaternion& value) = 0;           // 0x18
-    virtual void WriteVector4(const hkVector4& value) = 0;                 // 0x20
+    virtual void WriteImpl(const hkVector4& value) = 0;                 // 0x20
     virtual void WriteUnknown(const void* value) = 0;                      // 0x28
     virtual void WriteFloat(const float& value) = 0;                       // 0x30
 };
@@ -4032,7 +4032,7 @@ void WriteSavedLookAtModifierBoneData(IAnimationStreamWrite& arWriteTo, const Sa
         hkMatrix3 mat;
 
         memcpy_s(&vec, sizeof(vec), &arBoneDataC.CurrentFwdAxisLS, sizeof(vec));
-        arWriteTo.WriteVector4(vec);
+        arWriteTo.WriteImpl(vec);
 
         memcpy_s(&vec, sizeof(vec), &arBoneDataC.CurrentRotMS, sizeof(vec));
         arWriteTo.WriteQuaternion(vec);
@@ -9953,9 +9953,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -9977,13 +9977,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_e1b71fb1(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             result = BShkbAnimationGraph_lambda_e1b71fb1_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && result != 1; ++i) {

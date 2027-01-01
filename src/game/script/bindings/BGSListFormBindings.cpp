@@ -80,7 +80,7 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
     void (*precedingMethods[27])();
-    void (*bindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
+    void (*BindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
 };
 struct PapyrusVM {
     const VMDispatch* methods;
@@ -196,30 +196,30 @@ void GameScript_BindListFormToScript(PapyrusVM** apVM) {
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction1_BGSListForm_void_TESForm_ctor(storage, "AddForm", object, GameScript_BindListFormToScript_mem_FormList_AddForm_FormList_AddForm, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction1_BGSListForm_int_TESForm_ctor(storage, "Find", object, GameScript_mem_FormList_Find, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction1_BGSListForm_TESForm_unsigned_int_ctor(storage, "GetAt", object, GameScript_BindListFormToScript_mem_FormList_GetAt_FormList_GetAt, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
-    (*apVM)->methods->bindNativeMethod(*apVM, new SizeGetter("GetSize", object, GameScript_mem_FormList_GetSize, BSScript_NativeFunction0_BGSListForm_unsigned_int_vftable));
+    (*apVM)->methods->BindNativeMethod(*apVM, new SizeGetter("GetSize", object, GameScript_mem_FormList_GetSize, BSScript_NativeFunction0_BGSListForm_unsigned_int_vftable));
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction1_BGSListForm_bool_TESForm_ctor(storage, "HasForm", object, GameScript_BindListFormToScript_mem_FormList_HasForm_FormList_HasForm, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction1_BGSListForm_void_TESForm_ctor(storage, "RemoveAddedForm", object, GameScript_BindListFormToScript_mem_FormList_RemoveAddedForm_FormList_RemoveAddedForm, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
-    (*apVM)->methods->bindNativeMethod(*apVM, new Command("Revert", object, GameScript_BindListFormToScript_mem_FormList_Revert_FormList_Revert, BSScript_NativeFunction0_BGSListForm_void_vftable));
+    (*apVM)->methods->BindNativeMethod(*apVM, new Command("Revert", object, GameScript_BindListFormToScript_mem_FormList_Revert_FormList_Revert, BSScript_NativeFunction0_BGSListForm_void_vftable));
     registration.restore();
 }
 }   // namespace ns_GameScript_BindListFormToScript

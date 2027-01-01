@@ -306,7 +306,7 @@ struct BSLight {
   virtual void destroy() = 0;
   virtual void release() = 0;
   virtual void update() = 0;
-  virtual bool disabled() const = 0;
+  virtual bool GetIsShadowLight() const = 0;
   void retain() { _InterlockedIncrement(&m_uiRefCount); }
   void drop() {
     long count = _InterlockedDecrement(&m_uiRefCount);
@@ -400,7 +400,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *apFadeNode, Shado
     NiPoint3A lightingOffset(apSceneNode->kLightingOffset.x, apSceneNode->kLightingOffset.y, apSceneNode->kLightingOffset.z);
     if (apRoom) {
       for (BSLight *entry : apRoom->kLights) {
-        if (entry && !entry->disabled()) {
+        if (entry && !entry->GetIsShadowLight()) {
           NiLight *light = entry->spLight;
           if (inLightRange(light, boundCenter, lightingOffset, boundRadius))
             AddFadeNodeHelper_1(entry, apFadeNode);
@@ -408,7 +408,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *apFadeNode, Shado
       }
     } else if (apPortal) {
       for (BSLight *entry : apPortal->kLights) {
-        if (entry && !entry->disabled()) {
+        if (entry && !entry->GetIsShadowLight()) {
           NiLight *light = entry->spLight;
           if (inLightRange(light, boundCenter, lightingOffset, boundRadius))
             AddFadeNodeHelper_1(entry, apFadeNode);
@@ -418,7 +418,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *apFadeNode, Shado
       for (BSLight *entry : apSceneNode->lLightList) {
         if (entry) {
           entry->retain();
-          if (!entry->disabled()) {
+          if (!entry->GetIsShadowLight()) {
             NiLight *light = entry->spLight;
             if (inLightRange(light, boundCenter, lightingOffset, boundRadius))
               AddFadeNodeHelper_1(entry, apFadeNode);
@@ -462,7 +462,7 @@ struct BSLight {
   virtual void destroy() = 0;
   virtual void release() = 0;
   virtual void update() = 0;
-  virtual bool disabled() const = 0;
+  virtual bool GetIsShadowLight() const = 0;
   void retain() { _InterlockedIncrement(&m_uiRefCount); }
   void drop() {
     long count = _InterlockedDecrement(&m_uiRefCount);
@@ -556,7 +556,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(BSFadeNode *apFadeNode, Shado
     NiPoint3A lightingOffset(apSceneNode->kLightingOffset.x, apSceneNode->kLightingOffset.y, apSceneNode->kLightingOffset.z);
     if (apRoom) {
       for (BSLight *entry : apRoom->kLights) {
-        if (entry && !entry->disabled()) {
+        if (entry && !entry->GetIsShadowLight()) {
           NiLight *light = entry->spLight;
           if (inLightRange(light, boundCenter, lightingOffset, boundRadius))
             AddFadeNodeHelper_0(entry, apFadeNode);
@@ -564,7 +564,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(BSFadeNode *apFadeNode, Shado
       }
     } else if (apPortal) {
       for (BSLight *entry : apPortal->kLights) {
-        if (entry && !entry->disabled()) {
+        if (entry && !entry->GetIsShadowLight()) {
           NiLight *light = entry->spLight;
           if (inLightRange(light, boundCenter, lightingOffset, boundRadius))
             AddFadeNodeHelper_0(entry, apFadeNode);
@@ -574,7 +574,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(BSFadeNode *apFadeNode, Shado
       for (BSLight *entry : apSceneNode->lLightList) {
         if (entry) {
           entry->retain();
-          if (!entry->disabled()) {
+          if (!entry->GetIsShadowLight()) {
             NiLight *light = entry->spLight;
             if (inLightRange(light, boundCenter, lightingOffset, boundRadius))
               AddFadeNodeHelper_0(entry, apFadeNode);

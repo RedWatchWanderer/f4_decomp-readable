@@ -14,24 +14,7 @@
 
 // @f4 0x141c34d30  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:64
 namespace ns_NiBSplineBasisData_LoadBinary {
-// A byte stream.  src: PDB 1.10.155 (name)
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
-// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
+// The file's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -76,25 +59,7 @@ void NiBSplineBasisData_RegisterStreamables(void)
 
 // @f4 0x141c34da0  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:80
 namespace ns_NiBSplineBasisData_SaveBinary {
-// A byte stream.  src: PDB 1.10.155 (name)
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
-// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
+// The file's stream sits at +0x3a0.  src: reasoned name
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -389,8 +354,8 @@ void CreateNS_NiBSplineBasisData_Create(void)
 }
 
 // @f4 0x141c35130  gamebryo/corelibs/nianimation/nibsplinebasis.inl:29
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields14And1CAnd0And18(uint8_t* fields) {
+// src: PDB 1.10.155 name NiBSplineBasis::NiBSplineBasis; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* NiBSplineBasis_float_ctor(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 20) = 0xbf800000;
     *reinterpret_cast<uint32_t*>(fields + 28) = 0x3;
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
@@ -436,8 +401,8 @@ const NiRTTI* NiBSplineBasisData::GetRTTI() const
 }
 
 // @f4 0x141c351d0  gamebryo/corelibs/nianimation/nibsplinebasis.inl:142
-// src: REASONED compares the two referenced 32-bit values.
-bool MatchReferencedDwords(const uint32_t* left, const uint32_t* pkOther) {
+// src: PDB 1.10.155 name NiBSplineBasis::IsEqual; description (ours): compares the two referenced 32-bit values.
+bool NiBSplineBasis_float_IsEqual(const uint32_t* left, const uint32_t* pkOther) {
     return *left == *pkOther;
 }
 
@@ -449,7 +414,7 @@ typedef size_t (*ReadBytes)(NiBinaryStream* stream, void* destination, size_t si
 struct InputStreamDispatch
 {
     void (*streamOperations[5])();
-    ReadBytes read;
+    ReadBytes DoRead;
 };
 
 struct NiBinaryStream
@@ -467,7 +432,7 @@ struct NiStream
 void NiBSplineBasis_float_3_LoadBinary(uint32_t* value, NiStream* kStream)
 {
     NiBinaryStream* stream = kStream->m_pkIstr;
-    stream->m_uiAbsoluteCurrentPos += stream->dispatch->read(stream, value, sizeof(*value));
+    stream->m_uiAbsoluteCurrentPos += stream->dispatch->DoRead(stream, value, sizeof(*value));
 }
 }   // namespace ns_NiBSplineBasis_float_3_LoadBinary
 

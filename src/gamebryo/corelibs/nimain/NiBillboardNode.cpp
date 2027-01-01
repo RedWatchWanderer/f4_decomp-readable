@@ -565,7 +565,7 @@ struct NiStream
 void NiStreamSaveBinary_NiTFlags_unsigned_short_NiBillboardNode(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 2);
+    uint64_t value = vo->DoWrite(context, 2);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiBillboardNode

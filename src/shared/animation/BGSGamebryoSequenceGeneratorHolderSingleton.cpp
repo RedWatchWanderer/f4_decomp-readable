@@ -215,14 +215,14 @@ struct BGSGamebryoSequenceGenerator {
 extern "C" void NiControllerSequence_Update(NiControllerSequence* entity, float value, bool flag);
 
 // The fade alpha accessor, bound in the shared symbol map.  src: RTTI
-float GetFadeAlpha(const BGSGamebryoSequenceGenerator* state);
+float BGSGamebryoSequenceGenerator_GetBlendPercentage(const BGSGamebryoSequenceGenerator* state);
 
 // Applies the fade alpha and reports the fade progress.  src: reasoned name
 bool BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl(BGSGamebryoSequenceGeneratorHolderSingleton* self, const BGSGamebryoSequenceGenerator& arGamebryoSequenceGeneratorC, float* arfSequenceLength)
 {
     NiControllerSequence* psequence = arGamebryoSequenceGeneratorC.m_userData;
     if (psequence != NULL) {
-        float alpha = GetFadeAlpha(&arGamebryoSequenceGeneratorC);
+        float alpha = BGSGamebryoSequenceGenerator_GetBlendPercentage(&arGamebryoSequenceGeneratorC);
         psequence->m_fSeqWeight = alpha;
         if (!(alpha >= 0.0f))
             psequence->m_fSeqWeight = 0.0f;

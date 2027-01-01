@@ -27,7 +27,7 @@ public:
 };
 
 class ExtraDataList;
-BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* list);
+BSExtraData* ExtraDataList_GetTextData(const ExtraDataList* list);
 
 class TESForm
 {
@@ -204,7 +204,7 @@ bool SubtitleManager::DisplayNextSubtitle()
                             const char* pName;
                             if (rinfo.pTopicInfo && rinfo.pTopicInfo->GetSpeaker()) {
                                 pName = rinfo.pTopicInfo->GetSpeaker()->fullName.GetFullName();
-                            } else if (AsActor(spspeaker) && !GetTextDisplayDataExtraData(spspeaker->pExtraList)) {
+                            } else if (AsActor(spspeaker) && !ExtraDataList_GetTextData(spspeaker->pExtraList)) {
                                 TESNPC* pNPC = (TESNPC*)AsActor(spspeaker)->GetActorBase();
                                 pName = pNPC ? pNPC->GetShortName() : 0;
                             } else {

@@ -275,8 +275,8 @@ ThirdPersonState::ThirdPersonState(TESCamera* arCamera, uint32_t auiID)
 }   // namespace ns_ThirdPersonState_ctor
 
 // @f4 0x141251cc0  game/ai/camera/ThirdPersonState.cpp:975
-// src: REASONED copies the observed fields in order.
-void CopyDword28To0And2CTo4And30To8And34ToC(const uint32_t* src, uint32_t* arRotation) {
+// src: PDB 1.10.155 name ThirdPersonState::GetRotation; description (ours): copies the observed fields in order.
+void ThirdPersonState_GetRotation(const uint32_t* src, uint32_t* arRotation) {
     arRotation[0] = src[10];
     arRotation[1] = src[11];
     arRotation[2] = src[12];
@@ -284,8 +284,8 @@ void CopyDword28To0And2CTo4And30To8And34ToC(const uint32_t* src, uint32_t* arRot
 }
 
 // @f4 0x141251ce0  game/ai/camera/ThirdPersonState.cpp:983
-// src: REASONED copies the observed fields in order.
-void CopyDword48To0And4CTo4And50To8(const uint32_t* src, uint32_t* arTranslation) {
+// src: PDB 1.10.155 name ThirdPersonState::GetTranslation; description (ours): copies the observed fields in order.
+void ThirdPersonState_GetTranslation(const uint32_t* src, uint32_t* arTranslation) {
     arTranslation[0] = src[18];
     arTranslation[1] = src[19];
     arTranslation[2] = src[20];
@@ -826,7 +826,7 @@ public:
     virtual void s196() throw();
     virtual void s197() throw();
     virtual void s198() throw();
-    virtual float GetYaw199() throw();
+    virtual float GetHeading() throw();
     virtual void s200() throw();
     virtual void s201() throw();
     virtual void s202() throw();
@@ -904,7 +904,7 @@ public:
     virtual void s274() throw();
     virtual void s275() throw();
     virtual void s276() throw();
-    virtual bool Check277() throw();
+    virtual bool ShouldPivotToFaceCamera() throw();
     char pad8[0x18];
     NiRefObject ref;            // +0x20
     char pad30[0x100];
@@ -969,7 +969,7 @@ void ThirdPersonState::SetFreeRotationMode(bool abCameraEnable, bool abModifyRot
     if (rCamera->PlayerCamera_GetCameraTarget(sptarget)) {
         bool busingScreenSpaceMovement = Actor_UseScreenSpaceMovement(sptarget) && rCamera->InVanity();
         bool btargetMoving = Actor_GetDesiredSpeed(sptarget) > 0.0f || (sptarget->flags130 & 0x1e0000) == 0x100000;
-        bool bEnable = (abCameraEnable && (!btargetMoving || busingScreenSpaceMovement)) || sptarget->Check277();
+        bool bEnable = (abCameraEnable && (!btargetMoving || busingScreenSpaceMovement)) || sptarget->ShouldPivotToFaceCamera();
         bEnable = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12) ? true : bEnable;
         if (bFreeRotationEnabled != bEnable && !BSTSingletonSDMBase_pinstanceS_PlayerControls->b8a && !bAnimatorMode) {
             if (abModifyRotation && !bWasUsingScreenSpaceLastFrame && (btargetMoving || !abCameraEnable) && sptarget == TESObjectREFR_pPlayerRefr) {
@@ -977,7 +977,7 @@ void ThirdPersonState::SetFreeRotationMode(bool abCameraEnable, bool abModifyRot
                 Actor_ModLooking(sptarget, -FreeRotation.y);
             }
             if (busingScreenSpaceMovement) {
-                FreeRotation.x = sptarget->GetYaw199();
+                FreeRotation.x = sptarget->GetHeading();
             } else {
                 FreeRotation = NiPoint2_ZERO;
             }
@@ -1688,14 +1688,14 @@ struct Vtbl {
     uint8_t unk00[0x638];
     void* unk638;
     uint8_t unk640[0x268];
-    bool (*unk8a8)(void* self);
+    bool (*ShouldPivotToFaceCamera)(void* self);
 };
 
 extern "C" float ThirdPersonState_GetTargetYawHelper(ThirdPersonState* self, layout::NiPointer_Actor* arspTarget)
 {
     void* obj = arspTarget->m_pObject;
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(obj);
-    if (vtbl->unk8a8(obj)) {
+    if (vtbl->ShouldPivotToFaceCamera(obj)) {
         return self->fCurrentYaw;
     }
     if (Actor_UseScreenSpaceMovement(arspTarget->m_pObject) && self->uiID != 5) {

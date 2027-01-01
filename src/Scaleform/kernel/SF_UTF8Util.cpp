@@ -873,9 +873,10 @@ UInt32 Scaleform_UTF8Util_GetCharAt(SPInt index, const char* putf8str, SPInt len
 }   // namespace ns_Scaleform_UTF8Util_GetCharAt
 
 // @f4 0x14211dfb0  Scaleform/kernel/SF_UTF8Util.cpp:110
+// src: PDB 1.10.155 name Scaleform::UTF8Util::GetEncodeCharSize.
 // Returns how many bytes a code point takes in UTF-8, using the original 1-6 byte form of the encoding;
-// 0 for values above 0x7FFFFFFF.  src: reasoned name
-int GetUtf8SequenceLength(unsigned int codePoint)
+// 0 for values above 0x7FFFFFFF.
+int Scaleform_UTF8Util_GetEncodeCharSize(unsigned int codePoint)
 {
     if (codePoint <= 0x7F) {
         return 1;
@@ -896,6 +897,7 @@ int GetUtf8SequenceLength(unsigned int codePoint)
 }
 
 // @f4 0x14211e010  Scaleform/kernel/SF_UTF8Util.cpp:285
+// src: PDB 1.10.155 name Scaleform::UTF8Util::GetEncodeStringSize.
 // src: PC_PDB_2019 0x14211e010
 
 static inline int GetEncodeCharSize(uint32_t c) {
@@ -908,7 +910,7 @@ static inline int GetEncodeCharSize(uint32_t c) {
     return 0;
 }
 
-int64_t target(const uint16_t* pchar, int64_t length) {
+int64_t Scaleform_UTF8Util_GetEncodeStringSize(const uint16_t* pchar, int64_t length) {
     int64_t size = 0;
     if (length != -1) {
         for (int32_t i = 0; i < length; ++i) {

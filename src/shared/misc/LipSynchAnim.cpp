@@ -797,10 +797,11 @@ void* LipSynchAnimDB_QLipAudioInterface()
 }
 
 // @f4 0x1401d7340  shared/misc/LipSynchAnim.cpp:148
+// src: PDB 1.10.155 name LIP_SYNC::GetFaceGenPhonemeText.
 extern const char* const LIP_SYNC_pFXPhonemeNames[2][43];
 
 // src: rows contain IY through FLAP and FemaleIY through FemaleFLAP.
-const char* GetLipSyncPhonemeName(int aeSex, int aeWhich)
+const char* LIP_SYNC_GetFaceGenPhonemeText(int aeSex, int aeWhich)
 {
     const char* name = 0;
     if (aeWhich >= 0 && aeWhich <= 42)
@@ -997,7 +998,7 @@ struct REntryCache {
     uint32_t uiGrowThreshold;
     uint32_t uiTotalAllocated;
 
-    void LockRead(uint32_t& spins) {
+    void AcquireReadCtrl(uint32_t& spins) {
         int32_t cur = lock & 0x7FFFFFFF;
         VolInt expected(cur);
         VolInt desired(cur + 1);
@@ -1068,7 +1069,7 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
     struct { uint32_t n; } uiSpins = { 0 };
 
     do {
-        LockRead(uiSpins.n);
+        AcquireReadCtrl(uiSpins.n);
         Entry** ppresult = BSResource_REntryCache_Search_LipSynchAnim(this, arID, &BSResource_REntryCache_deadbeef_LipSynchAnim);
         if (ppresult) {
             Entry* pFound = *ppresult;
@@ -2895,7 +2896,7 @@ extern "C" {
 struct Lock {
     VolInt lock;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
         long prev = Cas(&lock.v, cur + 1, cur);
@@ -2921,7 +2922,7 @@ struct Lock {
 };
 
 void Lock::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_LipSynchAnim(this, arg);
     _InterlockedDecrement(&lock.v);
 }
@@ -3586,7 +3587,7 @@ struct BSFixedString {
 struct StreamVtbl {
     void (*dtor)(void* self, uint32_t flags);
     uint64_t f08[14];
-    bool (*GetName)(void* self, BSFixedString* out);
+    bool (*DoGetName)(void* self, BSFixedString* out);
 };
 
 struct Stream {
@@ -3655,7 +3656,7 @@ extern "C" uint32_t BSResource_EntryDBBase_DemandEntry_LipSynchAnimDB(void* self
     if (eaction == 1) {
         BSFixedString streamName;
         if (!apNameText || !apNameText[0]) {
-            if (pcurr->vtbl->GetName(pcurr, &streamName)) {
+            if (pcurr->vtbl->DoGetName(pcurr, &streamName)) {
                 apNameText = streamName.c_str();
             }
         }

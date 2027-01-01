@@ -9798,7 +9798,7 @@ class CallableImpl {
 public:
     virtual void _Copy();
     virtual void _Move();
-    virtual CallResult DoCall();
+    virtual CallResult _Do_call();
 };
 
 // A std::function<CallResult()> layout stand-in: small-buffer space, then the callable.
@@ -9817,7 +9817,7 @@ CallResult std__Func_class::std_Func_class_operator_call_BSScriptLinkerProcessor
     if (!_Impl) {
         std::_Xbad_function_call();
     }
-    return _Impl->DoCall();
+    return _Impl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_BSScriptLinkerProcessor
 

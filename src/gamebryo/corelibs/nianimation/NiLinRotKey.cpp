@@ -57,6 +57,7 @@ uint32_t NiLinRotKey_RegisterLoader()
 }   // namespace ns_NiLinRotKey_RegisterLoader
 
 // @f4 0x141c4f830  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:25
+// src: PDB 1.10.155 name NiLinRotKey::RegisterSupportedFunctions.
 extern "C" {
 void NiLinRotKey_Interpolate(void);
 void NiLinRotKey_Equal(void);
@@ -72,8 +73,7 @@ extern void* NiAnimationKey_ms_inserts[];
 }
 
 // Registers handler slot callbacks in global dispatch tables.
-// src: reasoned name
-void RegisterHandlerSlot(int a, int b) {
+void NiLinRotKey_RegisterSupportedFunctions(int a, int b) {
     intptr_t idx = (intptr_t)a * 6 + b;
     NiAnimationKey_ms_interps[idx] = (void*)&NiLinRotKey_Interpolate;
     NiAnimationKey_ms_curves[idx] = 0;
@@ -85,9 +85,10 @@ void RegisterHandlerSlot(int a, int b) {
 }
 
 // @f4 0x141c4f9c0  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:133
+// src: PDB 1.10.155 name NiLinRotKey::SaveToStream.
 struct Element20 { uint32_t v[5]; };
 void NiRotKey_SaveBinary(void* self, Element20* e);
-void ProcessElements(void* stream, Element20* pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiRotKey_SaveBinary(stream, pkKeys + i); }
+void NiLinRotKey_SaveToStream(void* stream, Element20* pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiRotKey_SaveBinary(stream, pkKeys + i); }
 
 // @f4 0x141c4fa20  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:43
 namespace ns_NiLinRotKey_Copy {

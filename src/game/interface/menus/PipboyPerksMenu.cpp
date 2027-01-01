@@ -154,7 +154,7 @@ struct TESPackage
     void** perks;           // 0x18
 };
 
-uint32_t ReadValue28(const TESPackage* object) throw();     // perk count
+uint32_t PipboyArray_GetSize(const TESPackage* object) throw();     // perk count
 
 struct PlayerCharacter
 {
@@ -193,7 +193,7 @@ void PipboyPerksMenu::UpdateData()
         PerkChainArrayObj.ClearElements();
         Scaleform::Ptr<Scaleform::RefCountImpl> spMovie(PerkChainArrayObj.pObjectInterface->pMovieRoot);
         PerkEntryBuilder builder = { &spMovie, &PerkChainArrayObj };
-        for (uint32_t i = 0; i < ReadValue28(player->perkList); ++i)
+        for (uint32_t i = 0; i < PipboyArray_GetSize(player->perkList); ++i)
             builder.PipboyPerksMenu_lambda_9e60007a_operator_call(player->perkList->perks[i]);
     }
 }

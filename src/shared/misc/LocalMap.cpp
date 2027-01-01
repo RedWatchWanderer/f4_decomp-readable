@@ -1732,7 +1732,7 @@ namespace ns_NiPointer_BSShaderAccumulator_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1753,7 +1753,7 @@ NiPointer_BSShaderAccumulator* NiPointer_BSShaderAccumulator_operator_assign(NiP
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1769,7 +1769,7 @@ namespace ns_NiPointer_NiCamera_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1790,7 +1790,7 @@ NiPointer_NiCamera* NiPointer_NiCamera_operator_assign(NiPointer_NiCamera* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3046,8 +3046,8 @@ void BSShaderManager_SetCurrentSceneGraph(unsigned char acSceneGraph)
 }
 
 // @f4 0x1401e0e80  bsgraphics/win32/bsgraphicsrenderer_win32.h:842
-// src: reasoned - sets the indexed bit in a 32-bit flag word.
-void SetIndexedFlag(layout::BSGraphics_RendererShadowState* flags, unsigned int aiFlag)
+// src: PDB 1.10.155 name BSGraphics::RendererShadowState::SetDirty; description (ours): sets the indexed bit in a 32-bit flag word.
+void BSGraphics_RendererShadowState_SetDirty(layout::BSGraphics_RendererShadowState* flags, unsigned int aiFlag)
 {
     flags->uiDirty |= 1u << aiFlag;
 }

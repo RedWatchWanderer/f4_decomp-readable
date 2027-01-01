@@ -284,7 +284,7 @@ public:
 class Actor : public VTablePad<TESObjectREFR, 56>
 {
 public:
-    virtual void StandUp();
+    virtual void InitiateGetUpPackage();
 
     bool IsInSittingSleepingState(bool abIncludeWantTo);
 
@@ -433,7 +433,7 @@ void BGSProcedureAcquire::ProcessHigh(BGSProcessContext& arContext) const
     }
     else if (ractor->IsInSittingSleepingState(false))
     {
-        ractor->StandUp();
+        ractor->InitiateGetUpPackage();
     }
 }
 }   // namespace ns_BGSProcedureAcquire_ProcessHigh

@@ -281,8 +281,8 @@ EQUIP_TYPE PowerArmorModMenu::GetInventoryEntryEquipState(const InventoryUserUII
 }   // namespace ns_PowerArmorModMenu_GetInventoryEntryEquipState
 
 // @f4 0x140ba2fb0  game/interface/menus/PowerArmorModMenu.cpp:78
-// src: REASONED sets the field to the observed constant.
-void SetByteAt2F0To0(layout::PowerArmorModMenu* fields) {
+// src: PDB 1.10.155 name PowerArmorModMenu::BuildCanceled; description (ours): sets the field to the observed constant.
+void PowerArmorModMenu_BuildCanceled(layout::PowerArmorModMenu* fields) {
     fields->bRepairing = false;
 }
 
@@ -662,7 +662,7 @@ public:
 
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern InventoryUserUIInterfaceEntry InventoryUserUIInterface_INVALID_ENTRY;
-void* GetIndexedStackNodeValue(const void* item, unsigned int index);
+void* BGSInventoryItem_GetExtraDataAt(const void* item, unsigned int index);
 bool IsEntry25ValueBelowThreshold(void* value);
 
 struct InventoryUIEntries {
@@ -708,8 +708,8 @@ bool PowerArmorModMenu::GetCanRepairSelectedItem()
     const InventoryUserUIInterfaceEntry* entry = &entries.GetEntry(GetSelectedIndex());
     const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry->hInvHandle);
     if (pitem) {
-        if (GetIndexedStackNodeValue(pitem, entry->usStackIndexA.GetData()[0])) {
-            if (IsEntry25ValueBelowThreshold(GetIndexedStackNodeValue(pitem, entry->usStackIndexA.GetData()[0])) && CheckRequirements(RepairData, true))
+        if (BGSInventoryItem_GetExtraDataAt(pitem, entry->usStackIndexA.GetData()[0])) {
+            if (IsEntry25ValueBelowThreshold(BGSInventoryItem_GetExtraDataAt(pitem, entry->usStackIndexA.GetData()[0])) && CheckRequirements(RepairData, true))
                 return true;
         }
     }

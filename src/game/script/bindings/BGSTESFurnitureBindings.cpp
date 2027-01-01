@@ -18,7 +18,7 @@ struct Holder {
 // Reports entry 42 as "Furniture".  src: STRING "Furniture"
 void GameScript_BindTESFurnitureTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(42, "Furniture");
+    holder->pPtr->RegisterObjectType(42, "Furniture");
 }
 
 // @f4 0x1413f0390  game/script/bindings/BGSTESFurnitureBindings.cpp:29
@@ -156,7 +156,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x2au, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x2au, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -165,7 +165,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x2au, handle);
             }
         }

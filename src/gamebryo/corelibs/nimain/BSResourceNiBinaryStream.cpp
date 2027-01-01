@@ -393,7 +393,7 @@ struct Stream;
 
 struct StreamVTable {
     void* reserved[8];
-    ErrorCode (*doWrite)(Stream* self, const void* apBuffer, unsigned __int64 auiBytes, unsigned __int64* uiwrite);
+    ErrorCode (*DoWrite)(Stream* self, const void* apBuffer, unsigned __int64 auiBytes, unsigned __int64* uiwrite);
 };
 
 struct Stream {
@@ -432,7 +432,7 @@ unsigned __int64 BSResourceNiBinaryStream::DoWrite(const void* apBuffer, unsigne
         if ((pPtr->uiFlags & 1) != 0)
         {
             StreamVTable* vtable = pPtr->vtable;
-            status = vtable->doWrite(pPtr, apBuffer, auiBytes, &uiwrite);
+            status = vtable->DoWrite(pPtr, apBuffer, auiBytes, &uiwrite);
         }
         else
         {

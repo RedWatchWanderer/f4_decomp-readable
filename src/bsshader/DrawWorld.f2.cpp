@@ -42,9 +42,9 @@ struct NiAVObject;
 struct BSGeometry;
 struct ObjectQueries {
   void (*queries[6])();
-  NiAVObject *(*asNode)(NiAVObject *);
+  NiAVObject *(*IsFadeNode)(NiAVObject *);
   void (*nextQuery)();
-  BSGeometry *(*asGeometry)(NiAVObject *);
+  BSGeometry *(*IsGeometry)(NiAVObject *);
 };
 struct NiAVObject {
   const ObjectQueries *methods;
@@ -112,14 +112,14 @@ NiPoint3 DrawWorld_GetWorldLightDirForDecal(NiAVObject *apDecal) {
     if (apDecal->parent) {
       LightNode *node;
       BSGeometry *geom =
-          apDecal->parent->methods->asGeometry(apDecal->parent);
+          apDecal->parent->methods->IsGeometry(apDecal->parent);
       if (geom) {
         node = geom->property->node;
         if (node == BSFadeNode_spNullFadeNode)
           node = 0;
       } else {
         node = static_cast<LightNode *>(
-            apDecal->parent->methods->asNode(apDecal->parent));
+            apDecal->parent->methods->IsFadeNode(apDecal->parent));
       }
       if (node)
         numLights = BSShaderPropertyLightData_CreateActiveLightList(node->lights, pplights, 8, DrawWorld_pShadowSceneNode, false);

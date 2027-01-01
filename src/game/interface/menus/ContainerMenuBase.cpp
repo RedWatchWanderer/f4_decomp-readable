@@ -601,13 +601,13 @@ struct Visitor
     Closure* arFunctor;
 };
 
-struct Manager;
+struct TESContainer;
 
 extern TESObjectREFR* pPlayer;
 
-Manager* TESObjectREFR_HasContainer(TESObjectREFR* ref) throw();
+TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* ref) throw();
 void* BGSInventoryItem_GetScratchItem() throw();
-void TESContainer_ForEachContainerObject_lambda_b3c08ac7(Manager* manager, Visitor* visitor) throw();
+void TESContainer_ForEachContainerObject_lambda_b3c08ac7(TESContainer* manager, Visitor* visitor) throw();
 
 bool ContainerMenuBase_GetPlayerOwnsItem(BGSInventoryItem* target)
 {
@@ -630,7 +630,7 @@ bool ContainerMenuBase_GetPlayerOwnsItem(BGSInventoryItem* target)
     }
     else
     {
-        Manager* manager = TESObjectREFR_HasContainer(player);
+        TESContainer* manager = TESObjectREFR_HasContainer(player);
         if (manager)
         {
             Visitor visitor = { BGSInventoryItem_GetScratchItem(), &closure };

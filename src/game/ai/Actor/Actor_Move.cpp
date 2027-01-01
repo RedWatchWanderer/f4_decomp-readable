@@ -214,11 +214,11 @@ struct ActorVirt {
 };
 struct ControllerVirt {
     P10(ControllerVirt_0) P10(ControllerVirt_1) P10(ControllerVirt_2) P10(ControllerVirt_3) P1(ControllerVirt_s40) P1(ControllerVirt_s41) P1(ControllerVirt_s42) P1(ControllerVirt_s43) P1(ControllerVirt_s44) P1(ControllerVirt_s45) P1(ControllerVirt_s46) P1(ControllerVirt_s47)
-    virtual void SetCollisionFilter(unsigned int);   // +0x180
+    virtual void SetCollisionFilterInfo(unsigned int);   // +0x180
     P1(ControllerVirt_s49) P1(ControllerVirt_s50)
     virtual void GetPositionHk(__m128& arOut, bool abCenter);   // +0x198
     P1(ControllerVirt_s52) P1(ControllerVirt_s53) P1(ControllerVirt_s54) P1(ControllerVirt_s55) P1(ControllerVirt_s56) P1(ControllerVirt_s57)
-    virtual void SetVelocityHk(const __m128& arVel);   // +0x1d0
+    virtual void SetLinearVelocityImpl(const __m128& arVel);   // +0x1d0
     P1(ControllerVirt_s59) P1(ControllerVirt_s60) P1(ControllerVirt_s61) P1(ControllerVirt_s62) P1(ControllerVirt_s63)
     virtual void* GetBody();   // +0x200
 };
@@ -376,7 +376,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
                 if (filter.NeedsUpdate()) {
                     filter.uiFilter &= ~0x8000;
                     bhkWorldLock lock(bhkNPCollisionObject_GetWorld(pcon));
-                    CV(pcon)->SetCollisionFilter(filter.uiFilter);
+                    CV(pcon)->SetCollisionFilterInfo(filter.uiFilter);
                 }
             }
             if (bPlayer) {
@@ -486,7 +486,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
                     MoveData md(rot, deltaMove, afDeltaTime, false);
                     bhkCharacterController_Move(pcon, md);
                 } else {
-                    CV(pcon)->SetVelocityHk(GetUpDownwardVelocity);
+                    CV(pcon)->SetLinearVelocityImpl(GetUpDownwardVelocity);
                 }
             } else {
                 bhkCharacterController_SetLinearVelocity(pcon, NiPoint3::ZERO);

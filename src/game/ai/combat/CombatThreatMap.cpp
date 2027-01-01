@@ -822,7 +822,7 @@ struct PathingAgent;
 struct PathingSubjectDispatch
 {
     void (*otherMethods[182])();
-    PathingAgent* (*getAgent)(PathingSubject* subject);
+    PathingAgent* (*IsProjectile)(PathingSubject* subject);
 };
 
 struct PathingSubject
@@ -864,7 +864,7 @@ void CombatThreatProjectile::CombatThreatProjectile_Initialize(const CombatThrea
 {
     CombatThreat_Initialize(this, arThreatData);
     PathingSubject* subject = arThreatData.pThreat;
-    PathingAgent* pprojectile = subject->dispatch->getAgent(subject);
+    PathingAgent* pprojectile = subject->dispatch->IsProjectile(subject);
     hOwner = pprojectile->navigationId;
     if (pprojectile->dispatch->usesSpecialTraversal(pprojectile))
     {

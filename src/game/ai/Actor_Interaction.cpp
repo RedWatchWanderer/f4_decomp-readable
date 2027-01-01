@@ -773,13 +773,20 @@ struct Cls {
 };
 
 
+struct RefrInteraction {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual int QInteractMethod();
+};
+
 extern "C" int Actor_Interaction_lambda_7d285814_operator_call(Cls* self, layout::BSTSmartPointer_RefrInteraction* aspInteraction)
 {
     void* rcx = aspInteraction->pPtr;
     int interactionResult = 1;
     if (rcx != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(rcx);
-        int r = reinterpret_cast<int(*)(void*)>(vtbl[3])(rcx);
+        int r = reinterpret_cast<RefrInteraction*>(rcx)->QInteractMethod();
         if (r == interactionResult) {
             void* pinteraction = aspInteraction->pPtr;
             if (pinteraction != nullptr) {

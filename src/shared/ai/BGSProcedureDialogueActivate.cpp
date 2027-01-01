@@ -390,7 +390,7 @@ extern "C" void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* sel
 
 struct VTable {
     uint64_t unk_field_1[9];
-    void* (__fastcall* func48)(void* self);
+    void* (__fastcall* InitExecState)(void* self);
 };
 
 struct BGSProcedureDialogueActivate {
@@ -411,7 +411,7 @@ extern "C" void BGSProcedureDialogueActivate_InitActorLocation(BGSProcedureDialo
 {
     Inner* rexecState = arContext.rExecState;
     if (rexecState->ptr == nullptr) {
-        self->vtable->func48(self);
+        self->vtable->InitExecState(self);
     }
     void* ptr = rexecState->ptr;
     if (ptr != nullptr) {

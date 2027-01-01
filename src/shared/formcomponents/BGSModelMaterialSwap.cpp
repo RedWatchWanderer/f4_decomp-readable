@@ -229,7 +229,7 @@ public:
     virtual void GetEnchantmentArray();
     virtual void DeleteEnchantmentArray();
     virtual void CreateEnchantmentArray();
-    virtual const MaterialSwapArray* GetMaterialSwaps() const;
+    virtual const MaterialSwapArray* GetMaterialSwapArray() const;
     virtual void DeleteMaterialSwapArray();
     virtual void CreateMaterialSwapArray();
     virtual void GetWeight();
@@ -307,7 +307,7 @@ void BGSModelMaterialSwap::SwapMaterials(
 
     if (apInstData)
     {
-        const MaterialSwapArray* pswapA = apInstData->GetMaterialSwaps();
+        const MaterialSwapArray* pswapA = apInstData->GetMaterialSwapArray();
         if (pswapA)
         {
             SwapMaterialsFunctor functor;
@@ -669,11 +669,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -691,9 +691,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
+        if (Leaf* leaf = apAVObject->IsGeometry()) {
             result = BGSModelMaterialSwap_lambda_c3b424f4_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -891,10 +891,11 @@ uint64_t NiRTTI::GetBaseRTTI() const
 }
 
 // @f4 0x140054080  bsshader/BSShaderProperty.h:660
+// src: PDB 1.10.155 name BSShaderProperty::GetFlag.
 struct RuntimeBitMaskOwner;
 
-// src: reasoned name; tests the selected bit of the runtime mask.
-bool HasSelectedRuntimeMaskBit(const RuntimeBitMaskOwner* object, uint32_t index)
+// description (ours): tests the selected bit of the runtime mask.
+bool BSShaderProperty_GetFlag(const RuntimeBitMaskOwner* object, uint32_t index)
 {
     const uint64_t* mask = reinterpret_cast<const uint64_t*>(
         reinterpret_cast<const uint8_t*>(object) + 0x30);

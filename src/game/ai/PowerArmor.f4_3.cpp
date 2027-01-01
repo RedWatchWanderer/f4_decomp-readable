@@ -375,7 +375,7 @@ public:
     void* pStack;
 };
 
-bool HasIndexedStackActivity(const void* apItem, uint32_t auiIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, uint32_t auiIndex);
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -613,7 +613,7 @@ public:
     virtual void vfunc131(); virtual void vfunc132(); virtual void vfunc133(); virtual void vfunc134();
     virtual void vfunc135(); virtual void vfunc136(); virtual void vfunc137(); virtual void vfunc138();
     virtual void vfunc139();
-    virtual NiAVObject* Get3D_460(); // slot 140 (+0x460)
+    virtual NiAVObject* Get3D(); // slot 140 (+0x460)
 
     TESNPC* GetNPC() const;
     void StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apInst, int aiCount, int aiValue, TESForm* apOwner, bool abFlag);
@@ -832,7 +832,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
             BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::iterator it = pInvList->data.begin();
             BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::iterator end = pInvList->data.end();
             for (; it != end; ++it) {
-                if (HasIndexedStackActivity(it.ptr(), 0)) {
+                if (BGSInventoryItem_IsEquipped(it.ptr(), 0)) {
                     if (FindPowerArmorUnwearablesConditionFunctor_operator_call(&collectUnwearablesFunc, *it) != BSContainer::kContinue) {
                         break;
                     }
@@ -952,7 +952,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
             if (pCamNode) {
                 cameraTransform = pCamNode->m_kLocal;
                 static BSFixedString camTarget("CamTarget");
-                NiAVObject* pTarget = BSUtilities::GetObjectByName(pPlayer->Get3D_460(), camTarget, true, true);
+                NiAVObject* pTarget = BSUtilities::GetObjectByName(pPlayer->Get3D(), camTarget, true, true);
                 if (pTarget) {
                     cameraTargetTransform = pTarget->m_kLocal;
                 }
@@ -993,7 +993,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
                 if (pcameraNode) {
                     pcameraNode->m_kLocal = cameraTransform;
                     static BSFixedString camTarget("CamTarget");
-                    NiAVObject* ptargetBone = BSUtilities::GetObjectByName(pPlayer->Get3D_460(), camTarget, true, true);
+                    NiAVObject* ptargetBone = BSUtilities::GetObjectByName(pPlayer->Get3D(), camTarget, true, true);
                     if (ptargetBone) {
                         ptargetBone->m_kLocal = cameraTargetTransform;
                     }

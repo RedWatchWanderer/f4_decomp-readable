@@ -325,6 +325,7 @@ void* BGSSaveFormBuffer_GetForm(UnkObject* self) {
 }
 
 // @f4 0x140d098a0  game/savegame/BGSSaveLoadStructs.h:63
+// src: PDB 1.10.155 name BGSSaveLoadFormInfo::SetSizeType.
 struct Flags
 {
     unsigned char lower : 6;
@@ -332,7 +333,7 @@ struct Flags
 };
 
 // src: reasoned - assigns the upper two bits while preserving the lower six.
-void SetUpperTwoBits(Flags* flags, unsigned char aeSizeType)
+void BGSSaveLoadFormInfo_SetSizeType(Flags* flags, unsigned char aeSizeType)
 {
     flags->upper = aeSizeType;
 }

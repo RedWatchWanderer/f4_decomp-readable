@@ -1146,6 +1146,11 @@ struct FlattenedBone {
     uint64_t unk90[2];
 };
 
+struct NiNode {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void BSFlattenedBoneTree_FlattenedBone_dtor(FlattenedBone* self)
 {
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x90);
@@ -1153,8 +1158,7 @@ extern "C" void BSFlattenedBoneTree_FlattenedBone_dtor(FlattenedBone* self)
     if (ref != nullptr) {
         long* count = reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8);
         if (_InterlockedDecrement(count) == 0) {
-            void** vtable = *reinterpret_cast<void***>(ref);
-            reinterpret_cast<void(*)(void*)>(vtable[1])(ref);
+            reinterpret_cast<NiNode*>(ref)->DeleteThis();
         }
     }
 }

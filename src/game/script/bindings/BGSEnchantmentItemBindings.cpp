@@ -304,7 +304,7 @@ void* BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable(const void* var, B
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(var)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x18u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x18u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -313,7 +313,7 @@ void* BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable(const void* var, B
         void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x18u, handle);
             }
         }

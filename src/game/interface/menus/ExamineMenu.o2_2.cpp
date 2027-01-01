@@ -191,7 +191,7 @@ public:
     void (*UpdateItemCard)(ExamineMenu *, bool);
     void (*UpdateItemList)(ExamineMenu *, bool);
     void *listMethods[7];
-    void (*RefreshSelection)(ExamineMenu *);
+    void (*OnSwitchBaseItem)(ExamineMenu *);
   } *methods;
   char workbenchState[0x2e9];
   bool bQueueHide;
@@ -275,7 +275,7 @@ void ExamineMenu::ScrapCurrentItem(unsigned aItemIndex) throw() {
     bQueueHide = true;
   methods->CreateModdedInventoryItem(this);
   methods->ShowCurrent3D(this);
-  methods->RefreshSelection(this);
+  methods->OnSwitchBaseItem(this);
   methods->UpdateItemCard(this, true);
   UIUtils::PlayMenuSound("UIWorkshopModeItemScrapGeneric");
 }

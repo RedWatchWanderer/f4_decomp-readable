@@ -1464,7 +1464,7 @@ struct CombatPath {
     virtual void unk70();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual MatchList* findMatches();
+    virtual MatchList* GetRequest();
 };
 
 void* CombatPathUtilities_GetChildPath(void* holder);
@@ -1481,7 +1481,7 @@ void CombatPathUtilities::StartFollowingPath(Actor* context, CombatPath* holder)
     if (CombatPathUtilities_GetChildPath(holder) != 0)
         return;
 
-    MatchList* list = holder->findMatches();
+    MatchList* list = holder->GetRequest();
     if (list == 0)
         return;
 
@@ -1670,6 +1670,11 @@ extern "C" bool Actor_IsPathing(void* self);
 extern "C" bool Actor_GetCurrentPathingRequest(void* self, void** out);
 extern "C" int CombatPathUtilities_GetSpeed(float speed);
 
+struct IMovementParameters {
+    virtual void Unk00();
+    virtual float GetMaxSpeed();
+};
+
 extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* apActor)
 {
     int espeed = 0;
@@ -1681,7 +1686,7 @@ extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* apActor)
         if (Actor_GetCurrentPathingRequest(apActor, &sprequest)) {
             void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(sprequest) + 0x100);
             void** vtbl = *reinterpret_cast<void***>(inner);
-            espeed = CombatPathUtilities_GetSpeed(reinterpret_cast<float(*)(void*)>(vtbl[1])(inner));
+            espeed = CombatPathUtilities_GetSpeed(reinterpret_cast<IMovementParameters*>(inner)->GetMaxSpeed());
         }
     }
     if (sprequest != nullptr) {
@@ -2153,7 +2158,7 @@ struct VTable {
     void* unk50;
     void* unk58;
     void* unk60;
-    void (*unk68)(void* self, void* arg);
+    void (*DoWritePathingSolution)(void* self, void* arg);
 };
 
 struct Obj {
@@ -2167,7 +2172,7 @@ extern "C" void CombatPathingSolution_SaveGame(Obj* self)
     uint64_t local[2];
     PathingStreamSaveGame_ctor(local);
     VTable* vt = *reinterpret_cast<VTable**>(local);
-    vt->unk68(local, self);
+    vt->DoWritePathingSolution(local, self);
     vt = *reinterpret_cast<VTable**>(local);
     vt->unk08(local, self->unk08);
     PathingStreamSaveGame_dtor(local);
@@ -2182,14 +2187,32 @@ struct CombatPathingSolution_LoadGame_Struct {
     uint64_t unk08;
 };
 
+struct PathingStreamLoadGame {
+    virtual void Unk00();
+    virtual void DoRead(uint64_t*);
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void DoReadPathingSolution(CombatPathingSolution_LoadGame_Struct*);
+};
+
 extern "C" void CombatPathingSolution_LoadGame(CombatPathingSolution_LoadGame_Struct* self)
 {
     uint64_t obj[2];
     PathingStreamLoadGame_ctor(&obj);
     void** vtable = *reinterpret_cast<void***>(&obj);
-    reinterpret_cast<void(*)(void*, CombatPathingSolution_LoadGame_Struct*)>(vtable[0x70 / 8])(&obj, self);
+    reinterpret_cast<PathingStreamLoadGame*>(&obj)->DoReadPathingSolution(self);
     vtable = *reinterpret_cast<void***>(&obj);
-    reinterpret_cast<void(*)(void*, uint64_t*)>(vtable[1])(&obj, &self->unk08);
+    reinterpret_cast<PathingStreamLoadGame*>(&obj)->DoRead(&self->unk08);
     PathingStreamLoadGame_dtor(&obj);
 }
 
@@ -2624,7 +2647,7 @@ struct RefObject;
 // The virtual table of the ref-counted payload.  src: reasoned name
 struct RefObjectVtbl {
     void (*unknown0)(RefObject*);  // +0x00
-    void (*release)(RefObject*);   // +0x08
+    void (*DeleteThis)(RefObject*);   // +0x08
 };
 
 // The ref-counted payload embedded in the object at +0x20.  src: reasoned name
@@ -2668,7 +2691,7 @@ void CombatPathingGoalPolicyFollow::Update()
         RefObject* ref = reinterpret_cast<RefObject*>(static_cast<char*>(object) + 0x20);
         long count = _InterlockedDecrement(&ref->refCount);
         if ((count & 0x3ff) == 0)
-            ref->vtbl->release(ref);
+            ref->vtbl->DeleteThis(ref);
     }
 }
 }   // namespace ns_CombatPathingGoalPolicyFollow_Update

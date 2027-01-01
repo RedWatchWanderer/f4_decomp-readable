@@ -3505,6 +3505,7 @@ void BSTScatterTableKernel_InitializeTable_BGSCreatedObjectManager(char* apThis,
 }
 
 // @f4 0x140d18370  bscore/BSTScatterTable.h:701
+// src: PDB 1.10.155 name BSTScatterTableKernel::InitializeTable.
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
 struct ScatterTableSlot16
 {
@@ -3518,8 +3519,8 @@ struct ScatterTableHeader
     unsigned int uiSize;
 };
 
-// src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTable)
+// description (ours): (marks every slot of a scatter table's entry block free)
+void BSTScatterTableKernel_MagicItem_ptr_InitializeTable(ScatterTableHeader* table, ScatterTableSlot16* apTable)
 {
     if (apTable)
     {
@@ -3529,8 +3530,8 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTa
 }
 
 // @f4 0x140d18390  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_CreatedMagicItemData_BSTArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 

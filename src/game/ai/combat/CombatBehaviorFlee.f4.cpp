@@ -4777,7 +4777,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -4801,7 +4801,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlee(RefPtr* destination)
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlee

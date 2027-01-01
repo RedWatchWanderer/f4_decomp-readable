@@ -698,7 +698,7 @@ struct Entry {
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_ModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, Entry* entry);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
 bool JobListManager_lambda_442e2362_operator_call(void* context, Entry** aHandle)
@@ -708,7 +708,7 @@ bool JobListManager_lambda_442e2362_operator_call(void* context, Entry** aHandle
     uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager->pending, entry);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager->pending, entry);
         entry->Ctrl;
     }
     return true;
@@ -719,7 +719,7 @@ bool JobListManager_lambda_442e2362_operator_call(void* context, Entry** aHandle
 namespace ns_JobListManager_lambda_442e2362_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool JobListManager_lambda_442e2362_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -728,7 +728,7 @@ bool JobListManager_lambda_442e2362_helper_func_cdecl(ManagedObject* const& aHan
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;

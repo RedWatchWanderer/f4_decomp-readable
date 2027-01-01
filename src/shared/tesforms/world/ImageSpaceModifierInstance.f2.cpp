@@ -140,9 +140,10 @@ void ImageSpaceModifierInstanceForm::UpdateCrossFade()
 }
 
 // @f4 0x140397360  shared/tesforms/world/ImageSpaceModifierInstance.cpp:621
+// src: PDB 1.10.155 name ImageSpaceModifierInstanceTemp::IsExpired.
 // src: RTTI for ImageSpaceModifierInstanceTemp, reasoned duration threshold
 // query.
-uint32_t HasImageSpaceDurationElapsed(const void *instance) {
+uint32_t ImageSpaceModifierInstanceTemp_IsExpired(const void *instance) {
   const uint8_t *data = static_cast<const uint8_t *>(instance);
   float duration = *reinterpret_cast<const float *>(data + 0x28);
   uint32_t elapsed = 0;

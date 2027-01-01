@@ -34,6 +34,7 @@ HttpRequest::~HttpRequest() {
 }   // namespace ns_bnet_VerifyFingerprintRequest_dtor
 
 // @f4 0x14265d1e0
+// src: PDB 1.10.155 name bnet::VerifyFingerprintRequest::ApplyResponse.
 struct HttpResp
 {
     int responseKind; // inferred
@@ -143,7 +144,7 @@ namespace bnet
     class VerifyFingerprintRequest : public HttpRequest<Callback<bool, HttpResponseInfo>>
     {
     public:
-        virtual CallbackOwner HandleResponse(HttpResp& response, void* pUnknown);
+        virtual CallbackOwner ApplyResponse(HttpResp& response, void* pUnknown);
     };
 }
 
@@ -161,7 +162,7 @@ int bnet_ElementNode_GetBool(void* pJson, const char* pKey, bool* pValue);
 bnet::CallbackOwner bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_bool(bnet::UniquePtr<bnet::Callback<bool, bnet::HttpResponseInfo> >& owner);
 
 // src: RTTI bnet::VerifyFingerprintRequest, slot 3. Method name inferred from CheckEmailRequest.
-bnet::CallbackOwner bnet::VerifyFingerprintRequest::HandleResponse(HttpResp& response, void* pUnknown)
+bnet::CallbackOwner bnet::VerifyFingerprintRequest::ApplyResponse(HttpResp& response, void* pUnknown)
 {
     reinterpret_cast<ReqHandler*>(this)->OnHttpError(&response);
     int httpStatus = response.httpStatus;

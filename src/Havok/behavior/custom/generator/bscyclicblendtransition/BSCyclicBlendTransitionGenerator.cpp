@@ -200,8 +200,8 @@ void BSCyclicBlendTransitionGenerator::activate(const hkbContext& arContext) {
 }   // namespace ns_BSCyclicBlendTransitionGenerator_activate
 
 // @f4 0x141f63e50  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:130
-// src: REASONED sets the field to the observed constant.
-void SetByteAt110ToFF(uint8_t* fields) {
+// src: PDB 1.10.155 name BSCyclicBlendTransitionGenerator::deactivate; description (ours): sets the field to the observed constant.
+void BSCyclicBlendTransitionGenerator_deactivate(uint8_t* fields) {
     fields[272] = 0xff;
 }
 

@@ -41,7 +41,7 @@ public:
     void* spStackData;                    // 0x08
 };
 
-bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* apItem, unsigned int auiStack);               // BGSInventoryItem::IsEquipped
+bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* apItem, unsigned int auiStack);               // BGSInventoryItem::IsEquipped
 
 enum { kFormType_ARMO = 0x22, kFormType_WEAP = 0x2b };
 
@@ -74,7 +74,7 @@ bool InitWornFunctor::ItemQualifies(const BGSInventoryItem& arItem)
             if (!bSlotTaken && arItem.HasExtra(kExtraFavorite))
                 bQualifies = true;
         }
-    } else if (BGSInventoryItem_IsEquipped_uint(&arItem, 0)) {
+    } else if (BGSInventoryItem_IsEquipped(&arItem, 0)) {
         if (arItem.pObject->GetFilledSlots() || arItem.pObject->cFormType == kFormType_ARMO)
             bQualifies = true;
     }

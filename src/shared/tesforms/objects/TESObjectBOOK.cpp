@@ -2694,9 +2694,9 @@ bool OLD_DATA_IsFlagSet(OLD_DATA* flags, uint32_t aeFlag)
 }   // namespace ns_OLD_DATA_IsFlagSet
 
 // @f4 0x1403381a0  shared/tesforms/objects/TESObjectBOOK.h:134
-// src: reasoned — recognizes the three even operation codes at the start of the
+// src: PDB 1.10.155 name OBJ_BOOK::IsTeachingFlag; description (ours): — recognizes the three even operation codes at the start of the
 // range.
-bool IsInitialEvenOperation(uint32_t aeFlag) {
+bool OBJ_BOOK_IsTeachingFlag(uint32_t aeFlag) {
   bool bisTeachingFlag = false;
   switch (aeFlag) {
   case OBJ_BOOK::BOOKFLAG_ADVANCES_ACTOR_VALUE:

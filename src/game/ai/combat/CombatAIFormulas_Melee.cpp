@@ -237,7 +237,7 @@ public:
 };
 
 float LerpByFactor(float afFactor, float afMin, float afMax);
-float MapRangeClamped(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
+float CombatAIFormulas_Interpolate(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
 
 inline float GetCrippleAttackChanceMult(const Actor* apActor) {
     if (apActor->pRace->CanCripple()) {
@@ -266,7 +266,7 @@ float CombatAIFormulas::CalcMeleeRetargetAttackChance(Actor* apActor) {
             if (flastAttackTime >= fMaxTime) {
                 flastAttackTime = fMaxTime;
             }
-            fchance *= MapRangeClamped(flastAttackTime, 0.0f, fMaxTime, 1.0f, fCombatAttackChanceLastAttackBonus_uValue_str);
+            fchance *= CombatAIFormulas_Interpolate(flastAttackTime, 0.0f, fMaxTime, 1.0f, fCombatAttackChanceLastAttackBonus_uValue_str);
         }
     }
     return fchance;

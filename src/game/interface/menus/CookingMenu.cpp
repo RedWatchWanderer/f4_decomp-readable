@@ -2390,8 +2390,8 @@ TESObjectREFR* WorkbenchMenuBase::QWorkbenchRef() { return spWorkbenchRef; }
 }   // namespace ns_WorkbenchMenuBase_QWorkbenchRef
 
 // @f4 0x140b14840  game/interface/menus/ExamineMenu.h:242
-// src: REASONED sets the field to the observed constant.
-void SetByteAt558To1(uint8_t* fields) {
+// src: PDB 1.10.155 name ExamineMenu::QueueItemHighlight; description (ours): sets the field to the observed constant.
+void ExamineMenu_QueueItemHighlight(uint8_t* fields) {
     fields[1368] = 0x1;
 }
 

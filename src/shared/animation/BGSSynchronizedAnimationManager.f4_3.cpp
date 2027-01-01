@@ -277,7 +277,7 @@ class TESObjectREFR {
 public:
   struct Methods {
     void *preceding[151];
-    void (*graphs)(const TESObjectREFR *, unsigned, GraphArray &);
+    void (*GetBehaviorRootData)(const TESObjectREFR *, unsigned, GraphArray &);
   };
   Methods *methods;
 };
@@ -299,7 +299,7 @@ bool GetMatchingSyncEvent(const SubgraphIdentifier &arGraphIdentifier,
     BGSSynchronizedAnimationManager_SceneEventData_operator_assign(&eventData, event);
     bool bsyncEvent = false;
     GraphArray behaviorRootA;
-    apTargetRef->methods->graphs(apTargetRef, 0, behaviorRootA);
+    apTargetRef->methods->GetBehaviorRootData(apTargetRef, 0, behaviorRootA);
     for (unsigned ui = 0; ui < behaviorRootA.size && !bsyncEvent; ++ui)
       bsyncEvent = GetMatchingSyncEvent_SubgraphIdentifier_BGSSynchronizedAnimationManager(behaviorRootA.data[ui].Identifier, eventData, arFoundEvent);
     result = true;

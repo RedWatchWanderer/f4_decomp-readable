@@ -281,7 +281,7 @@ struct BSPathingStreamRead
     virtual void unknown008();
     virtual void unknown010();
     virtual void unknown018();
-    virtual void unknown020(uint32_t* value);
+    virtual void DoRead(uint32_t* value);
     virtual void unknown028();
     virtual void unknown030();
     virtual void unknown038();
@@ -293,7 +293,7 @@ struct BSPathingStreamRead
 void MovementAgentActorState_Init(MovementAgentActorState* object, BSPathingStreamRead& source)
 {
     uint32_t value;
-    source.unknown020(&value);
+    source.DoRead(&value);
     object->ePriority = value;
     uint8_t bactive = 1;
     source.unknown050(&bactive);

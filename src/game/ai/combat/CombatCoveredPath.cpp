@@ -713,7 +713,7 @@ struct PathFollower
     struct Dispatch
     {
         void (*operations[15])();
-        void (*update)(PathFollower* follower, float elapsed, float movement);
+        void (*SetAccelerationDecelerationMult)(PathFollower* follower, float elapsed, float movement);
     };
 
     const Dispatch* dispatch;
@@ -732,7 +732,7 @@ void CombatCoveredPath_SetAccelerationDecelerationMult(CombatPath* path, float a
     CombatPath_SetAccelerationDecelerationMult(path, afAccelerationMult, afDecelerationMult);
     PathFollower* follower = path->spCoveredPath;
     if (follower)
-        follower->dispatch->update(follower, afAccelerationMult, afDecelerationMult);
+        follower->dispatch->SetAccelerationDecelerationMult(follower, afAccelerationMult, afDecelerationMult);
 }
 }   // namespace ns_CombatCoveredPath_SetAccelerationDecelerationMult
 
@@ -992,7 +992,7 @@ struct vc4 {
 };
 struct vc5 {
     virtual void s0();
-    virtual __int64 s1();
+    virtual __int64 DeleteThis();
 };
 
 extern unsigned char CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatCoveredPath[];
@@ -1209,7 +1209,7 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
         t81 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
         if (t81 == (unsigned int)0) {
             v1249 = (__int64)(*(__int64*)((char*)(v1246)));
-            v1204 = (__int64)((vc5*)(v1246))->s1();
+            v1204 = (__int64)((vc5*)(v1246))->DeleteThis();
         }
     }
 }
@@ -1932,6 +1932,16 @@ void CombatController_ClearStance(CombatController* object);
 void CombatPtr_ctor(CombatPtr* data, CombatCoveredPath* self);
 void CombatEventSource_Unregister(CombatController* object, uint32_t value, CombatPtr* data);
 
+struct CombatAimController {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
+struct CombatCoverLocation {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 void CombatCoveredPath::LeaveCoverLocation()
 {
     uint32_t key = hActor;
@@ -1968,7 +1978,7 @@ void CombatCoveredPath::LeaveCoverLocation()
         spAimController = 0;
         long count0 = _InterlockedDecrement(&first->refCount);
         if (count0 == 0)
-            ((void (*)(CombatController*))first->vtable[1])(first);
+            reinterpret_cast<CombatAimController*>(first)->DeleteThis();
     }
 
     CombatController* second = spCoverLocation;
@@ -1976,7 +1986,7 @@ void CombatCoveredPath::LeaveCoverLocation()
     {
         spCoverLocation = 0;
         if (_InterlockedDecrement(&second->refCount) == 0)
-            ((void (*)(CombatController*))second->vtable[1])(second);
+            reinterpret_cast<CombatCoverLocation*>(second)->DeleteThis();
     }
 
     if (spactor.spObject != 0)
@@ -7610,7 +7620,7 @@ OwnedRef** NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath(OwnedRe
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -7763,7 +7773,7 @@ OwnedRef** NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCovered
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -12408,7 +12418,7 @@ void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 // Read stream over a load-game buffer.
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -12529,7 +12539,7 @@ struct BSPathingRequest {
 struct TempObj {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(TempObj*, long**);
+        void (*DoReadPathingSolution)(TempObj*, long**);
     };
     Vtbl* vtbl;
     uint64_t pad;
@@ -12600,7 +12610,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -12643,7 +12653,7 @@ struct BSPathingRequest {
 struct TempObj {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(TempObj*, long**);
+        void (*DoReadPathingSolution)(TempObj*, long**);
     };
     Vtbl* vtbl;
     uint64_t pad;
@@ -12710,7 +12720,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -12753,7 +12763,7 @@ struct BSPathingRequest {
 struct TempObj {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(TempObj*, long**);
+        void (*DoReadPathingSolution)(TempObj*, long**);
     };
     Vtbl* vtbl;
     uint64_t pad;
@@ -12813,7 +12823,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -13241,7 +13251,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -13264,7 +13274,7 @@ void CombatPathRequest_CombatPathingRequestCovered_SaveGame(Holder* holder)
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -13280,7 +13290,7 @@ struct HandlerObject;
 
 struct HandlerTable {
     void* slots[13];
-    void (*slot_68)(HandlerObject* handler, void* argument);
+    void (*DoWritePathingSolution)(HandlerObject* handler, void* argument);
 };
 
 struct HandlerObject {
@@ -13322,7 +13332,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestC
         PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         BSPathingSolution* counted = 0;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, object, &counted);
-        stream.table->slot_68(&stream, &counted);
+        stream.table->DoWritePathingSolution(&stream, &counted);
         BSPathingSolution* result = counted;
         if (result != 0) {
             if (_InterlockedDecrement(&result->uiRefCount) == 0) {

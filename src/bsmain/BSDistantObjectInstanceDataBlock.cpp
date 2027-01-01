@@ -579,12 +579,12 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
 void NiBinaryStreamSave_BSDistantObjectInstanceDataBlock_Instance(layout::NiBinaryStream* os, uint64_t pValue, uint64_t uiNumEls)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(os)->Invoke(pValue, (static_cast<uint32_t>(uiNumEls) << 5));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(os)->DoWrite(pValue, (static_cast<uint32_t>(uiNumEls) << 5));
     os->m_uiAbsoluteCurrentPos = (os->m_uiAbsoluteCurrentPos + callResult1);
 }
 

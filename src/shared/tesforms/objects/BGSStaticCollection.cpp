@@ -2115,6 +2115,7 @@ uint32_t BSCRC32_CRC_TESBoundObject_BSIntToType_BGSStaticCollection(Key** aData,
 }   // namespace ns_BSCRC32_CRC_TESBoundObject_BSIntToType_BGSStaticCollection
 
 // @f4 0x140300910  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -2131,8 +2132,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_TESBoundObject_ptr_BSSimpleList_ptr_REF_COL_DATA_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -3149,9 +3150,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -3173,13 +3174,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_0b16fda2(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = BGSStaticCollection_lambda_0b16fda2_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -5750,7 +5751,7 @@ namespace ns_BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_Clear {
 struct BSTriShape
 {
     virtual void FirstVirtual() {}
-    virtual void ReleaseRef() {}
+    virtual void DeleteThis() {}
     long uiRefCount;
 };
 
@@ -5782,7 +5783,7 @@ void BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_Clear(BSTArray_NiPointe
                 {
                     long oldCount = _InterlockedDecrement(&pObject->uiRefCount);
                     if (oldCount == 0)
-                        pObject->ReleaseRef();
+                        pObject->DeleteThis();
                 }
                 ++pBuffer;
             } while (--i != 0);
@@ -7255,7 +7256,7 @@ struct UnkOwner
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BSSimpleList(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSTScatterTableKernel_TESBoundObject_ptr_BSSimpleList_ptr_REF_COL_DATA_ConditionalRemoveAt_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_BSSimpleList(UnkOwner* owner, uint64_t* aKey)
 {
@@ -7263,18 +7264,18 @@ void BSTHashMapBase_Remove_BSSimpleList(UnkOwner* owner, uint64_t* aKey)
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BSSimpleList(table, table->pTable, hash, aKey, &result);
+    BSTScatterTableKernel_TESBoundObject_ptr_BSSimpleList_ptr_REF_COL_DATA_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BSSimpleList
 
 // @f4 0x140305330  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BSSimpleList {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSSimpleList(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_TESBoundObject_ptr_BSSimpleList_ptr_REF_COL_DATA_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_BSSimpleList(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSSimpleList(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_TESBoundObject_ptr_BSSimpleList_ptr_REF_COL_DATA_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSSimpleList
 
@@ -7450,7 +7451,7 @@ struct BSTScatterTableBase
 };
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int flags);
-extern void BSTScatterTableKernel_ConditionalRemoveAt_BSSimpleList(BSTScatterTableBase* table, void* buckets, unsigned hash, const char** name, bool* inserted);
+extern void BSTScatterTableKernel_TESBoundObject_ptr_BSSimpleList_ptr_REF_COL_DATA_ConditionalRemoveAt_AlwaysMatchFunctor(BSTScatterTableBase* table, void* buckets, unsigned hash, const char** name, bool* inserted);
 
 // src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
 void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
@@ -7458,7 +7459,7 @@ void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
     unsigned hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     bool inserted;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSSimpleList(table, table->pTable, hash, aKey, &inserted);
+    BSTScatterTableKernel_TESBoundObject_ptr_BSSimpleList_ptr_REF_COL_DATA_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSSimpleList
 

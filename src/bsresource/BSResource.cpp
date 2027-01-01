@@ -3805,7 +3805,7 @@ struct LocationVftable
 {
     void* entry0;
     void* entry1;
-    void (*entry10)(void);
+    void (*DoUnmount)(void);
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3836,7 +3836,7 @@ namespace BSResource
 
             if (this->state != 0)
             {
-                this->vftable->entry10();
+                this->vftable->DoUnmount();
             }
 
             if ((flags & 1) != 0)

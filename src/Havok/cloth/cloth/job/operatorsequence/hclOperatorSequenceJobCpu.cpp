@@ -143,8 +143,8 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x20];
-    void* (*fn20)(void* self, void* out);
-    uint32_t (*fn28)(void* self);
+    void* (*spuSupported)(void* self, void* out);
+    uint32_t (*spuElfsSupported)(void* self);
 };
 
 struct Obj {
@@ -157,10 +157,10 @@ extern "C" Cls* hclClothRunTimeSequence_Entry_ctor(Cls* self, Obj* obj)
 {
     self->unk00 = obj;
     void* out;
-    void* result = obj->vtable->fn20(obj, &out);
+    void* result = obj->vtable->spuSupported(obj, &out);
     if (*static_cast<uint8_t*>(result) != 0) {
         uint32_t ebx = obj->unk18;
-        uint32_t eax = obj->vtable->fn28(obj);
+        uint32_t eax = obj->vtable->spuElfsSupported(obj);
         self->unk08 = (eax << 0x10) | ebx;
     } else {
         self->unk08 = obj->unk18;

@@ -21,7 +21,7 @@ struct Holder {
 // Reports entry 56 as "LeveledItem".  src: STRING "LeveledItem"
 void GameScript_BindTESLevItemTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(56, "LeveledItem");
+    holder->pPtr->RegisterObjectType(56, "LeveledItem");
 }
 
 // @f4 0x1413f2ea0  game/script/bindings/BGSTESLevItemBindings.cpp:54
@@ -300,7 +300,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x38u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x38u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -309,7 +309,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x38u, handle);
             }
         }

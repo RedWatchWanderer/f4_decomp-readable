@@ -3072,7 +3072,7 @@ struct bhkNPCollisionObject;
 struct PhysicsDispatch
 {
     void* inheritedMethods[48];
-    void (*setFlags)(bhkNPCollisionObject* object, uint32_t flags);
+    void (*SetCollisionFilterInfo)(bhkNPCollisionObject* object, uint32_t flags);
 };
 
 struct bhkNPCollisionObject
@@ -3100,7 +3100,7 @@ void bhkWorld_DoEnableCollision(bhkNPCollisionObject* object, const ObjectRecDat
             flags |= inactiveFlag;
         else
             flags &= ~inactiveFlag;
-        object->dispatch->setFlags(object, flags);
+        object->dispatch->SetCollisionFilterInfo(object, flags);
     }
 }
 }   // namespace ns_bhkWorld_DoEnableCollision
@@ -6501,9 +6501,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    NiAVObject* (*getOwner)(NiAVObject* self);
+    NiAVObject* (*IsNode)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(NiAVObject* self);
+    void* (*IsbhkNPCollisionObject)(NiAVObject* self);
 };
 
 struct NiAVObject {
@@ -6525,13 +6525,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16(NiAVObject* apAVObject
     int result = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = bhkWorld_lambda_298d2b16_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -7094,7 +7094,7 @@ extern unsigned hkMemoryRouter_s_memoryRouter;              // hkMemoryRouter::s
 struct AllocatorVtable
 {
     void* reserved;
-    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
+    void* (__fastcall* blockAlloc)(void* allocator, unsigned __int64 size);
 };
 
 struct Allocator
@@ -7120,7 +7120,7 @@ void* hkSignal2_subscribe_hkHandle_hknpBSWorld(hkSignal2* signal, void* object, 
     (void)name;
     void** router = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = (Allocator*)router[11];
-    void* memory = allocator->vtable->allocate(allocator, 32);
+    void* memory = allocator->vtable->blockAlloc(allocator, 32);
     SignalSlot* slot = (SignalSlot*)memory;
     if (slot != nullptr)
     {
@@ -9569,7 +9569,7 @@ struct hknpScaledConvexShape;
 struct RefThingVtable
 {
     void* m_pUnused[3];
-    void (*m_pDeleteThis)(hknpScaledConvexShape* aSelf);
+    void (*deleteThisReferencedObject)(hknpScaledConvexShape* aSelf);
 };
 
 // The reference-counted thing the owner holds.  src: reasoned name
@@ -9609,7 +9609,7 @@ void DeferredPhysicsWorld_hknpBSScaleConvexShapeCommand_dtor(hknpBSScaleConvexSh
     {
         long value = DecRef16(&thing->m_memSizeAndRefCount);
         if ((value & 0xFFFF) == 0)
-            thing->m_pVtable->m_pDeleteThis(thing);
+            thing->m_pVtable->deleteThisReferencedObject(thing);
     }
     self->spScaledConvexShape = NULL;
 }
@@ -12908,7 +12908,7 @@ public:
 
 struct bhkNPCollisionObject {
     virtual void unknownVirtual();
-    virtual void decRef();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -12939,7 +12939,7 @@ void BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, 
                         {
                             uint32_t newRefCount = _InterlockedDecrement(&object->refCount);
                             if (newRefCount == 0)
-                                object->decRef();
+                                object->DeleteThis();
                         }
                         ++items;
                     } while (--n != 0);
@@ -12956,14 +12956,15 @@ void BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, 
 }   // namespace ns_BSTArray_DestructItems_bhkWorld
 
 // @f4 0x141d7b690  bscore/BSTArray.inl:1452
+// src: PDB 1.10.155 name BSTArray::DestructItems.
 
 // An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
 struct hkRefPtrArray {
     hkReferencedObject** pBuffer;
 };
 
-// src: reasoned name (drops the references of count pointers from start and clears them)
-void ClearReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
+// description (ours): (drops the references of count pointers from start and clears them)
+void BSTArray_hkRefPtr_hclBSClothParameterizedWindAction_BSTArrayHeapAllocator_DestructItems(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
     hkReferencedObject** pointers = array->pBuffer + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; i++) {
@@ -13979,7 +13980,7 @@ void BSTArrayBase_dtor(void* base);
 void operator_delete_array(void* ptr);
 }
 
-extern "C" void BSTArray_DestructItems_hkRefPtr(void* arr, uint32_t startIndex, uint32_t count);
+extern "C" void BSTArray_hkRefPtr_hclBSClothParameterizedWindAction_BSTArrayHeapAllocator_DestructItems(void* arr, uint32_t startIndex, uint32_t count);
 
 class HeapAlloc : public BSTArrayHeapAllocator {
 public:
@@ -14069,7 +14070,7 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
             ConstructDefaultItemsInline(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
-        BSTArray_DestructItems_hkRefPtr(this, aiNewSize, size - aiNewSize);
+        BSTArray_hkRefPtr_hclBSClothParameterizedWindAction_BSTArrayHeapAllocator_DestructItems(this, aiNewSize, size - aiNewSize);
     } else {
         ConstructDefaultItemsInline(size, aiNewSize - size);
     }

@@ -330,13 +330,30 @@ extern void hkStringPtr_ctor(uint64_t);
 extern void hkStringPtr_dtor(uint64_t);
 extern void hkbProceduralBlenderGenerator_createBlender(uint64_t, uint64_t);
 
+struct hkbProceduralBlenderGenerator {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual uint64_t isValid(uint64_t, uint64_t);
+};
+
 void hkbProceduralBlenderGenerator_precompute(int64_t *self,uint64_t context)
 {
   char value1;
   uint8_t buffer8 [8];
 
   hkStringPtr_ctor((uint64_t)(buffer8));
-  value1 = (char)(((Callback3R)(*(uint64_t *)(*self + 0x68)))((uint64_t)(self), (uint64_t)(0), (uint64_t)(buffer8)));
+  value1 = (char)(reinterpret_cast<hkbProceduralBlenderGenerator*>(self)->isValid((uint64_t)(0), (uint64_t)(buffer8)));
   if (value1 != '\0') {
     hkbProceduralBlenderGenerator_createBlender((uint64_t)(self), (uint64_t)(context));
   }
@@ -688,7 +705,7 @@ void hkbProceduralBlenderGenerator_operator_delete(GameObject* object, uint64_t 
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141a66e40  Havok/common/base/types/hkrefptr.inl:109

@@ -231,7 +231,6 @@ void BSPositionData_dtor(BSPositionData* apThis)
 namespace ns_BSPositionData_CreateFromEarlyVersion {
 struct NiStream;
 struct Local10;
-class NiBinaryStream;
 struct BSPositionData;
 
 struct NiStream
@@ -244,25 +243,6 @@ struct Local10
 {
 	unsigned int u0;
 	char pad04[0x4];
-};
-
-class NiBinaryStream
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual unsigned __int64 DoRead(void*, unsigned int);
-	unsigned __int64 m_uiAbsoluteCurrentPos;
-    unsigned __int64 Read(void* apBuffer, unsigned auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
 };
 
 struct BSPositionData

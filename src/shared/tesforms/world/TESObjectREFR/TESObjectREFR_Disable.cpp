@@ -120,9 +120,9 @@ struct IStaticAvoidNodeManager {
 };
 struct FormMethods {
   void *formAndReferenceMethods[136];
-  void (*set3D)(TESObjectREFR *, void *, bool);
+  void (*Set3D)(TESObjectREFR *, void *, bool);
   void *refrState[39];
-  void (*disable)(TESObjectREFR *);
+  void (*Disable)(TESObjectREFR *);
   void *actorAccessors[69];
   void (*endDialogue)(Actor *);
   void *combatAccessors[9];
@@ -192,7 +192,7 @@ void Disable(TESObjectREFR *self) {
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ashKey, spashpileref);
   TESObjectREFR *ash = spashpileref.m_pObject;
   if (ash && TESObjectREFR_IsAshPile(*ash))
-    methods(ash)->disable(ash);
+    methods(ash)->Disable(ash);
   TESObjectREFR_ReleaseTriggers(self);
   self->SetAltered(true);
   TESForm_SetDisabled(self, true);
@@ -246,7 +246,7 @@ void Disable(TESObjectREFR *self) {
           ref->iFormFlags |= 0x8000000;
         TESObjectREFR_Enable(ref, true);
       } else
-        methods(ref)->disable(ref);
+        methods(ref)->Disable(ref);
       plist = next;
 
     } else
@@ -264,7 +264,7 @@ void Disable(TESObjectREFR *self) {
       ExtraDataList_SetItemDropper(ref->spExtraList.pPtr, dropper);
       ref->SetDelete(true);
       ref->SetAltered(true);
-      methods(ref)->set3D(ref, 0, true);
+      methods(ref)->Set3D(ref, 0, true);
     }
     removeHead(pdroplist);
   }

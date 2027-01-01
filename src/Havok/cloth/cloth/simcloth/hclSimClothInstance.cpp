@@ -635,6 +635,13 @@ struct hclCollidable {
 };
 
 
+struct hclShape {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void deleteThisReferencedObject();
+};
+
 extern "C" void hclCollidable_dtor(hclCollidable* self)
 {
     self->vtable = &hclCollidable_vftable;
@@ -649,8 +656,7 @@ extern "C" void hclCollidable_dtor(hclCollidable* self)
             val = (val & 0xffff) ^ old;
         } while (_InterlockedCompareExchange(&rc->refCount, val, old) != old);
         if ((val & 0xffff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[3])(rc);
+            reinterpret_cast<hclShape*>(rc)->deleteThisReferencedObject();
         }
     }
     hkStringPtr_dtor(&self->unk08[8]);

@@ -20,7 +20,7 @@ extern void TESObjectCELL_Detach(TESObjectCELL *self, bool abDetachHavok, bool a
 class GridCellArray;
 struct GridMethods {
     void (*operations[6])();
-    void (*ClearTileExtraPair)(GridCellArray*, unsigned, unsigned);
+    void (*ClearItem)(GridCellArray*, unsigned, unsigned);
 };
 class GridArray {
 protected:
@@ -80,7 +80,7 @@ void GridCellArray::Detach(unsigned aiX, unsigned aiY)
         } else {
             TESObjectCELL_Detach(pgridcell->pCell, true, false);
         }
-        methods->ClearTileExtraPair(this, aiX, aiY);
+        methods->ClearItem(this, aiX, aiY);
     }
 }
 }   // namespace ns_GridCellArray_Detach

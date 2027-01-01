@@ -230,7 +230,7 @@ public:
   virtual void CalculatePathLocation();
   virtual void v13();
   virtual void v14();
-  virtual void SetSpeeds(float, float);
+  virtual void SetAccelerationDecelerationMult(float, float);
 };
 template <class T> class CombatFlagsT {
 public:
@@ -379,7 +379,7 @@ void CombatBehaviorAvoidThreat::Enter() {
                                 destination, parameters);
       }
       spPath = newPath;
-      spPath.ptr->SetSpeeds(fCombatAvoidThreatAccelerationMult_uValue_str, fCombatAvoidThreatDecelerationMult_uValue_str);
+      spPath.ptr->SetAccelerationDecelerationMult(fCombatAvoidThreatAccelerationMult_uValue_str, fCombatAvoidThreatDecelerationMult_uValue_str);
       CombatPath_SetSearchDistance(spPath.ptr, fCombatAvoidThreatSearchDistance_uValue_str);
       const CombatThreat *threat = context->pThreat;
       NiPoint3 threatClosestLocation = NiPoint3::ZERO;

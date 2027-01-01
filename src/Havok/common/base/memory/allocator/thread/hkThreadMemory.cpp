@@ -115,14 +115,14 @@ void hkThreadMemory_bufAlloc(hkThreadMemory* apArg1, Object2* reqNumInOut)
 struct vc0 {
     virtual void s0();
     virtual void s1();
-    virtual void s2();
+    virtual void blockFree();
 };
 
 
 void hkThreadMemory_bufFree(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s2();
+    ((vc0*)((__int64)(self)))->blockFree();
     return;
 }
 

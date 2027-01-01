@@ -1283,7 +1283,7 @@ void hkArrayStreamWriter_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x14174dc00  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:24
@@ -1315,7 +1315,7 @@ void hkMemoryTrackStreamWriter_operator_delete(GameObject* object, uint64_t inde
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x14174dc90  Havok/common/base/system/io/ostream/hkOstream.h:41
@@ -1330,7 +1330,7 @@ void hkOstream_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x14174dce0  Havok/common/base/types/hkrefptr.inl:109

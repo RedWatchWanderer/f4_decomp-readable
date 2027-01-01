@@ -149,6 +149,7 @@ void BGSZoomData_InitItemImpl(uint64_t self, uint64_t arg2)
 }   // namespace ns_BGSZoomData_InitItemImpl
 
 // @f4 0x140309bf0  shared/tesforms/objects/BGSZoomData.cpp:95
+// src: PDB 1.10.155 name BGSZoomData::ClearData.
 struct DefaultZoomParameters {
   uint64_t packedFovAndOffset;
   uint64_t packedOffsets;
@@ -157,7 +158,7 @@ struct DefaultZoomParameters {
       : packedFovAndOffset(0x3F800000), packedOffsets(0), packedAngles(0) {}
 };
 // src: RTTI for BGSZoomData, reasoned reset through in-place construction.
-void ResetDefaultZoomParameters(void *component) {
+void BGSZoomData_ClearData(void *component) {
   uint8_t *data = static_cast<uint8_t *>(component);
   *reinterpret_cast<void **>(data + 0x38) = 0;
   new (data + 0x20) DefaultZoomParameters();

@@ -70,13 +70,13 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x30];
-    float (*unk30)(void* self);
+    float (*GetMaxRange)(void* self);
 };
 
 extern "C" bool CombatInventory_CheckMinimumRange(Cls* self, void* obj)
 {
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(obj);
-    float xmm0 = vtbl->unk30(obj);
+    float xmm0 = vtbl->GetMaxRange(obj);
     if (xmm0 > 0.0f) {
         if (xmm0 < fCombatRangedDistance_uValue_str) {
             int eax = self->Flags;
@@ -171,7 +171,7 @@ extern "C" float fCombatInventoryOptimalRangeMultMin_uValue_str;
 
 struct VTable {
     uint64_t unk_field_1[7];
-    float (*func38)(void*);
+    float (*GetOptimalRange)(void*);
 };
 
 struct Obj {
@@ -185,7 +185,7 @@ struct Self {
 
 extern "C" float CombatInventory_CalculateOptimalRange(Self* self, Obj* obj)
 {
-    float result = obj->vtable->func38(obj);
+    float result = obj->vtable->GetOptimalRange(obj);
     float limit = fCombatInventoryOptimalRangeMultMin_uValue_str;
     if (result < limit) {
         limit = result;

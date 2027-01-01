@@ -76,7 +76,7 @@ class EnchantmentItem : public TESForm
 struct FormOperations
 {
     void* baseOperations[57];
-    void (*ResolveMissingEnchantment)(TESForm* form);
+    void (*GetFormEditorIDLength)(TESForm* form);
 };
 struct PluginFile;
 struct TESEnchantableForm
@@ -108,7 +108,7 @@ void TESEnchantableForm_InitComponent(TESEnchantableForm* slot, TESForm* apOwner
         if (!slot->pFormEnchanting && apOwner)
         {
             const FormOperations* operations = *reinterpret_cast<const FormOperations* const*>(apOwner);
-            operations->ResolveMissingEnchantment(apOwner);
+            operations->GetFormEditorIDLength(apOwner);
         }
         if (slot->pFormEnchanting && apOwner && !EnchantmentItem_IsValidEnchantForObject(slot->pFormEnchanting, apOwner))
             slot->pFormEnchanting = 0;

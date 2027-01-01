@@ -493,7 +493,7 @@ public:
     };
     struct Methods {
         void* preceding[235];
-        DropHandle* (*Drop)(PlayerCharacter*,DropHandle*,const BGSObjectInstance&,StackData&,unsigned,void*,void*);
+        DropHandle* (*DropObject)(PlayerCharacter*,DropHandle*,const BGSObjectInstance&,StackData&,unsigned,void*,void*);
     }* methods;
 };
 class BGSInventoryInterface {
@@ -526,7 +526,7 @@ void PipboyInventoryMenu::DropItem(unsigned handleID,StackIDs& stackIDs,unsigned
                 BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_c9117b68(stackIDs,visitor);
                 BGSObjectInstance instance(item->pObject,0);
                 DropHandle result;
-                pPlayer->methods->Drop(pPlayer,&result,instance,stackDataA,auiCount,0,0);
+                pPlayer->methods->DropObject(pPlayer,&result,instance,stackDataA,auiCount,0,0);
             }
         }
     }

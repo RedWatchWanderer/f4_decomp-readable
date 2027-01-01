@@ -7802,6 +7802,18 @@ struct Sub {
     uint8_t unk1c;
 };
 
+struct CombatPathingRequest {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual bool SetupSearch(void*);
+};
+
 extern "C" Cls* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyTunnel(Cls* self)
 {
     CombatNavmeshSearch_ctor(self);
@@ -7816,8 +7828,7 @@ extern "C" Cls* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyReturnToCombatA
     rdi->unk10 = 0x10000;
     void* p170 = self->spRequest;
     self->vtable = &CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyReturnToCombatArea;
-    void** vtbl = *reinterpret_cast<void***>(p170);
-    bool ok = reinterpret_cast<bool(*)(void*, void*)>(vtbl[8])(p170, self);
+    bool ok = reinterpret_cast<CombatPathingRequest*>(p170)->SetupSearch(self);
     if (!ok) {
         self->eState = 2;
     }
@@ -10674,7 +10685,7 @@ OwnedRef** NiPointer_CombatArea_operator_assign_CombatBehaviorMisc(OwnedRef** de
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

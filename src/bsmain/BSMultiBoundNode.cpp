@@ -768,7 +768,7 @@ public:
     virtual void QType();
     virtual void QMultiBoundRadius();
     virtual bool unknown150(const BSMultiBound& bound);
-    virtual bool unknown158(const NiBound& bound);
+    virtual bool CheckBound(const NiBound& bound);
 };
 
 // src: RTTI (BSMultiBound); the field as the NIF format names it (src: nif.xml (NifTools), Data).
@@ -791,7 +791,7 @@ public:
 
 bool BSMultiBoundNode::BSMultiBoundNode_CheckBound_NiBound(const NiBound& aTargetBound)
 {
-    return spMultiBound->spShape->unknown158(aTargetBound);
+    return spMultiBound->spShape->CheckBound(aTargetBound);
 }
 }   // namespace ns_BSMultiBoundNode_CheckBound_NiBound
 
@@ -843,7 +843,7 @@ class BSMultiBoundShape : public NiObject
 public:
     virtual void QType();
     virtual void QMultiBoundRadius();
-    virtual bool unknown150(const BSMultiBound& bound);
+    virtual bool CheckBound(const BSMultiBound& bound);
     virtual bool unknown158(const NiBound& bound);
 };
 
@@ -867,7 +867,7 @@ public:
 
 bool BSMultiBoundNode::BSMultiBoundNode_CheckBound_BSMultiBound(const BSMultiBound& aTargetBound)
 {
-    return spMultiBound->spShape->unknown150(aTargetBound);
+    return spMultiBound->spShape->CheckBound(aTargetBound);
 }
 }   // namespace ns_BSMultiBoundNode_CheckBound_BSMultiBound
 
@@ -906,6 +906,7 @@ void Stream141cd8e30::NiBinaryStreamLoadEnum_BSCullingProcess_BSCPCullingType(co
 }
 
 // @f4 0x141cd8e50  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
+// src: PDB 1.10.155 name NiBinaryStreamSaveEnum.
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -913,8 +914,8 @@ struct PositionTrackingStream {
     size_t m_uiAbsoluteCurrentPos;
 };
 
-// src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* os, void* value)
+// description (ours): from transferring four bytes and advancing by the actual transfer count.
+void NiBinaryStreamSaveEnum_BSCPCullingType(PositionTrackingStream* os, void* value)
 {
     reinterpret_cast<NiBinaryStream*>(os)->Write(value, 4);
 }
@@ -951,25 +952,6 @@ namespace ns_NiStreamSaveEnum_BSCullingProcess_BSCPCullingType {
 // src: PDB 1.10.155  NiStreamSaveEnum<enum BSCullingProcess::BSCPCullingType>
 // Writes one enum value to the stream's binary output, accounting for the
 // number of bytes actually written.
-
-class NiBinaryStream {
-public:
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void Seek() = 0;
-    virtual void GetPosition() = 0;
-    virtual void GetBufferInfo() = 0;
-    virtual void DoRead() = 0;
-    virtual unsigned long long DoWrite(const void* data, unsigned int byteCount) = 0;
-
-    unsigned long long m_uiAbsoluteCurrentPos; // +0x08
-    unsigned long long Write(const void* apBuffer, unsigned int auiBytes)
-    {
-        const unsigned long long uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 class NiStream {
 public:

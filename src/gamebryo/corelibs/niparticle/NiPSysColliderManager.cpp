@@ -60,7 +60,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface141c6d1d0_56 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void NiPSysColliderManager_CopyMembers(layout::NiPSysColliderManager* self, layout::NiPSysColliderManager* pkDest, uint64_t kCloning)
@@ -80,7 +80,7 @@ void NiPSysColliderManager_CopyMembers(layout::NiPSysColliderManager* self, layo
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
                 if (!(atomicValue771 != 0)) {
                     const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value501);
-                    reinterpret_cast<DispatchInterface141c6d1d0_56*>(value501)->Invoke();
+                    reinterpret_cast<DispatchInterface141c6d1d0_56*>(value501)->DeleteThis();
                     return;
                 } else {
                     return;
@@ -462,7 +462,7 @@ public:
     virtual void ReservedSlot29() = 0;
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t ProcessClone(uint64_t) = 0;
 };
 
 void NiPSysColliderManager_ProcessClone(layout::NiPSysColliderManager* self, uint64_t kCloning)
@@ -472,7 +472,7 @@ void NiPSysColliderManager_ProcessClone(layout::NiPSysColliderManager* self, uin
     if (value2 == 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface141c6d6c0_24*>(value2)->Invoke(kCloning);
+    reinterpret_cast<DispatchInterface141c6d6c0_24*>(value2)->ProcessClone(kCloning);
 }
 
 // @f4 0x141c6d700  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:31
@@ -538,7 +538,7 @@ void NiPSysColliderManager_dtor(NiPSysColliderManager* apThis)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -559,7 +559,7 @@ RefCell42a* NiPointer_NiPSysCollider_operator_assign(RefCell42a* self, RefCounte
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

@@ -374,6 +374,7 @@ void BGSProcedureFindExecState_dtor(ProcedureExecState* state)
 }
 
 // @f4 0x1406d2850  shared/ai/BGSProcedureFind.cpp:807
+// src: PDB 1.10.155 name BGSProcedureFindExecState::RecycleChildren.
 extern "C" {
 void* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 void* BSTFactoryManager_GetFactory_IAIWorldLocation(void* a, void* b);
@@ -385,7 +386,7 @@ struct State {
 };
 
 // src: RTTI
-void BGSProcedureFindExecState_Unk2(State* self)
+void BGSProcedureFindExecState_RecycleChildren(State* self)
 {
     void* obj = self->pLocation;
     if (obj) {
@@ -1031,7 +1032,7 @@ public:
         unsigned int iCount;
     };
 
-    bool BGSInventoryItem_IsEquipped_uint(unsigned int auiStackID) const;   // BGSInventoryItem::IsEquipped
+    bool BGSInventoryItem_IsEquipped(unsigned int auiStackID) const;   // BGSInventoryItem::IsEquipped
 
     TESBoundObject* pObject;
     Stack* pStackData;
@@ -1047,7 +1048,7 @@ public:
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
     {
         TESBoundObject* pObject = arItem.pObject;
-        const bool bEquipped = arItem.BGSInventoryItem_IsEquipped_uint(0);
+        const bool bEquipped = arItem.BGSInventoryItem_IsEquipped(0);
         if (ValidateAndAddToObjectList(pObject, bEquipped) && bDone)
             return BSContainer::Stop;
         return BSContainer::Continue;
@@ -1172,7 +1173,7 @@ struct BGSInventoryItem {
 };
 
 // src: modding community (Buffout 4 PDB)
-bool HasIndexedStackActivity(const void* item, uint32_t stackIndex);
+bool BGSInventoryItem_IsEquipped(const void* item, uint32_t stackIndex);
 
 // Adds valid inventory objects to a list.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct ValidateAndAddToObjectListFunctor {
@@ -1182,7 +1183,7 @@ struct ValidateAndAddToObjectListFunctor {
     BSContainer::ForEachResult operator()(BGSInventoryItem& item)
     {
         TESBoundObject* object = item.pObject;
-        if (ValidateAndAddToObjectListFunctor_ValidateAndAddToObjectList(object, HasIndexedStackActivity(&item, 0)) && stopAtFirst) {
+        if (ValidateAndAddToObjectListFunctor_ValidateAndAddToObjectList(object, BGSInventoryItem_IsEquipped(&item, 0)) && stopAtFirst) {
             return BSContainer::Stop;
         }
         return BSContainer::Continue;
@@ -1280,7 +1281,7 @@ struct Wrapper {
     ValidateAndAddToObjectListFunctor* arFunctor;
 };
 
-bool HasIndexedStackActivity(const void* apContext, unsigned int auiFlags);
+bool BGSInventoryItem_IsEquipped(const void* apContext, unsigned int auiFlags);
 
 struct Visitor {
     Wrapper* captures;
@@ -1301,7 +1302,7 @@ struct Visitor {
             BGSInventoryItem* ctx2 = captures->ritem;
             ValidateAndAddToObjectListFunctor* state = captures->arFunctor;
             TESBoundObject* current = ctx2->pObject;
-            bool check = HasIndexedStackActivity(ctx2, 0);
+            bool check = BGSInventoryItem_IsEquipped(ctx2, 0);
             if (!state->ValidateAndAddToObjectList(current, check) || state->bStopAfterFirstFind == 0)
                 result = 1;
             else
@@ -1516,7 +1517,7 @@ BGSProcedureFind::BGSProcedureFind()
 
 // @f4 0x1406d3790  shared/ai/BGSProcedureFind.cpp:247
 namespace ns_ValidateAndAddToObjectListFunctor_operator_call {
-extern "C" uint8_t BGSInventoryItem_IsEquipped_uint(void* self, uint32_t flags);
+extern "C" uint8_t BGSInventoryItem_IsEquipped(void* self, uint32_t flags);
 extern "C" bool ValidateAndAddToObjectListFunctor_ValidateAndAddToObjectList(void* self, void* a, uint8_t b);
 
 struct ValidateAndAddToObjectListFunctor {
@@ -1527,7 +1528,7 @@ struct ValidateAndAddToObjectListFunctor {
 extern "C" uint32_t ValidateAndAddToObjectListFunctor_operator_call(ValidateAndAddToObjectListFunctor* self, BGSInventoryItem* arItem)
 {
     void* rbx = arItem->pObject;
-    uint8_t al = BGSInventoryItem_IsEquipped_uint(arItem, 0);
+    uint8_t al = BGSInventoryItem_IsEquipped(arItem, 0);
     if (ValidateAndAddToObjectListFunctor_ValidateAndAddToObjectList(self, rbx, al)) {
         if (self->bStopAfterFirstFind != 0) {
             return BSContainer::Stop;

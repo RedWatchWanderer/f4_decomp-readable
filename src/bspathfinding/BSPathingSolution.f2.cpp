@@ -527,7 +527,7 @@ struct BSTSmartPointer_BSPathingCell;
 struct SurfaceMethods {
   void (*destroy)(BSTSmartPointer_BSPathingCell *, unsigned);
   void *queries[10];
-  bool (*connected)(BSTSmartPointer_BSPathingCell *, BSTSmartPointer_BSPathingCell *const &);
+  bool (*IsInSameSpace)(BSTSmartPointer_BSPathingCell *, BSTSmartPointer_BSPathingCell *const &);
 };
 struct BSTSmartPointer_BSPathingCell {
   SurfaceMethods *pPtr;
@@ -612,7 +612,7 @@ bool BSPathingSolution::BSPathingSolution_FindPointOnVirtualPath(float afCurrent
     BSTSmartPointer_BSPathingCell *spnextCell = surface;
     if (surface)
       surface->retain();
-    if (left && spnextCell && left->pPtr->connected(left, spnextCell)) {
+    if (left && spnextCell && left->pPtr->IsInSameSpace(left, spnextCell)) {
       const NiPoint3 &origin = start.Location;
       const NiPoint3 &finish = nextPathingLoc.Location;
       NiPoint3 delta = finish - origin;

@@ -2207,9 +2207,9 @@ struct LocationProvider {
 
 struct SpatialDispatch {
     void* objectMethods[3];
-    void (*readPosition)(SpatialObject*, Position*);
+    void (*DoGetLocation)(SpatialObject*, Position*);
     void* geometryMethods[29];
-    LocationProvider* (*getLocationProvider)(SpatialObject*);
+    LocationProvider* (*GetBaseMovementState)(SpatialObject*);
 };
 
 struct SpatialObject {
@@ -2220,10 +2220,10 @@ void BSPathingLocation_SetLocation(Location*, const Position*);
 
 void MovementStateTransformOverride_DoGetPathingLocation(SpatialObject* object, Location* arRetLocation)
 {
-    LocationProvider* provider = object->dispatch->getLocationProvider(object);
+    LocationProvider* provider = object->dispatch->GetBaseMovementState(object);
     provider->DoGetPathingLocation(arRetLocation);
     Position unrotatedLocation;
-    object->dispatch->readPosition(object, &unrotatedLocation);
+    object->dispatch->DoGetLocation(object, &unrotatedLocation);
     BSPathingLocation_SetLocation(arRetLocation, &unrotatedLocation);
 }
 

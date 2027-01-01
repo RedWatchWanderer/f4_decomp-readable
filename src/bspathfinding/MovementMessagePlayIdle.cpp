@@ -676,16 +676,34 @@ struct Cls_142537ff0 {
     uint32_t IdleFormID;
 };
 
+struct BSPathingStreamWrite {
+    virtual void DoWrite(uint32_t*);
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void DoWriteNumericID(uint32_t);
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void DoWritePlayIdleResult(uint32_t*);
+};
+
 extern "C" void MovementMessagePlayIdle_Write(Cls_142537ff0* self, void* arStream)
 {
     void** vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn58)(void*, uint32_t);
-    reinterpret_cast<Fn58>(vtable[0x58 / 8])(arStream, self->IdleFormID);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWriteNumericID(self->IdleFormID);
     MovementCorrection_Write(self->unk10, arStream);
     vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn70)(void*, uint32_t*);
-    reinterpret_cast<Fn70>(vtable[0x70 / 8])(arStream, &self->unkA8);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWritePlayIdleResult(&self->unkA8);
     vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn0)(void*, uint32_t*);
-    reinterpret_cast<Fn0>(vtable[0])(arStream, &self->unkA0);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(&self->unkA0);
 }

@@ -349,9 +349,9 @@ struct NiTriShape;
 struct BSTriShape;
 struct ShapeDispatch {
   void (*baseMethods[10])();
-  BSTriShape *(*asTriShape)(void *);
+  BSTriShape *(*IsTriShape)(void *);
   void (*geometryMethods[5])();
-  NiTriShape *(*asNiTriShape)(void *);
+  NiTriShape *(*IsNiTriShape)(void *);
 };
 struct NiAVObject {
   ShapeDispatch *dispatch;
@@ -382,12 +382,12 @@ void BSShaderData_SetupShaderFlags(BSShaderData &options, BSShaderProperty *apSh
                    NiAVObject *apObject, bool abCheckVertexColors, bool abSwap) {
   bool bskinned = false;
   if (apObject) {
-    if (apObject->dispatch->asNiTriShape(apObject)) {
+    if (apObject->dispatch->IsNiTriShape(apObject)) {
       NiTriShape *geometry = static_cast<NiTriShape *>(apObject);
       bskinned = geometry->skin != 0;
       if (abCheckVertexColors)
         options.bVertexColors = geometry->data->colors != 0;
-    } else if (apObject->dispatch->asTriShape(apObject)) {
+    } else if (apObject->dispatch->IsTriShape(apObject)) {
       BSTriShape *geometry = static_cast<BSTriShape *>(apObject);
       bskinned = geometry->skin != 0;
       if (abCheckVertexColors)

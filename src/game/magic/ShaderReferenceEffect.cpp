@@ -2892,8 +2892,8 @@ void BSTArray::BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferen
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect_2
 
 // @f4 0x140c82f00  game/magic/ShaderReferenceEffect.h:108
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt118Mask2(uint32_t* fields, bool abInterfaceEffect) {
+// src: PDB 1.10.155 name ShaderReferenceEffect::SetInterfaceEffect; description (ours): sets or clears one field bit according to the requested state.
+void ShaderReferenceEffect_SetInterfaceEffect(uint32_t* fields, bool abInterfaceEffect) {
     if (abInterfaceEffect) {
         fields[70] |= 0x2;
     } else {

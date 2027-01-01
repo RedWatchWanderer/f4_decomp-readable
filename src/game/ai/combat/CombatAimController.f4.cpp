@@ -1646,7 +1646,7 @@ public:
   bool IsTargetObstructed() const throw();
   float GetTargetDistanceSquared() const throw();
 };
-float MapRangeClamped(float, float, float, float, float) throw();
+float CombatAIFormulas_Interpolate(float, float, float, float, float) throw();
 extern float fCombatAimProjectileLOSCheckTime_uValue_str, fCombatAimProjectileUpdateDistanceMin_uValue_str, fCombatAimProjectileUpdateDistanceMax_uValue_str, fCombatAimProjectileUpdateTimeMin_uValue_str,
     fCombatAimProjectileUpdateTimeMax_uValue_str, fCombatAimProjectileBlockedTime_uValue_str, DEG_360_CombatAimController;
 class CombatProjectileAimController : public CombatAimController {
@@ -1676,7 +1676,7 @@ void CombatProjectileAimController::Update() {
   }
   float fTime = 0.0f;
   if (!Flags.test(6))
-    fTime = MapRangeClamped(GetTargetDistanceSquared(),
+    fTime = CombatAIFormulas_Interpolate(GetTargetDistanceSquared(),
                           fCombatAimProjectileUpdateDistanceMin_uValue_str * fCombatAimProjectileUpdateDistanceMin_uValue_str,
                           fCombatAimProjectileUpdateDistanceMax_uValue_str * fCombatAimProjectileUpdateDistanceMax_uValue_str, fCombatAimProjectileUpdateTimeMin_uValue_str,
                           fCombatAimProjectileUpdateTimeMax_uValue_str);

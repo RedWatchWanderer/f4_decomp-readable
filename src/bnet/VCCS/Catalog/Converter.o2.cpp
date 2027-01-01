@@ -6,6 +6,7 @@
 #include <type_traits>
 
 // @f4 0x1426d1cf0
+// src: PDB 1.10.155 name bnet::VCCS::Catalog::Converter::ConvertItem.
 namespace bnet {
 
 class ElementNode;
@@ -150,7 +151,7 @@ static const uint64_t kErrorMissingField = 0x2000000000005ULL;
 static const uint64_t kErrorInvalidValue = 0x2000000000006ULL;
 
 // src: string "ConvertItem"
-void ConvertCatalogItem(
+void bnet_VCCS_Catalog_Converter_ConvertItem(
     ElementNode* object,
     CatalogItem* item,
     uint64_t* errorCode,

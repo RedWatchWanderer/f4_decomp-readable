@@ -201,10 +201,11 @@ UI_MESSAGE_RESULTS VignetteMenu::ProcessMessage(UIMessage& arMessage)
 }   // namespace ns_VignetteMenu_ProcessMessage
 
 // @f4 0x140be9de0  game/interface/menus/VignetteMenu.cpp:70
+// src: PDB 1.10.155 name VignetteMenu::MapCodeObjectFunctions.
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "OnAnimateOutComplete" and 0.  src: STRING "OnAnimateOutComplete"
-void CallOnAnimateOutComplete(void* target)
+void VignetteMenu_MapCodeObjectFunctions(void* target)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "OnAnimateOutComplete", 0);
 }

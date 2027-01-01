@@ -371,6 +371,11 @@ protected:
     unsigned int uiFlags;
 };
 
+struct NiNode {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 // src: PC_PDB_2019 0x1402e59c0
 bool BGSArtObjectCloneTask::Process() throw()
 {
@@ -407,7 +412,7 @@ bool BGSArtObjectCloneTask::Process() throw()
                 long prev = _InterlockedExchangeAdd(&old->refCount, -1);
                 --prev;
                 if (prev == 0)
-                    ((void (*)(NiAVObject*))old->vtable[1])(old);
+                    reinterpret_cast<NiNode*>(old)->DeleteThis();
             }
         }
         _mm_mfence();
@@ -417,7 +422,7 @@ bool BGSArtObjectCloneTask::Process() throw()
             long prev = _InterlockedExchangeAdd(&clone->refCount, -1);
             --prev;
             if (prev == 0)
-                ((void (*)(NiAVObject*))clone->vtable[1])(clone);
+                reinterpret_cast<NiNode*>(clone)->DeleteThis();
         }
     }
     return false;
@@ -1529,11 +1534,12 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::Ge
 }   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSModelDB_1
 
 // @f4 0x1402e6c70  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: BGSArtObject factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetBGSArtObjectFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_BGSArtObject_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x81);
 }
@@ -1575,11 +1581,12 @@ void* ConcreteObjectFormFactory_BGSArtObject_129_84_4_GetObjectName(ConcreteObje
 }   // namespace ns_ConcreteObjectFormFactory_BGSArtObject_129_84_4_GetObjectName
 
 // @f4 0x1402e6cb0  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: BGSArtObject factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetBGSArtObjectFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_BGSArtObject_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x54);
 }

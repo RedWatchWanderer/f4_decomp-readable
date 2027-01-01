@@ -1790,7 +1790,7 @@ struct MagicItem;
 struct Object2Vtbl
 {
     void* pad0[105];
-    int (*vf105)(MagicItem*, void*);
+    int (*GetCastingType)(MagicItem*, void*);
 };
 
 struct MagicItem
@@ -1845,7 +1845,7 @@ void CombatMagicCasterOffensive_NotifyStartCast(CombatMagicCasterOffensive* apAr
     int tmp;
     StackObj20 spattacker;
     MagicItem* obj = apArg1->pMagic;
-    int result = obj->vtbl->vf105(obj, apCombatController);
+    int result = obj->vtbl->GetCastingType(obj, apCombatController);
     if (result == 2)
     {
         void* value2 = apCombatController->spCachedAttacker;
@@ -3290,7 +3290,7 @@ struct CasterVTable
     void (*vf07)(void*);
     void (*vf08)(void*);
     void (*vf09)(void*);
-    CasterLookup* (*getLookup)(void* self, LookupOutput* out, void* arg); // +0x50
+    CasterLookup* (*GetMagicTarget)(void* self, LookupOutput* out, void* arg); // +0x50
 };
 
 // A magic caster whose first word is its virtual table.  src: reasoned name
@@ -3304,7 +3304,7 @@ bool CombatMagicCasterStagger_IsStaggered(MagicCaster* self, void* apCombatContr
 {
     CombatHandlePtr_Actor sptarget;
     bool result = false;
-    CasterLookup* lookup = self->vtable->getLookup(self, &sptarget.output, apCombatController);
+    CasterLookup* lookup = self->vtable->GetMagicTarget(self, &sptarget.output, apCombatController);
 
     sptarget.spObject = nullptr;
     uint32_t typeId = lookup->typeId;

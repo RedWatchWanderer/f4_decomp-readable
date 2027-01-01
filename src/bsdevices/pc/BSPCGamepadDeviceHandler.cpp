@@ -113,9 +113,9 @@ void BSPCGamepadDeviceHandler_Initialize(BSPCGamepadDeviceHandler* object)
 class GamepadDevice {
 public:
     virtual void v00();
-    virtual void v01(float time);
+    virtual void Poll(float time);
     virtual void v02();
-    virtual bool v03();
+    virtual bool IsConnected();
 
     uint32_t eDeviceType;
     int32_t _DeviceID;   // 0C
@@ -164,8 +164,8 @@ void BSPCGamepadDeviceHandler_Poll(BSPCGamepadDeviceHandlerView* handler, float 
     if (!handler->bConnected || handler->_DeviceID == -1 || !bGamepadEnable_G_uValue_str) {
         handler->FindConnectedGamepadID();
     }
-    if (handler->pCurrentPCGamePadDelegate && handler->pCurrentPCGamePadDelegate->v03() && bGamepadEnable_G_uValue_str) {
-        handler->pCurrentPCGamePadDelegate->v01(time);
+    if (handler->pCurrentPCGamePadDelegate && handler->pCurrentPCGamePadDelegate->IsConnected() && bGamepadEnable_G_uValue_str) {
+        handler->pCurrentPCGamePadDelegate->Poll(time);
     }
 }
 

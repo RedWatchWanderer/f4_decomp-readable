@@ -6,6 +6,7 @@
 #include <new>
 #include <string.h>
 #include <intrin.h>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bd4700  gamebryo/corelibs/nimain/NiSpotLight.cpp:46
 // The two objects carry these six counters after the shared 0x190-byte prefix.
@@ -34,26 +35,6 @@ void NiSpotLight_CopyMembers(CopyTail* src, CopyTail* pDest)
 
 // @f4 0x141bd4770  gamebryo/corelibs/nimain/NiSpotLight.cpp:62
 namespace ns_NiSpotLight_LoadBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct NiStream {
     uint8_t unk000[0x398];
@@ -73,7 +54,7 @@ template <class T>
 inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiSpotLight@@); the fields this function streams
@@ -172,26 +153,6 @@ void NiSpotLight_RegisterStreamables(void)
 
 // @f4 0x141bd4830  gamebryo/corelibs/nimain/NiSpotLight.cpp:88
 namespace ns_NiSpotLight_SaveBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Write(const void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct NiStream {
     uint8_t unk000[0x398];
@@ -204,7 +165,7 @@ template <class T>
 inline void PairLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>

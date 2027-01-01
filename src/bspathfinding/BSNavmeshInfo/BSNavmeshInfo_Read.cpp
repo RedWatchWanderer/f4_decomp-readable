@@ -31,7 +31,7 @@ public:
   virtual void v7();
   virtual void v8();
   virtual void v9();
-  virtual void ReadBool(bool& arValue);
+  virtual void DoRead(bool& arValue);
   virtual void v11();
   virtual void DoReadNumericID(uint32_t& arID);
 };
@@ -257,7 +257,7 @@ void BSNavmeshInfo::Read(BSPathingStreamRead& arStream) {
   }
 
   bool bBounds = false;
-  arStream.ReadBool(bBounds);
+  arStream.DoRead(bBounds);
   if (bBounds) {
     BSNavmeshBounds bounds;
     bounds.Read(arStream);

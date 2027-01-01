@@ -379,7 +379,7 @@ struct PipboyObject;
 struct Sub8Vtbl
 {
     void* m_pad0;               // +0x00
-    void (*m_pfn8)(PipboyObject* self); // +0x08
+    void (*ClearDirtyToGame)(PipboyObject* self); // +0x08
 };
 
 // The sub-object at +8: a pod with a virtual table.  src: reasoned name
@@ -423,7 +423,7 @@ void PipboyDataManager::Update()
     for (int i = 0; i < 11; ++i)
         PipboyDataGroup_DispatchChanges(DataGroups[i]);
 
-    ((Sub8Vtbl*)RootObject.m_pVtbl)->m_pfn8(&RootObject);
+    ((Sub8Vtbl*)RootObject.m_pVtbl)->ClearDirtyToGame(&RootObject);
 
     UI_EndMenuStateChange(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
 
@@ -4723,8 +4723,8 @@ void* BSTScatterTableEntry_QKey_MagicItem(void* object)
 }
 
 // @f4 0x140c0a0f0  bscore/BSTScatterTable.h:77
-// src: reasoned name: returns the identical pointer value.
-void *IdentityValue(void *value) { return value; }
+// src: PDB 1.10.155 name BSTScatterTableEntry::QKey; description (ours): returns the identical pointer value.
+void *BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr_QKey(void *value) { return value; }
 
 // @f4 0x140c0a100  bscore/BSTScatterTable.h:77
 // Returns the object it is given, unchanged.

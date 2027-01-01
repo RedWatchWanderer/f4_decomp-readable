@@ -178,7 +178,7 @@ extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t aeBiped
 }
 
 // @f4 0x140138af0  shared/formcomponents/BGSBipedObjectForm.cpp:153
-// Returns a pointer to a sub-object selected by the type byte. // src: reasoned name
+// Returns a pointer to a sub-object selected by the type byte. // src: PDB 1.10.155 name BGSBipedObjectForm::GetFormAsBipedObject.
 
 struct TESForm
 {
@@ -186,7 +186,7 @@ struct TESForm
     unsigned char cFormType; // +0x1A
 };
 
-void* SelectSubObject(void* self)
+void* BGSBipedObjectForm_GetFormAsBipedObject(void* self)
 {
     void* pbiped = 0;
     if (self) {

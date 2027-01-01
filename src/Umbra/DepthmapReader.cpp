@@ -175,6 +175,7 @@ bool Umbra_DepthmapReader_testPosition(CubeData* self, int idx, const NiPoint3* 
 }
 
 // @f4 0x142916cb0
+// src: PDB 1.10.155 name Umbra::DepthmapReader::testDirection.
 struct UmbraVisVec3 {
 	float x;
 	float y;
@@ -208,10 +209,10 @@ struct UmbraVisMap {
 	unsigned short* halfFloats;
 	int stride;
 
-	bool TestPlaneVisibility(int index, const UmbraVisVec3& dir, const UmbraVisPlane& plane) const; // src: reasoned Umbra cubemap visibility test against plane
+	bool testDirection(int index, const UmbraVisVec3& dir, const UmbraVisPlane& plane) const; // src: reasoned Umbra cubemap visibility test against plane
 };
 
-bool UmbraVisMap::TestPlaneVisibility(int index, const UmbraVisVec3& dir, const UmbraVisPlane& plane) const { // src: reasoned Umbra cubemap visibility test against plane
+bool UmbraVisMap::testDirection(int index, const UmbraVisVec3& dir, const UmbraVisPlane& plane) const { // src: reasoned Umbra cubemap visibility test against plane
 	const UmbraVisEntry& entry = entries[index];
 	float z = dir.z;
 	float y = dir.y;

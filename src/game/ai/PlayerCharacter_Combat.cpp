@@ -1696,7 +1696,7 @@ struct PlayerCharacter
 struct PlayerCharacterVTable
 {
     uint8_t pad00[0x508];
-    void* (*unk508)(PlayerCharacter* self, bool flag);
+    void* (*GetBiped)(PlayerCharacter* self, bool flag);
 };
 
 void Actor_DetachArrow(PlayerCharacter* self, void* anim, BGSEquipIndex aEquipIndex);
@@ -1705,10 +1705,10 @@ void Actor_DetachArrow(PlayerCharacter* self, void* anim, BGSEquipIndex aEquipIn
 void PlayerCharacter::DetachArrow(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> const& __formal, BGSEquipIndex aEquipIndex)
 {
     PlayerCharacterVTable* vtable = *(PlayerCharacterVTable**)this;
-    void* anim = vtable->unk508(this, false);
+    void* anim = vtable->GetBiped(this, false);
     Actor_DetachArrow(this, anim, aEquipIndex);
     vtable = *(PlayerCharacterVTable**)this;
-    anim = vtable->unk508(this, true);
+    anim = vtable->GetBiped(this, true);
     Actor_DetachArrow(this, anim, aEquipIndex);
 }
 }   // namespace ns_PlayerCharacter_DetachArrow
@@ -1831,8 +1831,8 @@ extern "C" void PlayerCharacter_AddLastOneHandItem(void* rcx, void* rdx)
 }
 
 // @f4 0x140effa80  game/ai/PlayerCharacter_Combat.cpp:1934
-// src: REASONED returns the address of the indexed entry in the referenced array.
-const uint64_t* GetQwordArrayEntryAtC98Stride28(const uint64_t* const* fields, uint32_t index) {
+// src: PDB 1.10.155 name PlayerCharacter::GetLastOneHandItem; description (ours): returns the address of the indexed entry in the referenced array.
+const uint64_t* PlayerCharacter_GetLastOneHandItem(const uint64_t* const* fields, uint32_t index) {
     return fields[403] + static_cast<size_t>(index) * 5;
 }
 
@@ -3087,7 +3087,7 @@ void PlayerMagnetismUtil_ActorTargetFinder_dtor(ActorTargetFinder* p) {
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3108,7 +3108,7 @@ RefCell42a* NiPointer_ImageSpaceModifierInstanceDOF_operator_assign(RefCell42a* 
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

@@ -57,7 +57,7 @@ public:
     virtual void IsNiControllerManager();
     virtual void KeepForExport();
     virtual void KeepForExporterOnly();
-    virtual bool CanClone();
+    virtual bool IsStreamable();
 };
 
 
@@ -130,7 +130,7 @@ NiExtraDataContainer* NiExtraDataContainer::Clone(NiCloningProcess& arCloning) {
     NiExtraDataContainer* pkClone = 0;
     unsigned int uiCloneable = 0;
     for (auto& rExtra : ExtraA) {
-        if (rExtra->CanClone()) {
+        if (rExtra->IsStreamable()) {
             uiCloneable++;
         }
     }
@@ -140,7 +140,7 @@ NiExtraDataContainer* NiExtraDataContainer::Clone(NiCloningProcess& arCloning) {
         pkClone = pMem ? new (pMem) NiExtraDataContainer(uiCloneable) : 0;
 
         for (auto& rExtra : ExtraA) {
-            if (rExtra && rExtra->CanClone()) {
+            if (rExtra && rExtra->IsStreamable()) {
                 NiExtraData* pnewExtra = rExtra->Clone(arCloning);
                 unsigned int uiIndex = pkClone->ExtraA.AddUninitialized(
                     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&pkClone->ExtraA),

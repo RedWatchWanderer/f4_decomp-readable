@@ -4,8 +4,8 @@
 
 // @f4 0x14123ba50  game/ai/combat/CombatAIFormulas.cpp:138
 // Maps value from [inMin, inMax] onto [outMin, outMax], clamping to the output range.
-// src: reasoned name (a clamped linear range remap)
-float MapRangeClamped(float afValue, float afInputRangeMin, float afInputRangeMax, float afOutputRangeMin, float afOutputRangeMax)
+// src: PDB 1.10.155 name CombatAIFormulas::Interpolate; description (ours): (a clamped linear range remap)
+float CombatAIFormulas_Interpolate(float afValue, float afInputRangeMin, float afInputRangeMax, float afOutputRangeMin, float afOutputRangeMax)
 {
     float t = (afValue - afInputRangeMin) / (afInputRangeMax - afInputRangeMin);
     if (t > 1.0f)

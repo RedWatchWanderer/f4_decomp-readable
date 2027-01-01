@@ -193,7 +193,7 @@ uint32_t MovementMessageJump_GetClassType()
 class LocalV {
 public:
     virtual void Slot0();
-    virtual void Slot1(float);
+    virtual void DoWrite(float);
     virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4();
@@ -219,7 +219,7 @@ public:
 
 void Cls::MovementMessageJump_Write(LocalV* arStream)
 {
-    arStream->Slot1(fJumpHeight);
+    arStream->DoWrite(fJumpHeight);
     arStream->Slot10((uint32_t)ClampJumpDistance);
 }
 
@@ -227,7 +227,7 @@ void Cls::MovementMessageJump_Write(LocalV* arStream)
 // The object whose virtual slots are driven here.  src: reasoned name
 struct Target {
     virtual void s0();
-    virtual void s1(void* data);
+    virtual void DoRead(void* data);
     virtual void s2();
     virtual void s3();
     virtual void s4();
@@ -259,7 +259,7 @@ struct Owner {
 // Registers the owner's state blocks with the target.  src: reasoned name
 void MovementMessageJump_Read(Owner* self, Target* arStream)
 {
-    arStream->s1((char*)self + 0x18);
+    arStream->DoRead((char*)self + 0x18);
 
     if (arStream->s19() >= 0x13)
         arStream->s10((char*)self + 0x1c);

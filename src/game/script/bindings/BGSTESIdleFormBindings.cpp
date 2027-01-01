@@ -16,7 +16,7 @@ struct Holder {
 // Reports entry 81 as "Idle".  src: STRING "Idle"
 void GameScript_BindTESIdleFormTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(81, "Idle");
+    holder->pPtr->RegisterObjectType(81, "Idle");
 }
 
 // @f4 0x142adab10  bsscript/bsscriptconstants.h:46

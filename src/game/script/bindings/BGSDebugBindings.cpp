@@ -300,7 +300,7 @@ extern "C" void* BSTSingletonImplicit_GameScript_LatentPlayerMover_QInstance(voi
 extern "C" bool GameScript_LatentPlayerMover_TryMovePlayer(void* mover, void const* text, unsigned int one, unsigned int stackID, void* vm);
 struct VmTable {
     void* pad[0x188 / 8];
-    void (*setVariable)(void* vm, unsigned int stackID, BSScript::Variable* value);
+    void (*ReturnFromLatent)(void* vm, unsigned int stackID, BSScript::Variable* value);
 };
 struct Frame { BSScript::TypeInfo temp; BSScript::Variable var; };
 extern "C" bool GameScript_latentST_Debug_PlayerMoveToAndWait(void* apVM, unsigned int auiStackID, void* a3, BSFixedString const& arg1)
@@ -318,7 +318,7 @@ extern "C" bool GameScript_latentST_Debug_PlayerMoveToAndWait(void* apVM, unsign
     if (var.VarType.GetRawType() == BSScript::TypeInfo::kFloat)
         var.uiValue = *(unsigned int*)&frame.temp;
     VmTable* table = *(VmTable**)apVM;
-    table->setVariable(apVM, auiStackID, &var);
+    table->ReturnFromLatent(apVM, auiStackID, &var);
     BSScript::VariableAccess::cleanup(var);
     return true;
 }
@@ -3379,7 +3379,7 @@ void* BSScript_TypeTraits_TESQuest_ExtractFromVariable(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x50u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x50u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -3388,7 +3388,7 @@ void* BSScript_TypeTraits_TESQuest_ExtractFromVariable(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x50u, handle);
             }
         }

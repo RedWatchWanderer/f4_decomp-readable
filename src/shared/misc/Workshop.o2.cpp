@@ -5983,7 +5983,7 @@ struct Dispatcher;
 struct VTable {
     uint64_t (__fastcall* unk00)(Dispatcher*, Holder*, uint32_t);
     uint64_t (__fastcall* unk08)(Dispatcher*, Holder*, uint32_t);
-    uint64_t (__fastcall* unk10)(Dispatcher*, Holder*, uint32_t);
+    uint64_t (__fastcall* blockFree)(Dispatcher*, Holder*, uint32_t);
 };
 
 struct Dispatcher {
@@ -6010,7 +6010,7 @@ uint64_t hknpConvexPolytopeShape_operator_delete(Holder* p, uint64_t nbytes)
     uint32_t arg = p->index == 0xffff ? (uint32_t)nbytes : p->index;
     TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Dispatcher* dispatcher = tls->dispatcher;
-    return dispatcher->vtable->unk10(dispatcher, p, arg);
+    return dispatcher->vtable->blockFree(dispatcher, p, arg);
 }
 }   // namespace ns_hknpConvexPolytopeShape_operator_delete
 
@@ -6348,12 +6348,12 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
 layout::BSFile* BSFile_operator_shr(layout::BSFile* arg1, uint64_t arg2)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_12*>(arg1)->Invoke(arg2, 4);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_12*>(arg1)->DoRead(arg2, 4);
     arg1->m_uiAbsoluteCurrentPos = (arg1->m_uiAbsoluteCurrentPos + callResult1);
     arg1->uiResult = callResult1;
     return arg1;
@@ -6566,7 +6566,7 @@ struct ScrapSetShim {
 
 struct ScrapSetNodeVtable {
     char pad00[0x460];
-    TESObjectREFR* (*Visit)(void* self, TESObjectREFR* value);
+    TESObjectREFR* (*Get3D)(void* self, TESObjectREFR* value);
 };
 
 struct ScrapSetNode {
@@ -6587,7 +6587,7 @@ BSContainer::ForEachResult BSTScrapSet_TESObjectREFR_ptr_SetForEachConstShimFunc
     ScrapSetNode* node = (ScrapSetNode*)akKey;
     if (node != nullptr) {
         TESObjectREFR* value = shim->lambda->value;
-        TESObjectREFR* result = node->vtable->Visit(node, value);
+        TESObjectREFR* result = node->vtable->Get3D(node, value);
         BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5(result, &value);
     }
     return (BSContainer::ForEachResult)1;
@@ -9752,8 +9752,8 @@ uint64_t* BuildChunkIteratorAtBoundary180(const uintptr_t* fields, uint64_t* res
 }   // namespace ns_BSTObjectArena_Begin_PowerUtils
 
 // @f4 0x14023ff90  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -12232,6 +12232,7 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_PowerUtils_GridConnectio
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PowerUtils_GridConnection
 
 // @f4 0x1402439c0  bshavok/bhkCollisionFilter.h:289
+// src: PDB 1.10.155 name bhkCollisionFilter::GetNewSystemGroup.
 struct Counter
 {
     unsigned __int64 field00, field08, field10;
@@ -12240,7 +12241,7 @@ struct Counter
 };
 
 // src: reasoned - advances a sixteen-bit identifier, replacing wrapped zero with ten.
-unsigned __int64 AdvanceIdentifier(Counter* counter)
+unsigned __int64 bhkCollisionFilter_GetNewSystemGroup(Counter* counter)
 {
     unsigned int next = static_cast<unsigned int>((counter->uiNextGroup + 1u) & 0xffffULL);
     if (next == 0)

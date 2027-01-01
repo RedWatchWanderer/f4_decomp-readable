@@ -3,6 +3,7 @@
 #include "shared/BNetHttpResponse.h"
 
 // @f4 0x142686520
+// src: PDB 1.10.155 name bnet::VCCS::Wallet::PurchaseRequest::ApplyResponse.
 struct BNetResponseData;
 
 namespace bnet {
@@ -68,7 +69,7 @@ struct BNetHandler {
     uint8_t pad[0x22648 - 8];
     BNetResponseData* result;
 
-    bnet::UniquePtr<bnet::BaseCallback> HandleResponse(BNetHttpResponse* resp);
+    bnet::UniquePtr<bnet::BaseCallback> ApplyResponse(BNetHttpResponse* resp);
 };
 
 extern "C" {
@@ -108,8 +109,7 @@ static inline BNetPayload* AllocPayload() {
 }
 
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object.
-// src: reasoned name
-bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
+bnet::UniquePtr<bnet::BaseCallback> BNetHandler::ApplyResponse(BNetHttpResponse* resp) {
     bnet_HttpRequest_SetResponseInfo_PurchaseResult(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);

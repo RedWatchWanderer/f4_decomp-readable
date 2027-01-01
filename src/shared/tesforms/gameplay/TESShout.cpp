@@ -1567,8 +1567,8 @@ bool PointerPair::TESShout_Variation_IsValid() const
 }
 
 // @f4 0x1405597e0  shared/tesforms/gameplay/TESShout.h:124
-// src: reasoned - reads a 64-bit slot from records spaced three slots apart after fourteen leading slots.
-unsigned __int64 GetStridedRecordValue(const unsigned __int64* values, int index)
+// src: PDB 1.10.155 name TESShout::QSpell; description (ours): reads a 64-bit slot from records spaced three slots apart after fourteen leading slots.
+unsigned __int64 TESShout_QSpell(const unsigned __int64* values, int index)
 {
     return values[static_cast<__int64>(index) * 3 + 14];
 }

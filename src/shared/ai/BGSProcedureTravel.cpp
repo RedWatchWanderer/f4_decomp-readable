@@ -778,7 +778,7 @@ void BGSProcedureTravelExecState::ResetTravel()
 // The source object's vtable: slot 1 produces the value.  src: reasoned name
 struct SourceVtbl {
     void* m_pad00;
-    void* (*slot1)(void* self);   // +0x08
+    void* (*Clone)(void* self);   // +0x08
 };
 
 // The source object.  src: reasoned name
@@ -804,7 +804,7 @@ struct Self {
 // of a shared zero register.
 void BGSProcedureTravelExecState_Init(Self* self, SourceObject* apDestination)
 {
-    void* pResult = apDestination->m_pVTable->slot1(apDestination);
+    void* pResult = apDestination->m_pVTable->Clone(apDestination);
 
     self->pPackLocData = 0;
     self->m_uField20 = 1;

@@ -13,6 +13,7 @@
 #include "MemoryManager.h"
 #include "shared/FixedString.h"
 #include "BSFixedString.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141ccb550  bsmain/BSBehaviorGraphExtraData.cpp:39
 namespace ns_BSBehaviorGraphExtraData_CreateClone {
@@ -96,27 +97,6 @@ bool BSBehaviorGraphExtraData_RegisterStreamables(void** object, NiStream& arStr
 
 // @f4 0x141ccb620  bsmain/BSBehaviorGraphExtraData.cpp:90
 namespace ns_BSBehaviorGraphExtraData_SaveBinary {
-// src: modding community (NiBinaryStream: Write in slot 6, absolute position at 0x08)
-class NiBinaryStream
-{
-public:
-    virtual void     Unk00();
-    virtual void     Unk01();
-    virtual void     Seek();
-    virtual void     GetPosition();
-    virtual void     GetBufferInfo();
-    virtual void     DoRead();
-    virtual uint64_t DoWrite(const void* buffer, uint32_t bytes); // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos; // 0x08
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // Writes one value and advances the stream's position.
 template <class T>
 inline void SaveBinary(NiBinaryStream* stream, const T& value)

@@ -62,7 +62,7 @@ class IVMSaveLoadInterface {
 public:
     struct Methods {
         void *preceding[11];
-        bool (*ResolveObject)(const IVMSaveLoadInterface *, unsigned long long, ObjectPtr &);
+        bool (*GetObjectBySaveHandle)(const IVMSaveLoadInterface *, unsigned long long, ObjectPtr &);
     } *methods;
 };
 
@@ -203,7 +203,7 @@ bool CustomEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface &aSaveLoa
             RelayPtr spnewRelay;
             bool relayValid = true;
             retVal = Internal::CustomEventRelay::Load(aStorage, aSaveLoadInterface, *pVM.pPtr, relayValid, spnewRelay);
-            bool resolved = aSaveLoadInterface.methods->ResolveObject(&aSaveLoadInterface, objectID, spobject);
+            bool resolved = aSaveLoadInterface.methods->GetObjectBySaveHandle(&aSaveLoadInterface, objectID, spobject);
             RelayPtr::Borrowed relay(spnewRelay.pPtr);
             if (resolved) {
                 if (retVal && relay && !relay->EventsMap.kernel.empty())

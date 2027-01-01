@@ -1043,7 +1043,7 @@ extern float RAD_TO_DEG_TESConditionFunctions;
 
 struct Vtbl {
     uint8_t pad[0x348];
-    void (*fn348)(void*, float*);
+    void (*GetStartingAngle)(void*, float*);
 };
 
 struct TESObjectREFR {
@@ -1059,7 +1059,7 @@ bool Script_GetStartingAngleConditionFunction(ConditionCheckParams& arData, uint
     TESObjectREFR* obj = arData.pActionRef;
     float pos[4];
     if (obj != nullptr) {
-        obj->vtbl->fn348(obj, pos);
+        obj->vtbl->GetStartingAngle(obj, pos);
         switch ((int)apParam1) {
         case 0x58:
             *afReturnValue = RAD_TO_DEG_TESConditionFunctions * pos[0];
@@ -7989,7 +7989,7 @@ struct NiObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual void* GetObject();      // slot 4
+    virtual void* IsNode();      // slot 4
 };
 
 struct TESObjectREFR
@@ -8153,7 +8153,7 @@ bool Script_HasFlamesConditionFunction(TESObjectREFR** arData, void* apParam1, v
         {
             NiObject* inner = (*arData)->Get3D();
             if (inner)
-                *afReturnValue = TESObjectREFR_HasAddonNodes(inner->GetObject()) ? 1.0f : 0.0f;
+                *afReturnValue = TESObjectREFR_HasAddonNodes(inner->IsNode()) ? 1.0f : 0.0f;
         }
     }
     if (Script_m_bSystemOutput)
@@ -9901,7 +9901,7 @@ public:
     virtual void unresolved_vfunc_220();   // slot 220 (+0x6e0)
     virtual void unresolved_vfunc_221();   // slot 221 (+0x6e8)
     virtual void unresolved_vfunc_222();   // slot 222 (+0x6f0)
-    virtual bool IsInCannibalAction();   // slot 223 (+0x6f8)
+    virtual bool GetCannibal();   // slot 223 (+0x6f8)
 };
 
 // The intrusive-ref-counted smart pointer to the player (bssystem/bstsmartpointer.h), as the game's global holds it: the
@@ -9935,7 +9935,7 @@ bool Script::GetCannibalConditionFunction(ConditionCheckParams& arData, void* ap
     afReturnValue = 0.0f;
     if (arData.pActionRef == reinterpret_cast<TESObjectREFR*>(&*pPlayer))
     {
-        afReturnValue = static_cast<float>(pPlayer->IsInCannibalAction());
+        afReturnValue = static_cast<float>(pPlayer->GetCannibal());
     }
 
     if (Script_m_bSystemOutput)
@@ -9987,8 +9987,8 @@ bool Cmd_GetIsClassDefault_Eval(ConditionCheckParams& arData, void* apParam1, vo
 }   // namespace ns_Script_GetIsClassDefaultConditionFunction
 
 // @f4 0x1404ce450  shared/tesforms/gameplay/TESConditionFunctions.cpp:5119
-// src: reasoned - clears the output integer and reports success.
-bool ClearOutputAndSucceed(const void*, const void*, const void*, unsigned int* afReturnValue)
+// src: PDB 1.10.155 name Script::GetIsMyClassDefaultConditionFunction; description (ours): clears the output integer and reports success.
+bool Script_GetIsMyClassDefaultConditionFunction(const void*, const void*, const void*, unsigned int* afReturnValue)
 {
     *afReturnValue = 0;
     return true;
@@ -14315,7 +14315,7 @@ struct vc1 {
 };
 struct vc2 {
     virtual void s0();
-    virtual unsigned char s1();
+    virtual unsigned char DeleteThis();
 };
 
 extern unsigned char BSUntypedPointerHandle_21_5_hNull[];
@@ -14484,7 +14484,7 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(layout::ConditionChe
         t37 = (unsigned int)(interlockedDecrement3 & (unsigned int)1023);
         if (t37 == (unsigned int)0) {
             v1139 = (__int64)(*(__int64*)((char*)(v1136)));
-            v1118 = (unsigned char)((vc2*)(v1136))->s1();
+            v1118 = (unsigned char)((vc2*)(v1136))->DeleteThis();
         }
     }
     v1152 = (unsigned char)((unsigned char)1);
@@ -14526,7 +14526,7 @@ struct vc1 {
 };
 struct vc2 {
     virtual void s0();
-    virtual unsigned char s1();
+    virtual unsigned char DeleteThis();
 };
 
 extern unsigned char BSUntypedPointerHandle_21_5_hNull[];
@@ -14695,7 +14695,7 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(layout::Conditio
         t37 = (unsigned int)(interlockedDecrement3 & (unsigned int)1023);
         if (t37 == (unsigned int)0) {
             v1139 = (__int64)(*(__int64*)((char*)(v1136)));
-            v1118 = (unsigned char)((vc2*)(v1136))->s1();
+            v1118 = (unsigned char)((vc2*)(v1136))->DeleteThis();
         }
     }
     v1152 = (unsigned char)((unsigned char)1);
@@ -16855,7 +16855,7 @@ public:
     virtual void CheckClampDamageModifier();
     virtual void ValidateNewPath();
     virtual void InitiateSpectator();
-    virtual uint32_t GetViolentCrimeGold(TESForm* faction);
+    virtual uint32_t GetViolentCrimeGoldValue(TESForm* faction);
 };
 extern PlayerCharacter* pPlayer;
 
@@ -16873,10 +16873,10 @@ bool GetCrimeGoldViolent(ConditionCheckParams* arData, TESForm* apParam1, void* 
         if (actor) {
             uint32_t gold;
             if (faction) {
-                gold = pPlayer->GetViolentCrimeGold(faction);
+                gold = pPlayer->GetViolentCrimeGoldValue(faction);
             } else {
                 TESForm* crimeFaction = Actor_GetCrimeTrackingFaction(actor);
-                gold = pPlayer->GetViolentCrimeGold(crimeFaction);
+                gold = pPlayer->GetViolentCrimeGoldValue(crimeFaction);
             }
             *afReturnValue = static_cast<float>(gold);
         }
@@ -17539,6 +17539,7 @@ bool Cmd_GetPathingTargetAngleOffset_Eval(ConditionCheckParams& arData, void* ap
 }   // namespace ns_Script_GetPathingTargetAngleOffsetConditionFunction
 
 // @f4 0x1404d5950  shared/tesforms/gameplay/TESConditionFunctions.cpp:10523
+// src: PDB 1.10.155 name Script::GetPlayerActionConditionFunction.
 // src: the function's own diagnostics name it "GetPlayerAction".
 struct BGSProcess;
 
@@ -17655,7 +17656,7 @@ int  AIProcess_GetPlayerActionReactionType(BGSProcess* process);
 void ConsoleLog_PrintLine(void* log, const char* message);
 }
 
-bool GetPlayerAction(ActionArgs* args, void* unusedA, void* unusedB, float* out)
+bool Script_GetPlayerActionConditionFunction(ActionArgs* args, void* unusedA, void* unusedB, float* out)
 {
     ActorRef* ref = args->pActionRef;
     if (ref) {
@@ -22798,12 +22799,13 @@ bool UseFastTurnInPlaceFunction(ConditionCheckParams* arData, void* apParam1, vo
 }   // namespace ns_Script_PathingRequestedFastTurnFunction
 
 // @f4 0x1404da420  shared/tesforms/gameplay/TESConditionFunctions.cpp:14012
+// src: PDB 1.10.155 name Script::EPIsCalculatingBaseDamageConditionFunction.
 
 extern __declspec(thread) bool HitData_bPredictingBaseDamage;     // set while an entry point computes base damage
 
 
 // src: string in the executable (console command table: EPIsCalculatingBaseDamage, condition function)
-bool Cmd_EPIsCalculatingBaseDamage_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Script_EPIsCalculatingBaseDamageConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result)
 {
     result = HitData_bPredictingBaseDamage ? 1.0f : 0.0f;
     return true;

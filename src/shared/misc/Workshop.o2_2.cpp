@@ -7915,16 +7915,6 @@ template void hkArrayBase<hknpShapeInstance>::_clearAndDeallocate(hkMemoryAlloca
 // the storage is not owned, the buffer goes back to a_allocator; the array is then left empty
 // and marked as not owning any storage.
 
-class ScrapAllocator
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void bufFree(void* a_block, unsigned int a_bytes);
-};
-
 struct Entry32
 {
     unsigned char pad00[0x20];
@@ -7937,7 +7927,7 @@ struct Entry32Array
     int m_capacityAndFlags;
 };
 
-void hkArrayBase_hkAabb_clearAndDeallocate(Entry32Array* a_array, ScrapAllocator* alloc)
+void hkArrayBase_hkAabb_clearAndDeallocate(Entry32Array* a_array, hkMemoryAllocator* alloc)
 {
     a_array->m_size = 0;
     if (a_array->m_capacityAndFlags >= 0) {

@@ -317,7 +317,7 @@ namespace Scaleform
 
 // @f4 0x14244e7f0  Scaleform/render/Render_CacheEffect.cpp:300
 namespace ns_Scaleform_Render_BlendModeEffect_ctor {
-bool IsInValueSet2_7_13_14(unsigned value);
+bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(unsigned value);
 
 namespace Scaleform {
 namespace Render {
@@ -420,7 +420,7 @@ public:
 BlendModeEffect::BlendModeEffect(TreeCacheNode* node, const MatrixPoolImpl::HMatrix& m,
                                  const BlendState& state, CacheEffect* next)
     : CacheEffect(next, &Scaleform_Render_BlendModeEffect_vftable), StartEntry(node, SortKey(SortKey_BlendStart, state.GetBlendMode())),
-      EndEntry(node, SortKey(SortKey_BlendEnd, IsInValueSet2_7_13_14(state.GetBlendMode())
+      EndEntry(node, SortKey(SortKey_BlendEnd, Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(state.GetBlendMode())
                                                    ? BlendMode_EndLayer : BlendMode_End)),
       BoundsMatrix(m) {}
 }
@@ -1262,7 +1262,7 @@ namespace ns_Scaleform_Render_BlendModeEffect_Update {
 typedef unsigned int UInt32;
 typedef unsigned short UInt16;
 
-bool IsInValueSet2_7_13_14(unsigned);
+bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(unsigned);
 
 namespace Scaleform {
 
@@ -1399,7 +1399,7 @@ public:
     BlendMode GetBlendMode() const { return (BlendMode)Type; }
     static bool IsTargetAllocationNeededForBlendMode(BlendMode mode)
     {
-        return IsInValueSet2_7_13_14(mode);
+        return Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(mode);
     }
 };
 

@@ -460,7 +460,7 @@ public:
     };
 };
 
-int GetUtf8SequenceLength(unsigned int codePoint);
+int Scaleform_UTF8Util_GetEncodeCharSize(unsigned int codePoint);
 
 namespace Scaleform {
 namespace UTF8Util {
@@ -518,7 +518,7 @@ void CreateManagedString(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value* 
     }
 transcode: {
         for (unsigned int uiletter = 0; uiletter < uilen; ++uiletter) {
-            iUTFSize += GetUtf8SequenceLength(text[uiletter] & 0xff);
+            iUTFSize += Scaleform_UTF8Util_GetEncodeCharSize(text[uiletter] & 0xff);
         }
         MemoryManager::AutoScrapBuffer UTFString(iUTFSize + 1, 8);
         __int64 ioffset = 0;

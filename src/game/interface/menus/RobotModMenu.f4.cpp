@@ -5202,7 +5202,7 @@ public:
   struct Methods {
     void (*destroy)(TBO_InstanceData *, unsigned);
     void *other[6];
-    PtrArray *(*enchantments)(TBO_InstanceData *);
+    PtrArray *(*GetEnchantmentArray)(TBO_InstanceData *);
   } *methods;
   long uiRefCount;
   char pad[0x5c];
@@ -5334,7 +5334,7 @@ int lambda_699499244ecfb084a60abfa49fb3b0d2::operator()(TESForm *apObj) const {
     EnchLambda2 forEachEnchant2 = {damages, idx};
     TESEnchantableForm *ench = dynamic_cast<TESEnchantableForm *>(weapInstance.pObject);
     if (ench) {
-      PtrArray *list = data->methods->enchantments(data);
+      PtrArray *list = data->methods->GetEnchantmentArray(data);
       if (list) {
         for (EnchantmentItem *item : *list)
           if (RobotModMenu_lambda_8dff298f_operator_call(&forEachEnchant2, item) != 1)

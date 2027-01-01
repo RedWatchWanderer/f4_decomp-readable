@@ -85,8 +85,8 @@ struct hknpTriangleShape : hknpConvexPolytopeShape {
 struct hknpExternMeshShapeGeometry {
     struct Methods {
         void* base[5];
-        void (*getTriangle)(const hknpExternMeshShapeGeometry*, int, hkcdVertex*);
-        hkUint16 (*getShapeTag)(const hknpExternMeshShapeGeometry*, int);
+        void (*getTriangleVertices)(const hknpExternMeshShapeGeometry*, int, hkcdVertex*);
+        hkUint16 (*getTriangleShapeTag)(const hknpExternMeshShapeGeometry*, int);
     }* methods;
     hkUint64 pad08;
 };
@@ -434,14 +434,14 @@ unsigned GetClosestPointsToConvexQueryBase::processLeaf(int leafShapeKey) {
 
     hkcdVertex vertices[4];
     const hknpExternMeshShapeGeometry* geometry = m_targetShape->m_geometry;
-    geometry->methods->getTriangle(geometry, leafShapeKey, vertices);
+    geometry->methods->getTriangleVertices(geometry, leafShapeKey, vertices);
     for (uint32_t i = 0; i < 3; ++i)
         vertices[i].setInt24W(i);
     vertices[3] = vertices[0];  // Pad the GSK input to four vertices.
 
     if (m_queryContext->m_shapeTagCodec) {
         geometry = m_targetShape->m_geometry;
-        hkUint16 targetShapeTag = geometry->methods->getShapeTag(geometry, leafShapeKey);
+        hkUint16 targetShapeTag = geometry->methods->getTriangleShapeTag(geometry, leafShapeKey);
         hknpTriangleShape* targetTriangleShape = m_queryContext->m_targetTriangle;
         targetTriangleShape->setVertices(vertices);
         targetTriangleShape->m_convexRadius = m_targetShape->m_convexRadius;

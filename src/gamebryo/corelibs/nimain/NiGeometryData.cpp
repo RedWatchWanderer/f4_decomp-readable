@@ -22,24 +22,6 @@
 // @f4 0x141bae260  gamebryo/corelibs/nimain/NiGeometryData.cpp:535
 namespace ns_NiGeometryData_LoadBinary {
 
-struct NiBinaryStream
-{
-    virtual void f0();
-    virtual void f1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void*, uint64_t);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint64_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 
 class NiGeometryData
 {
@@ -209,7 +191,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_41 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
@@ -232,7 +214,7 @@ void NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
                 return;
             } else {
                 const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
-                reinterpret_cast<DispatchInterface_41*>(value291)->Invoke();
+                reinterpret_cast<DispatchInterface_41*>(value291)->DeleteThis();
                 return;
             }
         }
@@ -1491,7 +1473,7 @@ int NiGeometryData::ChoosePivot(unsigned short* pusIndex, int l, int r, const Ni
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1512,7 +1494,7 @@ RefCell42a* NiPointer_NiAdditionalGeometryData_operator_assign(RefCell42a* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

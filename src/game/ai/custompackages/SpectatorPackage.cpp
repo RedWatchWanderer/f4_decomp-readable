@@ -1449,8 +1449,8 @@ void SpectatorPackage::CreateThreatArray(BSScrapArray<Actor*>& aArray) {
 }   // namespace ns_SpectatorPackage_CreateThreatArray
 
 // @f4 0x140f5a570  game/ai/custompackages/SpectatorPackage.cpp:706
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDwordE0To0AndE4To4AndE8To8(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name SpectatorPackage::GetEventCenter; description (ours): copies the observed fields in order.
+uint32_t* SpectatorPackage_GetEventCenter(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[56];
     dest[1] = src[57];
     dest[2] = src[58];

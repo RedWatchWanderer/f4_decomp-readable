@@ -1931,7 +1931,7 @@ class BSAttachTechnique
 public:
 	virtual void Slot00();  // 00
 	virtual void Slot01();  // 08
-	virtual bool Slot02();  // 10
+	virtual bool Detach();  // 10
 };
 
 // Stand-in for BGSAttachTechniquesUtil::DetachTechniquesFunctor (the pack names this function as its virtual slot 1).
@@ -1945,7 +1945,7 @@ public:
 bool LocalDetachTechniquesFunctor::BGSAttachTechniquesUtil_DetachTechniquesFunctor_operator_call(void* arData, BSAttachTechnique* apTechnique)
 {
 	if (apTechnique)
-		return apTechnique->Slot02();
+		return apTechnique->Detach();
 	return false;
 }
 }   // namespace ns_BGSAttachTechniquesUtil_DetachTechniquesFunctor_operator_call
@@ -3102,7 +3102,7 @@ struct Object;
 // The part of the object's virtual table this routine reaches.  src: reasoned name
 struct ObjectVTable {
     void* pad000[0x20 / 8];
-    void* (*acquire)(Object*);  // 0x20
+    void* (*IsNode)(Object*);  // 0x20
 };
 
 // The object returned by the lookup.  src: reasoned name
@@ -3125,7 +3125,7 @@ void* BGSNamedNodeAttach_GetNodeFromSuffix(RefAttachTechniqueInput* arData)
         bool flag = true;
         Object* pobject = (Object*)BSUtilities_GetObjectByName(arData->spRoot, &arData->TechniqueSuffix, flag, flag);
         if (pobject != NULL)
-            return pobject->vtable->acquire(pobject);
+            return pobject->vtable->IsNode(pobject);
         return arData->spRoot;
     }
 

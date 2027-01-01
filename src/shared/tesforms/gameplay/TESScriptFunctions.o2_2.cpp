@@ -498,7 +498,7 @@ public:
 };
 
 // BGSInventoryItem::IsEquipped (bound in the shared symbol map under another name)
-bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* apItem, unsigned int auiStack);
+bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* apItem, unsigned int auiStack);
 
 // src: PC_PDB_2019 (class and field names)
 class GatherDataFunctor {
@@ -508,7 +508,7 @@ public:
         BSContainer::ForEachResult result = BSContainer::Continue;
         if (arItem.pObject == pObj) {
             bHasObject = true;
-            bObjectIsEquipped = BGSInventoryItem_IsEquipped_uint(&arItem, 0);
+            bObjectIsEquipped = BGSInventoryItem_IsEquipped(&arItem, 0);
             usCount = static_cast<unsigned short>(arItem.SumStackCounts());
             result = BSContainer::Stop;
         }
@@ -745,7 +745,7 @@ struct GatherDataFunctor
     uint16_t usCount;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* item, uint32_t stackIndex);
+bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* item, uint32_t stackIndex);
 uint32_t BGSInventoryItem_SumStackCounts(const BGSInventoryItem* item);
 
 enum VisitResult
@@ -768,7 +768,7 @@ struct InventoryVisitor
         if (current->pObject == result->pObj)
         {
             result->bHasObject = true;
-            result->bObjectIsEquipped = BGSInventoryItem_IsEquipped_uint(current, 0);
+            result->bObjectIsEquipped = BGSInventoryItem_IsEquipped(current, 0);
             result->usCount = static_cast<uint16_t>(BGSInventoryItem_SumStackCounts(current));
             status = Stop;
         }
@@ -1250,9 +1250,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -1274,13 +1274,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = TESScriptFunctions_lambda_059e7a10_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -2124,7 +2124,7 @@ namespace ns_GatherDataFunctor_operator_call {
 // src: PDB 1.10.155 (name). An entry keyed by its first field, followed by a chain of nodes.
 class BGSInventoryItem {
 public:
-    uint8_t BGSInventoryItem_IsEquipped_uint(uint32_t index) const;  // a byte of the index-th node of the chain
+    uint8_t BGSInventoryItem_IsEquipped(uint32_t index) const;  // a byte of the index-th node of the chain
     uint32_t BGSInventoryItem_SumStackCounts() const;               // the sum of the chain's counts
 
     void* pObject;    // 00
@@ -2148,7 +2148,7 @@ uint32_t GatherDataFunctor::GatherDataFunctor_operator_call(BGSInventoryItem* ar
 {
     if (arItem->pObject == pObj) {
         bHasObject = true;
-        bObjectIsEquipped = arItem->BGSInventoryItem_IsEquipped_uint(0);
+        bObjectIsEquipped = arItem->BGSInventoryItem_IsEquipped(0);
         usCount = static_cast<uint16_t>(arItem->BGSInventoryItem_SumStackCounts());
         return BSContainer::Stop;
     }

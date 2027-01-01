@@ -262,6 +262,7 @@ BitsetOwner* BitsetOwner::bnet_BNetOption_SetSystemEnabled(int aIndex, bool abVa
 }   // namespace ns_bnet_BNetOption_SetSystemEnabled
 
 // @f4 0x1425ae720
+// src: PDB 1.10.155 name bnet::BNetOption::UpdateArraySizes.
 extern uint64_t bnet_BNetOption_THREAD_DEFAULT_AFFINITY;
 extern uint32_t bnet_BNetOption_THREAD_DEFAULT_PRIORITY;
 
@@ -311,11 +312,11 @@ struct Table
     FixedArray<Element8, 32> kArray8; // 38
     FixedArray<Element4, 32> kArray4; // 140
 
-    void ResizeArraysToCount();
+    void UpdateArraySizes();
 };
 
-// src: reasoned name (resizes both fixed arrays to the shared count at +0x30)
-void Table::ResizeArraysToCount()
+// description (ours): (resizes both fixed arrays to the shared count at +0x30)
+void Table::UpdateArraySizes()
 {
     kArray8.Resize(uiCount);
     kArray4.Resize(uiCount);
@@ -369,7 +370,7 @@ void* bnet_BNetOption_GetLogFct(OwnedBlockC* self)
 
 // @f4 0x1425b0310
 namespace ns_bnet_BNetOption_GetLogMinSeverity {
-struct Record
+struct BNetOption
 {
     int unk00;
     int unk04;
@@ -381,7 +382,7 @@ struct Record
     int unk1c;
     int unk20;
 };
-int bnet_BNetOption_GetLogMinSeverity(const Record* record)
+int bnet_BNetOption_GetLogMinSeverity(const BNetOption* record)
 {
     return record->unk20;
 }
@@ -428,7 +429,7 @@ Obj* bnet_BNetOption_GetPlatformOptions(Obj* self) { return (Obj*)(self + 0x1cc)
 
 // @f4 0x1425f4650
 namespace ns_bnet_BNetOption_GetRequestDelayRate {
-struct Record
+struct BNetOption
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
@@ -535,7 +536,7 @@ struct Record
     unsigned __int64 unk330;
     double value;
 };
-double bnet_BNetOption_GetRequestDelayRate(const Record* record)
+double bnet_BNetOption_GetRequestDelayRate(const BNetOption* record)
 {
     return record->value;
 }
@@ -543,7 +544,7 @@ double bnet_BNetOption_GetRequestDelayRate(const Record* record)
 
 // @f4 0x1425f4660
 namespace ns_bnet_BNetOption_GetRequestFailureRate {
-struct Record
+struct BNetOption
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
@@ -649,7 +650,7 @@ struct Record
     unsigned __int64 unk328;
     double value;
 };
-double bnet_BNetOption_GetRequestFailureRate(const Record* record)
+double bnet_BNetOption_GetRequestFailureRate(const BNetOption* record)
 {
     return record->value;
 }

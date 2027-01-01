@@ -11,6 +11,7 @@
 #include "types/BSLightingShaderPropertyUShortController.h"
 #include "NiRefObject.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x1428c4ef0  bsshader/BSLightingShaderPropertyUShortController.cpp:23
 namespace ns_BSLightingShaderPropertyUShortController_CreateClone {
@@ -131,24 +132,7 @@ void BSLightingShaderPropertyUShortController_CopyMembers(TargetObject* self, Ta
 
 // @f4 0x1428c5000  bsshader/BSLightingShaderPropertyUShortController.cpp:44
 namespace ns_BSLightingShaderPropertyUShortController_LoadBinary {
-// A byte stream.  src: PDB 1.10.155 (name)
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
-// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
+// The file's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -201,25 +185,7 @@ void BSLightingShaderPropertyUShortController_RegisterStreamables(void)
 
 // @f4 0x1428c50b0  bsshader/BSLightingShaderPropertyUShortController.cpp:78
 namespace ns_BSLightingShaderPropertyUShortController_SaveBinary {
-// A byte stream.  src: PDB 1.10.155 (name)
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
-// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
+// The file's stream sits at +0x3a0.  src: reasoned name
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

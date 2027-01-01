@@ -710,7 +710,7 @@ struct PathingStreamSaveGame  // src: PDB 1.10.155
     virtual void unknown3() = 0;
     virtual void unknown4() = 0;
     virtual void DoWrite_6(int value) = 0;
-    virtual void DoWrite_7(unsigned short value) = 0;
+    virtual void DoWrite(unsigned short value) = 0;
     virtual void unknown5() = 0;
     virtual void unknown6() = 0;
     virtual void unknown7() = 0;
@@ -730,7 +730,7 @@ void CombatCoverEdge_SaveGame(CombatCoverEdge* edge, BGSSaveGameBuffer* apSaveGa
     if (navMesh != nullptr)
         navMeshID = navMesh->NavMeshID;
     ((PathingStreamSaveGame*)stream)->DoWriteNumericID(navMeshID);
-    ((PathingStreamSaveGame*)stream)->DoWrite_7(edge->hEdge.usTriangle);
+    ((PathingStreamSaveGame*)stream)->DoWrite(edge->hEdge.usTriangle);
     ((PathingStreamSaveGame*)stream)->DoWrite_6(edge->hEdge.iEdgeIndex);
 
     {
@@ -13638,7 +13638,7 @@ OwnedRef** NiPointer_CombatCoverLocation_operator_assign_CombatCoverUtilities(Ow
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -13651,7 +13651,7 @@ namespace ns_NiPointer_CombatPathingDebugData_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -13672,7 +13672,7 @@ NiPointer_CombatPathingDebugData* NiPointer_CombatPathingDebugData_operator_assi
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -13688,7 +13688,7 @@ namespace ns_NiPointer_CombatPathingTweener_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -13709,7 +13709,7 @@ NiPointer_CombatPathingTweener* NiPointer_CombatPathingTweener_operator_assign(N
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

@@ -10334,13 +10334,13 @@ struct CodeGenerator
 struct CompilerStateInterface
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void signalError();
 };
 
 
 void CodeGenerator::signalError()
 {
-    m20->vf1();
+    m20->signalError();
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal
 
@@ -18348,8 +18348,8 @@ template<typename Holder>
 static inline hkbInternal::hks::Metatable* metaFrom(hkbInternal::HksObject value)
 {
     const __m128 raw = _mm_load_ps(reinterpret_cast<const float*>(&value));
-    return reinterpret_cast<Holder*>(reinterpret_cast<void*>(
-        _mm_cvtsi128_si64(_mm_srli_si128(_mm_castps_si128(raw), 8))))->metatable;
+    return reinterpret_cast<Holder*>(
+        _mm_cvtsi128_si64(_mm_srli_si128(_mm_castps_si128(raw), 8)))->metatable;
 }
 template<int Slot>
 static inline hkbInternal::hks::Metatable* metaSlot(hkbInternal::HksObject value)
@@ -21997,13 +21997,155 @@ extern void hkbInternal_hks_Visitor_visit_item_hkbInternal_lua_State(uint64_t, u
 extern void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_InternString(uint64_t, uint64_t);
 extern void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_UpValue(uint64_t, uint64_t);
 
+namespace hkbInternal {
+namespace hks {
+struct Visitor {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void visit_children(uint64_t);
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void target(uint64_t);
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk4A();
+    virtual void Unk4B();
+    virtual void Unk4C();
+    virtual void Unk4D();
+    virtual void Unk4E();
+    virtual void Unk4F();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk5A();
+    virtual void Unk5B();
+    virtual void Unk5C();
+    virtual void Unk5D();
+    virtual void Unk5E();
+    virtual void pre(uint64_t);
+    virtual void Unk60();
+    virtual void Unk61();
+    virtual void Unk62();
+    virtual void Unk63();
+    virtual void Unk64();
+    virtual void Unk65();
+    virtual void Unk66();
+    virtual void Unk67();
+    virtual void Unk68();
+    virtual void Unk69();
+    virtual void Unk6A();
+    virtual void Unk6B();
+    virtual void Unk6C();
+    virtual void Unk6D();
+    virtual void Unk6E();
+    virtual void Unk6F();
+    virtual void Unk70();
+    virtual void Unk71();
+    virtual void Unk72();
+    virtual void Unk73();
+    virtual void Unk74();
+    virtual void Unk75();
+    virtual void Unk76();
+    virtual void Unk77();
+    virtual void Unk78();
+    virtual void Unk79();
+    virtual void Unk7A();
+    virtual void Unk7B();
+    virtual void Unk7C();
+    virtual void Unk7D();
+    virtual void Unk7E();
+    virtual void Unk7F();
+    virtual void Unk80();
+    virtual void Unk81();
+    virtual void Unk82();
+    virtual void Unk83();
+    virtual void Unk84();
+    virtual void Unk85();
+    virtual void post(uint64_t);
+};
+}
+}
+
 void hkbInternal_hks_Visitor_visit_children_lua_State(int64_t *self,layout::hkbInternal_lua_State* obj)
 {
   hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_HksGlobal((uint64_t)(self), (uint64_t)(obj->m_global));
-  ((Callback2V)(*(uint64_t *)(*self + 0x1c0)))((uint64_t)(self), (uint64_t)(&obj->m_callStack));
-  ((Callback2V)(*(uint64_t *)(*self + 0x2f8)))((uint64_t)(self), (uint64_t)(&obj->m_callStack));
-  ((Callback2V)(*(uint64_t *)(*self + 0x88)))((uint64_t)(self), (uint64_t)(&obj->m_callStack));
-  ((Callback2V)(*(uint64_t *)(*self + 0x430)))((uint64_t)(self), (uint64_t)(&obj->m_callStack));
+  reinterpret_cast<hkbInternal::hks::Visitor*>(self)->target((uint64_t)(&obj->m_callStack));
+  reinterpret_cast<hkbInternal::hks::Visitor*>(self)->pre((uint64_t)(&obj->m_callStack));
+  reinterpret_cast<hkbInternal::hks::Visitor*>(self)->visit_children((uint64_t)(&obj->m_callStack));
+  reinterpret_cast<hkbInternal::hks::Visitor*>(self)->post((uint64_t)(&obj->m_callStack));
   ((Callback2V)(*(uint64_t *)(*self + 0x1f8)))((uint64_t)(self), (uint64_t)(&obj->m_apistack));
   ((Callback2V)(*(uint64_t *)(*self + 0x330)))((uint64_t)(self), (uint64_t)(&obj->m_apistack));
   ((Callback2V)(*(uint64_t *)(*self + 0xc0)))((uint64_t)(self), (uint64_t)(&obj->m_apistack));
@@ -24151,13 +24293,153 @@ namespace ns_hkbInternal_hks_Visitor_visit_children_GarbageCollector {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void hkbInternal_hks_Visitor_visit_item_hkbInternal_lua_State(uint64_t, uint64_t);
 
+namespace hkbInternal {
+namespace hks {
+struct Visitor {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void visit_children(uint64_t);
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void target(uint64_t);
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk4A();
+    virtual void Unk4B();
+    virtual void Unk4C();
+    virtual void Unk4D();
+    virtual void Unk4E();
+    virtual void Unk4F();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk5A();
+    virtual void Unk5B();
+    virtual void Unk5C();
+    virtual void pre(uint64_t);
+    virtual void Unk5E();
+    virtual void Unk5F();
+    virtual void Unk60();
+    virtual void Unk61();
+    virtual void Unk62();
+    virtual void Unk63();
+    virtual void Unk64();
+    virtual void Unk65();
+    virtual void Unk66();
+    virtual void Unk67();
+    virtual void Unk68();
+    virtual void Unk69();
+    virtual void Unk6A();
+    virtual void Unk6B();
+    virtual void Unk6C();
+    virtual void Unk6D();
+    virtual void Unk6E();
+    virtual void Unk6F();
+    virtual void Unk70();
+    virtual void Unk71();
+    virtual void Unk72();
+    virtual void Unk73();
+    virtual void Unk74();
+    virtual void Unk75();
+    virtual void Unk76();
+    virtual void Unk77();
+    virtual void Unk78();
+    virtual void Unk79();
+    virtual void Unk7A();
+    virtual void Unk7B();
+    virtual void Unk7C();
+    virtual void Unk7D();
+    virtual void Unk7E();
+    virtual void Unk7F();
+    virtual void Unk80();
+    virtual void Unk81();
+    virtual void Unk82();
+    virtual void Unk83();
+    virtual void post(uint64_t);
+};
+}
+}
+
 void hkbInternal_hks_Visitor_visit_children_GarbageCollector(int64_t *self,int64_t obj)
 {
   hkbInternal_hks_Visitor_visit_item_hkbInternal_lua_State((uint64_t)(self), (uint64_t)(*(uint64_t *)(obj + 0x48)));
-  ((Callback2V)(*(uint64_t *)(*self + 0x1b0)))((uint64_t)(self), (uint64_t)(obj + 0x68));
-  ((Callback2V)(*(uint64_t *)(*self + 0x2e8)))((uint64_t)(self), (uint64_t)(obj + 0x68));
-  ((Callback2V)(*(uint64_t *)(*self + 0x78)))((uint64_t)(self), (uint64_t)(obj + 0x68));
-  ((Callback2V)(*(uint64_t *)(*self + 0x420)))((uint64_t)(self), (uint64_t)(obj + 0x68));
+  reinterpret_cast<hkbInternal::hks::Visitor*>(self)->target((uint64_t)(obj + 0x68));
+  reinterpret_cast<hkbInternal::hks::Visitor*>(self)->pre((uint64_t)(obj + 0x68));
+  reinterpret_cast<hkbInternal::hks::Visitor*>(self)->visit_children((uint64_t)(obj + 0x68));
+  reinterpret_cast<hkbInternal::hks::Visitor*>(self)->post((uint64_t)(obj + 0x68));
   ((Callback2V)(*(uint64_t *)(*self + 0x228)))((uint64_t)(self), (uint64_t)(obj + 0xa8));
   ((Callback2V)(*(uint64_t *)(*self + 0x360)))((uint64_t)(self), (uint64_t)(obj + 0xa8));
   ((Callback2V)(*(uint64_t *)(*self + 0xf8)))((uint64_t)(self), (uint64_t)(obj + 0xa8));
@@ -24181,13 +24463,161 @@ void hkbInternal_hks_Visitor_visit_children_GarbageCollector(int64_t *self,int64
 // @f4 0x141a355e0  Havok/script/vm/virtualmachine/visitors/HeapVisitor.cpp:261
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
+namespace hkbInternal {
+namespace hks {
+struct Visitor {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void visit_children(uint64_t);
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void target(uint64_t);
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk4A();
+    virtual void Unk4B();
+    virtual void Unk4C();
+    virtual void Unk4D();
+    virtual void Unk4E();
+    virtual void Unk4F();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk5A();
+    virtual void Unk5B();
+    virtual void Unk5C();
+    virtual void Unk5D();
+    virtual void Unk5E();
+    virtual void Unk5F();
+    virtual void Unk60();
+    virtual void Unk61();
+    virtual void Unk62();
+    virtual void Unk63();
+    virtual void Unk64();
+    virtual void pre(uint64_t);
+    virtual void Unk66();
+    virtual void Unk67();
+    virtual void Unk68();
+    virtual void Unk69();
+    virtual void Unk6A();
+    virtual void Unk6B();
+    virtual void Unk6C();
+    virtual void Unk6D();
+    virtual void Unk6E();
+    virtual void Unk6F();
+    virtual void Unk70();
+    virtual void Unk71();
+    virtual void Unk72();
+    virtual void Unk73();
+    virtual void Unk74();
+    virtual void Unk75();
+    virtual void Unk76();
+    virtual void Unk77();
+    virtual void Unk78();
+    virtual void Unk79();
+    virtual void Unk7A();
+    virtual void Unk7B();
+    virtual void Unk7C();
+    virtual void Unk7D();
+    virtual void Unk7E();
+    virtual void Unk7F();
+    virtual void Unk80();
+    virtual void Unk81();
+    virtual void Unk82();
+    virtual void Unk83();
+    virtual void Unk84();
+    virtual void Unk85();
+    virtual void Unk86();
+    virtual void Unk87();
+    virtual void Unk88();
+    virtual void Unk89();
+    virtual void Unk8A();
+    virtual void Unk8B();
+    virtual void post(uint64_t);
+};
+}
+}
+
 void hkbInternal_hks_Visitor_visit_children_ApiStack(int64_t *self,layout::hks_ApiStack* obj)
 {
   for (int64_t value1 = reinterpret_cast<int64_t>(obj->bottom); value1 != reinterpret_cast<int64_t>(obj->top); value1 = value1 + 0x10) {
-    ((Callback2V)(*(uint64_t *)(*self + 0x1f0)))((uint64_t)(self), (uint64_t)(value1));
-    ((Callback2V)(*(uint64_t *)(*self + 0x328)))((uint64_t)(self), (uint64_t)(value1));
-    ((Callback2V)(*(uint64_t *)(*self + 0xb8)))((uint64_t)(self), (uint64_t)(value1));
-    ((Callback2V)(*(uint64_t *)(*self + 0x460)))((uint64_t)(self), (uint64_t)(value1));
+    reinterpret_cast<hkbInternal::hks::Visitor*>(self)->target((uint64_t)(value1));
+    reinterpret_cast<hkbInternal::hks::Visitor*>(self)->pre((uint64_t)(value1));
+    reinterpret_cast<hkbInternal::hks::Visitor*>(self)->visit_children((uint64_t)(value1));
+    reinterpret_cast<hkbInternal::hks::Visitor*>(self)->post((uint64_t)(value1));
   }
   return;
 }

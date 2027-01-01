@@ -4421,7 +4421,7 @@ public:
         return BSTArrayIterator(pData + auiIndex);
     }
 
-    void BSTArray_RemoveFast_BSTSmartPointer_GameScript_Internal_LOSEventData(unsigned int auiIndex, unsigned int auiHowMany);
+    void RemoveFast(unsigned int auiIndex, unsigned int auiHowMany);
     BSTArrayIterator BSTArray_RemoveFast_GameScript_Internal_LOSEventData_BSTArrayIterator(BSTArrayIterator aWhere);
 
     Item* pData;   // 00
@@ -4433,12 +4433,13 @@ public:
 BSTArrayIterator Array::BSTArray_RemoveFast_GameScript_Internal_LOSEventData_BSTArrayIterator(BSTArrayIterator aWhere)
 {
     unsigned int uiIndex = IndexOf(aWhere);
-    BSTArray_RemoveFast_BSTSmartPointer_GameScript_Internal_LOSEventData(uiIndex, 1);
+    RemoveFast(uiIndex, 1);
     return At(uiIndex);
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_GameScript_Internal_LOSEventData_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator
 
 // @f4 0x141335e50  bscore/BSTArray.inl:1146
+// src: PDB 1.10.155 name BSTArray::RemoveFast.
 struct Ref {
     void* vtbl;
     volatile long uiRefCount;
@@ -4464,11 +4465,10 @@ struct Arr {
     uint32_t cap;
     uint32_t size;
 
-    // src: reasoned name
-    void __fastcall RemoveRange(uint32_t idx, uint32_t count);
+    void __fastcall RemoveFast(uint32_t idx, uint32_t count);
 };
 
-void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
+void __fastcall Arr::RemoveFast(uint32_t idx, uint32_t count) {
     uint32_t tail = size - idx - count;
     uint32_t moveCnt = count;
     if (tail < count) {

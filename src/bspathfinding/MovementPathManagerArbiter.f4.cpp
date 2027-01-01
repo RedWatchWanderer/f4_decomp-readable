@@ -1114,7 +1114,7 @@ struct IMovementPathManagerAgent {
     virtual void PathManagerUpdate(const MovementPathManagerUpdateData& update,
                                    MovementPathManagerAgentReturnData& result) = 0;
     virtual void AddRestrictionsForRepath(const BSTSmartPointer<BSPathingRequest>& request);
-    virtual void PathComplete(const BSTSmartPointer<BSPathingRequest>& request);
+    virtual void OnPathComplete(const BSTSmartPointer<BSPathingRequest>& request);
 };
 
 class MovementMessage {
@@ -1176,7 +1176,7 @@ void MovementPathManagerArbiter::CompletePath()
 {
     eState = kPathComplete;
     for (unsigned int i = 0; i < pAgentsA.size; ++i)
-        pAgentsA[i]->PathComplete(spRequest);
+        pAgentsA[i]->OnPathComplete(spRequest);
 
     if (pRegisterInterface) {
         IMovementMessageInterface* pmessageInterface = static_cast<IMovementMessageInterface*>(pRegisterInterface->GetInterface(IMovementMessageInterface_TypeString));

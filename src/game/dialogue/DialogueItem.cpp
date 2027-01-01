@@ -335,10 +335,11 @@ bool Iter::DialogueItem_FirstResponse() {
 }
 
 // @f4 0x140ca0bd0  game/dialogue/DialogueItem.cpp:151
+// src: PDB 1.10.155 name DialogueItem::NextResponse.
 // name: cursor advance
 
-// src: reasoned name (advances a cursor field while it is below a count field, returning whether it did)
-bool TryAdvanceIndex(void* self)
+// description (ours): (advances a cursor field while it is below a count field, returning whether it did)
+bool DialogueItem_NextResponse(void* self)
 {
     uint32_t index = *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x38);
     uint32_t count = *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x10);

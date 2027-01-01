@@ -542,7 +542,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 
 void NiPathController_SaveBinary(NiPathController* self, NiStream* kStream)
@@ -556,7 +556,7 @@ void NiPathController_SaveBinary(NiPathController* self, NiStream* kStream)
     NiPosData* value23 = self->m_spPathData.m_pObject;
     reinterpret_cast<DispatchInterface141c407e0_bd*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value23));
     NiFloatData* value26 = self->m_spPctData.m_pObject;
-    reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->Invoke(reinterpret_cast<uint64_t>(value26));
+    reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value26));
 }
 }   // namespace ns_NiPathController_SaveBinary
 
@@ -1505,6 +1505,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiPathController>>(NiBinaryStream& os
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiPathController
 
 // @f4 0x141c42480  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
+// src: PDB 1.10.155 name NiBinaryStreamSaveEnum.
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -1512,8 +1513,8 @@ struct PositionTrackingStream {
     size_t m_uiAbsoluteCurrentPos;
 };
 
-// src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* os, void* value)
+// description (ours): from transferring four bytes and advancing by the actual transfer count.
+void NiBinaryStreamSaveEnum_BankDir(PositionTrackingStream* os, void* value)
 {
     reinterpret_cast<NiBinaryStream*>(os)->Write(value, 4);
 }
@@ -1580,7 +1581,7 @@ struct NiStream
 void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathController(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 2);
+    uint64_t value = vo->DoWrite(context, 2);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathController
@@ -1596,7 +1597,7 @@ struct NiStream
 void NiStreamSaveEnum_NiPathController_BankDir(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveEnum_NiPathController_BankDir

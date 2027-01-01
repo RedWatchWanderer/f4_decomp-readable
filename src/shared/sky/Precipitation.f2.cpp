@@ -212,7 +212,7 @@ struct SelectionListener;
 struct SelectionListenerDispatch
 {
     void (*lifecycleAndEventHandlers[0x1d0 / sizeof(void*)])();
-    void (*notifySelection)(SelectionListener*, void*, bool);
+    void (*AttachChild)(SelectionListener*, void*, bool);
 };
 
 struct SelectionListener
@@ -239,7 +239,7 @@ void Precipitation_CreatePrecip(NiPointer_BSGeometry* arGeom, BGSShaderParticleG
     BGSShaderParticleGeometryData_CreateShaderGeometry(arData, fPrecipWindMult_uValue_str * Sky_GetInstance()->fWindSpeed, height, arGeom);
     SelectionListener* listener = Main_spWeatherRoot;
     if (listener)
-        listener->dispatch->notifySelection(listener, arGeom->m_pObject, true);
+        listener->dispatch->AttachChild(listener, arGeom->m_pObject, true);
 }
 }   // namespace ns_Precipitation_CreatePrecip
 

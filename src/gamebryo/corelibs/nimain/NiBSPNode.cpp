@@ -343,8 +343,8 @@ const NiRTTI* NiBSPNode::GetRTTI() const
 }   // namespace ns_NiBSPNode_GetRTTI
 
 // @f4 0x141bd0d10  gamebryo/corelibs/nimain/NiPlane.inl:42
-// src: REASONED copies the observed fields in order.
-void CopyDword0To0And4To4And8To8_141bd0d10(uint32_t* dest, const uint32_t* kNormal) {
+// src: PDB 1.10.155 name NiPlane::SetNormal; description (ours): copies the observed fields in order.
+void NiPlane_SetNormal(uint32_t* dest, const uint32_t* kNormal) {
     dest[0] = kNormal[0];
     dest[1] = kNormal[1];
     dest[2] = kNormal[2];

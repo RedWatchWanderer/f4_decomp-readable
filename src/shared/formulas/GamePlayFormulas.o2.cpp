@@ -554,8 +554,9 @@ bool GamePlayFormulas_CanPickLockGateCheck(uint32_t aeLockLevel)
 }   // namespace ns_GamePlayFormulas_CanPickLockGateCheck
 
 // @f4 0x1406648d0  shared/formulas/GamePlayFormulas.cpp:1347
-// Returns 4 + 2 * index, plus one when the flag is set, capped at 12.  src: reasoned name
-unsigned int GetClampedSlot(unsigned int aeLockLevel, bool abHighEnd)
+// src: PDB 1.10.155 name GamePlayFormulas::GetHackingWordLength.
+// Returns 4 + 2 * index, plus one when the flag is set, capped at 12.
+unsigned int GamePlayFormulas_GetHackingWordLength(unsigned int aeLockLevel, bool abHighEnd)
 {
     unsigned int uilockval = aeLockLevel * 2 + (abHighEnd ? 1 : 0) + 4;
     return uilockval > 12 ? 12 : uilockval;

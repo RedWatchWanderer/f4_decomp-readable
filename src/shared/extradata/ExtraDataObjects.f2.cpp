@@ -760,11 +760,12 @@ bool ExtraInteriorLODWorldspace_CompareImpl(S* p, S* arCompare)
 struct FloatArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
 // Compares two elements for equality.
-struct EqualFunctor {};
+// ArrayEqualFunctor<float,float>
+struct ArrayEqualFunctor_float {};
 
 // True when both arrays have the same count and every element pair is equal.
 bool CompareArrays_float(const FloatArray& arArray, const FloatArray& arOtherArray,
-                   const EqualFunctor& arFunctor)
+                   const ArrayEqualFunctor_float& arFunctor)
 {
     bool bEqual;
     if (arOtherArray.size == arArray.size) {

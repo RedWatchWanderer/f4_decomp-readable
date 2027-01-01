@@ -71,7 +71,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x198];
-    void* (__fastcall* get198)(Cls* self);
+    void* (__fastcall* GetObjectHandlePolicy)(Cls* self);
 };
 
 struct Obj {
@@ -80,15 +80,15 @@ struct Obj {
 
 struct Vtbl2 {
     uint8_t unk00[0x38];
-    void* (__fastcall* call38)(Obj* self, uint32_t a2, void* a3);
+    void* (__fastcall* GetHandleForObject)(Obj* self, uint32_t a2, void* a3);
 };
 
 extern "C" void GameScript_mem_InputEnableLayer_Delete(Cls* apVM, uint32_t auiStackID, void* apSelf)
 {
-    void* r = reinterpret_cast<Vtbl*>(apVM->vtbl)->get198(apVM);
+    void* r = reinterpret_cast<Vtbl*>(apVM->vtbl)->GetObjectHandlePolicy(apVM);
     void* g = BSTSingletonSDMBase_pinstanceS_GameVM;
     Obj* obj = static_cast<Obj*>(r);
-    void* out = reinterpret_cast<Vtbl2*>(obj->vtbl)->call38(obj, 0xa4, apSelf);
+    void* out = reinterpret_cast<Vtbl2*>(obj->vtbl)->GetHandleForObject(obj, 0xa4, apSelf);
     GameVM_ForceReleaseObject(g, out);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_Delete
@@ -2215,7 +2215,7 @@ void* BSScript_TypeTraits_ExtractFromVariable_GameScript(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xa4u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0xa4u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -2224,7 +2224,7 @@ void* BSScript_TypeTraits_ExtractFromVariable_GameScript(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0xa4u, handle);
             }
         }

@@ -801,7 +801,7 @@ struct MemoryHeap {
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual __int64 s12(__int64, __int64, __int64);
+    virtual __int64 Free(__int64, __int64, __int64);
 };
 
 extern unsigned char Scaleform_Memory_pGlobalHeap[];
@@ -841,7 +841,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(ArrayBase* self, __int64 i
                 if (v1009 != (__int64)0) {
                     v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
                     v1011 = (__int64)(*(__int64*)((char*)(v1010)));
-                    v1001 = (__int64)((MemoryHeap*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
+                    v1001 = (__int64)((MemoryHeap*)(v1010))->Free((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
                     v1007->Data.Data = reinterpret_cast<layout::Render_BundleEntry**>((__int64)(v1008));
                 }
                 v1007->Data.Policy.Capacity = (__int64)(v1008);
@@ -1250,8 +1250,8 @@ void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Wrapper* wrapper)
 }
 
 // @f4 0x14239c740  Scaleform/render/Render_Bundle.cpp:358
-// src: reasoned pointer lookup with a validated 16-bit cached index.
-bool FindCachedDisplayEntry(const layout::Render_Bundle* collection, uint64_t *index,
+// src: PDB 1.10.155 name Scaleform::Render::Bundle::findEntryIndex; description (ours): pointer lookup with a validated 16-bit cached index.
+bool Scaleform_Render_Bundle_findEntryIndex(const layout::Render_Bundle* collection, uint64_t *index,
                             void *entry) {
   const layout::Render_Bundle* data = collection;
   uint16_t *cached = reinterpret_cast<uint16_t *>(

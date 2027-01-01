@@ -1459,7 +1459,7 @@ static inline float GetHeight(TESObjectREFR *ref) {
 class MagicCaster;
 struct MagicCasterMethods {
   void *beforeCaster[13];
-  TESObjectREFR *(*GetCaster)(MagicCaster *);
+  TESObjectREFR *(*GetCasterAsActor)(MagicCaster *);
 };
 extern SettingT<GameSettingCollection> fMagicExplosionPowerMax, fMagicExplosionPowerMin;
 class MagicCaster {
@@ -1482,7 +1482,7 @@ void MagicCaster::ExplodeActor(Actor *apTargetActor, NiPoint3 aSourceLoc, Effect
   if (fmagnitude > fMagicExplosionPowerMin.uValue.f) {
     AIProcess_KnockExplosion(apTargetActor->pCurrentProcess, apTargetActor, aSourceLoc, fmagnitude);
   } else if (fmagnitude > 0.0f) {
-    TESObjectREFR *caster = methods->GetCaster(this);
+    TESObjectREFR *caster = methods->GetCasterAsActor(this);
     if (caster) {
       NiAVObject *pav = Methods(caster)->Get3D(caster);
       if (pav) {

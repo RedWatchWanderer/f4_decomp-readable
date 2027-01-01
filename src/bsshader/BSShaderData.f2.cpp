@@ -336,7 +336,7 @@ struct BSEffectShaderProperty {
 struct BSShaderTextureSet;
 struct EffectTextureSetMethods {
   void (*propertyMethods[41])();
-  const char *(*texturePath)(BSShaderTextureSet *, unsigned);
+  const char *(*GetTextureFilename)(BSShaderTextureSet *, unsigned);
 };
 struct BSShaderTextureSet {
   EffectTextureSetMethods *methods;
@@ -344,7 +344,7 @@ struct BSShaderTextureSet {
 struct EffectModifier;
 struct EffectModifierMethods {
   void (*propertyMethods[43])();
-  void (*apply)(EffectModifier *, BSEffectShaderProperty *);
+  void (*SetTarget)(EffectModifier *, BSEffectShaderProperty *);
 };
 struct EffectModifier {
   EffectModifierMethods *methods;
@@ -383,7 +383,7 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *pShaderProp
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          spTextureSet->methods->texturePath(spTextureSet, 0));
+          spTextureSet->methods->GetTextureFilename(spTextureSet, 0));
       BSFixedString_operator_assign(&pShaderProp->pMaterial->diffuse, text);
       BSFixedString_dtor(&path);
     }
@@ -391,7 +391,7 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *pShaderProp
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          spTextureSet->methods->texturePath(spTextureSet, 1));
+          spTextureSet->methods->GetTextureFilename(spTextureSet, 1));
       BSFixedString_operator_assign(&pShaderProp->pMaterial->grayscale, text);
       BSFixedString_dtor(&path);
     }
@@ -399,7 +399,7 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *pShaderProp
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          spTextureSet->methods->texturePath(spTextureSet, 2));
+          spTextureSet->methods->GetTextureFilename(spTextureSet, 2));
       BSFixedString_operator_assign(&pShaderProp->pMaterial->environment, text);
       BSFixedString_dtor(&path);
     }
@@ -407,7 +407,7 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *pShaderProp
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          spTextureSet->methods->texturePath(spTextureSet, 3));
+          spTextureSet->methods->GetTextureFilename(spTextureSet, 3));
       BSFixedString_operator_assign(&pShaderProp->pMaterial->normal, text);
       BSFixedString_dtor(&path);
     }
@@ -415,7 +415,7 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *pShaderProp
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          spTextureSet->methods->texturePath(spTextureSet, 4));
+          spTextureSet->methods->GetTextureFilename(spTextureSet, 4));
       BSFixedString_operator_assign(&pShaderProp->pMaterial->environmentMask, text);
       BSFixedString_dtor(&path);
     }
@@ -434,11 +434,11 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *pShaderProp
                                              : fEnvironmentMappingMaskScale;
   for (unsigned int i = 0; i < pEffectFloatControllerA.size; ++i) {
     EffectModifier *modifier = pEffectFloatControllerA[i];
-    modifier->methods->apply(modifier, pShaderProp);
+    modifier->methods->SetTarget(modifier, pShaderProp);
   }
   for (unsigned int i = 0; i < pEffectColorControllerA.size; ++i) {
     EffectModifier *modifier = pEffectColorControllerA[i];
-    modifier->methods->apply(modifier, pShaderProp);
+    modifier->methods->SetTarget(modifier, pShaderProp);
   }
   EffectMaterial *material = pShaderProp->pMaterial;
   const NiPoint2 &offset = this->UVoffset;

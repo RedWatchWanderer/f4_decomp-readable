@@ -18,10 +18,11 @@ VtableObject* TESIcon_ctor(VtableObject* object)
 }
 
 // @f4 0x14015af00  shared/formcomponents/TESIcon.cpp:27
+// src: PDB 1.10.155 name TESIcon::GetDefaultPath.
 class TESIcon;
 
 // src: TESIcon vtable slot 9 and its default texture directory literal.
-const char* GetIconDefaultPath(const TESIcon*)
+const char* TESIcon_GetDefaultPath(const TESIcon*)
 {
     return "Textures";
 }

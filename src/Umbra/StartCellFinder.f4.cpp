@@ -3,6 +3,7 @@
 #include <string.h>
 
 // @f4 0x142916830
+// src: PDB 1.10.155 name Umbra::StartCellFinder::processStartTile.
 namespace Umbra
 {
     class KDTree
@@ -37,7 +38,7 @@ struct UmbraQueryRunner
     uint64_t ulField08;
     int32_t iMode;
 
-    bool QueryKDTree(uint32_t auiCellIndex, uint32_t auiObjectIndex);
+    bool processStartTile(uint32_t auiCellIndex, uint32_t auiObjectIndex);
 };
 
 struct UmbraKDTreeData
@@ -107,7 +108,7 @@ struct UmbraErrorGuard
 };
 
 // src: reasoned (Umbra KD-tree query dispatch)
-bool UmbraQueryRunner::QueryKDTree(uint32_t auiCellIndex, uint32_t auiObjectIndex)
+bool UmbraQueryRunner::processStartTile(uint32_t auiCellIndex, uint32_t auiObjectIndex)
 {
     UmbraQueryTarget kTarget;
     kTarget.uiObjectIndex = auiObjectIndex;

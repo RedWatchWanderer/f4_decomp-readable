@@ -11,6 +11,7 @@
 #include "types/NiRotKey.h"
 #include "types/NiTCBRotKey.h"
 #include "types/NiStream.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c53fc0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:20
 namespace ns_NiTCBRotKey_RegisterLoader {
@@ -63,6 +64,7 @@ uint32_t NiTCBRotKey_RegisterLoader()
 }   // namespace ns_NiTCBRotKey_RegisterLoader
 
 // @f4 0x141c54080  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:25
+// src: PDB 1.10.155 name NiTCBRotKey::RegisterSupportedFunctions.
 extern "C" {
 void NiTCBRotKey_Interpolate(void);
 void NiTCBRotKey_Equal(void);
@@ -78,8 +80,7 @@ extern void* NiAnimationKey_ms_inserts[];
 }
 
 // Registers handler slot callbacks in global dispatch tables.
-// src: reasoned name
-void RegisterHandlerSlot(int a, int b) {
+void NiTCBRotKey_RegisterSupportedFunctions(int a, int b) {
     intptr_t idx = (intptr_t)a * 6 + b;
     NiAnimationKey_ms_interps[idx] = (void*)&NiTCBRotKey_Interpolate;
     NiAnimationKey_ms_curves[idx] = 0;
@@ -135,25 +136,6 @@ void NiTCBRotKey_LoadBinary(const SaveRecord* record, SaveWriter* stream)
 
 // @f4 0x141c542f0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:219
 namespace ns_NiTCBRotKey_SaveToStream {
-class NiBinaryStream {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* destination, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream {
     uint8_t unk00[0x3a0];
     NiBinaryStream* m_pkOstr;

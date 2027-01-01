@@ -1481,8 +1481,8 @@ public:
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual void BeginCamera(NiCamera* apCamera);
-    virtual void EndCamera();
+    virtual void StartAccumulating(NiCamera* apCamera);
+    virtual void FinishAccumulating();
 };
 
 extern int BSShaderManager_usRenderMode;
@@ -1500,9 +1500,9 @@ namespace
             NiAVObject* pObject = arTarget.Objects[i];
             NiNode* pNode;
             if (pObject->GetAppCulled() && (pNode = pObject->IsNode()) != 0 && (BSShaderManager_usRenderMode == 0x21 || BSShaderManager_usRenderMode == 0x23)) {
-                spAccumulator->BeginCamera(apCamera);
+                spAccumulator->StartAccumulating(apCamera);
                 RegisterRecurse_NiAVObject_bool(pNode, BSShaderManager_St_bEffectShaderVATSHighlight);
-                spAccumulator->EndCamera();
+                spAccumulator->FinishAccumulating();
             } else {
                 AccumulateSceneWithoutSkinnedDecals(apCamera, arTarget.Objects[i], arCuller);
             }
@@ -1698,7 +1698,7 @@ struct Shape;
 struct ShapeVtable
 {
     void (*baseMethods[59])();
-    const BSGeometrySegmentData* (*getShapeKeyTable)(const Shape* shape);
+    const BSGeometrySegmentData* (*GetSegmentData)(const Shape* shape);
 };
 
 struct Shape
@@ -1718,7 +1718,7 @@ uint32_t VatsEffectControl_lambda_9371c7c0_operator_call(const ShapeKeyVisitor* 
 {
     if (apGeometry)
     {
-        const BSGeometrySegmentData* table = apGeometry->vtable->getShapeKeyTable(apGeometry);
+        const BSGeometrySegmentData* table = apGeometry->vtable->GetSegmentData(apGeometry);
         if (table)
         {
             const uint32_t keyCount = table->bIgnoreSegments ? 1 : table->uiNumSegments;
@@ -4003,7 +4003,7 @@ OwnedRef** NiPointer_BSGeometrySegmentData_operator_assign_VatsEffectControl(Own
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

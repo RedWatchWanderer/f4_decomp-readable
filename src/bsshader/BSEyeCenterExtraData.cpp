@@ -452,7 +452,7 @@ struct MaskArray
     int size;
 };
 
-bool BoxIntersectsClipPlanes(const ClipPlanes& clip, const PlaneList* planes, const __m128& boxMax, const __m128& boxMin);
+bool Umbra_Transformer_frustumTestBoundsFully(const ClipPlanes& clip, const PlaneList* planes, const __m128& boxMax, const __m128& boxMin);
 
 inline __m128 PlaneDistance(const ClipPlanes& clip, int plane, __m128 boxMin, __m128 boxMax)
 {
@@ -521,10 +521,10 @@ __forceinline bool BoxOverlapsPlanes(const ClipPlanes& clip, const PlaneList* pl
 // Q14: by-value forwarder; the game copies both corners to the stack at the call.
 inline bool TestClip(const ClipPlanes& clip, const PlaneList* planes, __m128 boxMax, __m128 boxMin)
 {
-    return BoxIntersectsClipPlanes(clip, planes, boxMax, boxMin);
+    return Umbra_Transformer_frustumTestBoundsFully(clip, planes, boxMax, boxMin);
 }
 
-// Records which clip volumes the box passes; stops at the first one that BoxIntersectsClipPlanes accepts.
+// Records which clip volumes the box passes; stops at the first one that Umbra_Transformer_frustumTestBoundsFully accepts.
 bool Umbra_Transformer_frustumTestBoundsFully_caller(const ClipWorld* world, const __m128& boxMax, const __m128& boxMin, const PlaneList* planeLists, void* resultStorage)
 {
     unsigned int mask = 0;

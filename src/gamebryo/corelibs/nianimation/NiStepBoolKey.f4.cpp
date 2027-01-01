@@ -56,6 +56,7 @@ NiAnimationKey* NiLinBoolKey::CreateFromStream(NiStream& stream, unsigned int ui
 }   // namespace ns_NiStepBoolKey_CreateFromStream
 
 // @f4 0x141c501b0  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:60
+// src: PDB 1.10.155 name NiStepBoolKey::CreateArray.
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -81,8 +82,7 @@ struct Elem {
 };
 
 // Allocates an array of 8-byte elements initialized to -1.0f using MemoryManager.
-// src: reasoned name
-Elem* AllocFloatElemArray(uint32_t count)
+Elem* NiStepBoolKey_CreateArray(uint32_t count)
 {
     return new Elem[count];
 }

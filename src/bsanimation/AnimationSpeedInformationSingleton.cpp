@@ -127,7 +127,7 @@ public:
     void* m_allocator;     // 0x118
 };
 
-int FormatFixedString260(FixedStringBuffer260* buffer, const char* format, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(FixedStringBuffer260* buffer, const char* format, ...);
 
 int FilePathUtilities_Join(const char* directory, const char* fileName, FixedStringBuffer260* path);
 
@@ -139,7 +139,7 @@ void AnimationSpeedInformationSingleton_QueueSpeedInformationForSubgraph(const S
     FixedStringBuffer260 identifierFilename;
     FixedStringBuffer260 filePath;
 
-    FormatFixedString260(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
     FilePathUtilities_Join("Meshes\\AnimTextData\\AnimationSpeedInfo", identifierFilename.c_str(), &filePath);
     BShkbHkxDB_QueuedHandles_AddRequest(arQueuedHandles, filePath.c_str(), 0, &AnimationSpeedInformationDBDataNameSC);
 }

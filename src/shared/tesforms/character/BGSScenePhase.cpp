@@ -1018,6 +1018,7 @@ uint32_t BSCRC32_CRC_BGSScenePhase_BSIntToType(Key** aData, int aInitialValue, C
 }   // namespace ns_BSCRC32_CRC_BGSScenePhase_BSIntToType
 
 // @f4 0x14059fba0  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1034,8 +1035,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -1162,7 +1163,7 @@ struct BSTScatterTableKernel
     BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* pTerminator;
 };
 
-extern BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* BSTScatterTableKernel_GetNewEntry_BGSScenePhase(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* entries);
+extern BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* BSTScatterTableKernel_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA_GetNewEntry(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline void Construct(BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* next)
@@ -1200,7 +1201,7 @@ bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPrevious
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* pentry = BSTScatterTableKernel_GetNewEntry_BGSScenePhase(table, entries);
+                BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* pentry = BSTScatterTableKernel_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA_GetNewEntry(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
@@ -1670,6 +1671,7 @@ void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_ScenePhase
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_ScenePhaseResultsCallBack
 
 // @f4 0x1405a06d0  bscore/BSTScatterTable.h:236
+// src: PDB 1.10.155 name BSTScatterTableKernel::GetNewEntry.
 struct ScatterSlot {
     void* Key;
     void* value;
@@ -1683,8 +1685,8 @@ struct ScatterState {
     uint32_t uiLastFree;
 };
 
-// src: reasoned name; masked probe of scatter-table slots beside BSTScatterTable::Grow at 0x1405a0900.
-ScatterSlot* FindFreeScatterSlot(ScatterState* state, ScatterSlot* apTable) {
+// description (ours): masked probe of scatter-table slots beside BSTScatterTable::Grow at 0x1405a0900.
+ScatterSlot* BSTScatterTableKernel_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA_GetNewEntry(ScatterState* state, ScatterSlot* apTable) {
     ScatterSlot* result = nullptr;
     if (state->uiFree == 0) {
         return result;
@@ -1974,7 +1976,7 @@ struct UnkOwner
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSTScatterTableKernel_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA_ConditionalRemoveAt_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_BGSScenePhase(UnkOwner* owner, uint64_t* aKey)
 {
@@ -1982,32 +1984,32 @@ void BSTHashMapBase_Remove_BGSScenePhase(UnkOwner* owner, uint64_t* aKey)
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(table, table->pTable, hash, aKey, &result);
+    BSTScatterTableKernel_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSScenePhase
 
 // @f4 0x1405a0a60  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BGSScenePhase {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_BGSScenePhase(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSScenePhase
 
 // @f4 0x1405a0a80  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSScenePhase {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+bool BSTScatterTableKernel_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA_ConditionalRemoveAt_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
 bool BSTScatterTableBase_RemoveImpl_BGSScenePhase(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
 	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(a_map, a_map->entries, hash, aKey, &result);
+	return BSTScatterTableKernel_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA_ConditionalRemoveAt_AlwaysMatchFunctor(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSScenePhase
 
@@ -2096,7 +2098,7 @@ bool ScenePhaseResultsCallBack::ScenePhaseResultsCallBack_Save(BSStorage& arkSto
 
 // @f4 0x1405a0be0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator {
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSScenePhase(HashTable* table, HashEntry* entries);
+extern HashEntry* BSTScatterTableKernel_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA_GetNewEntry(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
@@ -2109,7 +2111,7 @@ bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTa
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSScenePhase(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA_GetNewEntry(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
             HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];

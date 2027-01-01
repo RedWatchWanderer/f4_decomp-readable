@@ -156,7 +156,7 @@ struct EmitterNode {
     virtual void v3() = 0;
     virtual void v4() = 0;
     virtual void v5() = 0;
-    virtual __int64 v6(void* p, int n) = 0;
+    virtual __int64 DoWrite(void* p, int n) = 0;
     __int64 m_uiAbsoluteCurrentPos;
 };
 
@@ -181,7 +181,7 @@ void BSPSysMultiTargetEmitterCtlr_SaveBinary(TgtCtlrArg* self, MultiTargetCtlr* 
 {
     NiPSysEmitterCtlr_SaveBinary(self, kStream);
     EmitterNode* node = kStream->m_pkOstr;
-    __int64 r = node->v6(&self->field_88, 2);
+    __int64 r = node->DoWrite(&self->field_88, 2);
     node->m_uiAbsoluteCurrentPos += r;
     kStream->SaveLinkID(self->pMasterParticleSystem);
 }

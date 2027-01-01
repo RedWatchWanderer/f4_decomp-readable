@@ -123,6 +123,14 @@ extern void IMovementInterface_dtor(uint64_t);
 extern void MovementCorrection_dtor(uint64_t);
 extern void MovementArbiter_dtor(uint64_t);
 
+struct IMovementControllerRegisterInterface {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void UnregisterInterface(uint64_t);
+};
+
 void MovementTweenerArbiter_dtor(uint64_t *self)
 {
   int64_t *value1;
@@ -132,8 +140,8 @@ void MovementTweenerArbiter_dtor(uint64_t *self)
   self[4] = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_IMovementQueryTweener);
   value1 = (int64_t *)self[0x20];
   if (value1 != (int64_t *)0x0) {
-    ((Callback2V)(*(uint64_t *)(*value1 + 0x20)))((uint64_t)(value1), (uint64_t)(IMovementSetTweener_TypeString));
-    ((Callback2V)(*(uint64_t *)(*(int64_t *)self[0x20] + 0x20)))((uint64_t)(self[0x20]), (uint64_t)(IMovementQueryTweener_TypeString));
+    reinterpret_cast<IMovementControllerRegisterInterface*>(value1)->UnregisterInterface((uint64_t)(IMovementSetTweener_TypeString));
+    reinterpret_cast<IMovementControllerRegisterInterface*>(self[0x20])->UnregisterInterface((uint64_t)(IMovementQueryTweener_TypeString));
     self[0x20] = 0;
   }
   if (self[0x1d] != 0) {

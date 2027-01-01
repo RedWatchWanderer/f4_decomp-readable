@@ -18,7 +18,7 @@ struct Holder {
 // Reports entry 74 as "WorldSpace".  src: STRING "WorldSpace"
 void GameScript_BindTESWorldSpaceTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(74, "WorldSpace");
+    holder->pPtr->RegisterObjectType(74, "WorldSpace");
 }
 
 // @f4 0x141451800  bsmain/BSQueuedResourceCollection.h:216

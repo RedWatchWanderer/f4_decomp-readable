@@ -191,7 +191,7 @@ struct Cls_1 {
 
 struct Cls_2 {
     uint8_t unk00[0x48];
-    void (*fn48)();
+    void (*InitExecState)();
 };
 
 extern "C" void BGSProcedureUseWeapon_InitActorLocation(void* self, layout::BGSProcessContext* arContext, void* arVisitor)
@@ -199,7 +199,7 @@ extern "C" void BGSProcedureUseWeapon_InitActorLocation(void* self, layout::BGSP
     Cls_1* rexecState = reinterpret_cast<Cls_1*>(arContext->rExecState);
     if (rexecState->ptr28 == nullptr && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rexecState) + 0x30) == 0) {
         Cls_2* v = *reinterpret_cast<Cls_2**>(self);
-        v->fn48();
+        v->InitExecState();
     }
     void* rdx = rexecState->ptr10;
     if (rdx != nullptr) {
@@ -1142,14 +1142,14 @@ extern const char *BSFixedString_QString(const TypeName *);
 struct IAIWorldLocation {
   struct Methods {
     void (*baseMethods[23])();
-    const TypeName *(*type)(IAIWorldLocation *);
-    void (*save)(IAIWorldLocation *, BGSSaveFormBuffer *);
+    const TypeName *(*QType)(IAIWorldLocation *);
+    void (*SaveGame)(IAIWorldLocation *, BGSSaveFormBuffer *);
   } *methods;
 };
 struct BGSProcedureTravelExecState {
   struct Methods {
     void (*baseMethods[6])();
-    void (*save)(BGSProcedureTravelExecState *, BGSSaveFormBuffer *, void *);
+    void (*SaveGame)(BGSProcedureTravelExecState *, BGSSaveFormBuffer *, void *);
   } *methods;
 };
 struct NiRefObject {
@@ -1197,8 +1197,8 @@ void BGSProcedureUseWeaponExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffe
     apSaveGameBuffer->SaveData(&present, sizeof(present));
     if (present) {
       BGSSaveGameBuffer_SaveString(
-          apSaveGameBuffer, BSFixedString_QString(this->pLocation->methods->type(this->pLocation)), false);
-      this->pLocation->methods->save(this->pLocation, apSaveGameBuffer);
+          apSaveGameBuffer, BSFixedString_QString(this->pLocation->methods->QType(this->pLocation)), false);
+      this->pLocation->methods->SaveGame(this->pLocation, apSaveGameBuffer);
     }
   }
   {
@@ -1206,15 +1206,15 @@ void BGSProcedureUseWeaponExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffe
     apSaveGameBuffer->SaveData(&present, sizeof(present));
     if (present) {
       BGSSaveGameBuffer_SaveString(
-          apSaveGameBuffer, BSFixedString_QString(this->pTargetLocation->methods->type(this->pTargetLocation)),
+          apSaveGameBuffer, BSFixedString_QString(this->pTargetLocation->methods->QType(this->pTargetLocation)),
           false);
-      this->pTargetLocation->methods->save(this->pTargetLocation, apSaveGameBuffer);
+      this->pTargetLocation->methods->SaveGame(this->pTargetLocation, apSaveGameBuffer);
     }
   }
   bool present = this->pTravelExecState != 0;
   apSaveGameBuffer->SaveData(&present, sizeof(present));
   if (present)
-    this->pTravelExecState->methods->save(this->pTravelExecState, apSaveGameBuffer, apCustomData);
+    this->pTravelExecState->methods->SaveGame(this->pTravelExecState, apSaveGameBuffer, apCustomData);
   BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->pWeaponObject, false);
   apSaveGameBuffer->SaveData(&this->uiWeaponType, sizeof(this->uiWeaponType));
   {
@@ -2918,7 +2918,7 @@ OwnedRef** NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon(Owne
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

@@ -2030,7 +2030,7 @@ struct ObjectWithValue28 {
     uint32_t value;
 };
 
-uint32_t ReadValue28(const ObjectWithValue28* object);
+uint32_t PipboyArray_GetSize(const ObjectWithValue28* object);
 
 void BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(BSTArrayHeapAllocator* array, uint32_t count);
 
@@ -2042,11 +2042,11 @@ void PipboyArray_CopyPrimitivesTo_unsigned_int(ObjectWithValue28* object, BSTArr
         *(uint32_t*)((char*)array + 0x10) = 0;
     }
 
-    uint32_t count = ReadValue28(object);
+    uint32_t count = PipboyArray_GetSize(object);
     BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(array, count);
 
     uint32_t i = 0;
-    uint32_t limit = ReadValue28(object);
+    uint32_t limit = PipboyArray_GetSize(object);
     if (limit != 0)
     {
         do
@@ -2059,7 +2059,7 @@ void PipboyArray_CopyPrimitivesTo_unsigned_int(ObjectWithValue28* object, BSTArr
                 dest[i] = item->value;
             }
             ++i;
-            limit = ReadValue28(object);
+            limit = PipboyArray_GetSize(object);
         } while (i < limit);
     }
 }

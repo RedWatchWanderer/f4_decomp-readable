@@ -1208,7 +1208,7 @@ struct BSPathingStreamRead {
     virtual void Unused7();
     virtual void Unused8();
     virtual void Unused9();
-    virtual void ReadFlag(bool* value);
+    virtual void DoRead(bool* value);
 };
 
 // src: RTTI (slot 12 of the anonymous-namespace MovementHandlerAgentTranslationControllerLoadScrapper's vtable); the
@@ -1216,7 +1216,7 @@ struct BSPathingStreamRead {
 void MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame(MovementHandlerAgentTranslationControllerLoadScrapper* object, BSPathingStreamRead& arStream)
 {
     bool btoScrap = false;
-    arStream.ReadFlag(&btoScrap);
+    arStream.DoRead(&btoScrap);
     uint32_t value;
     arStream.ReadValue(&value);
 }

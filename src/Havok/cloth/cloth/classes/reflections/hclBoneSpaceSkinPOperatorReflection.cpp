@@ -65,7 +65,7 @@ struct OperatorVtbl
 {
     void (*unk00)(void*);
     void (*unk08)(void*);
-    void (*Rebind)(void* heap, void* op, uint32_t index);
+    void (*blockFree)(void* heap, void* op, uint32_t index);
 };
 
 struct ThreadHeap
@@ -105,7 +105,7 @@ void hclBoneSpaceSkinPOperator_operator_delete(ClothOperator* p, uint64_t nbytes
     uint32_t index = (binding != 0xFFFF) ? binding : (uint32_t)nbytes;
 
     ThreadContext* ctx = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    ctx->heap->vtbl->Rebind(ctx->heap, p, index);
+    ctx->heap->vtbl->blockFree(ctx->heap, p, index);
 }
 }   // namespace ns_hclBoneSpaceSkinPOperator_operator_delete
 

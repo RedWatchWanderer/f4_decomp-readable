@@ -1176,7 +1176,7 @@ public:
     virtual ~Op();
     virtual void v08();
     virtual void Begin(LocalCacheDrive* apDrive);                           // +0x10
-    virtual void Progress(LocalCacheDrive* apDrive, uint64_t auiBytes);     // +0x18
+    virtual void OnPacketWrite(LocalCacheDrive* apDrive, uint64_t auiBytes);     // +0x18
     virtual void Finish(LocalCacheDrive* apDrive);                          // +0x20
 
     uint64_t pad08;
@@ -1256,7 +1256,7 @@ int Task::CopyStreamASync(CacheContext& arCtx, const BSTSmartPointer_BSResource_
                 uibytesWritten += uireadSize[1 - current];
                 if (!bInitialCachingCompleted)
                     ReportProgress(uiwritten);
-                arspOp->Progress(arCtx.rCacheDrive, uiwritten);
+                arspOp->OnPacketWrite(arCtx.rCacheDrive, uiwritten);
             }
             if (result == 0) {
                 if (remaining) {
@@ -1287,7 +1287,7 @@ int Task::CopyStreamASync(CacheContext& arCtx, const BSTSmartPointer_BSResource_
         if (!bCancel) {
             arspDest->DoWait(uiwritten, true);
             if (uiwritten)
-                arspOp->Progress(arCtx.rCacheDrive, uiwritten);
+                arspOp->OnPacketWrite(arCtx.rCacheDrive, uiwritten);
             const uint64_t uiextra = uiwritten - uireadSize[1 - current];
             if (uiextra)
                 result = arspDest->DoTruncate(uiextra);
@@ -1458,6 +1458,7 @@ uint32_t CacheDrive::BSResource_CacheDrive_DoCreateStream(const char* apPath, St
 }   // namespace ns_BSResource_CacheDrive_DoCreateStream
 
 // @f4 0x141b8a400  bsresource/BSResourceCacheDrive.cpp:855
+// src: PDB 1.10.155 name BSResource::CacheDrive::DoCreateAsyncStream.
 class BatchedHandler
 {
 public:
@@ -1475,11 +1476,11 @@ struct BatchedHandlerList {
     BatchedHandler* pPartitions;
     uint32_t uiNumPartitions;
 
-    uint32_t ProcessAll(void* apPath, void* arspResult, void* arpLocation, bool abWritable, void* apTraverser);
+    uint32_t DoCreateAsyncStream(void* apPath, void* arspResult, void* arpLocation, bool abWritable, void* apTraverser);
 };
 
-// src: reasoned name (runs each handler in turn until one returns 0; 2 when there is no target)
-uint32_t BatchedHandlerList::ProcessAll(void* apPath, void* arspResult, void* arpLocation, bool abWritable, void* apTraverser)
+// description (ours): (runs each handler in turn until one returns 0; 2 when there is no target)
+uint32_t BatchedHandlerList::DoCreateAsyncStream(void* apPath, void* arspResult, void* arpLocation, bool abWritable, void* apTraverser)
 {
     uint32_t uicount = uiNumPartitions;
     BatchedHandler* ppart = pPartitions;
@@ -1536,7 +1537,7 @@ struct LooseFileLocation {
 // Virtual table of an element; the process slot is at +0x38.  src: reasoned name
 struct ElementVtbl {
     void* pad000[7];
-    int (*process)(LooseFileLocation* self, void* arg2, void* arg3, void* arg4);   // +0x38
+    int (*DoGetInfo)(LooseFileLocation* self, void* arg2, void* arg3, void* arg4);   // +0x38
 };
 
 // Queue of elements processed in order.  src: reasoned name
@@ -1558,7 +1559,7 @@ int BSResource_CacheDrive_DoGetInfo_LocationTraverser(CacheDrive* self, void* ap
             --uicount;
             if (keepGoing == 0)
                 break;
-            keepGoing = ((ElementVtbl*)ppart->vtable)->process(ppart, apPath, arResult, apTraverser);
+            keepGoing = ((ElementVtbl*)ppart->vtable)->DoGetInfo(ppart, apPath, arResult, apTraverser);
             ppart = (LooseFileLocation*)((char*)ppart + 0x20);
         } while (uicount != 0);
     }
@@ -1583,7 +1584,7 @@ struct CacheRecordVTable {
     void* fn20;
     void* fn28;
     void* fn30;
-    int (*accepts)(CacheRecord* self, void* query, void* context, uint32_t zero);
+    int (*DoGetInfo)(CacheRecord* self, void* query, void* context, uint32_t zero);
 };
 
 struct CacheRecord {
@@ -1613,7 +1614,7 @@ int BSResource_CacheDrive_DoGetInfo_Location(CacheDrive* drive, void* apPath, vo
             --uicount;
             if (!allAccepted)
                 break;
-            allAccepted = ppart->vtable->accepts(ppart, apPath, arResult, 0);
+            allAccepted = ppart->vtable->DoGetInfo(ppart, apPath, arResult, 0);
             if (!allAccepted)
                 *arpLocation = ppart;
             ++ppart;

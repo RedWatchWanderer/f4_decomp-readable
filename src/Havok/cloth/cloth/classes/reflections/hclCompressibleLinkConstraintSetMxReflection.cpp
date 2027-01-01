@@ -314,7 +314,7 @@ struct AllocationDispatch
     void* allocate;
     void* resize;
     void* allocateBuffer;
-    void (*freeBlock)(BlockAllocator*, void*, int32_t);
+    void (*bufFree)(BlockAllocator*, void*, int32_t);
 };
 
 struct BlockAllocator
@@ -337,7 +337,7 @@ void RecordArray::hkArrayBase_hclCompressibleLinkConstraintSetMx_Single_clearAnd
     const int32_t storage = m_capacityAndFlags;
     if (storage >= 0)
     {
-        allocator->dispatch->freeBlock(allocator, m_data, (storage & 0x3fffffff) * 20u);
+        allocator->dispatch->bufFree(allocator, m_data, (storage & 0x3fffffff) * 20u);
     }
     m_data = 0;
     m_capacityAndFlags = INT32_MIN;

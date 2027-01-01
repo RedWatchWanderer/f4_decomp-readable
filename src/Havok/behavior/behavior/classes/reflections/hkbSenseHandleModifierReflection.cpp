@@ -109,9 +109,10 @@ void* getVtablehkbSenseHandleModifier()
 }   // namespace ns_getVtablehkbSenseHandleModifier
 
 // @f4 0x141de6f00
+// src: PDB 1.10.155 name hkbSenseHandleModifier::Range::~Range.
 // src: PC_PDB_2019 0x141de6f00
 
-void target(hkbClipTrigger* self) {
+void hkbSenseHandleModifier_Range_dtor(hkbClipTrigger* self) {
     if (self->m_pntr) {
         self->m_pntr->removeReference();
     }

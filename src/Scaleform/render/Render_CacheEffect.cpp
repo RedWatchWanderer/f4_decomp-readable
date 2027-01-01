@@ -3560,7 +3560,7 @@ struct VTable
 {
     void* pTraits;
     void (*pNext)(void*, void*);
-    void (*unk10)(void*, void*);
+    void (*Release)(void*, void*);
 };
 
 struct UserDataState
@@ -3593,13 +3593,13 @@ void UserDataEffect::rebuildBundles(UserDataState* state)
     sourceVtable->pNext(pair->first, sourceArg);
 
     VTable* ownerVtable = *(VTable**)StartEntry_Key.first;
-    ownerVtable->unk10(StartEntry_Key.first, StartEntry_Key.second);
+    ownerVtable->Release(StartEntry_Key.first, StartEntry_Key.second);
 
     StartEntry_Key.first = pair->first;
     StartEntry_Key.second = pair->second;
 
     VTable* finalVtable = *(VTable**)buffer[0];
-    finalVtable->unk10(buffer[0], buffer[1]);
+    finalVtable->Release(buffer[0], buffer[1]);
 }
 }   // namespace ns_Scaleform_Render_UserDataEffect_rebuildBundles
 

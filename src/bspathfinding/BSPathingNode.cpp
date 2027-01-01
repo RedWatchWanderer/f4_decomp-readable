@@ -290,7 +290,7 @@ class SavedChild {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual uint32_t GetSaveType();
+    virtual uint32_t GetType();
     virtual void Save(SaveStream* stream);
 };
 
@@ -313,7 +313,7 @@ void SavedVector::BSPathingNode_Write(SaveStream* stream) {
     stream->WriteFloat(y);
     stream->WriteFloat(z);
     if (child) {
-        uint32_t type = child->GetSaveType();
+        uint32_t type = child->GetType();
         stream->WriteUInt32(type);
         child->Save(stream);
     } else {

@@ -2875,7 +2875,7 @@ unsigned int BipedAnim_lambda_61e0ec46_operator_call(Object* apThis, unsigned __
 namespace ns_BipedAnim_lambda_bf3ef7aa_operator_call {
 struct Vtbl {
     uint64_t unk_field_1[8];
-    void* (__fastcall* func40)(void*);
+    void* (__fastcall* IsGeometry)(void*);
 };
 
 struct Obj {
@@ -2889,7 +2889,7 @@ struct Result {
 
 extern "C" bool BipedAnim_lambda_bf3ef7aa_operator_call(uint8_t** out, Obj* apObject)
 {
-    Result* pgeom = static_cast<Result*>(apObject->vtable->func40(apObject));
+    Result* pgeom = static_cast<Result*>(apObject->vtable->IsGeometry(apObject));
     if (pgeom != nullptr) {
         uint8_t* p = *out;
         *p = (pgeom->unk140 != 0) ? 1 : 0;
@@ -4761,9 +4761,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -4785,13 +4785,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_1de7ca08(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = BipedAnim_lambda_1de7ca08_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -5211,7 +5211,7 @@ OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_BipedAnim(OwnedRef** d
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5224,7 +5224,7 @@ namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5245,7 +5245,7 @@ NiPointer_ModelReferenceEffect* NiPointer_ModelReferenceEffect_operator_assign_B
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5266,7 +5266,7 @@ OwnedRef** NiPointer_NiNode_operator_assign_BipedAnim(OwnedRef** destination, Ow
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5280,7 +5280,7 @@ namespace ns_NiPointer_NiObject_operator_assign_BipedAnim {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5301,7 +5301,7 @@ NiPointer_NiObject* NiPointer_NiObject_operator_assign_BipedAnim(NiPointer_NiObj
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5322,7 +5322,7 @@ OwnedRef** NiPointer_NiTexture_operator_assign_BipedAnim(OwnedRef** destination,
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

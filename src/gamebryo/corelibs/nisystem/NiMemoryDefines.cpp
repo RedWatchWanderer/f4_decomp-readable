@@ -2527,7 +2527,7 @@ struct NiAllocator {
     virtual void* Allocate(uint64_t& stSizeInBytes, uint64_t& stAlignment, int32_t eEventType, bool bProvideAccurateSizeOnDeallocate, const char* pcFile, int32_t iLine, const char* pcFunction);
     virtual void Deallocate(void* pvMemory, int32_t eEventType, uint64_t stSizeInBytes);
     virtual void* Reallocate(void* pvMemory, uint64_t& stSizeInBytes, uint64_t& stAlignment, int32_t eEventType, bool bProvideAccurateSizeOnDeallocate, uint64_t stSizeCurrent, const char* pcFile, int32_t iLine, const int8_t* pcFunction);
-    virtual void* ExternalAllocate(uint64_t& stSizeInBytes, uint64_t& stAlignment, int32_t eEventType, bool bProvideAccurateSizeOnDeallocate, const char* pcFile, int32_t iLine, const char* pcFunction);
+    virtual void* AllocateExternal(uint64_t& stSizeInBytes, uint64_t& stAlignment, int32_t eEventType, bool bProvideAccurateSizeOnDeallocate, const char* pcFile, int32_t iLine, const char* pcFunction);
 };
 
 struct NiMemManager {
@@ -2549,7 +2549,7 @@ void* NiExternalMalloc(uint64_t stSizeInBytes)
     allocatorManager = (uint64_t)NiMemManager_ms_pkMemManager;
     allocator = *(uint64_t*)allocatorManager;
     vtable = *(uint64_t*)allocator;
-    return ((NiAllocator*)allocator)->ExternalAllocate(sizeValue, alignmentValue, 11, false, 0, -1, 0);
+    return ((NiAllocator*)allocator)->AllocateExternal(sizeValue, alignmentValue, 11, false, 0, -1, 0);
 }
 }   // namespace ns_NiExternalMalloc
 

@@ -974,6 +974,11 @@ struct MenuTopicManager {
     uint8_t unk00[0x14];
 };
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" bool MenuTopicManager_GetSpeakerAsActor(MenuTopicManager* self, void** arpActor)
 {
     void* result = nullptr;
@@ -992,8 +997,7 @@ extern "C" bool MenuTopicManager_GetSpeakerAsActor(MenuTopicManager* self, void*
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
     return ok;
@@ -1804,7 +1808,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x1d0];
-    const char* (*getText)(void* self);
+    const char* (*GetFormEditorID)(void* self);
 };
 
 struct Obj {
@@ -1817,7 +1821,7 @@ extern "C" void BSInputEnableManager_DebugNameFunctor_lambda_0183a108_operator_c
 {
     Obj* obj = *reinterpret_cast<Obj**>(*reinterpret_cast<void**>(self->rFunctor));
     uint32_t ebx = obj->iFormID;
-    const char* text = obj->vtable->getText(obj);
+    const char* text = obj->vtable->GetFormEditorID(obj);
     char buffer[0x100];
     BSsprintf_char_uint64(buffer, 0x100, "%s (%08X) now dialogue speaker", text, ebx);
     BSFixedString_operator_shl(out, buffer);

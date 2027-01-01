@@ -2286,7 +2286,7 @@ struct Setting;
 struct SettingDispatch
 {
     const void* inheritedFormMethods[58];
-    const char* (*GetName)(Setting* setting);
+    const char* (*GetFormEditorID)(Setting* setting);
 };
 
 struct Setting
@@ -2314,11 +2314,11 @@ void ConsoleLog_PrintLine(Console* console, const char* format, ...);
 uint32_t ShowGlobalHelp_operator_call(const SettingFilter* filter, Setting* apForm)
 {
     const char* nameFilter = filter->pHelpSearchString;
-    if (nameFilter && BSstristr_BGSModelMaterialSwap(apForm->dispatch->GetName(apForm), nameFilter))
+    if (nameFilter && BSstristr_BGSModelMaterialSwap(apForm->dispatch->GetFormEditorID(apForm), nameFilter))
     {
         Console* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         const double value = apForm->value;
-        const char* name = apForm->dispatch->GetName(apForm);
+        const char* name = apForm->dispatch->GetFormEditorID(apForm);
         ConsoleLog_PrintLine(console, "%s = %0.2f", name, value);
     }
     return BSContainer::Continue;
@@ -6963,8 +6963,8 @@ void* BSTSingletonSDMBase_QInstancePtr_UISaveLoadManager()
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_UISaveLoadManager
 
 // @f4 0x14054fcb0  bsscript/BSScriptPropertyTypeInfo.h:115
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool DwordAt30DiffersWithFFFFFFFF(const layout::BSScript_PropertyTypeInfo* fields) {
+// src: PDB 1.10.155 name BSScript::PropertyTypeInfo::QIsAutoProp; description (ours): compares an unsigned field with the requested or fixed value.
+bool BSScript_PropertyTypeInfo_QIsAutoProp(const layout::BSScript_PropertyTypeInfo* fields) {
     return fields->uiAutoVarIndex != 0xffffffff;
 }
 
@@ -7056,9 +7056,9 @@ float TESObjectTREE_QLeafFrequency(layout::TESObjectTREE* object)
 }
 
 // @f4 0x14054fda0  bscore/bsstring.h:514
-// src: reasoned — uses a cached length unless the word contains the scan
+// src: PDB 1.10.155 name BSStringT::QLength; description (ours): — uses a cached length unless the word contains the scan
 // sentinel.
-uint64_t GetCachedTextLength256(const void *buffer) {
+uint64_t BSStringT_char_FixedLengthMemoryManagementPol_QLength(const void *buffer) {
   const uint8_t *data = static_cast<const uint8_t *>(buffer);
   uint16_t length = *reinterpret_cast<const uint16_t *>(data + 0x208);
   if (length == 0xFFFF) {
@@ -7069,9 +7069,9 @@ uint64_t GetCachedTextLength256(const void *buffer) {
 }
 
 // @f4 0x14054fdd0  bscore/bsstring.h:514
-// src: reasoned — uses a cached length unless the word contains the scan
+// src: PDB 1.10.155 name BSStringT::QLength; description (ours): — uses a cached length unless the word contains the scan
 // sentinel.
-uint64_t GetCachedTextLength512(const void *buffer) {
+uint64_t BSStringT_char_FixedLengthMemoryManagementPol_QLength_2(const void *buffer) {
   const uint8_t *data = static_cast<const uint8_t *>(buffer);
   uint16_t length = *reinterpret_cast<const uint16_t *>(data + 0x408);
   if (length == 0xFFFF) {
@@ -7082,14 +7082,14 @@ uint64_t GetCachedTextLength512(const void *buffer) {
 }
 
 // @f4 0x14054fe00  bscore/bsstring.h:516
-// src: REASONED reads an unsigned field at a fixed offset.
-uint16_t ReadWordAt20A(const uint16_t* fields) {
+// src: PDB 1.10.155 name BSStringT::QMaxLength; description (ours): reads an unsigned field at a fixed offset.
+uint16_t BSStringT_char_FixedLengthMemoryManagementPol_QMaxLength_2(const uint16_t* fields) {
     return fields[261];
 }
 
 // @f4 0x14054fe10  bscore/bsstring.h:516
-// src: REASONED reads an unsigned field at a fixed offset.
-uint16_t ReadWordAt40A(const uint16_t* fields) {
+// src: PDB 1.10.155 name BSStringT::QMaxLength; description (ours): reads an unsigned field at a fixed offset.
+uint16_t BSStringT_char_FixedLengthMemoryManagementPol_QMaxLength_3(const uint16_t* fields) {
     return fields[517];
 }
 
@@ -7144,8 +7144,8 @@ unsigned __int64 ObjectTypeInfo::QNamedStates()
 }   // namespace ns_BSScript_ObjectTypeInfo_QNamedStates
 
 // @f4 0x14054fec0  gamebryo/corelibs/nimain/NiAVObject.h:259
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt10EBy1(const uint16_t* fields) {
+// src: PDB 1.10.155 name NiAVObject::QNoOcclusion; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t NiAVObject_QNoOcclusion(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[135]) & 0x1;
 }
 
@@ -7384,10 +7384,11 @@ void* BSTScatterTableKernel_QTerminatorAddr_BSFixedString_BSTSetKeyValuePolicy()
 }
 
 // @f4 0x1405500c0  bsshader/BSMeshCombinerComputeShader.h:62
+// src: PDB 1.10.155 name BSMeshCombinerComputeShader::QThreadsPerGroup.
 extern unsigned int BSMeshCombinerComputeShader_Threads2ExponentS;
 
 // src: reasoned - produces a one-bit mask using the global shift count.
-unsigned int GetGlobalBitMask()
+unsigned int BSMeshCombinerComputeShader_QThreadsPerGroup()
 {
     return 1u << BSMeshCombinerComputeShader_Threads2ExponentS;
 }

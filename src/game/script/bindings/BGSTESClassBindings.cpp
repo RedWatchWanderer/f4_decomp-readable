@@ -15,7 +15,7 @@ struct Holder {
 // Reports entry 13 as "Class".  src: STRING "Class"
 void GameScript_BindTESClassTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(13, "Class");
+    holder->pPtr->RegisterObjectType(13, "Class");
 }
 
 // @f4 0x142ada090  bsscript/bsscriptconstants.h:46

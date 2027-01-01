@@ -244,7 +244,7 @@ struct StringManager
 struct XMLSupportVTable
 {
     uint8_t pad00[0x58];
-    void* (*getITraits)(void*);
+    void* (*GetITraitsXML)(void*);
 };
 
 struct XMLSupport
@@ -292,7 +292,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_XML_toStringProto(const ThunkInfo& ti, 
     if (type >= 12 && type <= 15)
     {
         XMLSupport* support = vm.XMLSupport_;
-        void* traits = support->vtable->getITraits(support);
+        void* traits = support->vtable->GetITraitsXML(support);
         Class* cls = (Class*)Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(traits);
         Object* object = _this.object;
         if (object == Scaleform_GFx_AS3_Class_GetPrototype(cls))
@@ -16248,7 +16248,7 @@ namespace Scaleform
 					virtual void unk28();
 					virtual void unk30();
 					virtual void unk38();
-					virtual CheckResult unk40(Object& arObject);
+					virtual CheckResult SetupSlotValues(Object& arObject);
 				};
 
 				// src: PC_PDB_2019 Scaleform::GFx::AS3::ClassTraits::UserDefined
@@ -16295,7 +16295,7 @@ extern void* Scaleform_GFx_AS3_Classes_UserDefined_vftable;
 Scaleform::GFx::AS3::Classes::UserDefined::UserDefined(Scaleform::GFx::AS3::ClassTraits::UserDefined& t) : UDBase(t)
 {
 	vtable = &Scaleform_GFx_AS3_Classes_UserDefined_vftable;
-	if (t.unk40(*this).result) {
+	if (t.SetupSlotValues(*this).result) {
 		GetTraits().StoreScopeStack(
 			GetTraits().GetVM().callStack.GetSize() == 0 ? 0 : GetTraits().GetVM().GetCurrentCallFrame().scopeStackBase,
 			GetTraits().GetVM().ScopeStack);

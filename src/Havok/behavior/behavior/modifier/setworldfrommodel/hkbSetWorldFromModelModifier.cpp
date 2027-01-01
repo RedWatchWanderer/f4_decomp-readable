@@ -179,13 +179,13 @@ struct hkbSetWorldFromModelModifier
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23();
+    virtual void modify();
 };
 
 
 void hkbSetWorldFromModelModifier_predictiveModify(hkbSetWorldFromModelModifier* apArg1)
 {
-    apArg1->vf23();
+    apArg1->modify();
 }
 }   // namespace ns_hkbSetWorldFromModelModifier_predictiveModify
 
@@ -270,7 +270,7 @@ void hkbSetWorldFromModelModifier_operator_delete(GameObject* object, uint64_t i
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ef5f30

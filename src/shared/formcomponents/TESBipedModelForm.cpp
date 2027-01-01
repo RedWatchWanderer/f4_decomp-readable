@@ -507,6 +507,7 @@ const char* TESBipedModelForm::TESBipedModelForm_GetIcon_SEX( int32_t aeSex ) co
 }   // namespace ns_TESBipedModelForm_GetIcon_SEX
 
 // @f4 0x14014dc30  shared/formcomponents/TESBipedModelForm.cpp:360
+// src: PDB 1.10.155 name TESBipedModelForm::GetMessageIcon.
 extern uint32_t BSFixedString_QLength(const void *string);
 extern const char *BSFixedString_QString(const void *string);
 inline const void *PreferredTextSlot(const void *object, int32_t index) {
@@ -515,7 +516,7 @@ inline const void *PreferredTextSlot(const void *object, int32_t index) {
 }
 // src: reasoned — selects the preferred text slot with a fallback for an empty
 // alternate.
-const char *GetPreferredSlotText(const void *object, int32_t aeSex) {
+const char *TESBipedModelForm_GetMessageIcon(const void *object, int32_t aeSex) {
   if (!BSFixedString_QLength(PreferredTextSlot(object, aeSex)) && aeSex == SEX_FEMALE)
     aeSex = SEX_MALE;
   return BSFixedString_QString(PreferredTextSlot(object, aeSex));

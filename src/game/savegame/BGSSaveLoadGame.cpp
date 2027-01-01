@@ -325,7 +325,7 @@ struct FormMethods {
     void* baseMethods[18];
     void (*LoadGame)(TESForm*, BGSLoadFormBuffer*);
     void* otherMethods[39];
-    const char* (*GetEditorID)(TESForm*);
+    const char* (*GetFormEditorID)(TESForm*);
 };
 class TESFileArray;
 class TESForm {
@@ -404,7 +404,7 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
             const char* currentName = formEnumString[apForm->cFormType].name;
             const char* savedName = eformType < 159 ? formEnumString[eformType].name : "";
             SaveGameWarning_char("(Load Error) Form '%s' (%08X) was saved with form type %s, but currently has form type %s.  Its loading will be skipped.",
-                apForm->methods->GetEditorID(apForm), iformID,
+                apForm->methods->GetFormEditorID(apForm), iformID,
                 savedName, currentName);
             BGSSaveLoadChangesMap_RemoveChanges(pChangesMap, iformID);
             return false;
@@ -430,7 +430,7 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
             else if (pworld)
                 BGSSaveLoadReferencesMap_RemoveReference_NiPoint3(&ReferencesMap, pworld->iFormID, iformID, ref->location);
             else
-                SaveGameWarning_char("FORMS: No Worldspace or Cell could not be found while loading reference '%s' (%08X)", apForm->methods->GetEditorID(apForm), iformID);
+                SaveGameWarning_char("FORMS: No Worldspace or Cell could not be found while loading reference '%s' (%08X)", apForm->methods->GetFormEditorID(apForm), iformID);
             if (einitialDataType == 6)
                 BGSSaveLoadReferencesMap_RemoveMovedReference(&ReferencesMap, iformID);
         }
@@ -5086,15 +5086,16 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointe
 }
 
 // @f4 0x140ce3620  bscore/BSTScatterTable.h:171
-// A 32-byte element; +0x18 is an optional pointer.  src: reasoned name
+// src: PDB 1.10.155 name BSTScatterTableKernel::GetOccupied.
+// A 32-byte element; +0x18 is an optional pointer.
 struct Element {
     uint8_t m_pad00[0x18];
     void* pNext;  // +0x18
 };
 
 // Returns the first element in [begin, end) whose +0x18 pointer is null, or
-// end when none is.  src: reasoned name
-Element* FindEmptyElement(Element* apStart, Element* apEnd)
+// end when none is.
+Element* BSTScatterTableKernel_unsigned_int_BGSFormChanges_GetOccupied(Element* apStart, Element* apEnd)
 {
     for (;;) {
         bool stop = apStart >= apEnd || apStart->pNext != NULL;

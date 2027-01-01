@@ -185,10 +185,11 @@ bool PathingStreamLoadGame::PathingStreamLoadGame_DoRead_uchar(void* arRetByte)
 }   // namespace ns_PathingStreamLoadGame_DoRead_uchar
 
 // @f4 0x140f3fba0  game/ai/movement/PathingStreamSaveLoadGame.cpp:71
+// src: PDB 1.10.155 name PathingStreamLoadGame::DoRead.
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool Read2BytesFromBoundStream(const PathingStreamLoadGame* stream, void* arRetShort) {
+bool PathingStreamLoadGame_DoRead(const PathingStreamLoadGame* stream, void* arRetShort) {
     BGSLoadGameBuffer_LoadDataEndian(stream->apLoadGameBuffer, arRetShort, 2, 2);
     return true;
 }

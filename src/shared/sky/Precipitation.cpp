@@ -374,6 +374,11 @@ void* BSFixedString_QString(void*);
 int BSFixedString_QLength(void*);
 void* BSTextureDB_Request_char(void*, void*, unsigned char, unsigned char, int, int, unsigned char, unsigned char, unsigned char);
 
+struct NiTexture {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 void Precipitation::SetWetnessEnvMap(BSFixedString* arName)
 {
     if (arName->pData != WaterEnvMapName)
@@ -397,7 +402,7 @@ void Precipitation::SetWetnessEnvMap(BSFixedString* arName)
                 if (count0 == 0)
                 {
                     void* vtable = *(void**)value4;
-                    ((void(*)(void*))(((void**)vtable)[1]))(value4);
+                    reinterpret_cast<NiTexture*>(value4)->DeleteThis();
                 }
             }
         }

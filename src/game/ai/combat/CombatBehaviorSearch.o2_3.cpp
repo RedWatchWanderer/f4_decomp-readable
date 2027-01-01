@@ -7,6 +7,7 @@
 #include <float.h>
 
 // @f4 0x14119cc90  game/ai/combat/CombatBehaviorStack.inl:74
+// src: PDB 1.10.155 name CombatBehaviorStack::Allocate.
 // An offset into a RangeStream.
 struct RangeStreamRef {
     struct RangeStream* stream;
@@ -25,15 +26,15 @@ struct RangeStreamEntry {
 // A growable byte stream that hands out offsets into its storage.
 struct RangeStream {
     void CombatBehaviorStack_CheckBuffer(uint32_t newSize);
-    RangeStreamRef AppendEntry();
+    RangeStreamRef Allocate();
 
     char* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
 };
 
-// src: reasoned name (appends a 16-byte range entry to the stream and returns a reference to it)
-RangeStreamRef RangeStream::AppendEntry()
+// description (ours): (appends a 16-byte range entry to the stream and returns a reference to it)
+RangeStreamRef RangeStream::Allocate()
 {
     uint32_t newSize = uiSize + sizeof(RangeStreamEntry);
     CombatBehaviorStack_CheckBuffer(newSize);

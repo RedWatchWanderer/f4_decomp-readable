@@ -2378,10 +2378,10 @@ public:
     void *destroy;
     void (*DeleteThis)(bhkNPCollisionObject *);
     void *objectMethods[38];
-    void (*SetSceneObject)(bhkNPCollisionObject *, NiAVObject *);
+    void (*SetSceneGraphObject)(bhkNPCollisionObject *, NiAVObject *);
     void *bodyMethods[4];
     void (*CreateInstance)(bhkNPCollisionObject *, bhkWorld *);
-    void (*SetWorld)(bhkNPCollisionObject *, bhkWorld *);
+    void (*AddToWorld)(bhkNPCollisionObject *, bhkWorld *);
   } *methods;
   long m_uiRefCount;
   NiAVObject *m_pkSceneObject;
@@ -2467,9 +2467,9 @@ void Projectile::InitHavok() {
       MemoryContextScope context(65);
       NiPointer_bhkNPCollisionObject_operator_assign_FOCollisionListener(&spCollisionObject,
                     new bhkNPCollisionObjectUnlinked(0, *psystem));
-      spCollisionObject->methods->SetSceneObject(spCollisionObject, p3d);
+      spCollisionObject->methods->SetSceneGraphObject(spCollisionObject, p3d);
       spCollisionObject->methods->CreateInstance(spCollisionObject, pw);
-      spCollisionObject->methods->SetWorld(spCollisionObject, pw);
+      spCollisionObject->methods->AddToWorld(spCollisionObject, pw);
     }
     Projectile_HandleNew3D(this, p3d);
   }
@@ -5663,7 +5663,7 @@ class Actor {
 public:
   struct Methods {
     void *preceding[199];
-    float (*heading)(Actor *);
+    float (*GetHeading)(Actor *);
   };
   Methods *methods;
 };
@@ -5692,7 +5692,7 @@ class Projectile {
 public:
   struct Methods {
     void *preceding[140];
-    NiAVObject *(*get3D)(Projectile *);
+    NiAVObject *(*Get3D)(Projectile *);
   };
   Methods *methods;
   char reference[184];
@@ -5719,12 +5719,12 @@ void Projectile::AimProjectile() {
       float flooking = Actor_GetLooking(pPlayer);
       float heading = Actor_IsOnMount(pPlayer)
                           ? Actor_GetAimHeading(pPlayer)
-                          : pPlayer->methods->heading(pPlayer);
+                          : pPlayer->methods->GetHeading(pPlayer);
       PlayerCharacter_ApplyAutoAimActor(pPlayer, this, pfireObj, angle.z, angle.x, &position,
                     heading, flooking);
     }
     if (!flag(17)) {
-      NiAVObject *obj = methods->get3D(this);
+      NiAVObject *obj = methods->Get3D(this);
       if (obj) {
         obj->m_kLocal.m_Translate = position;
         NiMatrix3 rot;
@@ -6586,10 +6586,10 @@ public:
     void *referenceMethods[0xdc];
     bool (*getKillOnCollision)(Projectile *);
     void *projectileQueries[2];
-    bool (*getAllowMovement)(Projectile *);
-    unsigned (*getCollisionGroup)(Projectile *);
+    bool (*GetAllowMovement)(Projectile *);
+    unsigned (*GetCollisionGroup)(Projectile *);
     void *projectileActions[3];
-    unsigned (*addImpact)(Projectile *, const ImpactCreation &);
+    unsigned (*AddImpact)(Projectile *, const ImpactCreation &);
   };
   const Methods *dispatch() const { return *reinterpret_cast<const Methods *const *>(this); }
   char projectileState[0x150];
@@ -6644,7 +6644,7 @@ bool Projectile::HandleHits(const hknpAllHitsCollector &arCollector, const NiPoi
   for (int ihitnum = 0; bcontinueMoving && ihitnum < arCollector.getNumHits(); ++ihitnum) {
     const hknpCollisionResult *hit = &arCollector.getHits()[ihitnum];
     unsigned filter = hit->m_hitBodyInfo.m_shapeCollisionFilterInfo;
-    if ((filter >> 16) == dispatch()->getCollisionGroup(this))
+    if ((filter >> 16) == dispatch()->GetCollisionGroup(this))
       continue;
     bool bhitBipPhantom =
         (filter & 127) == 8 && world->spWorldNP->needsRaycast(hit->m_hitBodyInfo.m_shapeMaterialId);
@@ -6654,7 +6654,7 @@ bool Projectile::HandleHits(const hknpAllHitsCollector &arCollector, const NiPoi
     NiNode *bone = 0;
     if (bhitBipPhantom) {
       unsigned layer = BGSProjectile_GetCollisionLayer(reinterpret_cast<const BGSProjectile *>(data.pObjectReference));
-      CFilter pickFilter = {(layer & 127) | (dispatch()->getCollisionGroup(this) << 16)};
+      CFilter pickFilter = {(layer & 127) | (dispatch()->GetCollisionGroup(this) << 16)};
       bhkPickData actorPick(pickFilter, arFrom, arTo);
       hknpAllHitsCollector rayCollector;
       actorPick.pnpCollector = &rayCollector;
@@ -6705,7 +6705,7 @@ bool Projectile::HandleHits(const hknpAllHitsCollector &arCollector, const NiPoi
     bool spell = Projectile_HandleSpellCollision(this, pimpactCollideeRef, impactHitLocation, impactHitNormal, layer, materialID);
     ImpactCreation impactCData;
     Projectile_ImpactCreation_ctor(&impactCData, pimpactCollideeRef, *hit, spell);
-    bool bimpactAdded = dispatch()->addImpact(this, impactCData) != ~0u;
+    bool bimpactAdded = dispatch()->AddImpact(this, impactCData) != ~0u;
     if (!bimpactAdded && layer == 11 && !(static_cast<unsigned char>(uiFlags >> 40) & 1)) {
       uiFlags |= 1ull << 40;
       TaskQueueInterface_QueueWaterSplashEffects(TaskQueueInterface_pInstance, fProjectileDefaultWaterSplashSize_uValue_str, impactHitLocation);
@@ -6713,7 +6713,7 @@ bool Projectile::HandleHits(const hknpAllHitsCollector &arCollector, const NiPoi
     if (!bimpactAdded && pimpactCollideeRef) {
       Projectile_CheckTriggerBox(this, pimpactCollideeRef, layer);
     } else {
-      bcontinueMoving = dispatch()->getAllowMovement(this);
+      bcontinueMoving = dispatch()->GetAllowMovement(this);
       if (dispatch()->getKillOnCollision(this))
         Projectile_Kill(this);
     }

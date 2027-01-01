@@ -3306,7 +3306,7 @@ struct BSTValueRequestEvent_ViewCasterUpdateEvent;
 struct SinkDispatch
 {
     void (*destroy)(BSTValueRequestEvent_ViewCasterUpdateEvent*);
-    void (*receive)(BSTValueRequestEvent_ViewCasterUpdateEvent*, const RequestSnapshot*, uint32_t);
+    void (*ProcessEvent)(BSTValueRequestEvent_ViewCasterUpdateEvent*, const RequestSnapshot*, uint32_t);
 };
 struct BSTValueRequestEvent_ViewCasterUpdateEvent
 {
@@ -3331,12 +3331,12 @@ uint32_t RequestState::BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent(BS
     if (active)
     {
         RequestSnapshot snapshot(request);
-        sink->rValueEventSink->receive(sink, &snapshot, 0);
+        sink->rValueEventSink->ProcessEvent(sink, &snapshot, 0);
     }
     else
     {
         RequestSnapshot snapshot;
-        sink->rValueEventSink->receive(sink, &snapshot, 0);
+        sink->rValueEventSink->ProcessEvent(sink, &snapshot, 0);
     }
     guard.Leave();
     return Continue;

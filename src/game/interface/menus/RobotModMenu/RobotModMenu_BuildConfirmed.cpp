@@ -205,7 +205,7 @@ class RobotModMenu : public ExamineMenu {
     void *base[47];
     void (*Refresh)(RobotModMenu *, bool);
     void *more[15];
-    void (*RefreshList)(RobotModMenu *);
+    void (*UpdateModChoiceList)(RobotModMenu *);
   };
   Methods *methods() { return *reinterpret_cast<Methods **>(this); }
   char robotState[0x5a];
@@ -325,7 +325,7 @@ void RobotModMenu::BuildConfirmed(bool __formal) {
     if (bench && !foundLooseMod && hasParts)
       ItemCrafted_NotifyOfItemCrafted(bench, selected().pRecipe);
     BuildSharedContainer();
-    methods()->RefreshList(this);
+    methods()->UpdateModChoiceList(this);
     MenuValue entryList;
     choices.GetMember("entryList", &entryList);
     unsigned equipped = 0xffffffffu;

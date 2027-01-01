@@ -143,6 +143,7 @@ void BSDamageStage_UpdateDownwardPass(BSDamageStage* object)
 }   // namespace ns_BSDamageStage_UpdateDownwardPass
 
 // @f4 0x141cc0930  bsmain/BSDamageStage.cpp:151
+// src: PDB 1.10.155 name BSDamageStage::UpdateSelectedDownwardPass.
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68, field70, field78, field80, field88, field90, field98, fielda0, fielda8, fieldb0, fieldb8, fieldc0, fieldc8, fieldd0, fieldd8, fielde0, fielde8, fieldf0, fieldf8, field100;
@@ -151,7 +152,7 @@ struct Record
 extern void NiNode_UpdateSelectedDownwardPass(Record* record, void* context, unsigned int mode);
 
 // src: reasoned - forwards the update when flag bit zero is clear.
-void UpdateWhenFirstFlagClear(Record* record, void* UpdateData, unsigned int uFlags)
+void BSDamageStage_UpdateSelectedDownwardPass(Record* record, void* UpdateData, unsigned int uFlags)
 {
     if (!(record->flags & 1))
         NiNode_UpdateSelectedDownwardPass(record, UpdateData, uFlags);

@@ -2754,13 +2754,14 @@ void ExtraDataList::RemoveFollower(BSPointerHandle<Actor, BSUntypedPointerHandle
 }   // namespace ns_ExtraDataList_RemoveFollower
 
 // @f4 0x1400892e0  shared/extradata/ExtraDataList.cpp:11381
+// src: PDB 1.10.155 name ExtraDataList::GetTextData.
 class ExtraDataList;
 class BSExtraData;
 
 BSExtraData* ExtraDataList_GetExtraData(const ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kTextDisplayData and the locked ExtraDataList lookup.
-BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* list)
+BSExtraData* ExtraDataList_GetTextData(const ExtraDataList* list)
 {
     const unsigned char textDisplayDataType = 0x99;
     return ExtraDataList_GetExtraData(list, textDisplayDataType);
@@ -5264,7 +5265,7 @@ struct ResolverVTable {
     VTableSlot slot20, slot21, slot22, slot23, slot24, slot25, slot26, slot27;
     VTableSlot slot28, slot29, slot2a, slot2b, slot2c, slot2d, slot2e, slot2f;
     VTableSlot slot30, slot31, slot32;
-    void* (*resolveReference)(void* self);
+    void* (*IsReference)(void* self);
 };
 
 struct ReferenceResolver {
@@ -5292,7 +5293,7 @@ uint32_t* ExtraDataList_GetEnableStateParent(GameForm* form, uint32_t* __restric
                 GameForm* pmissing = ExtraDataList_GetExtraData(form, EXTRA_MISSING_REF_IDS);
                 ReferenceResolver* resolver = TESForm_GetFormByNumericID(pmissing->sourceId);
                 if (resolver) {
-                    void* pref = resolver->vtable->resolveReference(resolver);
+                    void* pref = resolver->vtable->IsReference(resolver);
                     if (pref) {
                         uint32_t resolved;
                         uint32_t* result = TESObjectREFR_GetHandle(pref, &resolved);
@@ -9938,12 +9939,13 @@ void RemoveMagicLightExtraData(ExtraDataList* list)
 }   // namespace ns_ExtraDataList_RemoveSpellEffectLightPtr
 
 // @f4 0x140094830  shared/extradata/ExtraDataList.cpp:7158
+// src: PDB 1.10.155 name ExtraDataList::RemoveLockPtr.
 class ExtraDataList;
 
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kLock type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveLockExtraData(ExtraDataList* list)
+bool ExtraDataList_RemoveLockPtr(ExtraDataList* list)
 {
     const unsigned char lockType = 0x2a;
     return ExtraDataList_RemoveExtra_uchar(list, lockType);
@@ -10402,12 +10404,13 @@ void RemoveOutfitItemExtraData(ExtraDataList* list)
 }   // namespace ns_ExtraDataList_RemoveOutfitItemExtra
 
 // @f4 0x140094c50  shared/extradata/ExtraDataList.cpp:8398
+// src: PDB 1.10.155 name ExtraDataList::RemoveExtraRunOncePackageList.
 class ExtraDataList;
 
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kRunOncePackages type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-void RemoveRunOncePackagesExtraData(ExtraDataList* list)
+void ExtraDataList_RemoveExtraRunOncePackageList(ExtraDataList* list)
 {
     const unsigned char runOncePackagesType = 0x1b;
     ExtraDataList_RemoveExtra_uchar(list, runOncePackagesType);

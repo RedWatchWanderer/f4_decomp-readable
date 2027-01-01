@@ -4,11 +4,11 @@
 struct VirtualObject
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown018();
     virtual void unknown020();
     virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
+    virtual uint64_t DoWrite(void* context, int count);
     uint64_t total;
 };

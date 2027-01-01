@@ -2307,7 +2307,7 @@ struct IObjectHandlePolicy
     virtual uint64_t GetHandleForObject(unsigned int type, const void* object) const;
     virtual bool HasParent(uint64_t handle) const;
     virtual uint64_t GetParentHandle(uint64_t handle) const;
-    virtual uint64_t GetSaveRemappedHandle(uint64_t handle) const;
+    virtual uint64_t GetHandleScriptsMovedFrom(uint64_t handle) const;
     virtual void Unk58();
     virtual void* GetObjectForHandle(unsigned int type, uint64_t handle) const;
     virtual void PersistHandle(uint64_t handle);

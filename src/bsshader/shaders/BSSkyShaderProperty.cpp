@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "shared/FixedString.h"
 #include "fields/BSSkyShaderProperty.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x14287beb0  bsshader/shaders/BSSkyShaderProperty.cpp:150
 namespace ns_BSSkyShaderProperty_CreateClone {
@@ -82,21 +83,6 @@ void BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
 
 // @f4 0x14287bfe0  bsshader/shaders/BSSkyShaderProperty.cpp:26
 namespace ns_BSSkyShaderProperty_LoadBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);   // slot 5
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its input stream at +0x398)
 struct NiStream {
     uint8_t unk000[0x398];
@@ -171,24 +157,6 @@ void BSSkyShaderProperty_RegisterStreamables(void)
 
 // @f4 0x14287c0b0  bsshader/shaders/BSSkyShaderProperty.cpp:49
 namespace ns_BSSkyShaderProperty_SaveBinary {
-struct NiBinaryStream {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual size_t DoWrite(const void* data, uint32_t size);
-
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream {
     char unknown[0x3a0];
     NiBinaryStream* m_pkOstr;

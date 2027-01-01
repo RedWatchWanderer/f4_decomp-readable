@@ -432,7 +432,7 @@ struct BSScrapArray_BSISoundDescriptor_Resolution {
 // The sound definition's virtual table; slot 1 starts the sound.  src: reasoned name
 struct SoundDefVTable {
     void* m_pad000;
-    bool (*m_pMethod1)(void* self, void* a2, float a3, void* a4);   // +0x08
+    bool (*DoResolve)(void* self, void* a2, float a3, void* a4);   // +0x08
 };
 
 // The sound definition.  src: RTTI (BGSStandardSoundDef)
@@ -446,7 +446,7 @@ bool BGSStandardSoundDef_DoMultiResolve(BGSAutoWeaponSoundDef* self, BSScrapArra
     BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(arResolutionA, 1);
 
     void* field8 = arResolutionA->pBuffer;
-    return self->m_pVTable->m_pMethod1(self, field8, 0.0f, apData);
+    return self->m_pVTable->DoResolve(self, field8, 0.0f, apData);
 }
 }   // namespace ns_BGSAutoWeaponSoundDef_DoMultiResolve
 
