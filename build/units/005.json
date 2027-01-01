@@ -202876,7 +202876,7 @@
 },
 {
 "address":"0x140b84340",
-"symbol":"?TerminalHolotapeMenu_ctor@ns_TerminalHolotapeMenu_ctor@@YAPEAUTerminalHolotapeMenu@1@PEAU21@@Z",
+"symbol":"?TerminalHolotapeMenu_ctor@ns_TerminalHolotapeMenu_ctor@@YAPEAUTerminalHolotapeMenu@1@PEAU21@AEBVUIMessage@@@Z",
 "size":91
 },
 {
@@ -203427,7 +203427,7 @@
 "?HolotapeMenu_QuitMinigameMenuTitleKeySC@ns_atexit_HolotapeMenu_QuitMinigameMenuTitleKeySC@@3DA":"0x145a67e28",
 "?HolotapeMenu_QuitMinigameMenuTitleKeySC@ns_init_HolotapeMenu_QuitMinigameMenuTitleKeySC@@3UBSFixedString@1@A":"0x145a67e28",
 "?HolotapeMenu_ctor@ns_PipboyHolotapeMenu_ctor@@YAXPEAUPipboyHolotapeMenu@1@PEBX@Z":"0x140b822a0",
-"?HolotapeMenu_ctor@ns_TerminalHolotapeMenu_ctor@@YAXXZ":"0x140b822a0",
+"?HolotapeMenu_ctor@ns_TerminalHolotapeMenu_ctor@@YAXPEAUTerminalHolotapeMenu@1@AEBVUIMessage@@@Z":"0x140b822a0",
 "?HolotapeMenu_dtor@ns_PipboyHolotapeMenu_dtor@@YAXPEAUObject@1@@Z":"0x140b824f0",
 "?HolotapeMenu_dtor@ns_PipboyHolotapeMenu_dtor@@YAXPEAUPipboyHolotapeMenu@1@@Z":"0x140b824f0",
 "?HolotapeMenu_dtor@ns_PipboyHolotapeMenu_scalar_deleting_dtor@@YAXPEAUObject@1@@Z":"0x140b824f0",

@@ -174319,7 +174319,7 @@
 },
 {
 "address":"0x141024a20",
-"symbol":"?CombatMember_SaveGame@@YAXPEAX0@Z",
+"symbol":"?CombatMember_SaveGame@@YAXPEAX0PEBVCombatGroup@@@Z",
 "size":43
 },
 {

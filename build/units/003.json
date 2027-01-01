@@ -36758,7 +36758,7 @@
 "functions":[
 {
 "address":"0x142825580",
-"symbol":"?BSGrassShaderProperty_CopyMembers@@YAXPEAUObject@@PEAUArg1@@@Z",
+"symbol":"?BSGrassShaderProperty_CopyMembers@@YAXPEAUObject@@PEAUArg1@@AEAVNiCloningProcess@@@Z",
 "size":56
 },
 {
@@ -36905,7 +36905,7 @@
 "?BSImagespaceShaderLensFlare_SceneLights@ns_init_BSImagespaceShaderLensFlare_SceneLights@@3PAEA":"0x146722bf0",
 "?BSImagespaceShaderLensFlare_SceneLights_iSize@ns_init_BSImagespaceShaderLensFlare_SceneLights@@3PAEA":"0x146722c00",
 "?BSLightingShaderMaterialBase_vftable@ns_BSLightingShaderMaterialBase_dtor@@3PAEA":"0x143095dc8",
-"?BSLightingShaderProperty_CopyMembers@@YAXXZ":"0x1427cc240",
+"?BSLightingShaderProperty_CopyMembers@@YAXPEAUObject@@PEAUArg1@@AEAVNiCloningProcess@@@Z":"0x1427cc240",
 "?BSLightingShaderProperty_CopyMembers@ns_BSGrassShaderProperty_CopyMembers@@YAXXZ":"0x1427cc240",
 "?BSLightingShaderProperty_LoadBinary@@YAXXZ":"0x1427cc390",
 "?BSLightingShaderProperty_LoadBinary@ns_BSGrassShaderProperty_LoadBinary@@YAXXZ":"0x1427cc390",

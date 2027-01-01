@@ -217516,7 +217516,7 @@
 },
 {
 "address":"0x14280bf30",
-"symbol":"?BSTScatterTable_ctor_NiPointer_NiAVObject@ns_BSTScatterTable_ctor_NiPointer_NiAVObject@@YAPEAXPEAX@Z",
+"symbol":"?BSTScatterTable_ctor_NiPointer_NiAVObject@ns_BSTScatterTable_ctor_NiPointer_NiAVObject@@YAPEAXPEAXI@Z",
 "size":23
 },
 {
@@ -218162,7 +218162,7 @@
 "?BSTScatterTableBase_ctor_NiPointer_NiAVObject@ns_BSTDefaultScatterTable_unsigned_int_NiPointer_NiAVObject_ctor@@YAXPEAXI@Z":"0x14280bf90",
 "?BSTScatterTableBase_ctor_NiPointer_NiAVObject@ns_BSTHashMapBase_ctor_NiPointer_NiAVObject@@YAXPEAXI@Z":"0x14280bf90",
 "?BSTScatterTableBase_ctor_NiPointer_NiAVObject@ns_BSTHashMap_unsigned_int_NiPointer_NiAVObject_BSTDefaultScatterTable_ctor@@YAXPEAX@Z":"0x14280bf90",
-"?BSTScatterTableBase_ctor_NiPointer_NiAVObject@ns_BSTScatterTable_ctor_NiPointer_NiAVObject@@YAXXZ":"0x14280bf90",
+"?BSTScatterTableBase_ctor_NiPointer_NiAVObject@ns_BSTScatterTable_ctor_NiPointer_NiAVObject@@YAXPEAXI@Z":"0x14280bf90",
 "?BSTScatterTableBase_dtor_BSReloadShaderI@ns_atexit_BSShaderManager_ShaderLoaderMap@@YAXPEAX@Z":"0x1427d83d0",
 "?BSTScatterTableBase_dtor_BSTTuple_bool@ns_atexit_BSPreCulledObjects_IDtoCallbackMap@@YAXPEAX@Z":"0x14280c3e0",
 "?BSTScatterTableBase_dtor_NiAVObject_BSTSetKeyValuePolicy@@YAXPEAX@Z":"0x1427b3d50",

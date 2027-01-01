@@ -70282,7 +70282,7 @@
 },
 {
 "address":"0x140c5fc10",
-"symbol":"?ImmunityEffect_ctor@ns_ImmunityEffect_ctor@@YAPEADPEAD@Z",
+"symbol":"?ImmunityEffect_ctor@ns_ImmunityEffect_ctor@@YAPEADPEADPEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "size":67
 },
 {
@@ -70605,7 +70605,7 @@
 "?SubgraphIdentifier_ctor_uint64@ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicCaster@@YAXPEAXH@Z":"0x1414a5bf0",
 "?SubgraphIdentifier_ctor_uint64@ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicLight@@YAXPEAXH@Z":"0x1414a5bf0",
 "?SubgraphIdentifier_ctor_uint64@ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicTarget@@YAXPEAXH@Z":"0x1414a5bf0",
-"?ValueModifierEffect_ctor@ns_ImmunityEffect_ctor@@YAXXZ":"0x140c8a820",
+"?ValueModifierEffect_ctor@ns_ImmunityEffect_ctor@@YAXPEADPEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z":"0x140c8a820",
 "?ValueModifierEffect_ctor@ns_InvisibilityEffect_ctor@@YAXPEAUCombatInventoryItem@1@@Z":"0x140c8a820",
 "?atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ImmunityEffect@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ImmunityEffect@@YAXXZ":"0x142bd51a0",
 "?atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect@@YAXXZ":"0x142bd5230",
@@ -94006,7 +94006,7 @@
 },
 {
 "address":"0x140c84c10",
-"symbol":"?StimpakEffect_ctor@ns_StimpakEffect_ctor@@YAPEAUStimpakEffect@1@PEAU21@@Z",
+"symbol":"?StimpakEffect_ctor@ns_StimpakEffect_ctor@@YAPEAUStimpakEffect@1@PEAU21@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "size":59
 },
 {
@@ -94333,7 +94333,7 @@
 "?DestroyNiPtrArray@ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueModifierEffect@@YAXXZ":"0x142bd6480",
 "?DualValueModifierEffect_LoadGame@@YAXXZ":"0x140c5cc00",
 "?DualValueModifierEffect_LoadGame@ns_StimpakEffect_LoadGame@@YAXXZ":"0x140c5cc00",
-"?DualValueModifierEffect_ctor@ns_StimpakEffect_ctor@@YAXXZ":"0x140c5ca40",
+"?DualValueModifierEffect_ctor@ns_StimpakEffect_ctor@@YAXPEAUStimpakEffect@1@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z":"0x140c5ca40",
 "?EmptyIdentifierSC_ScriptEffect@ns_init_SubgraphDataUtils_EmptyIdentifierSC_ScriptEffect@@3PAEA":"0x145a6ad20",
 "?EmptyIdentifierSC_ShaderReferenceEffect@ns_init_SubgraphDataUtils_EmptyIdentifierSC_ShaderReferenceEffect@@3PAEA":"0x145a6ad80",
 "?EmptyIdentifierSC_SlowTimeEffect@ns_init_SubgraphDataUtils_EmptyIdentifierSC_SlowTimeEffect@@3PAEA":"0x145a6add0",

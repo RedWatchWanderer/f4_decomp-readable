@@ -278,14 +278,14 @@ bool ImmunityEffect_lambda_aeed3b54_helper_func_cdecl(ManagedObject* const& aHan
 
 // @f4 0x140c5fc10  game/magic/ImmunityEffect.cpp:34
 namespace ns_ImmunityEffect_ctor {
-void ValueModifierEffect_ctor();
+void ValueModifierEffect_ctor(char*, Actor*, MagicItem*, EffectItem*);
 layout::EffectSetting* ActiveEffect_QEffectSetting(char*);
 extern char ImmunityEffect_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* ImmunityEffect_ctor(char* self)
+char* ImmunityEffect_ctor(char* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor();
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     *reinterpret_cast<char**>(self) = ImmunityEffect_vftable;
     layout::EffectSetting* result2 = ActiveEffect_QEffectSetting(self);
     TESForm* pform = result2->data.pAssociatedForm;

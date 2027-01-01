@@ -836,12 +836,12 @@ void CombatMember::MergeData(CombatMember* arCombatMember) {
 
 // @f4 0x141024a20  game/ai/combat/CombatGroup.cpp:407
 extern "C" {
-    void CombatActor_SaveGame(void* param);
+    void CombatActor_SaveGame(void* param, void*, const CombatGroup*);
     void CombatObjectT_Save_CombatObject(void* param1, void* param2);
 }
 
-void CombatMember_SaveGame(void* self, void* apSaveGameBuffer) {
-    CombatActor_SaveGame(self);
+void CombatMember_SaveGame(void* self, void* apSaveGameBuffer, const CombatGroup* apGroup) {
+    CombatActor_SaveGame(self, apSaveGameBuffer, apGroup);
     void* arg_rdx = *(void* *)&((fields::CombatMember *)self)->spCluster_m_pObject;
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, arg_rdx);
 }

@@ -1703,15 +1703,15 @@ struct TerminalHolotapeMenu
 extern void* TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler[];
 extern void* TerminalHolotapeMenu_vftable_BSInputEventUser[];
 extern void* TerminalHolotapeMenu_vftable[];
-void HolotapeMenu_ctor();
+void HolotapeMenu_ctor(TerminalHolotapeMenu*, const UIMessage&);
 unsigned __int64 InterfaceStrings_QTerminalMenu();
 void BSFixedString_operator_assign(void*, unsigned __int64);
 void TESAudio_ActivateCategoryDucking(unsigned int);
 void TerminalMenuUtils_PlayHolotapeMovie(unsigned __int64);
 
-TerminalHolotapeMenu* TerminalHolotapeMenu_ctor(TerminalHolotapeMenu* apThis)
+TerminalHolotapeMenu* TerminalHolotapeMenu_ctor(TerminalHolotapeMenu* apThis, const UIMessage& arMessage)
 {
-	HolotapeMenu_ctor();
+	HolotapeMenu_ctor(apThis, arMessage);
 	apThis->pVtable = TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = TerminalHolotapeMenu_vftable_BSInputEventUser;
 	apThis->pVtablee0 = TerminalHolotapeMenu_vftable;

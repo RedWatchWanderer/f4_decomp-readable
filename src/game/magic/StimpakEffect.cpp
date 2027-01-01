@@ -401,12 +401,12 @@ struct Result1
 };
 
 extern void* StimpakEffect_vftable[];
-void DualValueModifierEffect_ctor();
+void DualValueModifierEffect_ctor(StimpakEffect*, Actor*, MagicItem*, EffectItem*);
 Result1* BSTSingletonImplicit_ActorValue_QInstance();
 
-StimpakEffect* StimpakEffect_ctor(StimpakEffect* apThis)
+StimpakEffect* StimpakEffect_ctor(StimpakEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-	DualValueModifierEffect_ctor();
+	DualValueModifierEffect_ctor(apThis, apCaster, apSpell, apEffect);
 	apThis->pVtable = StimpakEffect_vftable;
 	apThis->EssentialTeammate = 0;
 	Result1* instance = BSTSingletonImplicit_ActorValue_QInstance();

@@ -2689,10 +2689,10 @@ void* BSTObjectArena_ctor_BSPreCulledObjects(void* apArg1)
 
 // @f4 0x14280bf30  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_NiPointer_NiAVObject {
-void BSTScatterTableBase_ctor_NiPointer_NiAVObject();
+void BSTScatterTableBase_ctor_NiPointer_NiAVObject(void *, unsigned int);
 
-void *BSTScatterTable_ctor_NiPointer_NiAVObject(void *object) {
-  BSTScatterTableBase_ctor_NiPointer_NiAVObject();
+void *BSTScatterTable_ctor_NiPointer_NiAVObject(void *object, unsigned int auiSize) {
+  BSTScatterTableBase_ctor_NiPointer_NiAVObject(object, auiSize);
   return object;
 }
 }   // namespace ns_BSTScatterTable_ctor_NiPointer_NiAVObject
