@@ -1105,11 +1105,11 @@ const NiRTTI* BSValueNode::GetRTTI() const
 
 // @f4 0x141caeb00  bsmain/BSValueNode.h:61
 // src: PDB 1.10.155 name BSValueNode::SetBillboardWorldZ; description (ours): sets or clears one field bit according to the requested state.
-void BSValueNode_SetBillboardWorldZ(uint8_t* fields, bool abBillboard) {
+void BSValueNode_SetBillboardWorldZ(BSValueNode* fields, bool abBillboard) {
     if (abBillboard) {
-        fields[320] |= 0x1;
+        reinterpret_cast<uint8_t&>(fields->m_uFlags) |= 0x1;
     } else {
-        fields[320] &= ~0x1;
+        reinterpret_cast<uint8_t&>(fields->m_uFlags) &= ~0x1;
     }
 }
 

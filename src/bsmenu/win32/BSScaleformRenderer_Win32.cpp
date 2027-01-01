@@ -1861,15 +1861,27 @@ template unsigned int BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArr
 template unsigned int BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14204ecb0  Scaleform/src/render/Render_Image.h:1157
+namespace Scaleform
+{
+namespace Render
+{
+struct TextureManager
+{
+    char pad0[0x30];
+    int64_t RenderThreadId; // +0x30
+};
+}
+}
+
 extern uint64_t Scaleform_GetCurrentThreadId(void);
 
 uint8_t Scaleform_Render_TextureManager_CanCreateTextureCurrentThread(int64_t self)
 {
   int64_t currentThreadId;
 
-  if (*(int64_t *)(self + 0x30) != 0) {
+  if (reinterpret_cast<Scaleform::Render::TextureManager*>(self)->RenderThreadId != 0) {
     currentThreadId = Scaleform_GetCurrentThreadId();
-    if (currentThreadId != *(int64_t *)(self + 0x30)) {
+    if (currentThreadId != reinterpret_cast<Scaleform::Render::TextureManager*>(self)->RenderThreadId) {
       return 0;
     }
   }

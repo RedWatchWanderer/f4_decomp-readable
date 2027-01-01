@@ -3262,6 +3262,21 @@ void Capabilities::avHardwareDisableGet(bool&)
 // @f4 0x1422aaba0  Scaleform/gfx/as3/obj/system/as3_obj_system_applicationdomain.cpp:150
 // src: PC_PDB_2019 0x1422aaba0 (declaration types; members are read and written at byte offsets)
 
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Traits
+{
+    char pad0[0x80];
+    uint64_t pVM; // +0x80
+};
+}
+}
+}
+
 struct Instances_fl_system_ApplicationDomain
 {
     char pad0[0x20];
@@ -3321,7 +3336,7 @@ void Scaleform_GFx_AS3_Classes_fl_system_ApplicationDomain_currentDomainGet(uint
     }
     uint64_t t7 = *(uint64_t*)(self + 0x28);
     uint64_t t8 = *(uint64_t*)(result);
-    uint64_t t9 = *(uint64_t*)((uint8_t*)t7 + 0x80);
+    uint64_t t9 = reinterpret_cast<Scaleform::GFx::AS3::Traits*>(t7)->pVM;
     uint64_t t10 = *(uint64_t*)((uint8_t*)t9 + 0x1a0);
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAppDomain_SetPtr((uint8_t*)(t8 + (uint64_t)0x40), (uint8_t*)t10);
 }
@@ -3846,13 +3861,34 @@ void Capabilities::hasEmbeddedVideoGet(bool&)
 
 // @f4 0x1422ab1f0  Scaleform/gfx/as3/obj/system/as3_obj_system_capabilities.cpp:76
 namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasIMEGet {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Classes
+{
+namespace fl_system
+{
+struct Capabilities
+{
+    char pad0[0x28];
+    int64_t pTraits; // +0x28
+};
+}
+}
+}
+}
+}
+
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern void Scaleform_RefCountImpl_Release(uint64_t);
 
 void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasIMEGet(int64_t self,uint64_t result)
 {
   int64_t value1 = *(int64_t *)
-           (*(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x28) + 0x80) + 0x2d0) + 0x10);
+           (*(int64_t *)(*(int64_t *)(reinterpret_cast<Scaleform::GFx::AS3::Classes::fl_system::Capabilities*>(self)->pTraits + 0x80) + 0x2d0) + 0x10);
   value1 = ((Callback2R)(*(uint64_t *)(*(int64_t *)(value1 + 0x10) + 0x18)))((uint64_t)(value1 + 0x10), (uint64_t)(0x1b));
   if (value1 != 0) {
     Scaleform_RefCountImpl_Release((uint64_t)(value1));
@@ -4120,6 +4156,29 @@ void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_osGet(void*, Scaleform::GF
 // @f4 0x1422ab480  Scaleform/gfx/as3/obj/system/as3_obj_system_applicationdomain.cpp:51
 namespace ns_Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_parentDomainGet {
 // rewrite: vol (insights L0646)
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_system
+{
+struct ApplicationDomain
+{
+    char pad0[0x28];
+    uint64_t pTraits; // +0x28
+    char pad30[0x10];
+    uint64_t VMDomain; // +0x40
+};
+}
+}
+}
+}
+}
+
 struct Instances_fl_system_ApplicationDomain
 {
     char pad0[0x20];
@@ -4154,7 +4213,7 @@ void Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_parentDomainGet(uin
     uint64_t t6;
     uint8_t* frameAppDomain;
     uint64_t t8;
-    uint64_t t0 = *(uint64_t*)(self + 0x40);
+    uint64_t t0 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_system::ApplicationDomain*>(self)->VMDomain;
     uint64_t parent = Scaleform_GFx_AS3_VMAppDomain_GetParent(t0);
     if (parent == (uint64_t)0) {
         t2 = *(uint64_t*)(result);
@@ -4175,7 +4234,7 @@ void Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_parentDomainGet(uin
             return;
         }
     } else {
-        t3 = *(uint64_t*)(self + 0x28);
+        t3 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_system::ApplicationDomain*>(self)->pTraits;
         alloc = Scaleform_GFx_AS3_Traits_Alloc((uint8_t*)t3);
         if ((uint64_t)alloc != (uint64_t)0) {
             Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(alloc, (uint8_t*)t3);

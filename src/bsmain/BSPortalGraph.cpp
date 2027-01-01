@@ -38,6 +38,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/BSPortalGraphEntry.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -424,12 +425,13 @@ public:
 
 void BSPortalGraphEntry_SetPortalGraph(uint64_t self, uint64_t apPortalGraph)
 {
-    *reinterpret_cast<uint64_t*>(self + 0x10) = apPortalGraph;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    BSPortalGraphEntry* pThis = reinterpret_cast<BSPortalGraphEntry*>(self);
+    reinterpret_cast<uint64_t&>(pThis->pPortalGraph) = apPortalGraph;
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(pThis->spMultiBoundRoomRoot);
     if (value2 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
+    reinterpret_cast<uint64_t&>(pThis->spMultiBoundRoomRoot) = 0;
     const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return;
@@ -950,24 +952,33 @@ void BSPortalGraph::RemoveRoom(BSMultiBoundRoom* apRoom) {
 
 // @f4 0x141cbc970  bsmain/BSPortalGraph.cpp:278
 namespace ns_BSPortalGraph_AddPortal {
+struct BSPortalGraph
+{
+    char pad0[0x28];
+    uint64_t lPortalList_m_pkHead; // +0x28
+    uint64_t lPortalList_m_pkTail; // +0x30
+    uint32_t lPortalList_m_kAllocator; // +0x38
+};
+
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 
 void BSPortalGraph_AddPortal(uint64_t self, uint64_t apPortal)
 {
+    BSPortalGraph* pThis = reinterpret_cast<BSPortalGraph*>(self);
     if (apPortal != 0) {
         const uint64_t callResult301 = BSPointerAllocator_Allocate((self + 0x38));
         *reinterpret_cast<uint64_t*>(callResult301 + 0x10) = apPortal;
         *reinterpret_cast<uint64_t*>(callResult301) = 0;
-        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        const uint64_t value461 = pThis->lPortalList_m_pkTail;
         *reinterpret_cast<uint64_t*>(callResult301 + 0x8) = value461;
-        const uint64_t value541 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        const uint64_t value541 = pThis->lPortalList_m_pkTail;
         if (value541 != 0) {
             *reinterpret_cast<uint64_t*>(value541) = callResult301;
         } else {
-            *reinterpret_cast<uint64_t*>(self + 0x28) = callResult301;
+            pThis->lPortalList_m_pkHead = callResult301;
         }
-        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) + 1);
-        *reinterpret_cast<uint64_t*>(self + 0x30) = callResult301;
+        pThis->lPortalList_m_kAllocator = (pThis->lPortalList_m_kAllocator + 1);
+        pThis->lPortalList_m_pkTail = callResult301;
     }
 }
 }   // namespace ns_BSPortalGraph_AddPortal

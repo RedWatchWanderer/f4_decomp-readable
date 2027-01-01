@@ -4677,13 +4677,25 @@ void Scaleform_Render_TreeNodeArray_allocByCapacity(uint64_t self,unsigned __int
 }   // namespace ns_Scaleform_Render_TreeNodeArray_allocByCapacity
 
 // @f4 0x1421cfc50  Scaleform/render/Render_TreeNode.cpp:281
+namespace Scaleform
+{
+namespace Render
+{
+struct TreeNode
+{
+    char pad0[0x20];
+    uint64_t pParent; // +0x20
+};
+}
+}
+
 extern void Scaleform_Render_Matrix2x4_float_Append(uint64_t, uint64_t);
 
 void Scaleform_Render_TreeNode_appendAncestorMatrices(int64_t self,uint64_t m)
 {
   uint64_t value1;
 
-  for (value1 = *(uint64_t *)(self + 0x20); value1 != 0; value1 = *(uint64_t *)(value1 + 0x20)) {
+  for (value1 = reinterpret_cast<Scaleform::Render::TreeNode*>(self)->pParent; value1 != 0; value1 = *(uint64_t *)(value1 + 0x20)) {
     Scaleform_Render_Matrix2x4_float_Append(m, (uint64_t)(*(int64_t *)
                            (*(int64_t *)((value1 & 0xfffffffffffff000) + 0x20) + 0x28 +
                            ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) - 0x38) / 0x38 &

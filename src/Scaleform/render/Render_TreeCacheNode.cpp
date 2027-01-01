@@ -1008,6 +1008,36 @@ void TreeCacheRoot::Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth() {
 }   // namespace ns_Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth
 
 // @f4 0x142360c50  Scaleform/render/Render_TreeCacheNode.cpp:2000
+namespace Scaleform
+{
+namespace Render
+{
+struct Renderer2DImpl
+{
+    char pad0[0x50];
+    __int64 pHal; // +0x50
+};
+}
+}
+
+namespace Scaleform
+{
+namespace Render
+{
+struct TreeCacheRoot
+{
+    char pad0[0x20];
+    __int64 pNode; // +0x20
+    __int64 pRenderer2D; // +0x28
+    char pad30[0x1A];
+    unsigned short Flags; // +0x4A
+    char pad4C[0x34];
+    __int64 CachedChildPattern_pFirst; // +0x80
+    __int64 CachedChildPattern_pLast; // +0x88
+};
+}
+}
+
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -1049,6 +1079,7 @@ void Scaleform_Render_HAL_EndDisplay(__int64);
 
 void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
 {
+    Scaleform::Render::TreeCacheRoot* pThis = reinterpret_cast<Scaleform::Render::TreeCacheRoot*>(obj);
     struct Locals {
         __int64 first;
         __int64 second;
@@ -1057,34 +1088,34 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
     __int64 ptr4;
     __int64 value4;
     int value5;
-    unsigned int value = *(unsigned short*)(obj + 0x4a);
+    unsigned int value = pThis->Flags;
     if (((unsigned char)(unsigned int)(unsigned char)value & 3) != 1) {
         if (((unsigned char)value & 64) == 0) return;
     }
-    __int64 value2 = *(__int64*)(obj + 0x20);
+    __int64 value2 = pThis->pNode;
     __int64 ptr = value2 & -4096;
     __int64 ptr2 = *(__int64*)((char*)*(__int64*)(ptr + 0x28) + (__int64)(unsigned int)((value2 - ptr - 56) / 56) * 8 + 40) & -2;
     __int64 ptr3 = ptr2 + 160;
     if (*(int*)ptr3 != 0) {
         if (*(int*)(ptr3 + 4) != 0) {
             value3 = *(int*)(ptr2 + 0xcc);
-            ptr4 = *(__int64*)(obj + 0x28);
+            ptr4 = pThis->pRenderer2D;
             value4 = (__int64)&value5;
             value5 = value3;
             Scaleform_Render_HAL_BeginDisplay(*(__int64*)(ptr4 + 0x50), value4, ptr3);
         }
     }
-    __int64 value6 = *(__int64*)(obj + 0x80);
-    __int64 ptr5 = *(__int64*)(obj + 0x28);
+    __int64 value6 = pThis->CachedChildPattern_pFirst;
+    __int64 ptr5 = pThis->pRenderer2D;
     __int64 value7 = (__int64)&locals;
-    __int64 ptr6 = *(__int64*)(ptr5 + 0x50);
+    __int64 ptr6 = reinterpret_cast<Scaleform::Render::Renderer2DImpl*>(ptr5)->pHal;
     locals.first = value6;
-    locals.second = *(__int64*)(obj + 0x88);
+    locals.second = pThis->CachedChildPattern_pLast;
     *(__int64*)ptr6;
     ((VObject*)ptr6)->DrawBundleEntries(value7, ptr5);
     if (*(int*)ptr3 != 0) {
         if (*(int*)(ptr3 + 4) != 0) {
-            Scaleform_Render_HAL_EndDisplay(*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x50));
+            Scaleform_Render_HAL_EndDisplay(*(__int64*)((char*)pThis->pRenderer2D + 0x50));
         }
     }
 }

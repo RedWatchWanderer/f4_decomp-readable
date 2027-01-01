@@ -676,12 +676,27 @@ void Accelerometer::Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEven
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEventListener
 
 // @f4 0x142418c90  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:147
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Traits
+{
+    char pad0[0x80];
+    uint64_t pVM; // +0x80
+};
+}
+}
+}
+
 uint64_t Scaleform_GFx_MovieImpl_IsAccelerometerSupported(uint64_t);
 
 void Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet(uint64_t self, uint64_t result)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x80);
+    const uint64_t value2 = reinterpret_cast<Scaleform::GFx::AS3::Traits*>(value1)->pVM;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x2d0);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x10);
     const uint64_t callResult1 = Scaleform_GFx_MovieImpl_IsAccelerometerSupported(value4);

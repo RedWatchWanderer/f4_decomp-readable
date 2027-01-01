@@ -21,22 +21,36 @@ SysAllocPaged* Scaleform_SysAllocPaged_ctor(SysAllocPaged* apArg1)
 }   // namespace ns_Scaleform_SysAllocPaged_ctor
 
 // @f4 0x14203aa50  Scaleform/kernel/heappt/HeapPT_SysAllocStatic.cpp:34
+namespace Scaleform
+{
+struct SysAllocStatic
+{
+    char pad0[0x8];
+    unsigned __int64 MinSize; // +0x8
+    unsigned __int64 NumSegments; // +0x10
+    uint64_t pAllocator; // +0x18
+    char pad20[0x140];
+    unsigned __int64 TotalSpace; // +0x160
+};
+}
+
 extern uint8_t Scaleform_SysAllocStatic_vftable[];
 extern void Scaleform_SysAllocStatic_AddMemSegment(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_HeapPT_AllocLite_ctor(uint64_t, uint64_t);
 
 uint64_t * Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic(uint64_t *self,int64_t mem1,uint64_t size1,int64_t mem2, uint64_t size2,int64_t mem3,uint64_t size3,int64_t mem4, uint64_t size4)
 {
-  self[1] = 0x1000;
+  Scaleform::SysAllocStatic* pThis = reinterpret_cast<Scaleform::SysAllocStatic*>(self);
+  pThis->MinSize = 0x1000;
   *self = reinterpret_cast<uint64_t>(Scaleform_SysAllocStatic_vftable);
   uint64_t value1 = 0;
-  self[2] = 0;
-  self[3] = 0;
-  self[0x2c] = 0;
+  pThis->NumSegments = 0;
+  pThis->pAllocator = 0;
+  pThis->TotalSpace = 0;
   if (self + 4 != nullptr) {
     value1 = Scaleform_HeapPT_AllocLite_ctor((uint64_t)(self + 4), (uint64_t)(0x1000));
   }
-  self[3] = value1;
+  pThis->pAllocator = value1;
   if (mem1 != 0) {
     Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(self), (uint64_t)(mem1), size1);
   }

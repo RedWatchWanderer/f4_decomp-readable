@@ -28,6 +28,21 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_ContextImpl_ContextLock_ctor(ObjectSl
 
 // @f4 0x14213e020  Scaleform/render/Render_Context.cpp:866
 namespace ns_Scaleform_Render_ContextImpl_Context_ctor {
+namespace Scaleform
+{
+namespace Render
+{
+namespace ContextImpl
+{
+struct Context
+{
+    void* pHeap; // +0x0
+    void* CreateThreadId; // +0x8
+};
+}
+}
+}
+
 extern "C" char Scaleform_Render_ContextImpl_ContextLock_vftable[];
 extern "C" char Scaleform_RefCountImplCore_vftable[];   // ??_7RefCountImplCore@Scaleform@@6B@
 
@@ -97,8 +112,8 @@ struct ContextLock
 
 static inline void InitSelfList(void** field)
 {
-    field[0] = field;
-    field[1] = field;
+    reinterpret_cast<Scaleform::Render::ContextImpl::Context*>(field)->pHeap = field;
+    reinterpret_cast<Scaleform::Render::ContextImpl::Context*>(field)->CreateThreadId = field;
 }
 
 static inline void InitList(void** field, size_t offset)
@@ -516,16 +531,31 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_dtor
 
 // @f4 0x14213e6f0  Scaleform/render/Render_Context.cpp:851
+namespace Scaleform
+{
+namespace Render
+{
+namespace ContextImpl
+{
+struct ContextCaptureNotify
+{
+    char pad0[0x18];
+    uint64_t pOwnedContext; // +0x18
+};
+}
+}
+}
+
 extern uint8_t Scaleform_Render_ContextImpl_ContextCaptureNotify_vftable[];
 extern void Scaleform_Render_ContextImpl_Context_RemoveCaptureNotify(uint64_t, uint64_t);
 
 void Scaleform_Render_ContextImpl_ContextCaptureNotify_dtor(uint64_t *self)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_ContextImpl_ContextCaptureNotify_vftable);
-  if (self[3] == 0) {
+  if (reinterpret_cast<Scaleform::Render::ContextImpl::ContextCaptureNotify*>(self)->pOwnedContext == 0) {
     return;
   }
-  Scaleform_Render_ContextImpl_Context_RemoveCaptureNotify(self[3], (uint64_t)(self));
+  Scaleform_Render_ContextImpl_Context_RemoveCaptureNotify(reinterpret_cast<Scaleform::Render::ContextImpl::ContextCaptureNotify*>(self)->pOwnedContext, (uint64_t)(self));
 }
 
 // @f4 0x14213e710
@@ -2102,14 +2132,31 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_ContextImpl_SnapshotPage_Clone
 
 // @f4 0x14213f5c0  Scaleform/render/Render_Context.cpp:809
+namespace Scaleform
+{
+namespace Render
+{
+namespace ContextImpl
+{
+struct Context
+{
+    char pad0[0x88];
+    uint64_t pRenderer; // +0x88
+    char pad90[0x1];
+    uint8_t NextCaptureCalledInFrame; // +0x91
+};
+}
+}
+}
+
 void Scaleform_Render_ContextImpl_RenderNotify_ContextReleased(uint64_t self,int64_t context)
 {
   *(uint64_t *)(*(int64_t *)(context + 0xa0) + 8) = *(uint64_t *)(context + 0xa8);
   **(uint64_t **)(context + 0xa8) = *(uint64_t *)(context + 0xa0);
   *(uint64_t *)(context + 0xa0) = 0xffffffffffffffff;
   *(uint64_t *)(context + 0xa8) = 0xffffffffffffffff;
-  *(uint64_t *)(context + 0x88) = 0;
-  *(uint8_t *)(context + 0x91) = 0;
+  reinterpret_cast<Scaleform::Render::ContextImpl::Context*>(context)->pRenderer = 0;
+  reinterpret_cast<Scaleform::Render::ContextImpl::Context*>(context)->NextCaptureCalledInFrame = 0;
 }
 
 // @f4 0x14213f610  Scaleform/render/Render_Context.cpp:839

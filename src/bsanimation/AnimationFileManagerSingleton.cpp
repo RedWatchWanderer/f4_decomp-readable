@@ -1129,7 +1129,7 @@ uint32_t SendEventForLoadedIdles(uint64_t arSendEventA)
     };
     LocalHelperState1 localState1;
     localState1.value1 = arSendEventA;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arSendEventA + 0x20);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(reinterpret_cast<LoadingIdleAnimData*>(arSendEventA)->spManager);
     bool bsent = false;
     localState1.value2 = reinterpret_cast<uintptr_t>(&bsent);
     BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(value2, reinterpret_cast<uintptr_t>(&localState1));

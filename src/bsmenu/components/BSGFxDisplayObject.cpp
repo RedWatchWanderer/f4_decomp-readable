@@ -772,15 +772,22 @@ BSGFxDisplayObjectScopedUpdate::BSGFxDisplayObjectScopedUpdate(BSGFxDisplayObjec
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_ctor
 
 // @f4 0x14210dd70  bsmenu/components/BSGFxDisplayObject.cpp:506
+struct BSGFxDisplayObjectScopedUpdate
+{
+    uint64_t RefDisplayObject; // +0x0
+    char pad8[0x1BC];
+    unsigned short DisplayInfoUpdate_VarsSet; // +0x1C4
+};
+
 uint64_t Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(uint64_t, uint64_t, uint64_t);
 
 void BSGFxDisplayObjectScopedUpdate_dtor(uint64_t self)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x1c4);
+    const uint16_t value1 = reinterpret_cast<BSGFxDisplayObjectScopedUpdate*>(self)->DisplayInfoUpdate_VarsSet;
     if (static_cast<uint16_t>(0) == (static_cast<uint16_t>(static_cast<uint32_t>(value1)) & static_cast<uint16_t>(0xfff))) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value2 = reinterpret_cast<BSGFxDisplayObjectScopedUpdate*>(self)->RefDisplayObject;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(value4, value3, (self + 0xf0));

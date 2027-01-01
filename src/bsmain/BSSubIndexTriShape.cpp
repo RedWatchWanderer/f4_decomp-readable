@@ -642,12 +642,13 @@ void BSTriShape_ctor();
 uint64_t * BSSubIndexTriShape_ctor(uint64_t *self)
 
 {
+  fields::BSSubIndexTriShape* pThis = reinterpret_cast<fields::BSSubIndexTriShape*>(self);
   BSTriShape_ctor();
   *self = (uint64_t)BSSubIndexTriShape_vftable;
   self[0x2e] = 0;
-  self[0x2f] = 0;
-  *(uint32_t *)(self + 0x30) = 0;
-  *(uint8_t *)(self + 0x2b) = 8;
+  reinterpret_cast<uint64_t&>(pThis->pCustomIndexBuffer) = 0;
+  pThis->uiNumCustomIndices = 0;
+  pThis->ucType = 8;
   return self;
 }
 

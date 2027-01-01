@@ -2041,9 +2041,22 @@ void Scaleform_Render_ArrayPaged_PushBack_StrokerAA_VertexType(Scaleform_Render_
 
 // @f4 0x14238ab90  Scaleform/render/Render_StrokerAA.cpp:67
 // src: PDB 1.10.155 name Scaleform::Render::StrokerAA::SetToleranceParam; description (ours): copies the observed fields in order.
+namespace Scaleform
+{
+namespace Render
+{
+struct StrokerAA
+{
+    char pad0[0x30];
+    uint32_t Tolerance; // +0x30
+    uint32_t IntersectionEpsilon; // +0x34
+};
+}
+}
+
 void Scaleform_Render_StrokerAA_SetToleranceParam(uint32_t* dest, const uint32_t* src) {
-    dest[12] = src[1];
-    dest[13] = src[3];
+    reinterpret_cast<Scaleform::Render::StrokerAA*>(dest)->Tolerance = src[1];
+    reinterpret_cast<Scaleform::Render::StrokerAA*>(dest)->IntersectionEpsilon = src[3];
 }
 
 // @f4 0x14238aba0  Scaleform/render/Render_StrokerAA.cpp:1444

@@ -456,6 +456,19 @@ int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_NodeRe
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef
 
 // @f4 0x14233a630  Scaleform/kernel/sf_hash.h:700
+namespace Scaleform
+{
+namespace Render
+{
+struct SourceFormatHash
+{
+    char pad0[0x4];
+    unsigned int FormatFlags; // +0x4
+    int64_t SourceFormat; // +0x8
+};
+}
+}
+
 int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedSizeHash(int64_t *self,int *key,int64_t hashValue)
 {
   int64_t value2 = hashValue;
@@ -464,8 +477,8 @@ int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedS
   if ((*value1 != -2) && (value1[1] == hashValue)) {
     while( true ) {
       if ((value1[1] == hashValue) &&
-         ((*key == (int)value1[2] && (*(int64_t *)(key + 2) == value1[3])) &&
-          (key[1] == *(int *)((int64_t)value1 + 0x14)))) {
+         ((*key == (int)value1[2] && (reinterpret_cast<Scaleform::Render::SourceFormatHash*>(key)->SourceFormat == value1[3])) &&
+          (reinterpret_cast<Scaleform::Render::SourceFormatHash*>(key)->FormatFlags == *(int *)((int64_t)value1 + 0x14)))) {
         return value2;
       }
       value2 = *value1;
@@ -514,7 +527,7 @@ uint64_t Scaleform_HashNode_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeH
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
     *reinterpret_cast<uint64_t*>(self) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
+    const uint64_t value4 = reinterpret_cast<Scaleform::Render::SourceFormatHash*>(value1)->SourceFormat;
     *reinterpret_cast<uint64_t*>(self + 0x8) = value4;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(src + 0x8);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
@@ -1201,7 +1214,7 @@ struct ShaderInterface {
 // Clears the target's virtual state and the owner's handles.  src: reasoned name
 void Scaleform_Render_D3D1x_ShaderInterface_BeginScene(Scaleform::Render::D3D1x::ShaderInterface* self)
 {
-    ResetSubsystem* subsystem = *(ResetSubsystem**)((char*)self + 0x1148);
+    ResetSubsystem* subsystem = reinterpret_cast<ResetSubsystem*&>(self->pHal);
     ResetTarget* target = subsystem->pDeviceContext;
 
     target->vtable->CSSetShader(target, 0, 0, 0);
@@ -2654,6 +2667,21 @@ void FragShader::Shutdown()
 }   // namespace ns_Scaleform_Render_D3D1x_FragShader_Shutdown
 
 // @f4 0x14233c840  Scaleform/render/d3d1x/D3D1x_Shader.cpp:66
+namespace Scaleform
+{
+namespace Render
+{
+namespace D3D1x
+{
+struct VertexShader
+{
+    char pad0[0x8];
+    uint64_t pProg; // +0x8
+};
+}
+}
+}
+
 class DispatchInterface_15 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2663,13 +2691,14 @@ public:
 
 void Scaleform_Render_D3D1x_VertexShader_Shutdown(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    Scaleform::Render::D3D1x::VertexShader* pThis = reinterpret_cast<Scaleform::Render::D3D1x::VertexShader*>(self);
+    const uint64_t value1 = pThis->pProg;
     if (value1 == 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
+        pThis->pProg = 0;
         return;
     }
     reinterpret_cast<DispatchInterface_15*>(value1)->Release();
-    *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
+    pThis->pProg = 0;
 }
 
 // @f4 0x14233c890  Scaleform/render/d3d1x/D3D1x_Shader.cpp:196

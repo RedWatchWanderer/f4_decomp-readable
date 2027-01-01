@@ -807,6 +807,21 @@ extern "C" VertexBuffer* Scaleform_Render_D3D1x_VertexBuffer_scalar_deleting_dto
 }   // namespace ns_Scaleform_Render_D3D1x_VertexBuffer_scalar_deleting_dtor
 
 // @f4 0x1423376b0  Scaleform/render/d3d1x/D3D1x_MeshCache.h:219
+namespace Scaleform
+{
+namespace Render
+{
+namespace D3D1x
+{
+struct MeshBufferSet
+{
+    char pad0[0x8];
+    uint64_t Buffers_Data_Data; // +0x8
+};
+}
+}
+}
+
 uint64_t Scaleform_AllocAddr_Alloc(uint64_t, uint64_t);
 
 uint8_t Scaleform_Render_D3D1x_MeshBufferSet_Alloc(uint64_t self, uint64_t size, uint64_t pbuffer, uint64_t poffset)
@@ -815,7 +830,7 @@ uint8_t Scaleform_Render_D3D1x_MeshBufferSet_Alloc(uint64_t self, uint64_t size,
     if (callResult1 == 0xffffffffffffffffULL) {
         return 0;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value2 = reinterpret_cast<Scaleform::Render::D3D1x::MeshBufferSet*>(self)->Buffers_Data_Data;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + ((callResult1 >> 0x18) * 8));
     *reinterpret_cast<uint64_t*>(pbuffer) = value3;
     *reinterpret_cast<uint64_t*>(poffset) = (static_cast<uint64_t>((static_cast<uint32_t>(callResult1) & 0xffffff)) << 4);
@@ -2686,15 +2701,47 @@ void* Scaleform_Render_D3D1x_MeshBuffer_Lock(MeshBuffer* owner, LockList* locked
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBuffer_Lock
 
 // @f4 0x142338b10  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:353
+namespace Scaleform
+{
+namespace Render
+{
+struct RQCacheInterface
+{
+    char pad0[0x10];
+    unsigned int LockFlags; // +0x10
+};
+}
+}
+
+namespace Scaleform
+{
+namespace Render
+{
+namespace D3D1x
+{
+struct MeshCache
+{
+    char pad0[0x18];
+    uint64_t pRQCaches; // +0x18
+    char pad20[0x1C0];
+    uint8_t Locked; // +0x1E0
+    char pad1E1[0x7];
+    unsigned __int64 VBSizeEvictedInLock; // +0x1E8
+};
+}
+}
+}
+
 uint8_t Scaleform_Render_D3D1x_MeshCache_LockBuffers(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    *reinterpret_cast<uint8_t*>(self + 0x1e0) = 1;
-    *reinterpret_cast<uint64_t*>(self + 0x1e8) = 0;
+    Scaleform::Render::D3D1x::MeshCache* pThis = reinterpret_cast<Scaleform::Render::D3D1x::MeshCache*>(self);
+    const uint64_t value1 = pThis->pRQCaches;
+    pThis->Locked = 1;
+    pThis->VBSizeEvictedInLock = 0;
     if (value1 == 0) {
         return 1;
     }
-    *reinterpret_cast<uint32_t*>(value1 + 0x10) = (*reinterpret_cast<const uint32_t*>(value1 + 0x10) | 1);
+    reinterpret_cast<Scaleform::Render::RQCacheInterface*>(value1)->LockFlags = (reinterpret_cast<Scaleform::Render::RQCacheInterface*>(value1)->LockFlags | 1);
     return 1;
 }
 

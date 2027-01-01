@@ -1985,14 +1985,23 @@ InitializedOwner* BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_ctor(
 
 // @f4 0x142513880
 namespace ns_EditorNavMeshBoundsVertex_ctor {
+struct EditorNavMeshBoundsVertex
+{
+    char pad0[0x10];
+    void* Triangles_pScrapHeap; // +0x10
+    void* Triangles_pBuffer; // +0x18
+    unsigned int Triangles_uiAllocSize; // +0x20
+};
+
 void BSTArrayBase_ctor(void* array);  // the array base's constructor
 
 // Clears the two pointers at +0x10 and the 32-bit value at +0x20, then constructs the array at +0x28; returns the object.
 char* EditorNavMeshBoundsVertex_ctor(char* object)
 {
-    *reinterpret_cast<void**>(object + 0x10) = 0;
-    *reinterpret_cast<void**>(object + 0x18) = 0;
-    *reinterpret_cast<uint32_t*>(object + 0x20) = 0;
+    EditorNavMeshBoundsVertex* pThis = reinterpret_cast<EditorNavMeshBoundsVertex*>(object);
+    pThis->Triangles_pScrapHeap = 0;
+    pThis->Triangles_pBuffer = 0;
+    pThis->Triangles_uiAllocSize = 0;
     BSTArrayBase_ctor(object + 0x28);
     return object;
 }

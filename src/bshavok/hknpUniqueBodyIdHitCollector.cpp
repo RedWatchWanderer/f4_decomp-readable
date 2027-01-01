@@ -232,9 +232,9 @@ hknpClosestUniqueBodyIdHitCollector::hknpClosestUniqueBodyIdHitCollector(hkVecto
 
 // @f4 0x141db4d40  bshavok/hknpUniqueBodyIdHitCollector.cpp:73
 // Stores a 16-byte vector into the object's member at offset 0x400.
-void hknpClosestUniqueBodyIdHitCollector_SetCenter(char* object, const __m128* arCenter)
+void hknpClosestUniqueBodyIdHitCollector_SetCenter(hknpClosestUniqueBodyIdHitCollector* object, const __m128* arCenter)
 {
-    *reinterpret_cast<__m128*>(object + 0x400) = *arCenter;
+    reinterpret_cast<__m128&>(object->Center) = *arCenter;
 }
 
 // @f4 0x141db4d50  Havok/common/base/types/hkSignalSlots.hxx:23

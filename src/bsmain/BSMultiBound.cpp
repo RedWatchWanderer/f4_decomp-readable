@@ -14,6 +14,12 @@
 
 // @f4 0x141caa600  bsmain/BSMultiBound.cpp:70
 namespace ns_BSMultiBound_CopyMembers {
+struct BSMultiBound
+{
+    char pad0[0x18];
+    uint64_t spShape; // +0x18
+};
+
 uint64_t NiObject_CopyMembers();
 class BSMultiBoundShape {
 public:
@@ -58,14 +64,14 @@ public:
 void BSMultiBound_CopyMembers(uint64_t self, uint64_t pDest, uint64_t arCloneData)
 {
     NiObject_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value291 = reinterpret_cast<BSMultiBound*>(self)->spShape;
     const uint64_t callResult391 = reinterpret_cast<BSMultiBoundShape*>(value291)->CreateClone(arCloneData);
-    const uint64_t value451 = *reinterpret_cast<const uint64_t*>(pDest + 0x18);
+    const uint64_t value451 = reinterpret_cast<BSMultiBound*>(pDest)->spShape;
     if (value451 != callResult391) {
         if (callResult391 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult391)->value);
         }
-        *reinterpret_cast<uint64_t*>(pDest + 0x18) = callResult391;
+        reinterpret_cast<BSMultiBound*>(pDest)->spShape = callResult391;
         if (value451 != 0) {
             const uint32_t atomicValue721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value451)->value));
             if (atomicValue721 == 0) {

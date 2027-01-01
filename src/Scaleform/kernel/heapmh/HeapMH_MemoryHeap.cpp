@@ -484,6 +484,27 @@ extern "C" void Scaleform_MemoryHeapMH_FreeSysDirect(void* a, void* ptr, void* s
 }   // namespace ns_Scaleform_MemoryHeapMH_FreeSysDirect
 
 // @f4 0x142039d10  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:184
+namespace Scaleform
+{
+namespace HeapMH
+{
+struct AllocEngineMH
+{
+    char pad0[0x230];
+    unsigned __int64 Footprint; // +0x230
+};
+}
+}
+
+namespace Scaleform
+{
+struct MemoryHeapMH
+{
+    char pad0[0xC8];
+    uint64_t pEngine; // +0xC8
+};
+}
+
 class CriticalSectionGuard {
     CRITICAL_SECTION* lock_;
 public:
@@ -494,8 +515,8 @@ public:
 uint64_t Scaleform_MemoryHeapMH_GetFootprint(uint64_t self)
 {
     CriticalSectionGuard lockGuard(reinterpret_cast<CRITICAL_SECTION*>(self + 0x98));
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0xc8);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value291 + 0x230);
+    const uint64_t value291 = reinterpret_cast<Scaleform::MemoryHeapMH*>(self)->pEngine;
+    const uint64_t value391 = reinterpret_cast<Scaleform::HeapMH::AllocEngineMH*>(value291)->Footprint;
     return value391;
 }
 

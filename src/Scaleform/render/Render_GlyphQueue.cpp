@@ -916,6 +916,34 @@ uint64_t Scaleform_Render_GlyphParamHash_operator_call(void* unused, HashNode** 
 }   // namespace ns_Scaleform_Render_GlyphParamHash_operator_call
 
 // @f4 0x1424734a0  Scaleform/kernel/sf_hash.h:1300
+namespace Scaleform
+{
+namespace Render
+{
+struct GlyphParam
+{
+    uint64_t pFont; // +0x0
+    unsigned short GlyphIndex; // +0x8
+    unsigned short FontSize; // +0xA
+    unsigned short Flags; // +0xC
+    unsigned short BlurX; // +0xE
+    unsigned short BlurY; // +0x10
+    unsigned short BlurStrength; // +0x12
+};
+}
+}
+
+namespace Scaleform
+{
+namespace Render
+{
+struct GlyphParamHash
+{
+    uint64_t Param; // +0x0
+};
+}
+}
+
 uint64_t Scaleform_HashSetBase_add_HashNode_Render_GlyphParamHash_Render_GlyphQueue_2(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Hash_Add_GlyphParamHash(uint64_t self, uint64_t key, uint64_t value)
@@ -926,16 +954,17 @@ void Scaleform_Hash_Add_GlyphParamHash(uint64_t self, uint64_t key, uint64_t val
     };
     LocalHelperState1 localState1;
     localState1.value2 = value;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(key);
+    const uint64_t value2 = reinterpret_cast<Scaleform::Render::GlyphParamHash*>(key)->Param;
+    Scaleform::Render::GlyphParam* pGlyphParam = reinterpret_cast<Scaleform::Render::GlyphParam*>(value2);
     localState1.value1 = key;
-    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(value2 + 0x12);
-    const uint16_t value5 = *reinterpret_cast<const uint16_t*>(value2 + 0x10);
-    const uint16_t value6 = *reinterpret_cast<const uint16_t*>(value2 + 0xe);
-    const uint16_t value7 = *reinterpret_cast<const uint16_t*>(value2 + 0xc);
-    const uint16_t value8 = *reinterpret_cast<const uint16_t*>(value2 + 0xa);
-    const uint16_t value9 = *reinterpret_cast<const uint16_t*>(value2 + 0x8);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value2);
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value2);
+    const uint16_t value4 = pGlyphParam->BlurStrength;
+    const uint16_t value5 = pGlyphParam->BlurY;
+    const uint16_t value6 = pGlyphParam->BlurX;
+    const uint16_t value7 = pGlyphParam->Flags;
+    const uint16_t value8 = pGlyphParam->FontSize;
+    const uint16_t value9 = pGlyphParam->GlyphIndex;
+    const uint64_t value10 = pGlyphParam->pFont;
+    const uint64_t value11 = pGlyphParam->pFont;
     Scaleform_HashSetBase_add_HashNode_Render_GlyphParamHash_Render_GlyphQueue_2(self, self, reinterpret_cast<uintptr_t>(&localState1), ((((((((static_cast<uint64_t>(static_cast<uint32_t>(value5)) + static_cast<uint64_t>(static_cast<uint32_t>(value5))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value4))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value6))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value7))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value8))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value9))) ^ (value10 >> 6)) ^ value11));
 }
 

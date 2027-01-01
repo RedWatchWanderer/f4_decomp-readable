@@ -352,6 +352,18 @@ void Scaleform_HeapPT_Bookkeeper::Accept(MemVisitor* visitor, uint32_t flags)
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_VisitMem
 
 // @f4 0x14241e910  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:168
+namespace Scaleform
+{
+namespace HeapPT
+{
+struct Bookkeeper
+{
+    char pad0[0x20];
+    unsigned __int64 Allocator_MinAlignShift; // +0x20
+};
+}
+}
+
 extern void Scaleform_HeapPT_FreeBin_VisitUnused(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_HeapPT_Bookkeeper_VisitSegments(int64_t self,int64_t *visitor)
@@ -362,7 +374,7 @@ void Scaleform_HeapPT_Bookkeeper_VisitSegments(int64_t self,int64_t *visitor)
       value1 = *(int64_t *)(value1 + 8)) {
     ((Scaleform::Heap::SegVisitor *)visitor)->Visit(3, nullptr, (uint64_t)(value1), *(uint64_t *)(value1 + 0x10));
   }
-  Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(self + 0x30), (uint64_t)(visitor), *(uint64_t *)(self + 0x20), (uint64_t)(0x83));
+  Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(self + 0x30), (uint64_t)(visitor), reinterpret_cast<Scaleform::HeapPT::Bookkeeper*>(self)->Allocator_MinAlignShift, (uint64_t)(0x83));
 }
 
 // @f4 0x14241e9a0  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:50
@@ -464,6 +476,31 @@ Scaleform::Heap::HeapSegment* Scaleform::HeapPT::Bookkeeper::allocSegment(unsign
 
 // @f4 0x14241eab0  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:83
 namespace ns_Scaleform_HeapPT_Bookkeeper_freeSegment {
+namespace Scaleform
+{
+namespace HeapPT
+{
+struct Bookkeeper
+{
+    uint64_t pSysAlloc; // +0x0
+    char pad8[0x648];
+    unsigned __int64 Footprint; // +0x650
+};
+}
+}
+
+namespace Scaleform
+{
+namespace Heap
+{
+struct HeapSegment
+{
+    char pad0[0x10];
+    unsigned __int64 SelfSize; // +0x10
+};
+}
+}
+
 uint64_t Scaleform_HeapPT_AllocBitSet1_ReleaseSegment(uint64_t);
 uint64_t Scaleform_HeapPT_PageTable_UnmapRange(uint64_t, uint64_t, uint64_t);
 class SysAllocPaged {
@@ -480,6 +517,8 @@ extern uint64_t Scaleform_HeapPT_GlobalPageTable;
 
 void Scaleform_HeapPT_Bookkeeper_freeSegment(uint64_t self, uint64_t seg)
 {
+    Scaleform::Heap::HeapSegment* pHeapSegment = reinterpret_cast<Scaleform::Heap::HeapSegment*>(seg);
+    Scaleform::HeapPT::Bookkeeper* pThis = reinterpret_cast<Scaleform::HeapPT::Bookkeeper*>(self);
     Scaleform_HeapPT_AllocBitSet1_ReleaseSegment((self + 0x20));
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(seg);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(seg + 0x8);
@@ -487,13 +526,13 @@ void Scaleform_HeapPT_Bookkeeper_freeSegment(uint64_t self, uint64_t seg)
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(seg + 0x8);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(seg);
     *reinterpret_cast<uint64_t*>(value5) = value6;
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(seg + 0x10);
+    const uint64_t value8 = pHeapSegment->SelfSize;
     const uint64_t value9 = Scaleform_HeapPT_GlobalPageTable;
     Scaleform_HeapPT_PageTable_UnmapRange(value9, seg, value8);
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(seg + 0x10);
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self);
-    *reinterpret_cast<uint64_t*>(self + 0x650) = (*reinterpret_cast<const uint64_t*>(self + 0x650) - value11);
-    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(seg + 0x10);
+    const uint64_t value11 = pHeapSegment->SelfSize;
+    const uint64_t value12 = pThis->pSysAlloc;
+    pThis->Footprint = (pThis->Footprint - value11);
+    const uint64_t value15 = pHeapSegment->SelfSize;
     reinterpret_cast<SysAllocPaged*>(value12)->Free(seg, value15, 0x1000);
 }
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_freeSegment

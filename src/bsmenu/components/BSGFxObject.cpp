@@ -324,14 +324,21 @@ void BSGFxObject::BSGFxObject_Invoke_uint(void* name, void* presult, void* pargs
 }   // namespace ns_BSGFxObject_Invoke_uint
 
 // @f4 0x1420f0aa0  bsmenu/components/BSGFxObject.cpp:316
+struct BSGFxObject
+{
+    char* pObjectInterface; // +0x0
+    char pad8[0x8];
+    char* mValue; // +0x10
+};
+
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, char*, char*, char*, char*, uint8_t);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BSGFxObject_Invoke(char* self, char* name, char* presult)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
-    char* value2 = *reinterpret_cast<char**>((self + 0x10));
-    char* value3 = *reinterpret_cast<char**>(self);
+    char* value2 = reinterpret_cast<BSGFxObject*>(self)->mValue;
+    char* value3 = reinterpret_cast<BSGFxObject*>(self)->pObjectInterface;
     uint32_t value4 = value1 & 0x8f;
     bool value5 = value4 == 0xA;
     Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, presult, name, 0, 0, value5);

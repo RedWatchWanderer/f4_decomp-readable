@@ -226,6 +226,18 @@ GradientRamp::GradientRamp(const GradientRecord *records, unsigned recordCount,
 
 // @f4 0x142366f80  Scaleform/render/Render_Gradients.cpp:46
 namespace ns_Scaleform_Render_GradientData_dtor {
+namespace Scaleform
+{
+namespace Render
+{
+struct GradientData
+{
+    char pad0[0x18];
+    uint64_t pRecords; // +0x18
+};
+}
+}
+
 uint64_t Scaleform_RefCountImplCore_dtor(uint64_t);
 class MemoryHeap {
 public:
@@ -249,7 +261,7 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_Render_GradientData_dtor(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value61 = reinterpret_cast<Scaleform::Render::GradientData*>(self)->pRecords;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_GradientData_vftable);
     if (value61 != 0) {
         const uint64_t value281 = Scaleform_Memory_pGlobalHeap;

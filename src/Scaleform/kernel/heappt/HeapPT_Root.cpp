@@ -817,6 +817,18 @@ unsigned __int64 Scaleform_HeapPT_SysAllocGranulator_GetSize(SysAllocGranulator*
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetSize
 
 // @f4 0x1422f43e0  Scaleform/kernel/heappt/HeapPT_Root.cpp:380
+namespace Scaleform
+{
+namespace HeapPT
+{
+struct HeapRoot
+{
+    char pad0[0x8B0];
+    int64_t pArenas; // +0x8B0
+};
+}
+}
+
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(uint8_t *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(uint8_t *);
 
@@ -827,7 +839,7 @@ uint8_t * Scaleform_HeapPT_HeapRoot_GetSysAlloc(uint8_t *self,uint64_t arena)
     w_lpCriticalSection.v = self + 0x888;
     EnterCriticalSection(w_lpCriticalSection.v);
     if (arena != 0) {
-        self = *(uint8_t **)(*(int64_t *)(self + 0x8b0) - 8 + arena * 8);
+        self = *(uint8_t **)(reinterpret_cast<Scaleform::HeapPT::HeapRoot*>(self)->pArenas - 8 + arena * 8);
     }
     LeaveCriticalSection(w_lpCriticalSection.v);
     return self;

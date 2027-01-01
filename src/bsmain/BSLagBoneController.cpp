@@ -12,6 +12,7 @@
 #include "shared/NiQuaternion.h"
 #include "fields/BSLagBoneController.h"
 #include "shared/NiBinaryStream.h"
+#include "types/BSLagBoneController.h"
 
 // @f4 0x141cfe9e0  bsmain/BSLagBoneController.cpp:84
 namespace ns_BSLagBoneController_LoadBinary {
@@ -351,18 +352,20 @@ void BSLagBoneController_SetLinVelocity(void* self, float afVelocity)
 // @f4 0x141cff540  bsmain/BSLagBoneController.h:61
 // src: PDB 1.10.155 name BSLagBoneController::SetLocalPosition; description (ours): copies the observed fields in order.
 void BSLagBoneController_SetLocalPosition(uint32_t* dest, const uint32_t* arPos) {
-    dest[22] = arPos[0];
-    dest[23] = arPos[1];
-    dest[24] = arPos[2];
+    BSLagBoneController* pThis = reinterpret_cast<BSLagBoneController*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->LocalPosition.x) = arPos[0];
+    reinterpret_cast<uint32_t&>(pThis->LocalPosition.y) = arPos[1];
+    reinterpret_cast<uint32_t&>(pThis->LocalPosition.z) = arPos[2];
 }
 
 // @f4 0x141cff560  bsmain/BSLagBoneController.h:62
 // src: PDB 1.10.155 name BSLagBoneController::SetLocalRotation; description (ours): copies the observed fields in order.
 void BSLagBoneController_SetLocalRotation(uint32_t* dest, const uint32_t* arRot) {
-    dest[18] = arRot[0];
-    dest[19] = arRot[1];
-    dest[20] = arRot[2];
-    dest[21] = arRot[3];
+    fields::BSLagBoneController* pThis = reinterpret_cast<fields::BSLagBoneController*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->LocalRotation_m_fW) = arRot[0];
+    reinterpret_cast<uint32_t&>(pThis->LocalRotation_m_fX) = arRot[1];
+    reinterpret_cast<uint32_t&>(pThis->LocalRotation_m_fY) = arRot[2];
+    reinterpret_cast<uint32_t&>(pThis->LocalRotation_m_fZ) = arRot[3];
 }
 
 // @f4 0x141cff580  bsmain/BSLagBoneController.h:64

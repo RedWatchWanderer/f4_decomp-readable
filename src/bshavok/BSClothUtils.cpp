@@ -4464,9 +4464,10 @@ extern const __m128 g_vectorfConstants_3_m128_f32_0;  // a constant vector
 // vector, then the constants g_vectorfConstants_32_m128_f32_0 and g_vectorfConstants_3_m128_f32_0) into the output.
 void hclTransformSet_getDebugDisplayTransform(const hclTransformSet* object, __m128* transformOut)
 {
-    transformOut[0] = _mm_setzero_ps();
-    transformOut[1] = g_vectorfConstants_32_m128_f32_0;
-    transformOut[2] = g_vectorfConstants_3_m128_f32_0;
+    hkQsTransformf* pHkQsTransformf = reinterpret_cast<hkQsTransformf*>(transformOut);
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_translation) = _mm_setzero_ps();
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_rotation) = g_vectorfConstants_32_m128_f32_0;
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_scale) = g_vectorfConstants_3_m128_f32_0;
 }
 }   // namespace ns_hclTransformSet_getDebugDisplayTransform
 

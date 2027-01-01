@@ -108,15 +108,34 @@ Fence* Scaleform_Render_Fence_ctor(Fence* apThis)
 
 // @f4 0x142326680  Scaleform/render/Render_Sync.h:158
 // src: PDB 1.10.155 name Scaleform::Render::FenceFrame::FenceFrame; description (ours): initializes the selected object fields to their observed default values.
+namespace Scaleform
+{
+namespace Render
+{
+struct FenceFrame
+{
+    char pad0[0x10];
+    uint64_t RSContext; // +0x10
+    uint8_t WrappedAround; // +0x18
+    char pad19[0x7];
+    uint64_t Fences_Data_Data; // +0x20
+    unsigned __int64 Fences_Data_Size; // +0x28
+    uint64_t Fences_Data_Policy; // +0x30
+    uint64_t FrameEndFence; // +0x38
+};
+}
+}
+
 uint8_t* Scaleform_Render_FenceFrame_ctor(uint8_t* fields) {
+    Scaleform::Render::FenceFrame* pThis = reinterpret_cast<Scaleform::Render::FenceFrame*>(fields);
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    fields[24] = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 48) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 56) = 0;
+    pThis->RSContext = 0;
+    pThis->WrappedAround = 0;
+    pThis->Fences_Data_Data = 0;
+    pThis->Fences_Data_Size = 0;
+    pThis->Fences_Data_Policy = 0;
+    pThis->FrameEndFence = 0;
     return fields;
 }
 

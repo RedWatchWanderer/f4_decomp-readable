@@ -548,50 +548,123 @@ void* Renderer2DImpl::GetToleranceParams()
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_GetToleranceParams
 
 // @f4 0x142142320  Scaleform/render/Renderer2D.cpp:62
+namespace Scaleform
+{
+namespace Render
+{
+struct ToleranceParams
+{
+    char pad0[0x4];
+    uint32_t CurveTolerance; // +0x4
+    uint32_t CollinearityTolerance; // +0x8
+    uint32_t IntersectionEpsilon; // +0xC
+    uint32_t FillLowerScale; // +0x10
+    uint32_t FillUpperScale; // +0x14
+    uint32_t FillAliasedLowerScale; // +0x18
+    uint32_t FillAliasedUpperScale; // +0x1C
+    uint32_t StrokeLowerScale; // +0x20
+    uint32_t StrokeUpperScale; // +0x24
+    uint32_t HintedStrokeLowerScale; // +0x28
+    uint32_t HintedStrokeUpperScale; // +0x2C
+    uint32_t Scale9LowerScale; // +0x30
+    uint32_t Scale9UpperScale; // +0x34
+    uint32_t EdgeAAScale; // +0x38
+    uint32_t MorphTolerance; // +0x3C
+    uint32_t MinDet3D; // +0x40
+    uint32_t MinScale3D; // +0x44
+};
+}
+}
+
+namespace Scaleform
+{
+namespace Render
+{
+struct Renderer2DImpl
+{
+    char pad0[0xCD8];
+    uint32_t Tolerances_Epsilon; // +0xCD8
+    uint32_t Tolerances_CurveTolerance; // +0xCDC
+    uint32_t Tolerances_CollinearityTolerance; // +0xCE0
+    uint32_t Tolerances_IntersectionEpsilon; // +0xCE4
+    uint32_t Tolerances_FillLowerScale; // +0xCE8
+    uint32_t Tolerances_FillUpperScale; // +0xCEC
+    uint32_t Tolerances_FillAliasedLowerScale; // +0xCF0
+    uint32_t Tolerances_FillAliasedUpperScale; // +0xCF4
+    uint32_t Tolerances_StrokeLowerScale; // +0xCF8
+    uint32_t Tolerances_StrokeUpperScale; // +0xCFC
+    uint32_t Tolerances_HintedStrokeLowerScale; // +0xD00
+    uint32_t Tolerances_HintedStrokeUpperScale; // +0xD04
+    uint32_t Tolerances_Scale9LowerScale; // +0xD08
+    uint32_t Tolerances_Scale9UpperScale; // +0xD0C
+    uint32_t Tolerances_EdgeAAScale; // +0xD10
+    uint32_t Tolerances_MorphTolerance; // +0xD14
+    uint32_t Tolerances_MinDet3D; // +0xD18
+    uint32_t Tolerances_MinScale3D; // +0xD1C
+};
+}
+}
+
+namespace Scaleform
+{
+namespace Render
+{
+struct Renderer2D
+{
+    char pad0[0x10];
+    int64_t pImpl; // +0x10
+};
+}
+}
+
 void Scaleform_Render_Renderer2D_SetToleranceParams(int64_t self,uint32_t *params)
 {
-  int64_t value1 = *(int64_t *)(self + 0x10);
-  *(uint32_t *)(value1 + 0xcd8) = *params;
-  *(uint32_t *)(value1 + 0xcdc) = params[1];
-  *(uint32_t *)(value1 + 0xce0) = params[2];
-  *(uint32_t *)(value1 + 0xce4) = params[3];
-  *(uint32_t *)(value1 + 0xce8) = params[4];
-  *(uint32_t *)(value1 + 0xcec) = params[5];
-  *(uint32_t *)(value1 + 0xcf0) = params[6];
-  *(uint32_t *)(value1 + 0xcf4) = params[7];
-  *(uint32_t *)(value1 + 0xcf8) = params[8];
-  *(uint32_t *)(value1 + 0xcfc) = params[9];
-  *(uint32_t *)(value1 + 0xd00) = params[10];
-  *(uint32_t *)(value1 + 0xd04) = params[0xb];
-  *(uint32_t *)(value1 + 0xd08) = params[0xc];
-  *(uint32_t *)(value1 + 0xd0c) = params[0xd];
-  *(uint32_t *)(value1 + 0xd10) = params[0xe];
-  *(uint32_t *)(value1 + 0xd14) = params[0xf];
-  *(uint32_t *)(value1 + 0xd18) = params[0x10];
-  *(uint32_t *)(value1 + 0xd1c) = params[0x11];
+  Scaleform::Render::ToleranceParams* pToleranceParams = reinterpret_cast<Scaleform::Render::ToleranceParams*>(params);
+  int64_t value1 = reinterpret_cast<Scaleform::Render::Renderer2D*>(self)->pImpl;
+  Scaleform::Render::Renderer2DImpl* pRenderer2DImpl = reinterpret_cast<Scaleform::Render::Renderer2DImpl*>(value1);
+  pRenderer2DImpl->Tolerances_Epsilon = *params;
+  pRenderer2DImpl->Tolerances_CurveTolerance = pToleranceParams->CurveTolerance;
+  pRenderer2DImpl->Tolerances_CollinearityTolerance = pToleranceParams->CollinearityTolerance;
+  pRenderer2DImpl->Tolerances_IntersectionEpsilon = pToleranceParams->IntersectionEpsilon;
+  pRenderer2DImpl->Tolerances_FillLowerScale = pToleranceParams->FillLowerScale;
+  pRenderer2DImpl->Tolerances_FillUpperScale = pToleranceParams->FillUpperScale;
+  pRenderer2DImpl->Tolerances_FillAliasedLowerScale = pToleranceParams->FillAliasedLowerScale;
+  pRenderer2DImpl->Tolerances_FillAliasedUpperScale = pToleranceParams->FillAliasedUpperScale;
+  pRenderer2DImpl->Tolerances_StrokeLowerScale = pToleranceParams->StrokeLowerScale;
+  pRenderer2DImpl->Tolerances_StrokeUpperScale = pToleranceParams->StrokeUpperScale;
+  pRenderer2DImpl->Tolerances_HintedStrokeLowerScale = pToleranceParams->HintedStrokeLowerScale;
+  pRenderer2DImpl->Tolerances_HintedStrokeUpperScale = pToleranceParams->HintedStrokeUpperScale;
+  pRenderer2DImpl->Tolerances_Scale9LowerScale = pToleranceParams->Scale9LowerScale;
+  pRenderer2DImpl->Tolerances_Scale9UpperScale = pToleranceParams->Scale9UpperScale;
+  pRenderer2DImpl->Tolerances_EdgeAAScale = pToleranceParams->EdgeAAScale;
+  pRenderer2DImpl->Tolerances_MorphTolerance = pToleranceParams->MorphTolerance;
+  pRenderer2DImpl->Tolerances_MinDet3D = pToleranceParams->MinDet3D;
+  pRenderer2DImpl->Tolerances_MinScale3D = pToleranceParams->MinScale3D;
 }
 
 // @f4 0x1421423e0  Scaleform/render/Renderer2DImpl.h:92
 void Scaleform_Render_Renderer2DImpl_SetToleranceParams(int64_t self,uint32_t *params)
 {
-  *(uint32_t *)(self + 0xcd8) = *params;
-  *(uint32_t *)(self + 0xcdc) = params[1];
-  *(uint32_t *)(self + 0xce0) = params[2];
-  *(uint32_t *)(self + 0xce4) = params[3];
-  *(uint32_t *)(self + 0xce8) = params[4];
-  *(uint32_t *)(self + 0xcec) = params[5];
-  *(uint32_t *)(self + 0xcf0) = params[6];
-  *(uint32_t *)(self + 0xcf4) = params[7];
-  *(uint32_t *)(self + 0xcf8) = params[8];
-  *(uint32_t *)(self + 0xcfc) = params[9];
-  *(uint32_t *)(self + 0xd00) = params[10];
-  *(uint32_t *)(self + 0xd04) = params[0xb];
-  *(uint32_t *)(self + 0xd08) = params[0xc];
-  *(uint32_t *)(self + 0xd0c) = params[0xd];
-  *(uint32_t *)(self + 0xd10) = params[0xe];
-  *(uint32_t *)(self + 0xd14) = params[0xf];
-  *(uint32_t *)(self + 0xd18) = params[0x10];
-  *(uint32_t *)(self + 0xd1c) = params[0x11];
+  Scaleform::Render::Renderer2DImpl* pThis = reinterpret_cast<Scaleform::Render::Renderer2DImpl*>(self);
+  Scaleform::Render::ToleranceParams* pToleranceParams = reinterpret_cast<Scaleform::Render::ToleranceParams*>(params);
+  pThis->Tolerances_Epsilon = *params;
+  pThis->Tolerances_CurveTolerance = pToleranceParams->CurveTolerance;
+  pThis->Tolerances_CollinearityTolerance = pToleranceParams->CollinearityTolerance;
+  pThis->Tolerances_IntersectionEpsilon = pToleranceParams->IntersectionEpsilon;
+  pThis->Tolerances_FillLowerScale = pToleranceParams->FillLowerScale;
+  pThis->Tolerances_FillUpperScale = pToleranceParams->FillUpperScale;
+  pThis->Tolerances_FillAliasedLowerScale = pToleranceParams->FillAliasedLowerScale;
+  pThis->Tolerances_FillAliasedUpperScale = pToleranceParams->FillAliasedUpperScale;
+  pThis->Tolerances_StrokeLowerScale = pToleranceParams->StrokeLowerScale;
+  pThis->Tolerances_StrokeUpperScale = pToleranceParams->StrokeUpperScale;
+  pThis->Tolerances_HintedStrokeLowerScale = pToleranceParams->HintedStrokeLowerScale;
+  pThis->Tolerances_HintedStrokeUpperScale = pToleranceParams->HintedStrokeUpperScale;
+  pThis->Tolerances_Scale9LowerScale = pToleranceParams->Scale9LowerScale;
+  pThis->Tolerances_Scale9UpperScale = pToleranceParams->Scale9UpperScale;
+  pThis->Tolerances_EdgeAAScale = pToleranceParams->EdgeAAScale;
+  pThis->Tolerances_MorphTolerance = pToleranceParams->MorphTolerance;
+  pThis->Tolerances_MinDet3D = pToleranceParams->MinDet3D;
+  pThis->Tolerances_MinScale3D = pToleranceParams->MinScale3D;
 }
 
 // @f4 0x142b16070  Scaleform/kernel/sf_array.h:61

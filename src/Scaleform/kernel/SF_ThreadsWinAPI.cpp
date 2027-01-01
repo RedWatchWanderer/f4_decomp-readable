@@ -315,6 +315,17 @@ Mutex::Mutex(bool recursive, bool multiWait)
 // @f4 0x14203ea90  Scaleform/kernel/SF_ThreadsWinAPI.cpp:119
 namespace ns_Scaleform_MutexImpl_ctor {
 // src: PC_PDB_2019 0x14203ea90 (declaration types; members are read and written at byte offsets)
+namespace Scaleform
+{
+struct MutexImpl
+{
+    uint64_t hMutexOrSemaphore; // +0x0
+    uint8_t Recursive; // +0x8
+    char pad9[0xF];
+    uint64_t AreadyLockedAcquire_pMutex; // +0x18
+};
+}
+
 
 extern uint8_t Scaleform_Mutex_AreadyLockedAcquireInterface_vftable[];
 extern "C" __declspec(dllimport) uint64_t __stdcall CreateMutexA(uint32_t, uint32_t, uint32_t);
@@ -322,19 +333,20 @@ extern "C" __declspec(dllimport) uint64_t __stdcall CreateSemaphoreA(uint32_t, u
 
 uint64_t Scaleform_MutexImpl_ctor(uint8_t* self, uint64_t pmutex, bool recursive)
 {
+    Scaleform::MutexImpl* pThis = reinterpret_cast<Scaleform::MutexImpl*>(self);
     uint64_t r0;
     uint64_t r1;
     *(uint64_t*)(self + 0x10) = (uint64_t)Scaleform_Mutex_AreadyLockedAcquireInterface_vftable;
     (self + 0x8)[0] = recursive;
-    *(uint64_t*)(self + 0x18) = pmutex;
+    pThis->AreadyLockedAcquire_pMutex = pmutex;
     ((uint16_t*)((self + 0xc) + 2))[0] = (uint16_t)0x0; ((uint16_t*)(self + 0xc))[0] = (uint16_t)0x0;
-    if (*(self + 0x8) != (uint8_t)0x0) {
+    if (pThis->Recursive != (uint8_t)0x0) {
         r0 = CreateMutexA(0, 0, 0);
-        *(uint64_t*)(self) = r0;
+        pThis->hMutexOrSemaphore = r0;
         return (uint64_t)self;
     } else {
         r1 = CreateSemaphoreA(0, 1, 1, 0);
-        *(uint64_t*)(self) = r1;
+        pThis->hMutexOrSemaphore = r1;
         return (uint64_t)self;
     }
 }
@@ -459,6 +471,15 @@ Thread* Scaleform_Thread_ctor_uint64(Thread* object, void* stackSize, int proces
 
 // @f4 0x14203ece0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:744
 namespace ns_Scaleform_ThreadList_ctor {
+namespace Scaleform
+{
+struct ThreadList
+{
+    char pad0[0x38];
+    uint64_t RootThreadId; // +0x38
+};
+}
+
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId(void);
 extern void Scaleform_Mutex_ctor(uint64_t, uint8_t, uint64_t);
 extern void Scaleform_WaitCondition_ctor(uint64_t);
@@ -469,7 +490,7 @@ uint64_t * Scaleform_ThreadList_ctor(uint64_t *self)
   Scaleform_Mutex_ctor((uint64_t)(self + 1), (uint8_t)(1), (uint64_t)(0));
   Scaleform_WaitCondition_ctor((uint64_t)(self + 6));
   uint32_t value1 = GetCurrentThreadId();
-  self[7] = (uint64_t)value1;
+  reinterpret_cast<Scaleform::ThreadList*>(self)->RootThreadId = (uint64_t)value1;
   return self;
 }
 }   // namespace ns_Scaleform_ThreadList_ctor

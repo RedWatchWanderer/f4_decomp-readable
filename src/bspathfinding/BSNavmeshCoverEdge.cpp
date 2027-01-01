@@ -99,7 +99,7 @@ extern uint32_t BSNavmeshCoverEdgeBase_HEIGHT_MASK_uiGranularity;  // the shift 
 // Stores a value into the bit field of the 32-bit word at offset 4 that the globals BSNavmeshCoverEdgeBase_HEIGHT_MASK/cc/d0 describe.
 void BSNavmeshCoverEdge_SetHeight(uint32_t* object, uint32_t auiHeight)
 {
-    object[1] = (object[1] & ~BSNavmeshCoverEdgeBase_HEIGHT_MASK) | ((auiHeight >> BSNavmeshCoverEdgeBase_HEIGHT_MASK_uiGranularity) << BSNavmeshCoverEdgeBase_HEIGHT_MASK_uiPosition);
+    reinterpret_cast<BSNavmeshCoverEdge*>(object)->uiData = (reinterpret_cast<BSNavmeshCoverEdge*>(object)->uiData & ~BSNavmeshCoverEdgeBase_HEIGHT_MASK) | ((auiHeight >> BSNavmeshCoverEdgeBase_HEIGHT_MASK_uiGranularity) << BSNavmeshCoverEdgeBase_HEIGHT_MASK_uiPosition);
 }
 }   // namespace ns_BSNavmeshCoverEdge_SetHeight
 
@@ -770,14 +770,22 @@ float BSNavmeshCoverUtilities_GetVertexPosition(const BSNavmeshCoverEdge* arCove
 
 // @f4 0x1424fad80  bspathfinding/BSNavmeshCoverEdge.cpp:383
 namespace ns_GetVertex {
+struct BSNavmesh
+{
+    char pad0[0x10];
+    void* Vertices_pBuffer; // +0x10
+    char pad18[0x8];
+    unsigned int Vertices_iSize; // +0x20
+};
+
 
 extern NiPoint3 NiPoint3_ZERO;  // the entry returned for an index out of range
 
 // Returns entry `index` of the 12-byte entry table at +0x10, or NiPoint3_ZERO past the count at +0x20.
 NiPoint3* GetVertex(char* apNavmesh, uint16_t ausVertexIndex)
 {
-    if (ausVertexIndex < *reinterpret_cast<uint32_t*>(apNavmesh + 0x20)) {
-        return *reinterpret_cast<NiPoint3**>(apNavmesh + 0x10) + ausVertexIndex;
+    if (ausVertexIndex < reinterpret_cast<BSNavmesh*>(apNavmesh)->Vertices_iSize) {
+        return reinterpret_cast<NiPoint3*&>(reinterpret_cast<BSNavmesh*>(apNavmesh)->Vertices_pBuffer) + ausVertexIndex;
     }
     return &NiPoint3_ZERO;
 }

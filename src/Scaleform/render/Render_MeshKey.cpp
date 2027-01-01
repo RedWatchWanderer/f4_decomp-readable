@@ -418,6 +418,18 @@ void Scaleform_Ptr_Scaleform_Render_MeshProvider::Scaleform_Ptr_Scaleform_Render
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MeshProvider_Clear
 
 // @f4 0x14236ddf0  Scaleform/render/Render_Primitive.h:283
+namespace Scaleform
+{
+namespace Render
+{
+struct MeshBase
+{
+    char pad0[0x58];
+    uint64_t pProvider; // +0x58
+};
+}
+}
+
 class DispatchInterface_15 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -427,13 +439,14 @@ public:
 
 void Scaleform_Render_MeshBase_ClearProvider(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    Scaleform::Render::MeshBase* pThis = reinterpret_cast<Scaleform::Render::MeshBase*>(self);
+    const uint64_t value1 = pThis->pProvider;
     if (value1 == 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
+        pThis->pProvider = 0;
         return;
     }
     reinterpret_cast<DispatchInterface_15*>(value1)->Release();
-    *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
+    pThis->pProvider = 0;
 }
 
 // @f4 0x14236de40  Scaleform/render/Render_MeshKey.cpp:344
@@ -2511,20 +2524,20 @@ void Scaleform_Render_MeshKeySetHandle_releaseCache(void** slot)
 // @f4 0x14236eeb0  Scaleform/render/Render_MeshKey.cpp:456
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
-void Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread(uint64_t self)
+void Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread(Scaleform::Render::MeshKeySet* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pDelegate);
     if (value1 == 0) {
         return;
     }
     *reinterpret_cast<uint64_t*>(value1 + 0x20) = 0;
     const uint64_t atomicValue3 = reinterpret_cast<std::atomic<uint64_t>*>(value1 + 0x18)->exchange(static_cast<uint64_t>(0));
     if (atomicValue3 == 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
+        reinterpret_cast<uint64_t&>(self->pDelegate) = 0;
         return;
     }
     Scaleform_RefCountImpl_Release(atomicValue3);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
+    reinterpret_cast<uint64_t&>(self->pDelegate) = 0;
 }
 
 // @f4 0x142b31850  Scaleform/kernel/sf_array.h:61

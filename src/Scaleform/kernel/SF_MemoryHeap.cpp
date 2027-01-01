@@ -108,7 +108,7 @@ MemoryHeap::MemoryHeap()
 void Scaleform_MemoryHeap_AssignToCurrentThread(uint64_t self)
 {
     const uint32_t callResult1 = static_cast<uint32_t>(GetCurrentThreadId());
-    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(callResult1);
+    reinterpret_cast<Scaleform::MemoryHeap*>(self)->OwnerThreadId = static_cast<uint64_t>(callResult1);
 }
 
 // @f4 0x14210ea00  Scaleform/kernel/SF_MemoryHeap.cpp:80

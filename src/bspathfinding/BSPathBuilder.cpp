@@ -501,7 +501,7 @@ void BSPathingSolution_ClearCurrentDetailedPath(void* target);
 // Calls BSPathingSolution_ClearCurrentDetailedPath on the object's pointer at offset 0x40 and returns 1.
 uint32_t BSPathBuilder_UpdatePathMoveToLow(char* object)
 {
-    BSPathingSolution_ClearCurrentDetailedPath(*reinterpret_cast<void**>(object + 0x40));
+    BSPathingSolution_ClearCurrentDetailedPath(reinterpret_cast<void*&>(reinterpret_cast<BSPathBuilder*>(object)->spSolution));
     return BSPathing_UPDATE_DETAILED_PATH_RESULT::CLEARED_DETAILED_PATH;
 }
 
@@ -1558,8 +1558,8 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
     __int64 t18;
     __int64 t19;
     __int64 t25;
-    v1008 = (unsigned int)(*(unsigned short*)((char*)(arOriginInfo) + 58));
-    if (*(unsigned short*)((char*)(arOriginInfo) + 88) < (unsigned short)(v1008)) {
+    v1008 = (unsigned int)(reinterpret_cast<BSNavmeshInfo*>(arOriginInfo)->usAdjacentMeshCount);
+    if (reinterpret_cast<BSNavmeshInfo*>(arOriginInfo)->usPreferredStartIndex < (unsigned short)(v1008)) {
         v1013 = (unsigned int)0;
         v1014 = (__int64)&lframe + (__int64)40;
         *(__int64*)((char*)((__int64)&lframe) + 16) = v1013;

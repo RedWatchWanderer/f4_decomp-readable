@@ -819,7 +819,7 @@ extern unsigned char NiTArray_vftable_NiPointer_NiAVObject[];
 uint64_t BSPSysArrayEmitter_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiPointer_NiAVObject);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x88);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BSPSysArrayEmitter*>(self)->aObjects.m_pBase);
     NiFree_NiMemoryDefines(value2);
     return NiPSysModifier_dtor(self);
 }

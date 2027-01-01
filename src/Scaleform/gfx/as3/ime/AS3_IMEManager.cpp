@@ -269,20 +269,37 @@ void Scaleform_GFx_AS3_IMEManager_dtor(Owner* self)
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_dtor
 
 // @f4 0x142419b90
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct NotifyLoadInitCandidateList
+{
+    char pad0[0x18];
+    uint64_t pLoader; // +0x18
+    uint64_t pASIMEManager; // +0x20
+};
+}
+}
+}
+
 uint64_t Scaleform_RefCountImplCore_dtor(uint64_t);
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_NotifyLoadInitCandidateList_dtor(uint64_t self)
 {
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    Scaleform::GFx::AS3::NotifyLoadInitCandidateList* pThis = reinterpret_cast<Scaleform::GFx::AS3::NotifyLoadInitCandidateList*>(self);
+    const uint64_t value91 = pThis->pASIMEManager;
     if (value91 != 0) {
         Scaleform_RefCountImpl_Release(value91);
     }
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value231 = pThis->pLoader;
     if (value231 != 0) {
         if ((static_cast<uint8_t>(value231) & 1) != 0) {
-            *reinterpret_cast<uint64_t*>(self + 0x18) = value231 - 0x1;
+            pThis->pLoader = value231 - 0x1;
         } else {
             const uint32_t value581 = *reinterpret_cast<const uint32_t*>(value231 + 0x20);
             if ((value581 & 0x3fffff) != 0) {
@@ -1287,6 +1304,27 @@ void Scaleform_GFx_AS3_NotifyLoadInitCandidateList_OpenEventCallback()
 }
 
 // @f4 0x14241be00  Scaleform/gfx/as3/abc/as3_abc_type.h:310
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_gfx
+{
+struct IMEEventEx
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_SPtr_Release(uint64_t self)
@@ -1297,9 +1335,9 @@ void Scaleform_GFx_AS3_SPtr_Release(uint64_t self)
             *reinterpret_cast<uint64_t*>(self) = value1 - 0x1;
             return;
         }
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
+        const uint32_t value2 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx*>(value1)->RefCount;
         if ((value2 & 0x3fffff) != 0) {
-            *reinterpret_cast<uint32_t*>(value1 + 0x20) = (value2 - 1);
+            reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx*>(value1)->RefCount = (value2 - 1);
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1, self);
             return;
         }

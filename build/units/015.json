@@ -105455,7 +105455,7 @@
 },
 {
 "address":"0x14243e0b0",
-"symbol":"?Scaleform_Render_MeshStagingBuffer_UnpinMesh@@YAX_K0@Z",
+"symbol":"?Scaleform_Render_MeshStagingBuffer_UnpinMesh@@YAX_KPEAUMeshBase@Render@Scaleform@@@Z",
 "size":24
 },
 {
@@ -106054,7 +106054,7 @@
 },
 {
 "address":"0x14236eeb0",
-"symbol":"?Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread@@YAX_K@Z",
+"symbol":"?Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread@@YAXPEAUMeshKeySet@Render@Scaleform@@@Z",
 "size":56
 },
 {
