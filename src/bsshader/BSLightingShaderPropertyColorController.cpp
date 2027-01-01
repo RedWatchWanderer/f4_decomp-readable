@@ -91,7 +91,7 @@ void BSLightingShaderPropertyColorController::CopyMembers(BSLightingShaderProper
 
 // @f4 0x1428c55c0  bsshader/BSLightingShaderPropertyColorController.cpp:44
 namespace ns_BSLightingShaderPropertyColorController_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -136,7 +136,7 @@ void BSLightingShaderPropertyColorController_RegisterStreamables(void)
 
 // @f4 0x1428c5630  bsshader/BSLightingShaderPropertyColorController.cpp:78
 namespace ns_BSLightingShaderPropertyColorController_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

@@ -952,7 +952,7 @@ void NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* os, c
 
 // @f4 0x141cae980  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;

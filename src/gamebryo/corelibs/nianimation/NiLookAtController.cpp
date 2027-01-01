@@ -556,7 +556,7 @@ void Stream_141c3dd60::NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtContro
 
 // @f4 0x141c3dd80  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -574,7 +574,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController(voi
 
 // @f4 0x141c3ddb0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtController {
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

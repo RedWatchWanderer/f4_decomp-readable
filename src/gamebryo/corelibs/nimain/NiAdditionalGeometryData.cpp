@@ -833,7 +833,7 @@ void NiBinaryStreamSave_NiTFlags(NiBinaryStream* os, const void* pValue, unsigne
 
 // @f4 0x141bda170  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;

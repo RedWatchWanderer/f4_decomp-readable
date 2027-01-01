@@ -15269,7 +15269,7 @@ struct TESObjectREFR {
     virtual void DetachHavok(uint32_t);
 };
 
-// Processes the entries of type 0x41.  src: reasoned name
+// Processes the entries of type 0x41.  src: PDB 1.10.155 (name)
 void TESObjectCELL::DetachHavokForActors()
 {
     TESObjectCELL_CellRefLockEnter(this);

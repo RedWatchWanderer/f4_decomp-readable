@@ -130,7 +130,7 @@ void BSEffectShaderPropertyFloatController_CopyMembers(TargetObject* self, Targe
 
 // @f4 0x1428c5c30  bsshader/BSEffectShaderPropertyFloatController.cpp:44
 namespace ns_BSEffectShaderPropertyFloatController_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;

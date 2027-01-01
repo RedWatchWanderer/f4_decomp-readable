@@ -132,7 +132,7 @@ void BSLightingShaderPropertyUShortController_CopyMembers(TargetObject* self, Ta
 
 // @f4 0x1428c5000  bsshader/BSLightingShaderPropertyUShortController.cpp:44
 namespace ns_BSLightingShaderPropertyUShortController_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -185,7 +185,7 @@ void BSLightingShaderPropertyUShortController_RegisterStreamables(void)
 
 // @f4 0x1428c50b0  bsshader/BSLightingShaderPropertyUShortController.cpp:78
 namespace ns_BSLightingShaderPropertyUShortController_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

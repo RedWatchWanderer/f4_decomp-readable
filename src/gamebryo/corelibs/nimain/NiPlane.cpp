@@ -57,7 +57,7 @@ Vec4* NiPlane_ctor_NiPoint3(Vec4* result, const Vec4* kNormal, const Vec4* kPoin
 
 // @f4 0x141baae50  gamebryo/corelibs/nimain/NiPlane.cpp:53
 namespace ns_NiPlane_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -84,7 +84,7 @@ void NiPlane::NiPlane_LoadBinary(NiStream& stream)
 
 // @f4 0x141baaea0  gamebryo/corelibs/nimain/NiPlane.cpp:59
 namespace ns_NiPlane_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

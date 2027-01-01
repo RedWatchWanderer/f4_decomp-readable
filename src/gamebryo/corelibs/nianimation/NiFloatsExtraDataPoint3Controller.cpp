@@ -37,7 +37,7 @@ void NiFloatsExtraDataPoint3Controller_CopyMembers(UnkObject* self, UnkObject* p
 
 // @f4 0x141c3aaf0  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:165
 namespace ns_NiFloatsExtraDataPoint3Controller_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -82,7 +82,7 @@ void NiFloatsExtraDataPoint3Controller_RegisterStreamables(void)
 
 // @f4 0x141c3ab60  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:182
 namespace ns_NiFloatsExtraDataPoint3Controller_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

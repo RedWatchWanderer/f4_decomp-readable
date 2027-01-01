@@ -40,7 +40,7 @@ void NiBSplineCompPoint3Interpolator::CopyMembers(Arg1* pkDest)
 
 // @f4 0x141c377d0  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:149
 namespace ns_NiBSplineCompPoint3Interpolator_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -85,7 +85,7 @@ bool NiBSplineCompPoint3Interpolator_RegisterStreamables()
 
 // @f4 0x141c37850  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:169
 namespace ns_NiBSplineCompPoint3Interpolator_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
