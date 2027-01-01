@@ -127,13 +127,27 @@ void FffTriDiffMorphArray::ConstructDefaultItems(unsigned int aiStartIndex, unsi
 
 // @f4 0x142936120  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_InitialReserve {
+// the game's functor, with its destructor
+struct IAllocatorFunctor {
+    virtual bool Allocate(uint32_t count, uint32_t itemSize) const = 0;
+    virtual bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) const = 0;
+    virtual void Deallocate() const = 0;
+    virtual ~IAllocatorFunctor() {}
+};
+template <class Allocator> struct Functor : IAllocatorFunctor {
+    Functor(Allocator* allocator) : allocator(allocator) {}
+    bool Allocate(uint32_t count, uint32_t itemSize) const;
+    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) const;
+    void Deallocate() const;
+    Allocator* allocator;
+};
 // src: PC_PDB_2019 0x142936120
 // bool BSTArray<ShortVert,BSScrapArrayAllocator>::InitialReserve(unsigned int aiReserveSize)
 
 
 // BSTArrayBase::InitialReserve, 0x141b10d50: not declared in the shared header, so the helper is
 // called as a free function on the base subobject.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& functor,
+bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const IAllocatorFunctor& functor,
 				   unsigned int reserveSize, unsigned int itemSize);
 
 
@@ -144,16 +158,9 @@ class BSTArray : public BSScrapArrayAllocator, public BSTArrayBase
 public:
 	bool InitialReserve(unsigned int aiReserveSize)
 	{
-		BSTArrayAllocatorFunctor<A> functor(this);
-		try
-		{
-			return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this)
+		Functor<A> functor(this);
+		return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this)
 													 + sizeof(BSScrapArrayAllocator)), functor, aiReserveSize, sizeof(T));
-		}
-		catch (...)
-		{
-			throw;
-		}
 	}
 };
 

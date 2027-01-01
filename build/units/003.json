@@ -82515,7 +82515,6 @@
 "??1BSFixedString@ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_SetSize@@QEAA@XZ":"0x141b41e60",
 "??1BSFixedString@ns_BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_SetSize@@QEAA@XZ":"0x141b41e60",
 "??1BSTArrayBase_dtor_@ns_BSScrapArray_FR2Vect3TC_float_dtor@@QEAA@XZ":"0x141b10fc0",
-"??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@":"0x142c49db8",
 "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@ns_BSTArray_ShortVert_BSScrapArrayAllocator_InitialReserve@@@@6B@":"0x142c49db8",
 "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@ns_BSTArray_ShortVert_BSScrapArrayAllocator_InitialSetup@@@@6B@":"0x142c49db8",
 "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@ns_BSTArray_char_BSScrapArrayAllocator_InitialSetup@@@@6B@":"0x142c49db8",
@@ -82527,7 +82526,6 @@
 "?BSScrapArrayAllocator_Deallocate@ns_BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_Clear@@YAXPEAVNiAVObject@1@@Z":"0x141b114b0",
 "?BSScrapArrayAllocator_Deallocate@ns_BSTArray_ShortVert_BSScrapArrayAllocator_Clear@@YAXPEAVNiAVObject@1@@Z":"0x141b114b0",
 "?BSScrapArrayAllocator_Deallocate@ns_BSTArray_ShortVert_BSScrapArrayAllocator_dtor@@YAXPEAX@Z":"0x141b114b0",
-"?BSTArrayBase_InitialReserve@ns_BSTArray_ShortVert_BSScrapArrayAllocator_InitialReserve@@YA_NPEAUBSTArrayBase@@AEBUIAllocatorFunctor@2@II@Z":"0x141b10d50",
 "?BSTArrayBase_InitialReserve@ns_BSTArray_ShortVert_BSScrapArrayAllocator_InitialSetup@@YA_NPEAUBSTArrayBase@@AEBUIAllocatorFunctor@2@II@Z":"0x141b10d50",
 "?BSTArrayBase_InitialReserve@ns_BSTArray_char_BSScrapArrayAllocator_InitialSetup@@YA_NPEAUBSTArrayBase@@AEBUIAllocatorFunctor@2@II@Z":"0x141b10d50",
 "?BSTArrayBase_ctor@HeapCtor@ns_FffTriDiffMorphS_ctor@@QEAAXXZ":"0x141b10d00",
@@ -82590,7 +82588,9 @@
 "_lock":"0x142937bf6",
 "_unlock":"0x142937bfc",
 "onexitbegin_2":"0x146736310",
-"onexitend_2":"0x146736308"
+"onexitend_2":"0x146736308",
+"?BSTArrayBase_InitialReserve@ns_BSTArray_ShortVert_BSScrapArrayAllocator_InitialReserve@@YA_NPEAUBSTArrayBase@@AEBUIAllocatorFunctor@1@II@Z":"0x141b10d50",
+"??_7?$Functor@VBSScrapArrayAllocator@@@ns_BSTArray_ShortVert_BSScrapArrayAllocator_InitialReserve@@6B@":"0x142c49db8"
 }
 },
 {
