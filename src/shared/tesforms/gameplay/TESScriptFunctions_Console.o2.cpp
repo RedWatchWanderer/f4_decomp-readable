@@ -14299,9 +14299,9 @@ public:
     virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t auiType, uint64_t auiHandle) const;
     virtual bool GetHandleType(uint64_t auiHandle, uint32_t& auiType) const;
-    virtual bool IsHandleObjectAvailable(uint64_t auiHandle) const;
     virtual bool IsHandleLoaded(uint64_t auiHandle) const;
-    virtual uint64_t EmptyHandle() const;
+    virtual bool IsHandleObjectAvailable(uint64_t auiHandle) const;
+    virtual uint64_t ShouldAttemptToCleanHandle() const;
     virtual uint64_t GetInvalidHandle() const;
     virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject) const;
 };

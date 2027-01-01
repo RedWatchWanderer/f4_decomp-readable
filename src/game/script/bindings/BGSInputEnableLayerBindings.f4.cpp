@@ -63,7 +63,7 @@ public:
     virtual void GetHandleType();
     virtual void IsHandleType();
     virtual void IsHandleObjectAvailable();
-    virtual void EmptyHandle();
+    virtual void ShouldAttemptToCleanHandle();
     virtual void ResolveHandle();
     virtual uint64_t GetHandleForObject(uint32_t type, BSInputEnableLayer* layer);
 

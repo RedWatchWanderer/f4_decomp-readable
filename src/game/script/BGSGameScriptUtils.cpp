@@ -2598,11 +2598,11 @@ class IVirtualMachine
 public:
 	virtual void Unk00();
 	virtual void Unk08();
-	virtual void ReloadType();
-	virtual void CreateStruct();
-	virtual void MoveBoundObjects();
-	virtual void AddEventRelay();
-	virtual void IsWaitingOnLatent();
+	virtual void SetLinkedCallback();
+	virtual void Update();
+	virtual void UpdateTasklets();
+	virtual void SetOverstressed();
+	virtual void IsCompletelyFrozen();
 	virtual void Unk38();
 	virtual void Unk40();
 	virtual void Unk48();
@@ -2689,7 +2689,7 @@ class IObjectHandlePolicy {
 public:
     virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t typeId, uint64_t handle);
-    virtual bool IsHandleObjectAvailable(uint64_t handle);
+    virtual bool GetHandleType(uint64_t handle);
     virtual bool Unk03();
     virtual bool Unk04();
     virtual bool Unk05();

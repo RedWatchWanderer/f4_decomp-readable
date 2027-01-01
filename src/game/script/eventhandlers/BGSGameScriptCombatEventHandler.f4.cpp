@@ -1410,8 +1410,8 @@ namespace BSScript
         virtual ~IObjectHandlePolicy();
         virtual bool HandleIsType(uint32_t auiType, uint64_t ahHandle) const;
         virtual bool GetHandleType(uint64_t ahHandle, uint32_t& aeType) const;           // 02
+        virtual bool IsHandleLoaded(uint64_t ahHandle) const;
         virtual bool IsHandleObjectAvailable(uint64_t ahHandle) const;
-        virtual bool ShouldAttemptToCleanHandle(uint64_t ahHandle) const;
         virtual void Virtual05() const;
         virtual uint64_t EmptyHandle() const;                                           // 06
         virtual void InitializeData() const; virtual void ClearData() const; virtual void Load() const;

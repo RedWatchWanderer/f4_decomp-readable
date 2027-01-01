@@ -16585,9 +16585,9 @@ struct IHandleReaderWriter {
 struct IObjectHandlePolicy {
     virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) const = 0;
-    virtual bool IsHandleObjectAvailable(uint64_t auiHandle) const = 0;
+    virtual bool GetHandleType(uint64_t auiHandle) const = 0;
     virtual bool ShouldPersistHandle(uint64_t auiHandle) const = 0;
-    virtual void PersistHandle(uint64_t auiHandle) = 0;
+    virtual void IsHandleObjectAvailable(uint64_t auiHandle) = 0;
     virtual void UnpersistHandle(uint64_t auiHandle) = 0;
     virtual uint64_t EmptyHandle() const = 0;
 };

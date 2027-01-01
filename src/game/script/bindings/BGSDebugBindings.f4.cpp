@@ -1825,7 +1825,7 @@ public:
     virtual void Slot0D();
     virtual void Slot0E();
     virtual void Slot0F();
-    virtual void SetLinkedCallback();
+    virtual void ReloadType();
     virtual void Slot11();
     virtual void Slot12();
     virtual void Slot13();
@@ -1833,7 +1833,7 @@ public:
     virtual void Slot15();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Update();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
     virtual void Slot1B();
@@ -1841,7 +1841,7 @@ public:
     virtual void Slot1D();
     virtual void Slot1E();
     virtual void Slot1F();
-    virtual void UpdateTasklets();
+    virtual void MoveBoundObjects();
     virtual void Slot21();
     virtual void Slot22();
     virtual void Slot23();
@@ -1849,7 +1849,7 @@ public:
     virtual void Slot25();
     virtual void Slot26();
     virtual void Slot27();
-    virtual void SetOverstressed();
+    virtual void AddEventRelay();
     virtual void Slot29();
     virtual void Slot2A();
     virtual void Slot2B();
@@ -1857,7 +1857,7 @@ public:
     virtual void Slot2D();
     virtual void Slot2E();
     virtual void Slot2F();
-    virtual void IsCompletelyFrozen();
+    virtual void IsWaitingOnLatent();
     virtual void Slot31();
     virtual void Slot32();
     virtual void Slot33();
@@ -1865,7 +1865,7 @@ public:
     virtual void Slot35();
     virtual void Slot36();
     virtual void Slot37();
-    virtual void RegisterObjectType();
+    virtual void RegisterForLogEvent();
     virtual void Slot39();
     virtual void Slot3A();
     virtual void Slot3B();
@@ -1926,7 +1926,7 @@ public:
     virtual void Slot05();
     virtual void Slot06();
     virtual void Slot07();
-    virtual void SetLoader();
+    virtual void GetScriptObjectType();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
@@ -1934,7 +1934,7 @@ public:
     virtual void Slot0D();
     virtual void Slot0E();
     virtual void Slot0F();
-    virtual void SetLinkedCallback();
+    virtual void ReloadType();
     virtual void Slot11();
     virtual void Slot12();
     virtual void Slot13();
@@ -1942,7 +1942,7 @@ public:
     virtual void Slot15();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Update();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
     virtual void Slot1B();
@@ -1950,7 +1950,7 @@ public:
     virtual void Slot1D();
     virtual void Slot1E();
     virtual void Slot1F();
-    virtual void UpdateTasklets();
+    virtual void MoveBoundObjects();
     virtual void Slot21();
     virtual void Slot22();
     virtual void Slot23();
@@ -1958,7 +1958,7 @@ public:
     virtual void Slot25();
     virtual void Slot26();
     virtual void Slot27();
-    virtual void SetOverstressed();
+    virtual void AddEventRelay();
     virtual void Slot29();
     virtual void Slot2A();
     virtual void Slot2B();
@@ -1966,7 +1966,7 @@ public:
     virtual void Slot2D();
     virtual void Slot2E();
     virtual void Slot2F();
-    virtual void IsCompletelyFrozen();
+    virtual void IsWaitingOnLatent();
     virtual void Slot31();
     virtual void Slot32();
     virtual void Slot33();
@@ -1974,7 +1974,7 @@ public:
     virtual void Slot35();
     virtual void Slot36();
     virtual void Slot37();
-    virtual void RegisterObjectType();
+    virtual void RegisterForLogEvent();
     virtual void Slot39();
     virtual void Slot3A();
     virtual void Slot3B();
@@ -2035,7 +2035,7 @@ public:
     virtual void Slot05();
     virtual void Slot06();
     virtual void Slot07();
-    virtual void SetLoader();
+    virtual void GetScriptObjectType();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
@@ -2043,7 +2043,7 @@ public:
     virtual void Slot0D();
     virtual void Slot0E();
     virtual void Slot0F();
-    virtual void SetLinkedCallback();
+    virtual void ReloadType();
     virtual void Slot11();
     virtual void Slot12();
     virtual void Slot13();
@@ -2051,7 +2051,7 @@ public:
     virtual void Slot15();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Update();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
     virtual void Slot1B();
@@ -2059,7 +2059,7 @@ public:
     virtual void Slot1D();
     virtual void Slot1E();
     virtual void Slot1F();
-    virtual void UpdateTasklets();
+    virtual void MoveBoundObjects();
     virtual void Slot21();
     virtual void Slot22();
     virtual void Slot23();
@@ -2067,7 +2067,7 @@ public:
     virtual void Slot25();
     virtual void Slot26();
     virtual void Slot27();
-    virtual void SetOverstressed();
+    virtual void AddEventRelay();
     virtual void Slot29();
     virtual void Slot2A();
     virtual void Slot2B();
@@ -2075,7 +2075,7 @@ public:
     virtual void Slot2D();
     virtual void Slot2E();
     virtual void Slot2F();
-    virtual void IsCompletelyFrozen();
+    virtual void IsWaitingOnLatent();
     virtual void Slot31();
     virtual void Slot32();
     virtual void Slot33();
@@ -2083,7 +2083,7 @@ public:
     virtual void Slot35();
     virtual void Slot36();
     virtual void Slot37();
-    virtual void RegisterObjectType();
+    virtual void RegisterForLogEvent();
     virtual void Slot39();
     virtual void Slot3A();
     virtual void Slot3B();
