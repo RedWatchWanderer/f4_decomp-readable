@@ -1034,10 +1034,7 @@ struct BGSSoundOutput_DynamicAttenuationCharacteristics_DataType
 	float fFadeOutStart;
 	float fFadeOutEnd;
 	unsigned int ucFadeInCurveA;
-	unsigned char u14;
-	unsigned char u15;
-	unsigned char u16;
-	unsigned char u17;
+	unsigned char ucFadeOutCurveA[4]; // +0x14
 };
 
 void SetupFadeOutOnly(BGSSoundOutput_DynamicAttenuationCharacteristics_DataType* arNewData, float afMin, float afMax, unsigned char aucFadeOut1, unsigned char aucFadeOut2, unsigned char aucFadeOut3, unsigned char aucFadeOut4)
@@ -1046,10 +1043,10 @@ void SetupFadeOutOnly(BGSSoundOutput_DynamicAttenuationCharacteristics_DataType*
 	arNewData->fFadeOutEnd = afMax;
 	arNewData->u0 = 0;
 	arNewData->ucFadeInCurveA = 0;
-	arNewData->u15 = (unsigned char)((unsigned char)aucFadeOut2);
-	arNewData->u14 = (unsigned char)aucFadeOut1;
-	arNewData->u16 = (unsigned char)((unsigned char)aucFadeOut3);
-	arNewData->u17 = (unsigned char)((unsigned char)aucFadeOut4);
+	arNewData->ucFadeOutCurveA[1] = (unsigned char)((unsigned char)aucFadeOut2);
+	arNewData->ucFadeOutCurveA[0] = (unsigned char)aucFadeOut1;
+	arNewData->ucFadeOutCurveA[2] = (unsigned char)((unsigned char)aucFadeOut3);
+	arNewData->ucFadeOutCurveA[3] = (unsigned char)((unsigned char)aucFadeOut4);
 }
 }   // namespace ns_SetupFadeOutOnly
 

@@ -56320,8 +56320,7 @@ struct hkArrayBase
 
 struct Object2
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    unsigned int m_vertices[2]; // +0x0
     int m8; // +0x8
 };
 
@@ -56343,8 +56342,8 @@ void hkArrayBase_pushBack_BuildEdge(hkArrayBase* apArg1, void* alloc, Object2* t
     if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 12) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 12);
-        sub->m0 = t->m0;
-        sub->m4 = t->m4;
+        sub->m0 = t->m_vertices[0];
+        sub->m4 = t->m_vertices[1];
         sub->m8 = t->m8;
     }
     ++apArg1->m_size;

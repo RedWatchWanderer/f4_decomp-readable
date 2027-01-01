@@ -8756,15 +8756,7 @@ struct SCRIPT_PARAMETER;
 
 // The cinematic part of the active image-space settings; three of its values are set here.
 struct ImageSpaceCinematic {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0C;
-    float unk10;
-    float unk14;
-    float unk18;
-    float unk1C;
-    float unk20;
+    float fHDRDataA[9]; // +0x0
     float value24;
     float value28;
     float value2C;
@@ -8804,15 +8796,15 @@ bool Cmd_SetHDRParam_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
         return false;
     }
     ImageSpaceCinematic* settings = ImageSpaceManager_pInstance->GetConsoleBaseData();
-    settings->unk10 = ftargetLUMmin;
-    settings->unk14 = ftargetLUMmax;
-    settings->unk08 = fbrightpassThresh;
-    settings->unk0C = fbrightpassOffset;
-    settings->unk00 = feyeAdapt;
-    settings->unk04 = fblurRadius;
-    settings->unk18 = fsunlightScale;
-    settings->unk1C = fskyScale;
-    settings->unk20 = feyeAdaptStr;
+    settings->fHDRDataA[4] = ftargetLUMmin;
+    settings->fHDRDataA[5] = ftargetLUMmax;
+    settings->fHDRDataA[2] = fbrightpassThresh;
+    settings->fHDRDataA[3] = fbrightpassOffset;
+    settings->fHDRDataA[0] = feyeAdapt;
+    settings->fHDRDataA[1] = fblurRadius;
+    settings->fHDRDataA[6] = fsunlightScale;
+    settings->fHDRDataA[7] = fskyScale;
+    settings->fHDRDataA[8] = feyeAdaptStr;
     return true;
 }
 }   // namespace ns_Script_SetHDRParamFunction

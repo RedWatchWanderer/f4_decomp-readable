@@ -557,41 +557,37 @@ hkGeometryUtils::Node::Node(unsigned int vertexIndex)
 // @f4 0x1418348f0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:111
 struct SortTriple
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+    unsigned int m_indices[3]; // +0x0
+    unsigned int m_sortedIndices[3]; // +0xC
 };
 
 SortTriple* hkGeometryUtils_Node_Triangle_ctor(SortTriple* state, uint32_t a, uint32_t b, uint32_t c)
 {
-    state->unk00 = a;
-    state->unk0c = a;
-    state->unk04 = b;
-    state->unk10 = b;
-    state->unk08 = c;
-    state->unk14 = c;
+    state->m_indices[0] = a;
+    state->m_sortedIndices[0] = a;
+    state->m_indices[1] = b;
+    state->m_sortedIndices[1] = b;
+    state->m_indices[2] = c;
+    state->m_sortedIndices[2] = c;
 
     if (b < a)
     {
-        state->unk10 = a;
-        state->unk0c = b;
+        state->m_sortedIndices[1] = a;
+        state->m_sortedIndices[0] = b;
     }
 
-    uint32_t middle = state->unk10;
+    uint32_t middle = state->m_sortedIndices[1];
     if (c < middle)
     {
-        state->unk14 = middle;
-        state->unk10 = c;
+        state->m_sortedIndices[2] = middle;
+        state->m_sortedIndices[1] = c;
     }
 
-    if (state->unk10 < state->unk0c)
+    if (state->m_sortedIndices[1] < state->m_sortedIndices[0])
     {
-        uint32_t temp = state->unk10;
-        state->unk10 = state->unk0c;
-        state->unk0c = temp;
+        uint32_t temp = state->m_sortedIndices[1];
+        state->m_sortedIndices[1] = state->m_sortedIndices[0];
+        state->m_sortedIndices[0] = temp;
     }
 
     return state;
@@ -2795,12 +2791,8 @@ struct hkArrayBase_hkGeometryUtils_Node_Triangle
 
 struct Triangle
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
-    int m14; // +0x14
+    unsigned int m_indices[3]; // +0x0
+    unsigned int m_sortedIndices[3]; // +0xC
 };
 
 struct Object3
@@ -2824,12 +2816,12 @@ void hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack(hkArrayBase_hkGeometryUt
     if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24);
-        sub->m0 = t->m0;
-        sub->m4 = t->m4;
-        sub->m8 = t->m8;
-        sub->mc = t->mc;
-        sub->m10 = t->m10;
-        sub->m14 = t->m14;
+        sub->m0 = t->m_indices[0];
+        sub->m4 = t->m_indices[1];
+        sub->m8 = t->m_indices[2];
+        sub->mc = t->m_sortedIndices[0];
+        sub->m10 = t->m_sortedIndices[1];
+        sub->m14 = t->m_sortedIndices[2];
     }
     ++apArg1->m_size;
 }

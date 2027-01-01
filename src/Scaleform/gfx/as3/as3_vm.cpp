@@ -15333,14 +15333,7 @@ struct CharPosInfo {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3c;
+    float Matrix_1_M[2][4]; // +0x20
     Shared* pFilters;   // 0x40
     uint32_t Ratio;
     uint32_t Depth;
@@ -15360,14 +15353,14 @@ CharPosInfo* Scaleform_GFx_CharPosInfo_ctor(CharPosInfo* self, const CharPosInfo
     self->unk08 = other->unk08;
     self->unk10 = other->unk10;
     self->unk18 = other->unk18;
-    self->unk20 = other->unk20;
-    self->unk24 = other->unk24;
-    self->unk28 = other->unk28;
-    self->unk2c = other->unk2c;
-    self->unk30 = other->unk30;
-    self->unk34 = other->unk34;
-    self->unk38 = other->unk38;
-    self->unk3c = other->unk3c;
+    self->Matrix_1_M[0][0] = other->Matrix_1_M[0][0];
+    self->Matrix_1_M[0][1] = other->Matrix_1_M[0][1];
+    self->Matrix_1_M[0][2] = other->Matrix_1_M[0][2];
+    self->Matrix_1_M[0][3] = other->Matrix_1_M[0][3];
+    self->Matrix_1_M[1][0] = other->Matrix_1_M[1][0];
+    self->Matrix_1_M[1][1] = other->Matrix_1_M[1][1];
+    self->Matrix_1_M[1][2] = other->Matrix_1_M[1][2];
+    self->Matrix_1_M[1][3] = other->Matrix_1_M[1][3];
     if (other->pFilters)
         Scaleform_RefCountImpl_AddRef(other->pFilters);
     self->pFilters = other->pFilters;

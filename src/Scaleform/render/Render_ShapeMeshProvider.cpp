@@ -3852,18 +3852,14 @@ struct Object;
 
 struct Object
 {
-    float m0; // +0x0
-    float m4; // +0x4
-    uint8_t pad8[0x8];
-    float m10; // +0x10
-    float m14; // +0x14
+    float M[2][4]; // +0x0
 };
 
 void sqrtf_2(float, float, float, float);
 
 void Scaleform_Render_Matrix2x4_float_GetScale(Object* apArg1)
 {
-    sqrtf_2((((apArg1->m14 * 0.70710677f) + (apArg1->m10 * 0.70710677f)) * ((apArg1->m14 * 0.70710677f) + (apArg1->m10 * 0.70710677f))) + (((apArg1->m4 * 0.70710677f) + (apArg1->m0 * 0.70710677f)) * ((apArg1->m4 * 0.70710677f) + (apArg1->m0 * 0.70710677f))), apArg1->m10 * 0.70710677f, 0.70710677f, ((apArg1->m4 * 0.70710677f) + (apArg1->m0 * 0.70710677f)) * ((apArg1->m4 * 0.70710677f) + (apArg1->m0 * 0.70710677f)));
+    sqrtf_2((((apArg1->M[1][1] * 0.70710677f) + (apArg1->M[1][0] * 0.70710677f)) * ((apArg1->M[1][1] * 0.70710677f) + (apArg1->M[1][0] * 0.70710677f))) + (((apArg1->M[0][1] * 0.70710677f) + (apArg1->M[0][0] * 0.70710677f)) * ((apArg1->M[0][1] * 0.70710677f) + (apArg1->M[0][0] * 0.70710677f))), apArg1->M[1][0] * 0.70710677f, 0.70710677f, ((apArg1->M[0][1] * 0.70710677f) + (apArg1->M[0][0] * 0.70710677f)) * ((apArg1->M[0][1] * 0.70710677f) + (apArg1->M[0][0] * 0.70710677f)));
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_GetScale
 

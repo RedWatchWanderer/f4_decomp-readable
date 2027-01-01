@@ -61,26 +61,26 @@ struct Object;
 
 struct Object
 {
-    uint8_t pad0[0xa77];
-    unsigned char ma77; // +0xa77
+    char pad0[0xA6C];
+    unsigned char ucWeatherData[20]; // +0xA6C
 };
 
 
 int GameScript_mem_Weather_GetClassification(void* apVM, void* auiStackID, Object* apSelf)
 {
-    if ((apSelf->ma77 & 1) != 0)
+    if ((apSelf->ucWeatherData[11] & 1) != 0)
     {
         return 0;
     }
-    if ((apSelf->ma77 & 2) != 0)
+    if ((apSelf->ucWeatherData[11] & 2) != 0)
     {
         return 1;
     }
-    if ((apSelf->ma77 & 4) != 0)
+    if ((apSelf->ucWeatherData[11] & 4) != 0)
     {
         return 2;
     }
-    return ((apSelf->ma77 & 8) != 0 ? 3 : 0xffffffff);
+    return ((apSelf->ucWeatherData[11] & 8) != 0 ? 3 : 0xffffffff);
 }
 }   // namespace ns_GameScript_mem_Weather_GetClassification
 

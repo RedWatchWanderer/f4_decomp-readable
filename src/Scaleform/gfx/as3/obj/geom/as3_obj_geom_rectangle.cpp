@@ -12537,14 +12537,7 @@ struct Object;
 
 struct Arg1
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
+	unsigned __int64 M[2][4]; // +0x0
 };
 
 struct Object
@@ -12560,14 +12553,14 @@ struct Object
 
 Arg1* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_GetMatrix(Object* apThis, Arg1* apArg1)
 {
-	apArg1->u10 = 0;
-	apArg1->u30 = 0;
-	apArg1->u0 = apThis->a;
-	apArg1->u20 = apThis->b;
-	apArg1->u8 = apThis->c;
-	apArg1->u28 = apThis->d;
-	apArg1->u18 = apThis->tx;
-	apArg1->u38 = apThis->ty;
+	apArg1->M[0][2] = 0;
+	apArg1->M[1][2] = 0;
+	apArg1->M[0][0] = apThis->a;
+	apArg1->M[1][0] = apThis->b;
+	apArg1->M[0][1] = apThis->c;
+	apArg1->M[1][1] = apThis->d;
+	apArg1->M[0][3] = apThis->tx;
+	apArg1->M[1][3] = apThis->ty;
 	return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_GetMatrix
@@ -13489,22 +13482,7 @@ struct Localm88;
 
 struct Object
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-	unsigned __int64 u50;
-	unsigned __int64 u58;
-	unsigned __int64 u60;
-	unsigned __int64 u68;
-	unsigned __int64 u70;
-	unsigned __int64 u78;
+	unsigned __int64 M[4][4]; // +0x0
 };
 
 struct Localm88
@@ -13532,22 +13510,22 @@ void Scaleform_Render_Matrix4x4_double_MultiplyMatrix_NonOpt(Object*, void*, uns
 void Scaleform_Render_Matrix4x4_double_Prepend(Object* apThis, unsigned __int64 matrixA)
 {
 	Localm88 matrixThis;
-	matrixThis.u0 = apThis->u0;
-	matrixThis.u8 = apThis->u8;
-	matrixThis.u10 = apThis->u10;
-	matrixThis.u18 = apThis->u18;
-	matrixThis.u20 = apThis->u20;
-	matrixThis.u28 = apThis->u28;
-	matrixThis.u30 = apThis->u30;
-	matrixThis.u38 = apThis->u38;
-	matrixThis.u40 = apThis->u40;
-	matrixThis.u48 = apThis->u48;
-	matrixThis.u50 = apThis->u50;
-	matrixThis.u58 = apThis->u58;
-	matrixThis.u60 = apThis->u60;
-	matrixThis.u68 = apThis->u68;
-	matrixThis.u70 = apThis->u70;
-	matrixThis.u78 = apThis->u78;
+	matrixThis.u0 = apThis->M[0][0];
+	matrixThis.u8 = apThis->M[0][1];
+	matrixThis.u10 = apThis->M[0][2];
+	matrixThis.u18 = apThis->M[0][3];
+	matrixThis.u20 = apThis->M[1][0];
+	matrixThis.u28 = apThis->M[1][1];
+	matrixThis.u30 = apThis->M[1][2];
+	matrixThis.u38 = apThis->M[1][3];
+	matrixThis.u40 = apThis->M[2][0];
+	matrixThis.u48 = apThis->M[2][1];
+	matrixThis.u50 = apThis->M[2][2];
+	matrixThis.u58 = apThis->M[2][3];
+	matrixThis.u60 = apThis->M[3][0];
+	matrixThis.u68 = apThis->M[3][1];
+	matrixThis.u70 = apThis->M[3][2];
+	matrixThis.u78 = apThis->M[3][3];
 	Scaleform_Render_Matrix4x4_double_MultiplyMatrix_NonOpt(apThis, &matrixThis, matrixA);
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_Prepend

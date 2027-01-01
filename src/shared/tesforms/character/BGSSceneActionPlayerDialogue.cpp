@@ -74,14 +74,8 @@ struct BGSSceneActionPlayerDialogue
 	char pad08[0x88];
 	volatile unsigned int iDialogueTarget;
 	char pad94[0x4];
-	volatile unsigned __int64 u98;
-	volatile unsigned __int64 ua0;
-	volatile unsigned __int64 ua8;
-	volatile unsigned __int64 ub0;
-	volatile unsigned __int64 ub8;
-	volatile unsigned __int64 uc0;
-	volatile unsigned __int64 uc8;
-	volatile unsigned __int64 ud0;
+	volatile unsigned __int64 pNPCResponseTopicsA[4]; // +0x98
+	volatile unsigned __int64 pNPCResponseSubtypeKeywordsA[4]; // +0xB8
 	volatile unsigned __int64 pTopic;
 	volatile unsigned int ePlayerInput;
 };
@@ -95,14 +89,14 @@ BGSSceneActionPlayerDialogue* BGSSceneActionPlayerDialogue_ctor(BGSSceneActionPl
 	apThis->ePlayerInput = 4;
 	apThis->pVtable = BGSSceneActionPlayerDialogue_vftable;
 	apThis->pTopic = 0;
-	apThis->u98 = 0;
-	apThis->ub8 = 0;
-	apThis->ua0 = 0;
-	apThis->uc0 = 0;
-	apThis->ua8 = 0;
-	apThis->uc8 = 0;
-	apThis->ub0 = 0;
-	apThis->ud0 = 0;
+	apThis->pNPCResponseTopicsA[0] = 0;
+	apThis->pNPCResponseSubtypeKeywordsA[0] = 0;
+	apThis->pNPCResponseTopicsA[1] = 0;
+	apThis->pNPCResponseSubtypeKeywordsA[1] = 0;
+	apThis->pNPCResponseTopicsA[2] = 0;
+	apThis->pNPCResponseSubtypeKeywordsA[2] = 0;
+	apThis->pNPCResponseTopicsA[3] = 0;
+	apThis->pNPCResponseSubtypeKeywordsA[3] = 0;
 	return apThis;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_ctor
@@ -319,14 +313,8 @@ struct BGSSceneActionPlayerDialogue
 	char pad00[0x90];
 	unsigned int iDialogueTarget;
 	char pad94[0x4];
-	unsigned __int64 u98;
-	unsigned __int64 ua0;
-	unsigned __int64 ua8;
-	unsigned __int64 ub0;
-	unsigned __int64 ub8;
-	unsigned __int64 uc0;
-	unsigned __int64 uc8;
-	unsigned __int64 ud0;
+	unsigned __int64 pNPCResponseTopicsA[4]; // +0x98
+	unsigned __int64 pNPCResponseSubtypeKeywordsA[4]; // +0xB8
 };
 
 void BGSSceneActionConversationBase_Copy();
@@ -335,15 +323,15 @@ void BGSSceneActionPlayerDialogue_Copy(BGSSceneActionPlayerDialogue* apThis, Arg
 {
 	BGSSceneActionConversationBase_Copy();
 	apThis->iDialogueTarget = apCopy->iDialogueTarget;
-	apThis->u98 = apCopy->u98;
-	apThis->ub8 = apCopy->ub8;
-	apThis->ua0 = apCopy->ua0;
-	apThis->uc0 = apCopy->uc0;
-	apThis->ua8 = apCopy->ua8;
-	apThis->uc8 = apCopy->uc8;
-	apThis->ub0 = apCopy->ub0;
+	apThis->pNPCResponseTopicsA[0] = apCopy->u98;
+	apThis->pNPCResponseSubtypeKeywordsA[0] = apCopy->ub8;
+	apThis->pNPCResponseTopicsA[1] = apCopy->ua0;
+	apThis->pNPCResponseSubtypeKeywordsA[1] = apCopy->uc0;
+	apThis->pNPCResponseTopicsA[2] = apCopy->ua8;
+	apThis->pNPCResponseSubtypeKeywordsA[2] = apCopy->uc8;
+	apThis->pNPCResponseTopicsA[3] = apCopy->ub0;
 	unsigned __int64 ud02 = apCopy->ud0;
-	apThis->ud0 = ud02;
+	apThis->pNPCResponseSubtypeKeywordsA[3] = ud02;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_Copy
 

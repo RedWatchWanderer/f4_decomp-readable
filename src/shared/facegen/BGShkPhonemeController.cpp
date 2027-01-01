@@ -86,7 +86,7 @@ struct ConstructionInfo {
     uint32_t field_28;  // 0x28
     uint32_t field_2C;  // 0x2C
     uint32_t field_30;  // 0x30
-    uint8_t  field_34;  // 0x34
+    char cParamA[32]; // +0x34
 };
 
 struct BGShkPhonemeController;
@@ -116,8 +116,8 @@ bool BGShkPhonemeController_Init(BGShkPhonemeController* pThis, ConstructionInfo
 {
     pThis->uiSource = arCInfo->uiSource;
     pThis->vtable->slot3(pThis, (char*)arCInfo + 0x54, arCInfo->pRoot);
-    if (arCInfo->field_34) {
-        pThis->nTarget = BSFaceGenUtils_GetFaceGenMorphFromText(&arCInfo->field_34);
+    if (arCInfo->cParamA[0]) {
+        pThis->nTarget = BSFaceGenUtils_GetFaceGenMorphFromText(&arCInfo->cParamA[0]);
         return true;
     }
     return false;

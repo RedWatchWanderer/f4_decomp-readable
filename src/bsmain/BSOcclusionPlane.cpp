@@ -481,18 +481,15 @@ bool BSOcclusionPlane::BSOcclusionPlane_CompletelyWithinFrustum(const NiFrustumP
 struct BSOcclusionPlane_GetJoinedPlaneType_Struct
 {
     uint8_t unk000[0x110];
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t pLinkedPlanes[4]; // +0x110
 };
 
 extern "C" uint32_t BSOcclusionPlane_GetJoinedPlaneType(BSOcclusionPlane_GetJoinedPlaneType_Struct* self)
 {
-    if (self->unk110 != 0 || self->unk120 != 0) {
+    if (self->pLinkedPlanes[0] != 0 || self->pLinkedPlanes[2] != 0) {
         return BSOcclusionPlane::BSOP_LINKTYPE_CHILD;
     }
-    if (self->unk118 != 0 || self->unk128 != 0) {
+    if (self->pLinkedPlanes[1] != 0 || self->pLinkedPlanes[3] != 0) {
         return BSOcclusionPlane::BSOP_LINKTYPE_PARENT;
     }
     return BSOcclusionPlane::BSOP_LINKTYPE_NONE;

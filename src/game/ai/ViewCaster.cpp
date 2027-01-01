@@ -2818,9 +2818,7 @@ struct BSTValueEventSource_ViewCasterUpdateEvent;
 struct BSTValueEventSource_ViewCasterUpdateEvent
 {
 	void** pVtable;
-	char pad08[0x30];
-	unsigned char u38;
-	char pad39[0x7];
+	char OptionalValue_AlignedBuffer__Pad[56]; // +0x8
 	unsigned char OptionalValue_hasValue;
 };
 
@@ -2841,9 +2839,9 @@ void BSTValueEventSource_ViewCasterUpdateEvent_dtor(BSTValueEventSource_ViewCast
 	BSTValueEventSource_ViewCasterUpdateEvent_ClearValue(apThis);
 	if (apThis->OptionalValue_hasValue)
 	{
-	if (apThis->u38)
+	if (apThis->OptionalValue_AlignedBuffer__Pad[48])
 	{
-	apThis->u38 = 0;
+	apThis->OptionalValue_AlignedBuffer__Pad[48] = 0;
 	}
 	apThis->OptionalValue_hasValue = 0;
 	}

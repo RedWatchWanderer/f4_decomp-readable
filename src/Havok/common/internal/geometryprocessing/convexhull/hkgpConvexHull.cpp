@@ -9197,9 +9197,7 @@ struct Node;
 struct Vertex {
     __m128 unk00;
     __m128 m_source;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
+    int m_x[3]; // +0x20
     uint32_t m_scratch;
     uint32_t m_refs;
     uint32_t m_index;
@@ -9243,9 +9241,9 @@ Node* hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHull(hkGeometryProce
         ++arena->m_used;
 
         _mm_storeu_ps((float*)&node->unk10, value->m_source);
-        node->unk20 = value->unk20;
-        node->unk24 = value->unk24;
-        node->unk28 = value->unk28;
+        node->unk20 = value->m_x[0];
+        node->unk24 = value->m_x[1];
+        node->unk28 = value->m_x[2];
         node->unk2c = value->m_scratch;
         node->unk30 = value->m_refs;
         node->unk34 = value->m_index;

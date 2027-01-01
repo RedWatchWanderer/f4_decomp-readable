@@ -3925,22 +3925,7 @@ struct DisplayInfo
 
 struct Object2
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-    int m1c; // +0x1c
-    int m20; // +0x20
-    int m24; // +0x24
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
+    int M[4][4]; // +0x0
 };
 
 
@@ -3949,22 +3934,22 @@ void DisplayInfo::SetProjectionMatrix3D(Object2* pmat)
     if (pmat != 0)
     {
         VarsSet |= 0x1000;
-        m90 = pmat->m0;
-        m94 = pmat->m4;
-        m98 = pmat->m8;
-        m9c = pmat->mc;
-        ma0 = pmat->m10;
-        ma4 = pmat->m14;
-        ma8 = pmat->m18;
-        mac = pmat->m1c;
-        mb0 = pmat->m20;
-        mb4 = pmat->m24;
-        mb8 = pmat->m28;
-        mbc = pmat->m2c;
-        mc0 = pmat->m30;
-        mc4 = pmat->m34;
-        mc8 = pmat->m38;
-        mcc = pmat->m3c;
+        m90 = pmat->M[0][0];
+        m94 = pmat->M[0][1];
+        m98 = pmat->M[0][2];
+        m9c = pmat->M[0][3];
+        ma0 = pmat->M[1][0];
+        ma4 = pmat->M[1][1];
+        ma8 = pmat->M[1][2];
+        mac = pmat->M[1][3];
+        mb0 = pmat->M[2][0];
+        mb4 = pmat->M[2][1];
+        mb8 = pmat->M[2][2];
+        mbc = pmat->M[2][3];
+        mc0 = pmat->M[3][0];
+        mc4 = pmat->M[3][1];
+        mc8 = pmat->M[3][2];
+        mcc = pmat->M[3][3];
         return;
     }
     VarsSet &= 0xefff;

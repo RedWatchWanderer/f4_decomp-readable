@@ -17919,9 +17919,7 @@ struct Owner {
 #pragma pack(push, 1)
 struct EntryNode {
     char unknown_00[0x10];
-    void* field_10;
-    void* field_18;
-    void* field_20;
+    void* m_vertices[3]; // +0x10
     char unknown_28[0x1a];
     unsigned short field_42;
     unsigned short field_44;
@@ -17935,11 +17933,11 @@ void hkgpTriangulatorType_newTriangleNoRoot(Owner* self, void* a, void* b, void*
     EntryNode* node = hkgpAbstractMeshDefinitions_List_allocate_hkgpMesh(self->m_mesh_m_triangles, a, b, c);
 
     if (node != 0) {
-        node->field_10 = a;
-        node->field_18 = b;
+        node->m_vertices[0] = a;
+        node->m_vertices[1] = b;
         node->field_42 = 0;
         node->field_44 = 0;
-        node->field_20 = c;
+        node->m_vertices[2] = c;
     }
 }
 }   // namespace ns_hkgpTriangulatorType_newTriangleNoRoot
