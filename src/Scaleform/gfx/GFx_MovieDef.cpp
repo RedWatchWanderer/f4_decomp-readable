@@ -1308,11 +1308,11 @@ struct Object
     Data* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndex_uint();
+int64_t Scaleform_HashSetBase_findIndex_uint(Object*, const unsigned int&);
 
-void* Scaleform_HashSetBase_Get_uint(Object* object)
+void* Scaleform_HashSetBase_Get_uint(Object* object, const unsigned int& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndex_uint();
+    int64_t index = Scaleform_HashSetBase_findIndex_uint(object, key);
     if (index >= 0)
         return &object->unknown000->unknown020[index];
     return nullptr;

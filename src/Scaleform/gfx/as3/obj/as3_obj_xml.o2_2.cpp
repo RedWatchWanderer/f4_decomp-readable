@@ -9313,13 +9313,13 @@ template class Hash<DynKey, AS3Value, DynKey::HashFunctor, DynAlloc, DynNode, Dy
 }   // namespace ns_Scaleform_Hash_Get_GFx_AS3_Obj_All
 
 // @f4 0x142191bd0  Scaleform/kernel/sf_hash.h:1354
-extern uint64_t Scaleform_HashSetBase_findIndexAlt_uint64(void);
+extern uint64_t Scaleform_HashSetBase_findIndexAlt_uint64(int64_t *, const unsigned __int64&);
 
-int64_t Scaleform_Hash_Get_uint64(int64_t *self)
+int64_t Scaleform_Hash_Get_uint64(int64_t *self, const unsigned __int64& key)
 {
   int64_t value1;
 
-  value1 = Scaleform_HashSetBase_findIndexAlt_uint64();
+  value1 = Scaleform_HashSetBase_findIndexAlt_uint64(self, key);
   if ((value1 < 0) || (value1 = value1 * 0x38 + *self + 0x20, value1 == 0)) {
     return 0;
   }

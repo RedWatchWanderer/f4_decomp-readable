@@ -44,11 +44,11 @@ struct Arg1
 	unsigned int Extents_z;
 };
 
-void NiExtraData_CopyMembers();
+void NiExtraData_CopyMembers(Object*, Arg1*, NiCloningProcess&);
 
-void BSBound_CopyMembers(Object* apThis, Arg1* pDest)
+void BSBound_CopyMembers(Object* apThis, Arg1* pDest, NiCloningProcess& arCloneData)
 {
-	NiExtraData_CopyMembers();
+	NiExtraData_CopyMembers(apThis, pDest, arCloneData);
 	pDest->Center_x = apThis->Center_x;
 	pDest->Center_y = apThis->Center_y;
 	pDest->Center_z = apThis->Center_z;

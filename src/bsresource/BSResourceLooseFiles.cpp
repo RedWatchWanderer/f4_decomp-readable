@@ -3962,11 +3962,11 @@ bool LooseFileStream::QUsingFileStreamer()
 // @f4 0x141b87530  bsresource/BSResourceLooseFiles.cpp:208
 namespace ns_BSResource_LooseFileSBTraits_Read {
 
-uint32_t BSSystemFile_DoRead();
+uint32_t BSSystemFile_DoRead(BSSystemFile*, void*, unsigned __int64, unsigned __int64&);
 
-uint32_t BSResource_LooseFileSBTraits_Read(BSSystemFile* arStream)
+uint32_t BSResource_LooseFileSBTraits_Read(BSSystemFile* arStream, void* apBuffer, unsigned __int64 auiBytes, unsigned __int64& auiRead)
 {
-    uint32_t result = BSSystemFile_DoRead();
+    uint32_t result = BSSystemFile_DoRead(arStream, apBuffer, auiBytes, auiRead);
     arStream->uiFlags &= 0x80000000;
     arStream->uiFlags |= result;
     switch (result)
@@ -4401,11 +4401,11 @@ void BSResource_TranslatedPath_TranslatePath(const char* apPath, char* apDest, c
 // @f4 0x141b87b70  bssystem/BSSystemFile.h:148
 extern "C" {
 
-    int32_t BSSystemFile_DoTruncate();
+    int32_t BSSystemFile_DoTruncate(int32_t*, unsigned __int64);
 }
 
-void BSSystemFile_Truncate(int32_t* out_val) {
-    int32_t result = BSSystemFile_DoTruncate();
+void BSSystemFile_Truncate(int32_t* out_val, unsigned __int64 auiBytes) {
+    int32_t result = BSSystemFile_DoTruncate(out_val, auiBytes);
 
 
     out_val[0] &= 0x80000000;

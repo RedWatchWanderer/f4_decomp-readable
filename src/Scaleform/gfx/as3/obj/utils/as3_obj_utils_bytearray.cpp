@@ -4696,11 +4696,11 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_utils_Endian_ctor(Endian* apArg1)
 
 // @f4 0x14229f430  Scaleform/gfx/as3/obj/utils/as3_obj_utils_endian.cpp:37
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_utils_Endian_vftable[];
-extern void Scaleform_GFx_AS3_Class_ctor(void);
+extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_utils_Endian_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_utils_Endian_ctor(uint64_t *self, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Class_ctor();
+  Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_utils_Endian_vftable);
   self[10] = (uint64_t)"bigEndian";
   self[0xb] = (uint64_t)"littleEndian";

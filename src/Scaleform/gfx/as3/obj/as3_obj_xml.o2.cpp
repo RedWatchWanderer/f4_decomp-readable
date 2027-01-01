@@ -12748,9 +12748,9 @@ struct Value {
 void* Scaleform_GFx_AS3_VM_Error_ctor(void* out, uint32_t id, void* arg);
 void Scaleform_GFx_AS3_VM_ThrowTypeError(void* arg, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted*);
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3addNamespace(void* arg);
+void Scaleform_GFx_AS3_Instances_fl_XML_AS3addNamespace(void* arg, Value*, const Scaleform::GFx::AS3::Value&);
 
-Value* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3addNamespace_AS3_Obj_All(XMLList* owner, Value* result)
+Value* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3addNamespace_AS3_Obj_All(XMLList* owner, Value* result, const Scaleform::GFx::AS3::Value& ns)
 {
     result->pObject = 0;
 
@@ -12763,7 +12763,7 @@ Value* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3addNamespace_AS3_Obj_All(XMLLis
         if (--ref->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode((LocalRefCounted*)ref);
     } else {
-        Scaleform_GFx_AS3_Instances_fl_XML_AS3addNamespace(*owner->List_Data_Data);
+        Scaleform_GFx_AS3_Instances_fl_XML_AS3addNamespace(*owner->List_Data_Data, result, ns);
     }
 
     return result;

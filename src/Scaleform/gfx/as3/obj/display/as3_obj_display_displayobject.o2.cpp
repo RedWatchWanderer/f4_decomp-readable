@@ -28,6 +28,8 @@
 #include "layout/fl_display_Sprite.h"
 #include "layout/fl_geom_Vector3D.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 // @f4 0x142247e70  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:151
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_ctor {
 // src: PC_PDB_2019 0x142247e70
@@ -118,11 +120,11 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_StageDisplayState_ctor(StageDispl
 // @f4 0x142247f80  Scaleform/gfx/as3/obj/display/as3_obj_display_stagedisplaystate.cpp:38
 namespace ns_Scaleform_GFx_AS3_Classes_fl_display_StageDisplayState_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_StageDisplayState_vftable[];
-extern void Scaleform_GFx_AS3_Class_ctor(void);
+extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_display_StageDisplayState_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_display_StageDisplayState_ctor(uint64_t *self, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Class_ctor();
+  Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_StageDisplayState_vftable);
   self[10] = (uint64_t)"fullScreen";
   self[0xb] = (uint64_t)"fullScreenInteractive";
@@ -154,11 +156,11 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_StageQuality_ctor(StageQuality* a
 // @f4 0x142248000  Scaleform/gfx/as3/obj/display/as3_obj_display_stagequality.cpp:39
 namespace ns_Scaleform_GFx_AS3_Classes_fl_display_StageQuality_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_StageQuality_vftable[];
-extern void Scaleform_GFx_AS3_Class_ctor(void);
+extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_display_StageQuality_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_display_StageQuality_ctor(uint64_t *self, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Class_ctor();
+  Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_StageQuality_vftable);
   self[10] = reinterpret_cast<uint64_t>("best");
   self[0xb] = reinterpret_cast<uint64_t>("high");
@@ -191,11 +193,11 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_StageScaleMode_ctor(StageScaleMod
 // @f4 0x142248080  Scaleform/gfx/as3/obj/display/as3_obj_display_stagescalemode.cpp:39
 namespace ns_Scaleform_GFx_AS3_Classes_fl_display_StageScaleMode_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_StageScaleMode_vftable[];
-extern void Scaleform_GFx_AS3_Class_ctor(void);
+extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_display_StageScaleMode_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_display_StageScaleMode_ctor(uint64_t *self, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Class_ctor();
+  Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_StageScaleMode_vftable);
   self[10] = (uint64_t)"exactFit";
   self[0xb] = (uint64_t)"noBorder";

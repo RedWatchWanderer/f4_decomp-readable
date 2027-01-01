@@ -21050,11 +21050,11 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_Bitmap_ctor(Bitmap* apArg1)
 
 // @f4 0x142246aa0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmap.cpp:54
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_display_Bitmap_vftable[];
-extern void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void);
+extern void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(uint64_t *, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Instances_fl_display_Bitmap_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Instances_fl_display_Bitmap_ctor(uint64_t *self, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor();
+  Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Instances_fl_display_Bitmap_vftable);
   self[0xe] = 0;
   *(uint32_t *)(self + 0xf) = 0;

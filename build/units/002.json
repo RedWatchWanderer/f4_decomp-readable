@@ -120054,7 +120054,7 @@
 },
 {
 "address":"0x141b87530",
-"symbol":"?BSResource_LooseFileSBTraits_Read@ns_BSResource_LooseFileSBTraits_Read@@YAIPEAVBSSystemFile@@@Z",
+"symbol":"?BSResource_LooseFileSBTraits_Read@ns_BSResource_LooseFileSBTraits_Read@@YAIPEAVBSSystemFile@@PEAX_KAEA_K@Z",
 "size":75
 },
 {
@@ -120089,7 +120089,7 @@
 },
 {
 "address":"0x141b87b70",
-"symbol":"?BSSystemFile_Truncate@@YAXPEAH@Z",
+"symbol":"?BSSystemFile_Truncate@@YAXPEAH_K@Z",
 "size":28
 },
 {
@@ -120240,7 +120240,7 @@
 "?BSSystemFile_DoGetInfo@ns_BSResource_LooseFileStream_DoOpen@@YAIPEAUBSSystemFile@1@PEAUInfo@1@@Z":"0x141b47cf0",
 "?BSSystemFile_DoGetInfo@ns_BSResource_LooseFileStream_DoOpen@@YAIPEAUFileState@1@PEAUFileInfo@1@@Z":"0x141b47cf0",
 "?BSSystemFile_DoGetInfo@ns_BSResource_LooseFileStream_DoOpen@@YAIPEAVBSSystemFile@@PEAUInfo@1@@Z":"0x141b47cf0",
-"?BSSystemFile_DoRead@ns_BSResource_LooseFileSBTraits_Read@@YAIXZ":"0x141b477e0",
+"?BSSystemFile_DoRead@ns_BSResource_LooseFileSBTraits_Read@@YAIPEAVBSSystemFile@@PEAX_KAEA_K@Z":"0x141b477e0",
 "?BSSystemFile_DoRead@ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtWrite@@YAHPEAUBSSystemFile@1@PEAX_KAEA_K@Z":"0x141b477e0",
 "?BSSystemFile_DoSeek@ns_BSResource_LooseFileSBTraits_MovePosition@@YAIPEAUBSSystemFile@1@PEAXI1@Z":"0x141b47a60",
 "?BSSystemFile_DoSeek@ns_BSResource_LooseFileSBTraits_MovePosition@@YAIPEAUObject@1@PEAXI1@Z":"0x141b47a60",

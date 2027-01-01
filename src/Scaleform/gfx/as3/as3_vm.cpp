@@ -58,6 +58,11 @@
 #include "layout/String.h"
 #include "layout/WeakPtr_DisplayObject.h"
 
+namespace Scaleform { namespace GFx { class ASString; } }
+namespace Scaleform { namespace GFx { namespace AS3 { struct ClassInfo; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class VM; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class Multiname; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class MbiInd; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class CallFrame; } } }
 
@@ -1644,11 +1649,11 @@ struct Object
     Data* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndex_ASString();
+int64_t Scaleform_HashSetBase_findIndex_ASString(Object*, const Scaleform::GFx::ASString&);
 
-void* Scaleform_HashSetBase_Get_ASString(Object* object)
+void* Scaleform_HashSetBase_Get_ASString(Object* object, const Scaleform::GFx::ASString& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndex_ASString();
+    int64_t index = Scaleform_HashSetBase_findIndex_ASString(object, key);
     if (index >= 0)
         return &object->unknown000->unknown020[index];
     return nullptr;
@@ -17927,12 +17932,12 @@ public:
 };
 
 extern char Scaleform_GFx_AS3_InstanceTraits_Prototype_vftable[];
-void Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor();
+void Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(Prototype*, VM*, const Scaleform::GFx::AS3::ClassInfo&);
 void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(void*, unsigned __int64);
 
-Prototype* Scaleform_GFx_AS3_InstanceTraits_Prototype_ctor_AS3_All(Prototype* apThis, VM* vm)
+Prototype* Scaleform_GFx_AS3_InstanceTraits_Prototype_ctor_AS3_All(Prototype* apThis, VM* vm, const Scaleform::GFx::AS3::ClassInfo& ci)
 {
-	Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor();
+	Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(apThis, vm, ci);
 	apThis->p0 = Scaleform_GFx_AS3_InstanceTraits_Prototype_vftable;
 	Traits* pc82 = vm->TraitsObject->pc8;
 	if (!pc82->pConstructor)
@@ -18554,12 +18559,12 @@ struct ValueStack
 	unsigned __int64 u0;
 };
 
-void Scaleform_GFx_AS3_ReadArgs_ctor();
+void Scaleform_GFx_AS3_ReadArgs_ctor(ReadArgsObjectRef*, Scaleform::GFx::AS3::VM&, unsigned long);
 void Scaleform_GFx_AS3_StackReader_CheckObject(ReadArgsObjectRef*, unsigned __int64);
 
-ReadArgsObjectRef* Scaleform_GFx_AS3_ReadArgsObjectRef_ctor(ReadArgsObjectRef* apThis)
+ReadArgsObjectRef* Scaleform_GFx_AS3_ReadArgsObjectRef_ctor(ReadArgsObjectRef* apThis, Scaleform::GFx::AS3::VM& vm, unsigned long arg_count)
 {
-	Scaleform_GFx_AS3_ReadArgs_ctor();
+	Scaleform_GFx_AS3_ReadArgs_ctor(apThis, vm, arg_count);
 	unsigned __int64 v0 = apThis->OpStack->u0;
 	apThis->ArgObject = v0;
 	Scaleform_GFx_AS3_StackReader_CheckObject(apThis, v0);
@@ -18681,15 +18686,15 @@ struct ReadMn
 	Member10_Object k10;
 };
 
-void Scaleform_GFx_AS3_Multiname_ctor_VMFile(void*);
+void Scaleform_GFx_AS3_Multiname_ctor_VMFile(void*, VMFile*, const Scaleform::GFx::AS3::Abc::Multiname&);
 void Scaleform_GFx_AS3_StackReader_Read(ReadMn*, void*);
 
-ReadMn* Scaleform_GFx_AS3_ReadMn_ctor(ReadMn* apThis, VMFile* file)
+ReadMn* Scaleform_GFx_AS3_ReadMn_ctor(ReadMn* apThis, VMFile* file, const Scaleform::GFx::AS3::Abc::Multiname& mn)
 {
 	unsigned __int64 u282 = file->VMRef;
 	apThis->VMRef = u282;
 	apThis->OpStack = u282 + 0x40;
-	Scaleform_GFx_AS3_Multiname_ctor_VMFile(&apThis->k10);
+	Scaleform_GFx_AS3_Multiname_ctor_VMFile(&apThis->k10, file, mn);
 	Scaleform_GFx_AS3_StackReader_Read(apThis, &apThis->k10);
 	return apThis;
 }

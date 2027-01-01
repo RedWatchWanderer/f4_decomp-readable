@@ -11343,11 +11343,11 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_net_SharedObject_ctor(SharedObject* apArg
 // @f4 0x1421c2d90  Scaleform/gfx/as3/obj/net/as3_obj_net_sharedobject.cpp:733
 namespace ns_Scaleform_GFx_AS3_Classes_fl_net_SharedObject_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_net_SharedObject_vftable[];
-extern void Scaleform_GFx_AS3_Class_ctor(void);
+extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_net_SharedObject_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_net_SharedObject_ctor(uint64_t *self, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Class_ctor();
+  Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_net_SharedObject_vftable);
   self[10] = 0;
   return self;
@@ -11378,11 +11378,11 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_SharedObject_ctor(SharedObject* ap
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_ctor {
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_net_SharedObject_vftable[];
 extern void Scaleform_String_ctor_SF_String_2(uint64_t);
-extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(void);
+extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(uint64_t *, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Instances_fl_net_SharedObject_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Instances_fl_net_SharedObject_ctor(uint64_t *self, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor();
+  Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Instances_fl_net_SharedObject_vftable);
   self[0xb] = 0;
   Scaleform_String_ctor_SF_String_2((uint64_t)(self + 0xc));
@@ -11688,11 +11688,11 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_net_URLLoaderDataFormat_ctor(URLLoaderDat
 // @f4 0x1421c3050  Scaleform/gfx/as3/obj/net/as3_obj_net_urlloaderdataformat.cpp:38
 namespace ns_Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_vftable[];
-extern void Scaleform_GFx_AS3_Class_ctor(void);
+extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_ctor(uint64_t *self, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Class_ctor();
+  Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_vftable);
   self[10] = (uint64_t)"binary";
   self[0xb] = reinterpret_cast<uint64_t>("text");
@@ -11902,11 +11902,11 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequestMethod_ctor(URLRequestMetho
 // @f4 0x1421c32c0  Scaleform/gfx/as3/obj/net/as3_obj_net_urlrequestmethod.cpp:41
 namespace ns_Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_vftable[];
-extern void Scaleform_GFx_AS3_Class_ctor(void);
+extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_ctor(uint64_t *self, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Class_ctor();
+  Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_vftable);
   self[10] = (uint64_t)"DELETE";
   self[0xb] = reinterpret_cast<uint64_t>("GET");
