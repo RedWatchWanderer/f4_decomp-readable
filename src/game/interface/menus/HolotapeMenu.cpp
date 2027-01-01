@@ -2654,7 +2654,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HolotapeMe
 
 // @f4 0x142bce5f0
 namespace ns_atexit_HolotapeMenu_QuitMinigameMenuTitleKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HolotapeMenu::QuitMinigameMenuTitleKeySC'
 
 extern char HolotapeMenu_QuitMinigameMenuTitleKeySC;
 void BSFixedStringCS_dtor(void *object);
