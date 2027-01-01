@@ -1136,12 +1136,11 @@ extern BSShader* BSBatchRenderer_pLastShader;
 class BSShaderMaterial;
 extern BSShaderMaterial* BSBatchRenderer_pLastMaterial;
 
-int BSBatchRenderer_InitSDM()
+void BSBatchRenderer_InitSDM()
 {
     BSBatchRenderer_pLastShader = 0;
     BSBatchRenderer_uiLastPass = 0;
     BSBatchRenderer_pLastMaterial = 0;
-    return 0;
 }
 }   // namespace ns_BSBatchRenderer_InitSDM
 
@@ -1197,7 +1196,7 @@ extern uint32_t BSBatchRenderer_uiLastPass;
 extern uint64_t BSBatchRenderer_pLastMaterial;
 extern unsigned char BSGraphics_gRenderer[];
 
-uint32_t BSBatchRenderer_EndPass()
+void BSBatchRenderer_EndPass()
 {
     const uint64_t value41 = BSBatchRenderer_pLastShader;
     if (!(value41 == 0)) {
@@ -1212,7 +1211,6 @@ uint32_t BSBatchRenderer_EndPass()
     BSBatchRenderer_pLastShader = static_cast<uint64_t>(0);
     BSBatchRenderer_uiLastPass = 0;
     BSBatchRenderer_pLastMaterial = static_cast<uint64_t>(0);
-    return 0;
 }
 }   // namespace ns_BSBatchRenderer_EndPass
 
@@ -1345,7 +1343,7 @@ public:
     virtual uint64_t RestoreGeometry(uint64_t) = 0;
 };
 
-uint64_t BSBatchRenderer_RenderPassImmediately_Custom(uint64_t apRenderPass)
+void BSBatchRenderer_RenderPassImmediately_Custom(uint64_t apRenderPass)
 {
     const uint64_t pshader = *reinterpret_cast<const uint64_t*>(apRenderPass + 0x8);
     reinterpret_cast<BSShader*>(pshader)->SetupGeometry(apRenderPass);
@@ -1353,7 +1351,7 @@ uint64_t BSBatchRenderer_RenderPassImmediately_Custom(uint64_t apRenderPass)
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apRenderPass + 0x10);
     BSShader_SetupGeometryAlphaBlending(pshader, callResult2, value5);
     BSBatchRenderer_Draw(apRenderPass);
-    return reinterpret_cast<DispatchInterface_4f*>(pshader)->RestoreGeometry(apRenderPass);
+    reinterpret_cast<DispatchInterface_4f*>(pshader)->RestoreGeometry(apRenderPass);
 }
 }   // namespace ns_BSBatchRenderer_RenderPassImmediately_Custom
 
@@ -1505,7 +1503,7 @@ extern uint8_t BSGraphics_gRenderer;
 void BSGraphics_Renderer_PopDebugMarker(uint8_t* event);
 
 // Applies the update to the node and its siblings, then finishes the pending task.
-uint32_t BSBatchRenderer_RenderPassImpl(BSBatchRenderer* unused, BSRenderPass* apPass, uint32_t auiPass, bool abAlphaPass) {
+void BSBatchRenderer_RenderPassImpl(BSBatchRenderer* unused, BSRenderPass* apPass, uint32_t auiPass, bool abAlphaPass) {
     if (BSBatchRenderer_RenderPassImmediately(apPass, auiPass, abAlphaPass)) {
         for (BSRenderPass* sibling = apPass->pPassGroupNext; sibling; sibling = sibling->pPassGroupNext) {
             BSBatchRenderer_RenderPassImmediatelySameTechnique(sibling, abAlphaPass);
@@ -1520,7 +1518,6 @@ uint32_t BSBatchRenderer_RenderPassImpl(BSBatchRenderer* unused, BSRenderPass* a
     BSBatchRenderer_pLastShader = 0;
     BSBatchRenderer_uiLastPass = 0;
     BSBatchRenderer_pLastMaterial = 0;
-    return 0;
 }
 }   // namespace ns_BSBatchRenderer_RenderPassImpl
 

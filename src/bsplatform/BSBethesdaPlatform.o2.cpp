@@ -3444,16 +3444,16 @@ bool BSPlatform::BSBethesdaPlatform::DeleteRequest(unsigned __int64 auiRequestId
 namespace ns_BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn {
 void* BSPlatform_LogLocalOnlyMessage(void*);
 
-void* BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn(void) {
-    return BSPlatform_LogLocalOnlyMessage("BSPlatform: BSBethesdaPlatform::HandleFirstPartyUserSignedIn() called");
+void BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn(void) {
+    BSPlatform_LogLocalOnlyMessage("BSPlatform: BSBethesdaPlatform::HandleFirstPartyUserSignedIn() called");
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn
 
 // @f4 0x142576c30  bsplatform/BSBethesdaPlatform.cpp:3794
 void* BSPlatform_LogLocalOnlyMessage(void*);
 
-void* BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedOut(void) {
-    return BSPlatform_LogLocalOnlyMessage("BSPlatform: BSBethesdaPlatform::HandleFirstPartyUserSignedOut() called");
+void BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedOut(void) {
+    BSPlatform_LogLocalOnlyMessage("BSPlatform: BSBethesdaPlatform::HandleFirstPartyUserSignedOut() called");
 }
 
 // @f4 0x142576c50  bsplatform/BSBethesdaPlatform.cpp:3812

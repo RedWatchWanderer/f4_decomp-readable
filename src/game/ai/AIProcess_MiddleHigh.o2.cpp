@@ -3398,9 +3398,9 @@ void** BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(Blo
 int32_t BGSSaveGameBuffer_SaveDataEndian(void* a, void* b, void* c, uint32_t size, uint32_t d);   // the general form
 
 // src: the function's name is not known. BGSSaveGameBuffer_SaveDataEndian with a size of 4.
-int32_t BGSSaveGameBuffer_SaveData_hkVector4f(void* a, void* apData, void* auiSize, uint32_t aiUnusuedMetaDataArg)
+void BGSSaveGameBuffer_SaveData_hkVector4f(void* a, void* apData, void* auiSize, uint32_t aiUnusuedMetaDataArg)
 {
-    return BGSSaveGameBuffer_SaveDataEndian(a, apData, auiSize, 4, aiUnusuedMetaDataArg);
+    BGSSaveGameBuffer_SaveDataEndian(a, apData, auiSize, 4, aiUnusuedMetaDataArg);
 }
 
 // @f4 0x140e8e910  bscore/BSTArray.inl:451
@@ -3813,9 +3813,9 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED initializes the static fixed string and registers its destructor.
-int InitializeStaticEmptyFixedString() {
+void InitializeStaticEmptyFixedString() {
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_AIProcess_MiddleHigh);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_AIProcess_MiddleHigh);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_AIProcess_MiddleHigh
 
@@ -4034,10 +4034,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_AIProcess_MiddleHigh {
 extern float fHk2BSScaleSC_AIProcess_MiddleHigh;
 extern float fBS2HkScaleSC_AIProcess_MiddleHigh;
 
-float init_bhkConvert_fBS2HkScaleSC_AIProcess_MiddleHigh()
+void init_bhkConvert_fBS2HkScaleSC_AIProcess_MiddleHigh()
 {
     fBS2HkScaleSC_AIProcess_MiddleHigh = 1.0f / fHk2BSScaleSC_AIProcess_MiddleHigh;
-    return 1.0f / fHk2BSScaleSC_AIProcess_MiddleHigh;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AIProcess_MiddleHigh
 

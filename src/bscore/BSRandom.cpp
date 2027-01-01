@@ -446,10 +446,9 @@ namespace ns_init_Float2PIDist {
 extern float TWOPI_BSRandom;
 extern float Float2PIDist_Par_Max;
 
-float init_Float2PIDist()
+void init_Float2PIDist()
 {
     Float2PIDist_Par_Max = TWOPI_BSRandom - 1e-05f;
-    return TWOPI_BSRandom - 1e-05f;
 }
 }   // namespace ns_init_Float2PIDist
 

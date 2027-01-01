@@ -2020,14 +2020,13 @@ void BSCullingProcess_AppendNonAccum(BSCullingProcess*)
 
 // @f4 0x141cce570  bsmain/BSCullingProcess.cpp:1992
 namespace ns_BSCullingProcess_PushCullMode {
-uint32_t BSCullingProcess_PushCullMode(BSCullingProcess* self, uint64_t aeType)
+void BSCullingProcess_PushCullMode(BSCullingProcess* self, uint64_t aeType)
 {
     const uint32_t value1 = self->iCTStackIndex;
     const uint32_t value2 = self->kCullMode;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value1) * 4) + 0x15c) = value2;
     self->iCTStackIndex = (self->iCTStackIndex + 1);
     self->kCullMode = static_cast<uint32_t>(aeType);
-    return value2;
 }
 }   // namespace ns_BSCullingProcess_PushCullMode
 

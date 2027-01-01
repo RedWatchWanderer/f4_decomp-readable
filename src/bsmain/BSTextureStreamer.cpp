@@ -10460,7 +10460,7 @@ struct LocalHeap { char pad00[0x8]; FreeBlock* pFreeList; unsigned int uiFreeBlo
 
 uint64_t BSTIntrusiveRBTree_Insert_LocalHeap(uint64_t, FreeBlock*, uint64_t);
 
-uint64_t BSTextureStreamer_LocalHeap_InsertFreeBlock(LocalHeap* self, FreeBlock* apFreeBlock)
+void BSTextureStreamer_LocalHeap_InsertFreeBlock(LocalHeap* self, FreeBlock* apFreeBlock)
 {
     uint64_t outputValue1;
     outputValue1 = 0;
@@ -10471,7 +10471,7 @@ uint64_t BSTextureStreamer_LocalHeap_InsertFreeBlock(LocalHeap* self, FreeBlock*
         apFreeBlock->pLeftSibling = apFreeBlock;
         apFreeBlock->uiSizeFlags = (apFreeBlock->uiSizeFlags | 0x4000000000000000ULL);
         self->uiFreeBlocks = (self->uiFreeBlocks + 1);
-        return 0x4000000000000000ULL;
+        return;
     }
     apFreeBlock->pRightSibling = reinterpret_cast<FreeBlock*>(value3);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3 + 0x28);
@@ -10480,7 +10480,6 @@ uint64_t BSTextureStreamer_LocalHeap_InsertFreeBlock(LocalHeap* self, FreeBlock*
     *reinterpret_cast<uint64_t*>(value7 + 0x30) = reinterpret_cast<uint64_t>(apFreeBlock);
     *reinterpret_cast<uint64_t*>(value3 + 0x28) = reinterpret_cast<uint64_t>(apFreeBlock);
     self->uiFreeBlocks = (self->uiFreeBlocks + 1);
-    return value7;
 }
 }   // namespace ns_BSTextureStreamer_LocalHeap_InsertFreeBlock
 
@@ -13707,9 +13706,9 @@ namespace ns_init_BSTextureStreamer_DDXEXT {
 extern ResourceId DDXEXT;
 ResourceId* BSResource_ID_ctor_char_BSResourceID(ResourceId* id, const char* path);
 
-ResourceId* init_BSTextureStreamer_DDXEXT()
+void init_BSTextureStreamer_DDXEXT()
 {
-    return BSResource_ID_ctor_char_BSResourceID(&DDXEXT, ".ddx");
+    BSResource_ID_ctor_char_BSResourceID(&DDXEXT, ".ddx");
 }
 }   // namespace ns_init_BSTextureStreamer_DDXEXT
 

@@ -247,7 +247,7 @@ public:
     virtual uint64_t GetName() = 0;
 };
 
-uint32_t ZeroOverheadHeap_GetMemoryStats(uint64_t self, MemoryStats* apStats)
+void ZeroOverheadHeap_GetMemoryStats(uint64_t self, MemoryStats* apStats)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface141b1ac40_13*>(self)->GetName();
     apStats->pName = reinterpret_cast<const char*>(callResult1);
@@ -262,7 +262,6 @@ uint32_t ZeroOverheadHeap_GetMemoryStats(uint64_t self, MemoryStats* apStats)
     const uint32_t value12 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     const uint32_t value13 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(apStats) + 0x8);
     apStats->uiFreeSize = static_cast<uint64_t>((value12 - value13));
-    return (value12 - value13);
 }
 
 // @f4 0x141b1aca0  bscore/ZeroOverheadHeap.cpp:170

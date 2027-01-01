@@ -197,11 +197,11 @@ public:
 };
 uint64_t ReadInCCList();
 
-uint64_t BSGameDataSystemUtility_Initialize(uint64_t self)
+void BSGameDataSystemUtility_Initialize(uint64_t self)
 {
     reinterpret_cast<DispatchInterface_c*>(self)->DoDestroy();
     reinterpret_cast<BSGameDataSystemUtility*>(self)->DoInitialize();
-    return ReadInCCList();
+    ReadInCCList();
 }
 }   // namespace ns_BSGameDataSystemUtility_Initialize
 

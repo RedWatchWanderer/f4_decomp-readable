@@ -2019,7 +2019,7 @@ public:
 
 extern unsigned char BSIAudioEffectVisitor_std_reference_wrapper_lambda_f37815d3_vftable[];
 
-uint64_t BSIAudioEffectChain_ForEachEffect_std_reference_wrapper_lambda_f37815d3(uint64_t self, uint64_t arFunctor)
+void BSIAudioEffectChain_ForEachEffect_std_reference_wrapper_lambda_f37815d3(uint64_t self, uint64_t arFunctor)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -2028,8 +2028,7 @@ uint64_t BSIAudioEffectChain_ForEachEffect_std_reference_wrapper_lambda_f37815d3
     LocalHelperState1 localState1;
     localState1.value2 = arFunctor;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSIAudioEffectVisitor_std_reference_wrapper_lambda_f37815d3_vftable);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1d*>(self)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
-    return callResult1;
+    reinterpret_cast<DispatchInterface_1d*>(self)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
 }
 
 // @f4 0x141aff040  bscore/BSTScatterTable.h:962

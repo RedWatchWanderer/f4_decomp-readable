@@ -2337,9 +2337,9 @@ struct BSShaderAccumulator {
 void* BSBatchRenderer_StartGroupingAlphas(void* member, void* a, void* b, void* source, bool flag);
 
 // Calls BSBatchRenderer_StartGroupingAlphas on the member at +0xc8 with the source (+0x10) and flag (+0x51).
-void* BSShaderAccumulator_StartGroupingAlphas(BSShaderAccumulator* object, void* aBound, void* abZPrePass)
+void BSShaderAccumulator_StartGroupingAlphas(BSShaderAccumulator* object, void* aBound, void* abZPrePass)
 {
-    return BSBatchRenderer_StartGroupingAlphas(object->member, aBound, abZPrePass, object->m_pkCamera, object->m_bSortByClosestPoint);
+    BSBatchRenderer_StartGroupingAlphas(object->member, aBound, abZPrePass, object->m_pkCamera, object->m_bSortByClosestPoint);
 }
 }   // namespace ns_BSShaderAccumulator_StartGroupingAlphas
 

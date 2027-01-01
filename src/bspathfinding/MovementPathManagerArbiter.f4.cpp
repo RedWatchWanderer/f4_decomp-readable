@@ -1524,7 +1524,7 @@ static inline void InsertEntry(BSTScatterTableBase* table, const BSFixedString& 
 
 // Dynamic initializer for AutoRegisterMovementArbiterCreator<MovementPathManagerArbiter>.
 // src: PC_PDB_2019 0x142b3a8f0
-int InitMovementPathManagerArbiterCreator() {
+void InitMovementPathManagerArbiterCreator() {
     {
         if ((S4_MovementPathManagerArbiter & 1) == 0) {
             S4_MovementPathManagerArbiter |= 1;
@@ -1538,6 +1538,6 @@ int InitMovementPathManagerArbiterCreator() {
         autoRegisterPathManagerArbiter = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_vftable));
         MovementArbiter::RegisterSaveType(1, typeString_MovementPathManagerArbiter);
     }
-    return atexit(atexit_autoRegisterPathManagerArbiter);
+    atexit(atexit_autoRegisterPathManagerArbiter);
 }
 }   // namespace ns_init_autoRegisterPathManagerArbiter

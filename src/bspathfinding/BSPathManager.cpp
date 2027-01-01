@@ -2366,7 +2366,7 @@ struct HashMap {
 
 typedef void (*EntryCallback)(BSTScatterTableEntry* entry, void** value);
 
-int BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData(HashMap* map, EntryCallback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData(HashMap* map, EntryCallback aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = map->buckets;
     if (pentry != 0) {
@@ -2396,7 +2396,6 @@ int BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData(HashMap* map,
     }
     map->unk08 = map->count;
     map->unk0c = map->count;
-    return map->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData
 
@@ -2431,7 +2430,7 @@ struct HashMap {
     BSTScatterTableEntry* buckets;   // 0x20
 };
 
-int BSTScatterTableBase_KillTable_ClearDataMapFunctor(HashMap* map, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_ClearDataMapFunctor(HashMap* map, void* aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = map->buckets;
     if (pentry != 0) {
@@ -2461,7 +2460,6 @@ int BSTScatterTableBase_KillTable_ClearDataMapFunctor(HashMap* map, void* aFunct
     }
     map->unk08 = map->count;
     map->unk0c = map->count;
-    return map->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ClearDataMapFunctor
 

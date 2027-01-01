@@ -40,14 +40,14 @@ void DestroyINISetting_fDefaultAvoidNodeCost_Pathfinding();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fDefaultAvoidNodeCostC()
+void init_fDefaultAvoidNodeCostC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fDefaultAvoidNodeCostC);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fDefaultAvoidNodeCost_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fDefaultAvoidNodeCost_Pathfinding);
 }
 }   // namespace ns_init_fDefaultAvoidNodeCostC
 
@@ -70,14 +70,14 @@ void DestroyINISetting_fDefaultStaticAvoidNodeRadius_Pathfinding();  // src: sym
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fDefaultStaticAvoidNodeRadiusSC()
+void init_fDefaultStaticAvoidNodeRadiusSC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fDefaultStaticAvoidNodeRadiusSC);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fDefaultStaticAvoidNodeRadius_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fDefaultStaticAvoidNodeRadius_Pathfinding);
 }
 }   // namespace ns_init_fDefaultStaticAvoidNodeRadiusSC
 
@@ -100,13 +100,13 @@ void DestroyINISetting_fTotalDisplacementThresholdRadiusMult_Pathfinding();  // 
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fTotalDisplacementThresholdRadiusMultC()
+void init_fTotalDisplacementThresholdRadiusMultC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fTotalDisplacementThresholdRadiusMultC);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fTotalDisplacementThresholdRadiusMult_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fTotalDisplacementThresholdRadiusMult_Pathfinding);
 }
 }   // namespace ns_init_fTotalDisplacementThresholdRadiusMultC

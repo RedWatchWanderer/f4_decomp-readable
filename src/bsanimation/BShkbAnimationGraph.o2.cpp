@@ -9990,11 +9990,11 @@ void BSTScatterTableKernel_DestructEntry_SavedManualSelectorGeneratorData(Object
 namespace ns_BSTScatterTableKernel_DestructEntry_SavedStateMachineData {
 uint64_t BSFixedString_dtor(uint64_t);
 
-uint64_t BSTScatterTableKernel_DestructEntry_SavedStateMachineData(uint64_t apEntry)
+void BSTScatterTableKernel_DestructEntry_SavedStateMachineData(uint64_t apEntry)
 {
     *reinterpret_cast<uint64_t*>(apEntry + 0x28) = 0;
     BSFixedString_dtor((apEntry + 8));
-    return BSFixedString_dtor(apEntry);
+    BSFixedString_dtor(apEntry);
 }
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_SavedStateMachineData
 

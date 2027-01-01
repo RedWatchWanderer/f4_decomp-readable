@@ -21,14 +21,14 @@ void DestroyINIPrefSetting_fLeafAnimDampenDistEnd_Display();  // src: symbol nam
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_BSTreeNode_fLeafAnimDampenDistEnd()
+void init_BSTreeNode_fLeafAnimDampenDistEnd()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INIPrefSettingCollection_InitCollection();
 	SettingT_INIPrefSettingCollection_pCollection->Add(&BSTreeNode_fLeafAnimDampenDistEnd);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINIPrefSetting_fLeafAnimDampenDistEnd_Display);
+	atexit_atonexit(DestroyINIPrefSetting_fLeafAnimDampenDistEnd_Display);
 }
 }   // namespace ns_init_BSTreeNode_fLeafAnimDampenDistEnd
 

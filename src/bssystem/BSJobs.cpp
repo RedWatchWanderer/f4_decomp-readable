@@ -3562,7 +3562,7 @@ extern int BSJobs_DefaultThreadPropertiesA_3_eStackSize;
 extern int BSJobs_DefaultThreadPropertiesA_4_eStackSize;
 extern int BSJobs_DefaultThreadPropertiesA_5_eStackSize;
 
-int init_BSJobs_DefaultThreadPropertiesA()
+void init_BSJobs_DefaultThreadPropertiesA()
 {
     BSJobs_DefaultThreadPropertiesA = BSJobs_DefaultThreadStackSize;
     BSJobs_DefaultThreadPropertiesA_1_eStackSize = BSJobs_DefaultThreadStackSize;
@@ -3570,7 +3570,6 @@ int init_BSJobs_DefaultThreadPropertiesA()
     BSJobs_DefaultThreadPropertiesA_3_eStackSize = BSJobs_DefaultThreadStackSize;
     BSJobs_DefaultThreadPropertiesA_4_eStackSize = BSJobs_DefaultThreadStackSize;
     BSJobs_DefaultThreadPropertiesA_5_eStackSize = BSJobs_DefaultThreadStackSize;
-    return BSJobs_DefaultThreadStackSize;
 }
 }   // namespace ns_init_BSJobs_DefaultThreadPropertiesA
 

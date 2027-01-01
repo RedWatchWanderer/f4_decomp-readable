@@ -5916,9 +5916,9 @@ void* Actor_GetCurrentActorMover(void* owner, void* arg, float a, float b);
 void* ActorMover_SetLookAtTarget_NiPoint3(void* owner, void* arg, float a, float b, float c);
 
 // Prepares and then writes a description of the owner, threading the third value through unchanged.
-void* Actor_SetLookAtTarget_NiPoint3(Actor* owner, void* arPoint, float afAngleTolerance, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration)
+void Actor_SetLookAtTarget_NiPoint3(Actor* owner, void* arPoint, float afAngleTolerance, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration)
 {
-    return ActorMover_SetLookAtTarget_NiPoint3(Actor_GetCurrentActorMover(owner, arPoint, afAngleTolerance, afNormalizedRotationSpeed), arPoint, afAngleTolerance, afNormalizedRotationSpeed, afNormalizedRotationAcceleration);
+    ActorMover_SetLookAtTarget_NiPoint3(Actor_GetCurrentActorMover(owner, arPoint, afAngleTolerance, afNormalizedRotationSpeed), arPoint, afAngleTolerance, afNormalizedRotationSpeed, afNormalizedRotationAcceleration);
 }
 }   // namespace ns_Actor_SetLookAtTarget_NiPoint3
 
@@ -15803,14 +15803,14 @@ extern "C" void Actor_WornArmorChanged(Actor* self, layout::BGSObjectInstance* a
 uint64_t TESObjectREFR_SendContainerChangedEvent_uint(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint16_t);
 uint64_t CombatController_SetInventoryDirty(CombatController*, uint8_t);
 
-uint64_t Actor_SendContainerChangedEvent(Actor* self, uint64_t apOldContainer, uint64_t apNewContainer, uint64_t apBaseObject, uint64_t aiCount, uint64_t auiReferenceFormID, uint64_t ausUniqueID)
+void Actor_SendContainerChangedEvent(Actor* self, uint64_t apOldContainer, uint64_t apNewContainer, uint64_t apBaseObject, uint64_t aiCount, uint64_t auiReferenceFormID, uint64_t ausUniqueID)
 {
-    const uint64_t callResult1 = TESObjectREFR_SendContainerChangedEvent_uint(reinterpret_cast<uint64_t>(self), apOldContainer, apNewContainer, apBaseObject, static_cast<uint32_t>(aiCount), static_cast<uint32_t>(auiReferenceFormID), static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausUniqueID))));
+    TESObjectREFR_SendContainerChangedEvent_uint(reinterpret_cast<uint64_t>(self), apOldContainer, apNewContainer, apBaseObject, static_cast<uint32_t>(aiCount), static_cast<uint32_t>(auiReferenceFormID), static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausUniqueID))));
     CombatController* value2 = self->pCombatController;
     if (value2 == 0) {
-        return callResult1;
+        return;
     }
-    return CombatController_SetInventoryDirty(value2, 1);
+    CombatController_SetInventoryDirty(value2, 1);
 }
 
 // @f4 0x140dc1320  game/ai/Actor.cpp:18079

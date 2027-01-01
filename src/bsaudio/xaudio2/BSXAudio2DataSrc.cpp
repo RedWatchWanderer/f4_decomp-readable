@@ -2229,7 +2229,7 @@ struct BSTScatterTableBase {
     BSTScatterTableEntry* pTable;
 };
 
-int BSTScatterTableBase_KillTable_lambda_7e3a8f9c(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_7e3a8f9c(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -2273,7 +2273,6 @@ int BSTScatterTableBase_KillTable_lambda_7e3a8f9c(BSTScatterTableBase* self, voi
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_7e3a8f9c
 
@@ -4426,10 +4425,10 @@ void atexit_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA()
+void init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA()
 {
     BSTArrayBase_ctor(&BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA_iSize);
-    return atexit_atonexit(atexit_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA);
+    atexit_atonexit(atexit_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA);
 }
 }   // namespace ns_init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA
 
@@ -4503,10 +4502,10 @@ void atexit_PacketPool();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_PacketPool()
+void init_PacketPool()
 {
     BSTArrayBase_ctor(&PacketPool_iSize);
-    return atexit_atonexit(atexit_PacketPool);
+    atexit_atonexit(atexit_PacketPool);
 }
 }   // namespace ns_init_PacketPool
 

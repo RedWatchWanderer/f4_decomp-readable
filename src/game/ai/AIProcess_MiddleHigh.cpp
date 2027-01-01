@@ -2056,7 +2056,7 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint32_t auiCount)
+void AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint32_t auiCount)
 {
     uint64_t spequippedWeaponData;
     spequippedWeaponData = 0;
@@ -2066,16 +2066,16 @@ uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint
         *reinterpret_cast<uint32_t*>(value281 + 0x18) = auiCount;
     }
     if (value281 == 0) {
-        return callResult231;
+        return;
     } else {
         const uint32_t atomicValue451 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
         if (atomicValue451 != 0) {
-            return callResult231;
+            return;
         } else {
             const uint64_t value511 = spequippedWeaponData;
             const uint64_t value561 = *reinterpret_cast<const uint64_t*>(value511);
-            const uint64_t callResult591 = reinterpret_cast<NiRefObject*>(value511)->Invoke();
-            return callResult591;
+            reinterpret_cast<NiRefObject*>(value511)->Invoke();
+            return;
         }
     }
 }

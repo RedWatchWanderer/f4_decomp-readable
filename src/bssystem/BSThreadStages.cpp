@@ -345,13 +345,13 @@ struct BSThreadStages {
 struct BSThreadStagesManager {
     void* unk00;               // 00
     BSThreadStages** pElements;  // 08
-    int Signal(unsigned int group, unsigned int index) const;
+    void Signal(unsigned int group, unsigned int index) const;
 };
 
 // src: Windows import (SetEvent); signals event j of group i. Name unknown.
-int BSThreadStagesManager::Signal(unsigned int auiThread, unsigned int auiStage) const
+void BSThreadStagesManager::Signal(unsigned int auiThread, unsigned int auiStage) const
 {
-    return SetEvent(pElements[auiThread]->pElements[auiStage]);
+    SetEvent(pElements[auiThread]->pElements[auiStage]);
 }
 }   // namespace ns_BSThreadStagesManager_Signal
 

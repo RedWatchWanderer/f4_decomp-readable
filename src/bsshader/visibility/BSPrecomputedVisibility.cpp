@@ -4768,7 +4768,7 @@ void Umbra_Visibility_setOutputBuffer(void* state, void* value);
 void Umbra_Visibility_setOutputObjectMask(void* state, void* value);
 int Umbra_Query_queryPortalVisibility(void* self, int mode, void* state, void* block, float a, float b, void* c, uint32_t d, int e, int f);
 
-int BSPrecomputedVisibility_BackgroundQuery_Query(uint8_t* self)
+void BSPrecomputedVisibility_BackgroundQuery_Query(uint8_t* self)
 {
     uint8_t visibility[0x80];
     if (BSPrecomputedVisibility_DoorStateData_pDoors) {
@@ -4781,7 +4781,6 @@ int BSPrecomputedVisibility_BackgroundQuery_Query(uint8_t* self)
     float a = BSPrecomputedVisibility_bUseCameraZShift ? BSPrecomputedVisibility_fPreVisCameraZShift_uValue_str : BSPrecomputedVisibility_fUncertaintyDistance;
     int result = Umbra_Query_queryPortalVisibility(self, mode, visibility, self + 0x19000, a, BSPrecomputedVisibility_fAccurateOcclusionThreshold, 0, *(uint32_t*)(self + 0x19214), 4, 0);
     *(int*)(self + 0x19210) = result;
-    return result;
 }
 }   // namespace ns_BSPrecomputedVisibility_BackgroundQuery_Query
 

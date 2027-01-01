@@ -1514,7 +1514,7 @@ void BSScrapArrayAllocator_Deallocate(__int64);
 __int64 BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(__int64, __int64, __int64, float, __int64);
 void AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(__int64, __int64);
 
-__int64 AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginInfo, __int64 arOrigin, __int64 aspLoadedNavmeshes)
+void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginInfo, __int64 arOrigin, __int64 aspLoadedNavmeshes)
 {
     struct { __int64 q[6]; } lframe;
     __int64 v1008;
@@ -1635,7 +1635,6 @@ __int64 AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOrigi
         v1140 = (__int64)((__int64)&lframe + (__int64)40);
         v1008 = (__int64)BSTArrayBase_dtor((__int64)(v1140));
     }
-    return (__int64)(v1008);
 }
 }   // namespace ns_AddConnectedPreferredMeshes
 

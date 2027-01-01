@@ -7275,7 +7275,7 @@ void ConstructorMov<RangeData<Ptr<Render::Text::TextFormat> >>::DestructArray(Ra
 __int64 Scaleform_Render_Text_StyledText_AppendNewParagraph(__int64, int, __int64);
 __int64 Scaleform_Render_Text_Paragraph_AppendTermNull(__int64, layout::Text_Allocator*, layout::Text_TextFormat*);
 
-__int64 Scaleform_Render_Text_StyledText_EnsureTermNull(layout::Text_StyledText* obj)
+void Scaleform_Render_Text_StyledText_EnsureTermNull(layout::Text_StyledText* obj)
 {
     __int64 value;
     __int64 ptr;
@@ -7316,9 +7316,10 @@ __int64 Scaleform_Render_Text_StyledText_EnsureTermNull(layout::Text_StyledText*
         if (value6 == 10) goto done3;
         if (value6 == 13) goto done3;
     }
-    return Scaleform_Render_Text_Paragraph_AppendTermNull(result, obj->pTextAllocator.pObject, obj->pDefaultTextFormat.pObject);
+    Scaleform_Render_Text_Paragraph_AppendTermNull(result, obj->pTextAllocator.pObject, obj->pDefaultTextFormat.pObject);
+    return;
     done3:
-    return result;
+    return;
 }
 
 // @f4 0x14227a620  Scaleform/kernel/sf_range.h:737
@@ -7578,18 +7579,17 @@ struct TextBuffer
     void* m0; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
-    int Free();
+    void Free();
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-int TextBuffer::Free()
+void TextBuffer::Free()
 {
     Scaleform_Memory_pGlobalHeap->Free(m0);
     m0 = 0;
     m10 = 0;
     m8 = 0;
-    return 0;
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_TextBuffer_Free
 
@@ -7620,18 +7620,17 @@ struct Paragraph
     void* m0; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
-    int FreeText();
+    void FreeText();
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-int Paragraph::FreeText()
+void Paragraph::FreeText()
 {
     Scaleform_Memory_pGlobalHeap->Free(m0);
     m0 = 0;
     m10 = 0;
     m8 = 0;
-    return 0;
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_FreeText
 

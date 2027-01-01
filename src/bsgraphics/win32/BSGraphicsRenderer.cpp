@@ -12106,7 +12106,7 @@ extern int BSGraphics_FPAlphaTestZPrePassDrawDataCount;
 extern int BSGraphics_MergeInstancedZPrePassDrawDataCount;
 extern int BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount;
 
-int BSGraphics_Renderer_ResetZPrePass()
+void BSGraphics_Renderer_ResetZPrePass()
 {
     BSGraphics_ZPrePassDrawDataCount = 0;
     BSGraphics_FPZPrePassDrawDataCount = 0;
@@ -12114,7 +12114,6 @@ int BSGraphics_Renderer_ResetZPrePass()
     BSGraphics_FPAlphaTestZPrePassDrawDataCount = 0;
     BSGraphics_MergeInstancedZPrePassDrawDataCount = 0;
     BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount = 0;
-    return 0;
 }
 }   // namespace ns_BSGraphics_Renderer_ResetZPrePass
 

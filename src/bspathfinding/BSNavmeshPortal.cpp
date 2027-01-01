@@ -95,17 +95,17 @@ public:
     virtual uint64_t DoRead(uint64_t) = 0;
 };
 
-uint64_t BSNavmeshTriangleEdgePortal_Read(uint64_t self, uint64_t arStream)
+void BSNavmeshTriangleEdgePortal_Read(uint64_t self, uint64_t arStream)
 {
     reinterpret_cast<DispatchInterface_19*>(arStream)->DoReadNumericID(self);
     reinterpret_cast<DispatchInterface_26*>(arStream)->DoRead(self + 0x4);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_2f*>(arStream)->GetStaticDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult3) < 0x80)) {
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arStream);
-        return reinterpret_cast<DispatchInterface_50*>(arStream)->DoRead(self + 0x6);
+        reinterpret_cast<DispatchInterface_50*>(arStream)->DoRead(self + 0x6);
+        return;
     }
     *reinterpret_cast<uint8_t*>(self + 0x6) = 3;
-    return callResult3;
 }
 
 // @f4 0x142510020  bspathfinding/BSNavmeshPortal.cpp:73

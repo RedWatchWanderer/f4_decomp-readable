@@ -21,13 +21,13 @@ void DestroyINISetting_fDropDownLedgeMaxXYJumpDistance_Pathfinding();  // src: s
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fDropDownLedgeMaxXYJumpDistance()
+void init_fDropDownLedgeMaxXYJumpDistance()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fDropDownLedgeMaxXYJumpDistance);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fDropDownLedgeMaxXYJumpDistance_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fDropDownLedgeMaxXYJumpDistance_Pathfinding);
 }
 }   // namespace ns_init_fDropDownLedgeMaxXYJumpDistance

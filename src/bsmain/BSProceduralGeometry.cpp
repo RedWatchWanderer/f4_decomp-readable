@@ -171,7 +171,7 @@ public:
     virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSProceduralGeometry_Lightning_GenerationParams_SaveBinary(uint64_t self, NiStream* arStream)
+void BSProceduralGeometry_Lightning_GenerationParams_SaveBinary(uint64_t self, NiStream* arStream)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
     const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(self, 2);
@@ -182,7 +182,6 @@ uint64_t BSProceduralGeometry_Lightning_GenerationParams_SaveBinary(uint64_t sel
     const uint64_t value9 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_67*>(value9)->DoWrite(self + 0x4, 2);
     *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult3);
-    return callResult3;
 }
 }   // namespace ns_BSProceduralGeometry_Lightning_GenerationParams_SaveBinary
 
@@ -216,7 +215,7 @@ public:
     virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSProceduralGeometry_Lightning_GenerationParams_LoadBinary(uint64_t self, NiStream* arStream)
+void BSProceduralGeometry_Lightning_GenerationParams_LoadBinary(uint64_t self, NiStream* arStream)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(self, 2);
@@ -227,7 +226,6 @@ uint64_t BSProceduralGeometry_Lightning_GenerationParams_LoadBinary(uint64_t sel
     const uint64_t value9 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_67*>(value9)->DoRead(self + 0x4, 2);
     *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult3);
-    return callResult3;
 }
 }   // namespace ns_BSProceduralGeometry_Lightning_GenerationParams_LoadBinary
 
@@ -348,7 +346,7 @@ public:
     virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSProceduralGeometry_Lightning_ProcessParams_SaveBinary(uint64_t self, NiStream* arStream)
+void BSProceduralGeometry_Lightning_ProcessParams_SaveBinary(uint64_t self, NiStream* arStream)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
     const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(self, 4);
@@ -374,7 +372,6 @@ uint64_t BSProceduralGeometry_Lightning_ProcessParams_SaveBinary(uint64_t self, 
     const uint64_t value29 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
     const uint64_t callResult8 = reinterpret_cast<DispatchInterface_fd*>(value29)->DoWrite(self + 0x1a, 1);
     *reinterpret_cast<uint64_t*>(value29 + 0x8) = (*reinterpret_cast<const uint64_t*>(value29 + 0x8) + callResult8);
-    return callResult8;
 }
 }   // namespace ns_BSProceduralGeometry_Lightning_ProcessParams_SaveBinary
 
@@ -453,7 +450,7 @@ public:
     virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSProceduralGeometry_Lightning_ProcessParams_LoadBinary(uint64_t self, NiStream* arStream)
+void BSProceduralGeometry_Lightning_ProcessParams_LoadBinary(uint64_t self, NiStream* arStream)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(self, 4);
@@ -479,7 +476,6 @@ uint64_t BSProceduralGeometry_Lightning_ProcessParams_LoadBinary(uint64_t self, 
     const uint64_t value29 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult8 = reinterpret_cast<DispatchInterface_fd*>(value29)->DoRead(self + 0x1a, 1);
     *reinterpret_cast<uint64_t*>(value29 + 0x8) = (*reinterpret_cast<const uint64_t*>(value29 + 0x8) + callResult8);
-    return callResult8;
 }
 }   // namespace ns_BSProceduralGeometry_Lightning_ProcessParams_LoadBinary
 

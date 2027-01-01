@@ -471,13 +471,13 @@ void* BSSmallBlockAllocator_DeallocateToUserPool(void* owner, void* object, void
 struct UserPoolBase {
     char unk00[0x28];
     void* pOwner;     // 28
-    void* BaseDeallocate(void* value);
+    void BaseDeallocate(void* value);
 };
 
 // src: reasoned; BSSmallBlockAllocator_DeallocateToUserPool on the owner with this object and the value. Name unknown.
-void* UserPoolBase::BaseDeallocate(void* apPtr)
+void UserPoolBase::BaseDeallocate(void* apPtr)
 {
-    return BSSmallBlockAllocator_DeallocateToUserPool(pOwner, this, apPtr);
+    BSSmallBlockAllocator_DeallocateToUserPool(pOwner, this, apPtr);
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate
 
@@ -1290,7 +1290,7 @@ BlockPage*BSSmallBlockAllocator::AllocBlockPage(void** arpOutBuffer, bool abAddP
 
 // @f4 0x141b1cd20  bscore/BSSmallBlockAllocator.cpp:700
 namespace ns_BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage {
-uint64_t BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64_t apPage, uint64_t apOwner)
+void BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64_t apPage, uint64_t apOwner)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apOwner + 0x1ffff0);
     *reinterpret_cast<uint64_t*>(apPage + 0x8) = value1;
@@ -1322,28 +1322,27 @@ uint64_t BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64
                 const uint64_t value25 = *reinterpret_cast<const uint64_t*>(self + 0x1258);
                 if (!(value25 != 0)) {
                     *reinterpret_cast<uint64_t*>(self + 0x1258) = apOwner;
-                    return value21;
+                    return;
                 }
-                return value21;
+                return;
             }
             *reinterpret_cast<uint32_t*>(self + 0x1260) = (*reinterpret_cast<const uint32_t*>(self + 0x1260) + 1);
             const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x1258);
             if (!(value10 != 0)) {
                 *reinterpret_cast<uint64_t*>(self + 0x1258) = apOwner;
-                return static_cast<uint64_t>(0xfeed);
+                return;
             }
-            return static_cast<uint64_t>(0xfeed);
+            return;
         }
         *reinterpret_cast<uint32_t*>(self + 0x1260) = (*reinterpret_cast<const uint32_t*>(self + 0x1260) + 1);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x1258);
         if (!(value9 != 0)) {
             *reinterpret_cast<uint64_t*>(self + 0x1258) = apOwner;
-            return static_cast<uint64_t>(0xfeed);
+            return;
         }
-        return static_cast<uint64_t>(0xfeed);
+        return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x1260) = (*reinterpret_cast<const uint32_t*>(self + 0x1260) + 1);
-    return static_cast<uint64_t>(0xfeed);
 }
 }   // namespace ns_BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage
 

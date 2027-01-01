@@ -1057,9 +1057,9 @@ struct Arg5
 
 uint32_t hknpWorld_attachBodies(void* a, void* b, void* c, void* d, Arg5 e);
 
-uint32_t hknpBSWorld_attachBodies(void* a, void* targetBodyId, void* bodyIds, void* numIds, Arg5 updateMassProperties)
+void hknpBSWorld_attachBodies(void* a, void* targetBodyId, void* bodyIds, void* numIds, Arg5 updateMassProperties)
 {
-    return hknpWorld_attachBodies(a, targetBodyId, bodyIds, numIds, updateMassProperties);
+    hknpWorld_attachBodies(a, targetBodyId, bodyIds, numIds, updateMassProperties);
 }
 }   // namespace ns_hknpBSWorld_attachBodies
 
@@ -14288,13 +14288,13 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(v
 struct bhkMultithreadedSystem {
     char unk00[0x38];
     void* JobsComplete;  // 38
-    unsigned long WaitJobsComplete() const;
+    void WaitJobsComplete() const;
 };
 
 // src: Windows import (WaitForSingleObjectEx); waits forever on the handle, not alertable. Name unknown.
-unsigned long bhkMultithreadedSystem::WaitJobsComplete() const
+void bhkMultithreadedSystem::WaitJobsComplete() const
 {
-    return WaitForSingleObjectEx(JobsComplete, 0xffffffff, 0);
+    WaitForSingleObjectEx(JobsComplete, 0xffffffff, 0);
 }
 }   // namespace ns_bhkMultithreadedSystem_WaitJobsComplete
 
@@ -14436,9 +14436,9 @@ struct hkSignal2_GlobalSlot {
 };
 
 // src: reasoned; calls the stored function with the two arguments. Name unknown.
-void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_call(const hkSignal2_GlobalSlot* callback, void* p0, void* p1)
+void hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_call(const hkSignal2_GlobalSlot* callback, void* p0, void* p1)
 {
-    return callback->m_method(p0, p1);
+    callback->m_method(p0, p1);
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_call
 
@@ -14452,9 +14452,9 @@ struct hkSignal2_GlobalSlot {
 };
 
 // src: reasoned; calls the stored function with the two arguments (a second callback type). Name unknown.
-void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_call(const hkSignal2_GlobalSlot* callback, void* p0, void* p1)
+void hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_call(const hkSignal2_GlobalSlot* callback, void* p0, void* p1)
 {
-    return callback->m_method(p0, p1);
+    callback->m_method(p0, p1);
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_call
 
@@ -14466,12 +14466,12 @@ struct hkSignal2_GlobalSlot
     uint8_t unk00[0x18];
     void* (*m_method)(void* a, void* b); // 0x18
 
-    void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call(void* a, void* b) const;
+    void hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call(void* a, void* b) const;
 };
 
-void* hkSignal2_GlobalSlot::hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call(void* p0, void* p1) const
+void hkSignal2_GlobalSlot::hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call(void* p0, void* p1) const
 {
-    return m_method(p0, p1);
+    m_method(p0, p1);
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call
 

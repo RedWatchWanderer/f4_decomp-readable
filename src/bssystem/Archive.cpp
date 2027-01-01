@@ -1981,9 +1981,9 @@ public:
 };
 
 // src: reasoned; vtable slot 7 with the value and a count of 1. Name unknown.
-void* ArchiveFile_Seek(ArchiveFile* stream, void* aiOffset)
+void ArchiveFile_Seek(ArchiveFile* stream, void* aiOffset)
 {
-    return stream->Slot07(aiOffset, 1);
+    stream->Slot07(aiOffset, 1);
 }
 }   // namespace ns_ArchiveFile_Seek
 
@@ -2621,9 +2621,9 @@ public:
 };
 
 // src: reasoned; vtable slot 7 with the value and a count of 1 (a second stream type). Name unknown.
-void* CompressedArchiveFile_Seek(CompressedArchiveFile* stream, void* aiOffset)
+void CompressedArchiveFile_Seek(CompressedArchiveFile* stream, void* aiOffset)
 {
-    return stream->Slot07(aiOffset, 1);
+    stream->Slot07(aiOffset, 1);
 }
 }   // namespace ns_CompressedArchiveFile_Seek
 

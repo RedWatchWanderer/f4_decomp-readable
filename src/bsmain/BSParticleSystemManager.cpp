@@ -1716,10 +1716,10 @@ bool BSParticleSystemManager::CheckEmitterRecurse(NiAVObject* apObject, BSMaster
 void* BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager(void* object, const bool* flag);
 
 // src: reasoned; BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager with the address of a copy of the flag. Name unknown.
-void* CullChildMarkersOn3D_BSParticleSystemManager(void* ap3D, bool abCull)
+void CullChildMarkersOn3D_BSParticleSystemManager(void* ap3D, bool abCull)
 {
     bool functor = abCull;
-    return BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager(ap3D, &functor);
+    BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager(ap3D, &functor);
 }
 
 // @f4 0x141cd6ae0  bsmain/BSQueuedResourceCollection.h:216

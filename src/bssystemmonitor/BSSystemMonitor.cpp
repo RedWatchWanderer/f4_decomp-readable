@@ -110,13 +110,13 @@ namespace ns_BSSystemMonitor_Destroy {
 uint64_t BSThread_Close(uint64_t);
 uint64_t BSSocket_Disconnect(uint64_t);
 
-uint64_t BSSystemMonitor_Destroy(uint64_t self)
+void BSSystemMonitor_Destroy(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     static_cast<uint32_t>(SetEvent(reinterpret_cast<void*>(value1)));
     BSThread_Close(self + 0x98);
     BSThread_Close(self + 0x18);
-    return BSSocket_Disconnect(self + 0x70);
+    BSSocket_Disconnect(self + 0x70);
 }
 }   // namespace ns_BSSystemMonitor_Destroy
 

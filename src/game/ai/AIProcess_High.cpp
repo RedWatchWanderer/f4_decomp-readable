@@ -8602,7 +8602,7 @@ void AIProcess::DisableLookAt(Actor& arActor)
 namespace ns_AIProcess_SetHeadTrackPathingFaceTarget {
 struct AIProcess { char pad00[0x8]; MiddleHighProcessData* pMiddleHigh; };   // the members used here
 
-uint64_t Actor_SetLookAtTarget_NiPoint3(uint64_t, uint64_t, float, float, float);
+void Actor_SetLookAtTarget_NiPoint3(uint64_t, uint64_t, float, float, float);
 
 
 void AIProcess_SetHeadTrackPathingFaceTarget(AIProcess* self, uint64_t arActor, uint64_t arTarget)

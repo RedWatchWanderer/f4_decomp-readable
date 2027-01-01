@@ -1430,7 +1430,7 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char MagicItem_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t LoadGame_ReanimateData(ReanimateData* arData, uint64_t apLoadGameBuffer)
+void LoadGame_ReanimateData(ReanimateData* arData, uint64_t apLoadGameBuffer)
 {
     uint32_t outputValue1;
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, reinterpret_cast<uint64_t>(arData));
@@ -1440,7 +1440,6 @@ uint64_t LoadGame_ReanimateData(ReanimateData* arData, uint64_t apLoadGameBuffer
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value4);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(MagicItem_RTTI_Type_Descriptor), 0);
     arData->pReanimateSpell = reinterpret_cast<MagicItem*>(callResult4);
-    return callResult4;
 }
 }   // namespace ns_LoadGame_ReanimateData
 
@@ -1487,7 +1486,7 @@ namespace ns_SaveGame_QueuedDialogType {
 uint64_t BGSSaveGameBuffer_SaveDataEndian(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 uint64_t BGSSaveGameBuffer_SaveFormID_TESForm(uint64_t, uint64_t, uint32_t);
 
-uint64_t SaveGame_QueuedDialogType(uint64_t arData, uint64_t apSaveGameBuffer)
+void SaveGame_QueuedDialogType(uint64_t arData, uint64_t apSaveGameBuffer)
 {
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arData, 4, 4, 0);
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arData + 0x4, 4, 4, 0);
@@ -1496,7 +1495,7 @@ uint64_t SaveGame_QueuedDialogType(uint64_t arData, uint64_t apSaveGameBuffer)
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value5, 0);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arData + 0x18);
-    return BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value7, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value7, 0);
 }
 }   // namespace ns_SaveGame_QueuedDialogType
 
@@ -11999,7 +11998,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIP
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_High() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_High() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -12008,7 +12007,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProc
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_High);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_High);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_High
 
@@ -12367,10 +12366,9 @@ namespace ns_init_PlayerEyeSwapUV {
 extern void* PlayerEyeSwapUV;
 extern void* NiPoint2_ZERO;
 
-void* init_PlayerEyeSwapUV()
+void init_PlayerEyeSwapUV()
 {
     PlayerEyeSwapUV = NiPoint2_ZERO;
-    return NiPoint2_ZERO;
 }
 }   // namespace ns_init_PlayerEyeSwapUV
 
@@ -12395,9 +12393,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object eventProcessor is statically initialised with the `anonymous namespace'::RandomDialogueStoryEventProcessor vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::RandomDialogueStoryEventProcessor object.
-int RegisterExitDestructor_RandomDialogueStoryEventProcessor()
+void RegisterExitDestructor_RandomDialogueStoryEventProcessor()
 {
-    return atexit_atonexit(atexit_eventProcessor);
+    atexit_atonexit(atexit_eventProcessor);
 }
 }   // namespace ns_init_eventProcessor
 

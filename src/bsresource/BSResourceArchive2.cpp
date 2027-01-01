@@ -1101,9 +1101,9 @@ extern char* BSTSingletonSDMBase_pinstanceS_Archive2;
 void* BSTEventSource_BSResource_Archive2_RegisteredEvent_UnregisterSink(void* part, void* value);
 
 // src: reasoned; BSTEventSource_BSResource_Archive2_RegisteredEvent_UnregisterSink on the +0x1c68 part of the global manager with the value. Name unknown.
-void* BSResource_UnregisterArchive2RegisteredEvent(void* apSink)
+void BSResource_UnregisterArchive2RegisteredEvent(void* apSink)
 {
-    return BSTEventSource_BSResource_Archive2_RegisteredEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_Archive2 + 0x1c68, apSink);
+    BSTEventSource_BSResource_Archive2_RegisteredEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_Archive2 + 0x1c68, apSink);
 }
 }   // namespace ns_BSResource_UnregisterArchive2RegisteredEvent
 

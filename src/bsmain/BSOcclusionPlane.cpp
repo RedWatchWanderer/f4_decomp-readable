@@ -265,7 +265,7 @@ void BSOcclusionPlane::UpdateFrustum(const NiPoint3& akViewPoint)
 // @f4 0x141cca3b0  bsmain/BSOcclusionPlane.cpp:241
 uint64_t BSOcclusionPlane_UpdateFrustumPlanes();
 
-uint32_t BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(BSOcclusionPlane* self, uint64_t akViewPoint, NiFrustumPlanes* akPlanes)
+void BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(BSOcclusionPlane* self, uint64_t akViewPoint, NiFrustumPlanes* akPlanes)
 {
     BSOcclusionPlane_UpdateFrustumPlanes();
     const uint32_t value2 = *reinterpret_cast<uint32_t*>(&self->kCachedPlanes.m_akCullingPlanes[0].m_kNormal.x);
@@ -324,7 +324,6 @@ uint32_t BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(BSOcclusionPlane* sel
     akPlanes->m_Pad[0] = value54;
     const uint32_t value56 = self->kCachedPlanes.m_Pad[1];
     akPlanes->m_Pad[1] = value56;
-    return value56;
 }
 
 // @f4 0x141cca4c0  bsmain/BSOcclusionPlane.cpp:252
