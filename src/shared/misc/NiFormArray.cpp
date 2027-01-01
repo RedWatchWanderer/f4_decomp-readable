@@ -343,23 +343,21 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
                     cur2 = cur2 + 1;
                 } while (((unsigned int)(cur2)) < uiMaxSize->m_uiSize);
             }
-            if (uiMaxSize->m_uiSize >= uiMaxSize->m_uiMaxSize)
+            if (!(uiMaxSize->m_uiSize >= uiMaxSize->m_uiMaxSize))
             {
-                goto L_b7;
+                value5 = uiMaxSize->m_uiSize;
+                cur3 = value5;
+                do
+                {
+                    ((void**)uiMaxSize->m_pBase)[(unsigned int)cur3] = 0;
+                    cur3 = cur3 + 1;
+                } while (((unsigned int)(cur3)) < uiMaxSize->m_uiMaxSize);
             }
-            value5 = uiMaxSize->m_uiSize;
-            cur3 = value5;
-            do
-            {
-                ((void**)uiMaxSize->m_pBase)[(unsigned int)cur3] = 0;
-                cur3 = cur3 + 1;
-            } while (((unsigned int)(cur3)) < uiMaxSize->m_uiMaxSize);
         }
         else
         {
             uiMaxSize->m_pBase = 0;
         }
-        L_b7: ;
         NiFree_NiMemoryDefines(pSaveBase);
     }
 }

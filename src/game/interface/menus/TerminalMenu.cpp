@@ -901,49 +901,48 @@ void TerminalMenu::SetBodyText() throw()
         if (item->conditions.IsTrue(TerminalMenuUtils_spTerminalRef.get(), pPlayer)) {
             text = BGSLocalizedString_QString(&item->text);
             if (text) {
-                if (*text)
-                    goto display;
+                if (*text) {
+                    DisplayString strdisplayText;
+                    strdisplayText.pString = 0;
+                    strdisplayText.sLen = strdisplayText.sMaxLen = 0;
+                    strdisplayText.Set(text, 0);
+                    {
+                        MemoryManager::AutoScrapBuffer buffer(size_t(strdisplayText.length()) + 1, 8);
+                        const char* in = strdisplayText.c_str();
+                        char* out = static_cast<char*>(buffer.pPtr);
+                        while (in && *in) {
+                            if (*in != '\r')
+                                *out++ = *in;
+                            ++in;
+                        }
+                        *out = 0;
+                        strdisplayText.Set(static_cast<char*>(buffer.pPtr), 0);
+                    }
+                    if (TerminalMenuUtils_spTerminalRef) {
+                        ExtraTextDisplayData* data = ExtraDataList_GetTextData(TerminalMenuUtils_spTerminalRef->GetExtraList());
+                        if (data)
+                            data->ReplaceTagsInString(strdisplayText);
+                    }
+                    Scaleform::GFx::Value& element = gfxMenuElements[4];
+                    Scaleform::GFx::Value value;
+                    value.pObjectInterface = 0;
+                    value.Type = 2;
+                    value.mValue.boolean = true;
+                    element.pObjectInterface->SetMember(element.mValue.object, "disableInput", value, (element.Type & 0x8f) == 10);
+                    if (value.IsManagedValue())
+                        value.pObjectInterface->ObjectRelease(&value, value.mValue.object);
+                    SetDisplayText(strdisplayText.c_str());
+                    char* allocation = strdisplayText.pString;
+                    if (allocation)
+                        MemoryManager::Instance().Deallocate(allocation, false);
+                    return;
+                }
                 break;
             }
         }
     }
     SetElementVisibility(TME_DISPLAY_TEXT, false);
     return;
-
-display:
-    DisplayString strdisplayText;
-    strdisplayText.pString = 0;
-    strdisplayText.sLen = strdisplayText.sMaxLen = 0;
-    strdisplayText.Set(text, 0);
-    {
-        MemoryManager::AutoScrapBuffer buffer(size_t(strdisplayText.length()) + 1, 8);
-        const char* in = strdisplayText.c_str();
-        char* out = static_cast<char*>(buffer.pPtr);
-        while (in && *in) {
-            if (*in != '\r')
-                *out++ = *in;
-            ++in;
-        }
-        *out = 0;
-        strdisplayText.Set(static_cast<char*>(buffer.pPtr), 0);
-    }
-    if (TerminalMenuUtils_spTerminalRef) {
-        ExtraTextDisplayData* data = ExtraDataList_GetTextData(TerminalMenuUtils_spTerminalRef->GetExtraList());
-        if (data)
-            data->ReplaceTagsInString(strdisplayText);
-    }
-    Scaleform::GFx::Value& element = gfxMenuElements[4];
-    Scaleform::GFx::Value value;
-    value.pObjectInterface = 0;
-    value.Type = 2;
-    value.mValue.boolean = true;
-    element.pObjectInterface->SetMember(element.mValue.object, "disableInput", value, (element.Type & 0x8f) == 10);
-    if (value.IsManagedValue())
-        value.pObjectInterface->ObjectRelease(&value, value.mValue.object);
-    SetDisplayText(strdisplayText.c_str());
-    char* allocation = strdisplayText.pString;
-    if (allocation)
-        MemoryManager::Instance().Deallocate(allocation, false);
 }
 }   // namespace ns_TerminalMenu_SetBodyText
 
@@ -979,18 +978,18 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* apObjectInterface, 
 
 void TerminalMenu::SetResponseText(const char* apText, uint32_t auiHowLongMS)
 {
-    const char* text = (apText != 0) ? apText : "";
+    const char* responseText = (apText != 0) ? apText : "";
 
-    Value value;
-    value.pObjectInterface = 0;
-    value.Type = 0;
-    UIUtils_CreateManagedString(pUIMovie, &value, text);
+    Value text;
+    text.pObjectInterface = 0;
+    text.Type = 0;
+    UIUtils_CreateManagedString(pUIMovie, &text, responseText);
 
-    Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj.pObjectInterface, MenuObj.mValue, "responseText", &value, (MenuObj.Type & 0x8F) == 0xA);
-    if ((uint8_t)(value.Type >> 6) & 1)
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.mValue);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj.pObjectInterface, MenuObj.mValue, "responseText", &text, (MenuObj.Type & 0x8F) == 0xA);
+    if ((uint8_t)(text.Type >> 6) & 1)
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(text.pObjectInterface, &text, text.mValue);
 
-    if (*text != 0)
+    if (*responseText != 0)
         uiResponseTextTimeout = auiHowLongMS + appTimer_uiLastTime;
     else
         uiResponseTextTimeout = 0;

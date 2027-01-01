@@ -3472,7 +3472,7 @@ void TESNPC_GetFacialBoneRegionTransform(layout::TESNPC* self, unsigned int auiR
         v1008 = (__int64)((__int64)&auiRegionID);
         v1009 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)8);
         transform = (unsigned char)BSTScatterTableBase_GetAtImpl_Transform((__int64)(v1009), (__int64)(v1008));
-        if (transform != (unsigned char)0) goto LocalL;
+        if (transform != (unsigned char)0) return;
     }
     v1023 = v1004->pFormRace;
     if (v1023 != (__int64)0) {
@@ -3503,7 +3503,6 @@ void TESNPC_GetFacialBoneRegionTransform(layout::TESNPC* self, unsigned int auiR
     v1006->kScale.y = (float)(v1050);
     v1051 = (float)((float)(*(float*)NiPoint3_ZERO_z));
     v1006->kScale.z = (float)(v1051);
-    LocalL:;
     return;
 }
 }   // namespace ns_TESNPC_GetFacialBoneRegionTransform

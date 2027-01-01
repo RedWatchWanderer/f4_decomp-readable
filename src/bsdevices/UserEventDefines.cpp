@@ -37,7 +37,7 @@ bool UserEvents_FlagToString(int aeFlag, void* arsString)
     {
         if (uicurFlag >= 0xc)
         {
-            goto tail_p2;
+            break;
         }
         bretVal = (kFlagReferenceMapC_UserEventDefines[uicurFlag].flag == aeFlag);
         if (bretVal)
@@ -46,7 +46,6 @@ bool UserEvents_FlagToString(int aeFlag, void* arsString)
         }
         ++uicurFlag;
     } while (!bretVal);
-    tail_p2:
     return bretVal;
 }
 }   // namespace ns_UserEvents_FlagToString

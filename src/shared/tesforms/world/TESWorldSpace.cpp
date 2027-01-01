@@ -712,6 +712,16 @@ void TESWorldSpace::PrefetchCellData(int aiX, int aiY, uint32_t aPriority)
 #pragma push_macro("LocalOFFSET_DATA")
 #pragma push_macro("LocalTESWorldSpace")
 namespace ns_TESWorldSpace_GetIndexForCellCoord {
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
+inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
 // addr: 0x140492270
 // src: reasoned from PC_PDB_2019 0x140492270
 
@@ -740,12 +750,6 @@ protected:
     LocalOFFSET_DATA* GetOffsetData(TESFile* apFile);
 };
 
-// Rounds toward negative infinity.
-inline float FloorF(float afValue)
-{
-    float fTrunc = (float)(int)afValue;
-    return afValue - fTrunc >= 0.0f ? fTrunc : fTrunc - 1.0f;
-}
 
 // Returns the linear index of cell (aiX, aiY) within the file's offset grid, or -1.
 int TESWorldSpace::GetIndexForCellCoord(TESFile* apFile, int aiX, int aiY)
@@ -754,10 +758,10 @@ int TESWorldSpace::GetIndexForCellCoord(TESFile* apFile, int aiX, int aiY)
     if (!pdata)
         return -1;
 
-    int iminX = (int)FloorF(pdata->fMinX) >> 12;
-    int iminY = (int)FloorF(pdata->fMinY) >> 12;
-    int imaxX = (int)FloorF(pdata->fMaxX) >> 12;
-    int imaxY = (int)FloorF(pdata->fMaxY) >> 12;
+    int iminX = WorldToCellCoord(pdata->fMinX);
+    int iminY = WorldToCellCoord(pdata->fMinY);
+    int imaxX = WorldToCellCoord(pdata->fMaxX);
+    int imaxY = WorldToCellCoord(pdata->fMaxY);
     if (aiX <= imaxX && aiX >= iminX && aiY <= imaxY && aiY >= iminY)
         return (imaxX - iminX + 1) * (aiY - iminY) - iminX + aiX;
     return -1;
@@ -1967,18 +1971,23 @@ void TESWorldSpace::SetMusicType(BGSMusicType* apType) { pMusicType = apType; }
 }   // namespace ns_TESWorldSpace_SetMusicType
 
 // @f4 0x140493d80  shared/tesforms/world/TESWorldSpace.cpp:2993
-
-inline float Floor(float value)
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
 {
-    float result = static_cast<float>(static_cast<int>(value));
-    return value - result >= 0.0f ? result : result - 1.0f;
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
 }
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
+inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
+
 
 // Packs the 4096-unit cell coordinates of a point into one key: x in the high half, y in the low half.
 uint32_t TESWorldSpace_GetKeyForWorldCoord(const NiPoint3& aCoord)
 {
-    int icellx = static_cast<int>(Floor(aCoord.x)) >> 12;
-    int icelly = static_cast<int>(Floor(aCoord.y)) >> 12;
+    int icellx = WorldToCellCoord(aCoord.x);
+    int icelly = WorldToCellCoord(aCoord.y);
     return (icellx << 16) | static_cast<uint16_t>(icelly);
 }
 

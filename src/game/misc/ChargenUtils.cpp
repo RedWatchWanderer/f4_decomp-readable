@@ -7420,24 +7420,22 @@ static inline uint32_t Hash(int32_t value)
 // Inserts the request's value into the context's hash set.  src: reasoned name
 int ChargenUtils_lambda_00ea0c62_operator_call(Params* params, BGSCharacterTint_Template_Group* apGroup)
 {
-    if (apGroup->EntriesA_iSize <= 0u)
-        goto fail;
+    if (!(apGroup->EntriesA_iSize <= 0u)) {
+        BGSCharacterMorph_FacialBoneRegion* inner = *params->apRegion;
+        BGSCharacterTint_Template_Entry* other = *apGroup->EntriesA_pBuffer;
+        if (other->eSlot != inner->AssociatedTintSlot)
+            return BSContainer::Continue;
 
-    BGSCharacterMorph_FacialBoneRegion* inner = *params->apRegion;
-    BGSCharacterTint_Template_Entry* other = *apGroup->EntriesA_pBuffer;
-    if (other->eSlot != inner->AssociatedTintSlot)
-        goto fail;
+        Container* set = (Container*)((char*)*params->__this + 0x250);
+        int32_t value = inner->uiID;
+        uint32_t hash = Hash(value);
 
-    Container* set = (Container*)((char*)*params->__this + 0x250);
-    int32_t value = inner->uiID;
-    uint32_t hash = Hash(value);
+        uint8_t inserted;
+        while (!BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_NoOpPreviousValueFunctor(set, set->pTable, hash, &value, &apGroup, &inserted))
+            BSTScatterTableBase_Rehash_BGSCharacterTint_Template_Group(set);
 
-    uint8_t inserted;
-    while (!BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_NoOpPreviousValueFunctor(set, set->pTable, hash, &value, &apGroup, &inserted))
-        BSTScatterTableBase_Rehash_BGSCharacterTint_Template_Group(set);
-
-    return BSContainer::Stop;
-fail:
+        return BSContainer::Stop;
+    }
     return BSContainer::Continue;
 }
 }   // namespace ns_ChargenUtils_lambda_00ea0c62_operator_call

@@ -1744,11 +1744,10 @@ float bhkWorld_SethkOrigin(layout::bhkWorld* self, __int64 arOrigin)
         v1044 = (__int64)(reinterpret_cast<__int64>(v1012) + (__int64)1752);
         if (v1011 == (unsigned int)0) {
             BSReadWriteLock_UnlockRead((__int64)(v1044));
-            goto LType;
+        } else {
+            BSReadWriteLock_UnlockWrite((__int64)(v1044));
         }
-        BSReadWriteLock_UnlockWrite((__int64)(v1044));
     }
-    LType:;
     v1071 = (__m128)(*(__m128*)((char*)((__int64)&effectiveOrigin)));
     *(__m128*)(&v1007->Origin) = (__m128)(v1071);
     t5001 = _mm_cvtss_f32(v1071);

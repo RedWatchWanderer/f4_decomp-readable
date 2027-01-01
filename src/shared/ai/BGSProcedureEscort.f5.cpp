@@ -338,14 +338,14 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
   BSTSmartPointer<BSPathingRequest> spcurrentRequest;
   Actor_GetCurrentPathingRequest(pleader, spcurrentRequest);
   bool bsamePath = spcurrentRequest.ptr == state->spPathRequest.ptr;
-  const IAIWorldLocation *pdest = state->pDestination;
-  NiPoint3 destcoord = *pdest->GetLocation();
-  TESObjectCELL *pcell = pdest->GetCell();
-  TESWorldSpace *pworld = pdest->GetWorldSpace();
+  const IAIWorldLocation *ploc = state->pDestination;
+  NiPoint3 destcoord = *ploc->GetLocation();
+  TESObjectCELL *pcell = ploc->GetCell();
+  TESWorldSpace *pworld = ploc->GetWorldSpace();
   BSPathingLocation leaderLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pleader);
-  BSPathingLocation destLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(destcoord, pcell, pworld);
+  BSPathingLocation pdest = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(destcoord, pcell, pworld);
   bool bwait = false;
-  BSTSingletonSDMBase_pinstanceS_Pathing->ComputeLowPathDistance(leaderLocation, destLocation, &fleaderDistance);
+  BSTSingletonSDMBase_pinstanceS_Pathing->ComputeLowPathDistance(leaderLocation, pdest, &fleaderDistance);
   unsigned index = 0;
   state->fDistEscorterToGoal = fleaderDistance;
   state->fDistEscortedToGoal = FLT_MAX;
@@ -368,7 +368,7 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
     if (!TestFlag(pfollower, 11)) {
       if (pfollower == pPlayer) {
         BSPathingLocation followerLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pfollower);
-        BSTSingletonSDMBase_pinstanceS_Pathing->ComputeLowPathDistance(followerLocation, destLocation, &ffollowerDistance);
+        BSTSingletonSDMBase_pinstanceS_Pathing->ComputeLowPathDistance(followerLocation, pdest, &ffollowerDistance);
         if (TESObjectREFR_GetDistanceSqFromReference(pleader, pfollower, false, true, true) > frange * frange &&
             fleaderDistance < ffollowerDistance) {
           state->fDistEscortedToGoal = ffollowerDistance < state->fDistEscortedToGoal
@@ -445,7 +445,7 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
         state->spPathRequest.Set(sprequest.ptr);
     }
   }
-  BSPathingLocation_dtor(&destLocation);
+  BSPathingLocation_dtor(&pdest);
   BSPathingLocation_dtor(&leaderLocation);
 }
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")

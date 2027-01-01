@@ -14912,45 +14912,39 @@ void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int evtId, __int
         value6 = value4;
         value7 = value4;
         ptr2 = value5 + (value6 << 5);
-        if (*(__int64*)ptr2 != -2) {
-            if ((*(int*)(ptr2 + 8) & value3) == value4) {
-                again:
+        if (*(__int64*)ptr2 != -2 && (*(int*)(ptr2 + 8) & value3) == value4) {
+            for (;;) {
                 value8 = *(int*)(ptr2 + 8);
-                if ((value8 & value3) == value4) {
-                    if ((unsigned int)value8 == evtId) goto done;
-                }
+                if ((value8 & value3) == value4 && (unsigned int)value8 == evtId) break;
                 value7 = *(__int64*)ptr2;
-                if (value7 == -1) goto done2;
+                if (value7 == -1) return;
                 ptr2 = ptr + 16 + (value7 << 5);
-                goto again;
-                done:
-                if (value7 >= 0) {
-                    value9 = ptr + 24;
-                    value10 = value7 << 5;
-                    ptr3 = value9 + value10;
-                    if (ptr3 != 0) {
-                        ptr4 = ptr3 + 8;
-                        if (ptr4 != 0) {
-                            ptr5 = *(__int64*)ptr4;
-                            objectIndexInChain = Scaleform_GFx_AS3_EventChains_FindObjectIndexInChain(obj, ptr5, value2, value10);
-                            if (objectIndexInChain != -1) {
-                                ptr6 = *(__int64*)ptr5;
-                                ptr7 = *(__int64*)(ptr6 + objectIndexInChain * 8);
-                                ptr8 = ptr6 + (objectIndexInChain << 3);
-                                if (ptr7 != 0) {
-                                    *(int*)ptr7 -= 1;
-                                    if (*(int*)ptr7 == 0) {
-                                        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(ptr7);
-                                    }
+            }
+            if (value7 >= 0) {
+                value9 = ptr + 24;
+                value10 = value7 << 5;
+                ptr3 = value9 + value10;
+                if (ptr3 != 0) {
+                    ptr4 = ptr3 + 8;
+                    if (ptr4 != 0) {
+                        ptr5 = *(__int64*)ptr4;
+                        objectIndexInChain = Scaleform_GFx_AS3_EventChains_FindObjectIndexInChain(obj, ptr5, value2, value10);
+                        if (objectIndexInChain != -1) {
+                            ptr6 = *(__int64*)ptr5;
+                            ptr7 = *(__int64*)(ptr6 + objectIndexInChain * 8);
+                            ptr8 = ptr6 + (objectIndexInChain << 3);
+                            if (ptr7 != 0) {
+                                *(int*)ptr7 -= 1;
+                                if (*(int*)ptr7 == 0) {
+                                    ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(ptr7);
                                 }
-                                *(__int64*)ptr8 = 0;
                             }
+                            *(__int64*)ptr8 = 0;
                         }
                     }
                 }
             }
         }
-        done2:;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_EventChains_RemoveFromChain

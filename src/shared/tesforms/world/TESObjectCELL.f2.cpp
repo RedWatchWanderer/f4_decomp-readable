@@ -1100,6 +1100,7 @@ void TESObjectCELL::AdjustCoordForNorthRotation(const NiPoint3 &aStartCoord,
 
 // @f4 0x1403c10f0  shared/tesforms/world/TESObjectCELL.cpp:11713
 namespace ns_TESObjectCELL_UpdateSeenDataForPlayerLoc {
+inline float CellToWorldCoord(int aiCell) { return static_cast<float>(aiCell << 12); }
 struct Point2 {
   float x, y;
   Point2(float a, float b) : x(a), y(b) {}
@@ -1152,7 +1153,7 @@ void TESObjectCELL_UpdateSeenDataForPlayerLoc(const NiPoint3 &aWorldCoord, TESOb
       const int row = cellCoordinate(shiftcoord.y);
       const int x = static_cast<short>(column);
       const int y = static_cast<short>(row);
-      Point2 lower(static_cast<float>(x * 4096), static_cast<float>(y * 4096));
+      Point2 lower(CellToWorldCoord(x), CellToWorldCoord(y));
       Point2 upper(lower.x + 4096.0f, lower.y + 4096.0f);
       short ixshift = 0, iyshift = 0;
       if (shiftcoord.x - TESObjectCELL_fSeenDataUpdateRadius_uValue_str <= lower.x)

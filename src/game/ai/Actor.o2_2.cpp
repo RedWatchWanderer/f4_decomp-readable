@@ -816,10 +816,7 @@ struct BSPointerHandleSmartPointer {
 bool IsCriminalValid(BSPointerHandleSmartPointer* aspCriminal)
 {
     Actor* pObject = aspCriminal->m_pObject;
-    if (!pObject)
-        goto accepted;
-
-    {
+    if (pObject) {
         uint32_t uFlags = pObject->iFormFlags;
         uint8_t bit11 = (uint8_t)(uFlags >> 11) & 1;
         uint8_t bit5 = (uint8_t)(uFlags >> 5) & 1;
@@ -827,8 +824,6 @@ bool IsCriminalValid(BSPointerHandleSmartPointer* aspCriminal)
         if (bit11 || bit5 || pObject->m_pVTable->Check(pObject, true))
             return false;
     }
-
-accepted:
     return true;
 }
 }   // namespace ns_IsCriminalValid
@@ -3405,10 +3400,10 @@ int Actor_lambda_36dd7852_operator_call(__int64 self, __int64 apContObj)
     v1007 = (unsigned int)(*(int*)((char*)((__int64)(apContObj))));
     *(__int64*)((char*)(v1005)) = (__int64)(v1006);
     v1008 = (__int64)(*(__int64*)((char*)(v1005) + 8));
-    if (v1008 == (__int64)0) goto LocalL;
-    v1007 = (unsigned int)((v1007 < v1004) ? v1004 : v1007);
-    *(int*)((char*)(v1008) + 32) = (int)(v1007);
-    LocalL:;
+    if (v1008 != (__int64)0) {
+        v1007 = (unsigned int)((v1007 < v1004) ? v1004 : v1007);
+        *(int*)((char*)(v1008) + 32) = (int)(v1007);
+    }
     v1009 = (__int64)(*(__int64*)((char*)((__int64)(self))));
     v1010 = (__int64)((*(__int64*)((char*)((__int64)(self)) + 8)));
     v1011 = (__int64)(*(__int64*)((char*)(v1009)));
@@ -3419,11 +3414,11 @@ int Actor_lambda_36dd7852_operator_call(__int64 self, __int64 apContObj)
     v1026 = (__int64)(*(__int64*)((char*)(v1009)));
     (*(__int64*)((char*)(v1026)));
     v1032 = (unsigned char)((MagicItem*)(v1026))->s113();
-    if (v1032 == (unsigned char)0) goto LCopy;
-    v1041 = (__int64)(*(__int64*)((char*)(v1009)));
-    *(__int64*)((char*)(v1010)) = (__int64)(v1041);
-    v1004 = (unsigned int)((unsigned int)0);
-
+    if (v1032 != (unsigned char)0) {
+        v1041 = (__int64)(*(__int64*)((char*)(v1009)));
+        *(__int64*)((char*)(v1010)) = (__int64)(v1041);
+        v1004 = (unsigned int)((unsigned int)0);
+    }
     LCopy:;
     LType:;
     v1044 = (unsigned int)(v1004);
@@ -7434,40 +7429,36 @@ int BSTObjectArena_ForEach_Actor(Container* self)
 
         --uinumObj;
 
-        if ((*current)->pCurrentProcess == 0)
-            goto nextEntry;
-
-        component = object ? TESObjectREFR_GetWorldSpace(object) : 0;
-        scanned = component ? TESWorldSpace_GetCellFromWorldCoord(component, &object->field0d0) : 0;
-        if (scanned != 0 && scanned->cCellState == TESObjectCELL::CS_ATTACHED)
+        if ((*current)->pCurrentProcess != 0)
         {
-            retry = *current;
-            AIProcess_KnockExplosion(retry->pCurrentProcess, retry, &retry->field0d0, 0.0f);
-            goto nextEntry;
+            component = object ? TESObjectREFR_GetWorldSpace(object) : 0;
+            scanned = component ? TESWorldSpace_GetCellFromWorldCoord(component, &object->field0d0) : 0;
+            if (scanned != 0 && scanned->cCellState == TESObjectCELL::CS_ATTACHED)
+            {
+                retry = *current;
+                AIProcess_KnockExplosion(retry->pCurrentProcess, retry, &retry->field0d0, 0.0f);
+            }
+            else
+            {
+                Actor_StopInteractingQuick(*current, force, force, force);
+                held = *current;
+
+                if (held->pCurrentProcess == 0 || !AIProcess_GetKillQueued(held->pCurrentProcess))
+                {
+                    held->hMyKiller_iBits = BSUntypedPointerHandle_21_5_hNull;
+                    TaskQueueInterface_QueueActorKill(TaskQueueInterface_pInstance, held, 0.0f, 0, 1, 0);
+
+                    expected = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker;
+                    state = TESObjectREFR_GetHandle(held, &local);
+                    if (expected == state->field00)
+                    {
+                        tracker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+                        value = held->GetCurrentScene();
+                        MenuTopicManager_SpeakerShutMenu(tracker, held, value, 1);
+                    }
+                }
+            }
         }
-
-        Actor_StopInteractingQuick(*current, force, force, force);
-        held = *current;
-
-        if (held->pCurrentProcess != 0)
-        {
-            if (AIProcess_GetKillQueued(held->pCurrentProcess))
-                goto nextEntry;
-        }
-
-        held->hMyKiller_iBits = BSUntypedPointerHandle_21_5_hNull;
-        TaskQueueInterface_QueueActorKill(TaskQueueInterface_pInstance, held, 0.0f, 0, 1, 0);
-
-        expected = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker;
-        state = TESObjectREFR_GetHandle(held, &local);
-        if (expected != state->field00)
-            goto nextEntry;
-
-        tracker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
-        value = held->GetCurrentScene();
-        MenuTopicManager_SpeakerShutMenu(tracker, held, value, 1);
-
-    nextEntry:
         ++current;
         if (current >= blockEnd)
         {

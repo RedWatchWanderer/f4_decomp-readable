@@ -1328,15 +1328,15 @@ private:
 // src: PC_PDB_2019 0x142796b60
 void lambda_3a5d9d4ffdb182da59eac70a88bd4d9a::operator()(BSFixedString& arMessage) const
 {
-    char buffer[1024];
-    aspEventTarget.pPtr->CastToString(buffer, 1024, false);
+    char objectName[1024];
+    aspEventTarget.pPtr->CastToString(objectName, 1024, false);
 
-    BSFixedString objectName;
-    arVM.GetObjectHandlePolicy().ConvertHandleToString(aSourceObject, objectName);
+    BSFixedString sourceObjString;
+    arVM.GetObjectHandlePolicy().ConvertHandleToString(aSourceObject, sourceObjString);
 
-    BSStringT<char, 1024, FixedLengthMemoryManagementPol> sourceObjString;
-    sourceObjString.SPrintF("%s%s registered for %s from %s", aLinePrefix, buffer, aEventName.QString(), objectName.QString());
-    arMessage = sourceObjString.QString();
+    BSStringT<char, 1024, FixedLengthMemoryManagementPol> buffer;
+    buffer.SPrintF("%s%s registered for %s from %s", aLinePrefix, objectName, aEventName.QString(), sourceObjString.QString());
+    arMessage = buffer.QString();
 }
 }   // namespace ns_BSScriptInternalEventRelay_lambda_3a5d9d4f_operator_call
 

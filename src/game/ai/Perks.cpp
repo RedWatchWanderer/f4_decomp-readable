@@ -1416,9 +1416,8 @@ int BSTArray_PerkRankData_BSTArrayHeapAllocator_ForEach_PerkRankVisitor(const Vi
 
     int result = 1;
     for (; entry != end; ++entry) {
-        const int status = functor->Visit(*entry);
-        result = status;
-        if (status != 1)
+        result = functor->Visit(*entry);
+        if (result != 1)
             break;
     }
     return result;

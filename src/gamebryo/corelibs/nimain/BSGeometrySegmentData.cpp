@@ -5104,14 +5104,7 @@ struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32
 extern "C" void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32* self)
 {
     void* node = self->pCurr;
-    if (node != nullptr)
-    {
-        if (self->pCurrAddPos != (uint8_t*)node + 0x80)
-        {
-            goto have_node;
-        }
-    }
-
+    if (node == nullptr || self->pCurrAddPos == (uint8_t*)node + 0x80)
     {
         void* next = self->pAvail;
         if (next != nullptr)
@@ -5139,8 +5132,6 @@ extern "C" void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32
             self->pCurrHeadPos = node;
         }
     }
-
-have_node:
     void* presult = self->pCurrAddPos;
     ++self->Size;
     self->pCurrAddPos = (uint8_t*)presult + 4;

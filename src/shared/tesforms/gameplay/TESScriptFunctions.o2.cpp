@@ -9876,13 +9876,13 @@ unsigned char Script_GetIsCrimeFactionConditionFunction(void*, unsigned __int64,
 
 unsigned char Script_GetIsCrimeFactionFunction(unsigned __int64 apParameters, unsigned __int64 apCompiledParams, unsigned __int64 apRefObject, unsigned __int64 apContainer, unsigned __int64 apScript, unsigned __int64 apScriptLocals, unsigned __int64 afReturnValue, unsigned __int64 auiOffset)
 {
-	Localm88 pfaction;
-	pfaction.u0 = 0;
-	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pfaction);
+	Localm88 locals;
+	locals.u0 = 0;
+	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &locals);
 	if ((unsigned char)parseParameters)
 	{
-	ConditionCheckParams_ctor_TESObjectREFR(&pfaction.k10, apRefObject);
-	unsigned char bresult = Script_GetIsCrimeFactionConditionFunction(&pfaction.k10, pfaction.u0, 0, afReturnValue);
+	ConditionCheckParams_ctor_TESObjectREFR(&locals.k10, apRefObject);
+	unsigned char bresult = Script_GetIsCrimeFactionConditionFunction(&locals.k10, locals.u0, 0, afReturnValue);
 	return (unsigned char)bresult;
 	}
 	return 1;
@@ -9996,11 +9996,11 @@ void Script_GetInfamyConditionFunction(void*, unsigned __int64, unsigned int, un
 
 void Script_GetInfamyFunction(unsigned __int64 apParameters, unsigned __int64 apCompiledParams, unsigned __int64 apRefObject, unsigned __int64 apContainer, unsigned __int64 apScript, unsigned __int64 apScriptLocals, unsigned __int64 arReturnValue, unsigned __int64 arOffset)
 {
-	Localm88 pfaction;
-	pfaction.u0 = 0;
-	Script_ParseParameters(apParameters, apCompiledParams, arOffset, apRefObject, apContainer, apScript, apScriptLocals, &pfaction);
-	ConditionCheckParams_ctor_TESObjectREFR(&pfaction.k10, apRefObject);
-	Script_GetInfamyConditionFunction(&pfaction.k10, pfaction.u0, 0, arReturnValue);
+	Localm88 locals;
+	locals.u0 = 0;
+	Script_ParseParameters(apParameters, apCompiledParams, arOffset, apRefObject, apContainer, apScript, apScriptLocals, &locals);
+	ConditionCheckParams_ctor_TESObjectREFR(&locals.k10, apRefObject);
+	Script_GetInfamyConditionFunction(&locals.k10, locals.u0, 0, arReturnValue);
 }
 }   // namespace ns_Script_GetInfamyFunction
 
@@ -11121,13 +11121,13 @@ unsigned char Script_GetStolenItemValueNoCrimeConditionFunction(void*, unsigned 
 
 unsigned char Script_GetStolenItemValueNoCrimeFunction(unsigned __int64 apParameters, unsigned __int64 apCompiledParams, unsigned __int64 apRefObject, unsigned __int64 apContainer, unsigned __int64 apScript, unsigned __int64 apScriptLocals, unsigned __int64 afReturnValue, unsigned __int64 auiOffset)
 {
-	Localm88 pfaction;
-	pfaction.u0 = 0;
-	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pfaction);
+	Localm88 locals;
+	locals.u0 = 0;
+	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &locals);
 	if (!(unsigned char)parseParameters)
 	{
-	ConditionCheckParams_ctor_TESObjectREFR(&pfaction.k10, apRefObject);
-	unsigned char bresult = Script_GetStolenItemValueNoCrimeConditionFunction(&pfaction.k10, 0, 0, afReturnValue);
+	ConditionCheckParams_ctor_TESObjectREFR(&locals.k10, apRefObject);
+	unsigned char bresult = Script_GetStolenItemValueNoCrimeConditionFunction(&locals.k10, 0, 0, afReturnValue);
 	return (unsigned char)bresult;
 	}
 	return 0;

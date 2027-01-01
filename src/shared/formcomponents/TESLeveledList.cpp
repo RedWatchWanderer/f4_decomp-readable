@@ -181,18 +181,11 @@ struct INSTANCE_FILTER {
 
 extern "C" bool INSTANCE_FILTER_operator_eq(const INSTANCE_FILTER* self, const INSTANCE_FILTER* arComp)
 {
-    if (self->uiLevelOverride != arComp->uiLevelOverride)
-        goto fail;
-    if (self->cTierStartLevel != arComp->cTierStartLevel)
-        goto fail;
+    if (self->uiLevelOverride != arComp->uiLevelOverride || self->cTierStartLevel != arComp->cTierStartLevel) return false;
     if (self->cAltLevelsPerTier != arComp->cAltLevelsPerTier)
-        goto fail;
-    if (self->bEpic != arComp->bEpic)
-        goto fail;
-    if (!CompareArrays_BSTTuple(reinterpret_cast<const uint8_t*>(self) + 8, reinterpret_cast<const uint8_t*>(arComp) + 8))
-        goto fail;
-    return true;
-fail:
+        return false;
+    if (self->bEpic == arComp->bEpic &&
+            CompareArrays_BSTTuple(reinterpret_cast<const uint8_t*>(self) + 8, reinterpret_cast<const uint8_t*>(arComp) + 8)) return true;
     return false;
 }
 }   // namespace ns_INSTANCE_FILTER_operator_eq

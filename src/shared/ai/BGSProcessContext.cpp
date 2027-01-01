@@ -295,6 +295,7 @@ namespace ns_BGSVisitProceduresInitActorLocation_SetInitialRef {
 struct HandleTarget {
     uint64_t pad00;
     uint32_t refFlags;
+    unsigned int QHandleEntryIndex() const { return refFlags >> 11; }
 };
 
 struct HandleEntry {
@@ -321,7 +322,7 @@ static __forceinline bool IsValidHandle(uint32_t h) {
     if (((e.flags ^ h) & 0x3e00000) != 0) {
         return false;
     }
-    return (e.obj->refFlags >> 11) == idx;
+    return e.obj->QHandleEntryIndex() == idx;
 }
 
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialRef(BGSVisitProceduresInitActorLocation* self, const layout::BSPointerHandle_TESObjectREFR* ahRef) {

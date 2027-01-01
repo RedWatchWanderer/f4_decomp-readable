@@ -9263,18 +9263,15 @@ struct FontData : Font {
 // src: PC_PDB_2019 0x14230af70
 float FontData::GetGlyphHeight(unsigned int glyphIndex) const
 {
-    if ((glyphIndex & 0xffff) == 0xffff)
-        goto fallback;
-    if (AdvanceTable_Data_Size == 0)
-        goto fallback;
+    if ((glyphIndex & 0xffff) == 0xffff || AdvanceTable_Data_Size == 0) {
+        return GetGlyphHeightFallback(glyphIndex);
+    }
     {
         size_t index = glyphIndex;
         if (index < AdvanceTable_Data_Size)
             return (float)AdvanceTable_Data_Data[index].Height / 20.0f;
     }
     return 0.0f;
-fallback:
-    return GetGlyphHeightFallback(glyphIndex);
 }
 
 } }

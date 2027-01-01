@@ -433,15 +433,14 @@ void BSUserContent::RemovePlatform(int aPlatform)
         {
             if (cur->m0 == aPlatform)
             {
-                goto L_6a;
+                it = cur;
+                BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_RemoveAt(&me0, &tmp2, &it);
+                value3 = cur;
+                return;
             }
             cur = (Object3*)((uint8_t*)cur + 0x4);
         } while (((void*)(cur)) != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0));
         return;
-        L_6a: ;
-        it = cur;
-        BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_RemoveAt(&me0, &tmp2, &it);
-        value3 = cur;
     }
 }
 }   // namespace ns_BSPlatform_BSUserContent_RemovePlatform

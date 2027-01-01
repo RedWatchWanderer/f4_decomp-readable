@@ -1655,18 +1655,7 @@ void netTransportTCPIP::SetupListeningSocket()
         return;
     }
 
-    if (hkbInternal_hks_netTransportTCPIP_setNonBlocking(this) != 0)
-        goto failed;
-
-    if (hkbInternal_bindImpl(m_sock, m_port) != 0)
-        goto failed;
-
-    if (listen(m_sock, 0x7fffffff) != 0)
-        goto failed;
-
-    return;
-
-failed:
+    if (hkbInternal_hks_netTransportTCPIP_setNonBlocking(this) == 0 && hkbInternal_bindImpl(m_sock, m_port) == 0 && listen(m_sock, 0x7fffffff) == 0) return;
     hkbInternal_hks_netTransportTCPIP_resetSocket(this);
     m_errorCode = 0xfffffff0;
     m_status = 1;

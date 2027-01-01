@@ -374,15 +374,11 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
             __int64 child = *(__int64*)(children + offset + 8);
             __int64 childInfo = *(__int64*)(child + 72);
 
-            if (parentActive == (unsigned char)0)
+            if (parentActive == (unsigned char)0 && *(unsigned char*)(children + offset + 16) == (unsigned char)0)
             {
-                if (*(unsigned char*)(children + offset + 16) == (unsigned char)0)
-                {
-                    *(unsigned char*)(childInfo + 60) &= (unsigned char)254;
-                    goto CollectChild;
-                }
+                *(unsigned char*)(childInfo + 60) &= (unsigned char)254;
             }
-
+            else
             {
                 unsigned int flags = (unsigned int)*(signed char*)(childInfo + 60);
                 unsigned int shifted = flags >> (unsigned char)5;
@@ -393,8 +389,6 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
                     *(unsigned char*)(childInfo + 60) = updated;
                 }
             }
-
-        CollectChild:
             __int64 childClones = clones;
             __int64 childContext = activeContext;
             hkbUtils_collectActiveNodesInternal(childContext, child, childClones);
@@ -412,17 +406,14 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
                 unsigned char enabled = (unsigned char)((unsigned char)shifted & (unsigned char)1);
                 unsigned char keepBit;
 
-                if (enabled != (unsigned char)0)
+                if (enabled != (unsigned char)0 && *(unsigned char*)(children + offset + 19) != (unsigned char)0)
                 {
-                    if (*(unsigned char*)(children + offset + 19) != (unsigned char)0)
-                    {
-                        keepBit = (unsigned char)1;
-                        goto UpdateChildFlags;
-                    }
+                    keepBit = (unsigned char)1;
                 }
-                keepBit = (unsigned char)0;
-
-            UpdateChildFlags:
+                else
+                {
+                    keepBit = (unsigned char)0;
+                }
                 unsigned char inverseBit = (unsigned char)(keepBit - (unsigned char)1);
                 unsigned char mask = (unsigned char)~inverseBit;
                 unsigned char changed = (unsigned char)(mask ^ (unsigned char)flags);

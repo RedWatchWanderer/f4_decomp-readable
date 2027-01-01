@@ -7722,20 +7722,18 @@ bool IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_ArrayEqualFunctor(VatsTargetAr
 
     (void)arFunctor;
 
-    if (iSize == 0)
-        goto done;
-    size_t byteOffset = 0;
-scan:
-    if (foundIndex != -1)
-        goto done;
-    if (*(void**)((char*)arArray->pBuffer + byteOffset) == arValue->First &&
-        *(void**)((char*)arArray->pBuffer + byteOffset + 8) == arValue->Second)
-        foundIndex = (int)index;
-    ++index;
-    byteOffset += sizeof(BSTTuple_TESObjectREFR_ptr_BGSBodyPart_ptr);
-    if (index < iSize)
-        goto scan;
-done:
+    if (iSize != 0) {
+        size_t byteOffset = 0;
+        do {
+            if (foundIndex != -1)
+                break;
+            if (*(void**)((char*)arArray->pBuffer + byteOffset) == arValue->First &&
+                *(void**)((char*)arArray->pBuffer + byteOffset + 8) == arValue->Second)
+                foundIndex = (int)index;
+            ++index;
+            byteOffset += sizeof(BSTTuple_TESObjectREFR_ptr_BGSBodyPart_ptr);
+        } while (index < iSize);
+    }
     return foundIndex != -1;
 }
 }   // namespace ns_IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_ArrayEqualFunctor
@@ -12686,7 +12684,7 @@ void VATSMenuPrivate_PartInfo_IssueRaycast(PartInfo*);
 bool PartInfo::ProcessOcclusionQueries() const
 {
     PartInfo* part = const_cast<PartInfo*>(this);
-    bool result = true;
+    bool ballQueriesProcessed = true;
     uint32_t first = part->spVatsEffectTarget->m98;
     if (first < 0xffffffffU)
         part->OcclusionResults[0] = first;
@@ -12714,18 +12712,18 @@ bool PartInfo::ProcessOcclusionQueries() const
     }
     else
     {
-        result = false;
+        ballQueriesProcessed = false;
     }
 
     if (part->hPartRaycast.ullData != 0xffffffffffffffffULL)
     {
-        bhkCollisionQueryResult queryResult = { 0, 0, 7 };
-        int eresultState = bhkCollisionQuery_GetResults(part->hPartRaycast, queryResult, 0);
+        bhkCollisionQueryResult result = { 0, 0, 7 };
+        int eresultState = bhkCollisionQuery_GetResults(part->hPartRaycast, result, 0);
 
         if (eresultState == 1)
         {
             part->bRaycastSuccess = eresultState != 0;
-            if (bhkCollisionQueryResult_HasHit(queryResult) && VATSGlassOccludeMaterial_pForm != 0)
+            if (bhkCollisionQueryResult_HasHit(result) && VATSGlassOccludeMaterial_pForm != 0)
             {
                 Collector tempRayCollector;
                 __m128 zero = _mm_setzero_ps();
@@ -12755,7 +12753,7 @@ bool PartInfo::ProcessOcclusionQueries() const
 
                 tempRayCollector.m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
                 tempRayCollector.m_hits_m_size = 0;
-                bhkCollisionQueryResult_FillCollector(queryResult, &tempRayCollector);
+                bhkCollisionQueryResult_FillCollector(result, &tempRayCollector);
 
                 uint8_t* hits = (uint8_t*)tempRayCollector.m_hits_m_data;
                 void* pcell = *(void**)((uint8_t*)pPlayer + 0xb8);
@@ -12796,7 +12794,7 @@ bool PartInfo::ProcessOcclusionQueries() const
             }
 
             part->hPartRaycast.ullData = 0xffffffffffffffffULL;
-            return result;
+            return ballQueriesProcessed;
         }
 
         if (eresultState == 2)
@@ -12806,7 +12804,7 @@ bool PartInfo::ProcessOcclusionQueries() const
             VATSMenuPrivate_PartInfo_IssueRaycast(part);
     }
 
-    return result;
+    return ballQueriesProcessed;
 }
 }   // namespace ns_VATSMenuPrivate_PartInfo_ProcessOcclusionQueries
 

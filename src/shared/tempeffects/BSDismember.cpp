@@ -14567,14 +14567,7 @@ struct BSTObjectArena
 extern "C" void* BSTObjectArena_Reserve_BGSBodyPartDefs(BSTObjectArena* self)
 {
     void* node = self->pCurr;
-    if (node != nullptr)
-    {
-        if (self->pCurrAddPos != (uint8_t*)node + 0x80)
-        {
-            goto have_node;
-        }
-    }
-
+    if (node == nullptr || self->pCurrAddPos == (uint8_t*)node + 0x80)
     {
         void* next = self->pAvail;
         if (next != nullptr)
@@ -14602,8 +14595,6 @@ extern "C" void* BSTObjectArena_Reserve_BGSBodyPartDefs(BSTObjectArena* self)
             self->pCurrHeadPos = node;
         }
     }
-
-have_node:
     void* presult = self->pCurrAddPos;
     ++self->Size;
     self->pCurrAddPos = (uint8_t*)presult + 4;

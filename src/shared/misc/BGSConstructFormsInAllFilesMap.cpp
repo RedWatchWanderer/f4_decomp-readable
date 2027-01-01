@@ -754,12 +754,12 @@ struct BGSConstructedForms {
 
 extern "C" bool BGSConstructedForms_FindForm(BGSConstructedForms* self, uint32_t aiFormID)
 {
-    for (uint32_t outer = 0; outer < 3; ++outer) {
+    for (uint32_t i = 0; i < 3; ++i) {
         uint32_t count = self->count;
         uint32_t idx = 0xFFFFFFFFU;
-        for (uint32_t i = 0; i < count && idx == 0xFFFFFFFFU; ++i) {
-            if (FindFormID(&self->data[i], aiFormID)) {
-                idx = i;
+        for (uint32_t j = 0; j < count && idx == 0xFFFFFFFFU; ++j) {
+            if (FindFormID(&self->data[j], aiFormID)) {
+                idx = j;
             }
         }
         if (idx != 0xFFFFFFFFU) {

@@ -13117,6 +13117,7 @@ struct TESObjectCELL
     uint8_t  flags40; // 0x40, bit 0: detached
     uint8_t  unk41[0x87];
     void*    pWorldSpace;   // 0xC8
+    void* GetWorldSpace() const { return (flags40 & 1) ? 0 : pWorldSpace; }
 };
 
 bool TESObjectCELL_IsPointInCellExterior(TESObjectCELL* target, const NiPoint3* position);
@@ -13156,7 +13157,7 @@ void Actor::Actor_CheckForCellChange()
         }
         if (!TESObjectCELL_IsPointInCellExterior(pcurrentcell, &point))
         {
-            TaskQueueInterface_QueueMoveRefToNewSpace(TaskQueueInterface_pInstance, this, NULL, (pcurrentcell->flags40 & 1) ? NULL : pcurrentcell->pWorldSpace);
+            TaskQueueInterface_QueueMoveRefToNewSpace(TaskQueueInterface_pInstance, this, NULL, pcurrentcell->GetWorldSpace());
         }
     }
 }
@@ -20569,21 +20570,12 @@ unsigned char Actor_ShouldBeRagdolled(__int64 actor)
         }
         unsigned int stateFlags = *(unsigned int*)((char*)self + 0x130);
         unsigned int ragdollState = (stateFlags >> 0x15) & 0xf;
-        if (ragdollState == 0)
-            goto doCall;
-        if (IsRagdollState(ragdollState))
-            goto doCall;
-        return 1;
-    doCall:
+        if (ragdollState != 0 && !IsRagdollState(ragdollState)) return 1;
         __int64 graphThis = self + 0x48;
         __int64 outParam = (__int64)&bgraphWantsRagdoll;
         unsigned int request = 10;
         unsigned char graphResult = ((IAnimationGraphManagerHolder *)graphThis)->GetGraphVariableImpl((int)request, *(bool *)outParam);
-        if (graphResult != 0)
-        {
-            if (bgraphWantsRagdoll != 0)
-                return 1;
-        }
+        if (graphResult != 0 && bgraphWantsRagdoll != 0) return 1;
         return 0;
     }
     return 1;

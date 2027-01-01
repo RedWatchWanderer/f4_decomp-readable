@@ -2778,11 +2778,10 @@ void* MovementControllerNPC_GetActionForPathingIdleType(const MovementController
         if (0 != aeType)
         {
             if (aeType != IMovementSelectIdle::MOVEMENT_IDLE_PATH_END) {
-                if (aeType != IMovementSelectIdle::MOVEMENT_IDLE_LARGE_DELTA)
+                if (aeType == IMovementSelectIdle::MOVEMENT_IDLE_LARGE_DELTA)
                 {
-                    goto L_2f;
+                    value7 = 0x4a + aeType;
                 }
-                value7 = 0x4a + aeType;
             } else {
                 value7 = 0x4b;
             }
@@ -2792,7 +2791,6 @@ void* MovementControllerNPC_GetActionForPathingIdleType(const MovementController
             value7 = 0x4a;
         }
     }
-L_2f: ;
     void* value9 = 0;
     if ((int)value7 < 0x18a)
     {

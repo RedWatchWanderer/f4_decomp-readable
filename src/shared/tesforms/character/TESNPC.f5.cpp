@@ -327,9 +327,9 @@ void TESNPC::FillBoneScaleMap(NiAVObject* apRoot, BoneScaleMap*& arpMap, const N
     NiPoint2 p0(0.0f, h);
     NiPoint2 p1(1.0f, h);
     NiPoint2 p2(0.5f, 0.0f);
-    NiPoint2 center = p0 * pweight->x + p2 * pweight->y + p1 * pweight->z;
-    NiPoint2 tri = p2 + p0 + p1;
-    float delta = (h - Length(center - tri * (1.0f / 3.0f))) / h;
+    NiPoint2 tri = p0 * pweight->x + p2 * pweight->y + p1 * pweight->z;
+    NiPoint2 center = p2 + p0 + p1;
+    float delta = (h - Length(tri - center * (1.0f / 3.0f))) / h;
 
     GetBoneScalesFn fnGetBoneScales = { &pweight, &delta, &scales, &prace, this };
 

@@ -7255,19 +7255,9 @@ bool Actor_IsOnMount(const Actor* actor);
 bool GameScript_BindActorToScript_mem_Actor_IsSneaking_Actor_IsSneaking(void*, void*, Actor* apSelf)
 {
     if ((apSelf->moveFlags & 0x3800u) != 0x800u)
-        goto fail;
+        return false;
 
-    if (ActorState_DoGetMoveModeBits(&apSelf->actorState, 0x400u)) {
-        if (!PowerArmor_QActorInPowerArmor(apSelf))
-            goto fail;
-    }
-
-    if (Actor_IsOnMount(apSelf))
-        goto fail;
-
-    return true;
-
-fail:
+    if ((!ActorState_DoGetMoveModeBits(&apSelf->actorState, 0x400u) || PowerArmor_QActorInPowerArmor(apSelf)) && !Actor_IsOnMount(apSelf)) return true;
     return false;
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsSneaking_Actor_IsSneaking

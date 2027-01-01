@@ -8086,14 +8086,13 @@ bool BSTScatterTableBase_GetAtImpl_ClipGeneratorData(BSTScatterTableBase* table,
                 if (entry->Key.pData == keyData)
                 {
                     found = entry;
-                    goto done;
+                    break;
                 }
                 entry = entry->pNext;
             } while (entry != nullptr && entry != table->pTerminator);
         }
     }
 
-done:
     bool result = (found != nullptr);
     if (result)
         *aValue = found->Value;

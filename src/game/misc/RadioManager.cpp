@@ -8141,23 +8141,23 @@ int BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFunctor
                 v1012 = (__int64)(v1012 + (__int64)32);
             } while (uisize != (unsigned int)0);
         }
-        if ((unsigned char)(v1009) == (unsigned char)0) goto LocalL;
-        v1073 = (__int64)(*(__int64*)((char*)(v1010) + 32));
-        if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-            v1074 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-            v1075 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            MemoryManager_UpdateInitState((void*)(v1075), (void*)(v1074));
+        if ((unsigned char)(v1009) != (unsigned char)0) {
+            v1073 = (__int64)(*(__int64*)((char*)(v1010) + 32));
+            if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
+                v1074 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
+                v1075 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
+                MemoryManager_UpdateInitState((void*)(v1075), (void*)(v1074));
+            }
+            v1089 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
+            v1090 = (unsigned int)((unsigned int)0);
+            v1091 = (__int64)(v1073);
+            MemoryManager_Deallocate((void*)(v1089), (void*)(v1091), (int)(v1090));
+            *(int*)((char*)(v1010) + 4) = (int)((unsigned int)(v1008));
+            *(__int64*)((char*)(v1010) + 32) = (__int64)(v1008);
         }
-        v1089 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-        v1090 = (unsigned int)((unsigned int)0);
-        v1091 = (__int64)(v1073);
-        MemoryManager_Deallocate((void*)(v1089), (void*)(v1091), (int)(v1090));
-        *(int*)((char*)(v1010) + 4) = (int)((unsigned int)(v1008));
-        *(__int64*)((char*)(v1010) + 32) = (__int64)(v1008);
-        goto LocalL;
+    } else {
+        *(int*)((char*)((__int64)(self)) + 4) = (int)((unsigned int)(v1008));
     }
-    *(int*)((char*)((__int64)(self)) + 4) = (int)((unsigned int)(v1008));
-    LocalL:;
     v1105 = (unsigned int)(*(int*)((char*)(v1010) + 4));
     *(int*)((char*)(v1010) + 8) = (int)(v1105);
     *(int*)((char*)(v1010) + 12) = (int)(v1105);

@@ -2569,22 +2569,20 @@ int Find_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction(const BSTArray_TE
     int result = -1;
     uint32_t i = 0;
 
-    if (iSize == 0)
-        goto done;
-    void** pBuffer;
-scan:
-    if (result != -1)
-        goto done;
-    if (arArray->ExtendedBuffer.Core.uiUsingInternalBuffer)
-        pBuffer = (void**)arArray->ExtendedBuffer.Core.Buffer.InternalA;
-    else
-        pBuffer = (void**)arArray->ExtendedBuffer.Core.Buffer.pExternal;
-    if (pBuffer[i] == (void*)*arValue)
-        result = (int)i;
-    ++i;
-    if (i < iSize)
-        goto scan;
-done:
+    if (iSize != 0) {
+        void** pBuffer;
+        do {
+            if (result != -1)
+                break;
+            if (arArray->ExtendedBuffer.Core.uiUsingInternalBuffer)
+                pBuffer = (void**)arArray->ExtendedBuffer.Core.Buffer.InternalA;
+            else
+                pBuffer = (void**)arArray->ExtendedBuffer.Core.Buffer.pExternal;
+            if (pBuffer[i] == (void*)*arValue)
+                result = (int)i;
+            ++i;
+        } while (i < iSize);
+    }
     return result;
 }
 }   // namespace ns_Find_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction

@@ -5636,16 +5636,7 @@ unsigned char CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_4ec4e
     int tmp5;
     unsigned short value = arStart->usTriangle;
     tmp = 0;
-    if (value != arEnd->usTriangle)
-    {
-        goto rest;
-    }
-    if (arStart->pNavMesh != arEnd->pNavMesh)
-    {
-        goto rest;
-    }
-    return true;
-rest:
+    if (value == arEnd->usTriangle && arStart->pNavMesh == arEnd->pNavMesh) return true;
     float value2 = arStart->Location_x;
     float value3 = arStart->Location_y;
     traverseFunctor.bresult = &tmp;

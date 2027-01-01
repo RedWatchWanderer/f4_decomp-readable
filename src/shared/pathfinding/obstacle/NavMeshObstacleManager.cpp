@@ -2633,13 +2633,13 @@ void NavMeshObstacleManager::RemoveActivationListener(bhkNPCollisionObject* apCo
             if (pEntry->pNext != nullptr)
             {
                 BSTScatterTableEntry* pPrev = nullptr;
-            checkEntry:
-                if (pEntry->Item == apCollisionObject)
-                    goto foundEntry;
-                pPrev = pEntry;
-                pEntry = pEntry->pNext;
-                if (pEntry != pSet->pTerminator)
-                    goto checkEntry;
+                do
+                {
+                    if (pEntry->Item == apCollisionObject)
+                        goto foundEntry;
+                    pPrev = pEntry;
+                    pEntry = pEntry->pNext;
+                } while (pEntry != pSet->pTerminator);
                 goto unlock;
 
             foundEntry:

@@ -473,30 +473,23 @@ bool GameScript::Internal::CallbackList::Save(const BSScript::IVMSaveLoadInterfa
         const unsigned int eventNameLength = eventName ? static_cast<unsigned int>(strlen(eventName)) : 0;
         if (arkStorage.HasStreamBuffer()) {
             if (arkStorage.ReserveStreamBuffer(sizeof(eventNameLength) + eventNameLength) != BSStorageDefs::kSuccess) {
-                goto writeFailed;
+                return false;
             }
             BSStorageDefs::StreamBuffer& streamBuffer = arkStorage.GetStreamBuffer();
             const unsigned int length = eventName ? static_cast<unsigned int>(strlen(eventName)) : 0;
             streamBuffer.Write(length);
             streamBuffer.WriteBytes(eventName, length);
-        } else {
-            if (arkStorage.Write(eventNameLength) != ::BSStorageDefs::NONE) {
-                goto writeFailed;
-            }
-            if (eventNameLength != 0 &&
-                arkStorage.Write(eventNameLength, reinterpret_cast<const unsigned char*>(eventName)) != BSStorageDefs::kSuccess) {
-                goto writeFailed;
-            }
-        }
+        } else if (arkStorage.Write(eventNameLength) != ::BSStorageDefs::NONE || (eventNameLength != 0 &&
+            arkStorage.Write(eventNameLength, reinterpret_cast<const unsigned char*>(eventName)) != BSStorageDefs::kSuccess)) return false;
 
         const unsigned int latentCount = kLatentCallbacks.GetSize();
         if (arkStorage.HasStreamBuffer()) {
             if (arkStorage.ReserveStreamBuffer(sizeof(latentCount)) != BSStorageDefs::kSuccess) {
-                goto writeFailed;
+                return false;
             }
             arkStorage.GetStreamBuffer().Write(latentCount);
         } else if (arkStorage.Write(sizeof(latentCount), reinterpret_cast<const unsigned char*>(&latentCount)) != BSStorageDefs::kSuccess) {
-            goto writeFailed;
+            return false;
         }
 
         const unsigned int callbackCount = kLatentCallbacks.GetSize();
@@ -511,12 +504,12 @@ bool GameScript::Internal::CallbackList::Save(const BSScript::IVMSaveLoadInterfa
         }
         for (const LatentCallbackPtr* callback = first; callback != end; ++callback) {
             if (!*callback || !(*callback)->Save(arkStorage)) {
-                goto writeFailed;
+                return false;
             }
         }
 
         if (arkStorage.Write(kEventCallbacks.table.GetSize()) != ::BSStorageDefs::NONE) {
-            goto writeFailed;
+            return false;
         }
 
         SaveMapFunctor callbackSaveFunctor = {true, arkStorage, akSaveLoadInterface};
@@ -525,7 +518,6 @@ bool GameScript::Internal::CallbackList::Save(const BSScript::IVMSaveLoadInterfa
     }
 
 // Q14: Keep a shared failure exit for buffered writes, direct writes, and callback saves.
-writeFailed:
     return false;
 }
 }   // namespace ns_GameScript_Internal_CallbackList_Save
@@ -936,15 +928,15 @@ struct AnimEventRegistrationPrinter
 // src: PC_PDB_2019 0x1412cc220
 void AnimEventRegistrationPrinter::operator()(BSFixedString& arMessage) const
 {
-    char buffer[1024];
-    __this->pTargetObj->CastToString(buffer, 1024, false);
+    char pobjName[1024];
+    __this->pTargetObj->CastToString(pobjName, 1024, false);
     TESForm* psource = TESForm::GetFormByNumericID(__this->uiSenderFormID);
-    BSStringT<char, 1024, FixedLengthMemoryManagementPol> message;
-    const char* pobjName = psource ? psource->GetFormEditorID() : "<null form>";
+    BSStringT<char, 1024, FixedLengthMemoryManagementPol> buffer;
+    const char* psourceName = psource ? psource->GetFormEditorID() : "<null form>";
     const char* pEventName = __this->sEventName.QString();
-    message.SPrintF("%s%s is registered for animation event %s coming from %s (%08X)", apLinePrefix, buffer, pEventName,
-                    pobjName, __this->uiSenderFormID);
-    arMessage = message.c_str();
+    buffer.SPrintF("%s%s is registered for animation event %s coming from %s (%08X)", apLinePrefix, pobjName, pEventName,
+                    psourceName, __this->uiSenderFormID);
+    arMessage = buffer.c_str();
 }
 }   // namespace ns_BGSGameScriptAnimCallbackMgr_lambda_3dbd811f_operator_call
 

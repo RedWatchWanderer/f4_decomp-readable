@@ -6416,18 +6416,15 @@ void Scaleform_GFx_AS3_FindGOProperty(__int64 result, __int64 vm, __int64 go, __
     if (value5 != 0) {
         do {
             ptr = *(__int64*)((char*)*(__int64*)go + index * 8);
-            if (ctr != 0) {
-                if (value4 != ((Traits*)*(__int64*)(ptr + 0x28))->Unk_07()) goto done;
-            }
-            locals.first = 12;
-            locals.third = 0;
-            locals.fourth = ptr;
-            if (ptr != 0) {
-                *(int*)(ptr + 0x20) = ((unsigned int)*(int*)(ptr + 0x20) + 1) & -1883242497;
-            }
-            Scaleform_GFx_AS3_FindPropertyWith(result, vm, (__int64)&locals, mn, Scaleform::GFx::AS3::FindGet);
-            if (((unsigned char)ptr & 1) == 0) {
+            if (ctr == 0 || value4 == ((Traits*)*(__int64*)(ptr + 0x28))->Unk_07()) {
+                locals.first = 12;
+                locals.third = 0;
+                locals.fourth = ptr;
                 if (ptr != 0) {
+                    *(int*)(ptr + 0x20) = ((unsigned int)*(int*)(ptr + 0x20) + 1) & -1883242497;
+                }
+                Scaleform_GFx_AS3_FindPropertyWith(result, vm, (__int64)&locals, mn, Scaleform::GFx::AS3::FindGet);
+                if (((unsigned char)ptr & 1) == 0 && ptr != 0) {
                     value6 = *(int*)(ptr + 0x20);
                     if ((value6 & 4194303) != 0) {
                         value7 = value6 - 1;
@@ -6436,12 +6433,10 @@ void Scaleform_GFx_AS3_FindGOProperty(__int64 result, __int64 vm, __int64 go, __
                         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value8);
                     }
                 }
+                if (Scaleform_GFx_AS3_PropRef_operator_cast_bool(result) != 0) break;
             }
-            if (Scaleform_GFx_AS3_PropRef_operator_cast_bool(result) != 0) goto done2;
-            done:
             ++index;
         } while ((unsigned __int64)index < (unsigned __int64)value5);
-        done2:;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_FindGOProperty
@@ -20997,7 +20992,7 @@ void Scaleform_GFx_AS3_Object_GetDynamicProperty(Object* apArg1, int ind, void* 
         {
             if ((unsigned __int64)cursor->m0 != -2)
             {
-                goto L_32;
+                break;
             }
             {
                 __int64& index_in1 = index;
@@ -21006,7 +21001,6 @@ void Scaleform_GFx_AS3_Object_GetDynamicProperty(Object* apArg1, int ind, void* 
                 index_in1 = index_in1 + 1;
             }
         } while (((unsigned __int64)(index)) <= (unsigned __int64)limit);
-        L_32: ;
         entry = table;
     }
     Scaleform_GFx_AS3_Value_Assign_AS3_All(out, ((char*)entry->m0) + ((((unsigned __int64)(uint32_t)ind) << 6) + 0x30), limit, table);

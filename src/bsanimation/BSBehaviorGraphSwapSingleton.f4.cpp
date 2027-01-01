@@ -1851,31 +1851,31 @@ int SubGraphVariableSymbolMap::getExternal(int aiInternalID) const {
     int index = provider->provider ? provider->provider->getIndex() : aiInternalID;
 
     unsigned int crc;
-    const char* variableName;
+    const char* nameText;
     StringArrayHolder* pdata = strings->names;
     if (pdata) {
         NameArray* pstringData = pdata->array;
         if (pstringData && index < pstringData->count)
-            variableName = (const char*)((uintptr_t)pstringData->data[index] & ~(uintptr_t)1);
+            nameText = (const char*)((uintptr_t)pstringData->data[index] & ~(uintptr_t)1);
         else
-            variableName = "";
+            nameText = "";
     } else {
-        variableName = "";
+        nameText = "";
     }
 
-    BSFixedString variableNameString(variableName);
+    BSFixedString variableName(nameText);
 
     int result = -1;
     if (symbols->table && (Map*)((char*)symbols->table + 0x78)) {
         {
             Map* map = symbols->getMap();
-            BSCRC32::GenerateCRC(crc, (uint64_t)variableNameString.data, 0);
+            BSCRC32::GenerateCRC(crc, (uint64_t)variableName.data, 0);
             Node* buckets = map->buckets;
             if (buckets) {
                 size_t hash = (size_t)crc & (size_t)(map->bucketCount - 1);
                 Node* node = buckets + hash;
                 if (node && node->next) {
-                    const char* key = variableNameString.data;
+                    const char* key = variableName.data;
                     Node* it = node;
                     while (it->key != key) {
                         it = it->next;

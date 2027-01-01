@@ -2730,27 +2730,23 @@ bool BGSQueuedTerrainUpgrade_CheckValid(const CellQuery* query)
 {
     const CellNode* node = query->pNode;
     const CellNode* children;
-    if (!node->HasChildren())
+    if (node->HasChildren())
     {
-        goto notReady;
-    }
-
-    children = node->pChildren;
-    for (uint32_t index = 0; index < 4; ++index)
-    {
-        const CellNode* child = children ? children + index : 0;
-        if (!child->IsReady())
+        children = node->pChildren;
+        for (uint32_t index = 0; index < 4; ++index)
         {
-            goto notReady;
+            const CellNode* child = children ? children + index : 0;
+            if (!child->IsReady())
+            {
+                return false;
+            }
+        }
+
+        if (!query->bCancelled)
+        {
+            return true;
         }
     }
-
-    if (!query->bCancelled)
-    {
-        return true;
-    }
-
-notReady:
     return false;
 }
 

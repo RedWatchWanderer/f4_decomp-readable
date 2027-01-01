@@ -103,19 +103,12 @@ void PipboyRadioData_Populate(PipboyRadioData* radio, bool)
     if (block != nullptr) {
         limit = block + radioStations.table.uiSize;
     }
-    if (cur == limit)
-        goto done;
-
-    for (;;) {
+    while (cur != limit) {
         radio->AddStation(cur->Item);
         do {
             ++cur;
         } while (cur < last && cur->pNext == 0);
-        if (cur == limit)
-            break;
     }
-
-done:
     BSTScatterTableBase_dtor_float_BSTSetKeyValuePolicy(&radioStations.table);
 }
 }   // namespace ns_PipboyRadioData_Populate

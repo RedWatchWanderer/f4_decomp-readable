@@ -1588,25 +1588,22 @@ void PlayerControls::RegisterHandler(PlayerInputHandler* apHandler, bool abIsHel
             foundA = indexA;
         indexA++;
     }
-    if (foundA != 0xffffffff)
-        goto skipA;
-
-    apHandler->InputEventHandlingEnabled = 1;
-    BSReadWriteLock_LockForWrite(nsPlayerControls_HandlerArrayLock);
-    {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(handlers);
-        auto t1 = handlers->capacity;
-        uint32_t index = handlers->AddUninitialized(functor, t1, 8);
-        ((void**)&functor)[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        if (index != 0xffffffff) {
-            void** slot = handlers->items() + index;
-            if (slot)
-                *slot = apHandler;
+    if (foundA == 0xffffffff) {
+        apHandler->InputEventHandlingEnabled = 1;
+        BSReadWriteLock_LockForWrite(nsPlayerControls_HandlerArrayLock);
+        {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(handlers);
+            auto t1 = handlers->capacity;
+            uint32_t index = handlers->AddUninitialized(functor, t1, 8);
+            ((void**)&functor)[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            if (index != 0xffffffff) {
+                void** slot = handlers->items() + index;
+                if (slot)
+                    *slot = apHandler;
+            }
         }
+        BSReadWriteLock_UnlockWrite(nsPlayerControls_HandlerArrayLock);
     }
-    BSReadWriteLock_UnlockWrite(nsPlayerControls_HandlerArrayLock);
-
-skipA:
 
     if (abIsHeldStateHandler) {
         BSReadWriteLock_LockForWrite(nsPlayerControls_HeldStateHandlerArrayLock);
@@ -1621,9 +1618,7 @@ skipA:
                 foundB = indexB;
             indexB++;
         }
-        if (0xffffffff != foundB)
-            goto skipB;
-        {
+        if (0xffffffff == foundB) {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(held);
             uint32_t index = held->AddUninitialized(functor, held->capacity, 8);
             ((void**)&functor)[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -1631,7 +1626,6 @@ skipA:
             if (slot)
                 *slot = apHandler;
         }
-    skipB:
         BSReadWriteLock_UnlockWrite(nsPlayerControls_HeldStateHandlerArrayLock);
     }
 }

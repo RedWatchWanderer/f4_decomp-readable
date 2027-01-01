@@ -183,6 +183,7 @@ struct Float3 {
     float x;
     float y;
     float z;
+    void ExtractRGB(unsigned char aucRed, unsigned char aucGreen, unsigned char aucBlue) { x = aucRed * 0.003921569f; y = aucGreen * 0.003921569f; z = aucBlue * 0.003921569f; }
 };
 
 extern uint8_t iHUDColorR_uValue_str;
@@ -192,9 +193,7 @@ extern uint8_t iHUDColorB_uValue_str;
 // HUDMenuUtils_GetPlayerSetColor: scales three byte globals into a three-float vector.
 Float3 HUDMenuUtils_GetPlayerSetColor() {
     Float3 result;
-    result.x = iHUDColorR_uValue_str * 0.003921569f;
-    result.y = iHUDColorG_uValue_str * 0.003921569f;
-    result.z = iHUDColorB_uValue_str * 0.003921569f;
+    result.ExtractRGB(iHUDColorR_uValue_str, iHUDColorG_uValue_str, iHUDColorB_uValue_str);
     return result;
 }
 }   // namespace ns_HUDMenuUtils_GetPlayerSetColor
@@ -295,6 +294,7 @@ struct Float3 {
     float x;
     float y;
     float z;
+    void ExtractRGB(unsigned char aucRed, unsigned char aucGreen, unsigned char aucBlue) { x = aucRed * 0.003921569f; y = aucGreen * 0.003921569f; z = aucBlue * 0.003921569f; }
 };
 
 extern uint8_t iHUDColorWarningR_uValue_str;
@@ -304,9 +304,7 @@ extern uint8_t iHUDColorWarningB_uValue_str;
 // HUDMenuUtils_GetHUDWarningColor: scales three byte globals into a three-float vector.
 Float3 HUDMenuUtils_GetHUDWarningColor() {
     Float3 result;
-    result.x = iHUDColorWarningR_uValue_str * 0.003921569f;
-    result.y = iHUDColorWarningG_uValue_str * 0.003921569f;
-    result.z = iHUDColorWarningB_uValue_str * 0.003921569f;
+    result.ExtractRGB(iHUDColorWarningR_uValue_str, iHUDColorWarningG_uValue_str, iHUDColorWarningB_uValue_str);
     return result;
 }
 }   // namespace ns_HUDMenuUtils_GetHUDWarningColor
@@ -317,6 +315,7 @@ struct Float3 {
     float x;
     float y;
     float z;
+    void ExtractRGB(unsigned char aucRed, unsigned char aucGreen, unsigned char aucBlue) { x = aucRed * 0.003921569f; y = aucGreen * 0.003921569f; z = aucBlue * 0.003921569f; }
 };
 
 extern uint8_t iHUDColorAltWarningR_uValue_str;
@@ -326,9 +325,7 @@ extern uint8_t iHUDColorAltWarningB_uValue_str;
 // HUDMenuUtils_GetHUDAltWarningColor: scales three byte globals into a three-float vector.
 Float3 HUDMenuUtils_GetHUDAltWarningColor() {
     Float3 result;
-    result.x = iHUDColorAltWarningR_uValue_str * 0.003921569f;
-    result.y = iHUDColorAltWarningG_uValue_str * 0.003921569f;
-    result.z = iHUDColorAltWarningB_uValue_str * 0.003921569f;
+    result.ExtractRGB(iHUDColorAltWarningR_uValue_str, iHUDColorAltWarningG_uValue_str, iHUDColorAltWarningB_uValue_str);
     return result;
 }
 }   // namespace ns_HUDMenuUtils_GetHUDAltWarningColor
@@ -3700,23 +3697,23 @@ void PowerArmorHUDUtils::UpdateModStatusIndicator()
         bool bValid = flimbHealthValue >= 0.0f && !(flimbHealthValue > 100.0f);
 
         float flamp = 0.0f;
-        float fcolor = 0.0f;
         float flampOld = 0.0f;
+        float fcolor = 0.0f;
         float fcolorOld = 0.0f;
 
         if (bValid) {
             if (flimbHealthValue > 0.0f) {
                 flamp = 1.0f;
                 if (!(flimbHealthValue >= fPowerArmorCriticalDamagePercent_uValue_str))
-                    flampOld = 1.0f;
+                    fcolor = 1.0f;
             }
         }
 
-        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->GetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameNew, fcolor);
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->GetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameNew, flampOld);
         BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->GetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameOld, fcolorOld);
 
         BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameNew, flamp);
-        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameOld, flampOld);
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameOld, fcolor);
     }
 }
 }   // namespace ns_PowerArmorHUDUtils_UpdateModStatusIndicator

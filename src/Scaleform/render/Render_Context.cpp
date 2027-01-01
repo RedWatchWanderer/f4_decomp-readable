@@ -3050,16 +3050,10 @@ bool Context::HasChanges()
 
     Scaleform_Render_PagedItemBuffer_Page* item = sub->Changes_pPages;
     if (Cond_1(item))
-        goto isTrue;
+        return true;
 
     ListNode* node = &sub->list;
-    if (node->next != node)
-        goto isTrue;
-
-    if (DIChangesRequired == 0)
-        return false;
-
-isTrue:
+    if (node->next == node && DIChangesRequired == 0) return false;
     return true;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_HasChanges

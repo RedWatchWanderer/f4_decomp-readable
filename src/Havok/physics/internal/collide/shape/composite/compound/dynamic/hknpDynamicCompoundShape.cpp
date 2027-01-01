@@ -5249,8 +5249,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -7961,8 +7960,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -8545,8 +8543,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -12632,8 +12629,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -13236,8 +13232,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -16657,8 +16652,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -27340,8 +27334,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 

@@ -4547,15 +4547,10 @@ bool TESRace::GetIsVampire()
 {
     BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     Singleton* p = (Singleton*)BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    if (p->m_p8b0 == NULL)
-        goto fail;
-
-    Inner* inner = (Inner*)((char*)this + 0x80);
-    if (!inner->m_pVtbl->m_pfn8(inner, p->m_p8b0, 0))
-        goto fail;
-
-    return true;
-fail:
+    if (p->m_p8b0 != NULL) {
+        Inner* inner = (Inner*)((char*)this + 0x80);
+        if (inner->m_pVtbl->m_pfn8(inner, p->m_p8b0, 0)) return true;
+    }
     return false;
 }
 }   // namespace ns_TESRace_GetIsVampire

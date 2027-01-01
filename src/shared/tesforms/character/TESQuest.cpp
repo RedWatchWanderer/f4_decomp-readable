@@ -5356,31 +5356,28 @@ void TESQuest::ClearLocAlias(BGSLocAlias* item)
             BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* previous = NULL;
             do {
                 if (entry->Key == id) {
-                    goto found;
+                    {
+                        BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* next = entry->pNext;
+                        value = entry->Value;
+                        if (next == pAliasedLocMap_pTerminator) {
+                            if (previous) {
+                                previous->pNext = pAliasedLocMap_pTerminator;
+                            }
+                            entry->pNext = NULL;
+                        } else {
+                            entry->pNext = NULL;
+                            memcpy_s(entry, sizeof(BSTScatterTableEntry_unsigned_int_BGSLocation_ptr), next, sizeof(BSTScatterTableEntry_unsigned_int_BGSLocation_ptr));
+                            next->pNext = NULL;
+                        }
+                        ++pAliasedLocMap_uiFree;
+                    }
+                    break;
                 }
                 previous = entry;
                 entry = entry->pNext;
             } while (entry != pAliasedLocMap_pTerminator);
-            goto notFound;
-        found:
-            {
-                BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* next = entry->pNext;
-                value = entry->Value;
-                if (next == pAliasedLocMap_pTerminator) {
-                    if (previous) {
-                        previous->pNext = pAliasedLocMap_pTerminator;
-                    }
-                    entry->pNext = NULL;
-                } else {
-                    entry->pNext = NULL;
-                    memcpy_s(entry, sizeof(BSTScatterTableEntry_unsigned_int_BGSLocation_ptr), next, sizeof(BSTScatterTableEntry_unsigned_int_BGSLocation_ptr));
-                    next->pNext = NULL;
-                }
-                ++pAliasedLocMap_uiFree;
-            }
         }
     }
-notFound:
     TESQuest_OnLocAliasRemoved(this, value, item);
 }
 }   // namespace ns_TESQuest_ClearLocAlias
@@ -7908,33 +7905,32 @@ void TESQuest::RemoveBranch(int32_t aeType, BGSDialogueBranch* key)
     DFD10Entry* previous = NULL;
     do {
         if (entry->key == key) {
-            goto found;
+            DFD10List* list = entry->list;
+            DFD10Entry* next = entry->next;
+            if (next == map->sentinel) {
+                if (previous) {
+                    previous->next = map->sentinel;
+                }
+                entry->next = NULL;
+            } else {
+                entry->next = NULL;
+                memcpy_s(entry, sizeof(DFD10Entry), next, sizeof(DFD10Entry));
+                next->next = NULL;
+            }
+            ++map->freeCount;
+            if (list) {
+                list->~DFD10List();
+                if (MemoryManager_Instance_uiinitFence != 2) {
+                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                }
+                MemoryManager_Instance_cbuffer.Deallocate(list, false);
+            }
+            return;
         }
         previous = entry;
         entry = entry->next;
     } while (entry != map->sentinel);
     return;
-found:
-    DFD10List* list = entry->list;
-    DFD10Entry* next = entry->next;
-    if (next == map->sentinel) {
-        if (previous) {
-            previous->next = map->sentinel;
-        }
-        entry->next = NULL;
-    } else {
-        entry->next = NULL;
-        memcpy_s(entry, sizeof(DFD10Entry), next, sizeof(DFD10Entry));
-        next->next = NULL;
-    }
-    ++map->freeCount;
-    if (list) {
-        list->~DFD10List();
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(list, false);
-    }
 }
 }   // namespace ns_TESQuest_RemoveBranch
 

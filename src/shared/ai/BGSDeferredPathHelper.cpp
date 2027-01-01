@@ -1787,30 +1787,23 @@ void* BSTLocklessQueue_PtrMultiProdCons_Next_NiNode(BSTLocklessQueue_PtrMultiPro
 {
     long i = self->uiQueueStart;
     while (i != self->uiQueueEnd) {
-        if (_InterlockedCompareExchange(&self->uiQueueStart, i + 1, i) == i)
-            goto got;
+        if (_InterlockedCompareExchange(&self->uiQueueStart, i + 1, i) == i) {
+            void* pelement = self->QueueA[(uint32_t)i & 0x1fff];
+            self->QueueA[(uint32_t)i & 0x1fff] = nullptr;
+
+            long j = self->uiQueueFetched;
+            while (self->QueueA[(uint32_t)self->uiQueueFetched & 0x1fff] == nullptr) {
+                if (self->uiQueueFetched == self->uiQueueStart)
+                    break;
+                if (_InterlockedCompareExchange(&self->uiQueueFetched, j + 1, j) != j)
+                    break;
+                j = self->uiQueueFetched;
+            }
+            return pelement;
+        }
         i = self->uiQueueStart;
     }
     return nullptr;
-
-got:
-    void* pelement = self->QueueA[(uint32_t)i & 0x1fff];
-    self->QueueA[(uint32_t)i & 0x1fff] = nullptr;
-
-    long j = self->uiQueueFetched;
-    if (self->QueueA[(uint32_t)self->uiQueueFetched & 0x1fff] == nullptr) {
-        for (;;) {
-            if (self->uiQueueFetched == self->uiQueueStart)
-                break;
-            if (_InterlockedCompareExchange(&self->uiQueueFetched, j + 1, j) != j)
-                break;
-            j = self->uiQueueFetched;
-            if (self->QueueA[(uint32_t)self->uiQueueFetched & 0x1fff] == nullptr)
-                continue;
-            break;
-        }
-    }
-    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_NiNode
 

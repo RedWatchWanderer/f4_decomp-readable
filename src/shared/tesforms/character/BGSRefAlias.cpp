@@ -779,33 +779,31 @@ void BGSRefAlias::InitItem(TESQuest *apOwner) {
                 if (messages.updateExisting(entry, this, message))
                     break;
                 Entry *slot = 0;
-                if (!messages.freeCount) {
-                    goto growMessageMap;
-                }
-                do {
-                    --messages.freeIndex;
-                    messages.freeIndex &= mask;
-                    if (!messages.entries[messages.freeIndex].next)
-                        slot = messages.entries + messages.freeIndex;
-                } while (!slot);
-                --messages.freeCount;
-                Entry *home = messages.bucket(entry->key);
-                if (entry == home) {
-                    slot->assign(this, message, entry->next);
-                    entry->next = slot;
-                } else {
-                    while (home->next != entry)
-                        home = home->next;
-                    memcpy_s(slot, sizeof(Entry), entry, sizeof(Entry));
-                    home->next = slot;
-                    entry->next = messages.sentinel;
-                    entry->key = this;
-                    entry->value = message;
-                }
+                if (messages.freeCount) {
+                    do {
+                        --messages.freeIndex;
+                        messages.freeIndex &= mask;
+                        if (!messages.entries[messages.freeIndex].next)
+                            slot = messages.entries + messages.freeIndex;
+                    } while (!slot);
+                    --messages.freeCount;
+                    Entry *home = messages.bucket(entry->key);
+                    if (entry == home) {
+                        slot->assign(this, message, entry->next);
+                        entry->next = slot;
+                    } else {
+                        while (home->next != entry)
+                            home = home->next;
+                        memcpy_s(slot, sizeof(Entry), entry, sizeof(Entry));
+                        home->next = slot;
+                        entry->next = messages.sentinel;
+                        entry->key = this;
+                        entry->value = message;
+                    }
 
-                break;
+                    break;
+                }
             }
-        growMessageMap:
             BSTScatterTableBase_Rehash_BGSMessage(&messages);
         }
     } else if (messages.entries) {
@@ -1296,60 +1294,56 @@ void BGSRefAlias_SetDeathItem(BGSRefAlias *key, TESLevItem *apItem) {
         if (table.updateExisting(entry, key, apItem))
           break;
         Entry *slot = 0;
-        if (!table.freeCount) {
-          goto growTable;
-        }
-        do {
-          --table.freeIndex;
-          table.freeIndex &= mask;
-          if (!table.entries[table.freeIndex].next)
-            slot = table.entries + table.freeIndex;
-        } while (!slot);
-        --table.freeCount;
-        Entry *home = table.bucket(entry->key);
-        if (entry == home) {
-          new (slot) Entry(key, apItem, entry->next);
-          entry->next = slot;
-        } else {
-          while (home->next != entry)
-            home = home->next;
-          memcpy_s(slot, sizeof(Entry), entry, sizeof(Entry));
-          home->next = slot;
-          entry->next = table.sentinel;
-          entry->key = key;
-          entry->value = apItem;
-        }
+        if (table.freeCount) {
+            do {
+              --table.freeIndex;
+              table.freeIndex &= mask;
+              if (!table.entries[table.freeIndex].next)
+                slot = table.entries + table.freeIndex;
+            } while (!slot);
+            --table.freeCount;
+            Entry *home = table.bucket(entry->key);
+            if (entry == home) {
+              new (slot) Entry(key, apItem, entry->next);
+              entry->next = slot;
+            } else {
+              while (home->next != entry)
+                home = home->next;
+              memcpy_s(slot, sizeof(Entry), entry, sizeof(Entry));
+              home->next = slot;
+              entry->next = table.sentinel;
+              entry->key = key;
+              entry->value = apItem;
+            }
 
-        break;
+            break;
+        }
       }
-    growTable:
       BSTScatterTableBase_Rehash_BGSRefAlias_TESLevItem(&table);
     }
-  } else {
-    if (table.entries) {
+  } else if (table.entries) {
 
-      Entry *entry = table.bucket(key);
-      if (entry->next) {
-        Entry *previous = 0;
-        do {
-          if (entry->key == key) {
-            Entry *next = entry->next;
-            if (next == table.sentinel) {
-              if (previous)
-                previous->next = table.sentinel;
-              entry->next = 0;
-            } else {
-              entry->next = 0;
-              memcpy_s(entry, sizeof(Entry), next, sizeof(Entry));
-              next->next = 0;
-            }
-            ++table.freeCount;
-            break;
+    Entry *entry = table.bucket(key);
+    if (entry->next) {
+      Entry *previous = 0;
+      do {
+        if (entry->key == key) {
+          Entry *next = entry->next;
+          if (next == table.sentinel) {
+            if (previous)
+              previous->next = table.sentinel;
+            entry->next = 0;
+          } else {
+            entry->next = 0;
+            memcpy_s(entry, sizeof(Entry), next, sizeof(Entry));
+            next->next = 0;
           }
-          previous = entry;
-          entry = entry->next;
-        } while (entry != table.sentinel);
-      }
+          ++table.freeCount;
+          break;
+        }
+        previous = entry;
+        entry = entry->next;
+      } while (entry != table.sentinel);
     }
   }
 }

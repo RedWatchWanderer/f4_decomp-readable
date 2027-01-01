@@ -4662,24 +4662,22 @@ extern void* BSScript_Object_GetHandle(void* self);
 void* BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings(void* akVar)
 {
     bool ok = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
-    if (!ok)
-        goto done;
-    {
-        void* data = *BSScript_Variable_AsObjectReference(akVar);
-        if (!ok || !data)
-            goto done;
-        if (!BSScript_Object_pHandlePolicy->HandleIsType(0x62, BSScript_Object_GetHandle(data)))
-            goto fail;
-        void* again = *BSScript_Variable_AsObjectReference(akVar);
-        if (!again)
-            goto fail;
-        void* handle = BSScript_Object_GetHandle(again);
-        if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle))
-            return BSScript_Object_pHandlePolicy->GetObjectForHandle(0x62, handle);
+    if (ok) {
+        {
+            void* data = *BSScript_Variable_AsObjectReference(akVar);
+            if (!ok || !data)
+                return 0;
+            if (!BSScript_Object_pHandlePolicy->HandleIsType(0x62, BSScript_Object_GetHandle(data)))
+                return 0;
+            void* again = *BSScript_Variable_AsObjectReference(akVar);
+            if (!again)
+                return 0;
+            void* handle = BSScript_Object_GetHandle(again);
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle))
+                return BSScript_Object_pHandlePolicy->GetObjectForHandle(0x62, handle);
+        }
+        return 0;
     }
-fail:
-    return 0;
-done:
     return 0;
 }
 }   // namespace ns_BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings

@@ -249,37 +249,35 @@ void DebrisInstanceManager::Reset()
     }
     BSTScatterTableEntry* value10;
     if (0 != this->m_instanceGroups_pTable) {
-        if (!this->m_instanceGroups_uiSize)
+        if (this->m_instanceGroups_uiSize)
         {
-            goto L_83;
-        }
-        cur = (BSTScatterTableEntry*)this->m_instanceGroups_pTable;
-        cur2 = this->m_instanceGroups_uiSize;
-        do
-        {
-            --cur2;
-            if (cur->pNext != nullptr)
+            cur = (BSTScatterTableEntry*)this->m_instanceGroups_pTable;
+            cur2 = this->m_instanceGroups_uiSize;
+            do
             {
-                BSTScatterTableKernel_NoOpFunctor_DebrisInstanceGroup(cur, ((uint8_t*)cur) + 0x8);
-                value7 = cur->Value;
-                cur->pNext = 0;
-                if (value7)
+                --cur2;
+                if (cur->pNext != nullptr)
                 {
-                    long count0;
-                    count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
-                    if (0 == count0)
+                    BSTScatterTableKernel_NoOpFunctor_DebrisInstanceGroup(cur, ((uint8_t*)cur) + 0x8);
+                    value7 = cur->Value;
+                    cur->pNext = 0;
+                    if (value7)
                     {
-                        value7->DeleteThis();
+                        long count0;
+                        count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
+                        if (0 == count0)
+                        {
+                            value7->DeleteThis();
+                        }
                     }
                 }
-            }
-            cur = (BSTScatterTableEntry*)(0x18 + ((char*)cur));
-        } while ((cur2) != 0);
-        value10 = cur;
+                cur = (BSTScatterTableEntry*)(0x18 + ((char*)cur));
+            } while ((cur2) != 0);
+            value10 = cur;
+        }
     } else {
         cur2 = 0;
         this->m_instanceGroups_uiSize = cur2;
-        L_83: ;
     }
     this->m_instanceGroups_uiFree = this->m_instanceGroups_uiSize;
     value10 = (BSTScatterTableEntry*)this->m_instanceGroups_pTable;

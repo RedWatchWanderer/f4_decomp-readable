@@ -148,17 +148,9 @@ bool BGSPackageDataTopic_Validate(BGSPackageDataTopic* self)
 {
     int32_t* pField = &self->m_iField10;
 
-    if (BGSTopicSubtypeUnion_QTopicSpecific(pField))
-        goto true_;
-    if (pField[0] != 1)
-        goto false_;
-    if (pField[1] < 0x7d)
-        goto true_;
+    if (BGSTopicSubtypeUnion_QTopicSpecific(pField) || (pField[0] == 1 && pField[1] < 0x7d)) return true;
 
-false_:
     return false;
-true_:
-    return true;
 }
 }   // namespace ns_BGSPackageDataTopic_Validate
 

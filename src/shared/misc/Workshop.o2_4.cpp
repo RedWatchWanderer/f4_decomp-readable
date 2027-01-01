@@ -1707,16 +1707,12 @@ unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, _
             v1043 = (__int64)(unsigned int)(v1041 - 1);
             Help_1(v1044, v1043, v1042, v1045);
             v1046 = (__int64)(v1045 + v1040);
-            if (v1046 != 0) {
-                if (*(__int64*)((char*)(v1046) + 8) != 0) {
-                    v1047 = *(__int64*)Workshop_ScrappableItemsMap_pTerminator;
-                    Lloop:;
+            if (v1046 != 0 && *(__int64*)((char*)(v1046) + 8) != 0) {
+                v1047 = *(__int64*)Workshop_ScrappableItemsMap_pTerminator;
+                do {
                     if (*(int*)((char*)(v1046)) == (int)(v1023)) goto Lfound;
                     v1046 = (__int64)(*(__int64*)((char*)(v1046) + 8));
-                    if (v1046 != 0) {
-                        if (v1046 != v1047) goto Lloop;
-                    }
-                }
+                } while (v1046 != 0 && v1046 != v1047);
             }
         }
         if ((unsigned char)(v1022) == (unsigned char)0) goto LsetTrue;
@@ -1724,9 +1720,7 @@ unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, _
         v1053 = false;
         if ((unsigned char)(v1022) == (unsigned char)0) goto Ldone;
         v1048 = (unsigned int)(*(unsigned char*)((char*)(v1008) + 26));
-        if ((unsigned char)(v1048) != (unsigned char)43) {
-            if ((unsigned char)(v1048) != (unsigned char)29) goto Ldone;
-        }
+        if ((unsigned char)(v1048) != (unsigned char)43 && (unsigned char)(v1048) != (unsigned char)29) goto Ldone;
         LsetTrue:;
         v1053 = true;
         Ldone:;
@@ -9108,20 +9102,15 @@ extern Keyword* WorkshopStackedItemParentObject_pForm;
 
 bool IsValidMultiSelectItem(TESObjectREFR* apItem)
 {
-    if (!apItem) goto fail;
-    if (!Workshop_IsWorkshopItem(*apItem)) goto fail;
-    if (TESObjectREFR_IsSpline(apItem)) goto fail;
-    if (WorkshopStackedItemParentObject_pForm && TESObjectREFR_GetLinkedRef(apItem, WorkshopStackedItemParentObject_pForm)) goto fail;
-    Actor* actor = apItem->cFormType == 0x41 ? (Actor*)apItem : nullptr;
-    if (actor)
+    if (!apItem || !Workshop_IsWorkshopItem(*apItem)) return false;
+    if (TESObjectREFR_IsSpline(apItem)) return false;
+    if (!WorkshopStackedItemParentObject_pForm || !TESObjectREFR_GetLinkedRef(apItem, WorkshopStackedItemParentObject_pForm))
     {
-        if (!Actor_IsImmobile(actor)) goto fail;
-        if (Workshop_IsMannequin(apItem)) goto fail;
+        Actor* actor = apItem->cFormType == 0x41 ? (Actor*)apItem : nullptr;
+        if (actor && (!Actor_IsImmobile(actor) || Workshop_IsMannequin(apItem))) return false;
+        bool ok = Workshop_WorkshopCanCreateRef(nullptr, apItem);
+        if (ok) return true;
     }
-    bool ok = Workshop_WorkshopCanCreateRef(nullptr, apItem);
-    if (ok) return true;
-    goto fail;
-fail:
     return false;
 }
 }   // namespace ns_Workshop_IsValidMultiSelectItem
@@ -11683,26 +11672,15 @@ extern "C" bool Workshop_IsMovingStackedItem(void* self);
 extern "C" bool Workshop_IsMovingItem(void* arItem)
 {
     uint32_t tmp;
-    if (Workshop_bEnabled == 0) {
-        goto fail;
-    }
-    if (!Workshop_IsWorkshopItem()) {
-        goto fail;
-    }
+    if (Workshop_bEnabled == 0 || !Workshop_IsWorkshopItem()) return false;
     if (Workshop_hPlacementItem == BSUntypedPointerHandle_21_5_hNull) {
-        goto fail;
+        return false;
     }
     {
         uint32_t* p = TESObjectREFR_GetHandle(arItem, &tmp);
-        if (*p != Workshop_hPlacementItem) {
-            if (!Workshop_IsMovingStackedItem(arItem)) {
-                goto fail;
-            }
-        }
+        if (*p != Workshop_hPlacementItem && !Workshop_IsMovingStackedItem(arItem)) return false;
     }
     return true;
-fail:
-    return false;
 }
 }   // namespace ns_Workshop_IsMovingItem
 

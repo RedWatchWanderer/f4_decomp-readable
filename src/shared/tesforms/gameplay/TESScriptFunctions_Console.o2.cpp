@@ -3372,18 +3372,18 @@ bool CalculateFormFromString(const char* const apString, Script const* const apS
             if (arpOutForm) {
                 retVal = true;
             } else {
-                char* end = 0;
-                unsigned int formID = strtoul(apString, &end, 16);
+                char* pendPos = 0;
+                unsigned int formID = strtoul(apString, &pendPos, 16);
                 arpOutForm = TESForm::GetFormByNumericID(formID);
                 if (arpOutForm) {
                     retVal = true;
                 } else {
                     float oldScriptValue = 0.0f;
                     if (apScript && apScriptLocals) {
-                        unsigned int pendPos = 0;
-                        if (apScript->FindVariable(apString, &pendPos) &&
-                            apScriptLocals->IsReferenceVariable(pendPos) == 1) {
-                            oldScriptValue = apScriptLocals->GetVariable(pendPos, apScript);
+                        unsigned int variableID = 0;
+                        if (apScript->FindVariable(apString, &variableID) &&
+                            apScriptLocals->IsReferenceVariable(variableID) == 1) {
+                            oldScriptValue = apScriptLocals->GetVariable(variableID, apScript);
                             Script_GetNumericIDFromFloat(&formID, &oldScriptValue);
                             arpOutForm = TESForm::GetFormByNumericID(formID);
                             retVal = (arpOutForm != 0);

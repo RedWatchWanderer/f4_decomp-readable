@@ -1395,11 +1395,10 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
             *(int*)ptr2 = 0;
             _mm_mfence();
             _InterlockedCompareExchange((long*)(ptr2 + 4), (long)0, (long)(int)value14);
-            goto done;
+        } else {
+            _InterlockedDecrement((long*)(ptr2 + 4));
         }
-        _InterlockedDecrement((long*)(ptr2 + 4));
     }
-    done:
     ptr3 = obj + 96;
     BSSpinLock_Lock(ptr3, 0);
     item174 = (__int64)&locals.item17;
@@ -1416,11 +1415,10 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
             *(int*)ptr3 = 0;
             _mm_mfence();
             _InterlockedCompareExchange((long*)(ptr3 + 4), (long)0, (long)(int)value18);
-            goto done2;
+        } else {
+            _InterlockedDecrement((long*)(ptr3 + 4));
         }
-        _InterlockedDecrement((long*)(ptr3 + 4));
     }
-    done2:
     ptr4 = obj + 152;
     BSSpinLock_Lock(ptr4, 0);
     item175 = (__int64)&locals.item17;
@@ -6389,16 +6387,14 @@ unsigned int BGSGameScriptCombatEventHandler_lambda_afa2e970_operator_call(Objec
     void* value4;
     void* value5;
     int value7;
-    if (apArg1->bretVal->m0 != 0)
+    if (apArg1->bretVal->m0 != 0 && (apArg1->aSaveKeyFunctor->aHandleReaderWriter->WriteHandle(apArg1->aSaveKeyFunctor->arStorage, aKey->m0)) != 0)
     {
-        if ((apArg1->aSaveKeyFunctor->aHandleReaderWriter->WriteHandle(apArg1->aSaveKeyFunctor->arStorage, aKey->m0)) != 0)
-        {
-            value = 0 + 1;
-            goto L_47;
-        }
+        value = 0 + 1;
     }
-    value = 0;
-    L_47: ;
+    else
+    {
+        value = 0;
+    }
     value2 = apArg1->bretVal;
     apArg1->bretVal->m0 = value;
     if (apValue->pPtr != 0)
@@ -6560,22 +6556,21 @@ unsigned int BGSGameScriptCombatEventHandler_lambda_1de7aca9_operator_call(Objec
     void* value2;
     int value3;
     int value4;
-    if (apArg1->bretVal->m0 != 0)
+    if (apArg1->bretVal->m0 != 0 && (apArg1->aSaveKeyFunctor->aHandleReaderWriter->WriteHandle(apArg1->aSaveKeyFunctor->arStorage, aKey->m0)) != 0)
     {
-        if ((apArg1->aSaveKeyFunctor->aHandleReaderWriter->WriteHandle(apArg1->aSaveKeyFunctor->arStorage, aKey->m0)) != 0)
-        {
-            value = 0 + 1;
-            goto L_47;
-        }
+        value = 0 + 1;
     }
-    value = 0;
-    L_47: ;
+    else
+    {
+        value = 0;
+    }
     value2 = apArg1->bretVal;
     apArg1->bretVal->m0 = value;
     if (apValue->pPtr != 0)
     {
         value3 = 0 + 1;
-        if (apArg1->bretVal->m0 == 0 || (GameScript_Internal_RadiationDamageRegistrationList_Save(apValue->pPtr, apArg1->aSaveLoadInterface, apArg1->aHandleReaderWriter, apArg1->arStorage)) == 0)
+        if (apArg1->bretVal->m0 == 0 ||
+                (GameScript_Internal_RadiationDamageRegistrationList_Save(apValue->pPtr, apArg1->aSaveLoadInterface, apArg1->aHandleReaderWriter, apArg1->arStorage)) == 0)
         {
             value3 = 0;
         }

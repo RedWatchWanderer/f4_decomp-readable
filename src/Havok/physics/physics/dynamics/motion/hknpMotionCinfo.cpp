@@ -204,14 +204,12 @@ void getOrBuildMassProperties(Object* object, void* arg)
 {
     Holder* holder = object->m_properties;
     Found* found;
-    if (holder == 0)
-        goto useDefault;
-    found = hkRefCountedProperties_accessProperty(holder, 0xf100);
-    if (found == 0)
-        goto useDefault;
-    return hkCompressedMassProperties_unpack_hkMassProperties(&found->location, arg);
-
-useDefault:
+    if (holder != 0) {
+        found = hkRefCountedProperties_accessProperty(holder, 0xf100);
+        if (found != 0) {
+            return hkCompressedMassProperties_unpack_hkMassProperties(&found->location, arg);
+        }
+    }
     {
         Setup input;
         input.unk08 = -1.0f;

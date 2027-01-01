@@ -995,26 +995,27 @@ public:
         do
         {
             if (pEntry->kKey == kKey)
-                goto found;
+            {
+                entry_type* pNext = pEntry->pNext;
+                if (pNext == pSentinel)
+                {
+                    if (pPrev)
+                        pPrev->pNext = pSentinel;
+                    pEntry->pNext = 0;
+                }
+                else
+                {
+                    pEntry->pNext = 0;
+                    memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
+                    pNext->pNext = 0;
+                }
+                ++uiFree;
+                return;
+            }
             pPrev = pEntry;
             pEntry = pEntry->pNext;
         } while (pEntry != pSentinel);
         return;
-    found:
-        entry_type* pNext = pEntry->pNext;
-        if (pNext == pSentinel)
-        {
-            if (pPrev)
-                pPrev->pNext = pSentinel;
-            pEntry->pNext = 0;
-        }
-        else
-        {
-            pEntry->pNext = 0;
-            memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
-            pNext->pNext = 0;
-        }
-        ++uiFree;
     }
 
 private:
@@ -1221,15 +1222,11 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
         v1030 = (__int64)(v1029 + t5);
         t6 = (__int64)(v1030 << (int)3);
         v1031 = (__int64)(v1025 + t6);
-        if (v1031 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1031) + 16) != (__int64)0) {
-                LocalL:;
+        if (v1031 != (__int64)0 && (__int64)*(__int64*)((char*)(v1031) + 16) != (__int64)0) {
+            do {
                 if ((__int64)*(__int64*)((char*)(v1031)) == v1010) goto LType;
                 v1031 = (__int64)(*(__int64*)((char*)(v1031) + 16));
-                if (v1031 != (__int64)0) {
-                    if (v1031 != (__int64)*(__int64*)((char*)(v1007) + 16)) goto LocalL;
-                }
-            }
+            } while (v1031 != (__int64)0 && v1031 != (__int64)*(__int64*)((char*)(v1007) + 16));
         }
     }
     v1032 = (__int64)((__int64)&v_lh3);

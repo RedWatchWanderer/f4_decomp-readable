@@ -10918,19 +10918,15 @@ float Actor::GetActualAimHeading()
     uint32_t rangedEquipIndex;
 
     Actor_GetRangedWeaponEquipIndex(this, &rangedEquipIndex);
-    if (rangedEquipIndex == UINT32_MAX)
-        goto fail;
-
-    SubObject_140db7530* sub = pCurrentProcess;
-    void* context = unk510();
-    ResultObject_140db7530* pweaponBone = AIProcess_GetWeaponBone(sub, this, context, rangedEquipIndex);
-    if (!pweaponBone)
-        goto fail;
-
-    NiMatrix3_ToEulerAnglesZXY(&pweaponBone->unk70, &fresult, &fignore, &fignore);
-    return fresult;
-
-fail:
+    if (rangedEquipIndex != UINT32_MAX) {
+        SubObject_140db7530* sub = pCurrentProcess;
+        void* context = unk510();
+        ResultObject_140db7530* pweaponBone = AIProcess_GetWeaponBone(sub, this, context, rangedEquipIndex);
+        if (pweaponBone) {
+            NiMatrix3_ToEulerAnglesZXY(&pweaponBone->unk70, &fresult, &fignore, &fignore);
+            return fresult;
+        }
+    }
     return Actor_GetAimHeading(this);
 }
 }   // namespace ns_Actor_GetActualAimHeading
@@ -12657,24 +12653,20 @@ void* InteractionUtils_GetCutNavmeshWhenLandedKeyword(Actor* owner);
 bool Actor::ShouldBeAvoided() {
     TESRace* sub = pRace;
     uint8_t shifted = static_cast<uint8_t>(sub->Data_iFlags >> 7);
-    if ((shifted & 1u) == 0) {
-        goto allow;
-    }
+    if ((shifted & 1u) != 0) {
+        {
+            CallbackTable* callbacks = this->callbacks;
+            void* value = InteractionUtils_GetCutNavmeshWhenLandedKeyword(this);
+            if (!callbacks->invoke(&this->callbacks, value, 0)) {
+                return true;
+            }
+        }
 
-    {
-        CallbackTable* callbacks = this->callbacks;
-        void* value = InteractionUtils_GetCutNavmeshWhenLandedKeyword(this);
-        if (!callbacks->invoke(&this->callbacks, value, 0)) {
-            goto allow;
+        uint32_t mode = (state >> 14) & 7u;
+        if (mode == 0 || mode == 5) {
+            return false;
         }
     }
-
-    uint32_t mode = (state >> 14) & 7u;
-    if (mode == 0 || mode == 5) {
-        return false;
-    }
-
-allow:
     return true;
 }
 }   // namespace ns_Actor_ShouldBeAvoided
@@ -13596,16 +13588,12 @@ extern "C" void Actor_CanSpeak(Cls_140dbb370* self)
 {
     uint32_t eax = self->m_uFlags;
     uint8_t dil = 1;
-    if ((dil & static_cast<uint8_t>(eax >> 0x1f)) != 0) {
-        goto skip;
-    }
-    {
+    if ((dil & static_cast<uint8_t>(eax >> 0x1f)) == 0) {
         bool r = reinterpret_cast<Actor*>(self)->IsDead(false);
         if (!r) {
             goto cont;
         }
     }
-skip:
     dil = 0;
 cont:
     {
@@ -20947,20 +20935,14 @@ extern "C" TESObjectCELL* TESWorldSpace_GetCellFromWorldCoord(LookupSource* pSou
 bool Actor_lambda_4e2f16ef_operator_call(void* unused, Actor* apRider)
 {
     if (apRider == NULL)
-        goto fail;
+        return false;
 
     LookupSource* pworld = TESObjectREFR_GetWorldSpace(apRider);
     if (pworld == NULL)
-        goto fail;
+        return false;
 
     TESObjectCELL* pnewCell = TESWorldSpace_GetCellFromWorldCoord(pworld, &apRider->m_fX);
-    if (pnewCell == NULL)
-        goto fail;
-
-    if (pnewCell->cCellState != 8)
-        goto fail;
-    return true;
-fail:
+    if (pnewCell != NULL && pnewCell->cCellState == 8) return true;
     return false;
 }
 }   // namespace ns_Actor_lambda_4e2f16ef_operator_call
@@ -21546,13 +21528,13 @@ void SubscribeControllerToWorld(__int64 arCon)
         value = bhkNPCollisionObject_GetWorld(arCon);
         value2 = 1;
         if (bhkAutoWorldMark_UseEmptyMarks == 0) {
-            if (value == 0) goto done;
-            hknpBSWorld_markForWrite(value);
-            goto done;
+            if (value != 0) {
+                hknpBSWorld_markForWrite(value);
+            }
+        } else {
+            value = 0;
+            value2 = (unsigned int)value + 2;
         }
-        value = 0;
-        value2 = (unsigned int)value + 2;
-        done:
         ((Callback2)*(__int64*)((char*)*(__int64*)arCon + 0x238))(arCon);
         if (bhkCharacterController_IsRBController(arCon) != 0) {
             bhkNPCollisionObject_SetLinearVelocity(arCon, (__int64)g_vectorfConstants_2_m128_f32_0);

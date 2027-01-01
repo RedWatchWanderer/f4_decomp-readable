@@ -6698,6 +6698,7 @@ struct Codec3Axis6
     unsigned char reserved[3];   // 0x00
     unsigned char m_hiData;       // 0x03
     unsigned short m_loData;       // 0x04
+    int getData() const { return (m_hiData << 16) | m_loData; }
 };
 
 struct NodeSlot
@@ -6864,7 +6865,7 @@ void hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper::hkcdTreeQueries_AabbOverla
 {
     hknpExternMeshShapeInternals_AabbOverlaps* s = m_query;
     const Codec3Axis6* node = leaf.m_node;
-    unsigned int key = ((unsigned int)node->m_hiData << 16) | (unsigned int)node->m_loData;
+    unsigned int key = node->getData();
     int base = s->m_targetShapeInfo->m_shapeKeyPath_m_size;
 unsigned int sum = (unsigned int)s->m_targetShape->m_numShapeKeyBits + (unsigned int)base;
     unsigned __int64 shift = 0x20ull - sum;
@@ -7337,6 +7338,7 @@ struct Codec3Axis6
     unsigned char reserved[3];   // 0x00
     unsigned char m_hiData;       // 0x03
     unsigned short m_loData;       // 0x04
+    int getData() const { return (m_hiData << 16) | m_loData; }
 };
 
 struct NodeSlot
@@ -7509,7 +7511,7 @@ void hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper::hkcdTreeQueries_AabbOverlap
 {
     hknpExternMeshShapeInternals_AabbOverlaps* s = m_query;
     const Codec3Axis6* node = leaf.m_node;
-    unsigned int key = ((unsigned int)node->m_hiData << 16) | (unsigned int)node->m_loData;
+    unsigned int key = node->getData();
     int base = s->m_targetShapeInfo->m_shapeKeyPath_m_size;
 unsigned int sum = (unsigned int)s->m_targetShape->m_numShapeKeyBits + (unsigned int)base;
     unsigned __int64 shift = 0x20ull - sum;
@@ -12757,7 +12759,7 @@ namespace hkcdCompressedAabbCodecs
 	{
 		__forceinline bool isLeaf() const { return (m_hiData & 0x80) == 0; }
 
-		__forceinline hkUint32 getLeafData() const { return (hkUint32(m_hiData) << 16) | m_loData; }
+		__forceinline hkUint32 getLeafData() const { return getData(); }
 
 		__forceinline int getChildOffset() const { return ((m_hiData & 0x7f) << 16) | m_loData; }
 
@@ -12783,6 +12785,7 @@ namespace hkcdCompressedAabbCodecs
 		hkUint8 m_xyz[3];
 		hkUint8 m_hiData;
 		hkUint16 m_loData;
+		int getData() const { return (m_hiData << 16) | m_loData; }
 	};
 }
 

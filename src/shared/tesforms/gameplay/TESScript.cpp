@@ -1880,22 +1880,22 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* pHeadMem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (unsigned)sizeof(BSSimpleList<SCRIPT_LOCAL*>), 0, false);
-    BSSimpleList<SCRIPT_LOCAL*>* pList;
+    BSSimpleList<SCRIPT_LOCAL*>* pNewList;
     if (pHeadMem != nullptr) {
-        pList = (BSSimpleList<SCRIPT_LOCAL*>*)pHeadMem;
-        pList->m_item = nullptr;
-        pList->m_pkNext = nullptr;
+        pNewList = (BSSimpleList<SCRIPT_LOCAL*>*)pHeadMem;
+        pNewList->m_item = nullptr;
+        pNewList->m_pkNext = nullptr;
     } else {
-        pList = nullptr;
+        pNewList = nullptr;
     }
 
-    BSSimpleList<ScriptVariable*>* pVariables = &listVariables;
-    if (pVariables != nullptr) {
+    BSSimpleList<ScriptVariable*>* pList = &listVariables;
+    if (pList != nullptr) {
         do {
-            ScriptVariable* pVar = pVariables->m_item;
+            ScriptVariable* pVar = pList->m_item;
             if (pVar == nullptr)
                 break;
-            pVariables = pVariables->m_pkNext;
+            pList = pList->m_pkNext;
 
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1906,7 +1906,7 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
                 pLocal->uiID = pVar->data.uiID;
                 pLocal->fValue = pVar->data.fValue;
 
-                BSSimpleList<SCRIPT_LOCAL*>* pLast = pList;
+                BSSimpleList<SCRIPT_LOCAL*>* pLast = pNewList;
                 while (pLast->m_pkNext != nullptr)
                     pLast = pLast->m_pkNext;
 
@@ -1927,11 +1927,11 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
                     pLast->m_item = pLocal;
                 }
             }
-        } while (pVariables != nullptr);
+        } while (pList != nullptr);
     }
 
     etMemContextS = marker.saved;
-    return pList;
+    return pNewList;
 }
 }   // namespace ns_Script_CreateLocalList
 

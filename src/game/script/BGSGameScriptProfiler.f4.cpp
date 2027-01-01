@@ -2097,10 +2097,10 @@ namespace GameScript
             BSFixedStringRef scriptName(aQuery.GetScriptName());
             BSScript::VMPointer spvm(BSTSingletonSDMBase_pinstanceS_GameVM->pImpl);
             unsigned __int64 uiEmptyHandle = spvm->GetObjectHandlePolicy().EmptyHandle();
-            BSScript::Variable kSelfVar;
-            aQuery.GetSelfVariable(kSelfVar);
-            BSTSmartPointer<BSScript::Object> self(kSelfVar.AsObjectReference());
-            unsigned __int64 uiSelfHandle = self.VarType ? self.VarType->GetHandle() : uiEmptyHandle;
+            BSScript::Variable self;
+            aQuery.GetSelfVariable(self);
+            BSTSmartPointer<BSScript::Object> selfObject(self.AsObjectReference());
+            unsigned __int64 uiSelfHandle = selfObject.VarType ? selfObject.VarType->GetHandle() : uiEmptyHandle;
             MatchRootFunctor kFunctor = { scriptName, uiEmptyHandle, uiSelfHandle, retVal };
             WatchedStackRoots.ForEach(kFunctor);
         }

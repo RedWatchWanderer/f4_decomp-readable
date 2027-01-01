@@ -1167,7 +1167,7 @@ namespace hkcdCompressedAabbCodecs
 	{
 		__forceinline bool isLeaf() const { return (m_hiData & 0x80) == 0; }
 
-		__forceinline hkUint32 getLeafData() const { return (hkUint32(m_hiData) << 16) | m_loData; }
+		__forceinline hkUint32 getLeafData() const { return getData(); }
 
 		__forceinline int getChildOffset() const { return ((m_hiData & 0x7f) << 16) | m_loData; }
 
@@ -1193,6 +1193,7 @@ namespace hkcdCompressedAabbCodecs
 		hkUint8 m_xyz[3];
 		hkUint8 m_hiData;
 		hkUint16 m_loData;
+		int getData() const { return (m_hiData << 16) | m_loData; }
 	};
 }
 

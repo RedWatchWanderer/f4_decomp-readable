@@ -558,49 +558,48 @@ namespace hkAlgorithm
     {
         int i, j;
         T str;
-    begin:
-        i = h;
-        j = d;
-
-        str = pArr[(d + h) >> 1];
-
-        do
+        for (;;)
         {
-            while (cmpLess(pArr[j], str))
-            {
-                j++;
-            }
-            while (cmpLess(str, pArr[i]))
-            {
-                i--;
-            }
+            i = h;
+            j = d;
 
-            if (i >= j)
+            str = pArr[(d + h) >> 1];
+
+            do
             {
-                if (i != j)
+                while (cmpLess(pArr[j], str))
                 {
-                    T zal;
-                    T& pi = pArr[i];
-                    T& pj = pArr[j];
-                    zal = pi;
-                    pi = pj;
-                    pj = zal;
+                    j++;
+                }
+                while (cmpLess(str, pArr[i]))
+                {
+                    i--;
                 }
 
-                i--;
-                j++;
+                if (i >= j)
+                {
+                    if (i != j)
+                    {
+                        T zal;
+                        T& pi = pArr[i];
+                        T& pj = pArr[j];
+                        zal = pi;
+                        pi = pj;
+                        pj = zal;
+                    }
+
+                    i--;
+                    j++;
+                }
+            } while (j <= i);
+
+            if (d < i)
+            {
+                quickSortRecursive(pArr, d, i, cmpLess);
             }
-        } while (j <= i);
 
-        if (d < i)
-        {
-            quickSortRecursive(pArr, d, i, cmpLess);
-        }
-
-        if (j < h)
-        {
+            if (j >= h) break;
             d = j;
-            goto begin;
         }
     }
 }

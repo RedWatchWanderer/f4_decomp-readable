@@ -1881,20 +1881,18 @@ unsigned int Find_ConsoleHotkey_lambda_e1b042e3_BSTArrayHeapAllocator_char(const
     int iretIndex = -1;
     uint32_t i = aiStartIndex;
 
-    if (i >= isize)
-        goto done;
-    const ConsoleHotkey* pBuffer;
-scan:
-    if (iretIndex != -1)
-        goto done;
-    pBuffer = static_cast<const ConsoleHotkey*>(arArray.data);
-    const char* pValue = arValue;
-    if (_stricmp(pBuffer[i].Hotkey.pString ? pBuffer[i].Hotkey.pString : "", pValue) == 0)
-        iretIndex = (int)i;
-    ++i;
-    if (i < isize)
-        goto scan;
-done:
+    if (i < isize) {
+        const ConsoleHotkey* pBuffer;
+        do {
+            if (iretIndex != -1)
+                break;
+            pBuffer = static_cast<const ConsoleHotkey*>(arArray.data);
+            const char* pValue = arValue;
+            if (_stricmp(pBuffer[i].Hotkey.pString ? pBuffer[i].Hotkey.pString : "", pValue) == 0)
+                iretIndex = (int)i;
+            ++i;
+        } while (i < isize);
+    }
     return iretIndex;
 }
 }   // namespace ns_Find_ConsoleHotkey_lambda_e1b042e3_BSTArrayHeapAllocator_char

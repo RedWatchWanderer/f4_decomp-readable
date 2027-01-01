@@ -1719,14 +1719,9 @@ Block* hkbInternal_hks_dlmalloc_mmap_resize(Block* m, Block* oldp, uint64_t nb)
     uint64_t alignedPtr = nb & ~(uint64_t)7;
 
     if (alignedPtr < 0x100)
-        goto fail;
-    if (blockAddr < nb + 8)
-        goto fail;
-    if (blockAddr - nb > mparams_granularity * 2)
-        goto fail;
+        return 0;
+    if (blockAddr < nb + 8 || blockAddr - nb > mparams_granularity * 2) return 0;
     return oldp;
-fail:
-    return 0;
 }
 }   // namespace ns_hkbInternal_hks_dlmalloc_mmap_resize
 
@@ -3848,12 +3843,10 @@ int hkbInternal_hks_BytecodeReader_Reader_readString(Reader* obj, __int64 obj2)
     value = hkbInternal_hks_BytecodeReader_Reader_readSize(obj, (__int64)&value3);
     value2 = value3;
     value4 = value;
-    if (value != 0) {
-        if (value2 == 0) {
-            result = (unsigned int)value2 + 1;
-            *(__int64*)obj2 = 0;
-            return result;
-        }
+    if (value != 0 && value2 == 0) {
+        result = (unsigned int)value2 + 1;
+        *(__int64*)obj2 = 0;
+        return result;
     }
     value5 = obj->m_stringbuffersize;
     if ((unsigned __int64)value2 > (unsigned __int64)value5) {
@@ -3874,11 +3867,10 @@ int hkbInternal_hks_BytecodeReader_Reader_readString(Reader* obj, __int64 obj2)
             value11 = ptr->m_global;
             value4 = 1;
             *(__int64*)obj2 = hkbInternal_hks_StringTable_internPinned(reinterpret_cast<__int64>(&value11->m_stringTable), reinterpret_cast<__int64>(ptr), value9, value10);
-            goto done;
+        } else {
+            value4 = 0;
         }
-        value4 = 0;
     }
-    done:
     result = value4;
     return result;
 }
@@ -11021,17 +11013,14 @@ void hkbInternal_hks_CodeGenerator_markMethods(__int64 obj, __int64 value)
                         ptr3 = *(__int64*)(ptr3 + 0x48);
                         if (ptr3 != 0) {
                             cursor2 = *(__int64*)(ptr3 + 0x40);
-                            goto done;
+                        } else {
+                            cursor2 = 0;
+                            ptr3 = 0;
                         }
-                        cursor2 = 0;
-                        ptr3 = 0;
-                        goto done;
+                    } else {
+                        cursor2 += 8;
                     }
-                    cursor2 += 8;
-                    done:
-                    if (cursor2 != *(__int64*)(cursor + 0xcc8)) {
-                        if (cursor2 != 0) goto again2;
-                    }
+                    if (cursor2 != *(__int64*)(cursor + 0xcc8) && cursor2 != 0) goto again2;
                 }
             }
             done2:
@@ -11043,9 +11032,9 @@ void hkbInternal_hks_CodeGenerator_markMethods(__int64 obj, __int64 value)
                 }
                 cursor = 0;
                 ptr = 0;
-                goto done3;
+            } else {
+                cursor += 7696;
             }
-            cursor += 7696;
             done3:
             if (cursor != *(__int64*)(obj + 0x7dd8)) {
                 if (cursor != 0) goto again;
