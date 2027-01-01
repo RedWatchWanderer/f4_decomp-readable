@@ -179,16 +179,6 @@ namespace ns_hknpLodShape_selectLevelOfDetail {
 // src: PC_PDB_2019 0x141f92be0
 extern const __m128 g_vectorfConstants_18_m128_f32_0;
 
-struct hknpBody {
-    char pad[0x76];
-    unsigned short m_maxContactDistance;
-};
-
-struct hknpCdBodyBase {
-    const hknpBody* m_body;
-    char pad[40];
-};
-
 struct hknpCdBody : public hknpCdBodyBase {
     char pad[16];
 };

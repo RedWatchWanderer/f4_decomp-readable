@@ -747,39 +747,7 @@ namespace hkBlockStreamBase {
 		LinkedRange() : hkBlockStreamBase::Range(), m_next(0) {}
 	};
 }
-class hknpSimulationThreadContext
-{
-public:
-	hkPadSpu<hknpWorld *> m_world;
-	hkPadSpu<hknpBodyQuality const *> m_qualities;
-	hkPadSpu<unsigned int> m_numQualities;
-	hkPadSpu<hknpMaterial const *> m_materials;
-	hkPadSpu<unsigned int> m_numMaterials;
-	hkPadSpu<hknpMotionProperties const *> m_motionProperties;
-	hkPadSpu<hknpModifierManager *> m_modifierManager;
-	hkPadSpu<hknpShapeTagCodec const *> m_shapeTagCodec;
-	hknpContactSolverType::Enum m_contactSolverType;
-	unsigned char pad_0044[0xc];
-	hknpInplaceTriangleShape m_triangleShapePrototype0;
-	hknpInplaceTriangleShape m_triangleShapePrototype1;
-	hkPadSpu<hknpTriangleShape *> m_triangleShapePrototypes[2];
-	hkPadSpu<hknpDeactivationThreadData *> m_deactivationData;
-	hkPadSpu<hknpSolverStepInfo *> m_solverStepInfo;
-	hkPadSpu<hknpDeactivationStepInfo *> m_deactivationStepInfo;
-	hkPadSpu<hknpGrid<hknpIdxRange> *> m_cellIdxToGlobalSolverId;
-	hkPadSpu<hknpSpaceSplitterData *> m_spaceSplitterData;
-	hkPadSpu<bool> m_useHeapMemoryForJacobians;
-	hkPadSpu<hkThreadLocalBlockStreamAllocator *> m_tempAllocator;
-	hkPadSpu<hkThreadLocalBlockStreamAllocator *> m_heapAllocator;
-	hkPadSpu<hkThreadLocalBlockStreamAllocator *> m_jacobianAllocator;
-	hknpCsContactJacInjector* m_jacInjectors[3];
-	hkBlockStream<hkCommand> m_commandBlockStream;
-	hkPadSpu<hkBlockStreamCommandWriter *> m_commandWriter;
-	hkPadSpu<hknpCommandGrid *> m_commandGrid;
-	hkBlockStreamBase::LinkedRange m_currentGridEntryRange;
-	int m_currentGridEntryDebug;
-	unsigned char pad_03d4[0xc];
-};
+class hknpSimulationThreadContext;
 namespace hkBlockStreamBase {
 	class Writer
 	{
@@ -1421,13 +1389,7 @@ namespace hknpContactSolverFunctions
 // @f4 0x1417b0ed0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.inl:566
 namespace ns_hknpContactSolverFunctions_applyFrictionImpulse3_hknpMxContactSolver {
 
-// src: PDB 1.10.155 (members, the size, 0x30)
-struct hknpSolverStep
-{
-	hkPadSpu<int> m_currentStep;
-	hkSimdFloat32 m_intregratePositionFactor;
-	hkPadSpu<int> m_flags;
-};
+struct hknpSolverStep;
 
 // src: PDB 1.10.155 (members, the size, 0x70)
 struct hknpContactFrictionJacobian

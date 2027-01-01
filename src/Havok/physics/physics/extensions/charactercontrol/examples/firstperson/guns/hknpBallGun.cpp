@@ -15,9 +15,7 @@
 // @f4 0x141f8b310  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpBallGun.cpp:189
 extern "C" void hknpWorld_removeBodies(void*, void*, int, int);
 
-struct hknpWorld
-{
-};
+class hknpWorld;
 
 struct hknpBodyQueue
 {

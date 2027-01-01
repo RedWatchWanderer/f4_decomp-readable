@@ -190,22 +190,6 @@ struct hknpManifold : public hknpManifoldBase
     hknpManifoldCollisionCache* m_collisionCache;
 };
 
-struct hknpManifoldStatusEvent : public hknpBinaryBodyEvent
-{
-    enum Status { MANIFOLD_CREATED = 0, MANIFOLD_DESTROYED = 1 };
-
-    hknpManifoldStatusEvent(hknpBodyId idA, hknpBodyId idB)
-        : hknpBinaryBodyEvent(1, sizeof(hknpManifoldStatusEvent), idA, idB)
-    {
-    }
-
-    hkUint32 m_shapeKeys[2];
-    hkUint8 m_status;
-    hknpManifoldCollisionCache* m_manifoldCache;
-    char pad28[8];
-};
-
-
 struct hknpManifoldProcessedEvent : public hknpBinaryBodyEvent
 {
     hknpManifoldProcessedEvent(hknpBodyId idA, hknpBodyId idB)

@@ -164,9 +164,6 @@ public:
 	void onConstraintEnabledSignal(hknpWorld * world, hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> constraintId);
 	hknpWorld* m_subscribedWorld;
 };
-struct hknpBodyIdBaseDiscriminant
-{
-};
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
 	hkArray<unsigned int,hkContainerHeapAllocator> m_words;

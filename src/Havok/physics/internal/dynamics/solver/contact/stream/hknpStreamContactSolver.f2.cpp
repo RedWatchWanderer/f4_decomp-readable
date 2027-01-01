@@ -326,15 +326,6 @@ struct Jac3dFriction
 struct SolveStateHdr { float frictionFraction, firstNormalImpulse; };
 __forceinline int sizeOfSolveState(int numPoints) { return sizeof(SolveStateHdr) + (numPoints - 1) * sizeof(float); }
 
-// src: PC_PDB_2019 (StreamContactSolver::WriterHelperBasic): writing at a plain pointer
-struct WriterHelperBasic
-{
-    template<class T> static __forceinline T* reserve(void* current, int size) { return current; }
-    template<class T> static __forceinline T* reserveBatch(void* current, int n, T*) { return current; }
-    template<class T> static __forceinline void advance(void*& current, int size) { current = hkAddByteOffset(current, size); }
-    template<class T> static __forceinline void advanceBatch(void*& current, int n, T*) { current = hkAddByteOffset(current, n * sizeof(T)); }
-};
-
 template<int NumJacs>
 // src: PC_PDB_2019 stream writer
 struct WriterHelper

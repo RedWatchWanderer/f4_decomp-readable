@@ -253,31 +253,7 @@ struct hknpMotionId : public hkHandle<unsigned int,2147483647,hknpMotionIdBaseDi
 	explicit hknpMotionId(int value) : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>(value) {}
 	hknpMotionId(const hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>(handle) {}
 };
-class hknpBody
-{
-public:
-	enum SpuFlagsEnum {};
-	hkTransformf m_transform;
-	hknpCollisionFlags m_flags;
-	unsigned int m_collisionFilterInfo;
-	const hknpShape* m_shape;
-	hkAabb16 m_aabb;
-	hknpBodyId m_id;
-	hknpBodyId m_nextAttachedBodyId;
-	hknpMotionId m_motionId;
-	unsigned int m_broadPhaseId;
-	hknpMaterialId m_materialId;
-	hknpBodyQualityId m_qualityId;
-	unsigned char m_timAngle;
-	unsigned short m_maxTimDistance;
-	unsigned short m_maxContactDistance;
-	unsigned int m_indexIntoActiveListOrDeactivatedIslandId;
-	hkHalf m_radiusOfComCenteredBoundingSphere;
-	hkFlags<hknpBody::SpuFlagsEnum,unsigned char> m_spuFlags;
-	unsigned char m_shapeSizeDiv16;
-	hkPackedUnitVector<4> m_motionToBodyRotation;
-	unsigned __int64 m_userData;
-};
+class hknpBody;
 struct hknpShapeKeyPath
 {
 	unsigned int m_key;
@@ -1190,11 +1166,6 @@ struct hknpCollisionQuery {
     hknpQueryFilterData m_filterData;          // 0x08
     hkUint8 m_levelOfDetail;                   // 0x18
     hkUint8 m_pad19[7];                        // 0x19
-};
-
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
 };
 
 class hknpBody {
@@ -2161,12 +2132,6 @@ struct hknpQueryFilterData
     hknpMaterialId m_materialId;
     hkUint32 m_collisionFilterInfo;
     hkUint64 m_userData;
-};
-
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
 };
 
 struct hknpShapeQueryInfo

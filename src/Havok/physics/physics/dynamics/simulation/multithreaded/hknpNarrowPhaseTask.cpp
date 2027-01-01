@@ -169,9 +169,7 @@ namespace ns_hkAlgorithm_quickSort_hknpNarrowPhaseTask_ExistingPairsSubTask {
 // addr: 0x1418fb330
 // src: reasoned name
 
-struct ExistingPairsSubTask
-{
-};
+struct ExistingPairsSubTask;
 
 extern "C" void hkAlgorithm_quickSortRecursive_hknpNarrowPhaseTask(ExistingPairsSubTask* arr, int low, int high, Less comp);
 

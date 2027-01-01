@@ -197,9 +197,6 @@ public:
 	void validateManifold() throw();
 	void fireContactRemoved(hknpCharacterProxy::Contact const & contact) const;
 };
-struct hknpBodyIdBaseDiscriminant
-{
-};
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
 	hkArray<unsigned int,hkContainerHeapAllocator> m_words;

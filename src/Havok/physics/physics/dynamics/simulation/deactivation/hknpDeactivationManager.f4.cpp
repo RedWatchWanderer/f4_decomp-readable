@@ -195,8 +195,6 @@ struct __declspec(align(16)) hkAabb16 {
   };
   void operator=(const hkAabb16 &other) { m_packed = other.m_packed; }
 };
-struct hknpMotionId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
 class hknpShape;
 struct hknpBody {
   hkTransformf m_transform;

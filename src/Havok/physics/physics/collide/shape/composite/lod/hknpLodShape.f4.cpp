@@ -240,18 +240,7 @@ struct hknpConstraintIdDiscriminant;
 struct hknpBodyIdDiscriminant;
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-// src: modding community (Havok headers)
-struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> {
-};
 
-
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 // Havok's four-float vector.  src: modding community (Buffout 4 PDB)
 class hkVector4f {
@@ -407,11 +396,7 @@ public:
     hknpSparseCompactMap<unsigned short> m_edgeWeldingMap;    // +30
     unsigned char pad58[0x8];
 };
-// The signals a shape fires when it changes.  src: PC_PDB_2019 (class name); field names src: reasoned
-struct hknpShapeSignals {
-    hkSignal1<const hknpShape*> m_shapeMutated;    // +00
-    hkSignal0 m_shapeDestroyed;                    // +08
-};
+class hknpShapeSignals;
 // The vector of HK_REAL_MAX in all four lanes, from Havok's constant table.  src: reasoned
 extern const __m128 g_vectorfConstants_33_m128_f32_0;
 // A rotation matrix as three columns.  src: modding community (Buffout 4 PDB)

@@ -298,15 +298,6 @@ public:
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
 	hkBool m_isAnyShapeMutated;
 };
-class hkRefCountedProperties
-{
-public:
-	struct Entry;
-	hkArray<hkRefCountedProperties::Entry,hkContainerHeapAllocator> m_entries;
-};
-struct hknpBodyIdBaseDiscriminant
-{
-};
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
 	hkArray<unsigned int,hkContainerHeapAllocator> m_words;
@@ -358,13 +349,7 @@ public:
 	struct PropertyBuffer;
 	struct ScheduledBodyChange;
 	enum ScheduledBodyFlagsEnum {};
-	struct PropertyBuffer
-	{
-		int m_bufferSize;
-		int m_propertySize;
-		hkBitField m_occupancy;
-		void* m_properties;
-	};
+	struct PropertyBuffer;
 	struct ScheduledBodyChange
 	{
 		hknpBodyId m_bodyId;
@@ -789,9 +774,6 @@ public:
 	hkPackedUnitVector<4> m_motionToBodyRotation;
 	unsigned __int64 m_userData;
 };
-struct hknpMotionIdBaseDiscriminant
-{
-};
 class hkpConstraintData : public hkReferencedObject
 {
 public:
@@ -822,15 +804,7 @@ class hkBlockStreamAllocator : public hkReferencedObject
 {
 public:
 };
-class hknpSpaceSplitter : public hkBaseObject
-{
-public:
-	struct Link;
-	hkArray<hknpSpaceSplitter::Link,hkContainerHeapAllocator> m_linksSortedForMultithreadedSolving;
-	hkPadSpu<unsigned int> m_type;
-	hkPadSpu<int> m_numGridCells;
-	hkPadSpu<int> m_numLinks;
-};
+class hknpSpaceSplitter;
 namespace hkBlockStreamBase {
 	class Range
 	{
@@ -1743,8 +1717,7 @@ namespace ns_hkSignal1_unsubscribe_uchar {
 class Signal {
 };
 
-class Info {
-};
+class Info;
 
 struct BoolResult {
     unsigned char value;
@@ -1764,11 +1737,9 @@ Info* hkSignal1_unsubscribe_uchar(Signal* self, Info* object,
 
 // @f4 0x141750550  Havok/common/base/types/hkSignalSlots.hxx:110
 namespace ns_hkSignal0_unsubscribe {
-class hkSignal0 {
-};
+struct hkSignal0;
 
-class Info {
-};
+class Info;
 
 struct BoolResult {
     unsigned char value;

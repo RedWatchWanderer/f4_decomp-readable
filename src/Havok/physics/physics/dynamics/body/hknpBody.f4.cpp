@@ -65,15 +65,6 @@ struct hknpBodyCinfo
 	hkFlags<hknpBody::SpuFlagsEnum,unsigned char> m_spuFlags;
 	hkRefPtr<hkLocalFrame> m_localFrame;
 };
-struct hknpMotionIdBaseDiscriminant
-{
-};
-struct hknpBodyQualityIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
 hknpBodyCinfo::hknpBodyCinfo()
 {
 	m_shape = 0;

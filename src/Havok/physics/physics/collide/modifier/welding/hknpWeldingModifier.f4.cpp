@@ -54,10 +54,7 @@ class hknpMaterial {
     hkHalf m_weldingTolerance;
     char m_contactParameters[52];
 };
-struct hknpShape {
-    char m_referenceAndFlags[20];
-    float m_convexRadius;
-};
+class hknpShape;
 struct hknpTriangleShape;
 struct hknpCdBodyBase {
     const hknpBody *m_body;

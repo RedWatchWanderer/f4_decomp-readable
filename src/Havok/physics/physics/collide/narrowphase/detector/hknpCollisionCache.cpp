@@ -17,7 +17,6 @@ template <int Mode> struct hknpThreadSafetyCheck::Accessor {
   ~Accessor() { m_owner.releaseReadAccess(); }
 };
 
-struct hknpMaterialId : hkHandle<unsigned short, 65535, struct hknpMaterialIdBaseDiscriminant> {};
 class hknpMotion;
 class hknpShape;
 class hknpMaterial {

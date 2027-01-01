@@ -625,9 +625,7 @@ class hknpPostSolveTask : public hkTask
     hknpSolverData *m_solverData;
 
 };
-class hknpActionManager : public hkReferencedObject
-{
-};
+class hknpActionManager;
 class hknpShapeTagCodec : public hkReferencedObject
 {
 };
@@ -2022,11 +2020,7 @@ class hknpSimulationContext;
 template <class T, class U> class hkMap
 {
   public:
-    struct Pair
-    {
-        T m_key;
-        U m_value;
-    };
+    struct Pair;
     Pair *m_element;
     int m_numElems, m_hashMod;
 };
@@ -4258,10 +4252,7 @@ struct hkSignal
 template <typename P0, typename P1>
 struct hkSignal2 : hkSignal
 {
-    struct Slot : hkSlot
-    {
-        virtual void call(P0 p0, P1 p1) = 0;
-    };
+    struct Slot;
     void fire(P0 p0, P1 p1);
 };
 
@@ -7077,12 +7068,6 @@ hknpEventSignal& hknpWorld::getEventSignal(hknpEventType::Enum eventType, hknpBo
 namespace ns_hknpWorld_getActionManager {
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long idx);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-class hkMemoryAllocator {
-public:
-    virtual void Unknown00();
-    virtual void* blockAlloc(int bytes);
-};
 
 struct hkMemoryRouter {
     char pad00[0x58];

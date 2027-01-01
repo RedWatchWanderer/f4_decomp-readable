@@ -18,13 +18,7 @@ public:
     enum ConvexRadiusDisplayMode : int;
 
     // src: PC_PDB_2019 0x141578420
-    struct BuildSurfaceGeometryConfig
-    {
-        ConvexRadiusDisplayMode m_radiusMode;
-        hkBool m_storeShapeKeyInTriangleMaterial;
-        hknpShapeKeyMask* m_shapeKeyMask;
-        int m_levelOfDetail;
-    };
+    struct BuildSurfaceGeometryConfig;
 
 protected:
     hkUint16 m_flags;

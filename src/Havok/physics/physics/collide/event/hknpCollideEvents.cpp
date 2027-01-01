@@ -254,29 +254,10 @@ struct hknpManifoldProcessedEvent : public hknpBinaryBodyEvent
 	hknpManifoldCollisionCache* m_manifoldCache;
 	hkcdManifold4 m_manifold;
 };
-struct hknpBodyIdBaseDiscriminant
-{
-};
 namespace hkcdGsk {
-	struct Cache
-	{
-		unsigned char m_vertexIds[4];
-		unsigned char m_dimAb;
-	};
 }
-struct hknpMaterialIdBaseDiscriminant
-{
-};
 namespace hkBlockStreamBase {
-	struct Block
-	{
-		unsigned int m_numElementsAndBytesUsed;
-		int m_blockIndexInStream;
-		hkBlockStreamBase::Block* m_next;
-		hkBlockStreamAllocator* m_allocator;
-		hkBlockStreamBase::Stream* m_blockStream;
-		unsigned char m_data[4064];
-	};
+	struct Block;
 }
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
