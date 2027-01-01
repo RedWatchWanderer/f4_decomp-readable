@@ -667,10 +667,10 @@ struct StreamObjectMethods {
     void* saved0[2];
     const NiRTTI* (*GetRTTI)(const NiObject*);
     void* saved3[24];
-    void (*LoadObjects)(NiObject*, BSStream*);
-    void (*LinkObjects)(NiObject*, BSStream*);
+    void (*LoadBinary)(NiObject*, BSStream*);
+    void (*LinkObject)(NiObject*, BSStream*);
     void* saved29[4];
-    void (*PostLinkObjects)(NiObject*, BSStream*);
+    void (*PostLinkObject)(NiObject*, BSStream*);
 };
 
 struct NiObject {
@@ -683,7 +683,7 @@ struct StreamMethods {
     void* saved0[12];
     bool (*Begin)(BSStream*);
     void* saved13[4];
-    void (*CompleteLoading)(BSStream*);
+    void (*LoadTopLevelObjects)(BSStream*);
 };
 
 // src: PDB 1.10.155  (BSStream : NiStream)
@@ -737,9 +737,9 @@ bool BSStream::LoadStream() throw()
         unsigned int uiObjects = m_kObjects_m_uiMaxSize;
         for (; m_uiLoad < uiObjects; ++m_uiLoad) {
             NiObject* object = m_kObjects_m_pBase[m_uiLoad];
-            object->methods->LoadObjects(object, this);
+            object->methods->LoadBinary(object, this);
         }
-        methods->CompleteLoading(this);
+        methods->LoadTopLevelObjects(this);
 
         for (; m_uiLink < uiObjects; ++m_uiLink) {
             NiObject* object = m_kObjects_m_pBase[m_uiLink];
@@ -748,7 +748,7 @@ bool BSStream::LoadStream() throw()
                 if (named != nullptr && BSStream_GetObjectReference(this, BSFixedString_QString(&named->name)) != nullptr)
                     continue;
             }
-            object->methods->LinkObjects(object, this);
+            object->methods->LinkObject(object, this);
         }
         for (; m_uiPostLink < uiObjects; ++m_uiPostLink) {
             NiObject* object = m_kObjects_m_pBase[m_uiPostLink];
@@ -757,7 +757,7 @@ bool BSStream::LoadStream() throw()
                 if (named != nullptr && BSStream_GetObjectReference(this, BSFixedString_QString(&named->name)) != nullptr)
                     continue;
             }
-            object->methods->PostLinkObjects(object, this);
+            object->methods->PostLinkObject(object, this);
         }
 
         NiStream_SetSelectiveUpdateFlagsForOldVersions(this);
@@ -1479,7 +1479,7 @@ namespace ns_NiPointer_BSNodeReferences_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1500,7 +1500,7 @@ NiPointer_BSNodeReferences* NiPointer_BSNodeReferences_operator_assign(NiPointer
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1516,7 +1516,7 @@ namespace ns_NiPointer_BSReference_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1537,7 +1537,7 @@ NiPointer_BSReference* NiPointer_BSReference_operator_assign(NiPointer_BSReferen
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

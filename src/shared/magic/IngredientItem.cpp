@@ -2689,11 +2689,11 @@ uint32_t BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash(void*, void** aKey
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash
 
 // @f4 0x1400771c0  shared/magic/IngredientItem.h:84
-struct FakeVtbl { void* pad[128]; void* (*vf)(void*); };
+struct FakeVtbl { void* pad[128]; void* (*GetData)(void*); };
 struct S { FakeVtbl* vtbl; };
 uint32_t IngredientItem_IsFood(S* self)
 {
-    void* p = self->vtbl->vf(self);
+    void* p = self->vtbl->GetData(self);
     return (*(uint8_t*)((char*)p + 4) >> 1) & 1;
 }
 

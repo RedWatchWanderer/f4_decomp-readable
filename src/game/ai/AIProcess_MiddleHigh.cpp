@@ -2607,7 +2607,7 @@ struct Actor
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
     virtual void GetTESModel();
-    virtual void* GetThing();
+    virtual void* GetVisualsRace();
 };
 
 void* ActorUtils_GetWeaponBoneName(void* a, uint32_t b);
@@ -2634,7 +2634,7 @@ void* AIProcess::AIProcess_GetWeaponBone(Actor* arActor, Target** aspBiped, BGSE
 int AIProcess::AIProcess_GetWeaponBone(Actor* arActor, Target** aspBiped, BGSEquipIndex aEquipIndex)
 #endif
 {
-    void* rweaponBoneName = ActorUtils_GetWeaponBoneName(arActor->GetThing(), aEquipIndex.uiIndex);
+    void* rweaponBoneName = ActorUtils_GetWeaponBoneName(arActor->GetVisualsRace(), aEquipIndex.uiIndex);
     if (*aspBiped)
         return BSUtilities_GetObjectByName((*aspBiped)->pRoot, rweaponBoneName, true, true);
     return 0;
@@ -10373,7 +10373,7 @@ struct FlagObject {
 
 struct VTable58 {
     void* unk0;
-    float (*func8)(void* self, void* arg);
+    float (*GetActorValue)(void* self, void* arg);
     float (*func10)(void* self, void* arg);
 };
 
@@ -10412,7 +10412,7 @@ void AIProcess_CheckCachedValueFlags(ThisType* self, Param2* param) {
     void* rbx = BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH;
     void* rdi = BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH;
 
-    float first = param->obj58.vtbl->func8(&param->obj58, rbx);
+    float first = param->obj58.vtbl->GetActorValue(&param->obj58, rbx);
     float second = param->obj58.vtbl->func10(&param->obj58, rdi);
 
     bool bhealthDamaged = second > first;
@@ -15909,7 +15909,7 @@ struct AIProcess {
 
 struct Vtbl {
     uint8_t unk00[0x458];
-    void* (*unk458)(void* self, int a);
+    void* (*Get3D)(void* self, int a);
 };
 
 extern "C" void* AIProcess_AccessClothExtraDataCache(const AIProcess* self, void* arActor)
@@ -15925,7 +15925,7 @@ extern "C" void* AIProcess_AccessClothExtraDataCache(const AIProcess* self, void
         return rbx;
     }
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arActor);
-    void* pactor3d = vtbl->unk458(arActor, 0);
+    void* pactor3d = vtbl->Get3D(arActor, 0);
     if (pactor3d == nullptr) {
         return rbx;
     }

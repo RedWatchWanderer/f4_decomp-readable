@@ -392,7 +392,7 @@ public:
     virtual void unk98();
     virtual void unkA0();
     virtual int getMotionType(hkReferencedObject* body);
-    virtual void setMotionType(hkReferencedObject* body, int motionType, int activation);
+    virtual void setRigidBodyTypeImpl(hkReferencedObject* body, int motionType, int activation);
     virtual void unkB8();
     virtual void setCollisionFilterInfo(hkReferencedObject* body, int filterInfo);
 };
@@ -527,7 +527,7 @@ void hkbAttachmentModifier::detach(const hkbContext& context)
             physics->markForWrite();
             if (!m_attachmentSetup->m_keepMotionType && m_oldMotionType != 0xff
                 && physics->getMotionType(m_attacheeRB) == 0)
-                physics->setMotionType(m_attacheeRB, m_oldMotionType, 0);
+                physics->setRigidBodyTypeImpl(m_attacheeRB, m_oldMotionType, 0);
             physics->setCollisionFilterInfo(m_attacheeRB, m_oldFilterInfo);
             physics->unmarkForWrite();
         }

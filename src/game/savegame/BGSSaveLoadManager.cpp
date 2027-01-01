@@ -414,14 +414,14 @@ typedef void (*VFn_vtable_entry)(void* self);
 
 struct VTable {
     uint8_t unk00[0x90];
-    VFn_vtable_entry func_0x90;
+    VFn_vtable_entry WarnMinimumDiskSpaceNotMet;
 };
 
 extern "C" void BGSSaveLoadManager_CheckAvailableDiskSpace(BGSSaveLoadManager* self)
 {
     void* ptr = BSSaveDataSystemUtility_QInstance();
     VTable* vt = *(VTable**)ptr;
-    vt->func_0x90(ptr);
+    vt->WarnMinimumDiskSpaceNotMet(ptr);
 }
 }   // namespace ns_BGSSaveLoadManager_CheckAvailableDiskSpace
 

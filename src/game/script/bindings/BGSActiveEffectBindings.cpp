@@ -201,7 +201,7 @@ struct ScriptValueHost;
 
 struct ScriptValueHostVtable {
     unsigned char unused[0x38];
-    void* (*GetValue)(ScriptValueHost* self, uint32_t kind, void* arg);   // 0x38
+    void* (*GetHandleForObject)(ScriptValueHost* self, uint32_t kind, void* arg);   // 0x38
 };
 
 struct ScriptValueHost {
@@ -214,9 +214,9 @@ struct VirtualMachine;
 
 struct VirtualMachineVtable {
     unsigned char unused0[0x198];
-    ScriptValueHost* (*GetValueHost)(VirtualMachine* self);               // 0x198
+    ScriptValueHost* (*GetObjectHandlePolicy)(VirtualMachine* self);               // 0x198
     unsigned char unused1[0x1e0 - 0x1a0];
-    void (*ReportError)(VirtualMachine* self, void* error, uint32_t arg, uint32_t mode);  // 0x1e0
+    void (*PostCachedErrorToLogger)(VirtualMachine* self, void* error, uint32_t arg, uint32_t mode);  // 0x1e0
 };
 
 struct VirtualMachine {
@@ -248,8 +248,8 @@ void GameScript_mem_ActiveMagicEffect_StopObjectProfiling(VirtualMachine* apVM, 
     void* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 
     if (pprofiler) {
-        ScriptValueHost* host = apVM->vtable->GetValueHost(apVM);
-        GameScript_Profiler_UnregisterObjectForProfile(pprofiler, host->vtable->GetValue(host, 0xa3, apSelf));
+        ScriptValueHost* host = apVM->vtable->GetObjectHandlePolicy(apVM);
+        GameScript_Profiler_UnregisterObjectForProfile(pprofiler, host->vtable->GetHandleForObject(host, 0xa3, apSelf));
     } else {
         CachedErrorMessage error;
         BSScript_ICachedErrorMessage_ctor(&error);
@@ -257,7 +257,7 @@ void GameScript_mem_ActiveMagicEffect_StopObjectProfiling(VirtualMachine* apVM, 
         error.message = "Script profiling is disabled - profiling request ignored";
         BSFixedString_ctor(&error.text);
 
-        apVM->vtable->ReportError(apVM, &error, auiStackID, 1);
+        apVM->vtable->PostCachedErrorToLogger(apVM, &error, auiStackID, 1);
 
         BSFixedString_dtor(&error.text);
         BSScript_ICachedErrorMessage_dtor(&error);
@@ -286,9 +286,9 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
     void (*precedingMethods[27])();
-    void (*bindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
+    void (*BindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
     void (*nextMethod)();
-    void (*setCallableFromTasklets)(PapyrusVM*, const char*, const char*, bool);
+    void (*SetCallableFromTasklets)(PapyrusVM*, const char*, const char*, bool);
 };
 struct PapyrusVM {
     const VMDispatch* methods;
@@ -397,26 +397,26 @@ void GameScript_BindActiveEffectToScript(PapyrusVM** apVM)
     typedef BSScript::NativeFunction0<ActiveEffect, void> Command;
     const char* object = "ActiveMagicEffect";
     MemoryContext registration(NativeRegistration);
-    (*apVM)->methods->bindNativeMethod(*apVM, new Command("Dispel", object, GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagicEffect_Dispel, BSScript_NativeFunction0_ActiveEffect_void_vftable));
+    (*apVM)->methods->BindNativeMethod(*apVM, new Command("Dispel", object, GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagicEffect_Dispel, BSScript_NativeFunction0_ActiveEffect_void_vftable));
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction0_ActiveEffect_EffectSetting_ctor(storage, "GetBaseObject", object, GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_GetBaseObject_ActiveMagicEffect_GetBaseObject, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction0_ActiveEffect_Actor_ctor(storage, "GetCasterActor", object, GameScript_mem_ActiveMagicEffect_GetCasterActor, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction0_ActiveEffect_Actor_ctor(storage, "GetTargetActor", object, GameScript_mem_ActiveMagicEffect_GetTargetActor, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
-    (*apVM)->methods->bindNativeMethod(*apVM, new Command("StartObjectProfiling", object, GameScript_mem_ActiveMagicEffect_StartObjectProfiling, BSScript_NativeFunction0_ActiveEffect_void_vftable));
-    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "StartObjectProfiling", true);
-    (*apVM)->methods->bindNativeMethod(*apVM, new Command("StopObjectProfiling", object, GameScript_mem_ActiveMagicEffect_StopObjectProfiling, BSScript_NativeFunction0_ActiveEffect_void_vftable));
-    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "StopObjectProfiling", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, new Command("StartObjectProfiling", object, GameScript_mem_ActiveMagicEffect_StartObjectProfiling, BSScript_NativeFunction0_ActiveEffect_void_vftable));
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "StartObjectProfiling", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, new Command("StopObjectProfiling", object, GameScript_mem_ActiveMagicEffect_StopObjectProfiling, BSScript_NativeFunction0_ActiveEffect_void_vftable));
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "StopObjectProfiling", true);
     registration.restore();
 }
 }   // namespace ns_GameScript_BindActiveEffectToScript
@@ -935,7 +935,7 @@ struct SinkVTable {
     void* slot_20;
     void* slot_28;
     void* (*current)(IObjectHandlePolicy* self);
-    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
+    void* (*GetHandleForObject)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
 struct IObjectHandlePolicy {
     SinkVTable* vtable;
@@ -955,7 +955,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
+    bool (*GetTypeIDForScriptObject)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -996,7 +996,7 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(IVirtualMachine* self);
+    void* (*GetObjectBindPolicy)(IVirtualMachine* self);
 };
 struct IVirtualMachine {
     SourceVTable* vtable;
@@ -1013,10 +1013,10 @@ void BSScript_Internal_BindCObject_Actor_BGSActiveEffectBindings(BSTSmartPointer
         held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
-        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+    if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
         }
     }
     if (held) {

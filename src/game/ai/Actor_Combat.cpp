@@ -2907,7 +2907,7 @@ struct TBO_InstanceData
 struct WeaponData
 {
     virtual void vf0() throw();
-    virtual void vf1() throw();
+    virtual void DeleteThis() throw();
     long m_uiRefCount;
     uint8_t padc[0x2c];
     int attackState;
@@ -2961,7 +2961,7 @@ int Actor::GetAttackState(BGSEquipIndex aEquipIndex) const
         long n = _InterlockedDecrement(&w->m_uiRefCount);
         if (n == 0)
         {
-            w->vf1();
+            w->DeleteThis();
         }
     }
     TBO_InstanceData* inst = weapon.Item_spInstanceData;

@@ -2134,7 +2134,7 @@ public:
     virtual void GetEscortTargets();
     virtual void CheckGuardWarnTargets();
     virtual void GetWarningToLeave();
-    virtual uint32_t GetTypeValue();  // 17
+    virtual uint32_t GetNumParamsExpected();  // 17
     virtual void QExpectedParamType();
     virtual void QExpectedParamName();
     virtual void GetParamRequired();
@@ -2281,7 +2281,7 @@ void TESCustomPackageData::BuildFleeProcedureTree()
     BGSProcedureTreeProcedure_SetProcedure(procedure, package);
     pProcedureTree = procedure;
     package->Initialize(true);
-    BGSProcedureBase_ParameterArray_PresizeAndNull(package->data, package->GetTypeValue());
+    BGSProcedureBase_ParameterArray_PresizeAndNull(package->data, package->GetNumParamsExpected());
     BGSProcedureBase_ParameterArray_SetParamByUID(package->data, 0, 0);
     BGSProcedureBase_ParameterArray_SetParamByUID(package->data, 3, 1);
     BGSProcedureBase_ParameterArray_SetParamByUID(package->data, 4, 2);

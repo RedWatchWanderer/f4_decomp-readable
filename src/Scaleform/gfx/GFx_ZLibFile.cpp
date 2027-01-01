@@ -967,14 +967,14 @@ struct MemoryHeap {
     virtual void Realloc() {}
     virtual void Free() {}
     virtual void slot13() {}
-    virtual void dispatch(void* target, int factor, int count) {}
+    virtual void AllocAutoHeap(void* target, int factor, int count) {}
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_ZLibAllocFunc(void* opaque, unsigned int items, unsigned int size)
 {
-    Scaleform_Memory_pGlobalHeap->dispatch(opaque, size * items, 0);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(opaque, size * items, 0);
 }
 }   // namespace ns_Scaleform_GFx_ZLibAllocFunc
 

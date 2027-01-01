@@ -850,7 +850,7 @@ struct VisitorVtable {
     void (*visit)(Visitor*, int32_t*);          // 0x08
     void (*slot2)(Visitor*);                    // 0x10
     void (*slot3)(Visitor*);                    // 0x18
-    void (*getCount)(Visitor*, int32_t*);       // 0x20
+    void (*DoRead)(Visitor*, int32_t*);       // 0x20
 };
 
 // The visitor object.  src: reasoned name
@@ -878,7 +878,7 @@ extern "C" void BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(Container* conta
 bool Visitor_VisitEntries(Visitor* visitor, Container* container)
 {
     int32_t isize;
-    visitor->vtable->getCount(visitor, &isize);
+    visitor->vtable->DoRead(visitor, &isize);
     BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(container, (uint32_t)isize);
 
     for (uint32_t i = 0; i < (uint32_t)isize; ++i) {

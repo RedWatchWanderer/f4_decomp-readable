@@ -179,7 +179,7 @@ struct EntryDB
 struct NiObjectVftable
 {
     void (*destructor)(void*);
-    void (*deleteThis)(void*);
+    void (*DeleteThis)(void*);
 };
 
 struct NiRefObject
@@ -226,7 +226,7 @@ LockpickingMenu::~LockpickingMenu()
         this->spLockRoot = nullptr;
         unsigned int newRefCount = _InterlockedDecrement(&lockRoot->m_uiRefCount);
         if (newRefCount == 0)
-            lockRoot->vftable->deleteThis(lockRoot);
+            lockRoot->vftable->DeleteThis(lockRoot);
     }
 
     LockpickingMenu_CleanupMenu(this);
@@ -246,7 +246,7 @@ LockpickingMenu::~LockpickingMenu()
     {
         unsigned int remainingRefCount = _InterlockedDecrement(&remainingRoot->m_uiRefCount);
         if (remainingRefCount == 0)
-            remainingRoot->vftable->deleteThis(remainingRoot);
+            remainingRoot->vftable->DeleteThis(remainingRoot);
     }
 
     void* pickEntry = this->hPickModel;

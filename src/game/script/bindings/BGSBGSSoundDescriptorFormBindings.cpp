@@ -601,7 +601,7 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
   void (*precedingMethods[27])();
-  void (*bindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
+  void (*BindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
 };
 struct PapyrusVM {
   const VMDispatch *methods;
@@ -725,11 +725,11 @@ void GameScript_BindBGSSoundDescriptorFormToScript(PapyrusVM** apVM) {
         BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr = GameScript_SoundCallbackMgr_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_SoundCallbackMgr);
     void* storage = NativeFunctionBase::operator new(sizeof(PlayNative));
     NativeFunctionBase* play = storage ? BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm(storage, "Play", "Sound", GameScript_mem_Sound_Play, apVM) : 0;
-    (*apVM)->methods->bindNativeMethod(*apVM, play);
-    (*apVM)->methods->bindNativeMethod(*apVM, new WaitNative(apVM));
-    (*apVM)->methods->bindNativeMethod(*apVM,
+    (*apVM)->methods->BindNativeMethod(*apVM, play);
+    (*apVM)->methods->BindNativeMethod(*apVM, new WaitNative(apVM));
+    (*apVM)->methods->BindNativeMethod(*apVM,
         new StaticSoundNative<decltype(&GameScript_st_Sound_StopInstance)>("StopInstance", GameScript_st_Sound_StopInstance, BSScript_NativeFunction1_vftable_StaticFunctionTag_uint_2, 1));
-    (*apVM)->methods->bindNativeMethod(*apVM,
+    (*apVM)->methods->BindNativeMethod(*apVM,
         new StaticSoundNative<decltype(&GameScript_st_Sound_SetInstanceVolume)>("SetInstanceVolume", GameScript_st_Sound_SetInstanceVolume, BSScript_NativeFunction2_vftable_uint_float, 2));
     registration.restore();
 }

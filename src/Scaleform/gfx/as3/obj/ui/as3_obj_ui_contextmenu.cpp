@@ -4014,7 +4014,7 @@ struct ScaleformHeap;
 struct HeapDispatch
 {
     void (*otherOperations[12])();
-    void (*free)(ScaleformHeap* heap, void* storage);
+    void (*Free)(ScaleformHeap* heap, void* storage);
 };
 
 struct ScaleformHeap
@@ -4031,7 +4031,7 @@ ResourceNode* Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_scalar_deleting_dtor(Re
     if (flags & 1)
     {
         ScaleformHeap* heap = Scaleform_Memory_pGlobalHeap;
-        heap->dispatch->free(heap, node);
+        heap->dispatch->Free(heap, node);
     }
     return node;
 }

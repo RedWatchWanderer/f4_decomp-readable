@@ -924,13 +924,13 @@ struct Target {
     virtual void vf21() = 0;
     virtual void vf22() = 0;
     virtual void vf23() = 0;
-    virtual void vf24(int,int,int,int,int) = 0;
+    virtual void queryAabbImpl(int,int,int,int,int) = 0;
 };
 struct DecoratorShape {
     long long unk00, unk08, unk10, unk18, unk20, unk28;
     Target* target;
 };
-void hknpDecoratorShape_queryAabbImpl_hknpCollisionQueryCollector(DecoratorShape* shape,int a,int b,int c,int d,int e) { shape->target->vf24(a,b,c,d,e); }
+void hknpDecoratorShape_queryAabbImpl_hknpCollisionQueryCollector(DecoratorShape* shape,int a,int b,int c,int d,int e) { shape->target->queryAabbImpl(a,b,c,d,e); }
 
 // @f4 0x1418979e0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:160
 namespace ns_hknpDecoratorShape_buildMassProperties {

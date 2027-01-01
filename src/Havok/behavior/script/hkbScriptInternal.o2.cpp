@@ -10335,13 +10335,13 @@ struct CodeGenerator
 struct CompilerStateInterface
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void signalError();
 };
 
 
 void CodeGenerator::signalError()
 {
-    m20->vf1();
+    m20->signalError();
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal
 

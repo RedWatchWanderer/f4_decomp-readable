@@ -420,7 +420,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t FinishLoadGameImpl() = 0;
 };
 class DispatchInterface_20 {
 public:
@@ -438,7 +438,7 @@ public:
 
 uint64_t RefrInteraction_FinishLoadGame(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->FinishLoadGameImpl();
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x18);
     if (value3 == 0) {
         return callResult1;

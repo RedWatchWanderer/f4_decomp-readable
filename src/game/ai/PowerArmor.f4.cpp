@@ -1858,7 +1858,7 @@ public:
     virtual void VirtualSlot133();
     virtual void VirtualSlot134();
     virtual void VirtualSlot135();
-    virtual void VirtualSlot136(void* apUnknown, bool abUnknown);
+    virtual void Set3D(void* apUnknown, bool abUnknown);
     virtual void VirtualSlot137();
     virtual void VirtualSlot138();
     virtual void VirtualSlot139();
@@ -1898,7 +1898,7 @@ public:
     virtual void VirtualSlot173();
     virtual void VirtualSlot174();
     virtual void VirtualSlot175();
-    virtual void VirtualSlot176();
+    virtual void Disable();
 
     void* pUnknown030;
     void* pUnknown038;
@@ -1960,8 +1960,8 @@ void PowerArmor::HandleKill(Actor& arWearer)
         NiPointer<TESObjectREFR> sparmorFurniture;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(harmorFurniture, sparmorFurniture);
         if (sparmorFurniture) {
-            sparmorFurniture->VirtualSlot136(nullptr, true);
-            sparmorFurniture->VirtualSlot176();
+            sparmorFurniture->Set3D(nullptr, true);
+            sparmorFurniture->Disable();
             if (armorState == 3) {
                 BGSDynamicPersistenceManager* pManager = BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
                 pManager->DemoteReference(sparmorFurniture, GetPowerArmorRace(), false);

@@ -2707,7 +2707,7 @@ public:
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
     virtual void ReservedSlot32() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Draw(uint64_t) = 0;
 };
 
 uint64_t Scaleform_Render_HAL_Draw(uint64_t self, uint64_t i, uint64_t data)
@@ -2720,7 +2720,7 @@ uint64_t Scaleform_Render_HAL_Draw(uint64_t self, uint64_t i, uint64_t data)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value1 = i;
     localState1.value2 = data;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(self)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(self)->Draw(reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
 
@@ -7408,7 +7408,7 @@ struct StereoImplBase;
 struct TransformEvaluatorMethods
 {
     void (*precedingMethods[3])(StereoImplBase*);
-    void (*Evaluate)(StereoImplBase*, const Transform*, float, Transform*, Transform*, float);
+    void (*GetStereoProj)(StereoImplBase*, const Transform*, float, Transform*, Transform*, float);
 };
 
 struct StereoImplBase
@@ -7438,13 +7438,13 @@ Transform* MatrixState::updateStereoProjection(float factor)
         if (S3DDisplay == 1)
         {
             Transform* output = &Proj3DLeft;
-            evaluator->methods->Evaluate(evaluator, &Proj3D, offset, output, 0, factor);
+            evaluator->methods->GetStereoProj(evaluator, &Proj3D, offset, output, 0, factor);
             return output;
         }
         if (S3DDisplay == 2)
         {
             Transform* output = &Proj3DRight;
-            evaluator->methods->Evaluate(evaluator, &Proj3D, offset, 0, output, factor);
+            evaluator->methods->GetStereoProj(evaluator, &Proj3D, offset, 0, output, factor);
             return output;
         }
     }

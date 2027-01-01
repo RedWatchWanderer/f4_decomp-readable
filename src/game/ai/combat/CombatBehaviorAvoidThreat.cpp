@@ -16367,7 +16367,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -16390,7 +16390,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyAvoidThreat(Holder* holde
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -16689,7 +16689,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -16724,7 +16724,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextAvoidThreat(Owner* own
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }

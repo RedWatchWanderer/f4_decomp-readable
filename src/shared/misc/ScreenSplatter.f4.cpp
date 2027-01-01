@@ -207,7 +207,7 @@ class NiNode : public NiAVObject {
 public:
     struct Dispatch {
         void* otherMethods[58];
-        void (*Attach)(NiNode*, NiAVObject*, bool);
+        void (*AttachChild)(NiNode*, NiAVObject*, bool);
     };
     Dispatch* methods;
 };
@@ -249,7 +249,7 @@ void ScreenSplatter::Activate(unsigned auiCount, float afDuration, ScreenSplatte
             BSSplatterExtraData* extra = new BSSplatterExtraData(splatterData);
             NiObjectNET_AddExtraData(pnode, extra);
             NiObjectNET_SetName_2(pnode, BSFixedString("ScreenSplatterRoot"));
-            ScreenSplatter_spRoot->methods->Attach(ScreenSplatter_spRoot, pnode, true);
+            ScreenSplatter_spRoot->methods->AttachChild(ScreenSplatter_spRoot, pnode, true);
             BSBloodSplatterShaderProperty_SetFadeSourceRecurse(pnode, &extra->data.fAlpha);
             NiUpdateData UpdateData;
             NiAVObject_Update(ScreenSplatter_spRoot, UpdateData);

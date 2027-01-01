@@ -883,7 +883,7 @@ public:
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsNPCollisionObject();
+    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
 };
 
 
@@ -978,7 +978,7 @@ BSVisitControl TraverseScenegraphNPCollision(
     BSVisitControl econtrol = continueTraversal;
     if (apAVObject) {
         NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
-        if (pcolObj && pcolObj->IsNPCollisionObject()) {
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject()) {
             econtrol = visitor(static_cast<bhkNPCollisionObject*>(pcolObj));
         }
         if (econtrol == SkipChildren) {

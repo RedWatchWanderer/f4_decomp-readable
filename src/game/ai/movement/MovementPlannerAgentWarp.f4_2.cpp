@@ -108,11 +108,11 @@ public:
 struct IMovementState {
     struct Methods {
         void* identity[2];
-        void (*getPathingLocation)(IMovementState*, BSPathingLocation&);
+        void (*DoGetPathingLocation)(IMovementState*, BSPathingLocation&);
         void* orientationAndSpeed[8];
-        float (*getMovementRadius)(IMovementState*);
+        float (*DoGetMovementRadius)(IMovementState*);
         void* dimensions[2];
-        float (*getMovementHeight)(IMovementState*);
+        float (*DoGetMovementHeight)(IMovementState*);
     } *methods;
 };
 class Actor {
@@ -261,7 +261,7 @@ bool MovementPlannerAgentWarp::BuildBackwardRequest(BSTSmartPointer<BSPathingReq
     bool result = false;
     if (pActor) {
         BSPathingLocation backwardEndLoc;
-        pMovementState->methods->getPathingLocation(pMovementState,backwardEndLoc);
+        pMovementState->methods->DoGetPathingLocation(pMovementState,backwardEndLoc);
         FindTriangleForLocationTraversableFilter filter(pActor->GetTraversalFlags(),0.0f,64.0f);
         backwardEndLoc.ResolveToClosestNavmeshAndTriangle(filter);
         BSPathingLocation backwardStartLoc;
@@ -295,9 +295,9 @@ bool MovementPlannerAgentWarp::BuildBackwardRequest(BSTSmartPointer<BSPathingReq
             BSPathingRequest* request=aspOutRequest.ptr;
             if (Actor_DoesSwim(pActor)) request->ActorAttributes.ucTraversalFlags |= ::BSPathingActorAttributes::CAN_SWIM;
             else request->ActorAttributes.ucTraversalFlags &= ~::BSPathingActorAttributes::CAN_SWIM;
-            float radius = pActor->movement.methods->getMovementRadius(&pActor->movement);
+            float radius = pActor->movement.methods->DoGetMovementRadius(&pActor->movement);
             aspOutRequest->ActorAttributes.fRadius = radius;
-            float height = pActor->movement.methods->getMovementHeight(&pActor->movement);
+            float height = pActor->movement.methods->DoGetMovementHeight(&pActor->movement);
             aspOutRequest->ActorAttributes.fHeight = height;
             BSPathingRequest_SetActorLockData(aspOutRequest.ptr,&arPreviousRequest.ActorAttributes.spLockData);
         }

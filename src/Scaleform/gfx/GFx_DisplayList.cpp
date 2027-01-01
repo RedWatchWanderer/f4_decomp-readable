@@ -2868,7 +2868,7 @@ public:
     void *prefix[66];
     void *(*movieDef)(DisplayObjectBase *);
     void *transform[2];
-    Render::TreeContainer *(*container)(DisplayObjectBase *);
+    Render::TreeContainer *(*GetRenderContainer)(DisplayObjectBase *);
   };
   Methods *methods;
   char objectData[24];
@@ -2907,7 +2907,7 @@ void DisplayList::RemoveFromRenderTree(DisplayObjectBase *owner, size_t index) {
     void *movie = entry.pCharacter->Movie();
     Scaleform_GFx_MovieImpl_AddMovieDefToKillList(movie, entry.pCharacter->GetMovieDef());
   }
-  TreeContainer *container = owner->methods->container(owner);
+  TreeContainer *container = owner->methods->GetRenderContainer(owner);
 
   if (entry.MaskTreeIndex == invalid) {
 

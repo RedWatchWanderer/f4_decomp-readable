@@ -3602,7 +3602,7 @@ public:
         void (*formAndReferenceSlots[140])();
         NiAVObject* (*Get3D)(const TESObjectREFR*);
         void (*referenceSlots[4])();
-        TESRace* (*GetRace)(const TESObjectREFR*);
+        TESRace* (*GetVisualsRace)(const TESObjectREFR*);
     };
 
     const VTable* vtable;
@@ -3690,7 +3690,7 @@ void AddBoneTint(TESObjectREFR* reference, int regionID)
     {
         unsigned int count = 0;
         BSFixedString pBones[MaxTintBones];
-        const TESRace* prace = reference->vtable->GetRace(reference);
+        const TESRace* prace = reference->vtable->GetVisualsRace(reference);
         if (prace)
         {
             const BGSCharacterMorph::FacialBoneRegion* pregion = prace->GetFacialBoneRegion(static_cast<unsigned int>(regionID));

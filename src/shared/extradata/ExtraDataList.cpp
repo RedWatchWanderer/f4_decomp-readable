@@ -5264,7 +5264,7 @@ struct ResolverVTable {
     VTableSlot slot20, slot21, slot22, slot23, slot24, slot25, slot26, slot27;
     VTableSlot slot28, slot29, slot2a, slot2b, slot2c, slot2d, slot2e, slot2f;
     VTableSlot slot30, slot31, slot32;
-    void* (*resolveReference)(void* self);
+    void* (*IsReference)(void* self);
 };
 
 struct ReferenceResolver {
@@ -5292,7 +5292,7 @@ uint32_t* ExtraDataList_GetEnableStateParent(GameForm* form, uint32_t* __restric
                 GameForm* pmissing = ExtraDataList_GetExtraData(form, EXTRA_MISSING_REF_IDS);
                 ReferenceResolver* resolver = TESForm_GetFormByNumericID(pmissing->sourceId);
                 if (resolver) {
-                    void* pref = resolver->vtable->resolveReference(resolver);
+                    void* pref = resolver->vtable->IsReference(resolver);
                     if (pref) {
                         uint32_t resolved;
                         uint32_t* result = TESObjectREFR_GetHandle(pref, &resolved);

@@ -63,7 +63,7 @@ uint64_t PathIdleData_Write(uint64_t self, uint64_t arStream)
 // @f4 0x142567ab0  bspathfinding/PathFollowerStatePlayIdle.cpp:41
 struct BSPathingStreamRead {
     virtual void vf0() = 0;
-    virtual void DoRead_2(float* out) = 0;
+    virtual void DoRead(float* out) = 0;
     virtual void vf2() = 0;
     virtual void vf3() = 0;
     virtual void vf4() = 0;
@@ -90,7 +90,7 @@ struct PathIdleData { // src: PDB 1.10.155
 void PathIdleData_Read(PathIdleData* self, BSPathingStreamRead* arStream) { // PathIdleData::Read // src: PDB 1.10.155
     MovementCorrection_Read(self->Correction, arStream);
     IdleResultMovementData_Read(self->IdleData, arStream);
-    arStream->DoRead_2(&self->StrafingZAngle);
+    arStream->DoRead(&self->StrafingZAngle);
     arStream->DoRead_11(&self->UsingGoalAngle);
     arStream->DoRead_11(&self->StrafingIdle);
 }
@@ -306,7 +306,7 @@ struct BSPathingStreamRead
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void unk50(bool* needed);
+    virtual void DoRead(bool* needed);
     virtual void unk58();
     virtual void DoReadNumericID(void* data);
 };
@@ -314,7 +314,7 @@ struct BSPathingStreamRead
 void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPathingStreamRead* source)
 {
     bool needed = false;
-    source->unk50(&needed);
+    source->DoRead(&needed);
     if (needed) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

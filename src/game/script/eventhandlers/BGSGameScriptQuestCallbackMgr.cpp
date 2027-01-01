@@ -745,7 +745,7 @@ struct StreamVtbl {
     void* unk10;
     void* unk18;
     void* unk20;
-    uint32_t (*write)(BSStorage* self, uint32_t size, void* data);  // +0x28
+    uint32_t (*Write)(BSStorage* self, uint32_t size, void* data);  // +0x28
 };
 
 struct BSStorage {
@@ -800,7 +800,7 @@ bool WaitingOnQuestStageScripts::Save(BSStorage* arkStorage) {
             buf->pHead += 4;
         }
     } else {
-        r = arkStorage->vtbl->write(arkStorage, 4, &value);
+        r = arkStorage->vtbl->Write(arkStorage, 4, &value);
     }
 
     bool bretVal = (r == 0);

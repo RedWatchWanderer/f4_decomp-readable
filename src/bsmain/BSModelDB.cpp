@@ -3283,7 +3283,7 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1(void*);
+    virtual void* DeleteThis(void*);
     unsigned int m_uiRefCount; // +0x8
 };
 
@@ -3314,7 +3314,7 @@ int BSResource_EntryDBBase_RegisterAt_BSModelDB(Object* arNameID, void* arData, 
             long count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
             if (count0 == 0)
             {
-                value6->vf1(value5);
+                value6->DeleteThis(value5);
             }
         }
     }

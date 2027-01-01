@@ -382,7 +382,7 @@ uint32_t NiBSplineColorInterpolator::GetDegree(uint16_t usChannel) const
 // The check slot at 0x1e8.  src: reasoned name
 struct CheckVTable {
     void* unknown[0x3d];
-    int32_t (*Test)(void* self, uint32_t value);  // 0x1e8
+    int32_t (*GetControlPointCount)(void* self, uint32_t value);  // 0x1e8
 };
 
 // The object carrying the check table.  src: reasoned name
@@ -395,7 +395,7 @@ struct CheckObject {
 bool CheckObject_IsEmpty(CheckObject* self, uint16_t id)
 {
     for (uint16_t zero = 0; zero == id; ++zero)
-        return self->vtable->Test(self, 0) == 0;
+        return self->vtable->GetControlPointCount(self, 0) == 0;
 
     return false;
 }
@@ -477,7 +477,7 @@ void NiBSplineColorInterpolator_dtor(void)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -498,7 +498,7 @@ RefCell42a* NiPointer_NiBSplineData_operator_assign_NiBSplineColorInterpolator(R
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

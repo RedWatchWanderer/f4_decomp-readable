@@ -2131,7 +2131,7 @@ public:
     virtual void Unk_014();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual const BSPathingRequest* QPathingRequest() const;
+    virtual const BSPathingRequest* GetRequest() const;
 
     unsigned int hActor;                                // +0x010
     unsigned int eState;                                     // +0x014
@@ -2429,7 +2429,7 @@ void CombatBehaviorSideswipe::Update()
         }
 
         spSearchData = 0;
-        const BGSWorldLocation kDestination(spPath->QPathingRequest()->kDestination);
+        const BGSWorldLocation kDestination(spPath->GetRequest()->kDestination);
         CombatBehaviorAccessors::GetCombatState()->ModifyUnreachableTargetDistance(
             0, kDestination, spTargetLocationSearch->fMaxDistance, true);
         CombatBehaviorThread* const pThread = CombatBehaviorController_pCurrentThread;

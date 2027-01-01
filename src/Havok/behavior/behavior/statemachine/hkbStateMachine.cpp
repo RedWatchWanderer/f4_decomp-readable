@@ -45,7 +45,7 @@
 namespace ns_hkbStateMachine_collectBindables {
 
 struct VisitorVtable {
-    void (*accept)(void* self, void* arg);
+    void (*collectBindable)(void* self, void* arg);
 };
 
 struct hkbBindableCollector {
@@ -68,7 +68,7 @@ struct hkbStateMachine {
 
 void hkbStateMachine_collectBindables(hkbStateMachine* container, hkbBindableCollector& collector)
 {
-    collector.vtable->accept(&collector, container);
+    collector.vtable->collectBindable(&collector, container);
 
     int count = container->m_states_m_size;
     for (int i = 0; i < count; ++i) {
@@ -8310,7 +8310,7 @@ struct hkbEventQueue_enqueueWithInternalId_hkbEventProperty_VTable {
     void* unk08;
     void* unk10;
     void* unk18;
-    uint32_t (*func20)(void* self, uint32_t value);
+    uint32_t (*getExternal)(void* self, uint32_t value);
 };
 
 struct hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Obj {
@@ -8326,7 +8326,7 @@ extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEventProperty(void* self,
     *reinterpret_cast<uint32_t*>(local + 0x00) = v0;
     *reinterpret_cast<uint64_t*>(local + 0x08) = v8;
     if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(local + 0x00) = obj->vtable->func20(obj, v0);
+        *reinterpret_cast<uint32_t*>(local + 0x00) = obj->vtable->getExternal(obj, v0);
     }
     hkQueue_hkbEvent_enqueue(self, local);
 }

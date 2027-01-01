@@ -9990,11 +9990,11 @@ static __forceinline void UpdateRoot(NiAVObject *root, NiCamera *camera) {
 class PlayerCharacter;
 struct PlayerMethods {
   void *beforeUpdate[108];
-  void (*updateAnimation)(PlayerCharacter *, float);
+  void (*UpdateRefLight)(PlayerCharacter *, float);
   void *referenceMethods[30];
   NiAVObject *(*Get3D)(PlayerCharacter *, bool);
   void *actorMethods[158];
-  void (*updateRoot)(PlayerCharacter *);
+  void (*UpdateActor3DPosition)(PlayerCharacter *);
 };
 // The movement query returns a full integer at slot 36.
 struct StateMethods {
@@ -10019,7 +10019,7 @@ void PlayerCharacter::UpdateScenegraph() {
   const StateMethods *movement = *reinterpret_cast<const StateMethods *const *>(&state);
   if (movement->GetSitSleepState(state) == 0 && !Actor_ShouldBeRagdolled(this))
     FootIKUtils::ApplyFootIKErrorFeedback(*this);
-  methods()->updateRoot(this);
+  methods()->UpdateActor3DPosition(this);
   NiAVObject *root = methods()->Get3D(this, false);
   if (root) {
     NiPoint3 rootOffset;
@@ -10052,7 +10052,7 @@ void PlayerCharacter::UpdateScenegraph() {
   root = methods()->Get3D(this, true);
   if (root)
     UpdateRoot(root, DrawWorld_Q1stPersonCamera());
-  methods()->updateAnimation(this, appTimer_fDelta);
+  methods()->UpdateRefLight(this, appTimer_fDelta);
   if (root) {
     NiAVObject *child = 0;
     NiNode *node = root->IsNode();
@@ -15657,7 +15657,7 @@ class PlayerCharacter;
 
 struct PlayerCharacterVTable {
     unsigned char reserved[0x760];
-    void (*HandleNote)(PlayerCharacter* apSelf, TESForm* apNote, int aiValue, bool abFlag);
+    void (*PickUpObject)(PlayerCharacter* apSelf, TESForm* apNote, int aiValue, bool abFlag);
 };
 
 class PlayerCharacter {
@@ -15678,7 +15678,7 @@ void PlayerCharacter::AddNote(TESForm* apNote) {
         break;
     case 0x40: {
         PlayerCharacterVTable* vtable = *(PlayerCharacterVTable**)this;
-        vtable->HandleNote(this, apNote, 1, true);
+        vtable->PickUpObject(this, apNote, 1, true);
         break;
     }
     }
@@ -16080,7 +16080,7 @@ struct PlayerCharacter;
 struct PlayerVtbl
 {
     void* slots0[214];
-    void (*unk6b0)(PlayerCharacter* self, TESFaction* apFaction, bool abViolent, unsigned int auiValue);
+    void (*SetCrimeGoldValue)(PlayerCharacter* self, TESFaction* apFaction, bool abViolent, unsigned int auiValue);
     void* slots215[93];
     int (*unk9a0)(PlayerCharacter* self, TESFaction* apFaction);
     int (*unk9a8)(PlayerCharacter* self, TESFaction* apFaction);
@@ -16100,7 +16100,7 @@ unsigned int PlayerCharacter_ModCrimeGoldValue(PlayerCharacter* self, TESFaction
         int itempvalue = (abViolent ? self->vtbl->unk9a0(self, apFaction)
                               : self->vtbl->unk9a8(self, apFaction)) + aiValue;
         uiNewValue = itempvalue > 0 ? itempvalue : 0;
-        self->vtbl->unk6b0(self, apFaction, abViolent, uiNewValue);
+        self->vtbl->SetCrimeGoldValue(self, apFaction, abViolent, uiNewValue);
     }
     return uiNewValue;
 }
@@ -19035,7 +19035,7 @@ extern "C" uint32_t iCrimeMaxNumberofDaysinJail_uValue_str;
 
 struct VTable {
     uint64_t unk_field_1[217];
-    uint32_t (*func_6c8)(void*);
+    uint32_t (*GetCrimeGoldValue)(void*);
 };
 
 struct PlayerCharacter {
@@ -19045,7 +19045,7 @@ struct PlayerCharacter {
 extern "C" uint32_t PlayerCharacter_CalculateDaysInJail(PlayerCharacter* self)
 {
     uint32_t divisor = iCrimeDaysInPrisonMod_uValue_str;
-    uint32_t result = self->vtable->func_6c8(self);
+    uint32_t result = self->vtable->GetCrimeGoldValue(self);
     uint32_t limit = iCrimeMaxNumberofDaysinJail_uValue_str;
     uint32_t ijailsentence = result / divisor;
     if ((int32_t)ijailsentence > (int32_t)limit) {
@@ -19467,7 +19467,7 @@ struct ObjectReferenceVtbl
     void* slots000[0xfe];
     bool (*IsFocusable)(Actor* self);     // 7f0
     void* slot7f8;
-    void (*OnFocusGained)(Actor* self);   // 800
+    void (*StopCombat)(Actor* self);   // 800
 };
 
 struct Actor
@@ -19578,7 +19578,7 @@ void PlayerCharacter::PlayerCharacter_SetActorDoingPlayerCommand(Actor* referenc
         }
         if (reference)
         {
-            reference->vtbl->OnFocusGained(reference);
+            reference->vtbl->StopCombat(reference);
             Actor_DropDogItems(reference);
             reference->pCurrentProcess->AIProcess_CalculateIgnoreCombatState(reference, reference->pCurrentProcess->CurrentPackage_pPackage);
             uint32_t handle;

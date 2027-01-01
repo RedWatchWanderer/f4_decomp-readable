@@ -462,7 +462,7 @@ class TESForm {
 public:
   struct Methods {
     void *slots[87];
-    TBO_InstanceData *(*getData)(const TESForm *);
+    TBO_InstanceData *(*GetBaseInstanceData)(const TESForm *);
   } *methods;
   char formInfo[0x12];
   unsigned char formType;
@@ -542,7 +542,7 @@ void FillResistTypeInfo(const BGSInventoryItem &arItem, const BGSInventoryItem::
     return;
   TBO_InstanceData *data = apStack ? ExtraDataList_GetInstanceData(apStack->spExtra) : 0;
   if (!data)
-    data = armor->methods->getData(armor);
+    data = armor->methods->GetBaseInstanceData(armor);
   BGSObjectInstance instance(armor, data);
   float farmorRating = -1;
   Actor *player = pPlayer;

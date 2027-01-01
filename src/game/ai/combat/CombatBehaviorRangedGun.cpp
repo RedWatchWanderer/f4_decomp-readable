@@ -5669,7 +5669,7 @@ struct BlackboardMember
     struct VTable
     {
         void* slots[4];
-        void (*Destroy)(BlackboardMember* self, void* apData); // +0x20
+        void (*DestroyObject)(BlackboardMember* self, void* apData); // +0x20
     };
     VTable* vtbl;
     char pad08[8];
@@ -5716,7 +5716,7 @@ void CombatBehaviorContextGun::CombatBehaviorContextGun_dtor() throw()
         for (unsigned int i = 0; i < pArray->uiSize; ++i)
         {
             BlackboardMember* pMember = pArray->pData[i];
-            pMember->vtbl->Destroy(pMember, (char*)this + pMember->uiOffset);
+            pMember->vtbl->DestroyObject(pMember, (char*)this + pMember->uiOffset);
         }
     }
 }
@@ -9654,7 +9654,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -9689,7 +9689,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextGun(Owner* owner, BGSS
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }

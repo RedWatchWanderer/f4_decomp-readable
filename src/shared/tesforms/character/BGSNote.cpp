@@ -350,7 +350,7 @@ public:
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t RemoveChange(uint32_t) = 0;
 };
 class DispatchInterface_1a {
 public:
@@ -367,7 +367,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t AddChange(uint32_t) = 0;
 };
 
 void BGSNote_SetHasBeenRead(uint64_t self, uint64_t abRead)
@@ -377,10 +377,10 @@ void BGSNote_SetHasBeenRead(uint64_t self, uint64_t abRead)
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         *reinterpret_cast<uint8_t*>(self + 0x101) = static_cast<uint8_t>(abRead);
         if (!(static_cast<uint8_t>(abRead) == 0)) {
-            reinterpret_cast<DispatchInterface_1a*>(self)->Invoke(0x80000000u);
+            reinterpret_cast<DispatchInterface_1a*>(self)->AddChange(0x80000000u);
             return;
         }
-        reinterpret_cast<DispatchInterface_1e*>(self)->Invoke(0x80000000u);
+        reinterpret_cast<DispatchInterface_1e*>(self)->RemoveChange(0x80000000u);
         return;
     }
     return;

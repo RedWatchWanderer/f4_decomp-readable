@@ -96,7 +96,7 @@ struct BGShkPhonemeControllerVTable {
     void* slot0;
     void* slot1;
     void* slot2;
-    void (*slot3)(BGShkPhonemeController* self, void* data, void* field8);
+    void (*FindTarget)(BGShkPhonemeController* self, void* data, void* field8);
 };
 
 struct BGShkPhonemeController {
@@ -115,7 +115,7 @@ extern "C" uint16_t BSFaceGenUtils_GetFaceGenMorphFromText(void* arg);
 bool BGShkPhonemeController_Init(BGShkPhonemeController* pThis, ConstructionInfo* arCInfo)
 {
     pThis->uiSource = arCInfo->uiSource;
-    pThis->vtable->slot3(pThis, (char*)arCInfo + 0x54, arCInfo->pRoot);
+    pThis->vtable->FindTarget(pThis, (char*)arCInfo + 0x54, arCInfo->pRoot);
     if (arCInfo->field_34) {
         pThis->nTarget = BSFaceGenUtils_GetFaceGenMorphFromText(&arCInfo->field_34);
         return true;
@@ -629,7 +629,7 @@ void BGShkPhonemeController_dtor(uint64_t self)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -650,7 +650,7 @@ RefCell42a* NiPointer_NiRefObject_operator_assign(RefCell42a* self, RefCounted42
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1141,7 +1141,7 @@ public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t) = 0;
+    virtual uint64_t FindTarget(uint64_t, uint64_t, uint64_t) = 0;
 };
 
 uint8_t BShkNonTransformController_Init(uint64_t self, uint64_t arCInfo, uint64_t arg3, uint64_t arg4)
@@ -1149,7 +1149,7 @@ uint8_t BShkNonTransformController_Init(uint64_t self, uint64_t arCInfo, uint64_
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arCInfo + 0x10);
     *reinterpret_cast<uint32_t*>(self + 0x8) = value1;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arCInfo + 0x8);
-    reinterpret_cast<DispatchSlots*>(self)->Invoke((arCInfo + 0x54), value3, arg4);
+    reinterpret_cast<DispatchSlots*>(self)->FindTarget((arCInfo + 0x54), value3, arg4);
     return 1;
 }
 

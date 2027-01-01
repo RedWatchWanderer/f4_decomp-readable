@@ -82,7 +82,7 @@ extern "C" void BSMultiBoundShape_CopyMembers(void* self);
 
 struct VTable {
     uint64_t unk_field_1[48];
-    void (*func180)(void* self, void* arg);
+    void (*SetCenter)(void* self, void* arg);
 };
 
 struct BSMultiBoundAABB {
@@ -96,7 +96,7 @@ extern "C" void BSMultiBoundAABB_CopyMembers(BSMultiBoundAABB* self, void* pDest
 {
     BSMultiBoundShape_CopyMembers(self);
     VTable* vt = *reinterpret_cast<VTable**>(pDest);
-    vt->func180(pDest, reinterpret_cast<uint8_t*>(self) + 0x20);
+    vt->SetCenter(pDest, reinterpret_cast<uint8_t*>(self) + 0x20);
     BSMultiBoundAABB* o = reinterpret_cast<BSMultiBoundAABB*>(pDest);
     o->HalfExtents_x = self->HalfExtents_x;
     o->HalfExtents_y = self->HalfExtents_y;

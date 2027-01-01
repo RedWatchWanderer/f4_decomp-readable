@@ -229,7 +229,7 @@ extern "C" void* IMovementQueryTweenerState_TypeString;
 
 struct VTable {
     void* pTraits;
-    void (*func08)(void*, void*, void*);
+    void (*RegisterInterface)(void*, void*, void*);
 };
 
 class IMovementControllerRegisterInterface;
@@ -244,10 +244,10 @@ extern "C" void MovementTweenerAgentFixedDelta_RegisterWithController(MovementTw
 {
     self->pRegisterInterface = arRegisterInterface;
     VTable* vt = *reinterpret_cast<VTable**>(arRegisterInterface);
-    vt->func08(arRegisterInterface, &IMovementSetCorrectionData_TypeString, self->unk20);
+    vt->RegisterInterface(arRegisterInterface, &IMovementSetCorrectionData_TypeString, self->unk20);
     void* p = self->pRegisterInterface;
     VTable* vt2 = *reinterpret_cast<VTable**>(p);
-    vt2->func08(p, &IMovementQueryTweenerState_TypeString, self->unk28);
+    vt2->RegisterInterface(p, &IMovementQueryTweenerState_TypeString, self->unk28);
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_RegisterWithController
 

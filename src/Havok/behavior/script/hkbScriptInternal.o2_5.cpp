@@ -88,7 +88,7 @@ struct DebugInstance
 struct Debugger
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void OnUnRegisterCallBack();
 
     uint64_t unk08_data[0x548 / 8 - 1];
     DebugInstance* m_head;
@@ -113,7 +113,7 @@ void hkbInternal_hks_Debugger_Allocate(void*,void*,void*,int);
 
 void hkbInternal_hks_Debugger_UnRegister(Debugger* owner, hkbInternal_hks_DebugInstance* instance)
 {
-    owner->unk08();
+    owner->OnUnRegisterCallBack();
 
     DebugInstance** link = &owner->m_head;
     DebugInstance* node = *link;
@@ -415,14 +415,14 @@ struct vc0 {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual void s4();
+    virtual void OnFileLoadCallback();
 };
 
 
 void hkbInternal_hks_Debugger_OnFileLoad(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s4();
+    ((vc0*)((__int64)(self)))->OnFileLoadCallback();
     return;
 }
 

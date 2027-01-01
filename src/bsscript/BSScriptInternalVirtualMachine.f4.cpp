@@ -14285,7 +14285,7 @@ struct StackTable {
 struct VirtualMachine {
   struct Methods {
     void *preceding[61];
-    void (*PostError)(const VirtualMachine *, const ICachedErrorMessage &,
+    void (*PostCachedErrorToLogger)(const VirtualMachine *, const ICachedErrorMessage &,
                       unsigned);
   } *methods;
   char before[0xbd58];
@@ -14315,7 +14315,7 @@ bool VirtualMachine::SaveStackTable(BSStorage &akStorage) const {
   if (!bsaveSucceeded) {
     CachedErrorMessageImpl<const char *> msg(
         "Unable to write stack table to save game");
-    methods->PostError(this, msg, 2);
+    methods->PostCachedErrorToLogger(this, msg, 2);
   }
   return bsaveSucceeded;
 }

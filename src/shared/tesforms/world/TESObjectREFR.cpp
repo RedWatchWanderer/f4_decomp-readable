@@ -4631,7 +4631,7 @@ public:
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
     virtual void ReservedSlot32() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t QHasCurrents(uint32_t) = 0;
 };
 
 uint64_t TESObjectREFR_IsCurrentRecipient(layout::TESObjectREFR* self)
@@ -4644,7 +4644,7 @@ uint64_t TESObjectREFR_IsCurrentRecipient(layout::TESObjectREFR* self)
             const uint8_t value341 = value221->cFormType;
             if (!(((static_cast<uint32_t>(value341) + 0xffffffdcu) & 0xfffffffdu) != 0)) {
                 const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value221);
-                return reinterpret_cast<TESForm*>(value221)->Invoke((static_cast<uint32_t>(value341) + 0xffffffdcu));
+                return reinterpret_cast<TESForm*>(value221)->QHasCurrents((static_cast<uint32_t>(value341) + 0xffffffdcu));
             } else {
                 return callResult121;
             }
@@ -5957,7 +5957,7 @@ struct Object8
 struct Object9
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     unsigned int m8; // +0x8
 };
 
@@ -6080,7 +6080,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren()
                 result7 = _InterlockedExchangeAdd((long*)&sub2->m8, -1);
                 if (((result7 - 1) & 0x3ff) == 0)
                 {
-                    result8 = sub2->vf1();
+                    result8 = sub2->DeleteThis();
                 }
                 value19 = value16;
             }
@@ -7856,7 +7856,7 @@ struct SceneMethods {
     void* objectMethods[2];
     const NiRTTI* (*GetRTTI)(NiAVObject*);
     void* castObject;
-    NiNode* (*AsNode)(NiAVObject*);
+    NiNode* (*IsNode)(NiAVObject*);
     void* sceneMethods[40];
     void (*SetAppCulled)(NiAVObject*,bool);
 };
@@ -7901,7 +7901,7 @@ bool TESObjectREFR::AddMasterParticleAddonNodes(NiNode* apNode,bool abUsePosAdju
             for (unsigned n=0;n<apNode->m_kChildren_m_usSize;++n) {
                 NiAVObject* pobj=apNode->m_kChildren_m_pBase[n];
                 if (pobj) {
-                    NiNode* branch=pobj->methods->AsNode(pobj);
+                    NiNode* branch=pobj->methods->IsNode(pobj);
                     if (branch) baddonAdded|=AddMasterParticleAddonNodes(branch,abUsePosAdjust);
                 }
             }
@@ -8688,14 +8688,14 @@ extern "C" void ExtraDataList_ApplyKeywordOverrides_bool(void* self, void* arg, 
 
 struct VTable {
     uint64_t unk_field_1[197];
-    bool (*func628)(void* self);
+    bool (*HasKeywordHelper)(void* self);
 };
 
 extern "C" void TESObjectREFR_HasKeyword(TESObjectREFR* self, void* apKeyword)
 {
     VTable* vtable = *reinterpret_cast<VTable**>(reinterpret_cast<uint8_t*>(self) - 0x50);
     TESObjectREFR* base = reinterpret_cast<TESObjectREFR*>(reinterpret_cast<uint8_t*>(self) - 0x50);
-    bool bretval = vtable->func628(base);
+    bool bretval = vtable->HasKeywordHelper(base);
     if (apKeyword != nullptr) {
         ExtraDataList_ApplyKeywordOverrides_bool(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xB0), apKeyword, static_cast<uint8_t>(bretval));
     }
@@ -11117,7 +11117,7 @@ struct TESObjectLIGH;
 struct NiRefObject
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
 };
 
@@ -11368,14 +11368,14 @@ void TESObjectREFR_UpdateRefLight(TESObjectREFR* object, float afDelta)
     if (first) {
         long decremented = _InterlockedDecrement(&first->m_uiRefCount);
         if (decremented == 0)
-            first->unk08();
+            first->DeleteThis();
     }
 
     NiRefObject* second = lightData.data.spLight;
     if (second) {
         long decremented = _InterlockedDecrement(&second->m_uiRefCount);
         if (decremented == 0)
-            second->unk08();
+            second->DeleteThis();
     }
 }
 }   // namespace ns_TESObjectREFR_UpdateRefLight
@@ -11388,7 +11388,7 @@ struct TESObjectLIGH;
 struct TESObjectREFR;
 
 typedef NiAVObject* (__fastcall* GetNodeFn)(TESObjectREFR*);
-struct RefrVTable { uint8_t pad00[0x460]; GetNodeFn getNode; };
+struct RefrVTable { uint8_t pad00[0x460]; GetNodeFn Get3D; };
 struct TESForm
 {
     RefrVTable* vtbl;
@@ -11440,10 +11440,10 @@ void TESObjectREFR::AddLight()
         bsearchForLights = dynBit != 0;
     }
 
-    NiAVObject* root = self->vtbl->getNode(self);
+    NiAVObject* root = self->vtbl->Get3D(self);
     if (root != nullptr)
     {
-        NiAVObject* flagsNode = self->vtbl->getNode(self);
+        NiAVObject* flagsNode = self->vtbl->Get3D(self);
         BSXFlags* flags = BSXFlags_Find(flagsNode);
         uint32_t fv = 0;
         if (flags != nullptr) { fv = flags->m_iValue; fv &= 0x800; }
@@ -11453,7 +11453,7 @@ void TESObjectREFR::AddLight()
             if (pssn != nullptr)
             {
                 void* visitor1 = &pssn;
-                NiAVObject* traverseNode = self->vtbl->getNode(self);
+                NiAVObject* traverseNode = self->vtbl->Get3D(self);
                 BSVisit_TraverseScenegraphAVObjects_lambda_4ae5afbd(traverseNode, &visitor1);
             }
         }
@@ -11473,7 +11473,7 @@ void TESObjectREFR::AddLight()
         if (refs->m_item != nullptr)
             return;
     }
-    NiAVObject* lightNode = self->vtbl->getNode(self);
+    NiAVObject* lightNode = self->vtbl->Get3D(self);
     NiPointer_BSLight* lightPtr = nullptr;
     float brightness = 0.0f;
     TESObjectLIGH_GenDynamic((TESObjectLIGH*)extraList, self, lightNode, false, false, false, lightPtr, brightness, false);
@@ -14485,7 +14485,7 @@ struct TESObjectREFR {
 
 struct Vtbl_1403fdfc0 {
     uint8_t unk00[0x170];
-    bool (*fn170)(void*);
+    bool (*IsBoundObject)(void*);
 };
 
 struct Cls_1403fdfc0_b {
@@ -14500,7 +14500,7 @@ extern "C" int TESObjectREFR_GetInventoryItemStack(const TESObjectREFR* self, la
     void* rcx = arObject->pObject;
     if (rcx != nullptr) {
         Vtbl_1403fdfc0* vtbl = *reinterpret_cast<Vtbl_1403fdfc0**>(rcx);
-        if (vtbl->fn170(rcx)) {
+        if (vtbl->IsBoundObject(rcx)) {
             void* p = self->pInventoryList;
             if (p != nullptr) {
                 int idx = BGSInventoryList_FindItemIndex(p, arObject->pObject);
@@ -17541,7 +17541,7 @@ struct Object4
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void* vf7(int);
+    virtual void* GetEquipSlot(int);
 };
 
 struct NiAVObject
@@ -17579,7 +17579,7 @@ void TESObjectREFR::DetachEmbeddedWeapon(TESObjectWEAP* apWeapon, NiAVObject* ap
         if (ppartdata != 0 && apWeapon != 0 && apWeapon->pEmbeddedWeaponMod != 0 && apRef3D != 0)
         {
             Object4* sub = (Object4*)&apWeapon->mf0;
-            void* result2 = sub->vf7(0);
+            void* result2 = sub->GetEquipSlot(0);
             void* ppart = BGSBodyPartData_GetBodyPart_BGSEquipSlot(ppartdata, result2);
             if (ppart != 0)
             {
@@ -19256,7 +19256,7 @@ public:
     virtual void Unk088();
     virtual void Unk089();
     virtual void Unk08a();
-    virtual TESObjectREFR* GetPlayer(bool full);
+    virtual TESObjectREFR* Get3D(bool full);
 };
 
 extern ProcessListsVT* pPlayer;
@@ -19299,7 +19299,7 @@ OwnerData* TESObjectREFR_FindReferenceFor3D(SceneNode* apAVObjectIn) {
     OwnerData* pretref = 0;
     TESObjectREFR* player = 0;
     if (pPlayer) {
-        player = pPlayer->GetPlayer(true);
+        player = pPlayer->Get3D(true);
     }
     for (; apAVObjectIn && !pretref; apAVObjectIn = apAVObjectIn->m_pkParent) {
         if (reinterpret_cast<TESObjectREFR*>(apAVObjectIn) == player) {
@@ -21532,7 +21532,7 @@ struct LOADED_REF_DATA
 struct ObjectVTable
 {
     void* pad[161];
-    BipedHolder* (*slot161)(TESForm* self, bool value);
+    BipedHolder* (*GetBiped)(TESForm* self, bool value);
     BipedHolder* (*slot162)(TESForm* self);
 };
 
@@ -21584,7 +21584,7 @@ void TESObjectREFR::AttachWeapon(const WeaponInstance& arWeapon, BGSEquipIndex a
     if (self == TESObjectREFR_pPlayerRefr)
     {
         PlayerCharacter_RemovePlayerLights(pPlayer);
-        BipedHolder* holder = ((ObjectVTable*)*(void**)self)->slot161(self, true);
+        BipedHolder* holder = ((ObjectVTable*)*(void**)self)->GetBiped(self, true);
         BipedAnim* raw = holder->ptr;
         if (raw)
         {
@@ -21592,7 +21592,7 @@ void TESObjectREFR::AttachWeapon(const WeaponInstance& arWeapon, BGSEquipIndex a
             _InterlockedIncrement((long*)&raw->uiRefCount);
             BipedAnim_AttachBipedWeapon(raw, arWeapon, aEquipIndex);
         }
-        BipedHolder* secondHolder = ((ObjectVTable*)*(void**)self)->slot161(self, false);
+        BipedHolder* secondHolder = ((ObjectVTable*)*(void**)self)->GetBiped(self, false);
         BipedAnim* second = secondHolder->ptr;
         if (second != current)
         {
@@ -23588,10 +23588,10 @@ bool TESObjectREFR::TESObjectREFR_GetRefRespawns()
 namespace ns_TESObjectREFR_MarkAsDeleted {
 struct Vtbl {
     uint8_t unk00[0x140];
-    void (__fastcall *fn140)(void* self, bool flag);
-    void (__fastcall *fn148)(void* self, bool flag);
+    void (__fastcall *SetDelete)(void* self, bool flag);
+    void (__fastcall *SetAltered)(void* self, bool flag);
     uint8_t unk150[0x440 - 0x150];
-    void (__fastcall *fn440)(void* self, int a, bool b);
+    void (__fastcall *Set3D)(void* self, int a, bool b);
 };
 
 struct TESObjectREFR {
@@ -23600,9 +23600,9 @@ struct TESObjectREFR {
 
 extern "C" void TESObjectREFR_MarkAsDeleted(TESObjectREFR* self)
 {
-    self->vtable->fn140(self, true);
-    self->vtable->fn148(self, true);
-    self->vtable->fn440(self, 0, true);
+    self->vtable->SetDelete(self, true);
+    self->vtable->SetAltered(self, true);
+    self->vtable->Set3D(self, 0, true);
 }
 }   // namespace ns_TESObjectREFR_MarkAsDeleted
 
@@ -24109,7 +24109,7 @@ struct TESObjectREFR;
 struct ReferenceDispatch
 {
     void* earlierMethods[190];
-    TESObjectCELL* (*GetFallbackState)(TESObjectREFR* reference);
+    TESObjectCELL* (*GetSaveParentCell)(TESObjectREFR* reference);
 };
 
 struct TESObjectREFR
@@ -24130,7 +24130,7 @@ uint8_t TESObjectREFR::TESObjectREFR_GetInterior()
     }
     else
     {
-        TESObjectCELL* fallback = dispatch->GetFallbackState(this);
+        TESObjectCELL* fallback = dispatch->GetSaveParentCell(this);
         if (fallback && !(fallback->flags & 1))
             bretval = fallback->pWorldSpace ? 0 : bretval;
     }

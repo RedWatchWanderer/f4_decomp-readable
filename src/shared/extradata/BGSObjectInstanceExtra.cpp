@@ -1668,13 +1668,13 @@ uint32_t BGSObjectInstanceExtra_lambda_c05dacfe_operator_call(ItemCountVisitor* 
 
 // @f4 0x14003e040  shared/extradata/BGSObjectInstanceExtra.cpp:376
 namespace ns_BGSObjectInstanceExtra_lambda_b66542e9_operator_call {
-struct VT { char pad[0x38]; void* (*fn)(void*); };
+struct VT { char pad[0x38]; void* (*GetModel)(void*); };
 struct Obj { char pad[0x48]; VT* vt; };
 struct Self { int* counter; };
 
 int BGSObjectInstanceExtra_lambda_b66542e9_operator_call(Self* self, Obj* arMod)
 {
-    void* r = arMod->vt->fn(&arMod->vt);
+    void* r = arMod->vt->GetModel(&arMod->vt);
     if (r && *(char*)r)
         ++*self->counter;
     return 1;

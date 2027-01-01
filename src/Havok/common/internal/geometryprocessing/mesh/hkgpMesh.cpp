@@ -18826,7 +18826,7 @@ struct PoolEntry {
 // The block allocator's virtual table.  src: reasoned name
 struct AllocatorVTable {
     void* pad000[0x10 / 8];
-    void (*releaseNode)(void* allocator, void* node, uint32_t size);  // 0x10
+    void (*blockFree)(void* allocator, void* node, uint32_t size);  // 0x10
     void* pad018;
     void (*releaseBlock)(void* allocator, void* block, uint32_t size);  // 0x20
 };
@@ -18860,7 +18860,7 @@ void hkGeometryProcessing_PoolAllocator_release_hkgpTriangulatorBase(PoolOwner**
             *head = owner->next;
         if (owner->next != NULL)
             owner->next->prev = owner->prev;
-        hkContainerHeapAllocator_s_alloc.vtable->releaseNode(&hkContainerHeapAllocator_s_alloc, owner, 0x620);
+        hkContainerHeapAllocator_s_alloc.vtable->blockFree(&hkContainerHeapAllocator_s_alloc, owner, 0x620);
     }
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_release_hkgpTriangulatorBase
@@ -19036,7 +19036,7 @@ struct MeshAllocatorVtable
 {
     void* m_unused0;
     void* m_unused1;
-    void (*m_blockFree)(void* allocator, void* block, unsigned int size);
+    void (*blockFree)(void* allocator, void* block, unsigned int size);
 };
 
 struct AllocatorObject
@@ -19070,7 +19070,7 @@ void hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hk
                 m_firstPool = next;
             if (pool->m_links[1] != nullptr)
                 pool->m_links[1]->m_links[0] = pool->m_links[0];
-            hkContainerHeapAllocator_s_alloc.m_vtable->m_blockFree(&hkContainerHeapAllocator_s_alloc, pool, 0xc20);
+            hkContainerHeapAllocator_s_alloc.m_vtable->blockFree(&hkContainerHeapAllocator_s_alloc, pool, 0xc20);
         }
     }
     m_used = nullptr;
@@ -19177,7 +19177,7 @@ struct MeshAllocatorVtable
 {
     void* m_unused0;
     void* m_unused1;
-    void (*m_blockFree)(void* allocator, void* block, unsigned int size);
+    void (*blockFree)(void* allocator, void* block, unsigned int size);
 };
 
 struct AllocatorObject
@@ -19213,7 +19213,7 @@ void hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hk
                 m_firstPool = next;
             if (pool->m_links[1] != nullptr)
                 pool->m_links[1]->m_links[0] = pool->m_links[0];
-            hkContainerHeapAllocator_s_alloc.m_vtable->m_blockFree(&hkContainerHeapAllocator_s_alloc, pool, 0xe20);
+            hkContainerHeapAllocator_s_alloc.m_vtable->blockFree(&hkContainerHeapAllocator_s_alloc, pool, 0xe20);
         }
     }
     m_used = nullptr;

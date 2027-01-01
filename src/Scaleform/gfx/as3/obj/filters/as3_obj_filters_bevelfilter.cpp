@@ -12727,7 +12727,7 @@ extern "C" float real_3d4ccccd;
 struct SelfVtbl
 {
     char pad000[0xa0];
-    void* (*m_pfnA0)(void* aSelf);  // 0xa0
+    void* (*GetBevelFilterData)(void* aSelf);  // 0xa0
 };
 
 // The object.  src: reasoned name
@@ -12748,7 +12748,7 @@ struct Object
 // src: reasoned name
 void BevelFilter::blurXGet(double* result)
 {
-    Object* obj = (Object*)m_pVtbl->m_pfnA0(this);
+    Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
     *result = (double)(obj->m_f20 * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXGet
@@ -12992,7 +12992,7 @@ extern "C" float real_3d4ccccd;
 struct SelfVtbl
 {
     char pad000[0xa0];
-    void* (*m_pfnA0)(void* aSelf);  // 0xa0
+    void* (*GetBevelFilterData)(void* aSelf);  // 0xa0
 };
 
 // The object.  src: reasoned name
@@ -13013,7 +13013,7 @@ struct Object
 // src: reasoned name
 void BevelFilter::blurYGet(double* result)
 {
-    Object* obj = (Object*)m_pVtbl->m_pfnA0(this);
+    Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
     *result = (double)(obj->m_f24 * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYGet
@@ -14502,7 +14502,7 @@ extern "C" float real_3d4ccccd;
 struct SelfVtbl
 {
     char pad000[0xa0];
-    void* (*m_pfnA0)(void* aSelf);  // 0xa0
+    void* (*GetBevelFilterData)(void* aSelf);  // 0xa0
 };
 
 // The object.  src: reasoned name
@@ -14523,7 +14523,7 @@ struct Object
 // src: reasoned name
 void BevelFilter::distanceGet(double* result)
 {
-    Object* obj = (Object*)m_pVtbl->m_pfnA0(this);
+    Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
     *result = (double)(obj->m_f3c * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_distanceGet

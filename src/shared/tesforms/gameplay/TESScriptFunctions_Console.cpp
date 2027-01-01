@@ -1179,7 +1179,7 @@ struct LightingRefVTable {
     const char* (*getEditorID)(TESObjectREFR*);
     void* referenceSlots[80];
     LightingNode* (*get3DForView)(TESObjectREFR*, bool firstPerson);
-    LightingNode* (*get3D)(TESObjectREFR*);
+    LightingNode* (*Get3D)(TESObjectREFR*);
 };
 
 struct TESObjectREFR {
@@ -1226,8 +1226,8 @@ bool Script_CharacterLight(void* apParameters, void* apCompiledParams, TESObject
         BSShaderManager_St_CharacterLightEnabled = false;
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Character lighting is now OFF.");
     } else if (strcmp(input, "apply") == 0) {
-        if (apRefObject && apRefObject->methods->get3D(apRefObject)) {
-            BSShaderProperty_SetFlagRecurse(apRefObject->methods->get3D(apRefObject), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, true, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
+        if (apRefObject && apRefObject->methods->Get3D(apRefObject)) {
+            BSShaderProperty_SetFlagRecurse(apRefObject->methods->Get3D(apRefObject), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, true, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
             LightingConsole* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->ConsoleLog_PrintLine("Added character lighting to %s (%s).",
                     apRefObject->methods->getEditorID(apRefObject), apRefObject->data_pObjectReference->methods->getEditorID(apRefObject->data_pObjectReference));
@@ -1235,8 +1235,8 @@ bool Script_CharacterLight(void* apParameters, void* apCompiledParams, TESObject
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Nothing selected.");
         }
     } else if (strcmp(input, "remove") == 0) {
-        if (apRefObject && apRefObject->methods->get3D(apRefObject)) {
-            BSShaderProperty_SetFlagRecurse(apRefObject->methods->get3D(apRefObject), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, false, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
+        if (apRefObject && apRefObject->methods->Get3D(apRefObject)) {
+            BSShaderProperty_SetFlagRecurse(apRefObject->methods->Get3D(apRefObject), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, false, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
             LightingConsole* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->ConsoleLog_PrintLine("Removed character lighting from %s (%s).",
                     apRefObject->methods->getEditorID(apRefObject), apRefObject->data_pObjectReference->methods->getEditorID(apRefObject->data_pObjectReference));
@@ -7354,7 +7354,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual void* AsNode();  // 4
+    virtual void* IsNode();  // 4
 };
 
 // An animation sequence (only its state is used: nonzero while it plays).
@@ -7439,7 +7439,7 @@ bool Cmd_PlayExplosion_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     if (apRefObject) {
         NiAVObject* root = reinterpret_cast<TESObjectREFR*>(apRefObject)->Get3D();
         if (root) {
-            void* node = reinterpret_cast<NiObject*>(root)->AsNode();
+            void* node = reinterpret_cast<NiObject*>(root)->IsNode();
             if (node && *reinterpret_cast<void**>(static_cast<char*>(node) + 0x18)) {
                 NiControllerManager* manager = NiControllerManager_GetNiControllerManager(node);
                 if (manager) {
@@ -8557,7 +8557,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk458();
-    virtual NiAVObject* Unk460();
+    virtual NiAVObject* Get3D();
 
     uint64_t unk20;
     uint64_t unk28;
@@ -8618,7 +8618,7 @@ public:
 bool Script::RenderTestHereFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     if (pPlayer->parentCell) {
-        NiPoint3 playerloc = pPlayer->Unk460()->m_kWorld.m_Translate;
+        NiPoint3 playerloc = pPlayer->Get3D()->m_kWorld.m_Translate;
         TESObjectCELL::RenderTestCell(pPlayer->parentCell, nullptr, &playerloc);
         ConsoleLog::GetSingleton()->PrintLine("RenderTestCell complete. Check warnings file for more info.");
     } else {
@@ -11590,7 +11590,7 @@ struct TESObjectREFR;
 struct ReferenceDispatch
 {
     void (*referenceMethods[140])();
-    TreeInstance* (*getTreeInstance)(TESObjectREFR* reference);
+    TreeInstance* (*Get3D)(TESObjectREFR* reference);
 };
 
 struct TESObjectREFR
@@ -11617,7 +11617,7 @@ bool Script_SetTreeLeafFlexibility(const ScriptParameters* apParameters, const u
     if (apRefObject)
     {
         TESObjectTREE* tree = dynamic_cast<TESObjectTREE*>(apRefObject->data_pObjectReference);
-        TreeInstance* instance = apRefObject->dispatch->getTreeInstance(apRefObject);
+        TreeInstance* instance = apRefObject->dispatch->Get3D(apRefObject);
         if (tree)
         {
             BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager, tree, fvalue, BSTreeManager::TREE_PART_LEAF);

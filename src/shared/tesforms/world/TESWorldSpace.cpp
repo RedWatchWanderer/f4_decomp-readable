@@ -2759,7 +2759,7 @@ struct Manager {
 
 struct DispatchTable {
     char pad[0x208];
-    void (*dispatch)(Manager* manager, int code, void* item);
+    void (*SetAt)(Manager* manager, int code, void* item);
 };
 
 extern "C" Manager* BSShaderManager_St;
@@ -2777,12 +2777,12 @@ void TESWorldSpace::AttachPortalGraph()
     void* a = spMultiboundNode;
     if (a) {
         Manager* manager = BSShaderManager_St;
-        manager->table->dispatch(manager, 8, a);
+        manager->table->SetAt(manager, 8, a);
     }
     void* b = spPortalSharedNode;
     if (b) {
         Manager* manager = BSShaderManager_St;
-        manager->table->dispatch(manager, 9, b);
+        manager->table->SetAt(manager, 9, b);
     }
 }
 }   // namespace ns_TESWorldSpace_AttachPortalGraph

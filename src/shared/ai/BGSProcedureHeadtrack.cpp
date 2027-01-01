@@ -1384,7 +1384,7 @@ namespace ns_EquippedItem_dtor {
 // and the count itself at offset 8.
 struct RefCountVtableA {
     void* reserved;
-    void (*release)(void* object);
+    void (*DeleteThis)(void* object);
 };
 
 struct EquippedItemData {
@@ -1422,7 +1422,7 @@ void EquippedItem::EquippedItem_dtor() {
     if (first) {
         long remaining = _InterlockedDecrement(&first->m_uiRefCount);
         if (!remaining)
-            first->vtable->release(first);
+            first->vtable->DeleteThis(first);
     }
 
     TBO_InstanceData* second = Item_spInstanceData;
@@ -3013,14 +3013,14 @@ struct BGSProcedureBase {
     virtual void s6();
     virtual void s7();
     virtual void s8();
-    virtual void s9();
+    virtual void InitExecState();
 };
 
 
 void BGSProcedureBase_InitActorLocation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BGSProcedureBase*)((__int64)(self)))->s9();
+    ((BGSProcedureBase*)((__int64)(self)))->InitExecState();
     return;
 }
 }   // namespace ns_BGSProcedureBase_InitActorLocation

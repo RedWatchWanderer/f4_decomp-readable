@@ -3679,7 +3679,7 @@ bool NiControllerManager_TargetIsRequiredType(const NiControllerManager* object)
 namespace ns_NiControllerManager_CreateTempBlendSequence {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1(__int64);
+    virtual void DeleteThis(__int64);
 };
 struct IntHolder {
     volatile int value;
@@ -3863,7 +3863,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
                 t41 = (int)_InterlockedDecrement((long*)(t39));
                 if (t41 == (int)0) {
                     v1123 = (__int64)(*(__int64*)((char*)(v1122)));
-                    ((NiRefObject*)(v1122))->s1((__int64)(v1120));
+                    ((NiRefObject*)(v1122))->DeleteThis((__int64)(v1120));
                 }
             }
         }
@@ -4439,7 +4439,7 @@ OwnedRef** NiPointer_NiControllerSequence_operator_assign_NiControllerManager(Ow
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -4460,7 +4460,7 @@ RefCell42a* NiPointer_NiControllerSequence_operator_assign_NiControllerManager_2
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

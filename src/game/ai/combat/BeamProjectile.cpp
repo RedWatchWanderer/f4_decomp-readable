@@ -684,7 +684,7 @@ public:
 
 struct GetModelVTable {
     char pad[0x460];
-    NiAVObject* (*pfnGetModel)(BeamProjectile*);
+    NiAVObject* (*Get3D)(BeamProjectile*);
 };
 
 struct BSUtilities {
@@ -702,7 +702,7 @@ float BeamProjectile::FindBeamLength(NiAVObject* __formal)
             atexit_atonexit(atexit_BeamProjectile_FindBeamLength_stbeamEnd);
         }
         GetModelVTable* vt = *(GetModelVTable**)this;
-        NiAVObject* model = vt->pfnGetModel(this);
+        NiAVObject* model = vt->Get3D(this);
         NiAVObject* pbeamEnd = BSUtilities::GetObjectByName(model, stbeamEnd, true, true);
         if (pbeamEnd) {
             flength = *(float*)((uint8_t*)pbeamEnd + 0x64);

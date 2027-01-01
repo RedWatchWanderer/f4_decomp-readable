@@ -48,7 +48,7 @@ class IMovementState {
 public:
   struct Methods {
     void *base[10];
-    bool (*getMaxSpeeds)(IMovementState *, Movement::MaxSpeeds &);
+    bool (*DoGetCurrentMaxSpeeds)(IMovementState *, Movement::MaxSpeeds &);
   } *methods;
   void GetMaxRotationSpeed(const Movement::MaxSpeeds &, NiPoint3 &) const;
 };
@@ -112,7 +112,7 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(
   Movement::MaxSpeeds maxSpeeds;
   for (unsigned i = 0; i < 28; ++i)
     maxSpeeds.Speeds[i] = 0.0f;
-  if (state->methods->getMaxSpeeds(state, maxSpeeds)) {
+  if (state->methods->DoGetCurrentMaxSpeeds(state, maxSpeeds)) {
     float ftimeDelta = arUpdateData.rUpdateData->fTimeDelta;
     RampValueAndDecrementTimer_NiPoint3(State.MovementDirectionEuler, TargetMovementDirectionEuler,
                   State.fMovementDirectionEulerTimeLeft, ftimeDelta);

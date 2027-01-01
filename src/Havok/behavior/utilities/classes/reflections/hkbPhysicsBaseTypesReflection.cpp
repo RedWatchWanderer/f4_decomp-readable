@@ -355,7 +355,7 @@ struct AllocatorVtable
 {
     void* unk00;
     void* unk08;
-    void (*free)(void* allocator, void* pointer, uint32_t size);
+    void (*blockFree)(void* allocator, void* pointer, uint32_t size);
 };
 
 void hkStringPtr_dtor(void* object);
@@ -370,7 +370,7 @@ void* hkbShapeSetup_scalar_deleting_dtor(void* object, uint32_t flags)
         ThreadData* threadData = (ThreadData*)tls;
         AllocatorBase* allocator = (AllocatorBase*)threadData->allocator;
         AllocatorVtable* vtable = (AllocatorVtable*)allocator->vtable;
-        vtable->free(allocator, object, 0x18);
+        vtable->blockFree(allocator, object, 0x18);
     }
 
     return object;

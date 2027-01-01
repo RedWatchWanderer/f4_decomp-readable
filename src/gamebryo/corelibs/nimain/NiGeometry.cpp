@@ -1081,7 +1081,7 @@ struct NiBound {
 struct NiGeometryData;
 struct GeometryDataVTable {
     void* inherited[41];
-    unsigned short (*activeVertices)(NiGeometryData*);
+    unsigned short (*GetActiveVertexCount)(NiGeometryData*);
 };
 struct NiGeometryData {
     GeometryDataVTable* functions;
@@ -1104,7 +1104,7 @@ struct NiGeometry {
 
 void NiGeometry::ApplyTransform(const NiMatrix3& kMat, const NiPoint3& kTrn,
                                bool bOnLeft) {
-    unsigned short usVertices = m_spModelData->functions->activeVertices(m_spModelData);
+    unsigned short usVertices = m_spModelData->functions->GetActiveVertexCount(m_spModelData);
     NiPoint3* pkVertex = m_spModelData->VertexA;
     NiPoint3* pkNormal = m_spModelData->NormalA;
     if (bOnLeft) {
@@ -1879,7 +1879,7 @@ namespace ns_NiPointer_NiGeometryData_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1900,7 +1900,7 @@ NiPointer_NiGeometryData* NiPointer_NiGeometryData_operator_assign(NiPointer_NiG
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1916,7 +1916,7 @@ namespace ns_NiPointer_NiSkinInstance_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1937,7 +1937,7 @@ NiPointer_NiSkinInstance* NiPointer_NiSkinInstance_operator_assign(NiPointer_NiS
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

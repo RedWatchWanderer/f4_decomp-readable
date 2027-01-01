@@ -3230,7 +3230,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -3253,7 +3253,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFlee(Holder* holder)
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -3451,7 +3451,7 @@ struct PathingStream;
 struct PathingStreamDispatch
 {
     const void* writeMethods[13];
-    void (*writeReference)(PathingStream* stream, BSPathingSolution* const& reference);
+    void (*DoWritePathingSolution)(PathingStream* stream, BSPathingSolution* const& reference);
 };
 
 struct PathingStream
@@ -3511,7 +3511,7 @@ void CombatPathT::CombatPathT_SaveGame_CombatPathingGoalPolicyFlee_CombatPathDes
         PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         BSPathingSolution* sppath = 0;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
-        stream.dispatch->writeReference(&stream, sppath);
+        stream.dispatch->DoWritePathingSolution(&stream, sppath);
         ReleaseReference(sppath);
         PathingStreamSaveGame_dtor(&stream);
     }

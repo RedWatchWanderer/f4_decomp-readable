@@ -561,7 +561,7 @@ struct SceneObject;
 
 struct SceneReferenceDispatch {
     void (*otherMethods[140])();
-    SceneObject* (*getObject)(SceneReference*);
+    SceneObject* (*Get3D)(SceneReference*);
 };
 
 struct SceneReference {
@@ -570,7 +570,7 @@ struct SceneReference {
 
 struct SceneObjectDispatch {
     void (*otherMethods[6])();
-    SceneNode* (*getNode)(SceneObject*);
+    SceneNode* (*IsFadeNode)(SceneObject*);
 };
 
 struct SceneObject {
@@ -589,9 +589,9 @@ extern SceneNode* BSShaderProperty_pIsolateFadeNode;
 bool Script_IsolateRenderingFunction(void*, void*, SceneReference* apRefObject)
 {
     if (apRefObject) {
-        SceneObject* pav = apRefObject->dispatch->getObject(apRefObject);
+        SceneObject* pav = apRefObject->dispatch->Get3D(apRefObject);
         if (pav && pav->IsPreviewable()) {
-            BSShaderProperty_pIsolateFadeNode = pav->dispatch->getNode(pav);
+            BSShaderProperty_pIsolateFadeNode = pav->dispatch->IsFadeNode(pav);
             if (BSShaderProperty_pIsolateFadeNode) {
                 return true;
             }
@@ -2268,7 +2268,7 @@ struct TESObjectREFR;
 struct ReferenceDispatch
 {
     void* priorMethods[139];
-    SceneNode* (*getSceneNode)(TESObjectREFR* reference, bool firstPerson);
+    SceneNode* (*Get3D)(TESObjectREFR* reference, bool firstPerson);
 };
 
 class TESFileArray;
@@ -2309,7 +2309,7 @@ bool Script_ToggleSegmentVisibility(const ScriptParameter* apParameters, const u
             apScript, apScriptLocals, &color, &subsegment))
     {
         const TintUpdate update = { &color, &subsegment };
-        SceneNode* node = subject->dispatch->getSceneNode(subject, false);
+        SceneNode* node = subject->dispatch->Get3D(subject, false);
         BSVisit_TraverseScenegraphGeometries_lambda_81119e01(node, &update);
     }
     return true;
@@ -4530,7 +4530,7 @@ struct Object {
 
 struct Vtbl {
     uint8_t unk00[0x168];
-    void (*unk168)(void* self, uint8_t flag);
+    void (*SetAppCulled)(void* self, uint8_t flag);
 };
 
 void SetDebugData(int aeMode)
@@ -4550,7 +4550,7 @@ void SetDebugData(int aeMode)
         if (pm != 0 && BGSTerrainManager_spLODLandRoot != 0)
         {
             Vtbl* vtbl = *(Vtbl**)BGSTerrainManager_spLODLandRoot;
-            vtbl->unk168(BGSTerrainManager_spLODLandRoot, bdebugSetS);
+            vtbl->SetAppCulled(BGSTerrainManager_spLODLandRoot, bdebugSetS);
         }
     }
 
@@ -4613,7 +4613,7 @@ namespace ns_TESScriptFunctions_Console_lambda_093af637_operator_call {
 struct BSGeometry;
 struct SceneDispatch {
     void (*otherMethods[45])();
-    void (*setVisible)(BSGeometry*, bool);
+    void (*SetAppCulled)(BSGeometry*, bool);
 };
 
 struct BSGeometry {
@@ -4646,13 +4646,13 @@ void MarkerVisitor::TESScriptFunctions_Console_lambda_093af637_operator_call(BSG
         return;
     }
 
-    apGeom->dispatch->setVisible(apGeom, false);
+    apGeom->dispatch->SetAppCulled(apGeom, false);
     switch (icull->mode) {
     case 2:
         return BSShaderUtil_TintGeometry(apGeom, partialtint, true);
     case 1:
         BSShaderUtil_TintGeometry(apGeom, fulltint, false);
-        return apGeom->dispatch->setVisible(apGeom, true);
+        return apGeom->dispatch->SetAppCulled(apGeom, true);
     case 0:
         BSShaderUtil_UndoTintGeometry(apGeom);
         break;
@@ -4985,9 +4985,9 @@ struct TESObjectREFR
 struct ActorOperations
 {
     void* referenceOperations[130];
-    NiAVObject* (*GetAttachment)(Actor* actor);
+    NiAVObject* (*GetFaceNode)(Actor* actor);
     void* actorOperations[9];
-    NiAVObject* (*GetSceneRoot)(Actor* actor);
+    NiAVObject* (*Get3D)(Actor* actor);
 };
 
 struct Actor
@@ -5006,7 +5006,7 @@ struct SceneObjectOperations
 struct SceneOwnerOperations
 {
     void* ownerOperations[61];
-    void (*RemoveAttachment)(SceneOwner* owner, NiAVObject* object);
+    void (*DetachChild)(SceneOwner* owner, NiAVObject* object);
 };
 
 struct SceneOwner
@@ -5055,15 +5055,15 @@ void ReplaceHeadTask::PostProcess()
         {
             Actor* actor = reference->AsActor();
             ActorProcess* process = actor->process;
-            NiAVObject* root = actor->operations->GetSceneRoot(actor);
+            NiAVObject* root = actor->operations->Get3D(actor);
             if (root && root->operations->GetSceneNode(root))
             {
-                NiAVObject* attachment = actor->operations->GetAttachment(actor);
+                NiAVObject* attachment = actor->operations->GetFaceNode(actor);
                 if (attachment && attachment->m_pkParent)
                 {
                     RecurseAndRemoveObjectsFromPalette(attachment, 0);
                     AIProcess_SetFaceSkinnedNode(process, 0);
-                    attachment->m_pkParent->operations->RemoveAttachment(attachment->m_pkParent, attachment);
+                    attachment->m_pkParent->operations->DetachChild(attachment->m_pkParent, attachment);
                 }
             }
 
@@ -5236,7 +5236,7 @@ extern "C" void ConsoleLog_PrintLine(void* logger, const char* format, ...);
 // src: reasoned name
 struct FormVtbl {
     void* unused[0x1a];
-    void (*getDisplayName)(void* self, char* buffer, uint32_t size);
+    void (*GetFormDetailedString)(void* self, char* buffer, uint32_t size);
 };
 
 // Emits one debug line describing a form.  src: reasoned name
@@ -5247,7 +5247,7 @@ int TESScriptFunctions_Console_lambda_b95d244f_operator_call(void* unused, uint3
 
     if (apForm != NULL) {
         FormVtbl* vtbl = *(FormVtbl**)apForm;
-        vtbl->getDisplayName(apForm, ptemp, 0x104);
+        vtbl->GetFormDetailedString(apForm, ptemp, 0x104);
     } else {
         FormatTextBuffer(ptemp, 0x104, "<UNKNOWN TEMP FORM>");
     }
@@ -6314,7 +6314,7 @@ struct BehaviorProvider;
 struct BehaviorProviderOperations
 {
     void (*formOperations[59])();
-    BehaviorGraph* (*getGraph)(BehaviorProvider* provider);
+    BehaviorGraph* (*GetSegmentData)(BehaviorProvider* provider);
 };
 
 struct BehaviorProvider
@@ -6334,7 +6334,7 @@ void BSGeometrySegmentData_EnableSegment(BehaviorGraph* graph, uint32_t state, u
 
 uint32_t TESScriptFunctions_Console_lambda_81119e01_operator_call(const BehaviorSelection* selection, BehaviorProvider* apGeometry)
 {
-    BehaviorGraph* psegdata = apGeometry->operations->getGraph(apGeometry);
+    BehaviorGraph* psegdata = apGeometry->operations->GetSegmentData(apGeometry);
     if (psegdata)
     {
         if (BSGeometrySegmentData_GetSegmentEnabled(psegdata, *selection->segment, *selection->subsegment))

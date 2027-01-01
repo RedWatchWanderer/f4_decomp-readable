@@ -269,7 +269,7 @@ public:
     virtual void v42();
     virtual void v43();
     virtual void v44();
-    virtual bool v45(float time, NiVisTarget* target, bool* value);
+    virtual bool Update(float time, NiVisTarget* target, bool* value);
     virtual void v46();
     virtual void v47();
     virtual void v48();
@@ -321,7 +321,7 @@ void Update(NiVisControllerView* controller, NiVisUpdateData& data)
     }
     if (controller->m_spInterpolator) {
         bool bValue;
-        if (controller->m_spInterpolator->v45(controller->m_fScaledTime, controller->m_pkTarget, &bValue)) {
+        if (controller->m_spInterpolator->Update(controller->m_fScaledTime, controller->m_pkTarget, &bValue)) {
             NiVisTarget* target = controller->m_pkTarget;
             bool bwasculled = target->flags & 1;
             target->v45(!bValue);

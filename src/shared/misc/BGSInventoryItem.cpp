@@ -2004,7 +2004,7 @@ struct SlotNode
 struct SlotObjVtbl
 {
     void* pad[7];
-    bool (*HasSlot)(void* obj, int slot);
+    bool (*FillsBipedSlot)(void* obj, int slot);
 };
 
 struct SlotObj
@@ -2084,7 +2084,7 @@ bool BGSInventoryItem_IsEquipped_BIPED_OBJECT(SlotOwner* owner, int slot)
             default:
                 {
                     SlotObj* obj = (SlotObj*)SelectSubObject(form);
-                    bresult = obj && obj->vt->HasSlot(obj, slot);
+                    bresult = obj && obj->vt->FillsBipedSlot(obj, slot);
                 }
                 break;
             }

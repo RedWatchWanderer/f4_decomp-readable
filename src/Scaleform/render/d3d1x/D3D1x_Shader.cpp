@@ -1143,13 +1143,13 @@ struct ResetTarget;
 // Virtual table prefix of the reset target.  src: reasoned name
 struct ResetTargetVtbl {
     void* pad000[23];                                  // +0x00 .. +0xb7
-    void (*slot0b8)(ResetTarget*, int, int, int);      // +0xb8
+    void (*GSSetShader)(ResetTarget*, int, int, int);      // +0xb8
     void* pad0c0[36];                                  // +0xc0 .. +0x1df
-    void (*slot1e0)(ResetTarget*, int, int, int);      // +0x1e0
+    void (*HSSetShader)(ResetTarget*, int, int, int);      // +0x1e0
     void* pad1e8[3];                                   // +0x1e8 .. +0x1ff
-    void (*slot200)(ResetTarget*, int, int, int);      // +0x200
+    void (*DSSetShader)(ResetTarget*, int, int, int);      // +0x200
     void* pad208[4];                                   // +0x208 .. +0x227
-    void (*slot228)(ResetTarget*, int, int, int);      // +0x228
+    void (*CSSetShader)(ResetTarget*, int, int, int);      // +0x228
 };
 
 struct ResetTarget {
@@ -1181,10 +1181,10 @@ void Scaleform_Render_D3D1x_ShaderInterface_BeginScene(ResetOwner* self)
     ResetSubsystem* subsystem = *(ResetSubsystem**)((char*)self + 0x1148);
     ResetTarget* target = subsystem->pDeviceContext;
 
-    target->vtable->slot228(target, 0, 0, 0);
-    target->vtable->slot200(target, 0, 0, 0);
-    target->vtable->slot0b8(target, 0, 0, 0);
-    target->vtable->slot1e0(target, 0, 0, 0);
+    target->vtable->CSSetShader(target, 0, 0, 0);
+    target->vtable->DSSetShader(target, 0, 0, 0);
+    target->vtable->GSSetShader(target, 0, 0, 0);
+    target->vtable->HSSetShader(target, 0, 0, 0);
 
     self->pLastVS = 0;
     self->pLastDecl = 0;
@@ -2722,7 +2722,7 @@ public:
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t, uint32_t) = 0;
+    virtual uint64_t AllocAutoHeap(uint64_t, uint32_t, uint32_t) = 0;
 };
 class MemoryHeap {
 public:
@@ -2740,7 +2740,7 @@ public:
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t, uint32_t) = 0;
+    virtual uint64_t AllocAutoHeap(uint64_t, uint32_t, uint32_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -2751,7 +2751,7 @@ void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(Pa
     if (!(value1 != 0)) {
         const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-        const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value2)->Invoke(reinterpret_cast<uint64_t>(self), 0x150, 0);
+        const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value2)->AllocAutoHeap(reinterpret_cast<uint64_t>(self), 0x150, 0);
         self->pPages = reinterpret_cast<Page*>(callResult1);
         self->pLast = reinterpret_cast<Page*>(callResult1);
         *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
@@ -2763,7 +2763,7 @@ void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(Pa
     if (!((value2 + static_cast<uint32_t>(count)) <= 8)) {
         const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_58*>(value3)->Invoke(reinterpret_cast<uint64_t>(self), 0x150, 0);
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_58*>(value3)->AllocAutoHeap(reinterpret_cast<uint64_t>(self), 0x150, 0);
         self->pLast = reinterpret_cast<Page*>(callResult1);
         value1->pNext = reinterpret_cast<Page*>(callResult1);
         const uint64_t value8 = reinterpret_cast<uint64_t>(self->pLast);

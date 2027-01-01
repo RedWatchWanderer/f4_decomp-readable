@@ -286,7 +286,7 @@ class TESWorldSpace {
 public:
   struct Methods {
     void *formMethods[58];
-    const char *(*editorID)(TESWorldSpace *);
+    const char *(*GetFormEditorID)(TESWorldSpace *);
   } *methods;
 };
 class TESObjectCELL {
@@ -342,7 +342,7 @@ bool BGSGrassManager::AddCellGrassFromFile(TESObjectCELL &arCell) throw() {
   char pfilename[260];
   TESWorldSpace *world = arCell.world();
   BSsprintf_char_uint64(pfilename, sizeof(pfilename), "Grass\\%sx%04dy%04d.gid",
-                world->methods->editorID(world), icellx, icelly);
+                world->methods->GetFormEditorID(world), icellx, icelly);
   BSIStream is(pfilename, 0, false);
   if (is.traits.bValid) {
     bret = true;
@@ -2630,7 +2630,7 @@ namespace ns_NiPointer_BSInstanceTriShape_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2651,7 +2651,7 @@ NiPointer_BSInstanceTriShape* NiPointer_BSInstanceTriShape_operator_assign(NiPoi
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2667,7 +2667,7 @@ namespace ns_NiPointer_NiProperty_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2688,7 +2688,7 @@ NiPointer_NiProperty* NiPointer_NiProperty_operator_assign(NiPointer_NiProperty*
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

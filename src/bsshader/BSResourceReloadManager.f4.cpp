@@ -342,9 +342,9 @@ class NiAVObject {
 public:
   struct Dispatch {
     void *objectMethods[4];
-    NiNode *(*asNode)(NiAVObject *);
+    NiNode *(*IsNode)(NiAVObject *);
     void *geometryMethods[3];
-    BSGeometry *(*asGeometry)(NiAVObject *);
+    BSGeometry *(*IsGeometry)(NiAVObject *);
   } *vt;
 };
 class NiNode : public NiAVObject {
@@ -483,7 +483,7 @@ void BSResourceReloadManager::ApplyMaterial(NiAVObject *apObject) {
   BSTList_NiAVObject_BSTListHeapAllocator_AddFront(&stack, apObject);
   NiAVObject *pobject;
   while (stack.PopFront(pobject)) {
-    NiNode *node = pobject->vt->asNode(pobject);
+    NiNode *node = pobject->vt->IsNode(pobject);
     if (node) {
       for (unsigned i = 0; node && i < node->firstAvailable; ++i) {
         NiAVObject *child = node->children[i];
@@ -493,7 +493,7 @@ void BSResourceReloadManager::ApplyMaterial(NiAVObject *apObject) {
         }
       }
     } else {
-      BSGeometry *geom = pobject->vt->asGeometry(pobject);
+      BSGeometry *geom = pobject->vt->IsGeometry(pobject);
       if (!geom)
         continue;
       BSShaderProperty *pshaderProperty = geom->spProperties[1];

@@ -2113,13 +2113,13 @@ extern "C" {
         void* unk_0x10;
         void* unk_0x18;
         void* unk_0x20;
-        uint64_t (*func_0x28)(void*);
+        uint64_t (*DoRead)(void*);
     };
 }
 
 void ArchiveFile_RdNoSwap(void* apThis) {
     VTable* vtable = *(VTable**)apThis;
-    uint64_t result = vtable->func_0x28(apThis);
+    uint64_t result = vtable->DoRead(apThis);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)apThis + 8);
     *field_ptr += result;
 }
@@ -2689,13 +2689,13 @@ extern "C" {
         void* unk_0x10;
         void* unk_0x18;
         void* unk_0x20;
-        uint64_t (*func_0x28)(void*);
+        uint64_t (*DoRead)(void*);
     };
 }
 
 void CompressedArchiveFile_RdNoSwap(void* apThis) {
     VTable* vtable = *(VTable**)apThis;
-    uint64_t result = vtable->func_0x28(apThis);
+    uint64_t result = vtable->DoRead(apThis);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)apThis + 8);
     *field_ptr += result;
 }

@@ -349,7 +349,7 @@ struct GraphResource;
 struct GraphMethods {
     void (*Destroy)(GraphResource*,unsigned);
     void* reserved[3];
-    void (*Properties)(GraphResource*,unsigned,RaceArray<GraphProperty>*);
+    void (*GenerateNodeLocationDataArray)(GraphResource*,unsigned,RaceArray<GraphProperty>*);
 };
 struct GraphResource { GraphMethods* methods; long references; };
 bool AnimationStanceDataSingleton_GetStanceDataForSubgraph(SubgraphIdentifier*,GraphResource**);
@@ -608,7 +608,7 @@ void TESRace_InitItemImpl(TESRace* race) {
             RaceArray<GraphProperty> nodeLocationArray;
             BSTArrayHeapAllocator_ctor(&nodeLocationArray);
             BSTArrayBase_ctor(&nodeLocationArray);
-            spstanceData->methods->Properties(spstanceData,0,&nodeLocationArray);
+            spstanceData->methods->GenerateNodeLocationDataArray(spstanceData,0,&nodeLocationArray);
             unsigned key=GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(STANCE_NORMAL,STANCE_MODIFIER_NONE);
             unsigned count=nodeLocationArray.size;
             GraphProperty* items=nodeLocationArray.Items();

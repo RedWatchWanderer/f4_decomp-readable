@@ -3533,7 +3533,7 @@ public:
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
     virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
-    virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
 // A reference-counted object; the class is not identified yet.
@@ -3603,7 +3603,7 @@ void GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent(IVirtualMachine* a
         if (failed) {
             Unknown_Arg* captured = arg1;
             CachedErrorMessageLambda message(&captured);
-            apVM->ReportErrorNoStack(&message, 2);
+            apVM->PostCachedErrorToLogger(&message, 2);
         }
     } else {
         CachedErrorMessageString message("Cannot register unbound script to receive tracked stats events");

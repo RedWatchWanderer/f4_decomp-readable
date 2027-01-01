@@ -1969,7 +1969,7 @@ public:
 	virtual void IsInFaction();
 	virtual void HasPerkEntries();
 	virtual void ForEachPerkEntry();
-	virtual void FUN_869();  // 868
+	virtual void ApplyPerksFromBase();  // 868
 	void CastPermanentMagic(bool abForce, bool abRemoveOld);
 };
 
@@ -2010,7 +2010,7 @@ void Main::DoBeforeNewOrLoad()
 	BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitPackageLocationsQueue();
 	BSTSingletonSDMBase_pinstanceS_GameVM->FinalizeScriptLoad();
 	pPlayer->CastPermanentMagic(true, true);
-	pPlayer->FUN_869();
+	pPlayer->ApplyPerksFromBase();
 	pPlayer->ApplyDifficultyForNewGame();
 	DoBeforeNewOrLoadCompletedEvent kEvent = {};
 	if (!BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent)

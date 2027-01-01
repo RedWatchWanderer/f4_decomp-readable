@@ -201,7 +201,7 @@ struct Vtable
 {
     void* unk00;
     void* unk08;
-    void (*handler)(void* table, void* arg, uint32_t size);
+    void (*blockFree)(void* table, void* arg, uint32_t size);
 };
 
 void hkDeallocateChunk_hknpSpaceSplitterData(void* ptr, uint32_t numberOfObjects)
@@ -209,7 +209,7 @@ void hkDeallocateChunk_hknpSpaceSplitterData(void* ptr, uint32_t numberOfObjects
     ThreadState* state = (ThreadState*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     uint32_t size = numberOfObjects << 9;
     Vtable* vtable = *(Vtable**)state->table;
-    vtable->handler(state->table, ptr, size);
+    vtable->blockFree(state->table, ptr, size);
 }
 }   // namespace ns_hkDeallocateChunk_hknpSpaceSplitterData
 

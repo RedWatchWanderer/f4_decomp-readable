@@ -7655,7 +7655,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_6e {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 uint64_t NiObjectGarbage_Add(uint64_t);
 class DispatchInterface_44 {
@@ -7698,7 +7698,7 @@ uint64_t BSSoundMessage_SetSPData(BSSoundMessage* self, layout::NiPointer_NiAVOb
                 return reinterpret_cast<uint64_t>(value751);
             } else {
                 const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value711);
-                const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->Invoke();
+                const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->DeleteThis();
                 return callResult1101;
             }
         }

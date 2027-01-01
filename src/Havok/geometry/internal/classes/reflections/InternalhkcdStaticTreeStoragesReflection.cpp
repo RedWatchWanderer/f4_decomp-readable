@@ -503,7 +503,7 @@ struct Codec3Axis5
 struct AllocVtable
 {
 	void* pad00[4];
-	void (*m_deallocate)(void* a_allocator, void* a_data, unsigned int a_size);
+	void (*bufFree)(void* a_allocator, void* a_data, unsigned int a_size);
 };
 
 extern void* hkContainerHeapAllocator_s_alloc;
@@ -526,7 +526,7 @@ void* hkcdStaticTree_DynamicStorage_scalar_deleting_dtor_Codec3Axis5(hkcdStaticT
 		unsigned int size = cap & 0x3fffffffU;
 		size += size * 4;
 		AllocVtable* vtable = *(AllocVtable**)&hkContainerHeapAllocator_s_alloc;
-		vtable->m_deallocate(&hkContainerHeapAllocator_s_alloc, data, size);
+		vtable->bufFree(&hkContainerHeapAllocator_s_alloc, data, size);
 	}
 	self->m_data = 0;
 	self->m_capacityAndFlags = 0x80000000U;

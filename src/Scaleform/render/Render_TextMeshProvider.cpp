@@ -780,7 +780,7 @@ struct ScaleformHeap;
 struct HeapDispatch
 {
     void (*allocationMethods[12])();
-    void (*free)(ScaleformHeap*, void*);
+    void (*Free)(ScaleformHeap*, void*);
 };
 
 struct ScaleformHeap
@@ -822,9 +822,9 @@ void Scaleform_Render_TextMeshProvider_dtor(TextMeshProvider* loader)
         Scaleform_Render_MatrixPoolImpl_DataHeader_Release(sharedData->pHeader);
 
     Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(loader->Layers_Data_Data, loader->Layers_Data_Size);
-    Scaleform_Memory_pGlobalHeap->dispatch->free(Scaleform_Memory_pGlobalHeap, loader->Layers_Data_Data);
+    Scaleform_Memory_pGlobalHeap->dispatch->Free(Scaleform_Memory_pGlobalHeap, loader->Layers_Data_Data);
     Scaleform_ArrayDataBase_dtor_TextMeshEntry(&loader->resources);
-    Scaleform_Memory_pGlobalHeap->dispatch->free(Scaleform_Memory_pGlobalHeap, loader->Notifiers_Data_Data);
+    Scaleform_Memory_pGlobalHeap->dispatch->Free(Scaleform_Memory_pGlobalHeap, loader->Notifiers_Data_Data);
     loader->dispatch = Scaleform_Render_MeshProvider_vftable;
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_dtor

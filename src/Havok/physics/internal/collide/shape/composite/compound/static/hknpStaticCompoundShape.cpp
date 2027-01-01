@@ -51079,7 +51079,7 @@ struct MemoryManager;
 struct MemoryDispatch
 {
     void* unusedMethods[3];
-    void* (*allocateBuffer)(MemoryManager* manager, int32_t* size);
+    void* (*bufAlloc)(MemoryManager* manager, int32_t* size);
     void (*freeBuffer)(MemoryManager* manager, void* memory, int32_t size);
 };
 
@@ -51111,7 +51111,7 @@ hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_SAHTask* hkcdDynamicTree_
 
         int32_t bytes = source->m_nodes_m_size * int32_t(sizeof(void*));
         destination->m_nodes_m_data = static_cast<void**>(
-            hkContainerHeapAllocator_s_alloc.dispatch->allocateBuffer(&hkContainerHeapAllocator_s_alloc, &bytes));
+            hkContainerHeapAllocator_s_alloc.dispatch->bufAlloc(&hkContainerHeapAllocator_s_alloc, &bytes));
         destination->m_nodes_m_capacityAndFlags = bytes / int32_t(sizeof(void*));
     }
 

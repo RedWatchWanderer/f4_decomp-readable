@@ -1038,7 +1038,7 @@ public:
     virtual void InitHavok();
     virtual void v086();
     virtual void v087();
-    virtual void v088(uint32_t a, uint32_t b);
+    virtual void Set3D(uint32_t a, uint32_t b);
     virtual void v089();
     virtual void v08a();
     virtual void v08b();
@@ -1158,7 +1158,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
                     apRef->DetachFromParentRef3D();
                     apRef->DetachAllChildRef3D();
                 }
-                apRef->v088(0, 0);
+                apRef->Set3D(0, 0);
                 pSaveLoadGame->SetThreadAllowChanges(bAllow);
                 tes->AttachModel(apRef, apRef->pParentCell, 0, false, 0);
                 if (apRef->Get3D())

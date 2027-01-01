@@ -2021,7 +2021,7 @@ struct Result { uint32_t field0; volatile uint32_t flags; };
 
 struct Vtable {
     char pad[0x400];
-    Result* (*getResult)(void*);
+    Result* (*GetData)(void*);
 };
 
 struct AlchemyItem {
@@ -2030,7 +2030,7 @@ struct AlchemyItem {
 
 uint32_t AlchemyItem_IsMedicine(AlchemyItem* self)
 {
-    Result* result = self->vtable->getResult(self);
+    Result* result = self->vtable->GetData(self);
     return (result->flags >> 16) & 1u;
 }
 }   // namespace ns_AlchemyItem_IsMedicine
@@ -2235,14 +2235,14 @@ struct vc0 {
     virtual void s6();
     virtual void s7();
     virtual void s8();
-    virtual void s9();
+    virtual void Load();
 };
 
 
 void TESForm_LoadEdit(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s9();
+    ((vc0*)((__int64)(self)))->Load();
     return;
 }
 

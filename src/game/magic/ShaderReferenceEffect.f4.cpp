@@ -397,7 +397,7 @@ public:
     virtual void Unk089(); virtual void Unk08A(); virtual void Unk08B(); virtual void Unk08C();
     virtual void Unk08D();
 
-    virtual bool Unk08E();
+    virtual bool Is3rdPersonVisible();
 
     // Fields of the other bases, not used here.
     uint64_t unk30; uint64_t pMaterialsA; uint64_t pAddonsA; uint64_t unk48; uint64_t unk50; uint64_t unk58;
@@ -649,7 +649,7 @@ void ShaderReferenceEffect::UpdatePosition()
     }
     uiFlags &= ~4;
     if (brootChanged && spLastRootNode) {
-        if (sptarget && sptarget == TESObjectREFR_pPlayerRefr && sptarget->Unk08E()) {
+        if (sptarget && sptarget == TESObjectREFR_pPlayerRefr && sptarget->Is3rdPersonVisible()) {
             uiFlags |= 1;
         } else {
             uiFlags &= ~1;

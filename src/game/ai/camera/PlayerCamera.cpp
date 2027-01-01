@@ -2528,7 +2528,7 @@ struct TESCameraState;
 struct CameraSourceDispatch
 {
     void (*methods[12])();
-    void (*readRotation)(TESCameraState* source, Rotation* rotation);
+    void (*GetRotation)(TESCameraState* source, Rotation* rotation);
 };
 
 struct TESCameraState
@@ -2564,7 +2564,7 @@ void PlayerCamera::ToggleTrailerCameraMode()
     {
         Rotation currCameraRot;
         TESCameraState* source = this->spCurrentState;
-        source->dispatch->readRotation(source, &currCameraRot);
+        source->dispatch->GetRotation(source, &currCameraRot);
 
         Vector3 currCameraPos;
         PlayerCamera_GetCameraPosition(this, &currCameraPos, true);

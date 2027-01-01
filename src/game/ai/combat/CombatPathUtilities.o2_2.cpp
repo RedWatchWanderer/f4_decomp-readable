@@ -8671,7 +8671,7 @@ struct CombatPathingRequestStandard {
 struct PathVtbl {
     void (*destroy)(CombatPathingRequestStandard* self, int flags);      // +0
     void* pad008;
-    void (*notify)(CombatPathingRequestStandard* self, CombatPathingRequestStandard* other);   // +0x10
+    void (*CopyTo)(CombatPathingRequestStandard* self, CombatPathingRequestStandard* other);   // +0x10
 };
 
 // Creates a standard pathing request and installs it in the slot.  src: reasoned name
@@ -8689,7 +8689,7 @@ CombatPathingRequestStandard* CombatPathRequest_CombatPathingRequestStandard_Clo
     }
 
     CombatPathingRequestStandard* old = *slot;
-    ((PathVtbl*)old->vtable)->notify(old, obj);
+    ((PathVtbl*)old->vtable)->CopyTo(old, obj);
 
     CombatPathingRequestStandard* current = *slot;
     if (obj != current) {

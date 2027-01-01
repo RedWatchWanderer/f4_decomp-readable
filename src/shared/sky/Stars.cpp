@@ -120,7 +120,7 @@ struct NiNode
 struct NiNodeVTable
 {
     char Slots[0x1E8];
-    void (*DetachChild_2)(NiNode* aParent, NiNode* aChild);
+    void (*DetachChild)(NiNode* aParent, NiNode* aChild);
 };
 
 // Arguments passed to the model database request. // src: PDB 1.10.155
@@ -154,7 +154,7 @@ void Stars::LoadGeometry(const char* apFilename)
 
         NiNode* root = spRoot;
         NiNode* stars = spStars;
-        ((NiNodeVTable*)root->VTable)->DetachChild_2(root, stars);
+        ((NiNodeVTable*)root->VTable)->DetachChild(root, stars);
     }
     else
     {

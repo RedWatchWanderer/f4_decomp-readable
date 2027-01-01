@@ -55,7 +55,7 @@ class bhkCharacterController {
 public:
   struct Methods {
     void *slots[74];
-    void (*SetPositionPointer)(bhkCharacterController *, void *, bool);
+    void (*SendEventOnNonSupportContactsImpl)(bhkCharacterController *, void *, bool);
   } *methods;
 };
 class Actor : public TESObjectREFR {
@@ -213,7 +213,7 @@ CombatBehaviorContextChargingMovement::CombatBehaviorContextChargingMovement()
   if (spattacker.pObject) {
     bhkCharacterController *pController = spattacker.pObject->GetCharController();
     if (pController)
-      pController->methods->SetPositionPointer(pController, spattacker.pObject->pCurrentProcess, true);
+      pController->methods->SendEventOnNonSupportContactsImpl(pController, spattacker.pObject->pCurrentProcess, true);
   }
 }
 }   // namespace ns_CombatBehaviorContextChargingMovement_ctor

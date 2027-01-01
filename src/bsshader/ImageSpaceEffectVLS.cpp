@@ -267,7 +267,7 @@ struct LightShape {
 struct LightVolume;
 struct LightMethods {
     void *baseMethods[4];
-    void (*getTransform)(LightVolume *, unsigned, StoredMatrix *);
+    void (*GetProjection)(LightVolume *, unsigned, StoredMatrix *);
 };
 
 struct LightVolume {
@@ -330,7 +330,7 @@ struct LightParameters {
 
 void ImageSpaceEffectVLSLight_SetShadowLight(LightParameters *out, LightVolume *light) {
     StoredMatrix storage;
-    light->methods->getTransform(light, 0, &storage);
+    light->methods->GetProjection(light, 0, &storage);
     StoredMatrix projected;
     projected.store(light->spLight->m_kLocal);
     CameraPosition position;

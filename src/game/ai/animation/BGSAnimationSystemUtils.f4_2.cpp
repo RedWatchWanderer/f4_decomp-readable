@@ -511,7 +511,7 @@ public:
 class Actor;
 struct ActorVtbl {
   void *pad[145];
-  void *(*GetSubGraphOwner)(const Actor *);
+  void *(*GetVisualsRace)(const Actor *);
 };
 class Actor {
 public:
@@ -546,7 +546,7 @@ bool RequestAnimationSubGraph(const Actor &arActorC, const BSAnimationGraphManag
   targetA.push_back(&arTarget);
   BSTSmallArray<SubgraphIdentifier, 2> subGraphIDA;
   bool bResult = false;
-  void *pOwner = arActorC.vtbl->GetSubGraphOwner(&arActorC);
+  void *pOwner = arActorC.vtbl->GetVisualsRace(&arActorC);
   if (pOwner) {
     BSTObjectArena idleManagerRoots;
     SubBehaviorLoadingFunctor functor;

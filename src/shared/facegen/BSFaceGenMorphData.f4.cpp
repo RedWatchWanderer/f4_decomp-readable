@@ -275,7 +275,7 @@ struct FffTriFileDataS {
 class BSDynamicTriShape;
 class BSGeometry {
 public:
-    struct Table { void *slots[11]; BSDynamicTriShape *(*AsDynamicTriShape)(BSGeometry *); } *vtable;
+    struct Table { void *slots[11]; BSDynamicTriShape *(*IsDynamicTriShape)(BSGeometry *); } *vtable;
 };
 class BSDynamicTriShape {
 public:
@@ -308,7 +308,7 @@ extern void BSDynamicTriShape_UnlockDynamicData(BSDynamicTriShape *);
 BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(BSGeometry *apMesh, const FffTriFileDataS &arData)
     : NiExtraData(BSFaceGenBaseMorphExtraData_sTag) {
     MemoryContext context(0x50);
-    BSDynamicTriShape *pdtri = apMesh->vtable->AsDynamicTriShape(apMesh);
+    BSDynamicTriShape *pdtri = apMesh->vtable->IsDynamicTriShape(apMesh);
     if (pdtri) {
         unsigned extra = arData.AdditionalVertA_iSize;
         iVertsModelCount = pdtri->VertexCount;

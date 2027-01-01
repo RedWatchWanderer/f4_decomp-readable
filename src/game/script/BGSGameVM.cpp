@@ -2008,7 +2008,7 @@ public:
 	virtual void V1();
 	virtual void V2();
 	virtual void StartMultiDispatch();
-	virtual unsigned __int64 V4();
+	virtual unsigned __int64 EndMultiDispatch();
 };
 
 class IVirtualMachine
@@ -2077,7 +2077,7 @@ unsigned __int64 GameVM::SendEventToObjectAndRelated(unsigned __int64 ahObject, 
 	v2 = sendEventToRelated;
 	if (v1)
 	{
-	unsigned __int64 r3 = v1->V4();
+	unsigned __int64 r3 = v1->EndMultiDispatch();
 	v2 = r3;
 	}
 	return v2;

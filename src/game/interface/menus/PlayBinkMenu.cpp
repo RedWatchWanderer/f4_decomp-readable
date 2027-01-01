@@ -847,7 +847,7 @@ struct PlayBinkMenu {
 // The deleter interface of the global manager.  src: reasoned name
 struct ManagerVtable {
     uint8_t pad00[0x60];
-    void (*release)(void* manager, void* object);  // 0x60
+    void (*Free)(void* manager, void* object);  // 0x60
 };
 
 // The global manager object.  src: reasoned name
@@ -869,7 +869,7 @@ PlayBinkMenu* PlayBinkMenu_Destroy(PlayBinkMenu* self, uint32_t flag)
 
     if ((flag & 1) != 0) {
         Manager* manager = (Manager*)Scaleform_Memory_pGlobalHeap;
-        manager->vtable->release(manager, self);
+        manager->vtable->Free(manager, self);
     }
 
     return self;

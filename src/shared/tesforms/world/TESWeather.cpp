@@ -1481,7 +1481,7 @@ extern uint8_t TESObjectSTAT_RTTI_Type_Descriptor[];
 
 struct FormVtbl {
     uint8_t unk00[0x1c8];
-    void (*slot1c8)(void* self);
+    void (*GetFormEditorIDLength)(void* self);
 };
 
 struct FormObj {
@@ -1512,7 +1512,7 @@ int SkyStaticFunctors_InitSkyStaticFunctor_operator_call(SkyStaticFunctors_InitS
         void* rec = TESForm_GetFormByNumericID(tempint);
         apSkyStatic->object = __RTDynamicCast(rec, 0, TESForm_RTTI_Type_Descriptor, TESObjectSTAT_RTTI_Type_Descriptor, 0);
         if (apSkyStatic->object == 0) {
-            holder->pOwner->vtbl->slot1c8(holder->pOwner);
+            holder->pOwner->vtbl->GetFormEditorIDLength(holder->pOwner);
             return BSContainer::Continue;
         }
     }

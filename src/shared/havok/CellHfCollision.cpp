@@ -971,7 +971,7 @@ public:
     virtual void unknown160();
     virtual void unknown168();
     virtual void unknown170();
-    virtual void unknown178();
+    virtual void RemoveFromWorld();
 };
 
 class BSTArray_ForEach_lambda_c751aa84Target;
@@ -991,7 +991,7 @@ uint32_t BSTArray_ForEach_lambda_c751aa84(ObjectArray* object)
     for (; current != end; ++current)
     {
         Element* element = *current;
-        element->unknown178();
+        element->RemoveFromWorld();
     }
     return BSContainer::Continue;
 }
@@ -2737,7 +2737,7 @@ void Cls::hknpPhysicsSystemData_operator_delete(uint64_t nbytes)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2758,7 +2758,7 @@ RefCell42a* NiPointer_NiCollisionObject_operator_assign(RefCell42a* self, RefCou
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

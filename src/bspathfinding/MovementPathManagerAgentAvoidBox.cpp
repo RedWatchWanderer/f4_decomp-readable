@@ -532,14 +532,14 @@ public:
     virtual void v07();
     virtual void v08();
     virtual void v09();
-    virtual void ReadBool(bool* value);
+    virtual void DoRead(bool* value);
 };
 
 // src: reasoned layout from this function: the agent's interface at +0x18 (slot 6 resets it before loading)
 class AvoidBoxInterface {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06();
+    virtual void ClearPath();
 };
 
 // src: RTTI (.?AVMovementPathManagerAgentAvoidBox@@); fields from this function
@@ -563,7 +563,7 @@ void BSTPathingFactoryManager_Read_BSPathingLockData(AvoidBoxLoadStream* stream,
 // interface at +0x18, then loads the agent's values (a loaded 1 at +0x30 becomes 0) and members.
 void MovementPathManagerAgentAvoidBox_LoadGame(MovementPathManagerAgentAvoidBoxLoadView* agent, AvoidBoxLoadStream* stream)
 {
-    agent->base.v06();
+    agent->base.ClearPath();
     {
         uint32_t value;
         stream->ReadUInt32(&value);
@@ -574,7 +574,7 @@ void MovementPathManagerAgentAvoidBox_LoadGame(MovementPathManagerAgentAvoidBoxL
     if (agent->eState == 1) {
         agent->eState = 0;
     }
-    stream->ReadBool(&agent->bCanOpenDoors);
+    stream->DoRead(&agent->bCanOpenDoors);
     BSTPathingFactoryManager_Read_BSPathingDoor(stream, agent->unk98);
     BSTPathingFactoryManager_Read_BSPathingLockData(stream, agent->unkA0);
 }

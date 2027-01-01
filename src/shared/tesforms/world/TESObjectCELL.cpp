@@ -1585,7 +1585,7 @@ public:
     virtual void UnknownVirtual0B6();
     virtual void UnknownVirtual0B7();
     virtual void UnknownVirtual0B8();
-    virtual void UpdateCellState();
+    virtual void TryMoveToMiddleLow();
 };
 
 
@@ -1737,7 +1737,7 @@ void TESObjectCELL::SetLowestProcessToMiddleLow(bool abFlag)
             TESObjectREFR* reference = ReferencesA[index];
             if (reference) {
                 _InterlockedIncrement(&reference->handleRefCount);
-                reference->UpdateCellState();
+                reference->TryMoveToMiddleLow();
                 BSHandleRefObject* handle = reference;
                 if ((_InterlockedDecrement(&handle->handleRefCount) & 0x3ff) == 0)
                     handle->DeleteThis();
@@ -10764,7 +10764,7 @@ struct TESObjectCELL;
 
 struct TextureSourceDispatch {
     void (*inheritedMethods[58])();
-    const char* (*GetTextureStem)(TESObjectCELL*);
+    const char* (*GetFormEditorID)(TESObjectCELL*);
 };
 
 extern void TESObjectCELL_GetLocalMapTexturePath(TESObjectCELL* source);
@@ -10783,7 +10783,7 @@ void TESObjectCELL::TESObjectCELL_GetInteriorLocalMapTextureName(TextureName* aS
     if (textureFlags & 1) {
         TESObjectCELL_GetLocalMapTexturePath(this);
         char pfilename[260];
-        BSsprintf_char_uint64(pfilename, sizeof(pfilename), "%s.dds", dispatch->GetTextureStem(this));
+        BSsprintf_char_uint64(pfilename, sizeof(pfilename), "%s.dds", dispatch->GetFormEditorID(this));
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(aString, pfilename);
     }
 }
@@ -13050,7 +13050,7 @@ public:
     virtual void VirtualSlot133();
     virtual void VirtualSlot134();
     virtual void VirtualSlot135();
-    virtual void ClearPersistent3D(unsigned int aValue, bool aFlag);
+    virtual void Set3D(unsigned int aValue, bool aFlag);
 
     char pad[0x20 - sizeof(void*)];
 };
@@ -13102,7 +13102,7 @@ void TESObjectCELL::TESObjectCELL_ClearPersistentRef3D()
             continue;
         pRef->IncRefCount();
         if (pRef != TESObjectREFR_pPlayerRefr && TESObjectREFR_GetRefPersists(pRef))
-            pRef->ClearPersistent3D(0, true);
+            pRef->Set3D(0, true);
         pRef->DecRefCount();
     }
     kSpinLock.Unlock();
@@ -18946,7 +18946,7 @@ struct CollisionObject {
 
 struct NiAVObjectVtable {
     uint8_t pad[0x460];
-    NiObjectNET* (*getControllerTarget)(NiAVObject*);
+    NiObjectNET* (*Get3D)(NiAVObject*);
 };
 
 struct NiAVObject {
@@ -18979,7 +18979,7 @@ int32_t RunAnimVisitor::TESObjectCELL_lambda_acd994bc_operator_call(AttachedRefD
         useController = obj->collisionObject->HasFlagBit13();
     }
     if (useController) {
-        NiObjectNET* target = obj->vtable->getControllerTarget(obj);
+        NiObjectNET* target = obj->vtable->Get3D(obj);
         NiTimeController* controller = static_cast<NiTimeController*>(NiObjectNET_GetController(target, &BSAttachRefController_ms_RTTI));
         if (controller) {
             data->object = controller->targetObject;

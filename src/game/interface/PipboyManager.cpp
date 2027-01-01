@@ -907,7 +907,7 @@ public:
         bool (*notifyAnimationGraph)(IAnimationGraphManagerHolder*, const BSFixedString&);
         void (*getAnimationGraphProjectName)(const IAnimationGraphManagerHolder*, BSFixedString&);
         bool (*setAnimationGraphManager)(IAnimationGraphManagerHolder*, const AnimationGraphManagerPtr&);
-        bool (*getAnimationGraphManager)(const IAnimationGraphManagerHolder*, AnimationGraphManagerPtr*);
+        bool (*GetAnimationGraphManagerImpl)(const IAnimationGraphManagerHolder*, AnimationGraphManagerPtr*);
     };
 
     const Dispatch* vtable;
@@ -999,7 +999,7 @@ void PipboyManager::OnPipboyOpenAnimFailed() {
         const IAnimationGraphManagerHolder::Dispatch* dispatch = player.animationGraphHolder.vtable;
         const IAnimationGraphManagerHolder& holder = player.animationGraphHolder;
         PipboyListeningFunctor listener = {this, false, true};
-        if (dispatch->getAnimationGraphManager(&holder, &graphManager)) {
+        if (dispatch->GetAnimationGraphManagerImpl(&holder, &graphManager)) {
             graphManager.manager->ForEachAnimationGraph(listener);
         }
         graphManager.Release();
@@ -3096,7 +3096,7 @@ struct GeometryVtable {
     void* unk150;                              
     void* unk158;                              
     void* unk160;                              
-    void (*unk168)(Geometry*, bool); 
+    void (*SetAppCulled)(Geometry*, bool); 
 };
 
 struct Geometry {
@@ -3153,13 +3153,13 @@ uint32_t PipboyManager_lambda_500049ae_operator_call(Context* context, Geometry*
         const char* name = BSFixedString_QString(&apGeometry->m_kName);
         const char* match = BSFixedString_QString(&standardScreenGeomName);
         if (strcmp(name, match) == 0)
-            apGeometry->vtable->unk168(apGeometry, *context->isInvisible);
+            apGeometry->vtable->SetAppCulled(apGeometry, *context->isInvisible);
     }
     {
         const char* name = BSFixedString_QString(&apGeometry->m_kName);
         const char* match = BSFixedString_QString(&stealthScreenGeomName);
         if (strcmp(name, match) == 0) {
-            apGeometry->vtable->unk168(apGeometry, *context->isInvisible == 0);
+            apGeometry->vtable->SetAppCulled(apGeometry, *context->isInvisible == 0);
             *context->stealthSurfaceFound = true;
         }
     }

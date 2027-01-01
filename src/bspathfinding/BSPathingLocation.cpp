@@ -1615,7 +1615,7 @@ public:
     virtual bool ReadInt64(__int64& value);
     virtual bool ReadUInt(unsigned int& value);
     virtual bool ReadInt(int& value);
-    virtual bool ReadUShort(unsigned short& value);
+    virtual bool DoRead(unsigned short& value);
     virtual bool ReadShort(short& value);
     virtual bool ReadByte(unsigned char& value);
     virtual bool ReadChar(char& value);
@@ -1724,7 +1724,7 @@ void BSPathingLocation::Read(BSPathingStreamRead& aStream)
         pNavMesh = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavMeshInfo(formID);
     else
         pNavMesh = 0;
-    aStream.ReadUShort(usTriangle);
+    aStream.DoRead(usTriangle);
     aStream.ReadByte(uiFlags);
     aStream.ReadByte(uiClientData);
 

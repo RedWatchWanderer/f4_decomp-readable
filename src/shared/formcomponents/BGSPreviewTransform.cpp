@@ -108,13 +108,13 @@ void BGSPreviewTransform::BGSPreviewTransform_CopyComponent_TESForm(const BaseFo
 namespace ns_BGSPreviewTransform_GetPreviewTransform {
 extern "C" extern void* DefaultPreviewTransform_pForm;
 
-struct VT { char pad[0x228]; void* (*fn)(void* self); };
+struct VT { char pad[0x228]; void* (*GetPreviewTransform)(void* self); };
 struct TESForm { VT* vt; };
 
 void* BGSPreviewTransform_GetPreviewTransform(TESForm* apForm)
 {
     if (apForm) {
-        void* ptranscomp = apForm->vt->fn(apForm);
+        void* ptranscomp = apForm->vt->GetPreviewTransform(apForm);
         if (ptranscomp) {
             void* ptrans = *(void**)((char*)ptranscomp + 8);
             if (ptrans)

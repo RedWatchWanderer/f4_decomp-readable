@@ -2495,7 +2495,7 @@ struct NiRefObject {
 };
 struct vc1 {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 __int64 QSource_TESHitEvent();
@@ -2599,7 +2599,7 @@ void TESObjectREFR_Events_SendHit(layout::NiPointer_TESObjectREFR* ahTarget, lay
         t24 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
         if (t24 == (unsigned int)0) {
             v1106 = (__int64)(*(__int64*)((char*)(v1103)));
-            ((vc1*)(v1103))->s1();
+            ((vc1*)(v1103))->DeleteThis();
         }
     }
     v1120 = (__int64)((__int64)&lframe);

@@ -16,7 +16,7 @@ class Projectile;
 struct RefrMethods {
     void *formMethods[101];
     void (*setActorCause)(TESObjectREFR *, ActorCause *);
-    ActorCause *(*getActorCause)(const TESObjectREFR *);
+    ActorCause *(*GetActorCause)(const TESObjectREFR *);
     void *refrMethods[124];
     void (*handleExisting)(Projectile *);
 };
@@ -375,7 +375,7 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
             if (arData.pShooter) {
                 pactor = AsActor(arData.pShooter);
                 ActorCause *cause =
-                    ReferenceMethods(arData.pShooter).getActorCause(arData.pShooter);
+                    ReferenceMethods(arData.pShooter).GetActorCause(arData.pShooter);
                 if (!cause && pactor) {
                     void *storage = operator_new(0x18);
                     cause = storage ? ActorCause_ctor_Actor(storage, pactor) : 0;

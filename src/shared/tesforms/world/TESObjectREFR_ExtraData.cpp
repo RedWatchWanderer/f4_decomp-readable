@@ -2311,7 +2311,7 @@ namespace ns_TESObjectREFR_SetOwner {
 struct RefCounted;
 struct RefCountedVtbl {
     void* f00;
-    void (*Release)(__int64 self); // +0x08 (takes the object address as an integer)
+    void (*DeleteThis)(__int64 self); // +0x08 (takes the object address as an integer)
 };
 struct RefCounted {
     RefCountedVtbl* vtbl; // +0x00
@@ -2320,7 +2320,7 @@ struct RefCounted {
 struct TESObjectREFR;
 struct NodeVtbl {
     void* f00[13];
-    int (*SetFlag)(TESObjectREFR* self, int flag); // +0x68
+    int (*AddChange)(TESObjectREFR* self, int flag); // +0x68
 };
 struct TESObjectREFR {
     NodeVtbl* vtbl;    // +0x00
@@ -2340,7 +2340,7 @@ void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(
 void TESObjectREFR::SetOwner(__int64 apOwner)
 {
     ExtraDataList_SetOwnership(spExtraList, apOwner, 0);
-    vtbl->SetFlag(this, 64);
+    vtbl->AddChange(this, 64);
     __int64 source = ExtraDataList_GetTeleport(spExtraList);
 
     TESObjectREFR* linked;
@@ -2353,10 +2353,10 @@ void TESObjectREFR::SetOwner(__int64 apOwner)
     }
     if (linked) {
         ExtraDataList_SetOwnership(linked->spExtraList, 0, 0);
-        linked->vtbl->SetFlag(linked, 64);
+        linked->vtbl->AddChange(linked, 64);
         RefCounted* handle = &linked->handle;
         if ((_InterlockedDecrement(&handle->refCount) & 1023) == 0)
-            handle->vtbl->Release((__int64)handle); // Q14: tail call through a vtable function pointer; a pointer argument would cost the tail call
+            handle->vtbl->DeleteThis((__int64)handle); // Q14: tail call through a vtable function pointer; a pointer argument would cost the tail call
     }
 }
 }   // namespace ns_TESObjectREFR_SetOwner
@@ -2366,7 +2366,7 @@ namespace ns_TESObjectREFR_SetGlobal {
 struct RefCounted;
 struct RefCountedVtbl {
     void* f00;
-    void (*Release)(__int64 self); // +0x08 (takes the object address as an integer)
+    void (*DeleteThis)(__int64 self); // +0x08 (takes the object address as an integer)
 };
 struct RefCounted {
     RefCountedVtbl* vtbl; // +0x00
@@ -2375,7 +2375,7 @@ struct RefCounted {
 struct TESObjectREFR;
 struct NodeVtbl {
     void* f00[13];
-    int (*SetFlag)(TESObjectREFR* self, int flag); // +0x68
+    int (*AddChange)(TESObjectREFR* self, int flag); // +0x68
 };
 struct TESObjectREFR {
     NodeVtbl* vtbl;    // +0x00
@@ -2395,7 +2395,7 @@ void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(
 void TESObjectREFR::SetGlobal(__int64 apGlobal)
 {
     ExtraDataList_SetGlobal(spExtraList, apGlobal);
-    vtbl->SetFlag(this, 64);
+    vtbl->AddChange(this, 64);
     __int64 source = ExtraDataList_GetTeleport(spExtraList);
 
     TESObjectREFR* linked;
@@ -2408,10 +2408,10 @@ void TESObjectREFR::SetGlobal(__int64 apGlobal)
     }
     if (linked) {
         ExtraDataList_SetGlobal(linked->spExtraList, 0);
-        linked->vtbl->SetFlag(linked, 64);
+        linked->vtbl->AddChange(linked, 64);
         RefCounted* handle = &linked->handle;
         if ((_InterlockedDecrement(&handle->refCount) & 1023) == 0)
-            handle->vtbl->Release((__int64)handle); // Q14: tail call through a vtable function pointer; a pointer argument would cost the tail call
+            handle->vtbl->DeleteThis((__int64)handle); // Q14: tail call through a vtable function pointer; a pointer argument would cost the tail call
     }
 }
 }   // namespace ns_TESObjectREFR_SetGlobal
@@ -3735,7 +3735,7 @@ extern "C" void TESObjectREFR_QCenterInsideMultibound(const TESObjectREFR* self,
 extern "C" {
     struct TESObjectREFR_QVerticesInsideMultibound_VTable {
         uint8_t unk00[0x460];
-        void (*func_460)(void* self);
+        void (*Get3D)(void* self);
     };
 
     struct TESObjectREFR_QVerticesInsideMultibound_Base {
@@ -3745,7 +3745,7 @@ extern "C" {
 
 uint8_t TESObjectREFR_QVerticesInsideMultibound(TESObjectREFR_QVerticesInsideMultibound_Base* self)
 {
-    self->vtable->func_460(self);
+    self->vtable->Get3D(self);
     return 0;
 }
 

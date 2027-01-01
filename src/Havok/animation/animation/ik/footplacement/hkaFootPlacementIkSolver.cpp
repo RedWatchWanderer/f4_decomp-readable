@@ -614,7 +614,7 @@ struct Local
 struct hkaRaycastInterface
 {
     virtual void slot0();
-    virtual bool* withLimit(Local* out, uint64_t a3, uint64_t a4, uint32_t limit,
+    virtual bool* castRay(Local* out, uint64_t a3, uint64_t a4, uint32_t limit,
                             uint64_t a5, uint64_t a6);
     virtual bool* plain(Local* out, uint64_t a3, uint64_t a4, uint64_t a5, uint64_t a6);
 };
@@ -636,7 +636,7 @@ bool hkaFootPlacementIkSolver_castRay(const hkaFootPlacementIkSolver* context, I
 {
     Local local;
     if (object->m_useCollisionFilterInfo)
-        return *object->m_raycastInterface->withLimit(&local, fromWS, toWS, object->m_collisionFilterInfo, hitFractionOut, normalWSOut) != 0;
+        return *object->m_raycastInterface->castRay(&local, fromWS, toWS, object->m_collisionFilterInfo, hitFractionOut, normalWSOut) != 0;
     return *object->m_raycastInterface->plain(&local, fromWS, toWS, hitFractionOut, normalWSOut) != 0;
 }
 }   // namespace ns_hkaFootPlacementIkSolver_castRay

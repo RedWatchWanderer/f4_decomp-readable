@@ -426,7 +426,7 @@ public:
     virtual void Unk00();
     virtual void GetPlannerAgentType();
     virtual void UpdateSmallDelta();
-    virtual void Plan(void* input);     // 0x18
+    virtual void UpdateLargeDelta(void* input);     // 0x18
 };
 
 struct BSTArray_IMovementPlannerAgent_ptr
@@ -466,7 +466,7 @@ void MovementPlannerArbiter::MovementPlannerArbiter_UpdateLargeDelta(MovementUpd
         IMovementPlannerAgent** it = pAgentsA.begin();
         IMovementPlannerAgent** last = pAgentsA.end();
         for (; it != last; ++it)
-            (*it)->Plan(arUpdateData.data);
+            (*it)->UpdateLargeDelta(arUpdateData.data);
     }
 }
 }   // namespace ns_MovementPlannerArbiter_UpdateLargeDelta

@@ -387,7 +387,7 @@ namespace ns_DebugText_PrintLineC {
 // src: RTTI (DebugText)
 struct DebugTextVtbl {
     void* m_pad00[7];
-    void (*slot7)(void* self, int iX, int iY, const char* pFormat,
+    void (*VAPrintLine)(void* self, int iX, int iY, const char* pFormat,
                   va_list pArguments, int64_t iExtra);   // +0x38
 };
 
@@ -408,7 +408,7 @@ void DebugText_PrintLineC(DebugText* self, int64_t aColor, int aeLocation, int a
     va_list kArguments;
     va_start(kArguments, apFormatString);
 
-    self->m_pVTable->slot7(self, aeLocation, aeJustify, apFormatString, kArguments, aColor);
+    self->m_pVTable->VAPrintLine(self, aeLocation, aeJustify, apFormatString, kArguments, aColor);
 
     va_end(kArguments);
 }
@@ -585,7 +585,7 @@ namespace ns_DebugText_ClearFloatingText_NiNode {
 
 struct NodeVTable {
     void* reserved[2];
-    ListNode* (*GetList)(void* self);
+    ListNode* (*GetRTTI)(void* self);
 };
 
 struct PrintData {
@@ -598,7 +598,7 @@ struct PrintData {
 
 struct TargetVTable {
     void* reserved[61];
-    void (*RemoveChild)(void* self, void* child);
+    void (*DetachChild)(void* self, void* child);
 };
 
 class NiExtraDataContainer;
@@ -668,7 +668,7 @@ void DebugText::ClearFloatingText(NiNode* apTarget, int aiHeight)
         if (!data)
             continue;
 
-        ListNode* node = data->vtable->GetList(data);
+        ListNode* node = data->vtable->GetRTTI(data);
         if (!node)
             continue;
 
@@ -678,12 +678,12 @@ void DebugText::ClearFloatingText(NiNode* apTarget, int aiHeight)
             continue;
 
         if (aiHeight < 0) {
-            apTarget->vtable->RemoveChild(apTarget, data->child);
+            apTarget->vtable->DetachChild(apTarget, data->child);
             continue;
         }
         if (aiHeight != data->height)
             continue;
-        apTarget->vtable->RemoveChild(apTarget, data->child);
+        apTarget->vtable->DetachChild(apTarget, data->child);
         return;
     }
 }

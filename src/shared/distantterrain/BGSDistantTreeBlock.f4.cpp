@@ -503,7 +503,7 @@ public:
     virtual void SetSelectiveUpdateFlags(bool&, bool, bool&);
     virtual void SetAppCulled(bool);
     virtual NiAVObject* GetObjectByName(const BSFixedString&);
-    virtual void SetTreeRenderProperty(NiShadeProperty*);
+    virtual void AttachProperty(NiShadeProperty*);
     virtual void UpdateDownwardPass(NiUpdateData&, unsigned int);
     virtual void UpdateSelectedDownwardPass(NiUpdateData&, unsigned int);
     virtual void UpdateRigidDownwardPass(NiUpdateData&, unsigned int);
@@ -742,7 +742,7 @@ void BGSDistantTreeBlock::Attach()
             if (shader)
                 shader->SetupGeometry(shape);
             shape->shaderProperty = shader;
-            group.spGeometry->SetTreeRenderProperty(BGSDistantTreeBlock_spSharedAlpha);
+            group.spGeometry->AttachProperty(BGSDistantTreeBlock_spSharedAlpha);
             BGSTerrainManager_spTreeNode->AttachChild(group.spGeometry.get(), true);
 
             foobar.Reset();

@@ -2172,7 +2172,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void* vf14(void*, int, void*);
+    virtual void* AllocAutoHeap(void*, int, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2199,7 +2199,7 @@ void ShapeMeshProvider::AttachShape(void* shape, void* shapeMorph)
         if (shapeMorph != 0)
         {
             tmp = 0x47;
-            void* result3 = Scaleform_Memory_pGlobalHeap->vf14(this, 0x118, &tmp);
+            void* result3 = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x118, &tmp);
             void* value6;
             if (result3 != 0)
             {
@@ -4584,7 +4584,7 @@ struct ShapeDataInterface {
     virtual uint32_t unk18();
     virtual uint32_t unk20();
     virtual uint32_t unk28();
-    virtual uint32_t readPos(void* matrix);
+    virtual uint32_t GetStartingPos(void* matrix);
 };
 
 struct ShapeMeshProvider {
@@ -4652,7 +4652,7 @@ bool ShapeMeshProvider::HitTestShape(void* m, float x, float y,
                    float morphRatio, void* gen, const void* tol, void* s9g) const
 {
     ShapeMeshProvider* self = const_cast<ShapeMeshProvider*>(this);
-    uint32_t position = self->shapeData->readPos(m);
+    uint32_t position = self->shapeData->GetStartingPos(m);
 
     MorphHolder holder;
     holder.tolerance = 1.0f;

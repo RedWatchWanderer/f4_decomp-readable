@@ -397,7 +397,7 @@ public:
     virtual void GetFaceNode();
     virtual void ClampToGround();
     virtual void DetachHavok();
-    virtual void Reenable();
+    virtual void InitHavok();
 };
 
 extern BSSimpleList<TESObjectREFR*> DoorsToReenable;   // DoorsToReenable
@@ -415,7 +415,7 @@ void BSDoorHavokController::ReenableDoors()
     TESObjectREFR* pref = DoorsToReenable.m_item;
     while (node || pref)
     {
-        pref->Reenable();
+        pref->InitHavok();
         node = DoorsToReenable.m_pkNext;
         if (node)
         {

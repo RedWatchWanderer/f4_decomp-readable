@@ -820,7 +820,7 @@ public:
     virtual void unresolved_vfunc_133();
     virtual void unresolved_vfunc_134();
     virtual void unresolved_vfunc_135();
-    virtual void unresolved_vfunc_136(void *apNew3D, bool abFlag);
+    virtual void Set3D(void *apNew3D, bool abFlag);
     RefHandle GetHandle();
 };
 
@@ -916,7 +916,7 @@ void Inventory3DManager::End3D() {
         pRenderer->Offscreen_ClearLights();
         AddedLightsToScene = false;
         if (pTempRef)
-            pTempRef->unresolved_vfunc_136(0, true);
+            pTempRef->Set3D(0, true);
     }
     LoadedInventoryModel *it = LoadedModelsA.begin();
     LoadedInventoryModel *last = LoadedModelsA.end();

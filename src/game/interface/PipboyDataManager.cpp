@@ -373,7 +373,7 @@ struct PipboyObject;
 struct Sub8Vtbl
 {
     void* m_pad0;               // +0x00
-    void (*m_pfn8)(PipboyObject* self); // +0x08
+    void (*ClearDirtyToGame)(PipboyObject* self); // +0x08
 };
 
 // The sub-object at +8: a pod with a virtual table.  src: reasoned name
@@ -417,7 +417,7 @@ void PipboyDataManager::Update()
     for (int i = 0; i < 11; ++i)
         PipboyDataGroup_DispatchChanges(DataGroups[i]);
 
-    ((Sub8Vtbl*)RootObject.m_pVtbl)->m_pfn8(&RootObject);
+    ((Sub8Vtbl*)RootObject.m_pVtbl)->ClearDirtyToGame(&RootObject);
 
     UI_EndMenuStateChange(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
 

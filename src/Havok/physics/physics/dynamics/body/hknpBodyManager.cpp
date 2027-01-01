@@ -1966,14 +1966,14 @@ unsigned MaximumUnsignedInt(unsigned a, unsigned b) {
 namespace ns_hkMemoryAllocator_blockAlloc_unsigned_char {
 struct hkMemoryAllocator {
     virtual void s0();
-    virtual void s1();
+    virtual void blockAlloc();
 };
 
 
 void hkMemoryAllocator_blockAlloc_unsigned_char(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((hkMemoryAllocator*)((__int64)(self)))->s1();
+    ((hkMemoryAllocator*)((__int64)(self)))->blockAlloc();
     return;
 }
 }   // namespace ns_hkMemoryAllocator_blockAlloc_unsigned_char
@@ -1983,14 +1983,14 @@ namespace ns_hkMemoryAllocator_blockFree_unsigned_char {
 struct hkMemoryAllocator {
     virtual void s0();
     virtual void s1();
-    virtual void s2();
+    virtual void blockFree();
 };
 
 
 void hkMemoryAllocator_blockFree_unsigned_char(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((hkMemoryAllocator*)((__int64)(self)))->s2();
+    ((hkMemoryAllocator*)((__int64)(self)))->blockFree();
     return;
 }
 }   // namespace ns_hkMemoryAllocator_blockFree_unsigned_char
@@ -3080,7 +3080,7 @@ namespace ns_hkMapBase_resizeTable_ushort {
 // src: PC_PDB_2019 0x1416e6550 hkMapBase<u16,PropertyBuffer*,...>::resizeTable
 struct hkResult { int m_enum; };
 struct hkMemoryAllocator;
-struct hkAllocVT { void* v0; void* (*bufAlloc)(hkMemoryAllocator*, int); void (*bufFree)(hkMemoryAllocator*, void*, int); };
+struct hkAllocVT { void* v0; void* (*blockAlloc)(hkMemoryAllocator*, int); void (*blockFree)(hkMemoryAllocator*, void*, int); };
 struct hkMemoryAllocator { hkAllocVT* vt; };
 struct hkMapBase_Pair { uint16_t key; uint64_t val; };
 struct hkMapBase { hkMapBase_Pair* m_elem; int m_numElems; int m_hashMod; };
@@ -3093,7 +3093,7 @@ hkResult* hkMapBase_resizeTable_ushort(hkMapBase* self, hkResult* ret, hkMemoryA
   int cap = newcap > 8 ? newcap : 8;
   int numElems = flags & 0x80000000;
   int oldcap = hashMod + 1;
-  hkMapBase_Pair* e = (hkMapBase_Pair*)alloc->vt->bufAlloc(alloc, cap * 16);
+  hkMapBase_Pair* e = (hkMapBase_Pair*)alloc->vt->blockAlloc(alloc, cap * 16);
   if (!e) { ret->m_enum = 1; return ret; }
   self->m_elem = e;
   for (int i = 0; i < cap; i++) self->m_elem[i].key = 0xffff;
@@ -3102,7 +3102,7 @@ hkResult* hkMapBase_resizeTable_ushort(hkMapBase* self, hkResult* ret, hkMemoryA
   for (int i = 0; i < oldcap; i++) {
     if (oldElem[i].key != 0xffff) hkMapBase_insert_ushort(self, alloc, oldElem[i].key, oldElem[i].val);
   }
-  if (!numElems) alloc->vt->bufFree(alloc, oldElem, oldcap * 16);
+  if (!numElems) alloc->vt->blockFree(alloc, oldElem, oldcap * 16);
   ret->m_enum = 0;
   return ret;
 }

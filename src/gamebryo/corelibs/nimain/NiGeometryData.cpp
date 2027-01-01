@@ -209,7 +209,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_41 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
@@ -232,7 +232,7 @@ uint64_t NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
                 return callResult241;
             } else {
                 const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
-                const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(value291)->Invoke();
+                const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(value291)->DeleteThis();
                 return callResult651;
             }
         }
@@ -1491,7 +1491,7 @@ int NiGeometryData::ChoosePivot(unsigned short* pusIndex, int l, int r, const Ni
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1512,7 +1512,7 @@ RefCell42a* NiPointer_NiAdditionalGeometryData_operator_assign(RefCell42a* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

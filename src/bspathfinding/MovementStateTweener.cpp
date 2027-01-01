@@ -601,7 +601,7 @@ struct MovementSource;
 struct MovementSourceDispatch
 {
     void (*sourceOperations[8])();
-    void (*getVelocity)(MovementSource*, NiPoint3&);
+    void (*DoGetRotationSpeed)(MovementSource*, NiPoint3&);
 };
 
 struct MovementSource
@@ -636,10 +636,10 @@ void MovementStateTweener_DoGetRotationSpeed(MovementStateTweener* tweener, NiPo
         float ftweenRotSpeed = 0.0f;
         pqueryTweener->GetVelocity(dummy, ftweenRotSpeed);
         NiPoint3 rotationSpeed;
-        owner->source->dispatch->getVelocity(owner->source, rotationSpeed);
+        owner->source->dispatch->DoGetRotationSpeed(owner->source, rotationSpeed);
         arOutRotationSpeed = rotationSpeed;
     } else {
-        owner->source->dispatch->getVelocity(owner->source, arOutRotationSpeed);
+        owner->source->dispatch->DoGetRotationSpeed(owner->source, arOutRotationSpeed);
     }
 }
 }   // namespace ns_MovementStateTweener_DoGetRotationSpeed

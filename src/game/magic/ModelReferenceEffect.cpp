@@ -2064,7 +2064,7 @@ struct Vtable {
     void* unk08;
     void* unk10;
     void* unk18;
-    Node* (*unk20)(NiAVObject*);
+    Node* (*IsNode)(NiAVObject*);
 };
 
 struct NiAVObject {
@@ -2089,7 +2089,7 @@ int BSVisit_TraverseScenegraphAVObjects_SetAlwaysDrawFunctor(NiAVObject* apAVObj
         apAVObject->m_uFlags |= 0x800;
         Vtable* vtable = (&apAVObject->vtable)[0];
         apAVObject->m_kWorldBound_m_fRadius = 1.0f;
-        Node* pnode = vtable->unk20(apAVObject);
+        Node* pnode = vtable->IsNode(apAVObject);
         if (pnode) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {

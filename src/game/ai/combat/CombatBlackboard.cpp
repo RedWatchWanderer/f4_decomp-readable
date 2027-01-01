@@ -826,7 +826,7 @@ struct CombatBlackboardMemberBase;
 struct ProcedureDispatch
 {
     void (*operations[6])();
-    void (*saveState)(CombatBlackboardMemberBase* procedure, BGSSaveGameBuffer* buffer, const void* state);
+    void (*SaveObject)(CombatBlackboardMemberBase* procedure, BGSSaveGameBuffer* buffer, const void* state);
 };
 
 struct CombatBlackboardMemberBase
@@ -856,7 +856,7 @@ int CombatBlackboard_lambda_32632f4d_operator_call(ProcedureSaveContext* context
         const uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(*context->apSaveGameBuffer);
         BGSSaveGameBuffer* writer = *context->apSaveGameBuffer;
         const uint32_t previousPosition = writer->iBufferPosition;
-        pmember->dispatch->saveState(pmember, writer, context->__this->Stack_pBuffer + uioffset.value);
+        pmember->dispatch->SaveObject(pmember, writer, context->__this->Stack_pBuffer + uioffset.value);
         writer = *context->apSaveGameBuffer;
         BGSSaveGameBuffer_SaveVariableSizedValue_2(writer, writer->iBufferPosition - previousPosition, isizePosition);
     }

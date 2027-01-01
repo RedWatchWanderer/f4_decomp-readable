@@ -198,7 +198,7 @@ public:
     virtual void unknown0a8();
     virtual void unknown0b0();
     virtual void unknown0b8();
-    virtual void unknown0c0(uint32_t context, uint32_t value, bool flag);
+    virtual void Advance(uint32_t context, uint32_t value, bool flag);
 };
 
 struct IMenu
@@ -213,7 +213,7 @@ struct IMenu
 void IMenu::DoAdvanceMovie(uint32_t afTimeDelta)
 {
     _InterlockedIncrement((long*)&AdvanceWithoutRenderCount);
-    pUIMovie->unknown0c0(afTimeDelta, 2, true);
+    pUIMovie->Advance(afTimeDelta, 2, true);
 }
 }   // namespace ns_IMenu_DoAdvanceMovie
 

@@ -120,7 +120,7 @@ struct IVMSaveLoadInterface;
 
 struct SaveLoadInterfaceVtbl {
     uint64_t pad[0xa0 / 8];
-    void* (*getScriptObject)(IVMSaveLoadInterface* self);
+    void* (*GetWritableStringTable)(IVMSaveLoadInterface* self);
 };
 
 struct IVMSaveLoadInterface {
@@ -138,7 +138,7 @@ void EventRelay::PreSave(IVMSaveLoadInterface* arkSaveLoadInterface) const
     TableIterator last = events.end();
     while (it != last) {
         SaveLoadInterfaceVtbl* vtbl = arkSaveLoadInterface->vtbl;
-        void* scriptObject = vtbl->getScriptObject(arkSaveLoadInterface);
+        void* scriptObject = vtbl->GetWritableStringTable(arkSaveLoadInterface);
         BSScript_Internal_WritableStringTable_AddToStringTable(scriptObject, it.cur);
         ++it;
     }
@@ -1734,7 +1734,7 @@ public:
 // function.  src: reasoned name
 struct EntrySinkVtbl {
     void* pUnk00[0x14];                    // 0x00
-    void* (*GetTarget)(void* apSink);      // 0xa0
+    void* (*GetWritableStringTable)(void* apSink);      // 0xa0
 };
 
 struct EntrySink {
@@ -1771,7 +1771,7 @@ void EntryArray_Publish(BSTScatterTableBase* self, BSScript_Internal_EventRelay_
         end = self->pTable + self->uiSize;
     while (it != end)
     {
-        BSScript_Internal_WritableStringTable_AddToStringTable(aFunctor->rkSaveLoadInterface->vtbl->GetTarget(aFunctor->rkSaveLoadInterface), it);
+        BSScript_Internal_WritableStringTable_AddToStringTable(aFunctor->rkSaveLoadInterface->vtbl->GetWritableStringTable(aFunctor->rkSaveLoadInterface), it);
         ++it;
         while (EntryArray_MoreToSkip(it, skipEnd))
             ++it;

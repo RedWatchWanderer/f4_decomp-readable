@@ -23,7 +23,7 @@ struct NiNode;
 
 struct NiAVObjectVtable {
     void* slot00[4];
-    NiNode* (*getNode)(void* object);
+    NiNode* (*IsNode)(void* object);
 };
 
 struct NiAVObject {
@@ -41,7 +41,7 @@ struct TESObjectREFRVtable {
     void* slot00[143];
     bool (*populateGraphProjectsToLoad)(TESObjectREFR* object, NiNode* node, void* updateData);
     void* slot80[18];
-    void** (*getBiped)(TESObjectREFR* object);
+    void** (*GetBiped)(TESObjectREFR* object);
 };
 
 struct TESObjectREFR {
@@ -101,7 +101,7 @@ void TESObjectREFR::InitAnimation()
     NiAVObject* pobj = TESObjectREFR_Get3D(self);
     if (pobj != nullptr)
     {
-        NiNode* obj3D = pobj->vtable->getNode(pobj);
+        NiNode* obj3D = pobj->vtable->IsNode(pobj);
         if (obj3D != nullptr && !TESObjectREFR_GetEditorDead(self))
         {
             bool bgraphManagerCreated = IAnimationGraphManagerHolder_HasAnimationGraphManager(&self->graphManagerHolder);
@@ -175,7 +175,7 @@ void TESObjectREFR::InitAnimation()
         }
     }
 
-    void** biped = self->vtable->getBiped(self);
+    void** biped = self->vtable->GetBiped(self);
     if (*biped != nullptr && !TESObjectREFR_IsEditorMarker(self))
         TESObjectREFR_ReplaceModel(self);
 }

@@ -644,7 +644,7 @@ extern "C" void FurnitureCameraState_GetTranslation_NiMatrix3(void* self, void* 
 
 struct VTable {
     uint64_t unk_field_1[12];
-    void (*func60)(void* self, void* out);
+    void (*GetRotation)(void* self, void* out);
 };
 
 struct Object {
@@ -655,7 +655,7 @@ extern "C" void FurnitureCameraState_GetTranslation(Object* self, void* arTransl
 {
     uint8_t rotation[0x10];
     uint8_t rotMatrix[0x30];
-    self->vtable->func60(self, rotation);
+    self->vtable->GetRotation(self, rotation);
     NiQuaternion_ToRotation(rotation, rotMatrix);
     FurnitureCameraState_GetTranslation_NiMatrix3(self, arTranslation, rotMatrix);
 }
@@ -809,7 +809,7 @@ struct CameraNode {
 struct Actor;
 struct ActorMethods {
   void *formMethods[139];
-  CameraNode *(*getNode)(Actor *, bool);
+  CameraNode *(*Get3D)(Actor *, bool);
   void *actorMethods[59];
   float (*getHeading)(Actor *);
 };
@@ -854,7 +854,7 @@ void FurnitureCameraState::GetTranslation(NiPoint3 &arTranslation,
                                           const NiMatrix3 &arRotation) const {
   NiPointer_Actor sptarget;
   if (this->rCamera->PlayerCamera_GetCameraTarget(sptarget)) {
-    arTranslation = sptarget->methods->getNode(sptarget, false)->translation;
+    arTranslation = sptarget->methods->Get3D(sptarget, false)->translation;
     arTranslation.z += sptarget->GetEyeLevel();
     NiMatrix3 focusRot;
     focusRot.set(RotationMatrix::aroundZ(-sptarget->heading()));

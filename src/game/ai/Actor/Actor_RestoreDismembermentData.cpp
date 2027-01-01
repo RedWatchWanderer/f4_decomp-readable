@@ -32,7 +32,7 @@ class NiNode : public NiAVObject {};
 class BSShaderTextureSet : public NiObject {};
 struct SceneMethods {
     void *methods[45];
-    void (*setAppCulled)(NiAVObject *, bool);
+    void (*SetAppCulled)(NiAVObject *, bool);
 };
 struct DismemberedLimb {
     struct Entries : BSTArrayHeapAllocator, BSTArrayBase {
@@ -89,7 +89,7 @@ public:
 };
 struct ActorMethods {
     void *entries[140];
-    NiAVObject *(*get3D)(const Actor *);
+    NiAVObject *(*Get3D)(const Actor *);
 };
 extern ActorHandle BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(Actor *);
 extern BGSBodyPartData *Actor_GetBodyPartData(const Actor *);
@@ -200,7 +200,7 @@ extern BSShaderTextureSet *BGSTextureSet_CreateShaderTextureSet(const BGSTexture
 // src: PC_PDB_2019 0x140d9d510
 void RestoreDismembermentData(Actor *actor) {
     ActorMethods *const *methods = reinterpret_cast<ActorMethods *const *>(actor);
-    if (actor == pPlayer || !(*methods)->get3D(actor))
+    if (actor == pPlayer || !(*methods)->Get3D(actor))
         return;
     ExtraDismemberedLimbs *plimbExtra = ExtraDataList_GetDismembermentExtra(actor->spExtraList.pPtr);
     BGSBodyPartData *pbodyPartData = Actor_GetBodyPartData(actor);
@@ -211,11 +211,11 @@ void RestoreDismembermentData(Actor *actor) {
         DismemberedLimb *limb = static_cast<DismemberedLimb **>(plimbExtra->DismemberedLimbs.data)[i];
         BGSBodyPartDefs::LIMB_ENUM type = static_cast<BGSBodyPartDefs::LIMB_ENUM>(limb->cLimb);
         BGSBodyPart *pbodyPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, type);
-        NiAVObject *root = (*methods)->get3D(actor);
+        NiAVObject *root = (*methods)->Get3D(actor);
         NiAVObject *plimbRoot = BSUtilities_GetObjectByName(root, limb->DismemberRoot, true, true);
         if (!plimbRoot || !plimbRoot->AsNode() || (plimbExtra->AppliedTo3D & (1u << type)))
             continue;
-        (*reinterpret_cast<SceneMethods **>(plimbRoot))->setAppCulled(plimbRoot, false);
+        (*reinterpret_cast<SceneMethods **>(plimbRoot))->SetAppCulled(plimbRoot, false);
         NiTransform referencePoseTransform;
         referencePoseTransform.m_fScale = 1.0f;
         BSDismember_GetReferencePoseForBone_Actor(actor, plimbRoot->m_kName, referencePoseTransform);

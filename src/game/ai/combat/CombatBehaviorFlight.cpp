@@ -1552,7 +1552,7 @@ extern "C" void CombatBehaviorThread_Ascend(void* p);
 // The object's virtual table; slot 5 is the reset.  src: reasoned name
 struct VTable {
     void* m_pad000[5];
-    void (*m_pMethod5)(void* self);   // +0x28
+    void (*Update)(void* self);   // +0x28
 };
 
 // The object.  src: reasoned name
@@ -1565,7 +1565,7 @@ struct Obj {
 // Resets the object and advances the queue outside the fast range.  src: reasoned name
 void CombatBehaviorOrbitDistant_Update(Obj** self)
 {
-    (*self)->m_pVTable->m_pMethod5(*self);
+    (*self)->m_pVTable->Update(*self);
 
     uint32_t n = (*self)->eState;
     if (n - 1 > 3)

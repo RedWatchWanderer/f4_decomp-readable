@@ -2598,7 +2598,7 @@ struct Part;
 // The owning object's virtual interface: slot 0x14 returns its part.  src: reasoned name
 struct OwnerVtable {
     void* unused00[0x14];
-    Part* (*getPart)(void* self);  // +0xa0
+    Part* (*IsLight)(void* self);  // +0xa0
 };
 
 // An object that hands out its part.  src: reasoned name
@@ -2609,7 +2609,7 @@ struct NiAVObject {
 // The part's virtual interface: slot 0x2d configures it.  src: reasoned name
 struct PartVtable {
     void* unused00[0x2d];
-    void (*configure)(Part* self, uint32_t value);  // +0x168
+    void (*SetAppCulled)(Part* self, uint32_t value);  // +0x168
 };
 
 // A part owned by another object.  src: reasoned name
@@ -2624,9 +2624,9 @@ extern "C" void ShadowSceneNode_AddLight_NiLight(void* manager, Part* part, bool
 int ResetPart(NiAVObject* apObj)
 {
     if (apObj != NULL) {
-        Part* part = apObj->vtable->getPart(apObj);
+        Part* part = apObj->vtable->IsLight(apObj);
         if (part != NULL) {
-            part->vtable->configure(part, 0);
+            part->vtable->SetAppCulled(part, 0);
             ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, part, true);
         }
     }
@@ -3400,7 +3400,7 @@ class TESObjectREFR;
 // src: reasoned name
 struct BaseVTable {
     void* m_pad000;
-    void (*m_pMethod1)(void* self);   // +0x08
+    void (*DeleteThis)(void* self);   // +0x08
 };
 
 // src: reasoned name
@@ -3460,7 +3460,7 @@ int Lambda::operator()(Handle& aRefHndl, unsigned int auiExtra) const
 
         BSHandleRefObject* b = &p->m_handleRef;
         if ((_InterlockedDecrement(&b->m_uiRefCount) & 0x3ff) == 0)
-            b->m_pVTable->m_pMethod1(b);
+            b->m_pVTable->DeleteThis(b);
     }
 
     return 1;
@@ -3950,14 +3950,14 @@ struct ObjectResource;
 struct NiAVObject;
 struct ResourceOwnerTable {
   const void *unknown[8];
-  ObjectResource *(*GetObject)(NiAVObject *owner);
+  ObjectResource *(*IsGeometry)(NiAVObject *owner);
 };
 struct NiAVObject {
   const ResourceOwnerTable *vtable;
 };
 struct ObjectResourceTable {
   const void *unknown[59];
-  void *(*GetResource)(ObjectResource *object);
+  void *(*GetSegmentData)(ObjectResource *object);
 };
 struct ObjectResource {
   const ObjectResourceTable *vtable;
@@ -3965,9 +3965,9 @@ struct ObjectResource {
 extern void BSGeometrySegmentData_EnableAllSegments(void *resource);
 // src: reasoned release of a resource obtained through two optional interfaces.
 uint32_t ReleaseOptionalObjectResource(NiAVObject *apChild) {
-  ObjectResource *object = apChild->vtable->GetObject(apChild);
+  ObjectResource *object = apChild->vtable->IsGeometry(apChild);
   if (object) {
-    void *resource = object->vtable->GetResource(object);
+    void *resource = object->vtable->GetSegmentData(object);
     if (resource)
       BSGeometrySegmentData_EnableAllSegments(resource);
   }
@@ -4955,7 +4955,7 @@ struct Form;
 struct FormDispatch
 {
     void (*formOperations[0x170 / sizeof(void*)])();
-    bool (*isCountable)(Form*);
+    bool (*IsBoundObject)(Form*);
 };
 
 struct Form
@@ -4985,7 +4985,7 @@ uint32_t TESObjectREFR_lambda_254f362c_operator_call(CountVisitor* visitor, Form
         *visitor->uicount += TESObjectREFR_GetKeywordItemCount(visitor->__this, apForm, 0, false, 0);
     } else if (apForm->cFormType == 8) {
         *visitor->uicount += TESObjectREFR_GetComponentItemCount(visitor->__this, apForm, *visitor->abCountComponents);
-    } else if (apForm->dispatch->isCountable(apForm)) {
+    } else if (apForm->dispatch->IsBoundObject(apForm)) {
         *visitor->uicount += TESObjectREFR_GetInventoryObjectCount(visitor->__this, apForm);
     }
     return BSContainer::Continue;
@@ -11922,7 +11922,7 @@ public:
     virtual void* SecondVirtual() = 0;
     virtual void* ThirdVirtual() = 0;
     virtual void* FourthVirtual() = 0;
-    virtual void* GetMatchingNode() = 0;
+    virtual void* IsNode() = 0;
 
     void* m_unused;
     void* m_kName;
@@ -11963,7 +11963,7 @@ int NiNode_ForEachChild_lambda_a0a352cc(const NiNode* node, const Functor& aFunc
             break;
         NiAVObject* child = node->m_kChildren_m_pBase[i];
         if (child) {
-            if (child->GetMatchingNode() && child->m_kName == FixedStrings_strLimbNodeName) {
+            if (child->IsNode() && child->m_kName == FixedStrings_strLimbNodeName) {
                 TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, child);
                 Actor* actor = *aFunctor.pactor;
                 if (actor) {
@@ -19765,9 +19765,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -19789,13 +19789,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_4bdac7d4(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = TESObjectREFR_lambda_4bdac7d4_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -20401,9 +20401,9 @@ struct SceneObjectVtable
 {
     typedef void (*Operation)();
     Operation objectOperations[4];
-    NiNode* (*asNode)(NiAVObject* object);
+    NiNode* (*IsNode)(NiAVObject* object);
     Operation nodeOperations[40];
-    void (*prepareChildren)(NiNode* node, bool recursive);
+    void (*SetAppCulled)(NiNode* node, bool recursive);
 };
 
 struct NiAVObject
@@ -20426,10 +20426,10 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_8968cc37(NiAVObject* ap3D, Trave
     uint32_t econtrol = 0;
     if (ap3D)
     {
-        NiNode* pnode = ap3D->vtable->asNode(ap3D);
+        NiNode* pnode = ap3D->vtable->IsNode(ap3D);
         if (pnode)
         {
-            pnode->vtable->prepareChildren(pnode, true);
+            pnode->vtable->SetAppCulled(pnode, true);
             uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
             {

@@ -1496,7 +1496,7 @@ OwnedRef** NiPointer_BGSAttackData_operator_assign(OwnedRef** destination, Owned
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1517,7 +1517,7 @@ RefCell42a* NiPointer_BGSAttackData_operator_assign_2(RefCell42a* self, RefCount
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1553,7 +1553,7 @@ struct BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData
 struct BGSAttackData
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -1572,7 +1572,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSAttackData(BSTScatterTableEnt
         BGSAttackData* value = apArg1->Value;
         if (_InterlockedDecrement((long*)&apArg1->Value->m_uiRefCount) == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     BSFixedString_dtor(apArg1);

@@ -1472,9 +1472,9 @@ struct EffectItem {
 struct MagicItem;
 struct MagicMethods {
   void (*formMethods[0x67])();
-  unsigned (*getSpellType)(MagicItem *);
+  unsigned (*GetSpellType)(MagicItem *);
   void (*castingMethods[3])();
-  unsigned (*getDelivery)(MagicItem *);
+  unsigned (*GetDelivery)(MagicItem *);
 };
 struct MagicItem {
   MagicMethods *methods;
@@ -1493,10 +1493,10 @@ extern unsigned BSFixedString_QLength(const BSFixedString *);
 extern int EffectArchetypes_GetAssociatedFormType(int);
 void MagicItem_ForAllPreloadables(MagicItem *magic, PreloadableVisitor *arVisitor) {
   EffectSetting *pavEffectSetting = MagicItem_GetAVEffect(magic);
-  unsigned type = magic->methods->getSpellType(magic);
+  unsigned type = magic->methods->GetSpellType(magic);
   bool bpermanent = type == 1 || type == 4 || type == 10;
   bool bhasArea = MagicItem_HasAreaEffect(magic);
-  bool baimed = magic->methods->getDelivery(magic) == 2;
+  bool baimed = magic->methods->GetDelivery(magic) == 2;
   if (pavEffectSetting) {
     if (pavEffectSetting->visual() && BSFixedString_QLength(&pavEffectSetting->visual()->path))
       arVisitor->VisitModel(pavEffectSetting->visual());
@@ -2468,7 +2468,7 @@ struct MagicItemDispatch
     void* formMethods[103];
     SpellType (*getSpellType)(const MagicItem* item);
     void* castingTypeMethod;
-    uint32_t (*getDelivery)(const MagicItem* item);
+    uint32_t (*GetCastingType)(const MagicItem* item);
     void* effectMethods[5];
     bool (*hasRestrictedCasting)(const MagicItem* item);
 };
@@ -2492,7 +2492,7 @@ bool MagicItem::ShouldAdjustEffects() const
     case Addiction:
         return false;
     case Enchantment:
-        return dispatch->getDelivery(this) != 0;
+        return dispatch->GetCastingType(this) != 0;
     default:
         return true;
     }
@@ -4355,7 +4355,7 @@ struct VirtualObject;
 // Virtual table of the object: slot 128 (+0x400) returns a pointer to a dword value.
 struct VirtualObjectVtbl {
     void* slots[128];
-    uint32_t* (*GetValuePtr)(VirtualObject* self);   // 400
+    uint32_t* (*GetData)(VirtualObject* self);   // 400
 };
 
 struct VirtualObject {
@@ -4365,7 +4365,7 @@ struct VirtualObject {
 // Reads the dword the object's slot-128 virtual returns a pointer to.
 uint32_t MagicItem_GetCostOverride(VirtualObject* object)
 {
-    return *object->vtbl->GetValuePtr(object);
+    return *object->vtbl->GetData(object);
 }
 
 // @f4 0x14007b3e0  shared/magic/EffectSetting.h:246

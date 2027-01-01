@@ -3319,7 +3319,7 @@ public:
     struct VTable
     {
         void* slots[40];
-        void (*Slot40)(ASMovieRootBase* self, DisplayObjectBase* ch); // +0x140
+        void (*ResolveStickyVariables)(ASMovieRootBase* self, DisplayObjectBase* ch); // +0x140
     };
     VTable* vtbl;
 };
@@ -3367,7 +3367,7 @@ void DisplayObjContainer::ReplaceDisplayObject(const CharPosInfo& pos, DisplayOb
         ch->CharToDisplayObject_Unsafe()->SetName(name);
     mDisplayList.ReplaceDisplayObject(this, pos, ch);
     if (!name.IsEmpty() && ch->IsFlag7())
-        pASRoot->vtbl->Slot40(pASRoot, ch);
+        pASRoot->vtbl->ResolveStickyVariables(pASRoot, ch);
     SetDirtyFlag();
 }
 

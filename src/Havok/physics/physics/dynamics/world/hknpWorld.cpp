@@ -15535,7 +15535,7 @@ struct SharedObjectDispatch
     void (*destroy)(SharedObject*);
     void (*dispose)(SharedObject*);
     void (*retire)(SharedObject*);
-    void (*releaseLastReference)(SharedObject*);
+    void (*deleteThisReferencedObject)(SharedObject*);
 };
 
 union ReferenceState
@@ -15598,7 +15598,7 @@ void hkRefPtr_hknpMaterialLibrary_operator_assign_hknpWorld(hkRefPtr_hknpMateria
     SharedObject* previous = destination->m_pntr;
     if (previous && previous->references.counts.lifetimeTag && previous->DropReference())
     {
-        previous->dispatch->releaseLastReference(previous);
+        previous->dispatch->deleteThisReferencedObject(previous);
     }
     destination->m_pntr = rp.m_pntr;
 }
@@ -16239,7 +16239,7 @@ struct HandlerVtable
 {
     void* unk00;
     void* unk08;
-    void (*release)(Region* region, void* object, uint32_t size);
+    void (*blockFree)(Region* region, void* object, uint32_t size);
 };
 
 void* hknpCollisionQueryDispatcherBase_scalar_deleting_dtor(void* object, uint8_t shouldRelease)
@@ -16250,7 +16250,7 @@ void* hknpCollisionQueryDispatcherBase_scalar_deleting_dtor(void* object, uint8_
         void* tls = ((void* (*)(uint32_t))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
         Region* region = (Region*)*(void**)((uint8_t*)tls + 0x58);
         HandlerVtable* vtable = (HandlerVtable*)region->vtable;
-        vtable->release(region, object, 0x7e0);
+        vtable->blockFree(region, object, 0x7e0);
     }
     return result;
 }

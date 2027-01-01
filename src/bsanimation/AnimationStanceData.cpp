@@ -3641,7 +3641,7 @@ namespace ns_AnimationStanceNodeLocationData_NiPoint3_LoadBinary {
 // The stream's vtable, addressed by the read slot.  src: reasoned name
 struct StreamVtable {
     void* pad00[5];
-    size_t (*read)(void* self, void* dest, size_t size);   // +0x28
+    size_t (*DoRead)(void* self, void* dest, size_t size);   // +0x28
 };
 
 // The stream being read.  src: reasoned name
@@ -3655,7 +3655,7 @@ void AnimationStanceNodeLocationData_NiPoint3_LoadBinary(char* dest, NiBinaryStr
 {
     int64_t count = 3;
     do {
-        size_t size = arStream->vtable->read(arStream, dest, 12);
+        size_t size = arStream->vtable->DoRead(arStream, dest, 12);
         dest += 12;
         arStream->m_uiAbsoluteCurrentPos += size;
     } while (--count != 0);

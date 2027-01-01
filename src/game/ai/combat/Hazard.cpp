@@ -946,7 +946,7 @@ struct Hazard {
 
 struct VTable {
     char gap[0x140];
-    void (*Virtual)(void* self, bool arg);
+    void (*SetDelete)(void* self, bool arg);
 };
 
 // src: PC_PDB_2019 0x140fbb980
@@ -959,7 +959,7 @@ void Hazard::Update(float afDelta)
         if (IsFlag20())
             return;
         VTable* vt = *(VTable**)this;
-        vt->Virtual(this, true);
+        vt->SetDelete(this, true);
         return;
     }
 
@@ -1787,7 +1787,7 @@ struct Cls {
 
 struct Vtable {
     void* slot0;
-    void (*dtor)(void*);
+    void (*DeleteThis)(void*);
 };
 
 struct RefCounted {
@@ -1804,7 +1804,7 @@ extern "C" void Hazard_DetachLight(Cls* self)
         if (q != nullptr) {
             self->spLight = nullptr;
             if (_InterlockedDecrement(&q->refCount) == 0) {
-                q->vtable->dtor(q);
+                q->vtable->DeleteThis(q);
             }
         }
     }

@@ -2780,7 +2780,7 @@ struct BSHandleRefObject {
 struct REFRVTable {
     unsigned char pad[0x458];
     NiAVObject* (*get3d)(TESObjectREFR*, int);
-    NiAVObject* (*getFaceRoot)(TESObjectREFR*);
+    NiAVObject* (*Get3D)(TESObjectREFR*);
 };
 
 class TESObjectREFR {
@@ -2843,7 +2843,7 @@ void QueuedCharacter::AttachHeadParts()
 
         if (refr->GetEditorDead()) {
             REFRVTable* vt = *reinterpret_cast<REFRVTable**>(refr);
-            NiAVObject* faceRoot = vt->getFaceRoot(refr);
+            NiAVObject* faceRoot = vt->Get3D(refr);
             NiAVObject* faceNode = BSUtilities::GetObjectByName(faceRoot, FixedStrings_strRaceHeadSkinned, true, true);
             if (faceNode) {
                 BSFaceGenAnimationData* pdata = faceNode->faceGenData;
@@ -7615,7 +7615,7 @@ namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_dtor {
 struct RefVtbl
 {
     char pad000[0x08];
-    void (*m_pfn8)(void* aSelf);  // 0x08
+    void (*DeleteThis)(void* aSelf);  // 0x08
 };
 
 // The refcounted object.  src: reasoned name
@@ -7644,7 +7644,7 @@ void AnimationSystemUtils_QueuedReferenceAnimationTask_dtor(QueuedReferenceAnima
     {
         Ref* ref = (Ref*)(base + 0x20);
         if ((_InterlockedDecrement(&ref->m_refCount) & 0x3ff) == 0)
-            ref->m_pVtbl->m_pfn8(ref);
+            ref->m_pVtbl->DeleteThis(ref);
     }
 
     IAnimationGraphManagerLoadingTask_dtor(self);

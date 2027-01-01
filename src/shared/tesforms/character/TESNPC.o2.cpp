@@ -3225,12 +3225,12 @@ class BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_O
 public:
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
-    virtual BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* unknown010() = 0;
+    virtual BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* GetPropertyName() = 0;
 };
 
 BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* BGSMod_Property_Bridge_TESNPC_InstanceData_GetViewablePropertyName(BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Object* object)
 {
-    BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* result = object->unknown010();
+    BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* result = object->GetPropertyName();
     uint8_t code = result->unknown000;
     if (code == 0x65 || code == 0x70 || code == 0x76)
         return result + 2;

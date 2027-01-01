@@ -1894,7 +1894,7 @@ public:
     virtual void unresolved_vfunc_7();
     virtual void unresolved_vfunc_8();
     virtual void unresolved_vfunc_9();
-    virtual void ReadBool(bool& abValue);           // slot 10 (+0x50)
+    virtual void DoRead(bool& abValue);           // slot 10 (+0x50)
     virtual void unresolved_vfunc_11();
     virtual void DoReadNumericID(unsigned int& auiID);       // slot 12 (+0x60)
 };
@@ -1945,7 +1945,7 @@ void AvoidActorInfo::Read(BSPathingStreamRead& arStream)
     ReadPoint(arStream, MovementDirection);
     arStream.ReadFloat(fMovementSpeed);
     Priority.Read(arStream);
-    arStream.ReadBool(bTriggerRepath);
+    arStream.DoRead(bTriggerRepath);
 }
 }   // namespace ns_AvoidActorInfo_Read
 
@@ -2301,7 +2301,7 @@ class BSPathingStreamWrite
 
 public:
 	virtual void V0();
-	virtual void V1(float);
+	virtual void DoWrite(float);
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
@@ -2340,18 +2340,18 @@ void MovementAvoidancePriority_Write(void*, BSPathingStreamWrite*);
 void AvoidActorInfo::Write(BSPathingStreamWrite* arStream)
 {
 	arStream->DoWriteNumericID(iActorID);
-	arStream->V1(CurrentLocation_x);
-	arStream->V1(CurrentLocation_y);
-	arStream->V1(CurrentLocation_z);
-	arStream->V1(AvoidNodeLocation_x);
-	arStream->V1(AvoidNodeLocation_y);
-	arStream->V1(AvoidNodeLocation_z);
-	arStream->V1(fActorRadius);
-	arStream->V1(fTimeSinceLastCheck);
-	arStream->V1(MovementDirection_x);
-	arStream->V1(MovementDirection_y);
-	arStream->V1(MovementDirection_z);
-	arStream->V1(fMovementSpeed);
+	arStream->DoWrite(CurrentLocation_x);
+	arStream->DoWrite(CurrentLocation_y);
+	arStream->DoWrite(CurrentLocation_z);
+	arStream->DoWrite(AvoidNodeLocation_x);
+	arStream->DoWrite(AvoidNodeLocation_y);
+	arStream->DoWrite(AvoidNodeLocation_z);
+	arStream->DoWrite(fActorRadius);
+	arStream->DoWrite(fTimeSinceLastCheck);
+	arStream->DoWrite(MovementDirection_x);
+	arStream->DoWrite(MovementDirection_y);
+	arStream->DoWrite(MovementDirection_z);
+	arStream->DoWrite(fMovementSpeed);
 	MovementAvoidancePriority_Write(&Priority, arStream);
 	arStream->V10(bTriggerRepath);
 }

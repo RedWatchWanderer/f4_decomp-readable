@@ -4265,7 +4265,7 @@ public:
 struct PathingStreamVT
 {
     void* slots[12];
-    void (*WriteRequest)(PathingStreamSaveGame* self, const BSTSmartPointer<PathingRequest>& arspRequest); // +0x60
+    void (*DoWritePathingRequest)(PathingStreamSaveGame* self, const BSTSmartPointer<PathingRequest>& arspRequest); // +0x60
 };
 
 class PathingRequestFlyOrbit : public PathingRequest {};
@@ -4282,7 +4282,7 @@ void CombatPathRequestOrbit::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 {
     {
         PathingStreamSaveGame kStream(apSaveGameBuffer);
-        (*(PathingStreamVT**)&kStream)->WriteRequest(&kStream, spRequest);
+        (*(PathingStreamVT**)&kStream)->DoWritePathingRequest(&kStream, spRequest);
     }
     apSaveGameBuffer->WriteDataImpl(fOrbitRadius);
 }
@@ -4360,7 +4360,7 @@ public:
 struct PathingStreamSaveGame {
   struct Methods {
     void *baseMethods[12];
-    void (*writeRequest)(PathingStreamSaveGame *, const NiPointer<PathingRequest> &);
+    void (*DoWritePathingRequest)(PathingStreamSaveGame *, const NiPointer<PathingRequest> &);
   } *methods;
   BGSSaveGameBuffer *apSaveGameBuffer;
 };
@@ -4387,7 +4387,7 @@ void CombatPathRequestLanding::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) con
   PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
   {
     NiPointer<PathingRequest> request(spRequest);
-    stream.methods->writeRequest(&stream, request);
+    stream.methods->DoWritePathingRequest(&stream, request);
   }
   PathingStreamSaveGame_dtor(&stream);
   {
@@ -6058,7 +6058,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -6082,7 +6082,7 @@ void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(RefPtr* destination)
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 
@@ -6141,7 +6141,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -6165,7 +6165,7 @@ void CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(RefPtr* destinatio
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 

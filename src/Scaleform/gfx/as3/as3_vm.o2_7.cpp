@@ -1155,7 +1155,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct WeakPtrProxy
@@ -1182,14 +1182,14 @@ void MouseState::SetActiveEntity(void* pch)
         WeakPtrProxy* incoming = Scaleform_RefCountWeakSupportImpl_CreateWeakProxy(pch);
         WeakPtrProxy* previous = ActiveEntity;
         if (previous != 0 && --previous->RefCount == 0)
-            Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, previous);
+            Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, previous);
         ActiveEntity = incoming;
     }
     else
     {
         WeakPtrProxy* previous = ActiveEntity;
         if (previous != 0 && --previous->RefCount == 0)
-            Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, previous);
+            Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, previous);
         ActiveEntity = 0;
     }
 }
@@ -3140,13 +3140,13 @@ struct Image
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual void SetMatrix();
 };
 
 
 void Scaleform_Render_ImageDelegate_SetMatrix(ImageDelegate* apArg1)
 {
-    apArg1->pImage->vf13();
+    apArg1->pImage->SetMatrix();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_SetMatrix
 
@@ -3168,7 +3168,7 @@ struct Image {
     virtual void GetUse();
     virtual void unk68();
     virtual void unk70();
-    virtual void unk78();
+    virtual void SetMatrixInverse();
 };
 
 struct ImageDelegate {
@@ -3182,7 +3182,7 @@ struct ImageDelegate {
 
 void Scaleform_Render_ImageDelegate_SetMatrixInverse(ImageDelegate* holder)
 {
-    holder->pImage->unk78();
+    holder->pImage->SetMatrixInverse();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_SetMatrixInverse
 
@@ -5739,7 +5739,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct Value
@@ -5766,7 +5766,7 @@ void Scaleform_GFx_AS3_Value_SetUndefined(Value* object)
             if (--block->RefCount == 0)
             {
                 MemoryManager* manager = Scaleform_Memory_pGlobalHeap;
-                manager->vtbl->unk60(manager, block);
+                manager->vtbl->Free(manager, block);
             }
             object->Bonus = 0;
             object->Flags &= 0xfffffde0;
@@ -8530,13 +8530,13 @@ struct Image
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24();
+    virtual void TextureLost();
 };
 
 
 void Scaleform_Render_ImageDelegate_TextureLost(ImageDelegate* apArg1)
 {
-    apArg1->pImage->vf24();
+    apArg1->pImage->TextureLost();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_TextureLost
 

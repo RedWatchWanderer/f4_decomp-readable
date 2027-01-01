@@ -506,7 +506,7 @@ public:
     virtual void unknown0e8();
     virtual void unknown0f0();
     virtual void unknown0f8();
-    virtual void unknown100(Argument* source);
+    virtual void ProcessClone(Argument* source);
 };
 
 void ElementArray::NiExtraDataContainer_ProcessClone(Argument* source)
@@ -517,7 +517,7 @@ void ElementArray::NiExtraDataContainer_ProcessClone(Argument* source)
     {
         Element* element = *begin;
         if (element != 0)
-            element->unknown100(source);
+            element->ProcessClone(source);
     }
 }
 

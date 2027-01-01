@@ -399,12 +399,12 @@ class IAITarget {
 public:
   struct Methods {
     void *base[4];
-    ObjectHandle *(*GetTarget)(IAITarget *, ObjectHandle *,
+    ObjectHandle *(*GetRefOrContainer)(IAITarget *, ObjectHandle *,
                                const AITargetContext &);
     void *location[2];
     bool (*IsAtTarget)(IAITarget *, const AITargetContext &, TESObjectREFR *);
-    bool (*HasNextTarget)(IAITarget *);
-    void (*NextTarget)(IAITarget *);
+    bool (*GetHasFurtherTargets)(IAITarget *);
+    void (*AdvanceToNextTarget)(IAITarget *);
   } *methods;
 };
 class BGSProcedureActivateExecState : public IProcedureTreeExecState {};
@@ -490,7 +490,7 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
     return;
   }
   ObjectHandle hgoalFurnitureRef;
-  pFurniture->methods->GetTarget(pFurniture, &hgoalFurnitureRef, targContext);
+  pFurniture->methods->GetRefOrContainer(pFurniture, &hgoalFurnitureRef, targContext);
   NiPointer<TESObjectREFR> spgoalFurnitureRef;
   RefrHandles::GetSmartPointer(hgoalFurnitureRef, spgoalFurnitureRef);
   bool finished = false;
@@ -504,14 +504,14 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
         !spgoalFurnitureRef.m_pObject->HasFormFlag(11))
       finished = true;
     else {
-      if (!pFurniture->methods->HasNextTarget(pFurniture)) {
+      if (!pFurniture->methods->GetHasFurtherTargets(pFurniture)) {
         spgoalFurnitureRef = 0;
         break;
       }
-      pFurniture->methods->NextTarget(pFurniture);
+      pFurniture->methods->AdvanceToNextTarget(pFurniture);
       ObjectHandle next;
       hgoalFurnitureRef =
-          *pFurniture->methods->GetTarget(pFurniture, &next, targContext);
+          *pFurniture->methods->GetRefOrContainer(pFurniture, &next, targContext);
       RefrHandles::GetSmartPointer(hgoalFurnitureRef, spgoalFurnitureRef);
     }
   }

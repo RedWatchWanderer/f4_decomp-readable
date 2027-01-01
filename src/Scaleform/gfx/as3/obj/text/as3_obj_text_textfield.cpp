@@ -12817,7 +12817,7 @@ extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 // Allocator vtable: the release slot is at +0x60.  src: reasoned name
 struct ManagerVtbl {
     void* pad000[12];
-    void (*release)(void* self, void* obj);     // +0x60
+    void (*Free)(void* self, void* obj);     // +0x60
 };
 
 struct Manager {
@@ -12852,7 +12852,7 @@ void* Scaleform_GFx_AS3_AvmTextField_CSSHolder_scalar_deleting_dtor(CSSHolder* s
 
     if (flags & 1) {
         Manager* mgr = (Manager*)Scaleform_Memory_pGlobalHeap;
-        mgr->vtable->release(mgr, self);
+        mgr->vtable->Free(mgr, self);
     }
     return self;
 }

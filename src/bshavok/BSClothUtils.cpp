@@ -2847,14 +2847,14 @@ struct NiAVObject {
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual void* GetSpecial();
+    virtual void* IsGeometry();
 };
 
 uint32_t BSVisit_TraverseScenegraphGeometries_lambda_43578cf2(NiAVObject* apAVObject, void* visitor)
 {
     uint32_t result = 0;
     if (apAVObject) {
-        void* special = apAVObject->GetSpecial();
+        void* special = apAVObject->IsGeometry();
         if (special) {
             if (NiObjectNET_GetExtraData(special, &CachedNameExtraDataNameSC)) {
                 NiObjectNET_RemoveExtraData(special, &CachedNameExtraDataNameSC);

@@ -962,7 +962,7 @@ struct BoundsProviderOperations
     ReservedOperation reservedSlot77;
     ReservedOperation reservedSlot78;
     ReservedOperation reservedSlot79;
-    bool (*IncludeNamedGeometry)(BoundsProvider* provider);
+    bool (*IsMarker)(BoundsProvider* provider);
     ReservedOperation reservedSlot81;
     ReservedOperation reservedSlot82;
     ReservedOperation reservedSlot83;
@@ -970,8 +970,8 @@ struct BoundsProviderOperations
     ReservedOperation reservedSlot85;
     ReservedOperation reservedSlot86;
     ReservedOperation reservedSlot87;
-    bool (*CanToggleGeometry)(BoundsProvider* provider);
-    void (*SetGeometryEnabled)(BoundsProvider* provider, SceneObject* root, bool enabled);
+    bool (*GetAttachedMarkersVisible)(BoundsProvider* provider);
+    void (*SetAttachedMarkersVisible)(BoundsProvider* provider, SceneObject* root, bool enabled);
 };
 
 struct BoundsProvider
@@ -986,13 +986,13 @@ void TESBoundObject_CalcBoundingBoxRecursive(SceneObject* root, Point3& minimum,
 bool TESBoundObject_CalcBoundingBox(BoundsProvider* provider, SceneObject* root, Point3& minimum, Point3& maximum,
                   const Point3& translation, const RotationMatrix& rotation, const float& scale)
 {
-    const bool badditionalMarkersVisible = provider->operations->CanToggleGeometry(provider);
+    const bool badditionalMarkersVisible = provider->operations->GetAttachedMarkersVisible(provider);
     if (badditionalMarkersVisible)
-        provider->operations->SetGeometryEnabled(provider, root, false);
+        provider->operations->SetAttachedMarkersVisible(provider, root, false);
 
     bool btri = false;
     bool bpart = false;
-    const bool bincludemarkers = provider->operations->IncludeNamedGeometry(provider);
+    const bool bincludemarkers = provider->operations->IsMarker(provider);
     TESBoundObject_CalcBoundingBoxRecursive(root, minimum, maximum, btri, bpart, translation, rotation, scale,
                  bincludemarkers);
     if (!btri && bpart)
@@ -1011,7 +1011,7 @@ bool TESBoundObject_CalcBoundingBox(BoundsProvider* provider, SceneObject* root,
     }
 
     if (badditionalMarkersVisible)
-        provider->operations->SetGeometryEnabled(provider, root, true);
+        provider->operations->SetAttachedMarkersVisible(provider, root, true);
 
     return btri || bpart;
 }

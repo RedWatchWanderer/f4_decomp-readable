@@ -124,7 +124,7 @@ struct IVirtualMachine
 struct CastSpellVtbl
 {
     void* pad[0x67];
-    uint32_t (*GetCastingType)(CastSpell* spell);
+    uint32_t (*GetSpellType)(CastSpell* spell);
 };
 
 struct CastSpell
@@ -173,7 +173,7 @@ void GameScript_CastHelper(CastSpell* apSpell, TESObjectREFR* apCaster, TESObjec
 {
     if (apCaster)
     {
-        uint32_t type = apSpell->vt->GetCastingType(apSpell);
+        uint32_t type = apSpell->vt->GetSpellType(apSpell);
         if (type == 1 || type == 4 || type == 10)
         {
             GameScript_LogFormError_TESForm(apSpell, "Spell is permanent (e.g. an ability/addiction/disease) and cannot be Cast.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
@@ -449,9 +449,9 @@ struct SpellNative;
 struct PapyrusVM;
 struct VMDispatch {
     void (*operations[27])();
-    void (*bind)(PapyrusVM*, SpellNative*);
+    void (*BindNativeMethod)(PapyrusVM*, SpellNative*);
     void (*reserved)();
-    void (*setTaskletCallable)(PapyrusVM*, const char*, const char*, bool);
+    void (*SetCallableFromTasklets)(PapyrusVM*, const char*, const char*, bool);
 };
 struct PapyrusVM { VMDispatch* methods; };
 
@@ -540,13 +540,13 @@ struct HostileNative : SpellNative {
 void GameScript_BindSpellItemToScript(PapyrusVM** apVM) {
     HeapContext context(23);
     SpellNative *cast = new CastNative(apVM);
-    (*apVM)->methods->bind(*apVM, cast);
-    (*apVM)->methods->setTaskletCallable(*apVM, "Spell", "Cast", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, cast);
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, "Spell", "Cast", true);
     SpellNative *remote = new RemoteCastNative(apVM);
-    (*apVM)->methods->bind(*apVM, remote);
-    (*apVM)->methods->setTaskletCallable(*apVM, "Spell", "RemoteCast", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, remote);
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, "Spell", "RemoteCast", true);
     SpellNative *hostile = new HostileNative("IsHostile", GameScript_BindSpellItemToScript_mem_Spell_IsHostile_Spell_IsHostile);
-    (*apVM)->methods->bind(*apVM, hostile);
+    (*apVM)->methods->BindNativeMethod(*apVM, hostile);
     context.restore();
 }
 }   // namespace ns_GameScript_BindSpellItemToScript

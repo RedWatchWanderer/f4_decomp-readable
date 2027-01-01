@@ -269,9 +269,9 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
   void (*precedingMethods[27])();
-  void (*bindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
+  void (*BindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
   void (*nextMethod)();
-  void (*setCallableFromTasklets)(PapyrusVM *, const char *, const char *,
+  void (*SetCallableFromTasklets)(PapyrusVM *, const char *, const char *,
                                   bool);
 };
 struct PapyrusVM {
@@ -408,9 +408,9 @@ void GameScript_BindBGSRefCollectionAliasToScript(PapyrusVM **apVM) {
     NativeFunctionBase *function =
         memory ? BSScript_NativeFunction1_BGSRefCollectionAlias_void_TESObjectREFR_ctor(memory, "AddRef", object, GameScript_mem_RefCollectionAlias_AddRef, apVM)
                : 0;
-    (*apVM)->methods->bindNativeMethod(*apVM, function);
+    (*apVM)->methods->BindNativeMethod(*apVM, function);
   }
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "AddRef",
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "AddRef",
                                                true);
   {
     void *memory = NativeFunctionBase::operator new(
@@ -418,27 +418,27 @@ void GameScript_BindBGSRefCollectionAliasToScript(PapyrusVM **apVM) {
     NativeFunctionBase *function =
         memory ? BSScript_NativeFunction1_BGSRefCollectionAlias_int_TESObjectREFR_ctor(memory, "Find", object, GameScript_mem_RefCollectionAlias_Find, apVM)
                : 0;
-    (*apVM)->methods->bindNativeMethod(*apVM, function);
+    (*apVM)->methods->BindNativeMethod(*apVM, function);
   }
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "Find", true);
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "Find", true);
   {
     void *memory = NativeFunctionBase::operator new(
         sizeof(NativeFunction0<BGSRefCollectionAlias, void>));
     NativeFunctionBase *function =
         memory ? BSScript_NativeFunction1_ctor_BGSRefCollectionAlias(memory, "GetAt", object, GameScript_mem_RefCollectionAlias_GetAt, apVM)
                : 0;
-    (*apVM)->methods->bindNativeMethod(*apVM, function);
+    (*apVM)->methods->BindNativeMethod(*apVM, function);
   }
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "GetAt", true);
-  (*apVM)->methods->bindNativeMethod(
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "GetAt", true);
+  (*apVM)->methods->BindNativeMethod(
       *apVM, new NativeFunction0<BGSRefCollectionAlias, unsigned>(
                     "GetCount", object, GameScript_mem_RefCollectionAlias_GetCount, BSScript_NativeFunction0_BGSRefCollectionAlias_unsigned_int_vftable));
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "GetCount",
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "GetCount",
                                                true);
-  (*apVM)->methods->bindNativeMethod(
+  (*apVM)->methods->BindNativeMethod(
       *apVM, new NativeFunction0<BGSRefCollectionAlias, void>(
                     "RemoveAll", object, GameScript_mem_RefCollectionAlias_RemoveAll, BSScript_NativeFunction0_BGSRefCollectionAlias_void_vftable));
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "RemoveAll",
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "RemoveAll",
                                                true);
   {
     void *memory = NativeFunctionBase::operator new(
@@ -447,9 +447,9 @@ void GameScript_BindBGSRefCollectionAliasToScript(PapyrusVM **apVM) {
         memory
             ? BSScript_NativeFunction1_BGSRefCollectionAlias_void_TESObjectREFR_ctor(memory, "RemoveRef", object, GameScript_mem_RefCollectionAlias_RemoveRef, apVM)
             : 0;
-    (*apVM)->methods->bindNativeMethod(*apVM, function);
+    (*apVM)->methods->BindNativeMethod(*apVM, function);
   }
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "RemoveRef",
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "RemoveRef",
                                                true);
   registration.restore();
 }

@@ -1309,7 +1309,7 @@ struct TESTopic_ResetTopics_Sub {
     virtual void TESTopic_ResetTopics_vf38();
     virtual void TESTopic_ResetTopics_vf39();
     virtual void TESTopic_ResetTopics_vf40();
-    virtual void TESTopic_ResetTopics_vf41(uint32_t arg);
+    virtual void SetAltered(uint32_t arg);
 };
 
 struct TESTopic_ResetTopics_Obj {
@@ -1326,7 +1326,7 @@ extern "C" void TESTopic_ResetTopics(TESTopic_ResetTopics_Obj* self)
     self->m_uiPriorityAndJournalIndex &= 0xFF000000U;
     for (uint32_t i = 0; i < self->uiNumTopicInfos; ++i) {
         TESTopic_ResetTopics_Sub* item = self->pTopicInfosA[i];
-        item->TESTopic_ResetTopics_vf41(0);
+        item->SetAltered(0);
     }
 }
 

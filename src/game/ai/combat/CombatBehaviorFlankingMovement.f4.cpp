@@ -4295,7 +4295,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -4319,7 +4319,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract(RefPtr* destinat
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract
@@ -4376,7 +4376,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -4400,7 +4400,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlank(RefPtr* destination
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlank
@@ -4457,7 +4457,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -4481,7 +4481,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlankDistant(RefPtr* dest
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlankDistant
@@ -5248,7 +5248,7 @@ extern "C" void CombatPathingSearchPolicyStandard_SaveGame(const void* search, B
 struct SaveWrapper {
     struct Vtbl {
         void* f[12];
-        void (*SaveRequest)(SaveWrapper*, const BSTSmartPointer<BSPathingRequest>&);
+        void (*DoWritePathingRequest)(SaveWrapper*, const BSTSmartPointer<BSPathingRequest>&);
     };
     Vtbl* vtbl;
     BGSSaveGameBuffer* buf;
@@ -5293,7 +5293,7 @@ template <>
 void CombatPathRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>::LocalSaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
     {
         SaveWrapper w(apSaveGameBuffer);
-        w.vtbl->SaveRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
+        w.vtbl->DoWritePathingRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
     }
     goalPolicy.SaveGame(apSaveGameBuffer);
     searchPolicy.SaveGame(apSaveGameBuffer);
@@ -5343,7 +5343,7 @@ extern "C" void CombatPathingSearchPolicyStandard_SaveGame(const void* search, B
 struct SaveWrapper {
     struct Vtbl {
         void* f[12];
-        void (*SaveRequest)(SaveWrapper*, const BSTSmartPointer<BSPathingRequest>&);
+        void (*DoWritePathingRequest)(SaveWrapper*, const BSTSmartPointer<BSPathingRequest>&);
     };
     Vtbl* vtbl;
     BGSSaveGameBuffer* buf;
@@ -5366,7 +5366,7 @@ template <>
 void CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyStandard>::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
     {
         SaveWrapper w(apSaveGameBuffer);
-        w.vtbl->SaveRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
+        w.vtbl->DoWritePathingRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
     }
     CombatPathingGoalPolicyFlankDistant_SaveGame(goalPolicy, apSaveGameBuffer);
     CombatPathingSearchPolicyStandard_SaveGame(searchPolicy, apSaveGameBuffer);

@@ -244,9 +244,9 @@ extern void* MemoryManager_Allocate(MemoryManager* self, size_t aSize, unsigned 
 struct BSGeometrySegmentData;
 struct NiObjectMethods {
     void* destructor;
-    void (*deleteThis)(BSGeometrySegmentData*);
+    void (*DeleteThis)(BSGeometrySegmentData*);
     void* inherited[25];
-    void (*loadBinary)(BSGeometrySegmentData*, NiStream&);
+    void (*LoadBinary)(BSGeometrySegmentData*, NiStream&);
 };
 struct BSGeometrySegmentData {
     const NiObjectMethods* methods;
@@ -394,9 +394,9 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
                     _InterlockedIncrement((long*)&pSegData->m_uiRefCount);
                 spSegmentData = pSegData;
                 if (old && _InterlockedDecrement((long*)&old->m_uiRefCount) == 0)
-                    old->methods->deleteThis(old);
+                    old->methods->DeleteThis(old);
             }
-            spSegmentData->methods->loadBinary(spSegmentData, kStream);
+            spSegmentData->methods->LoadBinary(spSegmentData, kStream);
             spSegmentData->EnableAllSegments();
         }
     }

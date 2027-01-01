@@ -159,7 +159,7 @@ class hkbNode;
 class hkbEventPayload : public hkReferencedObject {};
 class hkbSymbolIdMap : public hkReferencedObject {
 public:
-  virtual int getExternalId(int) const;
+  virtual int getExternal(int) const;
 };
 struct hkbEvent {
   int m_id;
@@ -265,7 +265,7 @@ void hkbEvaluateExpressionModifier::update(const hkbContext &context, float time
             event.m_payload = 0;
             event.m_sender = root->getNodeTemplate(reinterpret_cast<hkbNode *>(this));
             if (map)
-              event.m_id = map->getExternalId(eventId);
+              event.m_id = map->getExternal(eventId);
             hkQueue_hkbEvent_enqueue(queue, event);
             data.m_raisedEvent = 1;
           }

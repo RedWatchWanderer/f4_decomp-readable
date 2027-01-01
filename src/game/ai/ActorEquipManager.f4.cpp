@@ -968,7 +968,7 @@ class BGSEquipType : public BaseFormComponent
 {
 public:
     // slot 0x38 returns pEquipSlot; the base ignores the argument
-    virtual const BGSEquipSlot* UnknownVirtual38(const TBO_InstanceData* apInstanceData) const;
+    virtual const BGSEquipSlot* GetEquipSlot(const TBO_InstanceData* apInstanceData) const;
     static BGSEquipType* GetFormAsEquipType(TESForm* apForm);
 
     const BGSEquipSlot* pEquipSlot;
@@ -1243,7 +1243,7 @@ template <>
 void ActorEquipManager::Unequip<SpellItem*, MagicEquipParams>(Actor* apEquipper, SpellItem* apEquipItem, MagicEquipParams& arParams)
 {
     BGSEquipType* pequipType = BGSEquipType::GetFormAsEquipType(apEquipItem);
-    const BGSEquipSlot* pequipSlot = pequipType ? pequipType->UnknownVirtual38(0) : 0;
+    const BGSEquipSlot* pequipSlot = pequipType ? pequipType->GetEquipSlot(0) : 0;
     bool bRestoreOneHandItems = false;
     BGSEquipIndex equipIndex = apEquipper->GetEquipIndex(pequipSlot);
 

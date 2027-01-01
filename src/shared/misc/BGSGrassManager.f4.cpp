@@ -553,9 +553,9 @@ class BSOStream;
 class BSInstanceTriShape : public NiRefObject {
 public:
   VPAD64(Slot2)                                                          // slots 2 to 65
-  virtual void BeginQueue(unsigned auiFloatsPerInstance);                // slot 66 (+0x210)
-  virtual void UpdateInstance(unsigned auiHandle, unsigned short *apData); // slot 67 (+0x218)
-  virtual void FlushQueue(BSTArray<unsigned, BSTArrayHeapAllocator> &arHandles);                // slot 68 (+0x220)
+  virtual void BeginAddingInstances(unsigned auiFloatsPerInstance);                // slot 66 (+0x210)
+  virtual void AddInstances(unsigned auiHandle, unsigned short *apData); // slot 67 (+0x218)
+  virtual void DoneAddingInstances(BSTArray<unsigned, BSTArrayHeapAllocator> &arHandles);                // slot 68 (+0x220)
   virtual bool IsQueued();                                               // slot 69 (+0x228)
   char pad10[0x128];
   BSShaderProperty *spShaderProperty; // 0x138
@@ -768,7 +768,7 @@ void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCance
                   BSInstanceTriShape *pshape = LoadGrassType(&pparam[j], igrassx, igrassy, uitypekey, grassName);
                   if (pshape) {
                     if (!pshape->IsQueued())
-                      pshape->BeginQueue(NUM_FLOATS_PER_INSTANCE);
+                      pshape->BeginAddingInstances(NUM_FLOATS_PER_INSTANCE);
                     CellGrassData *pcelldata = arCell.GetGrassData(pshape);
                     if (!pcelldata) {
                       pcelldata = new CellGrassData;
@@ -804,7 +804,7 @@ void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCance
                     }
                     unsigned uicount = CreateGrass(params);
                     if (uicount)
-                      pshape->UpdateInstance(uicount, pInstanceData);
+                      pshape->AddInstances(uicount, pInstanceData);
                   }
                 }
               }
@@ -813,7 +813,7 @@ void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCance
           BSMultiStreamInstanceTriShape_bQueuedGroupAttach = bSavingData ? false : BSMultiStreamInstanceTriShape_bQueuedGroupAttach;
           for (unsigned i = 0; i < pgrassdata->size; ++i) {
             if (At(*pgrassdata, i)->pTriShape->IsQueued())
-              At(*pgrassdata, i)->pTriShape->FlushQueue(At(*pgrassdata, i)->HandleA);
+              At(*pgrassdata, i)->pTriShape->DoneAddingInstances(At(*pgrassdata, i)->HandleA);
           }
         }
         if (bSavingData && pgrassdata->size > 0) {

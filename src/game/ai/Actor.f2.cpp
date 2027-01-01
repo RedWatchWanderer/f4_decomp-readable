@@ -809,7 +809,7 @@ struct WeightTable
 {
     virtual void Unused();                        // vtable slot 0
     virtual float GetActorValue(const ShareKey *key);   // vtable slot 1
-    virtual float TotalWeight();                  // vtable slot 2
+    virtual float GetPermanentActorValue();                  // vtable slot 2
 };
 
 // Holder whose weight table lives at offset 0x58.
@@ -822,7 +822,7 @@ struct WeightHolder
 // Returns key's share of the total weight, or 1.0 when the total is zero.
 float Actor_GetActorValuePercentage(WeightHolder *holder, const ShareKey *key)
 {
-    float fbaseval = holder->table.TotalWeight();
+    float fbaseval = holder->table.GetPermanentActorValue();
     if (fbaseval != 0.0f)
         return holder->table.GetActorValue(key) / fbaseval;
     return 1.0f;
@@ -1689,12 +1689,12 @@ extern void AIProcess_EndBumpTimer(AIProcess *self);
 
 struct ActorMethods {
     void *before[209];
-    void (*slot209)(Actor *);
-    void (*slot210)(Actor *, bhkCharacterController *);
-    void (*slot211)(Actor *);
+    void (*UpdateMotionDrivenState)(Actor *);
+    void (*UpdateCharacterControllerSimulationSettings)(Actor *, bhkCharacterController *);
+    void (*PotentiallyFixRagdollState)(Actor *);
     void *mid[294 - 212];
-    void (*slot294)(Actor *);
-    void (*slot295)(Actor *, bhkCharacterController *);
+    void (*UpdateCombatControllerSettings)(Actor *);
+    void (*UpdateFadeSettings)(Actor *, bhkCharacterController *);
 };
 
 class Actor {
@@ -1727,18 +1727,18 @@ void Actor::UpdateMovement(float afTimeDelta) {
         MovementControllerNPC_ProcessMessages(spMovementController);
     }
     if (afTimeDelta > 0) {
-        methods->slot209(this);
+        methods->UpdateMotionDrivenState(this);
         if (pCurrentProcess && AIProcess_ShouldPerformQueuedMovmentTypeCache(pCurrentProcess))
             Actor_ForceUpdateCachedMovementType(this);
         Actor_UpdateMovement_Primary(this, afTimeDelta);
-        methods->slot294(this);
+        methods->UpdateCombatControllerSettings(this);
         if (!GetBoolBit(2))
             Actor_CalculateMountPointClear(this);
         bhkCharacterController *pcharController = pCurrentProcess ? AIProcess_GetCharController(pCurrentProcess) : 0;
-        methods->slot295(this, pcharController);
+        methods->UpdateFadeSettings(this, pcharController);
         if (pcharController)
-            methods->slot210(this, pcharController);
-        methods->slot211(this);
+            methods->UpdateCharacterControllerSimulationSettings(this, pcharController);
+        methods->PotentiallyFixRagdollState(this);
         if (pCurrentProcess)
             AIProcess_UpdatePassByCameraEffects(pCurrentProcess, this);
     }
@@ -3684,7 +3684,7 @@ public:
     void ModHelloTimer(float);
 };
 class ExtraDataList {public: TESTopicInfo* GetExtraSayToTopicInfo();};
-struct ActorTable { void* entries[0x2e0/8]; Scene* (*getScene)(Actor*); };
+struct ActorTable { void* entries[0x2e0/8]; Scene* (*GetCurrentScene)(Actor*); };
 struct AnimGraph { struct Table {void* slots[17]; bool (*query)(AnimGraph*,unsigned,bool*);}; Table* table; };
 struct NiTFlags_unsigned_int_Actor {
     unsigned Flags;
@@ -3818,7 +3818,7 @@ void Actor::UpdateVoiceTimer(bool abForce)
         }
         float fseconds = fAIPercentSpokenRunEndResult_uValue_str;
         if (pCurrentProcess->IsPlayingPCap()) fseconds = fAIPercentPCapSpokenRunEndResult_uValue_str;
-        Scene* pscene = methods->getScene(this);
+        Scene* pscene = methods->GetCurrentScene(this);
         if (!((unsigned char)(uiMoreFlags >> 1) & 1) && fVoiceTimer < fseconds) {
             DialogueItem* item = pCurrentProcess->GetGreetingInfo();
             if (item) {
@@ -5714,7 +5714,7 @@ public:
 
 class TESObjectREFR : public AnimationSlots<141> {
 public:
-    virtual bool IsThirdPerson() const;
+    virtual bool Is3rdPersonVisible() const;
 
 private:
     unsigned char unmodeledReferenceState[0x40];
@@ -5747,7 +5747,7 @@ float Actor::GetAimHeading() const {
 
     float faimHeading = 0.0f;
     float faimLooking = 0.0f;
-    if (this == TESObjectREFR_pPlayerRefr && !pPlayer->IsThirdPerson()) {
+    if (this == TESObjectREFR_pPlayerRefr && !pPlayer->Is3rdPersonVisible()) {
         faimHeading = 0.0f;
         faimLooking = GetLooking();
     } else if (GetGraphVariable(kAimHeading, faimHeading) && GetGraphVariable(kAimPitch, faimLooking)) {
@@ -7525,7 +7525,7 @@ public:
     void *beforeGet3D[140];
     NiAVObject *(*Get3D)(Actor *);
     void *betweenQueries[150];
-    bool (*CanInterpolate)(Actor *);
+    bool (*GetAnimationCanBeInterpolated)(Actor *);
   } *methods;
   char referenceData[0x50];
   ActorValueOwner actorValues;
@@ -7579,7 +7579,7 @@ void Actor::ModifyAnimationUpdateData(BSAnimationUpdateData &arUpdateData) {
   else if (HasBit(uiFlags, 23))
     arUpdateData.usMinUpdateBones = iMinBonesForForceMinimalBoneUpdateS_uValue_str;
   uiFlags &= ~(1u << 17);
-  arUpdateData.bCanInterpolate = methods->CanInterpolate(this);
+  arUpdateData.bCanInterpolate = methods->GetAnimationCanBeInterpolated(this);
   bool onMovingBody = false;
   if (pCurrentProcess) {
     bhkCharacterController *pcon = pCurrentProcess->GetCharController();

@@ -6166,7 +6166,7 @@ public:
 // The eye-height fallback dispatches through virtual slot 221.
 struct ActorMethods {
   void *precedingMethods[221];
-  float (*eyeHeight)(const Actor *);
+  float (*GetCurrentEyeLevel)(const Actor *);
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
@@ -6269,7 +6269,7 @@ bool VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor::
       if (pheadNode)
         origin = pheadNode->m_kWorld.m_Translate;
       else
-        origin.z += (*reinterpret_cast<ActorMethods **>(stranger))->eyeHeight(stranger);
+        origin.z += (*reinterpret_cast<ActorMethods **>(stranger))->GetCurrentEyeLevel(stranger);
     }
     NiPoint3 target = arOrigin.Location;
     NiPointer<TESObjectREFR> sptarget;

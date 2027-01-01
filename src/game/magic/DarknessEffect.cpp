@@ -125,7 +125,7 @@ struct MovieProperty;
 
 struct MovieDispatch {
     void* movieMethods[140];
-    MovieTarget* (*getTarget)(Movie*);
+    MovieTarget* (*Get3D)(Movie*);
 };
 
 struct PropertyProvider;
@@ -161,14 +161,14 @@ void DarknessEffect_Finish(Menu* menu)
     ValueModifierEffect_Finish(menu);
     if (menu->pTarget) {
         Movie* movie = MagicTarget_GetTargetAsActor(menu->pTarget);
-        if (movie && movie->dispatch->getTarget(movie)) {
+        if (movie && movie->dispatch->Get3D(movie)) {
             const float percent = movie->properties.dispatch->readNumber(&movie->properties, menu->pWhichActorValue);
             float fnewDarkness = 1.0f - percent * 0.01f;
             if (!(fnewDarkness >= 0.0f))
                 fnewDarkness = 0.0f;
             else if (fnewDarkness > 1.0f)
                 fnewDarkness = 1.0f;
-            BSShaderManager_RecursiveSetForcedDarkness(movie->dispatch->getTarget(movie), fnewDarkness);
+            BSShaderManager_RecursiveSetForcedDarkness(movie->dispatch->Get3D(movie), fnewDarkness);
         }
     }
 }

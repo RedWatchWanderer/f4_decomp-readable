@@ -99,7 +99,7 @@ class TESForm;
 class TESObjectREFR;
 struct FormMethods {
     void* baseSlots[51];
-    TESObjectREFR* (*getReference)(TESForm*);
+    TESObjectREFR* (*IsReference)(TESForm*);
     void* refSlots[88];
     void* (*getEquipment)(TESObjectREFR*);
 };
@@ -114,7 +114,7 @@ namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 class BGSReconstructFormsInAllFilesMap { public: static BSContainer::ForEachResult InitReconstructedForm(const ConstructFormData&); };
 // src: PC_PDB_2019 0x140cd7c10
 BSContainer::ForEachResult BGSReconstructFormsInAllFilesMap::InitReconstructedForm(const ConstructFormData& data) {
-    TESObjectREFR* pref = data.pForm->methods->getReference(data.pForm);
+    TESObjectREFR* pref = data.pForm->methods->IsReference(data.pForm);
     if (pref) {
         Actor* pactor = pref->cFormType == 0x41 ? static_cast<Actor*>(pref) : 0;
         if (pactor) {

@@ -8085,7 +8085,7 @@ struct UpdateContext;
 struct FormVTable
 {
     void* inheritedMethods[51];
-    TESObjectREFR* (*AsReference)(TESObjectREFR* form);
+    TESObjectREFR* (*IsReference)(TESObjectREFR* form);
 };
 
 class TESFileArray;
@@ -8144,7 +8144,7 @@ void ExtraGuardedRefData::NotifyGuardsAboutActivation(UpdateContext* apObject, T
             TESObjectREFR* form = TESForm_GetFormByNumericID(info.GuardFormID);
             if (form)
             {
-                TESObjectREFR* pref = form->vtable->AsReference(form);
+                TESObjectREFR* pref = form->vtable->IsReference(form);
                 if (pref)
                 {
                     const uint8_t actorFormType = 0x41;
@@ -15736,7 +15736,7 @@ struct NiCollisionObject;
 struct CollisionVtbl
 {
     void* pad[25];
-    bhkNPCollisionObject* (*asNP)(NiCollisionObject*);
+    bhkNPCollisionObject* (*IsbhkNPCollisionObject)(NiCollisionObject*);
 };
 
 struct NiCollisionObject
@@ -15748,7 +15748,7 @@ struct NiAVObject;
 struct SceneVtbl
 {
     void* pad[46];
-    NiAVObject* (*find)(NiAVObject*, const BSFixedString&);
+    NiAVObject* (*GetObjectByName)(NiAVObject*, const BSFixedString&);
 };
 
 
@@ -15765,7 +15765,7 @@ struct TESObjectREFR;
 struct RefVtbl
 {
     void* pad[140];
-    NiAVObject* (*get3D)(const TESObjectREFR*);
+    NiAVObject* (*Get3D)(const TESObjectREFR*);
 };
 
 struct TESObjectREFR
@@ -15816,13 +15816,13 @@ bool ExtraObjectBreakable::DamageBodyHealth(float afDamageAmount, const TESObjec
     NiCollisionObject* object = arBody3d.m_spCollisionObject;
     bhkNPCollisionObject* pbodyColObj;
     if (object)
-        pbodyColObj = object->vtbl->asNP(object);
+        pbodyColObj = object->vtbl->IsbhkNPCollisionObject(object);
     else
         pbodyColObj = nullptr;
 
     bool bbreak = false;
-    NiAVObject* root = arRefr.vtbl->get3D(&arRefr);
-    NiAVObject* destruction = root->vtbl->find(root, DestructionNodeNameSC);
+    NiAVObject* root = arRefr.vtbl->Get3D(&arRefr);
+    NiAVObject* destruction = root->vtbl->GetObjectByName(root, DestructionNodeNameSC);
 
     if (pbodyColObj && destruction)
     {

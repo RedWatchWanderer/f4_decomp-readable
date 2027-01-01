@@ -45,7 +45,7 @@ struct AllocatorVtable {
     void (*slot1)(void*);
     void (*slot2)(void*);
     void (*slot3)(void*);
-    void (*freeBlock)(void* allocator, void* block, unsigned int byteCount);
+    void (*bufFree)(void* allocator, void* block, unsigned int byteCount);
 };
 
 struct AllocatorObject {
@@ -82,7 +82,7 @@ void hkaQuantizedAnimation_dtor(hkaQuantizedAnimation* object)
     if (capacityAndFlags >= 0)
     {
         unsigned int byteCount = (unsigned int)(capacityAndFlags & 0x3FFFFFFF);
-        hkContainerHeapAllocator_s_alloc.vtable->freeBlock(&hkContainerHeapAllocator_s_alloc, object->m_data.m_data, byteCount);
+        hkContainerHeapAllocator_s_alloc.vtable->bufFree(&hkContainerHeapAllocator_s_alloc, object->m_data.m_data, byteCount);
     }
     object->m_data.m_data = nullptr;
     object->m_data.m_capacityAndFlags.write = (int)0x80000000u;

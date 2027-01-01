@@ -2302,7 +2302,7 @@ struct Setting;
 struct SettingDispatch
 {
     const void* inheritedFormMethods[58];
-    const char* (*GetName)(Setting* setting);
+    const char* (*GetFormEditorID)(Setting* setting);
 };
 
 struct Setting
@@ -2330,11 +2330,11 @@ void ConsoleLog_PrintLine(Console* console, const char* format, ...);
 uint32_t ShowGlobalHelp_operator_call(const SettingFilter* filter, Setting* apForm)
 {
     const char* nameFilter = filter->pHelpSearchString;
-    if (nameFilter && BSstristr_BGSModelMaterialSwap(apForm->dispatch->GetName(apForm), nameFilter))
+    if (nameFilter && BSstristr_BGSModelMaterialSwap(apForm->dispatch->GetFormEditorID(apForm), nameFilter))
     {
         Console* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         const double value = apForm->value;
-        const char* name = apForm->dispatch->GetName(apForm);
+        const char* name = apForm->dispatch->GetFormEditorID(apForm);
         ConsoleLog_PrintLine(console, "%s = %0.2f", name, value);
     }
     return BSContainer::Continue;

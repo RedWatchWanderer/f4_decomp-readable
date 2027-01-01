@@ -1085,7 +1085,7 @@ struct IVMObjectBindInterface;
 struct DispatcherOperations
 {
     void (*reserved[10])();
-    void (*dispatch)(IVMObjectBindInterface*, ScriptContext*, const PreparedArguments*, uint32_t, bool);
+    void (*InitObjectProperties)(IVMObjectBindInterface*, ScriptContext*, const PreparedArguments*, uint32_t, bool);
 };
 
 struct IVMObjectBindInterface
@@ -1122,7 +1122,7 @@ void ObjectBindPolicy::GameScript_ObjectBindPolicy_ResolveProperties_MergedBound
     uint32_t uinonConvertedProperties = 0;
 
     operations->prepare(this, auiCObjTarget, akBoundScript, abPostSaveConstOnly, &kproperties, &uinonConvertedProperties);
-    pBindInterface->operations->dispatch(pBindInterface, akObject, &kproperties, uinonConvertedProperties, !abPostSaveConstOnly);
+    pBindInterface->operations->InitObjectProperties(pBindInterface, akObject, &kproperties, uinonConvertedProperties, !abPostSaveConstOnly);
     BSTScatterTableBase_dtor_Variable(&kproperties.table);
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ResolveProperties_MergedBoundScript

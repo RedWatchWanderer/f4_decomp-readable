@@ -179,13 +179,13 @@ struct hkbSetWorldFromModelModifier
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23();
+    virtual void modify();
 };
 
 
 void hkbSetWorldFromModelModifier_predictiveModify(hkbSetWorldFromModelModifier* apArg1)
 {
-    apArg1->vf23();
+    apArg1->modify();
 }
 }   // namespace ns_hkbSetWorldFromModelModifier_predictiveModify
 

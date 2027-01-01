@@ -462,7 +462,7 @@ public:
     virtual void ReservedSlot29() = 0;
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t ProcessClone(uint64_t) = 0;
 };
 
 uint64_t NiPSysColliderManager_ProcessClone(layout::NiPSysColliderManager* self, uint64_t kCloning)
@@ -472,7 +472,7 @@ uint64_t NiPSysColliderManager_ProcessClone(layout::NiPSysColliderManager* self,
     if (value2 == 0) {
         return callResult1;
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c6d6c0_24*>(value2)->Invoke(kCloning);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c6d6c0_24*>(value2)->ProcessClone(kCloning);
     return callResult2;
 }
 
@@ -539,7 +539,7 @@ void NiPSysColliderManager_dtor(NiPSysColliderManager* apThis)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -560,7 +560,7 @@ RefCell42a* NiPointer_NiPSysCollider_operator_assign(RefCell42a* self, RefCounte
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

@@ -2046,7 +2046,7 @@ public:
     virtual void Start();
     virtual void UnknownVirtual40(), UnknownVirtual48(), UnknownVirtual50(), UnknownVirtual58(), UnknownVirtual60();
     virtual void UnknownVirtual68(), UnknownVirtual70(), UnknownVirtual78(), UnknownVirtual80();
-    virtual CombatPathingRequest* UnknownVirtual88();  // returns the path's pathing request
+    virtual CombatPathingRequest* GetRequest();  // returns the path's pathing request
 
     BSPointerHandle<Actor> hActor;
     STATE eState;
@@ -2113,9 +2113,9 @@ void CombatBehaviorFindValidLocationLargeActor::Enter()
             spattacker.pObject->GetTraversalFlags() & ~(spattacker.pObject->FightsInWater() ? 0 : 2));
         spPath = CombatPathUtilities::CreateGenericPath(spattacker.pObject, policy, CombatFlagsT<__int64>(0x405));
         float fValue = CombatPath_SMALL_RADIUS;
-        spPath->UnknownVirtual88()->ActorAttributes.fUnknown00 = fValue;
-        spPath->UnknownVirtual88()->ActorAttributes.uiUnknown1C |= 2;
-        spPath->UnknownVirtual88()->ActorAttributes.uiUnknown1C &= ~0x10;
+        spPath->GetRequest()->ActorAttributes.fUnknown00 = fValue;
+        spPath->GetRequest()->ActorAttributes.uiUnknown1C |= 2;
+        spPath->GetRequest()->ActorAttributes.uiUnknown1C &= ~0x10;
         spPath->Start();
         spattacker.pObject->DisableCollision();
         spattacker.pObject->uiFlags |= 0x100000;
@@ -4376,7 +4376,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -4400,7 +4400,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindValidLocation(RefPtr*
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 
@@ -4459,7 +4459,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -4483,7 +4483,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyReturnToCombatArea(RefPtr
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 
@@ -4532,7 +4532,7 @@ extern "C" void CombatPathingSearchPolicyStandard_SaveGame(const void* search, B
 struct SaveWrapper {
     struct Vtbl {
         void* f[12];
-        void (*SaveRequest)(SaveWrapper*, const BSTSmartPointer<BSPathingRequest>&);
+        void (*DoWritePathingRequest)(SaveWrapper*, const BSTSmartPointer<BSPathingRequest>&);
     };
     Vtbl* vtbl;
     BGSSaveGameBuffer* buf;
@@ -4555,7 +4555,7 @@ template <>
 void CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
     {
         SaveWrapper w(apSaveGameBuffer);
-        w.vtbl->SaveRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
+        w.vtbl->DoWritePathingRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
     }
     CombatPathingGoalPolicyReturnToCombatArea_SaveGame(goalPolicy, apSaveGameBuffer);
     CombatPathingSearchPolicyStandard_SaveGame(searchPolicy, apSaveGameBuffer);
@@ -4667,7 +4667,7 @@ struct HandlerVTable {
     void* slot_0a;
     void* slot_0b;
     void* slot_0c;
-    void (*Run)(Handler* self, BSPathingSolution** result);
+    void (*DoWritePathingSolution)(Handler* self, BSPathingSolution** result);
 };
 
 struct Handler {
@@ -4693,7 +4693,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathingGoalPolicyFindValidLoca
         Handler stream(apSaveGameBuffer);
         BSPathingSolution* result = 0;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, owner, reinterpret_cast<void**>(&result));
-        stream.vtable->Run(&stream, &result);
+        stream.vtable->DoWritePathingSolution(&stream, &result);
         BSPathingSolution* counted = result;
         if (counted && _InterlockedDecrement(&counted->uiRefCount) == 0) {
             BSPathingSolution_dtor(counted);

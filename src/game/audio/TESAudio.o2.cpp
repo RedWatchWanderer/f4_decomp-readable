@@ -4430,7 +4430,7 @@ struct IniSettingCollection;
 struct IniSettingCollectionDispatch
 {
     void (*otherMethods[2])();
-    void (*remove)(IniSettingCollection* collection, IniSetting* setting);
+    void (*Remove)(IniSettingCollection* collection, IniSetting* setting);
 };
 
 struct IniSettingCollection
@@ -4450,7 +4450,7 @@ void atexit_uAudioThreadSleepTimeMenuMode()
     uAudioThreadSleepTimeMenuMode.dispatch = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection();
     IniSettingCollection* collection = SettingT_INISettingCollection_pCollection;
-    collection->dispatch->remove(collection, &uAudioThreadSleepTimeMenuMode);
+    collection->dispatch->Remove(collection, &uAudioThreadSleepTimeMenuMode);
     Setting_dtor(&uAudioThreadSleepTimeMenuMode);
 }
 }   // namespace ns_atexit_uAudioThreadSleepTimeMenuMode

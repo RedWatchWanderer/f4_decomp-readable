@@ -4771,7 +4771,7 @@ namespace ns_SettingT_GameSettingCollection_ctor_float {
 // src: RTTI ??_7?$SettingT@VGameSettingCollection@@@@6B@
 extern char SettingT_GameSettingCollection_vftable[];
 extern __declspec(thread) uint32_t etMemContextS;
-struct VT { void* pad; void (*fn)(void*, void*); };
+struct VT { void* pad; void (*Add)(void*, void*); };
 struct Global { VT* vtable; };
 extern Global* SettingT_GameSettingCollection_pCollection;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -4787,7 +4787,7 @@ S* SettingT_GameSettingCollection_ctor(S* self, void* apID, float afValue)
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     Global* g = SettingT_GameSettingCollection_pCollection;
-    g->vtable->fn(g, self);
+    g->vtable->Add(g, self);
     etMemContextS = saved;
     return self;
 }
@@ -4798,7 +4798,7 @@ namespace ns_SettingT_INISettingCollection_ctor_float {
 // src: RTTI ??_7?$SettingT@VGameSettingCollection@@@@6B@
 extern char SettingT_INISettingCollection_vftable[];
 extern __declspec(thread) uint32_t etMemContextS;
-struct VT { void* pad; void (*fn)(void*, void*); };
+struct VT { void* pad; void (*Add)(void*, void*); };
 struct Global { VT* vtable; };
 extern Global* SettingT_INISettingCollection_pCollection;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -4814,7 +4814,7 @@ S* SettingT_INISettingCollection_ctor_float(S* self, void* apID, float afValue)
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     Global* g = SettingT_INISettingCollection_pCollection;
-    g->vtable->fn(g, self);
+    g->vtable->Add(g, self);
     etMemContextS = saved;
     return self;
 }
@@ -4825,7 +4825,7 @@ namespace ns_SettingT_INISettingCollection_ctor_bool {
 // src: RTTI ??_7?$SettingT@VINISettingCollection@@@@6B@
 extern char SettingT_INISettingCollection_vftable[];
 extern __declspec(thread) uint32_t etMemContextS;
-struct VT { void* pad; void (*fn)(void*, void*); };
+struct VT { void* pad; void (*Add)(void*, void*); };
 struct Global { VT* vtable; };
 extern Global* SettingT_INISettingCollection_pCollection;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -4842,7 +4842,7 @@ S* SettingT_INISettingCollection_ctor_bool(S* self, void* apID, uint8_t abValue)
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     Global* g = SettingT_INISettingCollection_pCollection;
-    g->vtable->fn(g, self);
+    g->vtable->Add(g, self);
     etMemContextS = saved;
     return self;
 }
@@ -6016,7 +6016,7 @@ void* SettingCollectionMap_Setting_dtor(S* self)
 // @f4 0x1400201e0  bsmain/Setting.h:1033
 namespace ns_SettingT_GameSettingCollection_dtor {
 template<class T> class SettingT { public: virtual void f(); };
-struct VT { void* pad[2]; void (*fn)(void*, void*); };
+struct VT { void* pad[2]; void (*Remove)(void*, void*); };
 struct Global { VT* vtable; };
 extern Global* SettingT_GameSettingCollection_pCollection;
 extern "C" void SettingT_GameSettingCollection_InitCollection(void*);
@@ -6027,7 +6027,7 @@ void* SettingT_GameSettingCollection_dtor(void* self)
     ((SettingT<GameSettingCollection>*)self)->SettingT::SettingT();
     SettingT_GameSettingCollection_InitCollection(self);
     Global* g = SettingT_GameSettingCollection_pCollection;
-    g->vtable->fn(g, self);
+    g->vtable->Remove(g, self);
     return Setting_dtor(self);
 }
 }   // namespace ns_SettingT_GameSettingCollection_dtor
@@ -6035,7 +6035,7 @@ void* SettingT_GameSettingCollection_dtor(void* self)
 // @f4 0x140020220  bsmain/Setting.h:1033
 namespace ns_SettingT_INISettingCollection_dtor {
 template<class T> class SettingT { public: virtual void f(); };
-struct VT { void* pad[2]; void (*fn)(void*, void*); };
+struct VT { void* pad[2]; void (*Remove)(void*, void*); };
 struct Global { VT* vtable; };
 extern Global* SettingT_INISettingCollection_pCollection;
 extern "C" void SettingT_INISettingCollection_InitCollection(void*);
@@ -6046,7 +6046,7 @@ void* SettingT_INISettingCollection_dtor(void* self)
     ((SettingT<INISettingCollection>*)self)->SettingT::SettingT();
     SettingT_INISettingCollection_InitCollection(self);
     Global* g = SettingT_INISettingCollection_pCollection;
-    g->vtable->fn(g, self);
+    g->vtable->Remove(g, self);
     return Setting_dtor(self);
 }
 }   // namespace ns_SettingT_INISettingCollection_dtor
@@ -7007,7 +7007,7 @@ extern char MemoryManager_Instance_cbuffer[];
 
 template<class T> class SettingT { public: virtual void f(); virtual void g(); virtual void h(); };
 
-struct VT { void* pad[2]; void (*fn)(void*, void*); };
+struct VT { void* pad[2]; void (*Remove)(void*, void*); };
 struct Global { VT* vtable; };
 extern Global* SettingT_GameSettingCollection_pCollection;
 
@@ -7016,7 +7016,7 @@ void* SettingT_GameSettingCollection_scalar_deleting_dtor(void* self, int flag)
     ((SettingT<GameSettingCollection>*)self)->SettingT::SettingT();
     SettingT_GameSettingCollection_InitCollection(self);
     Global* g = SettingT_GameSettingCollection_pCollection;
-    g->vtable->fn(g, self);
+    g->vtable->Remove(g, self);
     Setting_dtor(self);
     if (flag & 1)
     {
@@ -7042,7 +7042,7 @@ extern char MemoryManager_Instance_cbuffer[];
 
 template<class T> class SettingT { public: virtual void f(); virtual void g(); virtual void h(); };
 
-struct VT { void* pad[2]; void (*fn)(void*, void*); };
+struct VT { void* pad[2]; void (*Remove)(void*, void*); };
 struct Global { VT* vtable; };
 extern Global* SettingT_INISettingCollection_pCollection;
 
@@ -7051,7 +7051,7 @@ void* SettingT_INISettingCollection_scalar_deleting_dtor(void* self, int flag)
     ((SettingT<INISettingCollection>*)self)->SettingT::SettingT();
     SettingT_INISettingCollection_InitCollection(self);
     Global* g = SettingT_INISettingCollection_pCollection;
-    g->vtable->fn(g, self);
+    g->vtable->Remove(g, self);
     Setting_dtor(self);
     if (flag & 1)
     {
@@ -10401,14 +10401,14 @@ float RandomFloatTwoPi()
 namespace ns_BSPathingStream_Trait_float_Read {
 struct BSPathingStreamRead {
     virtual void s0();
-    virtual void s1();
+    virtual void DoRead();
 };
 
 
 void BSPathingStream_Trait_float_Read(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->s1();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_float_Read

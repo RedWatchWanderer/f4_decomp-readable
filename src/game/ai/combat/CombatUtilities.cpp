@@ -2355,7 +2355,7 @@ struct Reference
 struct ActorDispatch
 {
     void* actorOperations[0x790 / sizeof(void*)];
-    PlayerTargeting* (*GetTargeting)(Actor* actor);
+    PlayerTargeting* (*GetCombatGroup)(Actor* actor);
 };
 
 struct Actor
@@ -2380,7 +2380,7 @@ bool Actor::CombatUtilities_IsActorFightingTarget(Reference* apTarget)
     bool bresult = false;
     if (this == TESObjectREFR_pPlayerRefr)
     {
-        PlayerTargeting* pcombatGroup = dispatch->GetTargeting(this);
+        PlayerTargeting* pcombatGroup = dispatch->GetCombatGroup(this);
         if (pcombatGroup && CombatGroup_IsTarget(pcombatGroup, apTarget) &&
             Actor_IsPointInAimCone(this, &apTarget->position, DEG_60_CombatUtilities))
         {

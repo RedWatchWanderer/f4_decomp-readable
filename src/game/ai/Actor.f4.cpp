@@ -5708,13 +5708,13 @@ enum FORM_TYPE : unsigned char
 struct ActorVirtuals
 {
     void* formSlots[0x2e0 / sizeof(void*)];
-    BGSScene* (*getCurrentScene)(Actor*);
+    BGSScene* (*GetCurrentScene)(Actor*);
     void* referenceSlots[(0x460 - 0x2e8) / sizeof(void*)];
     NiAVObject* (*get3D)(const Actor*);
     void* actorSlots[(0x600 - 0x468) / sizeof(void*)];
     bool (*isDead)(const Actor*, bool);
     void* processSlots[(0x800 - 0x608) / sizeof(void*)];
-    void (*stopCombat)(Actor*);
+    void (*StopCombat)(Actor*);
 };
 
 class TESObjectREFR : public TESForm
@@ -5775,7 +5775,7 @@ struct ActorState;
 struct ActorStateVirtuals
 {
     void* slots[0x120 / sizeof(void*)];
-    SIT_SLEEP_STATE (*getSitSleepState)(const ActorState*);
+    SIT_SLEEP_STATE (*DoGetSitSleepState)(const ActorState*);
 };
 
 struct ActorState
@@ -5981,14 +5981,14 @@ void Actor::EvaluatePackage(bool abImmediate, bool abResetAI)
         stateFlags.ClearPackageEvaluationDeferred();
     }
 
-    const SIT_SLEEP_STATE esitSleepState = actorState.virtuals->getSitSleepState(&actorState);
+    const SIT_SLEEP_STATE esitSleepState = actorState.virtuals->DoGetSitSleepState(&actorState);
     if (abResetAI) {
         SetCommandState(false, false);
         ActorValueInfo& overrideValue = *BSTSingletonImplicit<ActorValue>::QInstance().packageOverride;
         valueOwner.virtuals->setValue(&valueOwner, overrideValue, 0.0f);
         stateFlags.ClearInteractionOverride();
         if (combatTarget)
-            virtuals->stopCombat(this);
+            virtuals->StopCombat(this);
 
         if (currentProcess) {
             currentProcess->SetCommandPackage(nullptr);
@@ -6019,7 +6019,7 @@ void Actor::EvaluatePackage(bool abImmediate, bool abResetAI)
             if (pcurrentPack && pcurrentPack->IsCreated())
                 pcurrentPack = nullptr;
             EndInterruptPackage(false);
-            if (currentProcess->CurrentPackage_pPackage && !virtuals->getCurrentScene(this)) {
+            if (currentProcess->CurrentPackage_pPackage && !virtuals->GetCurrentScene(this)) {
                 currentProcess->ClearCurrentPackage(*this);
                 currentProcess->ClearCurrentDataforProcess(this);
             }
@@ -7217,7 +7217,7 @@ public:
     virtual void GetPathingOrientAtEndTolerance() const;
     virtual void GetWorldLocation() const;
     virtual void IsSpherical() const;
-    virtual BSPointerHandle<TESObjectREFR> GetLocationRefHandle() const;
+    virtual BSPointerHandle<TESObjectREFR> GetAsRef() const;
 };
 
 enum PTYPE { PTYPE_GUARD_WARN = 0xe, PTYPE_CUSTOM = 0x12 };
@@ -7609,7 +7609,7 @@ void Actor::InitiateImmediateWarningGuardPackage(BSPointerHandle<Actor> ahActorT
 
     PackageLocation loc;
     if (apWarnAndAttackLocation) {
-        NiPointer<TESObjectREFR> splocRef = GetRefSmartPointer(apWarnAndAttackLocation->GetLocationRefHandle());
+        NiPointer<TESObjectREFR> splocRef = GetRefSmartPointer(apWarnAndAttackLocation->GetAsRef());
         if (splocRef)
             loc.SetLocReference(splocRef);
         else
@@ -9186,7 +9186,7 @@ class TESObjectREFR {
 protected:
     struct VTable {
         void* beforeSetPackage[0x7d0 / sizeof(void*)];
-        void (*SetPackage)(Actor*, TESPackage*, bool, bool, bool);
+        void (*PutCreatedPackage)(Actor*, TESPackage*, bool, bool, bool);
     };
     const VTable* vtable;
     char beforeParentCell[0xb8 - sizeof(void*)];
@@ -9235,7 +9235,7 @@ void Actor::InitiateLandingPackageAtLocation(const PackageLocation* apPackLoc, b
     ppack->ePROCEDURE_TYPE = kFlyLandProcedure;
     TESPackage_SetMaxSpeed(ppack, iFlyLandingPreferredSpeed_uValue_str);
     pCurrentProcess->ComputeLastTimeProcessed();
-    vtable->SetPackage(this, ppack, true, true, false);
+    vtable->PutCreatedPackage(this, ppack, true, true, false);
 
     BSTSmartPointer<BSPathingRequest> sprequest;
     GetCurrentActorMover()->GetCurrentRequest(sprequest);
@@ -9314,7 +9314,7 @@ class TESObjectREFR {
 protected:
     struct VTable {
         void* beforeSetPackage[0x7d0 / sizeof(void*)];
-        void (*SetPackage)(Actor*, TESPackage*, bool, bool, bool);
+        void (*PutCreatedPackage)(Actor*, TESPackage*, bool, bool, bool);
     };
     const VTable* vtable;
 };
@@ -9349,7 +9349,7 @@ void Actor::InitiateWarnToLeavePackage(Actor* apActorToPursue, const IPackageDat
     package->GetCustomPackageData()->BuildWarnToLeaveProcedureTree();
     package->GetCustomPackageData()->InitWarnToLeavePackageData(apActorToPursue, apWhileWithinLoc);
     package->ePROCEDURE_TYPE = kWarnToLeaveProcedure;
-    vtable->SetPackage(this, package, true, true, false);
+    vtable->PutCreatedPackage(this, package, true, true, false);
     if (pproc)
         pproc->SetActionHeadTrackTarget(this, apActorToPursue);
     StopMoving(1.0f);
@@ -10404,7 +10404,7 @@ public:
 private:
     struct Dispatch {
         void* precedingMethods[0x7d0 / sizeof(void*)];
-        void (*startPackage)(Actor*, TESPackage*, bool, bool, bool);
+        void (*PutCreatedPackage)(Actor*, TESPackage*, bool, bool, bool);
     };
     Dispatch* dispatch;
     char actorState[0x300 - sizeof(Dispatch*)];
@@ -10421,7 +10421,7 @@ void Actor::InitiateLeaveWorkstationPackage(TESObjectREFR* apWorkstation)
         pCurrentProcess->ClearRunOncePackage(*this);
         pCurrentProcess->ClearCurrentPackage(*this);
         EndInterruptPackage(false);
-        dispatch->startPackage(this, ppack, true, false, true);
+        dispatch->PutCreatedPackage(this, ppack, true, false, true);
         ObjectRefHandle target;
         if (apWorkstation && !apWorkstation->HasReferences())
             target = ObjectRefHandle();

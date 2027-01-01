@@ -3932,11 +3932,11 @@ namespace Property {
 class BridgeI {
 public:
   struct Methods {
-    unsigned (*GetCount)(const BridgeI *);
+    unsigned (*GetPropertyCount)(const BridgeI *);
     void *slots1And2[2];
     const char *(*GetName)(const BridgeI *, unsigned);
     void *slot4;
-    float (*GetScale)(const BridgeI *, unsigned);
+    float (*GetPropertyDisplayScale)(const BridgeI *, unsigned);
     void *slots6Through9[4];
     bool (*GetValue)(const BridgeI *, unsigned, TBO_InstanceData *,
                      BGSMod_Filter_Value &);
@@ -3993,7 +3993,7 @@ void ExamineMenu::CreatePropertyModList(BGSObjectInstanceExtra *pmodextra,
   } else if (pmodextra) {
     BSTSmartPointer_TBO_InstanceData spdata;
     BGSObjectInstanceExtra_CreateBaseInstanceData(pmodextra, apObject, spdata);
-    unsigned uicount = pbridge->methods->GetCount(pbridge);
+    unsigned uicount = pbridge->methods->GetPropertyCount(pbridge);
     for (unsigned i = 0; i < uicount; ++i) {
       BGSMod_Filter_Value kvalue;
       kvalue.eOP = 0xff;
@@ -4007,7 +4007,7 @@ void ExamineMenu::CreatePropertyModList(BGSObjectInstanceExtra *pmodextra,
       modInfo.Second.fMultBy = FLT_MAX;
       modInfo.Second.bMult = false;
       modInfo.First.Set(methods->GetName(pbridge, i), 0);
-      float fscale = pbridge->methods->GetScale(pbridge, i);
+      float fscale = pbridge->methods->GetPropertyDisplayScale(pbridge, i);
       int type = kvalue.eOP;
       switch (type) {
       case 0:
@@ -7313,7 +7313,7 @@ struct RecipeSearch {
 class ExamineMenu {
   struct Methods {
     void *earlier[38];
-    void *(*getWeapon)(ExamineMenu *);
+    void *(*GetObjectInstanceExtra)(ExamineMenu *);
   };
   Methods *methods;
   char menu[0x3d0 - 8];
@@ -7346,7 +7346,7 @@ protected:
 void ExamineMenu::BuildWeaponScrappingArray() {
   ScrapArray localscrapA;
   Collector addtolocalscrapfunc = {localscrapA};
-  if (void *pmodextra = methods->getWeapon(this)) {
+  if (void *pmodextra = methods->GetObjectInstanceExtra(this)) {
     RecipeVisitor recipe = {addtolocalscrapfunc};
     bool done = false;
     StackVisitor stack = {done, recipe};

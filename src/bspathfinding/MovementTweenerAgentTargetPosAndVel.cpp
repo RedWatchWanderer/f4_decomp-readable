@@ -382,7 +382,7 @@ class BSPathingStreamWrite
 
 public:
 	virtual void V0();
-	virtual void V1(float);
+	virtual void DoWrite(float);
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
@@ -396,31 +396,31 @@ public:
 
 void MovementTweenerAgentTargetPosAndVel_SaveGame(const MovementTweenerAgentTargetPosAndVel* apThis, BSPathingStreamWrite& arStream)
 {
-	arStream.V1(apThis->GoalLocation_x);
-	arStream.V1(apThis->GoalLocation_y);
-	arStream.V1(apThis->GoalLocation_z);
-	arStream.V1(apThis->EndVelocity_x);
-	arStream.V1(apThis->EndVelocity_y);
-	arStream.V1(apThis->EndVelocity_z);
-	arStream.V1(apThis->GoalRotation_x);
-	arStream.V1(apThis->GoalRotation_y);
-	arStream.V1(apThis->GoalRotation_z);
-	arStream.V1(apThis->EndRotSpeed_x);
-	arStream.V1(apThis->EndRotSpeed_y);
-	arStream.V1(apThis->EndRotSpeed_z);
-	arStream.V1(apThis->fStartTime);
-	arStream.V1(apThis->fEndTime);
-	arStream.V1(apThis->fClipTime);
-	arStream.V1(apThis->State_fCurrentTime);
-	arStream.V1(apThis->State_PreviousLocation_x);
-	arStream.V1(apThis->State_PreviousLocation_y);
-	arStream.V1(apThis->State_PreviousLocation_z);
-	arStream.V1(apThis->State_PreviousEuler_x);
-	arStream.V1(apThis->State_PreviousEuler_y);
-	arStream.V1(apThis->State_PreviousEuler_z);
+	arStream.DoWrite(apThis->GoalLocation_x);
+	arStream.DoWrite(apThis->GoalLocation_y);
+	arStream.DoWrite(apThis->GoalLocation_z);
+	arStream.DoWrite(apThis->EndVelocity_x);
+	arStream.DoWrite(apThis->EndVelocity_y);
+	arStream.DoWrite(apThis->EndVelocity_z);
+	arStream.DoWrite(apThis->GoalRotation_x);
+	arStream.DoWrite(apThis->GoalRotation_y);
+	arStream.DoWrite(apThis->GoalRotation_z);
+	arStream.DoWrite(apThis->EndRotSpeed_x);
+	arStream.DoWrite(apThis->EndRotSpeed_y);
+	arStream.DoWrite(apThis->EndRotSpeed_z);
+	arStream.DoWrite(apThis->fStartTime);
+	arStream.DoWrite(apThis->fEndTime);
+	arStream.DoWrite(apThis->fClipTime);
+	arStream.DoWrite(apThis->State_fCurrentTime);
+	arStream.DoWrite(apThis->State_PreviousLocation_x);
+	arStream.DoWrite(apThis->State_PreviousLocation_y);
+	arStream.DoWrite(apThis->State_PreviousLocation_z);
+	arStream.DoWrite(apThis->State_PreviousEuler_x);
+	arStream.DoWrite(apThis->State_PreviousEuler_y);
+	arStream.DoWrite(apThis->State_PreviousEuler_z);
 	arStream.V10(apThis->UpdateToFaceTarget);
-	arStream.V1(apThis->fStartTimeRotate);
-	arStream.V1(apThis->fEndTimeRotate);
+	arStream.DoWrite(apThis->fStartTimeRotate);
+	arStream.DoWrite(apThis->fEndTimeRotate);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_SaveGame
 
@@ -439,7 +439,7 @@ public:
     virtual void ReadInt16(short& arValue);
     virtual void ReadUInt8(unsigned char& arValue);
     virtual void ReadInt8(char& arValue);
-    virtual void ReadBool(bool& arValue);
+    virtual void DoRead(bool& arValue);
 };
 
 inline void LoadPoint(BSPathingStreamRead& arStream, NiPoint3& arPoint)
@@ -503,7 +503,7 @@ void MovementTweenerAgentTargetPosAndVel::LoadGame(BSPathingStreamRead& arStream
     arStream.ReadFloat(State.fCurrentTime);
     LoadPoint(arStream, State.PreviousLocation);
     LoadPoint(arStream, State.PreviousEuler);
-    arStream.ReadBool(UpdateToFaceTarget);
+    arStream.DoRead(UpdateToFaceTarget);
     arStream.ReadFloat(fStartTimeRotate);
     arStream.ReadFloat(fEndTimeRotate);
 }

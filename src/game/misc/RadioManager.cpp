@@ -1582,7 +1582,7 @@ struct Payload;
 // src: reasoned name
 struct PayloadVtable {
     uint8_t pad00[0x460];
-    void* (*getValue)(Payload* self);  // 0x460
+    void* (*Get3D)(Payload* self);  // 0x460
 };
 
 // The payload reached through the looked-up object.  src: reasoned name
@@ -1609,7 +1609,7 @@ void SetSoundPositionFromReceiver(void* arHandle, void* ahReceiverRef)
     if (object == NULL)
         return;
 
-    void* p3d = object->vtable->getValue(object);
+    void* p3d = object->vtable->Get3D(object);
     if (p3d != NULL)
         BSSoundHandle_SetObjectToFollow(arHandle, p3d);
     else

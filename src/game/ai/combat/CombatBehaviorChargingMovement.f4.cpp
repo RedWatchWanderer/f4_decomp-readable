@@ -8013,7 +8013,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -8037,7 +8037,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyCharge(RefPtr* destinatio
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyCharge
@@ -8094,7 +8094,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -8118,7 +8118,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyWithdraw(RefPtr* destinat
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyWithdraw
@@ -8372,7 +8372,7 @@ extern "C" void CombatPathingSearchPolicyStandard_SaveGame(const void* search, B
 struct SaveWrapper {
     struct Vtbl {
         void* f[12];
-        void (*SaveRequest)(SaveWrapper*, const BSTSmartPointer<BSPathingRequest>&);
+        void (*DoWritePathingRequest)(SaveWrapper*, const BSTSmartPointer<BSPathingRequest>&);
     };
     Vtbl* vtbl;
     BGSSaveGameBuffer* buf;
@@ -8417,7 +8417,7 @@ template <>
 void CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::LocalSaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
     {
         SaveWrapper w(apSaveGameBuffer);
-        w.vtbl->SaveRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
+        w.vtbl->DoWritePathingRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
     }
     goalPolicy.SaveGame(apSaveGameBuffer);
     searchPolicy.SaveGame(apSaveGameBuffer);
@@ -8480,7 +8480,7 @@ extern "C" void CombatPathingSearchPolicyStandard_SaveGame(const void* search, B
 struct SaveWrapper {
     struct Vtbl {
         void* f[12];
-        void (*SaveRequest)(SaveWrapper*, const BSTSmartPointer<BSPathingRequest>&);
+        void (*DoWritePathingRequest)(SaveWrapper*, const BSTSmartPointer<BSPathingRequest>&);
     };
     Vtbl* vtbl;
     BGSSaveGameBuffer* buf;
@@ -8520,7 +8520,7 @@ template <>
 void CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::LocalSaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
     {
         SaveWrapper w(apSaveGameBuffer);
-        w.vtbl->SaveRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
+        w.vtbl->DoWritePathingRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
     }
     goalPolicy.SaveGame(apSaveGameBuffer);
     searchPolicy.SaveGame(apSaveGameBuffer);

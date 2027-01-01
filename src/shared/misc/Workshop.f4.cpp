@@ -665,7 +665,7 @@ public:
     virtual void InitiateCannibalPackage();
     virtual void GetEyeHeading();
     virtual void GetEyeAngles();
-    virtual void QueryPosition(struct Workshop_ContextData& arQuery, NiPoint3* apAngle, void* apUnused);
+    virtual void GetEyeVector(struct Workshop_ContextData& arQuery, NiPoint3* apAngle, void* apUnused);
 
     void IncRefCount() { kHandleRef.IncRefCount(); }
     void DecRefCount() { kHandleRef.DecRefCount(); }
@@ -737,7 +737,7 @@ void Workshop::GetLoadedCounts(unsigned int& arDrawCount, unsigned int& arTriang
     context.fZAngle = pPlayer->data_Angle_z;
     context.pParentCell = pPlayer->pParentCell;
     context.pWorldSpace = pPlayer->GetWorldspace();
-    pPlayer->QueryPosition(context, &context.LookDir, nullptr);
+    pPlayer->GetEyeVector(context, &context.LookDir, nullptr);
     NiPointer<TESObjectREFR> spworkshop;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);
     if (spworkshop) {
@@ -9118,7 +9118,7 @@ class TESObjectREFR;
 struct RefVTable
 {
     char pad0000[0x460];
-    void* (*get3D)(const TESObjectREFR*);
+    void* (*Get3D)(const TESObjectREFR*);
 };
 
 class TESObjectREFR
@@ -9181,7 +9181,7 @@ void ForEachConnectPoint_lambda_e75324c6(const TESObjectREFR* apReference, const
     if (!apReference)
         return;
 
-    void* node = apReference->vtable->get3D(apReference);
+    void* node = apReference->vtable->Get3D(apReference);
     if (!node)
         return;
 

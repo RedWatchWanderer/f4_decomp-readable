@@ -400,7 +400,7 @@ struct SceneObject {
   virtual SceneObject *IsNode();
   virtual SceneObject *AsSwitchNode();
   virtual SceneObject *AsFadeNode();
-  virtual SceneObject *AsMultiBoundNode();
+  virtual SceneObject *IsMultiBoundNode();
   char namedObject[0x20];
   SceneObject *m_pkParent;
   char transforms[0xd8];
@@ -444,7 +444,7 @@ void BSLight::ParseObjectAddRadius(SceneObject *apObject, BSCullingProcess* apCu
       if (!pn)
         continue;
       if (!pn->flag(11)) {
-        SceneObject *boundNode = pn->AsMultiBoundNode();
+        SceneObject *boundNode = pn->IsMultiBoundNode();
         if (boundNode && (!abActiveOnly || boundNode->visible()) &&
             !boundNode->multiBound->volume->test(lightBound))
           continue;

@@ -228,9 +228,9 @@ struct VMDispatch {
     void (*precedingMethods[9])();
     bool (*getType)(PapyrusVM*, unsigned, ObjectTypePtr&);
     void (*otherMethods[17])();
-    void (*bindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
+    void (*BindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
     void (*nextMethod)();
-    void (*setCallableFromTasklets)(PapyrusVM*, const char*, const char*, bool);
+    void (*SetCallableFromTasklets)(PapyrusVM*, const char*, const char*, bool);
 };
 struct PapyrusVM {
     const VMDispatch* methods;
@@ -359,12 +359,12 @@ void GameScript_BindBGSBaseAliasToScript(PapyrusVM** apVM)
     } else {
         getter = 0;
     }
-    (*apVM)->methods->bindNativeMethod(*apVM, getter);
-    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "GetOwningQuest", true);
-    (*apVM)->methods->bindNativeMethod(*apVM, new Command("StartObjectProfiling", object, GameScript_mem_Alias_StartObjectProfiling, BSScript_NativeFunction0_BGSBaseAlias_void_vftable, apVM));
-    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "StartObjectProfiling", true);
-    (*apVM)->methods->bindNativeMethod(*apVM, new Command("StopObjectProfiling", object, GameScript_mem_Alias_StopObjectProfiling, BSScript_NativeFunction0_BGSBaseAlias_void_vftable, apVM));
-    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "StopObjectProfiling", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, getter);
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "GetOwningQuest", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, new Command("StartObjectProfiling", object, GameScript_mem_Alias_StartObjectProfiling, BSScript_NativeFunction0_BGSBaseAlias_void_vftable, apVM));
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "StartObjectProfiling", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, new Command("StopObjectProfiling", object, GameScript_mem_Alias_StopObjectProfiling, BSScript_NativeFunction0_BGSBaseAlias_void_vftable, apVM));
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "StopObjectProfiling", true);
     registration.restore();
 }
 }   // namespace ns_GameScript_BindBGSBaseAliasToScript

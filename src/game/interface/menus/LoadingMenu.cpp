@@ -712,7 +712,7 @@ public:
 struct LightRoot {
   struct Methods {
     void *nodeMethods[45];
-    void (*setHidden)(LightRoot *, bool);
+    void (*SetAppCulled)(LightRoot *, bool);
   } *methods;
 };
 namespace BSDFCompositeShaderEnvmapAccumulator {
@@ -791,9 +791,9 @@ void LoadingMenu::Render() {
     BSGraphics_gState.UpdateTemporalData();
     plmr->Enable(false);
     if (LoadingMenu_spModel && VatsEffectControl_Targets_iSize > 0) {
-      LoadingMenu_spModel->methods->setHidden(LoadingMenu_spModel, true);
+      LoadingMenu_spModel->methods->SetAppCulled(LoadingMenu_spModel, true);
       Interface3D_Renderer_RenderPreAA(37);
-      LoadingMenu_spModel->methods->setHidden(LoadingMenu_spModel, false);
+      LoadingMenu_spModel->methods->SetAppCulled(LoadingMenu_spModel, false);
     }
     Interface3D_Renderer_RenderPreAA(2);
     plmr->Disable();

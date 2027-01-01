@@ -2482,7 +2482,7 @@ namespace ns_AttachReferenceHandler_executeHandler {
 class Actor;
 class TESObjectREFR;
 class TESForm;
-struct FormVirtuals { void* entries[51]; TESObjectREFR* (*asReference)(TESForm*); void* referenceEntries[88]; NiAVObject* (*get3D)(TESObjectREFR*); };
+struct FormVirtuals { void* entries[51]; TESObjectREFR* (*IsReference)(TESForm*); void* referenceEntries[88]; NiAVObject* (*get3D)(TESObjectREFR*); };
 class TESForm { public: FormVirtuals* methods; };
 class TESBoundObject : public TESForm {};
 class TBO_InstanceData { public: virtual ~TBO_InstanceData(); long uiRefCount; };
@@ -2508,7 +2508,7 @@ bool AttachReferenceHandler::executeHandler(Actor& arActor,const BSFixedString&)
     AIProcess* pproc=*reinterpret_cast<AIProcess**>(reinterpret_cast<char*>(&arActor)+0x300);
     if (pproc && pproc->GetCurrentRetrieveTarget()) {
         TESForm* target=pproc->GetCurrentRetrieveTarget();
-        TESObjectREFR* pref=target->methods->asReference(target);
+        TESObjectREFR* pref=target->methods->IsReference(target);
         if (pref) {
             BGSKeyword* keyword=DogmeatCanNotCarryKeyword_pForm;
             BGSKeywordForm* pkeywordForm=BGSKeywordForm::GetFormAsKeywordForm(pref->Base());

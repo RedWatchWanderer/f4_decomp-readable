@@ -223,12 +223,12 @@ BGSInventoryList::BGSInventoryList(const TESContainer* apContainer, BSPointerHan
 class DispatchInterface_c {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual float Invoke() = 0;
+    virtual float CalcItemWeight() = 0;
 };
 
 uint32_t BGSInventoryList_InventoryWeightFunctor_operator_call(uint64_t arg1)
 {
-    const float callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
+    const float callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->CalcItemWeight();
     const float value3 = *reinterpret_cast<const float*>(arg1 + 0x8);
     *reinterpret_cast<float*>(arg1 + 0x8) = (callResult1 + value3);
     return BSContainer::Continue;

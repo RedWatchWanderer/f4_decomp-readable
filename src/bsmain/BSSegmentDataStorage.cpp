@@ -87,7 +87,7 @@ public:
     virtual void Slot57();
     virtual void Slot58();
     virtual void Slot59();
-    virtual void* Slot60(void* value);
+    virtual void* SetSegmentData(void* value);
 };
 
 struct Object_141cf9c00 {
@@ -98,7 +98,7 @@ struct Object_141cf9c00 {
 // src: reasoned; slot 60 of the target with this object +0x18 value. Name unknown.
 void* BSSegmentDataStorage_ApplyTo(const Object_141cf9c00* object, Target_141cf9c00* target)
 {
-    return target->Slot60(object->spSegmentData);
+    return target->SetSegmentData(object->spSegmentData);
 }
 
 // @f4 0x141cf9c20  bsmain/BSSegmentDataStorage.cpp:42

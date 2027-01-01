@@ -3044,7 +3044,7 @@ public:
     virtual void MenuSlot4();
     virtual void MenuSlot5();
     virtual void Render();
-    virtual bool ShouldRender(int stage, const BSFixedString& name);
+    virtual bool PassesRenderConditionText(int stage, const BSFixedString& name);
     void DisplayMenu(bool);
 };
 
@@ -3095,7 +3095,7 @@ void UI_EnumerateMenuStack_lambda_ea11dcdf(UI* ui)
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        if (item->ShouldRender(5, BSFixedString_QEmptyString_empty)) {
+        if (item->PassesRenderConditionText(5, BSFixedString_QEmptyString_empty)) {
             BSTSingletonSDMBase_pinstanceS_BSScaleformManager->renderer->BeginScene();
             item->DisplayMenu(false);
             BSTSingletonSDMBase_pinstanceS_BSScaleformManager->renderer->EndScene();

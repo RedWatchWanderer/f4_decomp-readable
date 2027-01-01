@@ -53,7 +53,7 @@ public:
     virtual void SaveGameImpl();
     virtual void LoadGameImpl();
     virtual void FinishLoadGameImpl();
-    virtual void OnBeginInteractionFinalize();  // +0x70
+    virtual void BeginInteractionFinalizeImpl();  // +0x70
 
     static void BeginInteractionFinalize(class TESObjectREFR& arRef);
 
@@ -111,6 +111,6 @@ void RefrInteraction::BeginInteractionFinalize(TESObjectREFR& arRef)
     {
         BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> spint;
         if (arRef.GetInteraction(spint))
-            spint->OnBeginInteractionFinalize();
+            spint->BeginInteractionFinalizeImpl();
     }
 }

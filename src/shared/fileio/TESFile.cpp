@@ -4884,7 +4884,7 @@ struct Node {
 
 struct VTableA {
     void* unk00;
-    uint32_t (*getIndex)(void* mgr, uint32_t arg);
+    uint32_t (*KeyToHashIndex)(void* mgr, uint32_t arg);
     bool (*test)(void* mgr, uint32_t arg, uint32_t id);
 };
 
@@ -4899,7 +4899,7 @@ extern Manager* TESFile_pOwnedTempIDMap;
 void* TESFile_GetFileForTempID(uint32_t aiID) {
     Manager* mgr = TESFile_pOwnedTempIDMap;
     if (mgr) {
-        uint32_t idx = mgr->vt->getIndex(mgr, aiID);
+        uint32_t idx = mgr->vt->KeyToHashIndex(mgr, aiID);
         Node* node = mgr->table[idx];
         if (node) {
             do {
@@ -7305,13 +7305,13 @@ extern "C" {
         void* unk_0x10;
         void* unk_0x18;
         void* unk_0x20;
-        uint64_t (*func_0x28)(void*);
+        uint64_t (*DoRead)(void*);
     };
 }
 
 void NiBinaryStream_Read(void* self) {
     VTable* vtable = *(VTable**)self;
-    uint64_t read = vtable->func_0x28(self);
+    uint64_t read = vtable->DoRead(self);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
     *field_ptr += read;
 }
@@ -8467,13 +8467,13 @@ extern "C" {
         void* unk_0x18;
         void* unk_0x20;
         void* unk_0x28;
-        uint64_t (*func_0x30)(void*);
+        uint64_t (*DoWrite)(void*);
     };
 }
 
 void NiBinaryStream_Write(void* self) {
     VTable* vtable = *(VTable**)self;
-    uint64_t written = vtable->func_0x30(self);
+    uint64_t written = vtable->DoWrite(self);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
     *field_ptr += written;
 }

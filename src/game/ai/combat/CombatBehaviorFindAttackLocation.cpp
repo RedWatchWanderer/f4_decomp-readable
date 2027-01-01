@@ -12827,7 +12827,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -12930,7 +12930,7 @@ void CombatPathT::UpdatePath(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -12973,7 +12973,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -13069,7 +13069,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -13112,7 +13112,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -13204,7 +13204,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -13247,7 +13247,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -13332,7 +13332,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -14183,7 +14183,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -14206,7 +14206,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindAttackLocation(Holder
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -14567,7 +14567,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -14602,7 +14602,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextFindAttackLocation(Own
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }

@@ -37,7 +37,7 @@ struct VTable {
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
     void* VTMethods_Data_Policy_Capacity;
-    void (*func20)(void* self, uint32_t* out);
+    void (*DoRead)(void* self, uint32_t* out);
 };
 
 struct BSPathingStreamRead {
@@ -47,9 +47,9 @@ struct BSPathingStreamRead {
 extern "C" void MovementLargeDelta_CurrentState_LoadGame(layout::MovementLargeDelta_CurrentState* out, BSPathingStreamRead& arStream)
 {
     uint32_t value;
-    arStream.vtable->func20(&arStream, &value);
+    arStream.vtable->DoRead(&arStream, &value);
     out->eFromSpeed = value;
-    arStream.vtable->func20(&arStream, &value);
+    arStream.vtable->DoRead(&arStream, &value);
     out->eFromDirection = value;
 }
 }   // namespace ns_MovementLargeDelta_CurrentState_LoadGame
@@ -94,7 +94,7 @@ struct VTable {
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
     void* VTMethods_Data_Policy_Capacity;
-    void (*func20)(void* self, uint32_t* out);
+    void (*DoRead)(void* self, uint32_t* out);
 };
 
 struct BSPathingStreamRead {
@@ -104,9 +104,9 @@ struct BSPathingStreamRead {
 extern "C" void MovementLargeDelta_DesiredState_LoadGame(layout::MovementLargeDelta_DesiredState* out, BSPathingStreamRead& arStream)
 {
     uint32_t value;
-    arStream.vtable->func20(&arStream, &value);
+    arStream.vtable->DoRead(&arStream, &value);
     out->eToSpeed = value;
-    arStream.vtable->func20(&arStream, &value);
+    arStream.vtable->DoRead(&arStream, &value);
     out->eToDirection = value;
 }
 }   // namespace ns_MovementLargeDelta_DesiredState_LoadGame

@@ -389,9 +389,9 @@ struct BSPathingSolution {
 struct MovementState;
 struct MovementStateMethods {
   void *properties[5];
-  float (*movementSpeed)(MovementState *);
+  float (*DoGetMovementSpeed)(MovementState *);
   void *otherProperties[11];
-  float (*pathingRadius)(MovementState *);
+  float (*DoGetPathingRadius)(MovementState *);
 };
 struct MovementState {
   MovementStateMethods *methods;
@@ -425,14 +425,14 @@ bool MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath(Movemen
   bool bret;
   if (query->canSample() && query->path && query->path->CurrentPathingNodes_iSize) {
     PathFollowerStandard *follower = static_cast<PathFollowerStandard *>(query);
-    float currentSpeed = follower->agent->methods->movementSpeed(follower->agent);
+    float currentSpeed = follower->agent->methods->DoGetMovementSpeed(follower->agent);
     if ((currentSpeed >= 5.f || aSpeedToTestFor >= 5.f) && aMaxTurnSpeedC > 0.f &&
         aMaxDecelerationC > 0.f) {
       bret = true;
 
       float unusedTime = 0, maxlookAheadDistance = 0;
       MovementUtils_ComputeTimeAndDistanceToStop(currentSpeed, aMaxDecelerationC, &unusedTime, &maxlookAheadDistance);
-      float movementRadius = follower->agent->methods->pathingRadius(follower->agent);
+      float movementRadius = follower->agent->methods->DoGetPathingRadius(follower->agent);
       movementRadius = movementRadius > 10.f ? movementRadius : 10.f;
       if (!(maxlookAheadDistance > movementRadius))
         maxlookAheadDistance = movementRadius;

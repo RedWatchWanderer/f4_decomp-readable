@@ -2118,7 +2118,7 @@ void Projectile::PostLoad3D(NiAVObject* ap3D)
 namespace ns_Projectile_UpdateInstant {
 struct Vtable {
     void* pad0[219];
-    void (*unk6d8)(void* self);
+    void (*RunTargetPick)(void* self);
 };
 
 struct Projectile {
@@ -2130,7 +2130,7 @@ struct Projectile {
 
 void Projectile::UpdateInstant() {
     if (flag & 1)
-        vtable->unk6d8(this);
+        vtable->RunTargetPick(this);
 }
 }   // namespace ns_Projectile_UpdateInstant
 
@@ -4064,7 +4064,7 @@ public:
     virtual void ReservedSlot37() = 0;
     virtual void ReservedSlot38() = 0;
     virtual void ReservedSlot39() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t SetSceneGraphObject() = 0;
 };
 uint64_t bhkWorld_EnableCollision(uint64_t, uint32_t, uint8_t, uint32_t);
 uint64_t bhkWorld_SetMotion(uint64_t, uint32_t, uint8_t, uint32_t, uint8_t);
@@ -4072,7 +4072,7 @@ uint64_t bhkWorld_SetMotion(uint64_t, uint32_t, uint8_t, uint32_t, uint8_t);
 uint64_t Projectile_HandleNew3D(layout::Projectile* self, uint64_t ap3D)
 {
     bhkNPCollisionObject* value1 = self->spCollisionObject.m_pObject;
-    reinterpret_cast<DispatchInterface_13*>(value1)->Invoke();
+    reinterpret_cast<DispatchInterface_13*>(value1)->SetSceneGraphObject();
     bhkWorld_EnableCollision(ap3D, 0, 1, 0);
     const uint64_t callResult3 = bhkWorld_SetMotion(ap3D, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
     return callResult3;
@@ -8082,7 +8082,7 @@ extern unsigned int iProjectileMaxRefCount_uValue_str;
 
 struct ProjectileVTable {
     char pad[0x6e8];
-    bool (*isAvailable)(void* self);
+    bool (*ShouldBeLimited)(void* self);
 };
 
 struct RefObjVTable {
@@ -8141,7 +8141,7 @@ int Projectile_lambda_8640bcf2_operator_call(LambdaCtx* self, Projectile** arPro
             (((unsigned char)(projectile->uiFlags.value >> 25) & 1) && (projectile->ImpactsA_iSize == 0 || ((unsigned char)(projectile->uiFlags.value >> 22) & 1)))) {
             Projectile_Manager_DeleteProjectile(mgr, projectile);
             *arRemove = true;
-        } else if (projectile->vtable->isAvailable(projectile)) {
+        } else if (projectile->vtable->ShouldBeLimited(projectile)) {
             BSTArray_Add_Projectile(&self->__this->LimitedA_pBuffer, arProjectile);
             if (self->__this->LimitedA_iSize > iProjectileMaxRefCount_uValue_str) {
                 Projectile* front = (Projectile*)self->__this->LimitedA_pBuffer[0];
@@ -8721,9 +8721,9 @@ struct ObjectVTable {
     void* unk330;
     void* unk338;
     void* unk340;
-    int (*fn348)(void*);   // 0x348
+    int (*GetCastingType)(void*);   // 0x348
     void* unk350;          // 0x350
-    int (*fn358)(void*);   // 0x358
+    int (*GetDelivery)(void*);   // 0x358
 };
 
 struct Object {
@@ -8739,8 +8739,8 @@ struct Pair {
 int Projectile_lambda_00d81bc3_operator_call(Pair* self, Object* apEnch)
 {
     if (apEnch != 0) {
-        if (apEnch->vtable->fn348(apEnch) == 1) {
-            if (apEnch->vtable->fn358(apEnch) == 1) {
+        if (apEnch->vtable->GetCastingType(apEnch) == 1) {
+            if (apEnch->vtable->GetDelivery(apEnch) == 1) {
                 TESObjectREFR_QuickRelease_MagicItem(*self->spshooter, apEnch, *self->pcollideeActor, 0);
             }
         }
@@ -10339,9 +10339,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -10363,13 +10363,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Projectile_lambda_198dabe5_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -10390,9 +10390,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -10414,13 +10414,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Projectile_lambda_3951ba7e_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {

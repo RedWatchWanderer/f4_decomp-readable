@@ -480,7 +480,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 
 uint64_t NiPathInterpolator_SaveBinary(NiPathInterpolator* self, NiStream* kStream)
@@ -494,7 +494,7 @@ uint64_t NiPathInterpolator_SaveBinary(NiPathInterpolator* self, NiStream* kStre
     NiPosData* value23 = self->m_spPathData.m_pObject;
     reinterpret_cast<DispatchInterface141c21600_ba*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value23));
     NiFloatData* value26 = self->m_spPctData.m_pObject;
-    return reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->Invoke(reinterpret_cast<uint64_t>(value26));
+    return reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value26));
 }
 }   // namespace ns_NiPathInterpolator_SaveBinary
 
@@ -1764,7 +1764,7 @@ NiPosData* NiPosData_ctor(NiPosData* apThis)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1785,7 +1785,7 @@ RefCell42a* NiPointer_NiPosData_operator_assign_NiPathInterpolator(RefCell42a* s
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

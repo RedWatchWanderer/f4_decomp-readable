@@ -1441,7 +1441,7 @@ struct Value {
     }
 };
 struct Renderer { char settings[0x70]; unsigned eMenuBlend; };
-struct MenuTable { void *slots[18]; void (*SetRenderArea)(void *,Rect &); };
+struct MenuTable { void *slots[18]; void (*SetViewportRect)(void *,Rect &); };
 class BookMenu {
     MenuTable *vt;
     char baseMenu[0x18];
@@ -1497,7 +1497,7 @@ void BookMenu::LoadBook() {
         uiOffsetY=uiBookOffsetY;
         Value args[2] = {double(uiOffsetX),double(uiOffsetY)};
         MenuObj.Invoke("SetTextOffset",args,2);
-        vt->SetRenderArea(this,renderArea);
+        vt->SetViewportRect(this,renderArea);
         NiPoint3 location(fBookMenuLightPosX_uValue_str,fBookMenuLightPosY_uValue_str,fBookMenuLightPosZ_uValue_str);
         NiColor diffuse(fBookMenuLightDiffuseX_uValue_str,fBookMenuLightDiffuseY_uValue_str,fBookMenuLightDiffuseZ_uValue_str);
         Interface3D_Renderer_MainScreen_AddPointLight(prenderer,location,diffuse,fBookMenuLightSpecularX_uValue_str,fBookMenuLightDimmerVal_uValue_str);

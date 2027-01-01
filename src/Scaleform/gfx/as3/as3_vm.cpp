@@ -10738,7 +10738,7 @@ struct AllocVtbl {
     uint64_t pad0[10];
     void* (*init)(void* self, uint64_t size, void* ext);
     uint64_t pad58[4];
-    void* (*alloc)(void* self, void* data);
+    void* (*GetAllocHeap)(void* self, void* data);
 };
 struct AllocObject { AllocVtbl* vtbl; };
 extern AllocObject* Scaleform_Memory_pGlobalHeap;
@@ -10755,7 +10755,7 @@ FixedBitSetBase::FixedBitSetBase(const FixedBitSetBase& other)
 {
     this->BitsCount = other.BitsCount;
     uint32_t nbytes = (this->BitsCount + 7) >> 3;
-    void* p = Scaleform_Memory_pGlobalHeap->vtbl->alloc(Scaleform_Memory_pGlobalHeap, other.pData);
+    void* p = Scaleform_Memory_pGlobalHeap->vtbl->GetAllocHeap(Scaleform_Memory_pGlobalHeap, other.pData);
     AllocVtbl* vt = ((AllocObject*)p)->vtbl;
     ExtFlags ext;
     unsigned char* result = (unsigned char*)vt->init(p, nbytes, &ext);

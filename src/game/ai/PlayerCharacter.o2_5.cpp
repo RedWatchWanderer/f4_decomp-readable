@@ -4826,7 +4826,7 @@ struct SpellItem {
 // Interface method used to read the scalar value.  src: reasoned name
 struct SubVtbl {
     char pad000[8];
-    float (*get)(void* sub, ActorValueInfo* b);  // +8
+    float (*GetActorValue)(void* sub, ActorValueInfo* b);  // +8
 };
 
 struct Sub {
@@ -4854,7 +4854,7 @@ int SetStartSpellFunctor(SpellItem* apForm)
     if (pinfo->eAVType == 2) {
         Iface* iface = pPlayer;
         Sub* sub = (Sub*)((char*)iface + 0x58);
-        float value = sub->vtbl->get(sub, pinfo);
+        float value = sub->vtbl->GetActorValue(sub, pinfo);
         if ((int)value < iPCStartSpellSkillLevel_uValue_str)
             return BSContainer::Continue;
     }

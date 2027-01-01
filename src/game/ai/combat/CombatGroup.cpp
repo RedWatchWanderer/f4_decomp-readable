@@ -4318,7 +4318,7 @@ struct QueryVTable {
     uint64_t unk5e8;
     uint64_t unk5f0;
     uint64_t unk5f8;
-    bool (*query)(void* self, int arg);
+    bool (*IsDead)(void* self, int arg);
 };
 
 union Flags {
@@ -4421,7 +4421,7 @@ bool CombatGroup_CheckTargetValid(void* self, Actor* apTarget)
     bool b11 = (flags >> 11) & (uint32_t)bresult;
     bool b5 = (flags >> 5) & (uint32_t)bresult;
     if (b11 || b5) return false;
-    if (apTarget->vtable->query(apTarget, 0)) return false;
+    if (apTarget->vtable->IsDead(apTarget, 0)) return false;
     if (!CombatGroup_IsTarget(self, apTarget)) bresult = false;
     return bresult;
 }
@@ -15128,7 +15128,7 @@ namespace ns_NiPointer_CombatCluster_operator_assign_CombatGroup_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -15149,7 +15149,7 @@ NiPointer_CombatCluster* NiPointer_CombatCluster_operator_assign_CombatGroup_2(N
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -15165,7 +15165,7 @@ namespace ns_NiPointer_CombatGroupDetectionListener_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -15186,7 +15186,7 @@ NiPointer_CombatGroupDetectionListener* NiPointer_CombatGroupDetectionListener_o
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

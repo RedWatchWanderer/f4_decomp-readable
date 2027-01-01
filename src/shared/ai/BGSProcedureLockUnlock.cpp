@@ -164,7 +164,7 @@ struct IAIWorldLocation
 struct LockVtbl
 {
     char unknown[0x48];
-    void (*run)(void *self, void *argument);
+    void (*InitExecState)(void *self, void *argument);
 };
 
 struct BGSProcedureLock
@@ -192,7 +192,7 @@ void BGSProcedureLock_InitActorLocation(BGSProcedureLock *self, BGSProcessContex
     Holder *rexecState = arContext->rExecState;
     if (rexecState->object == 0 || !rexecState->object->vtbl->is_usable(rexecState->object))
     {
-        self->vtbl->run(self, arContext);
+        self->vtbl->InitExecState(self, arContext);
     }
 
     if (rexecState->object != 0 && rexecState->object->vtbl->is_usable(rexecState->object))
@@ -232,7 +232,7 @@ extern "C" void BGSProcedureLockUnlockExecState_Process(void* self, void* arg);
 
 struct VTable {
     uint64_t unk_field_1[9];
-    void (*func48)(void* self, void* arg);
+    void (*InitExecState)(void* self, void* arg);
     uint64_t unk_field_2[9];
     bool (*func98)(void* self);
 };
@@ -256,7 +256,7 @@ extern "C" void BGSProcedureLock_Process(BGSProcedureLock* self, BGSProcessConte
     Inner* rexecState = arContext->rExecState;
     BGSProcedureLock* obj = rexecState->obj;
     if (obj == nullptr || !obj->vtable->func98(obj)) {
-        self->vtable->func48(self, arContext);
+        self->vtable->InitExecState(self, arContext);
         obj = rexecState->obj;
         if (obj == nullptr || !obj->vtable->func98(obj)) {
             return;
@@ -519,7 +519,7 @@ extern "C" void BGSProcedureLockUnlockExecState_Process(void* self, void* arg);
 
 struct VTable {
     uint64_t unk_field_1[9];
-    void (*func48)(void* self, void* arg);
+    void (*InitExecState)(void* self, void* arg);
     uint64_t unk_field_2[9];
     bool (*func98)(void* self);
 };
@@ -543,7 +543,7 @@ extern "C" void BGSProcedureUnlock_Process(BGSProcedureUnlock* self, BGSProcessC
     Inner* rexecState = arContext->rExecState;
     BGSProcedureUnlock* obj = rexecState->obj;
     if (obj == nullptr || !obj->vtable->func98(obj)) {
-        self->vtable->func48(self, arContext);
+        self->vtable->InitExecState(self, arContext);
         obj = rexecState->obj;
         if (obj == nullptr || !obj->vtable->func98(obj)) {
             return;

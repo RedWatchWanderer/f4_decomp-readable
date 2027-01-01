@@ -380,7 +380,7 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* aSelf);
 struct InnerVtbl
 {
     char pad000[0x18];
-    float (*m_pfn18)(void* aSelf, void* aArg);  // 0x18
+    float (*GetBaseActorValue)(void* aSelf, void* aArg);  // 0x18
 };
 
 // The inner object at 0x58.  src: reasoned name
@@ -408,7 +408,7 @@ struct Object
 int Workshop_GetBeds(TESObjectREFR* arWorkshop)
 {
     Object* obj = (Object*)BSTSingletonImplicit_ActorValue_QInstance(arWorkshop);
-    float value = arWorkshop->m_inner.m_pVtbl->m_pfn18(&arWorkshop->m_inner, obj->m_p370);
+    float value = arWorkshop->m_inner.m_pVtbl->GetBaseActorValue(&arWorkshop->m_inner, obj->m_p370);
     return (int)value;
 }
 }   // namespace ns_Workshop_GetBeds
@@ -422,7 +422,7 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* aSelf);
 struct InnerVtbl
 {
     char pad000[0x08];
-    float (*m_pfn8)(void* aSelf, void* aArg);  // 0x08
+    float (*GetActorValue)(void* aSelf, void* aArg);  // 0x08
 };
 
 // The inner object at 0x58.  src: reasoned name
@@ -450,7 +450,7 @@ struct Object
 int Workshop_GetSafety(TESObjectREFR* arWorkshop)
 {
     Object* obj = (Object*)BSTSingletonImplicit_ActorValue_QInstance(arWorkshop);
-    float value = arWorkshop->m_inner.m_pVtbl->m_pfn8(&arWorkshop->m_inner, obj->m_p368);
+    float value = arWorkshop->m_inner.m_pVtbl->GetActorValue(&arWorkshop->m_inner, obj->m_p368);
     return (int)value;
 }
 }   // namespace ns_Workshop_GetSafety
@@ -1922,7 +1922,7 @@ extern "C" void* Workshop_WorkshopKeyword_pForm;
 // The virtual table of the sub-object at 0x50.  src: reasoned name
 struct SubVTable {
     void* unused00;                                          // 0x00
-    bool (*check)(void* sub, void* table, int32_t mode);     // 0x08
+    bool (*HasKeyword)(void* sub, void* table, int32_t mode);     // 0x08
 };
 
 // A sub-object embedded at 0x50 of the host.  src: reasoned name
@@ -1944,7 +1944,7 @@ int* Workshop_GetMapMarkerFromWorkshop(int* result, Host* arRefr)
     *result = 0;
 
     if (pworkshopLocation != NULL && Workshop_WorkshopKeyword_pForm != NULL) {
-        if (arRefr->sub.vtable->check(&arRefr->sub, Workshop_WorkshopKeyword_pForm, 0)) {
+        if (arRefr->sub.vtable->HasKeyword(&arRefr->sub, Workshop_WorkshopKeyword_pForm, 0)) {
             int* slot = result;
             BGSLocation_ForEachSpecialRef_lambda_420da21a(pworkshopLocation, &slot);
         }
@@ -3789,7 +3789,7 @@ struct WorldSpace;
 struct SpatialDispatch
 {
     const void* inheritedMethods[0x738 / sizeof(void*)];
-    void (*getBounds)(Actor*, Point3*, Point3*, bool);
+    void (*GetEyeVector)(Actor*, Point3*, Point3*, bool);
 };
 
 struct Actor
@@ -3827,7 +3827,7 @@ ContextData* ContextData::Workshop_ContextData_ctor(Actor* arActor)
     fZAngle = arActor->data_Angle_z;
     pParentCell = arActor->pParentCell;
     pWorldSpace = TESObjectREFR_GetWorldSpace(arActor);
-    arActor->dispatch->getBounds(arActor, &LookPos, &LookDir, false);
+    arActor->dispatch->GetEyeVector(arActor, &LookPos, &LookDir, false);
     return this;
 }
 }   // namespace ns_Workshop_ContextData_ctor
@@ -4335,7 +4335,7 @@ namespace ns_PowerUtils_GetLogicOperation {
 struct ActorValueOwner;
 struct ActorValueOwnerTable {
   const void *unknown00;
-  float (*GetValue)(ActorValueOwner *owner, const void *value);
+  float (*GetActorValue)(ActorValueOwner *owner, const void *value);
 };
 struct ActorValueOwner {
   const ActorValueOwnerTable *vtable;
@@ -4348,7 +4348,7 @@ int32_t QueryEmbeddedActorValue(void *apRefr) {
     const void *value = *reinterpret_cast<void *const *>(definitions + 0x408);
     ActorValueOwner *owner = reinterpret_cast<ActorValueOwner *>(
         static_cast<uint8_t *>(apRefr) + 0x58);
-    return static_cast<int32_t>(owner->vtable->GetValue(owner, value));
+    return static_cast<int32_t>(owner->vtable->GetActorValue(owner, value));
   }
   return LOGIC_NOOP;
 }
@@ -5601,7 +5601,7 @@ struct ExtraDataGuard
 struct ReferenceChanges
 {
     void (*precedingMethods[13])(TESObjectREFR*);
-    void (*MarkChanged)(TESObjectREFR*, uint32_t);
+    void (*AddChange)(TESObjectREFR*, uint32_t);
 };
 
 struct TESObjectREFR
@@ -5622,10 +5622,10 @@ void SplineUtils_DisconnectSpline(TESObjectREFR& reference)
     BaseExtraList_RemoveExtra_uchar(&inventory->extraData, EXTRA_POWER_LINKS);
     guard.Leave();
 
-    reference.methods->MarkChanged(&reference, 0x200);
+    reference.methods->AddChange(&reference, 0x200);
     TESObjectREFR* pworkshop = ExtraDataList_GetLinkedRef(reference.spExtraList, Workshop_WorkshopItemKeyword_pForm, true);
     if (pworkshop)
-        pworkshop->methods->MarkChanged(pworkshop, 0x200);
+        pworkshop->methods->AddChange(pworkshop, 0x200);
 }
 }   // namespace ns_SplineUtils_DisconnectSpline
 
@@ -13941,7 +13941,7 @@ struct Visitor {
 
 struct VTableStub {
     char pad[0x460];
-    void* (*getCollision)(void*);
+    void* (*Get3D)(void*);
 };
 
 struct TESObjectREFR {
@@ -13978,7 +13978,7 @@ int Workshop_lambda_e48c2df3_operator_call(LambdaState* self, TESObjectREFR* apR
         ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(apRefr->spExtraList, &visitor, keyword);
     }
 
-    SetHightlightedItem(apRefr->vtbl->getCollision(apRefr));
+    SetHightlightedItem(apRefr->vtbl->Get3D(apRefr));
 
     Arena scrapBodyA;
     BSTObjectArenaScrapAllocBase_ctor(&scrapBodyA);
@@ -13992,7 +13992,7 @@ int Workshop_lambda_e48c2df3_operator_call(LambdaState* self, TESObjectREFR* apR
     scrapBodyA.array.spare2 = nullptr;
     scrapBodyA.array.count = 0;
 
-    bhkUtilFunctions_GatherNPCollisionObjects(apRefr->vtbl->getCollision(apRefr), &scrapBodyA);
+    bhkUtilFunctions_GatherNPCollisionObjects(apRefr->vtbl->Get3D(apRefr), &scrapBodyA);
     BSTObjectArena_AppendTo_bhkNPCollisionObject(&scrapBodyA, &Workshop_CurrentPlacementItemData_BodyA_pBuffer);
     BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_dtor(&scrapBodyA);
     return BSContainer::Continue;
@@ -14295,7 +14295,7 @@ uint32_t RefCountFunctor::Workshop_lambda_f7600202_operator_call(uint32_t& handl
 extern "C" {
     struct Workshop_lambda_21945b2c_operator_call_VTable {
         uint8_t unk00[0x168];
-        void (*func_168)(void* param_r8, void* param_rdx);
+        void (*CreateInstance)(void* param_r8, void* param_rdx);
     };
 
     struct Workshop_lambda_21945b2c_operator_call_Base {
@@ -14311,7 +14311,7 @@ int32_t Workshop_lambda_21945b2c_operator_call(Workshop_lambda_21945b2c_operator
     void* rdx_val = *(void**)self;
     void* rdx_deref = *(void**)rdx_val;
 
-    vtable->func_168(r8, rdx_deref);
+    vtable->CreateInstance(r8, rdx_deref);
 
     return 0;
 }

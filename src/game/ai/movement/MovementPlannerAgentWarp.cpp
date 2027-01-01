@@ -499,7 +499,7 @@ public:
     virtual void v08();
     virtual void v09();
     virtual void v10();
-    virtual void WriteID(uint32_t value);
+    virtual void DoWriteNumericID(uint32_t value);
 };
 
 // src: reasoned layout from this function: the warp target, its ID at +0x14
@@ -530,7 +530,7 @@ void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, Warp
     BSPathingLocation_Write(agent->unk28, arStream);
     BSPathingLocation_Write(agent->unk58, arStream);
     arStream->WriteFloat(agent->fWarpTimer);
-    arStream->WriteID(agent->pActor ? agent->pActor->iFormID : 0);
+    arStream->DoWriteNumericID(agent->pActor ? agent->pActor->iFormID : 0);
     arStream->WriteUInt32(agent->eState);
     arStream->WriteUInt32(agent->uiPathFailureCount);
 }

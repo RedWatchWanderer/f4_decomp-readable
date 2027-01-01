@@ -470,7 +470,7 @@ struct List {
 // Scaleform::Render::MemoryHeap's vtable; Alloc_2 lives at offset 0x50.  // src: PDB 1.10.155
 struct RenderHeapVtable {
     void* reserved[10];
-    void* (*Alloc_2)(void* self, unsigned __int64 size, int flags);
+    void* (*Alloc)(void* self, unsigned __int64 size, int flags);
 };
 
 struct RenderHeap {
@@ -518,7 +518,7 @@ MeshKey* MeshKeySet::CreateKey(const float* keyData, unsigned int flags)
     unsigned int dataWords = keyWords + 1;
 
     RenderHeap* heap = pManager.pObject->pRenderHeap;
-    void* mem = heap->vtable->Alloc_2(heap, 4LL * (dataWords - 1) + 48, 0);
+    void* mem = heap->vtable->Alloc(heap, 4LL * (dataWords - 1) + 48, 0);
     if (mem == nullptr)
         return nullptr;
     MeshKey* key = new (mem) MeshKey();
@@ -944,7 +944,7 @@ struct MeshProvider
     virtual void unknown018();
     virtual void unknown020();
     virtual void unknown028();
-    virtual void unknown030();
+    virtual void GetBounds();
 };
 
 struct MeshProvider_KeySupport
@@ -962,7 +962,7 @@ struct MeshKeySet
 void* Scaleform_Render_MeshKeySet_GetBounds(MeshKeySet* object, void* result)
 {
     MeshProvider_KeySupport* inner = object->unknown020;
-    inner->unknown010.unknown030();
+    inner->unknown010.GetBounds();
     return result;
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetBounds
@@ -1074,7 +1074,7 @@ public:
 	virtual void Slot07();  // 38
 	virtual void Slot08();  // 40
 	virtual void Slot09();  // 48
-	virtual void Slot10();  // 50
+	virtual void GetFillCount();  // 50
 };
 
 // The shared part the owner points to.
@@ -1100,7 +1100,7 @@ struct MeshKeySet
 // Forwards to slot 10 of the shared part's interface.
 void MeshKeySet::Scaleform_Render_MeshKeySet_GetFillCount()
 {
-	m_shared->m_interface.Slot10();
+	m_shared->m_interface.GetFillCount();
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetFillCount
 
@@ -1169,7 +1169,7 @@ public:
 	virtual void Slot09();  // 48
 	virtual void Slot10();  // 50
 	virtual void Slot11();  // 58
-	virtual void Slot12(void* a_first, void* a_second, void* a_third, void* a_fourth);  // 60
+	virtual void GetFillMatrix(void* a_first, void* a_second, void* a_third, void* a_fourth);  // 60
 };
 
 // The shared part the owner points to.
@@ -1195,7 +1195,7 @@ struct MeshKeySet
 // Forwards to slot 12 of the shared part's interface.
 void MeshKeySet::Scaleform_Render_MeshKeySet_GetFillMatrix(void* mesh, void* matrix, void* layer, void* fillIndex)
 {
-	m_shared->m_interface.Slot12(mesh, matrix, layer, fillIndex);
+	m_shared->m_interface.GetFillMatrix(mesh, matrix, layer, fillIndex);
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetFillMatrix
 
@@ -1704,7 +1704,7 @@ extern "C" void Scaleform_Render_MeshKeySet_DestroyKey(void* self, void* obj);
 
 struct Vtbl {
     void* unk00;
-    uint8_t (*unk08)(void*);
+    uint8_t (*IsEvicted)(void*);
 };
 
 struct MeshKey {
@@ -1725,7 +1725,7 @@ extern "C" void Scaleform_Render_MeshKey_Release(MeshKey* self)
     void* p = self->pMesh;
     if (p != nullptr) {
         Vtbl* vtbl = *reinterpret_cast<Vtbl**>(p);
-        if (!vtbl->unk08(p) && (self->Flags & 0x110) == 0) {
+        if (!vtbl->IsEvicted(p) && (self->Flags & 0x110) == 0) {
             return;
         }
     }

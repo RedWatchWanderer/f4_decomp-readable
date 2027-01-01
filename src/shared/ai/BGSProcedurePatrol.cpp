@@ -1657,8 +1657,8 @@ struct SavedPath {
 struct PathingStreamSaveGame {
   struct Methods {
     void *baseMethods[12];
-    void (*writePath)(PathingStreamSaveGame *, SavedPath **);
-    void (*writeLocation)(PathingStreamSaveGame *, const void *);
+    void (*DoWritePathingRequest)(PathingStreamSaveGame *, SavedPath **);
+    void (*DoWritePathingSolution)(PathingStreamSaveGame *, const void *);
   } *methods;
   BGSSaveFormBuffer *apSaveGameBuffer;
 };
@@ -1668,7 +1668,7 @@ extern void PathingStreamSaveGame_dtor(PathingStreamSaveGame *);
 struct ProcedurePart {
   struct Methods {
     void *baseMethods[5];
-    void (*saveValue)(ProcedurePart *, BGSSaveFormBuffer *);
+    void (*SaveGame)(ProcedurePart *, BGSSaveFormBuffer *);
     void (*saveState)(ProcedurePart *, BGSSaveFormBuffer *, void *);
   } *methods;
 };
@@ -1689,7 +1689,7 @@ void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFo
   bool hasTarget = state->pUseIdleMarkerExecState != 0;
   bool hasDestination = state->pSitSleepExecState != 0;
   out->SaveData(&state->fStandardPatrolPointRadius, sizeof(state->fStandardPatrolPointRadius));
-  state->pPatrolData->methods->saveValue(state->pPatrolData, out);
+  state->pPatrolData->methods->SaveGame(state->pPatrolData, out);
   out->SaveData(&hasTarget, sizeof(hasTarget));
   if (state->pUseIdleMarkerExecState)
     state->pUseIdleMarkerExecState->methods->saveState(state->pUseIdleMarkerExecState, out, context);
@@ -1701,7 +1701,7 @@ void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFo
   SavedPath *path = state->spPathRequest;
   if (path)
     _InterlockedIncrement(&path->uiRefCount);
-  stream.methods->writePath(&stream, &path);
+  stream.methods->DoWritePathingRequest(&stream, &path);
   out->SaveData(&state->flags[0], sizeof(bool));
   out->SaveData(&state->flags[1], sizeof(bool));
   out->SaveData(&state->flags[2], sizeof(bool));
@@ -1712,9 +1712,9 @@ void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFo
       _InterlockedIncrement(&next->uiRefCount);
     path = next;
     SavedPath::release(old);
-    stream.methods->writePath(&stream, &path);
+    stream.methods->DoWritePathingRequest(&stream, &path);
   }
-  stream.methods->writeLocation(&stream, &state->spNextPath);
+  stream.methods->DoWritePathingSolution(&stream, &state->spNextPath);
   {
     SavedPath *next = state->spToOneAheadMarkerPathRequest;
     SavedPath *old = path;
@@ -1722,7 +1722,7 @@ void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFo
       _InterlockedIncrement(&next->uiRefCount);
     path = next;
     SavedPath::release(old);
-    stream.methods->writePath(&stream, &path);
+    stream.methods->DoWritePathingRequest(&stream, &path);
   }
   {
     SavedPath *next = state->spOneToTwoAheadMarkerPathRequest;
@@ -1731,7 +1731,7 @@ void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFo
       _InterlockedIncrement(&next->uiRefCount);
     path = next;
     SavedPath::release(old);
-    stream.methods->writePath(&stream, &path);
+    stream.methods->DoWritePathingRequest(&stream, &path);
   }
   SavedPath::release(path);
   PathingStreamSaveGame_dtor(&stream);

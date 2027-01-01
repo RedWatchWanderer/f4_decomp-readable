@@ -2402,7 +2402,7 @@ struct StreamVTable
 {
     void (*reserved0)(void*);
     void (*reserved1)(void*);
-    void (*release)(void*);
+    void (*DoClose)(void*);
 };
 
 struct BSResource_Stream
@@ -2448,7 +2448,7 @@ int BGSSynchronizedAnimationManager_lambda_7be37b06_operator_call(Holder* holder
             oldFlags = syncData->uiFlags;
             newFlags = oldFlags & (long)0xfffffff1;
         } while (_InterlockedCompareExchange(&syncData->uiFlags, newFlags, oldFlags) != oldFlags);
-        syncData->vtable->release(syncData);
+        syncData->vtable->DoClose(syncData);
         BSResourceNiBinaryStream_dtor(&lframe);
     }
     return BSContainer::Continue;

@@ -1154,7 +1154,7 @@ extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_
 struct PathingStreamSaveGame {
   struct Methods {
     void *baseMethods[13];
-    void (*writePath)(PathingStreamSaveGame *, const void *);
+    void (*DoWritePathingSolution)(PathingStreamSaveGame *, const void *);
   } *methods;
   BGSSaveGameBuffer *apSaveGameBuffer;
 };
@@ -1200,7 +1200,7 @@ void CombatPathingRequest::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
   apSaveGameBuffer->SaveData(&fSearchRadius, sizeof(fSearchRadius));
   apSaveGameBuffer->SaveData(&fSearchDistance, sizeof(fSearchDistance));
   CombatObjectT_Save_CombatObject(apSaveGameBuffer, spSearchArea);
-  stream.methods->writePath(&stream, &spUpdatingPath);
+  stream.methods->DoWritePathingSolution(&stream, &spUpdatingPath);
   CombatObjectT_Save_CombatObject(apSaveGameBuffer, 0);
   PathingStreamSaveGame_dtor(&stream);
 }

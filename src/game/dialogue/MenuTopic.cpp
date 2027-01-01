@@ -1820,7 +1820,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x1d0];
-    const char* (*getText)(void* self);
+    const char* (*GetFormEditorID)(void* self);
 };
 
 struct Obj {
@@ -1833,7 +1833,7 @@ extern "C" void BSInputEnableManager_DebugNameFunctor_lambda_0183a108_operator_c
 {
     Obj* obj = *reinterpret_cast<Obj**>(*reinterpret_cast<void**>(self->rFunctor));
     uint32_t ebx = obj->iFormID;
-    const char* text = obj->vtable->getText(obj);
+    const char* text = obj->vtable->GetFormEditorID(obj);
     char buffer[0x100];
     BSsprintf_char_uint64(buffer, 0x100, "%s (%08X) now dialogue speaker", text, ebx);
     BSFixedString_operator_shl(out, buffer);

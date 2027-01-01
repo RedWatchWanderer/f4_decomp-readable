@@ -340,9 +340,9 @@ struct BGSInventoryList {
 };
 struct RefMethods {
     void* formMethods[109];
-    void (*remove)(TESObjectREFR*, uint32_t*, TESObjectREFR_RemoveItemData*);
+    void (*RemoveItem)(TESObjectREFR*, uint32_t*, TESObjectREFR_RemoveItemData*);
     void* inventoryMethods[57];
-    void (*populate)(TESObjectREFR*, void*);
+    void (*CreateInventoryList)(TESObjectREFR*, void*);
 };
 struct TESObjectREFR {
     void RemoveAllItems(TESObjectREFR* destination, ITEM_REMOVE_REASON reason);
@@ -394,7 +394,7 @@ void TESObjectREFR::RemoveAllItems(TESObjectREFR* apOtherContainer, ITEM_REMOVE_
     if (source == apOtherContainer) return;
     if (!source->pInventoryList && source->data_pObjectReference) {
         void* container = TESForm_GetFormComponent_2(source->data_pObjectReference, 'TNCC');
-        if (container) source->methods->populate(source, container);
+        if (container) source->methods->CreateInventoryList(source, container);
     }
     BGSInventoryList* inventory = source->pInventoryList;
     if (!inventory) return;
@@ -416,7 +416,7 @@ void TESObjectREFR::RemoveAllItems(TESObjectREFR* apOtherContainer, ITEM_REMOVE_
         }
         TESObjectREFR_RemoveItemData rem(pitem->pObject, aeReason, apOtherContainer);
         uint32_t removed;
-        source->methods->remove(source, &removed, &rem);
+        source->methods->RemoveItem(source, &removed, &rem);
         if (rem.StackDataA.local || rem.StackDataA.external) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(&rem.StackDataA);
             rem.StackDataA.array.size = 0;

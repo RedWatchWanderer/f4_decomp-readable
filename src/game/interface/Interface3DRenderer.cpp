@@ -1097,7 +1097,7 @@ struct NiRefObject
 struct Object5
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -1133,7 +1133,7 @@ void Renderer::Offscreen_ClearLights()
                     Object5* value7 = cur->m0;
                     if (0 == _InterlockedDecrement((long*)&cur->m0->m8))
                     {
-                        value7->vf1();
+                        value7->DeleteThis();
                     }
                 }
                 cur2 = cur2 - 1;
@@ -3623,7 +3623,7 @@ struct NiNode
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual Object2* vf6(NiNode*);
+    virtual Object2* IsFadeNode(NiNode*);
     uint8_t pad8[0x100];
     unsigned __int64 m_uFlags;
 };
@@ -3643,7 +3643,7 @@ int Interface3DRenderer_lambda_e1396b87_operator_call(void* apArg1, NiNode* apNo
     unsigned __int64 mask = apNode->m_uFlags >> 0xe;
     if (((uint8_t)mask & 1) != 0)
     {
-        Object2* result = apNode->vf6(apNode);
+        Object2* result = apNode->IsFadeNode(apNode);
         if (result != 0)
         {
             result->m1a0 = 0x3f800000;

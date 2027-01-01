@@ -5503,7 +5503,7 @@ struct CombatStaticBlackboardMemberBase
     virtual void Unk_00();
     virtual void GetObjectSize();
     virtual void Unk_02();
-    virtual void InitField(void* a_field);
+    virtual void CreateObject(void* a_field);
 
     unsigned char pad08[0x8];
     unsigned int uiOffset;
@@ -5535,7 +5535,7 @@ ReflectedBlock* ReflectedBlock::CombatStaticBlackboard_ctor_CombatBehaviorContex
         memset(data, 0, memberArray->uiMemberSize);
         for (unsigned int i = 0; i < memberArray->MemberArray_iSize; ++i) {
             CombatStaticBlackboardMemberBase* pmember = memberArray->MemberArray_pBuffer[i];
-            pmember->InitField(reinterpret_cast<char*>(this) + pmember->uiOffset);
+            pmember->CreateObject(reinterpret_cast<char*>(this) + pmember->uiOffset);
         }
     }
     return this;
@@ -10745,7 +10745,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -10768,7 +10768,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyRetreat(Holder* holder)
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -11035,7 +11035,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -11070,7 +11070,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextCloseMovement(Owner* o
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }

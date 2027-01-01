@@ -438,7 +438,7 @@ public:
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const = 0;
+    virtual uint32_t QNavmeshID() const = 0;
 
     void CreatePortal(uint16_t sourceTriangleIndex, uint32_t sourceEdgeIndex, BSNavmesh* destNavmesh,
         uint16_t destTriangleIndex, uint32_t destEdgeIndex);
@@ -463,11 +463,11 @@ void BSNavmesh::CreatePortal(uint16_t ausSourceTriangleIndex, uint32_t auiSource
     if (!apDestNavmesh || apDestNavmesh == this)
         return;
 
-    const BSNavmeshEdgeExtraInfo sourceEdgeInfo(apDestNavmesh->GetNavmeshID(), ausDestTriangleIndex, static_cast<uint8_t>(auiDestEdgeIndex));
+    const BSNavmeshEdgeExtraInfo sourceEdgeInfo(apDestNavmesh->QNavmeshID(), ausDestTriangleIndex, static_cast<uint8_t>(auiDestEdgeIndex));
     const uint32_t sourcePortalIndex = AddPortal(sourceEdgeInfo);
     Triangles[ausSourceTriangleIndex].SetPortal(auiSourceEdgeIndex, static_cast<uint16_t>(sourcePortalIndex));
 
-    const BSNavmeshEdgeExtraInfo destEdgeInfo(GetNavmeshID(), ausSourceTriangleIndex, static_cast<uint8_t>(auiSourceEdgeIndex));
+    const BSNavmeshEdgeExtraInfo destEdgeInfo(QNavmeshID(), ausSourceTriangleIndex, static_cast<uint8_t>(auiSourceEdgeIndex));
     const uint32_t destPortalIndex = apDestNavmesh->AddPortal(destEdgeInfo);
     apDestNavmesh->Triangles[ausDestTriangleIndex].SetPortal(auiDestEdgeIndex, static_cast<uint16_t>(destPortalIndex));
 }
@@ -1016,7 +1016,7 @@ public:
     virtual void ReadSigned(int&) = 0;
     virtual void Read(unsigned&) = 0;
     virtual void ReadShort(short&) = 0;
-    virtual void ReadUShort(unsigned short&) = 0;
+    virtual void DoRead(unsigned short&) = 0;
 };
 template<class T> struct MeshArray : BSTArray<T, BSTArrayHeapAllocator> {
     T& operator[](unsigned i) { return static_cast<T*>(data)[i]; }
@@ -1164,7 +1164,7 @@ void BSNavmesh::Read(BSPathingStreamRead& aStream) {
         unsigned count;
         aStream.Read(count);
         tempArray.SetSize(count);
-        for (unsigned i = 0; i < count; ++i) aStream.ReadUShort(tempArray[i]);
+        for (unsigned i = 0; i < count; ++i) aStream.DoRead(tempArray[i]);
         for (unsigned i = 0; i < Triangles.size; ++i)
             static_cast<BSNavmeshTriangle*>(Triangles.data)[i].TriangleFlags &= 0xb000ffff;
     }

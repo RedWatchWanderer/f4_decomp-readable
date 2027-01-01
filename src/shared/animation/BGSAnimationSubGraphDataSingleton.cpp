@@ -3875,14 +3875,14 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BST
 // @f4 0x140035500  shared/animation/BGSAnimationSubGraphDataSingleton.h:134
 namespace ns_IRaceSubGraphDataFunctor_operator_call {
 struct IRaceSubGraphDataFunctor {
-    virtual void s0();
+    virtual void ForEachOperator();
 };
 
 
 void IRaceSubGraphDataFunctor_operator_call(__int64 a0)
 {
     (*(__int64*)((char*)((__int64)(a0))));
-    ((IRaceSubGraphDataFunctor*)((__int64)(a0)))->s0();
+    ((IRaceSubGraphDataFunctor*)((__int64)(a0)))->ForEachOperator();
     return;
 }
 }   // namespace ns_IRaceSubGraphDataFunctor_operator_call

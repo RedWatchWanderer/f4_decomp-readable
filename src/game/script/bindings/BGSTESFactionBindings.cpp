@@ -94,7 +94,7 @@ struct Dispatcher;
 
 struct DispatcherVtable {
     uint8_t unk00[0x6d0];
-    void (*unk6d0)(Dispatcher* self, TESForm* form, bool flag0, bool flag1);
+    void (*GoToPrison)(Dispatcher* self, TESForm* form, bool flag0, bool flag1);
 };
 
 struct Dispatcher {
@@ -177,7 +177,7 @@ Out* GameScript_SendPlayerToJailFunctor_operator_call(Request* request, Out* out
             uint8_t flags = request->bFlags;
             Dispatcher* dispatcher = pPlayer;
             DispatcherVtable* vtbl = dispatcher->vtbl;
-            vtbl->unk6d0(dispatcher, pform, (flags & 1) != 0, ((flags >> 1) & 1) != 0);
+            vtbl->GoToPrison(dispatcher, pform, (flags & 1) != 0, ((flags >> 1) & 1) != 0);
         } else {
             GameScript_LogFormError_TESForm(pform, "is not a faction and so the player can't be sent to its jail", request->pVM, request->uiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
@@ -326,7 +326,7 @@ struct Service;
 struct Operations
 {
     void* preceding[217];
-    void (*invoke)(Service*, void*);
+    void (*GetCrimeGoldValue)(Service*, void*);
 };
 struct Service { Operations* operations; };
 extern void* pPlayer;
@@ -334,7 +334,7 @@ extern void* pPlayer;
 void GameScript_mem_Faction_GetCrimeGold(void*, void*, void* apSelf)
 {
     Service* service = static_cast<Service*>(pPlayer);
-    service->operations->invoke(service, apSelf);
+    service->operations->GetCrimeGoldValue(service, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGold
 
@@ -344,7 +344,7 @@ struct Service;
 struct Operations
 {
     void* preceding[309];
-    void (*invoke)(Service*, void*);
+    void (*GetNonViolentCrimeGoldValue)(Service*, void*);
 };
 struct Service { Operations* operations; };
 extern void* pPlayer;
@@ -352,7 +352,7 @@ extern void* pPlayer;
 void GameScript_mem_Faction_GetCrimeGoldNonViolent(void*, void*, void* apSelf)
 {
     Service* service = static_cast<Service*>(pPlayer);
-    service->operations->invoke(service, apSelf);
+    service->operations->GetNonViolentCrimeGoldValue(service, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGoldNonViolent
 
@@ -362,7 +362,7 @@ struct Service;
 struct Operations
 {
     void* preceding[308];
-    void (*invoke)(Service*, void*);
+    void (*GetViolentCrimeGoldValue)(Service*, void*);
 };
 struct Service { Operations* operations; };
 extern void* pPlayer;
@@ -370,7 +370,7 @@ extern void* pPlayer;
 void GameScript_mem_Faction_GetCrimeGoldViolent(void*, void*, void* apSelf)
 {
     Service* service = static_cast<Service*>(pPlayer);
-    service->operations->invoke(service, apSelf);
+    service->operations->GetViolentCrimeGoldValue(service, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGoldViolent
 

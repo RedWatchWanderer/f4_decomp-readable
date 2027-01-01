@@ -822,7 +822,7 @@ extern TESPackage* Actor_InitiateEscortFollowerPackage(Actor* actor, Actor& arLe
 struct ActorVtable
 {
     void* pad00[0x7c8 / 8];
-    void (*callback)(Actor* actor);
+    void (*InitiateGetUpPackage)(Actor* actor);
 };
 
 struct BGSProcedureEscort
@@ -841,7 +841,7 @@ void BGSProcedureEscort::CreateFollower(Actor& arFollower, Actor& arLeader, IPac
     {
         if (Actor_IsInSittingSleepingState(follower, false))
         {
-            ((ActorVtable*)*(void**)follower)->callback(follower);
+            ((ActorVtable*)*(void**)follower)->InitiateGetUpPackage(follower);
             return;
         }
         Actor_InitiateEscortFollowerPackage(follower, arLeader, destination, escortPack, afMinRadius, afMaxRadius, abRideHorse, false);

@@ -2067,7 +2067,7 @@ struct StateNode;
 struct StateNodeDispatch
 {
     void (*stateMethods[4])();
-    void (*InheritState)(StateNode* replacement, StateNode* previous);
+    void (*SetNext)(StateNode* replacement, StateNode* previous);
 };
 
 struct StateNode
@@ -2087,7 +2087,7 @@ void StateOwner::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_StageIt
 {
     StateNode* previous = pNext;
     if (previous)
-        apFactory->dispatch->InheritState(apFactory, previous);
+        apFactory->dispatch->SetNext(apFactory, previous);
     pNext = apFactory;
 }
 

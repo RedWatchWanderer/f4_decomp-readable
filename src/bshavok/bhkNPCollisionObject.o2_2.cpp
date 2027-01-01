@@ -849,7 +849,7 @@ extern "C" {
 
 struct RefCountedVTable {
     void* unk_0;
-    void (*Release)(RefCounted* self);
+    void (*DeleteThis)(RefCounted* self);
 };
 
 struct bhkNPCollisionProxyObject {
@@ -865,7 +865,7 @@ void bhkNPCollisionProxyObject_dtor(bhkNPCollisionProxyObject* self) {
     if (rc != nullptr) {
         if (_InterlockedDecrement((long*)&rc->refCount) == 0) {
             RefCountedVTable* vtable = *(RefCountedVTable**)rc;
-            vtable->Release(rc);
+            vtable->DeleteThis(rc);
         }
     }
     NiCollisionObject_dtor(self);
@@ -877,7 +877,7 @@ void bhkNPCollisionProxyObject_dtor(bhkNPCollisionProxyObject* self) {
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -898,7 +898,7 @@ RefCell42a* NiPointer_bhkPhysicsSystem_operator_assign_bhkNPCollisionObject(RefC
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

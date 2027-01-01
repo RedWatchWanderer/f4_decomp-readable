@@ -1506,7 +1506,7 @@ public:
 	virtual void V11();
 	virtual void V12();
 	virtual void V13();
-	virtual unsigned __int64 V14(EditorKit*, unsigned int, void*);
+	virtual unsigned __int64 AllocAutoHeap(EditorKit*, unsigned int, void*);
 };
 
 struct Local8
@@ -1524,7 +1524,7 @@ unsigned __int64 EditorKit::CreateCompositionString()
 	Local8 kLocal8;
 	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x4a;
-	unsigned __int64 r0 = v0->V14(this, 0x100, &kLocal8);
+	unsigned __int64 r0 = v0->AllocAutoHeap(this, 0x100, &kLocal8);
 	unsigned __int64 v1;
 	if (r0)
 	{
@@ -5351,13 +5351,13 @@ struct Vtbl {
     void* pad00;
     void* pad08;
     void* pad10;
-    bool (*fn18)(EditorKit* self);
+    bool (*HasCompositionString)(EditorKit* self);
 };
 
 struct InnerVtbl {
     void* pad00;
-    uint64_t (*fn08)(void* self);
-    uint64_t (*fn10)(void* self);
+    uint64_t (*GetPosition)(void* self);
+    uint64_t (*GetLength)(void* self);
 };
 
 struct EditorKit {
@@ -5368,13 +5368,13 @@ struct EditorKit {
 
 extern "C" uint64_t Scaleform_GFx_Text_EditorKit_TextPos2GlyphOffset(EditorKit* self, uint64_t textPos)
 {
-    if (self->vtable->fn18(self)) {
+    if (self->vtable->HasCompositionString(self)) {
         void* inner = self->pComposStr;
         InnerVtbl* ivt = *reinterpret_cast<InnerVtbl**>(inner);
-        if (textPos > ivt->fn08(inner)) {
+        if (textPos > ivt->GetPosition(inner)) {
             void* inner2 = self->pComposStr;
             InnerVtbl* ivt2 = *reinterpret_cast<InnerVtbl**>(inner2);
-            return ivt2->fn10(inner2) + textPos;
+            return ivt2->GetLength(inner2) + textPos;
         }
     }
     return textPos;

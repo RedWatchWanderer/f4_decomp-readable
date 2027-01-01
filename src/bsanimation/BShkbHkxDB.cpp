@@ -153,7 +153,7 @@ namespace ns_BShkbHkxDBUtils_IsHkxDerivativeDBData {
 // The table's second slot resolves the stored value.  src: reasoned name
 struct ResolverVTable {
     void* unknown00;
-    void* (*Resolve)(void* self);  // 0x08
+    void* (*GetDBDataTypeImpl)(void* self);  // 0x08
 };
 
 // The object that resolves a value.  src: reasoned name
@@ -171,7 +171,7 @@ extern "C" void* ProjecthkxDBDataName;
 // src: reasoned name
 bool Resolver_IsAccepted(Resolver* arDBData)
 {
-    void* rdataType = arDBData->vtable->Resolve(arDBData);
+    void* rdataType = arDBData->vtable->GetDBDataTypeImpl(arDBData);
     return *(void**)rdataType == hkxDBDataName
         || *(void**)rdataType == ProjecthkxDBDataName;
 }

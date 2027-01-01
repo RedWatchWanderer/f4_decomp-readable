@@ -3350,13 +3350,13 @@ struct Virtual7
 	virtual void F3();
 	virtual void F4();
 	virtual void F5();
-	virtual __int64 F6(void* apArg, int aiSize);
+	virtual __int64 DoWrite(void* apArg, int aiSize);
 };
 
 void NiStreamSaveEnum_NiTimeController_CycleType(NiStream* apThis, void* value)
 {
 	Virtual7* pStream = reinterpret_cast<Virtual7*>(apThis->m_pkOstr);
-	*reinterpret_cast<__int64*>(reinterpret_cast<char*>(pStream) + 8) += pStream->F6(value, 4);
+	*reinterpret_cast<__int64*>(reinterpret_cast<char*>(pStream) + 8) += pStream->DoWrite(value, 4);
 }
 
 // @f4 0x141c18bb0  gamebryo/corelibs/nimain/nitset.inl:230
@@ -3599,7 +3599,7 @@ namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3620,7 +3620,7 @@ NiPointer_BSAnimNote* NiPointer_BSAnimNote_operator_assign_NiControllerSequence_
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3636,7 +3636,7 @@ namespace ns_NiPointer_BSMultiTargetTreadTransfController_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3657,7 +3657,7 @@ NiPointer_BSMultiTargetTreadTransfController* NiPointer_BSMultiTargetTreadTransf
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3690,7 +3690,7 @@ namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence_2
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3711,7 +3711,7 @@ NiPointer_NiInterpController* NiPointer_NiInterpController_operator_assign_NiCon
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3759,7 +3759,7 @@ namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3780,7 +3780,7 @@ NiPointer_NiInterpolator* NiPointer_NiInterpolator_operator_assign(NiPointer_NiI
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3796,7 +3796,7 @@ namespace ns_NiPointer_NiMultiTargetTransformController_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3817,7 +3817,7 @@ NiPointer_NiMultiTargetTransformController* NiPointer_NiMultiTargetTransformCont
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3833,7 +3833,7 @@ namespace ns_NiPointer_NiStringPalette_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3854,7 +3854,7 @@ NiPointer_NiStringPalette* NiPointer_NiStringPalette_operator_assign(NiPointer_N
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

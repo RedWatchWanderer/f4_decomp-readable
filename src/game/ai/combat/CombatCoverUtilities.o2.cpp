@@ -2594,7 +2594,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_5b {
 public:
@@ -2603,7 +2603,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class BSNavmeshInfoMap {
 public:
@@ -2626,15 +2626,15 @@ uint8_t BSPathingStream_Trait_BSNavmeshEdgeHandle_Read(uint64_t arStream, uint64
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
         *reinterpret_cast<uint64_t*>(arVal) = callResult2;
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
-        const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(arVal + 0x8);
+        const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(arVal + 0x8);
         const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arStream);
-        reinterpret_cast<DispatchInterface_5b*>(arStream)->Invoke(arVal + 0x10);
+        reinterpret_cast<DispatchInterface_5b*>(arStream)->DoRead(arVal + 0x10);
         return 1;
     }
     *reinterpret_cast<uint64_t*>(arVal) = 0;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arStream);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(arVal + 0x8);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(arStream)->Invoke(arVal + 0x10);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(arVal + 0x8);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(arStream)->DoRead(arVal + 0x10);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshEdgeHandle_Read
@@ -2665,7 +2665,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class BSNavmeshInfoMap {
 public:
@@ -2688,12 +2688,12 @@ uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, BSNavme
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
         arVal->pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(callResult2);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
-        reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(reinterpret_cast<uint64_t>(arVal) + 0x8);
+        reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(reinterpret_cast<uint64_t>(arVal) + 0x8);
         return 1;
     }
     arVal->pNavMeshInfo = nullptr;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arStream);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(reinterpret_cast<uint64_t>(arVal) + 0x8);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(reinterpret_cast<uint64_t>(arVal) + 0x8);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshTriHandle_Read
@@ -2709,7 +2709,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -2732,7 +2732,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindCover(Holder* holder)
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)

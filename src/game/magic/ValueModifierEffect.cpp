@@ -572,9 +572,9 @@ struct MagicItem;
 // src: reasoned (vtable slots 103 and 105 of the target)
 struct TargetVtbl {
     void* slots0[103];                         // src: reasoned
-    int (*GetSlot103)(const MagicItem*);  // src: reasoned
+    int (*GetSpellType)(const MagicItem*);  // src: reasoned
     void* slot104;                             // src: reasoned
-    int (*GetSlot105)(const MagicItem*);  // src: reasoned
+    int (*GetCastingType)(const MagicItem*);  // src: reasoned
 };
 
 struct MagicItem {
@@ -596,10 +596,10 @@ bool ValueModifierEffect::ValueModifierEffect_IsZeroDurationException() const {
     bool result = false;
     if (GetFlag8()) {
         result = true;
-    } else if (pTarget->vtbl->GetSlot105(pTarget) == 2) {
+    } else if (pTarget->vtbl->GetCastingType(pTarget) == 2) {
         result = true;
     } else {
-        switch (pTarget->vtbl->GetSlot103(pTarget)) {
+        switch (pTarget->vtbl->GetSpellType(pTarget)) {
         case 1:
         case 4:
             result = true;
@@ -947,7 +947,7 @@ class ActorValueInfo;
 
 struct ActorVtbl {
     void* unk000[0x7f0 / 8];
-    bool (*CanUseSkill)(Actor* self);  // 7F0
+    bool (*IsInCombat)(Actor* self);  // 7F0
 };
 
 class Actor {
@@ -995,7 +995,7 @@ bool ValueModifierEffect::CheckCustomSkillUseConditions() const
     Actor* ptargetActor = pTarget->GetTargetAsActor();
     if (pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().av270
         || pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().avA8) {
-        result = ptargetActor->vtbl->CanUseSkill(ptargetActor);
+        result = ptargetActor->vtbl->IsInCombat(ptargetActor);
     } else if (pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().av280) {
         result = ptargetActor->GetSkillFlag();
     }

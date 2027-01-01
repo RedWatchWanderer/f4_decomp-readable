@@ -322,7 +322,7 @@ struct FormMethods {
     void* baseMethods[18];
     void (*LoadGame)(TESForm*, BGSLoadFormBuffer*);
     void* otherMethods[39];
-    const char* (*GetEditorID)(TESForm*);
+    const char* (*GetFormEditorID)(TESForm*);
 };
 class TESFileArray;
 class TESForm {
@@ -401,7 +401,7 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
             const char* currentName = formEnumString[apForm->cFormType].name;
             const char* savedName = eformType < 159 ? formEnumString[eformType].name : "";
             SaveGameWarning_char("(Load Error) Form '%s' (%08X) was saved with form type %s, but currently has form type %s.  Its loading will be skipped.",
-                apForm->methods->GetEditorID(apForm), iformID,
+                apForm->methods->GetFormEditorID(apForm), iformID,
                 savedName, currentName);
             BGSSaveLoadChangesMap_RemoveChanges(pChangesMap, iformID);
             return false;
@@ -427,7 +427,7 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
             else if (pworld)
                 BGSSaveLoadReferencesMap_RemoveReference_NiPoint3(&ReferencesMap, pworld->iFormID, iformID, ref->location);
             else
-                SaveGameWarning_char("FORMS: No Worldspace or Cell could not be found while loading reference '%s' (%08X)", apForm->methods->GetEditorID(apForm), iformID);
+                SaveGameWarning_char("FORMS: No Worldspace or Cell could not be found while loading reference '%s' (%08X)", apForm->methods->GetFormEditorID(apForm), iformID);
             if (einitialDataType == 6)
                 BGSSaveLoadReferencesMap_RemoveMovedReference(&ReferencesMap, iformID);
         }

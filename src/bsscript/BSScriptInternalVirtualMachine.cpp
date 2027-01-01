@@ -3673,7 +3673,7 @@ struct Callable
 {
     virtual void unk00();
     virtual void unk01();
-    virtual void Invoke(void*& argument); // slot 2
+    virtual void _Do_call(void*& argument); // slot 2
 };
 
 struct Function
@@ -3691,7 +3691,7 @@ void Function::std_Func_class_operator_call_BSContainer_ForEachResult(void* argu
     {
         std::_Xbad_function_call();
     }
-    _Impl->Invoke(argument);
+    _Impl->_Do_call(argument);
 }
 
 // @f4 0x14275dea0  VC/functional:515

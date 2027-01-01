@@ -652,7 +652,7 @@ struct ScaleformHeap;
 struct HeapDispatch
 {
     void (*otherOperations[10])();
-    void* (*allocate)(ScaleformHeap* heap, size_t bytes, uint32_t alignment);
+    void* (*Alloc)(ScaleformHeap* heap, size_t bytes, uint32_t alignment);
 };
 
 struct ScaleformHeap
@@ -687,7 +687,7 @@ SitWaitMenu* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu(const MenuC
     scope.Enter(0x42);
 
     ScaleformHeap* heap = Scaleform_Memory_pGlobalHeap;
-    void* storage = heap->dispatch->allocate(heap, 0xf8, 0);
+    void* storage = heap->dispatch->Alloc(heap, 0xf8, 0);
     if (storage)
     {
         SitWaitMenu* menu = SitWaitMenu_ctor(storage, arMessage);

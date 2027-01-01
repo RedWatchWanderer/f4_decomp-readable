@@ -170,7 +170,7 @@ struct NiNode;
 
 struct NiObjectVTable {
     char pad0[0x20];
-    NiNode* (*IsNode_2)(NiObject* self);  // 0x20
+    NiNode* (*IsNode)(NiObject* self);  // 0x20
 };
 
 struct NiTObjectArray_NiPointer_NiAVObject {
@@ -188,7 +188,7 @@ struct NiNode {
 
 struct NiNodeVTable {
     char pad0[0x1f8];
-    void (*DetachChildAt_2)(NiNode* self, unsigned int index);  // 0x1f8
+    void (*DetachChildAt)(NiNode* self, unsigned int index);  // 0x1f8
 };
 
 extern "C" const char* BSFixedString_QString(BSFixedString* self);  // BSFixedString::QString  src: PDB 1.10.155
@@ -212,12 +212,12 @@ extern "C" char RemoveScabbard(NiNode* apNode)
 
             if (_stricmp(pname, "Scb") == 0)
             {
-                ((NiNodeVTable*)node->vtable)->DetachChildAt_2(node, n);
+                ((NiNodeVTable*)node->vtable)->DetachChildAt(node, n);
                 return true;
             }
             if (_strnicmp(pname, "FadeNode ", 9) == 0)
             {
-                node = ((NiObjectVTable*)child->vtable)->IsNode_2(child);
+                node = ((NiObjectVTable*)child->vtable)->IsNode(child);
                 if (node != nullptr)
                     goto restart;
                 break;
@@ -1969,14 +1969,14 @@ struct Self
 struct SelfVtbl
 {
     char pad000[0x10];
-    void* (*m_pfn10)(Self* self);
+    void* (*GetRTTI)(Self* self);
 };
 
 int ResetParticleSystems(Self* apGeom)
 {
     if (apGeom == NULL)
         return BSVisit::Continue;
-    void* p = apGeom->m_pVtbl->m_pfn10(apGeom);
+    void* p = apGeom->m_pVtbl->GetRTTI(apGeom);
     if (p == NULL)
         return BSVisit::Continue;
     do

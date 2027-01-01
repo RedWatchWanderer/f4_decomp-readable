@@ -127,7 +127,7 @@ struct MemoryHeap
     virtual void unk50();
     virtual void unk58();
     virtual void unk60();
-    virtual void unk68();
+    virtual void Free();
 };
 
 extern "C" void Scaleform_RefCountImpl_Release(void* owner);
@@ -140,7 +140,7 @@ void Scaleform_GFx_Stream_dtor(Stream* holder)
     if (_InterlockedDecrement(&counted->refCount) == 0)
     {
         MemoryHeap* manager = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
-        manager->unk68();
+        manager->Free();
     }
 
     if (holder->pInput != 0)

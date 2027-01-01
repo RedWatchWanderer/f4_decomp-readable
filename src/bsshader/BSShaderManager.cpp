@@ -71,7 +71,7 @@ struct Object
 struct Object2
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m8; // +0x8
 };
 
@@ -145,7 +145,7 @@ void BSShaderManager::Free(bool apArg1)
             BSShaderManager_St_spClipVolumeGeom_m_pObject = 0;
             if (_InterlockedDecrement((long*)&value4->m8) == 0)
             {
-                value4->vf1();
+                value4->DeleteThis();
             }
         }
         BSShaderManager_spCamera = 0;
@@ -2388,7 +2388,7 @@ namespace ns_NiPointer_BSInstanceGroup_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2409,7 +2409,7 @@ NiPointer_BSInstanceGroup* NiPointer_BSInstanceGroup_operator_assign(NiPointer_B
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2425,7 +2425,7 @@ namespace ns_NiPointer_BSShader_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2446,7 +2446,7 @@ NiPointer_BSShader* NiPointer_BSShader_operator_assign(NiPointer_BSShader* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

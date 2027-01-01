@@ -256,13 +256,13 @@ struct BSReverseSpineTwistModifier
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23();
+    virtual void modify();
 };
 
 
 void BSReverseSpineTwistModifier_predictiveModify(BSReverseSpineTwistModifier* apArg1)
 {
-    apArg1->vf23();
+    apArg1->modify();
 }
 }   // namespace ns_BSReverseSpineTwistModifier_predictiveModify
 

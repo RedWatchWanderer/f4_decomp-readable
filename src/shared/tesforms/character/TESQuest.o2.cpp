@@ -2713,7 +2713,7 @@ struct AliasVtable {
     void* unk00;
     void* unk08;
     void* unk10;
-    Validated* (*unk18)(BGSBaseAlias* alias);
+    Validated* (*QType)(BGSBaseAlias* alias);
 };
 
 struct BGSBaseAlias {
@@ -2758,9 +2758,9 @@ int TextDataClearFunc::operator()(BGSBaseAlias* apAlias)
     if (apAlias == 0)
         return 1;
 
-    Validated* validated = apAlias->vtable->unk18(apAlias);
+    Validated* validated = apAlias->vtable->QType(apAlias);
     if (validated->unk00 != BGSRefAlias_Type) {
-        validated = apAlias->vtable->unk18(apAlias);
+        validated = apAlias->vtable->QType(apAlias);
         if (validated->unk00 != BGSRefAlias_CollType)
             return 1;
     }
@@ -7155,7 +7155,7 @@ struct VTable {
     void* pTraits;
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
-    void* (*getType)(void*);
+    void* (*QType)(void*);
 };
 
 struct BGSBaseAlias {
@@ -7166,7 +7166,7 @@ extern "C" void* BGSLocAlias_IsLocAlias_TESQuest(BGSBaseAlias* apBase)
 {
     void* pretalias = nullptr;
     if (apBase != nullptr) {
-        void* type = apBase->vtable->getType(apBase);
+        void* type = apBase->vtable->QType(apBase);
         if (*reinterpret_cast<void**>(type) == BGSLocAlias_Type) {
             pretalias = apBase;
         }
@@ -8479,7 +8479,7 @@ struct TESForm;
 struct TESObjectREFR;
 struct FormMethods {
     void* baseMethods[51];
-    TESObjectREFR* (*AsReference)(TESForm*);
+    TESObjectREFR* (*IsReference)(TESForm*);
 };
 struct TESForm {
     const FormMethods* methods;
@@ -8516,7 +8516,7 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 void CheckRefAgainstConditionsFunc::CheckRefAgainstConditionsFunc_ReGetTimedOutRef(NiPointer_TESObjectREFR& arspOutRef)
 {
     TESForm* form = TESForm_GetFormByNumericID(uiTimeOutID);
-    TESObjectREFR* resolved = form ? form->methods->AsReference(form) : 0;
+    TESObjectREFR* resolved = form ? form->methods->IsReference(form) : 0;
     arspOutRef.Reset(resolved);
     pTimeOutRef = arspOutRef.m_pObject;
 }

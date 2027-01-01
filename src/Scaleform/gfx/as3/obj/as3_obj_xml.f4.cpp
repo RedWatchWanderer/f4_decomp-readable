@@ -49191,7 +49191,7 @@ class XMLNode {
 public:
   struct Operations {
     void *base[34];
-    Namespace *(*getNamespace)(XMLNode *);
+    Namespace *(*GetCurrNamespace)(XMLNode *);
   } *operations;
 };
 template <class T> struct Array {
@@ -49245,7 +49245,7 @@ void XMLElement::AddInScopeNamespace(const Namespace &ns) {
   const size_t attributeCount = attributes.size;
   for (size_t i = 0; i < attributeCount; ++i) {
     XMLNode *attr = attributes.data[i];
-    Namespace *space = attr->operations->getNamespace(attr);
+    Namespace *space = attr->operations->GetCurrNamespace(attr);
     if (StrictEqual(space->prefix, prefix))
       space->prefix.Assign(Value::GetUndefined());
   }

@@ -982,7 +982,7 @@ struct RefCountVImpl
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 struct MemoryHeap
@@ -1012,7 +1012,7 @@ void* Scaleform_Render_TreeCacheShapeLayer_scalar_deleting_dtor(TreeCacheShapeLa
     apArg1->m0 = Scaleform_Render_TreeCacheShapeLayer_vftable;
     if (apArg1->pGradient != 0)
     {
-        apArg1->pGradient->vf2(apArg2);
+        apArg1->pGradient->Release(apArg2);
     }
     if (apArg1->pMeshKey != 0)
     {

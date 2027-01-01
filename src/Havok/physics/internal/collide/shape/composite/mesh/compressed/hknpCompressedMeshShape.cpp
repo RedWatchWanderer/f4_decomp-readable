@@ -10882,7 +10882,7 @@ struct hknpCompressedMeshShapeCinfo
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual unsigned short vf8(void*, void*);
+    virtual unsigned short getConvexShapeTag(void*, void*);
 };
 
 struct hknpCompressedMeshShapeTreeDataRunData
@@ -10893,7 +10893,7 @@ struct hknpCompressedMeshShapeTreeDataRunData
 
 void hkcdStaticMeshTree_BuildGeometryProvider_getCustomPrimitiveData(hkcdStaticMeshTree_BuildGeometryProvider* apArg1, void* cpi, hknpCompressedMeshShapeTreeDataRunData* data)
 {
-    data->m_data = apArg1->m_provider->m_cInfo->vf8(cpi, data);
+    data->m_data = apArg1->m_provider->m_cInfo->getConvexShapeTag(cpi, data);
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getCustomPrimitiveData
 
@@ -10919,7 +10919,7 @@ struct hknpCompressedMeshShapeCinfo
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual unsigned short vf8(void*, void*);
+    virtual unsigned short getConvexShapeTag(void*, void*);
 };
 
 struct hknpCompressedMeshShapeTreeDataRunData
@@ -10930,7 +10930,7 @@ struct hknpCompressedMeshShapeTreeDataRunData
 
 void GeometryProvider::getCustomPrimitiveData(void* cpi, hknpCompressedMeshShapeTreeDataRunData* data)
 {
-    data->m_data = m_cInfo->vf8(cpi, data);
+    data->m_data = m_cInfo->getConvexShapeTag(cpi, data);
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getCustomPrimitiveData
 
@@ -10959,7 +10959,7 @@ struct hknpCompressedMeshShapeCinfo
     virtual void getNumTriangles();
     virtual void vf3();
     virtual void vf4();
-    virtual unsigned short vf5(void*, void*);
+    virtual unsigned short getTriangleShapeTag(void*, void*);
 };
 
 struct hknpCompressedMeshShapeTreeDataRunData
@@ -10970,7 +10970,7 @@ struct hknpCompressedMeshShapeTreeDataRunData
 
 void hkcdStaticMeshTree_BuildGeometryProvider_getTriangleData(hkcdStaticMeshTree_BuildGeometryProvider* apArg1, void* ti, hknpCompressedMeshShapeTreeDataRunData* data)
 {
-    data->m_data = apArg1->m_provider->m_cInfo->vf5(ti, data);
+    data->m_data = apArg1->m_provider->m_cInfo->getTriangleShapeTag(ti, data);
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getTriangleData
 
@@ -10993,7 +10993,7 @@ struct hknpCompressedMeshShapeCinfo
     virtual void getNumTriangles();
     virtual void vf3();
     virtual void vf4();
-    virtual unsigned short vf5(void*, void*);
+    virtual unsigned short getTriangleShapeTag(void*, void*);
 };
 
 struct hknpCompressedMeshShapeTreeDataRunData
@@ -11004,7 +11004,7 @@ struct hknpCompressedMeshShapeTreeDataRunData
 
 void GeometryProvider::getTriangleData(void* ti, hknpCompressedMeshShapeTreeDataRunData* data)
 {
-    data->m_data = m_cInfo->vf5(ti, data);
+    data->m_data = m_cInfo->getTriangleShapeTag(ti, data);
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getTriangleData
 
@@ -52609,7 +52609,7 @@ struct Object5
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(Object2*, int);
+    virtual void blockFree(Object2*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -52639,7 +52639,7 @@ void hknpCompressedMeshShapeInternals_GeometryProvider_dtor(GeometryProvider* ap
                 }
                 value5->m20 = 0;
                 (&value5->m2c)[0] = 0x80000000;
-                TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(value5, 0x30);
+                TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(value5, 0x30);
             }
             cur = cur + 8;
             i = i + 1;
@@ -53020,7 +53020,7 @@ struct AllocatorVtable
 {
     void* unk00;
     void* unk08;
-    void (*unk10)(void* allocator, void* object, uint32_t size);
+    void (*blockFree)(void* allocator, void* object, uint32_t size);
 };
 
 void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_operator_delete(void* p)
@@ -53029,7 +53029,7 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_operator_delete(void
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->unk10(allocator, p, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->blockFree(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_operator_delete
@@ -53668,7 +53668,7 @@ struct Object4
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void* vf2(KeyMask*, int);
+    virtual void* blockFree(KeyMask*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -53691,7 +53691,7 @@ KeyMask* KeyMask_ScalarDeletingDestructor(KeyMask* self, int flags)
     if ((flags & 1) != 0)
     {
         Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(self, 0x20);
+        result2->m58->blockFree(self, 0x20);
     }
     return self;
 }
@@ -53868,7 +53868,7 @@ struct Object4
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -53892,7 +53892,7 @@ void* hkcdSimdTree_scalar_deleting_dtor(hkcdSimdTree* apArg1, int apArg2)
     if ((apArg2 & 1) != 0)
     {
         Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(apArg1, 0x18);
+        result2->m58->blockFree(apArg1, 0x18);
     }
     return apArg1;
 }

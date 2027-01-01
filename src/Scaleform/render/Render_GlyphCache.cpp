@@ -1887,7 +1887,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 class DispatchInterface_32 {
 public:
@@ -1941,7 +1941,7 @@ uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* type
         } else {
             const uint64_t value761 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value761);
-            return reinterpret_cast<MemoryHeap*>(value761)->Invoke(value621);
+            return reinterpret_cast<MemoryHeap*>(value761)->Free(value621);
         }
     }
 }

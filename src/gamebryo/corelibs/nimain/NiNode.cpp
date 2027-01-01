@@ -1769,7 +1769,7 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlag
 // @f4 0x141b99660  gamebryo/corelibs/nimain/NiNode.cpp:654
 struct Vtbl {
     uint8_t unk00[0x198];
-    void (*func198)(void* self, void* arg);
+    void (*UpdateWorldBound)(void* self, void* arg);
 };
 
 struct Obj {
@@ -1780,17 +1780,17 @@ struct Obj {
 
 struct Vtbl2 {
     uint8_t unk00[0x210];
-    void (*func210)(void* self, void* arg);
+    void (*UpdateUpwardPass)(void* self, void* arg);
 };
 
 extern "C" void NiNode_UpdateUpwardPass(Obj* self, void* arg)
 {
     Vtbl* vt = self->vtable;
     void* pParent = self->m_pkParent;
-    vt->func198(self, arg);
+    vt->UpdateWorldBound(self, arg);
     if (pParent != nullptr) {
         Vtbl2* vt2 = *reinterpret_cast<Vtbl2**>(pParent);
-        vt2->func210(pParent, arg);
+        vt2->UpdateUpwardPass(pParent, arg);
     }
 }
 
@@ -2311,9 +2311,9 @@ struct SceneDispatch
 {
     void* destroy;
     void* release;
-    const SceneType* (*getType)(const SceneNode*);
+    const SceneType* (*GetRTTI)(const SceneNode*);
     void* castToObject;
-    const SceneNode* (*asNode)(const SceneNode*);
+    const SceneNode* (*IsNode)(const SceneNode*);
 };
 
 struct SceneNode
@@ -2332,11 +2332,11 @@ bool SceneNode::NiNode_SameTopology(const SceneNode* pkObj1) const
     if (this == pkObj1)
         return true;
 
-    const SceneType* otherType = pkObj1->dispatch->getType(pkObj1);
-    if (dispatch->getType(this) != otherType)
+    const SceneType* otherType = pkObj1->dispatch->GetRTTI(pkObj1);
+    if (dispatch->GetRTTI(this) != otherType)
         return false;
 
-    const SceneNode* pkNode0 = dispatch->asNode(this);
+    const SceneNode* pkNode0 = dispatch->IsNode(this);
     if (pkNode0)
     {
         const uint32_t uiCount0 = pkNode0->childCount;

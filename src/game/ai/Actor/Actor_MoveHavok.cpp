@@ -1138,7 +1138,7 @@ public:
     virtual void VSlot037();
     virtual void VSlot038();
     virtual void VSlot039();
-    virtual void SetSceneObject(NiAVObject* apObject);   // slot 40 (+0x140)
+    virtual void SetSceneGraphObject(NiAVObject* apObject);   // slot 40 (+0x140)
     virtual void VSlot041();
     virtual void VSlot042();
     virtual void VSlot043();
@@ -1518,9 +1518,9 @@ void Actor::MoveHavok(bool abForceRec)
 
     bool bmoveBodies = false;
     NiAVObject* pav = TESObjectREFR::Get3D();
-    pcon->SetSceneObject(pav);
+    pcon->SetSceneGraphObject(pav);
     if (pCurrentProcess && pCurrentProcess->GetPoseBound())
-        pCurrentProcess->GetPoseBound()->SetSceneObject(pav);
+        pCurrentProcess->GetPoseBound()->SetSceneGraphObject(pav);
 
     const bool bhasWorld = pworld != 0;
     if (bhasWorld && (bragdoll || !bsitSleepNormal))

@@ -2799,7 +2799,7 @@ struct MovementStageDispatch
     void (*initialize)(MovementStage* stage);
     void (*start)(MovementStage* stage);
     void (*stop)(MovementStage* stage);
-    void (*setContext)(MovementStage* stage, MovementContext* context);
+    void (*RegisterWithController)(MovementStage* stage, MovementContext* context);
 };
 
 struct MovementStage
@@ -2816,7 +2816,7 @@ struct StageContextVisitor
 
 uint32_t StageContextVisitor::RegisterWithController_MovementAgent_operator_call(MovementStage* apItem)
 {
-    apItem->dispatch->setContext(apItem, rInterface);
+    apItem->dispatch->RegisterWithController(apItem, rInterface);
     return BSContainer::Continue;
 }
 

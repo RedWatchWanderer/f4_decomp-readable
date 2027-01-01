@@ -429,7 +429,7 @@ struct DisplayStateVTable
     uint64_t unidentified50;
     uint64_t unidentified58;
     uint64_t unidentified60;
-    void (*refresh)(BGSEncounterZone* display, uint32_t changes);
+    void (*AddChange)(BGSEncounterZone* display, uint32_t changes);
 };
 
 struct BGSLocation
@@ -502,7 +502,7 @@ void BGSEncounterZone::SetAttachTime(uint32_t aiVal)
     {
         GameData_iResetTime = aiVal;
     }
-    return vtable->refresh(this, 0x80000000u);
+    return vtable->AddChange(this, 0x80000000u);
 }
 }   // namespace ns_BGSEncounterZone_SetAttachTime
 

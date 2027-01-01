@@ -3971,13 +3971,13 @@ struct VariableIntArrayImplementation
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
-    virtual void vf32();
+    virtual void setAll();
 };
 
 
 void VariableIntArrayImplementation_setAll_uint(VariableIntArrayImplementation* apArg1)
 {
-    apArg1->vf32();
+    apArg1->setAll();
 }
 }   // namespace ns_VariableIntArrayImplementation_setAll_uint
 
@@ -4055,13 +4055,13 @@ struct VariableIntArrayImplementation
     virtual void vf27();
     virtual void vf28();
     virtual void vf29();
-    virtual void vf30();
+    virtual void setAll();
 };
 
 
 void VariableIntArrayImplementation_setAll_uint64(VariableIntArrayImplementation* apArg1)
 {
-    apArg1->vf30();
+    apArg1->setAll();
 }
 }   // namespace ns_VariableIntArrayImplementation_setAll_uint64
 
@@ -4240,7 +4240,7 @@ struct Vtable {
     void* unk78;
     void* unk80;
     void* unk88;
-    void (*unk90)(hkDataArrayImpl* self, uint32_t value, uint8_t code);
+    void (*setInt)(hkDataArrayImpl* self, uint32_t value, uint8_t code);
 };
 
 struct hkDataArrayImpl {
@@ -4268,7 +4268,7 @@ void ArrayOfTuplesImplementation_View_setAll_uchar(View* container, const unsign
     int64_t i = 0;
     while (i < n) {
         hkDataArrayImpl* vobj = container->m_owner->m_impl;
-        vobj->vtable->unk90(vobj, container->m_baseIndex + offset, v[i]);
+        vobj->vtable->setInt(vobj, container->m_baseIndex + offset, v[i]);
         ++i;
         ++offset;
     }
@@ -5070,7 +5070,7 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t Invoke(uint64_t, int64_t) = 0;
+    virtual uint64_t setInt64(uint64_t, int64_t) = 0;
 };
 
 uint64_t VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, uint64_t val)
@@ -5083,7 +5083,7 @@ uint64_t VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, ui
         return value2;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(self)->Invoke(index, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(val))));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(self)->setInt64(index, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(val))));
     *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
     return callResult1;
 }

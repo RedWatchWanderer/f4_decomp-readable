@@ -809,7 +809,7 @@ public:
     virtual void* Get458(bool flag);
     virtual NiNode* Get460();
     virtual bool Get468();
-    virtual bool Get470();
+    virtual bool Is3rdPersonVisible();
 };
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
@@ -837,7 +837,7 @@ NiNode* ActorMagicCaster::GetMagicNode()
         return 0;
     bool bfirstPerson;
     if (pCasterActor == TESObjectREFR_pPlayerRefr)
-        bfirstPerson = !pCasterActor->Get470();
+        bfirstPerson = !pCasterActor->Is3rdPersonVisible();
     else
         bfirstPerson = false;
     const BSFixedString& name = GetMagicCastingNodeName(eCastingSource);

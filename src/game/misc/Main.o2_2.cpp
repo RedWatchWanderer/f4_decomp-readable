@@ -918,7 +918,7 @@ struct PlayerVTable {
     void *pad2[(0x600 - 0x500) / 8];
     bool (*IsDead)(PlayerCharacter *, bool);
     void *pad3[(0x678 - 0x608) / 8];
-    void (*UpdateCamera)(PlayerCharacter *, float);
+    void (*Update)(PlayerCharacter *, float);
 };
 
 class PlayerCharacter {
@@ -993,7 +993,7 @@ void Main::OnIdle_UpdatePlayer() {
         if (pPlayer_2->vtable->Get3D(pPlayer_2) && !bFreezeTime) {
             PlayerCharacter *pPlayer = pPlayer_2;
             float fDelta = appTimer_fDelta;
-            pPlayer->vtable->UpdateCamera(pPlayer, VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS) * fDelta);
+            pPlayer->vtable->Update(pPlayer, VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS) * fDelta);
         }
         PlayerCharacter_Update3rdPSceneGraph(pPlayer_2);
     }
@@ -9565,7 +9565,7 @@ namespace ns_NiPointer_BSParticleSystemManager_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -9586,7 +9586,7 @@ NiPointer_BSParticleSystemManager* NiPointer_BSParticleSystemManager_operator_as
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -9602,7 +9602,7 @@ namespace ns_NiPointer_SceneGraph_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -9623,7 +9623,7 @@ NiPointer_SceneGraph* NiPointer_SceneGraph_operator_assign(NiPointer_SceneGraph*
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

@@ -256,7 +256,7 @@ class BSSystemUtility {
 public:
     static BSSystemUtility& QInstance();
     virtual ~BSSystemUtility();
-    virtual void GetAuthID(const char** appAuthID, const char** appSize);
+    virtual void GetAuthenticationInfo(const char** appAuthID, const char** appSize);
 };
 
 class BSGameDataSystemUtility {
@@ -867,7 +867,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             if (allAccepted) {
                 const char* strAuthID;
                 const char* AuthIDSize;
-                BSSystemUtility::QInstance().GetAuthID(&strAuthID, &AuthIDSize);
+                BSSystemUtility::QInstance().GetAuthenticationInfo(&strAuthID, &AuthIDSize);
                 if (!strAuthID || !*strAuthID) {
                     onLoginSuccess();
                 } else if (!CreationClub_bDoUnamePassLoginAfterEula) {

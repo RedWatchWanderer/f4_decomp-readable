@@ -2402,8 +2402,8 @@ struct BSShaderAccumulator;
 struct CullingMethods {
   void *operations[43];
   void (*setBound)(BSShaderAccumulator *, const Bound *, bool);
-  void (*resetBound)(BSShaderAccumulator *);
-  void (*append)(BSShaderAccumulator *, RenderObject *);
+  void (*StopGroupingAlphas)(BSShaderAccumulator *);
+  void (*RegisterObject)(BSShaderAccumulator *, RenderObject *);
 };
 struct BSShaderAccumulator {
   CullingMethods *methods;
@@ -2470,10 +2470,10 @@ void AccumulatePassesFromArena_BSCullingGroup(WorkQueue *arArena, BSShaderAccumu
       RenderObject *pobj = work->objects[iobj];
 
       if (work->visible[iobj].finish)
-        apAccumulator->methods->resetBound(apAccumulator);
+        apAccumulator->methods->StopGroupingAlphas(apAccumulator);
       if (work->visible[iobj].start) {
         if (BSShaderAccumulator_IsGroupingAlphas(apAccumulator))
-          apAccumulator->methods->resetBound(apAccumulator);
+          apAccumulator->methods->StopGroupingAlphas(apAccumulator);
         if (pobj->m_pkParent)
           apAccumulator->methods->setBound(apAccumulator, &pobj->m_pkParent->worldBound,
                                      false);
@@ -2512,7 +2512,7 @@ void AccumulatePassesFromArena_BSCullingGroup(WorkQueue *arArena, BSShaderAccumu
           }
           if (visible) {
             bcombinedaccumulated = true;
-            apAccumulator->methods->append(apAccumulator, pcombined);
+            apAccumulator->methods->RegisterObject(apAccumulator, pcombined);
           }
           if (iobj + remaining + (icombinedoffset < 0) <= work->count) {
             iobj += pcombined->instanceCount -
@@ -2528,22 +2528,22 @@ void AccumulatePassesFromArena_BSCullingGroup(WorkQueue *arArena, BSShaderAccumu
       } else if (work->visible[iobj].result | work->visible[iobj].flagged) {
         if (anonymous_namespace_AccumulatePassesFromArena_idothis_BSCullingGroup && pobj->ucType == 10) {
           if (!apAccumulator->m_pkCamera || BSMultiStreamInstanceTriShape_CullGroups(pobj, work, apAccumulator->m_pkCamera)) {
-            apAccumulator->methods->append(apAccumulator, pobj);
+            apAccumulator->methods->RegisterObject(apAccumulator, pobj);
           }
         } else if (pobj->ucType == 14) {
           if (pobj->GetRTTI() == &NVFlex_DebrisInstanceGroup_ms_RTTI) {
             if (NVFlex_DebrisInstanceGroup_CullInstances_BSCuller(pobj, work)) {
-              apAccumulator->methods->append(apAccumulator, pobj);
+              apAccumulator->methods->RegisterObject(apAccumulator, pobj);
             }
           } else if (pobj->ucType == 14) {
             if (BSInstanceGroup_CullInstances(pobj, work)) {
-              apAccumulator->methods->append(apAccumulator, pobj);
+              apAccumulator->methods->RegisterObject(apAccumulator, pobj);
             }
           } else {
-            apAccumulator->methods->append(apAccumulator, pobj);
+            apAccumulator->methods->RegisterObject(apAccumulator, pobj);
           }
         } else {
-          apAccumulator->methods->append(apAccumulator, pobj);
+          apAccumulator->methods->RegisterObject(apAccumulator, pobj);
         }
       }
     }
@@ -2592,8 +2592,8 @@ struct BSShaderAccumulator;
 struct CullingMethods {
   void *operations[43];
   void (*setBound)(BSShaderAccumulator *, const Bound *, bool);
-  void (*resetBound)(BSShaderAccumulator *);
-  void (*append)(BSShaderAccumulator *, RenderObject *);
+  void (*StopGroupingAlphas)(BSShaderAccumulator *);
+  void (*RegisterObject)(BSShaderAccumulator *, RenderObject *);
 };
 struct BSShaderAccumulator {
   CullingMethods *methods;
@@ -2660,10 +2660,10 @@ void AccumulatePassesFromArena_CullingJob(WorkQueue *arArena, BSShaderAccumulato
       RenderObject *pobj = work->objects[iobj];
 
       if (work->visible[iobj].finish)
-        apAccumulator->methods->resetBound(apAccumulator);
+        apAccumulator->methods->StopGroupingAlphas(apAccumulator);
       if (work->visible[iobj].start) {
         if (BSShaderAccumulator_IsGroupingAlphas(apAccumulator))
-          apAccumulator->methods->resetBound(apAccumulator);
+          apAccumulator->methods->StopGroupingAlphas(apAccumulator);
         if (pobj->m_pkParent)
           apAccumulator->methods->setBound(apAccumulator, &pobj->m_pkParent->worldBound,
                                      false);
@@ -2702,7 +2702,7 @@ void AccumulatePassesFromArena_CullingJob(WorkQueue *arArena, BSShaderAccumulato
           }
           if (visible) {
             bcombinedaccumulated = true;
-            apAccumulator->methods->append(apAccumulator, pcombined);
+            apAccumulator->methods->RegisterObject(apAccumulator, pcombined);
           }
           if (iobj + remaining + (icombinedoffset < 0) <= work->count) {
             iobj += pcombined->instanceCount -
@@ -2718,22 +2718,22 @@ void AccumulatePassesFromArena_CullingJob(WorkQueue *arArena, BSShaderAccumulato
       } else if (work->visible[iobj].result | work->visible[iobj].flagged) {
         if (anonymous_namespace_AccumulatePassesFromArena_idothis_CullingJob && pobj->ucType == 10) {
           if (!apAccumulator->m_pkCamera || BSMultiStreamInstanceTriShape_CullGroups(pobj, work, apAccumulator->m_pkCamera)) {
-            apAccumulator->methods->append(apAccumulator, pobj);
+            apAccumulator->methods->RegisterObject(apAccumulator, pobj);
           }
         } else if (pobj->ucType == 14) {
           if (pobj->GetRTTI() == &NVFlex_DebrisInstanceGroup_ms_RTTI) {
             if (NVFlex_DebrisInstanceGroup_CullInstances_BSCuller(pobj, work)) {
-              apAccumulator->methods->append(apAccumulator, pobj);
+              apAccumulator->methods->RegisterObject(apAccumulator, pobj);
             }
           } else if (pobj->ucType == 14) {
             if (BSInstanceGroup_CullInstances(pobj, work)) {
-              apAccumulator->methods->append(apAccumulator, pobj);
+              apAccumulator->methods->RegisterObject(apAccumulator, pobj);
             }
           } else {
-            apAccumulator->methods->append(apAccumulator, pobj);
+            apAccumulator->methods->RegisterObject(apAccumulator, pobj);
           }
         } else {
-          apAccumulator->methods->append(apAccumulator, pobj);
+          apAccumulator->methods->RegisterObject(apAccumulator, pobj);
         }
       }
     }
@@ -3403,7 +3403,7 @@ namespace ns_NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3424,7 +3424,7 @@ NiPointer_NiAccumulator* NiPointer_NiAccumulator_operator_assign_BSCullingProces
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

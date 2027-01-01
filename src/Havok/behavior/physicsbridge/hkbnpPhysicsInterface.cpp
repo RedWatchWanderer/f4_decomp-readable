@@ -4632,13 +4632,13 @@ struct ResourceVTable {
     void* unk00;
     void* unk08;
     void* unk10;
-    void (*unk18)(hkObjectResource* resource);
+    void (*deleteThisReferencedObject)(hkObjectResource* resource);
     void* unk20;
     void* unk28;
     void* unk30;
     void* unk38;
     void* unk40;
-    LocalFrame* (*unk48)(hkObjectResource* resource, const char* name, void* context);
+    LocalFrame* (*stealContentsPointer)(hkObjectResource* resource, const char* name, void* context);
 };
 
 struct RefCount {
@@ -4658,7 +4658,7 @@ struct GlobalVTable {
     void* unk08;
     void* unk10;
     void* unk18;
-    void* (*unk20)(GlobalObject* global);
+    void* (*getTypeInfoRegistry)(GlobalObject* global);
 };
 
 struct GlobalObject {
@@ -4683,10 +4683,10 @@ LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(StreamReader* reader, ErrorD
     hkObjectResource* resource = hkSerializeUtil_loadOnHeap_hkStreamReader(reader, errorOut, options);
     if (resource != 0) {
         GlobalObject* global = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-        void* context = global->vtable->unk20(global);
+        void* context = global->vtable->getTypeInfoRegistry(global);
         ResourceVTable* vtable = resource->vtable;
         char const* name = hkClass_getName(&hkLocalFrame_staticClass());
-        object = vtable->unk48(resource, name, context);
+        object = vtable->stealContentsPointer(resource, name, context);
 
         if (resource->refCount.flags != 0) {
             uint32_t oldCount;
@@ -4697,7 +4697,7 @@ LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(StreamReader* reader, ErrorD
             } while (_InterlockedCompareExchange((long*)&resource->refCount, (long)newCount, (long)oldCount) != (long)oldCount);
 
             if ((uint16_t)newCount == 0)
-                resource->vtable->unk18(resource);
+                resource->vtable->deleteThisReferencedObject(resource);
         }
     }
     return object;

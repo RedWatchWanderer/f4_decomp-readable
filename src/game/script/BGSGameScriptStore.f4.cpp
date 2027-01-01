@@ -123,7 +123,7 @@ struct VMMethods {
   bool (*GetScriptObjectType)(IVirtualMachine *, const BSFixedString &,
                               BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &);
   void *scriptOperations[52];
-  void (*PostError)(IVirtualMachine *, const ICachedErrorMessage &, unsigned);
+  void (*PostCachedErrorToLogger)(IVirtualMachine *, const ICachedErrorMessage &, unsigned);
 };
 class IVirtualMachine {
 public:
@@ -182,7 +182,7 @@ void PreloadScriptArchive(BSScript::IVirtualMachine &arkVM) {
     }
   } else {
     BSScript::Internal::CachedErrorMessageImpl<const char *> error("Failed to load script order file - initial load time may be slow");
-    arkVM.methods->PostError(&arkVM, error, 1);
+    arkVM.methods->PostCachedErrorToLogger(&arkVM, error, 1);
   }
 }
 } // namespace GameScript

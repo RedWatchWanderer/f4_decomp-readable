@@ -6694,7 +6694,7 @@ public:
     VSLOT(80) VSLOT(81) VSLOT(82) VSLOT(83) VSLOT(84) VSLOT(85) VSLOT(86) VSLOT(87) VSLOT(88) VSLOT(89)
     VSLOT(90) VSLOT(91)
     virtual void* GetCurrentProcess();          // +0x2e0
-    virtual void UpdateProcess(bool abFlag);    // +0x2e8
+    virtual void SetCurrentScene(bool abFlag);    // +0x2e8
     VSLOT(94) VSLOT(95) VSLOT(96) VSLOT(97) VSLOT(98) VSLOT(99)
     VSLOT(100) VSLOT(101) VSLOT(102) VSLOT(103) VSLOT(104) VSLOT(105) VSLOT(106) VSLOT(107) VSLOT(108) VSLOT(109)
     VSLOT(110) VSLOT(111) VSLOT(112) VSLOT(113) VSLOT(114) VSLOT(115) VSLOT(116) VSLOT(117) VSLOT(118) VSLOT(119)
@@ -6849,7 +6849,7 @@ bool DisableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IV
                         {
                             if (pact->kUpdateLock.TryLock())
                             {
-                                pact->UpdateProcess(false);
+                                pact->SetCurrentScene(false);
                                 pact->kUpdateLock.Unlock();
                             }
                         }
@@ -8328,7 +8328,7 @@ namespace BSScript
 struct IVirtualMachineVtbl
 {
 	char	pad000[0x1e0];
-	void	(*ReportError)(void* aThis, BSScript::ICachedErrorMessage* apError, uint32_t auiStackID, int32_t aeSeverity);
+	void	(*PostCachedErrorToLogger)(void* aThis, BSScript::ICachedErrorMessage* apError, uint32_t auiStackID, int32_t aeSeverity);
 };
 
 namespace BSScript
@@ -8351,7 +8351,7 @@ namespace GameScript
 				return apSelf->GetDistanceFromReference(arg1, true, false);
 			} else {
 				BSScript::Internal::CachedErrorMessageImpl<const char*> error("Cannot calculate distance between and object and None");
-				apVM->vtbl->ReportError(apVM, &error, auiStackID, 2);
+				apVM->vtbl->PostCachedErrorToLogger(apVM, &error, auiStackID, 2);
 				return 3.402823466e+38f;
 			}
 		}

@@ -226,7 +226,7 @@ struct BSPathingStreamWrite
     virtual void Unk10();
     virtual void Unk18();
     virtual void WriteCount(uint32_t value);
-    virtual void WriteUInt(uint32_t value);
+    virtual void DoWrite(uint32_t value);
     virtual void Unk30();
     virtual void Unk38();
     virtual void Unk40();
@@ -286,8 +286,8 @@ struct BSPathingSolution
 void BSPathingSolution::BSPathingSolution_Write(BSPathingStreamWrite& arStream)
 {
     BSPathingStream_Trait_Write_BSVirtualPathingNode(&arStream, &header);
-    arStream.WriteUInt(iFirstLoadedVirtualNodeIndex);
-    arStream.WriteUInt(iLastLoadedVirtualNodeIndex);
+    arStream.DoWrite(iFirstLoadedVirtualNodeIndex);
+    arStream.DoWrite(iLastLoadedVirtualNodeIndex);
     uint32_t count = CurrentPathingNodes.iSize;
     arStream.WriteCount(count);
     for (uint32_t i = 0; i < count; ++i)

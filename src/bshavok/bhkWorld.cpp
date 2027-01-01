@@ -3070,7 +3070,7 @@ struct bhkNPCollisionObject;
 struct PhysicsDispatch
 {
     void* inheritedMethods[48];
-    void (*setFlags)(bhkNPCollisionObject* object, uint32_t flags);
+    void (*SetCollisionFilterInfo)(bhkNPCollisionObject* object, uint32_t flags);
 };
 
 struct bhkNPCollisionObject
@@ -3098,7 +3098,7 @@ void bhkWorld_DoEnableCollision(bhkNPCollisionObject* object, const ObjectRecDat
             flags |= inactiveFlag;
         else
             flags &= ~inactiveFlag;
-        object->dispatch->setFlags(object, flags);
+        object->dispatch->SetCollisionFilterInfo(object, flags);
     }
 }
 }   // namespace ns_bhkWorld_DoEnableCollision
@@ -6503,9 +6503,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    NiAVObject* (*getOwner)(NiAVObject* self);
+    NiAVObject* (*IsNode)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(NiAVObject* self);
+    void* (*IsbhkNPCollisionObject)(NiAVObject* self);
 };
 
 struct NiAVObject {
@@ -6527,13 +6527,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16(NiAVObject* apAVObject
     int result = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = bhkWorld_lambda_298d2b16_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -9577,7 +9577,7 @@ struct hknpScaledConvexShape;
 struct RefThingVtable
 {
     void* m_pUnused[3];
-    void (*m_pDeleteThis)(hknpScaledConvexShape* aSelf);
+    void (*deleteThisReferencedObject)(hknpScaledConvexShape* aSelf);
 };
 
 // The reference-counted thing the owner holds.  src: reasoned name
@@ -9617,7 +9617,7 @@ void DeferredPhysicsWorld_hknpBSScaleConvexShapeCommand_dtor(hknpBSScaleConvexSh
     {
         long value = DecRef16(&thing->m_memSizeAndRefCount);
         if ((value & 0xFFFF) == 0)
-            thing->m_pVtable->m_pDeleteThis(thing);
+            thing->m_pVtable->deleteThisReferencedObject(thing);
     }
     self->spScaledConvexShape = NULL;
 }
@@ -13003,7 +13003,7 @@ public:
 
 struct bhkNPCollisionObject {
     virtual void unknownVirtual();
-    virtual void decRef();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -13034,7 +13034,7 @@ void BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, 
                         {
                             uint32_t newRefCount = _InterlockedDecrement(&object->refCount);
                             if (newRefCount == 0)
-                                object->decRef();
+                                object->DeleteThis();
                         }
                         ++items;
                     } while (--n != 0);

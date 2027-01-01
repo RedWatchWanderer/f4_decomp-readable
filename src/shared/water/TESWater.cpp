@@ -2430,7 +2430,7 @@ public:
     virtual void unknown150();
     virtual void unknown158();
     virtual void unknown160();
-    virtual void unknown168(uint32_t);
+    virtual void SetAppCulled(uint32_t);
 };
 
 struct TESWaterObject
@@ -2462,7 +2462,7 @@ bool TESWaterSystem::EnableWaterSystem()
         for (uint32_t index = 0; index < WaterObjects_iSize; ++index)
         {
             TESWaterObject* element = WaterObjects_pBuffer[index];
-            element->spWaterObject->unknown168(0);
+            element->spWaterObject->SetAppCulled(0);
         }
         return true;
     }
@@ -5229,7 +5229,7 @@ namespace ns_NiPointer_BSCubeMapCamera_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5250,7 +5250,7 @@ NiPointer_BSCubeMapCamera* NiPointer_BSCubeMapCamera_operator_assign(NiPointer_B
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5283,7 +5283,7 @@ namespace ns_NiPointer_TESWaterDisplacement_operator_assign_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5304,7 +5304,7 @@ NiPointer_TESWaterDisplacement* NiPointer_TESWaterDisplacement_operator_assign_2
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5371,7 +5371,7 @@ namespace ns_NiPointer_TESWaterReflections_operator_assign_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5392,7 +5392,7 @@ NiPointer_TESWaterReflections* NiPointer_TESWaterReflections_operator_assign_2(N
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5422,7 +5422,7 @@ struct Vtbl {
     uint8_t unk00[0x20];
     void* (*unk20)(void*);
     uint8_t unk28[0x28];
-    void* (*unk50)(void*);
+    void* (*IsTriShape)(void*);
 };
 
 struct Obj {
@@ -5441,7 +5441,7 @@ struct Vtbl2 {
 
 extern "C" int DoAddWater_operator_call(DoAddWater* self, Obj* apAVObject)
 {
-    void* r = apAVObject->vtbl->unk50(apAVObject);
+    void* r = apAVObject->vtbl->IsTriShape(apAVObject);
     void* rdi = r;
     if (r != nullptr) {
         void* pprop = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x138);
@@ -8557,7 +8557,7 @@ typedef void (*RegisterEntry)(Registry*, Registration*);
 struct RegistryDispatch
 {
     void* destructor;
-    RegisterEntry registerEntry;
+    RegisterEntry Add;
 };
 
 struct Registry
@@ -8580,7 +8580,7 @@ void init_TESWaterSystem_bReflectLODObjects()
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     Registry* registry = SettingT_INISettingCollection_pCollection;
-    registry->dispatchTable->registerEntry(registry, &TESWaterSystem_bReflectLODObjects);
+    registry->dispatchTable->Add(registry, &TESWaterSystem_bReflectLODObjects);
     *context = previous;
     atexit_atonexit(atexit_TESWaterSystem_bReflectLODObjects);
 }

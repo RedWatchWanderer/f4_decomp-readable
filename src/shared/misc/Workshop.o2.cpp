@@ -6353,12 +6353,12 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
 layout::BSFile* BSFile_operator_shr(layout::BSFile* arg1, uint64_t arg2)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_12*>(arg1)->Invoke(arg2, 4);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_12*>(arg1)->DoRead(arg2, 4);
     arg1->m_uiAbsoluteCurrentPos = (arg1->m_uiAbsoluteCurrentPos + callResult1);
     arg1->uiResult = callResult1;
     return arg1;
@@ -6571,7 +6571,7 @@ struct ScrapSetShim {
 
 struct ScrapSetNodeVtable {
     char pad00[0x460];
-    TESObjectREFR* (*Visit)(void* self, TESObjectREFR* value);
+    TESObjectREFR* (*Get3D)(void* self, TESObjectREFR* value);
 };
 
 struct ScrapSetNode {
@@ -6592,7 +6592,7 @@ BSContainer::ForEachResult BSTScrapSet_TESObjectREFR_ptr_SetForEachConstShimFunc
     ScrapSetNode* node = (ScrapSetNode*)akKey;
     if (node != nullptr) {
         TESObjectREFR* value = shim->lambda->value;
-        TESObjectREFR* result = node->vtable->Visit(node, value);
+        TESObjectREFR* result = node->vtable->Get3D(node, value);
         BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5(result, &value);
     }
     return (BSContainer::ForEachResult)1;

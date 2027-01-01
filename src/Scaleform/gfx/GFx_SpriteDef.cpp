@@ -860,7 +860,7 @@ extern char Scaleform_GFx_Resource_vftable;
 
 struct AllocVtbl {
     void* reserved[12];
-    void (*deallocate)(void* self, void* ptr);
+    void (*Free)(void* self, void* ptr);
 };
 
 struct Allocator {
@@ -890,8 +890,8 @@ void Scaleform_GFx_SpriteDef_dtor(SpriteDef* self, unsigned int destructorFlags)
     for (; i < self->count; ++i) {
         Scaleform_GFx_TimelineDef_Frame_DestroyTags(&self->elements[i]);
     }
-    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->deallocate(Scaleform_Memory_pGlobalHeap, self->spare);
-    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->deallocate(Scaleform_Memory_pGlobalHeap, self->elements);
+    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->Free(Scaleform_Memory_pGlobalHeap, self->spare);
+    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->Free(Scaleform_Memory_pGlobalHeap, self->elements);
     Scaleform_HashSetBase_dtor_StringLH_HashNode_uint(&self->lock);
     self->vtable = &Scaleform_GFx_Resource_vftable;
 }
@@ -4692,7 +4692,7 @@ public:
     virtual void ReservedSlot29() = 0;
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SetBackgroundColor(uint64_t) = 0;
 };
 
 uint64_t Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(layout::MovieImpl* self, uint64_t color)
@@ -4700,7 +4700,7 @@ uint64_t Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(layout::MovieImpl* self
     uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(color);
     outputValue1 = value1;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(self)->SetBackgroundColor(reinterpret_cast<uintptr_t>(&outputValue1));
     self->Flags = (self->Flags | 0x20000);
     return callResult1;
 }

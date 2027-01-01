@@ -650,7 +650,7 @@ struct Float118 {
 // The relevant part of the Actor vtable: the two slots reached by this function.
 struct ActorVTable {
     char unk00[0x458];
-    Float118* (*slot458)(void* self, bool which);
+    Float118* (*Get3D)(void* self, bool which);
     Float118* (*slot460)(void* self);
 };
 
@@ -673,10 +673,10 @@ void Actor_SetAlpha(Actor* self, float afNewAlpha) {
     AIProcess_SetMaxAlpha(self->pCurrentProcess, afNewAlpha);
 
     if (self == TESObjectREFR_pPlayerRefr) {
-        Float118* result = self->vtable->slot458(self, false);
+        Float118* result = self->vtable->Get3D(self, false);
         if (result)
             result->value = afNewAlpha;
-        result = self->vtable->slot458(self, true);
+        result = self->vtable->Get3D(self, true);
         if (result)
             result->value = afNewAlpha;
     } else {
@@ -2713,7 +2713,7 @@ struct CastAliasSpellVisitor {
 
 struct InstanceDataVTable {
     char pad[0x38];
-    EnchantmentArray* (*getEnchantments)(void* self);
+    EnchantmentArray* (*GetEnchantmentArray)(void* self);
 };
 
 struct InstanceData {
@@ -2852,7 +2852,7 @@ void Actor::CastPermanentMagic(bool abActorBase, bool abEvery)
             InstanceData* pinstdata = ExtraDataList_GetInstanceData(this->spExtraList);
             if (pinstdata != nullptr)
             {
-                EnchantmentArray* enchantments = pinstdata->vftable->getEnchantments(pinstdata);
+                EnchantmentArray* enchantments = pinstdata->vftable->GetEnchantmentArray(pinstdata);
                 if (enchantments != nullptr)
                 {
                     TESBoundObject* psource = TESObjectREFR_GetOriginalObjectReference(this);
@@ -11574,7 +11574,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t, uint32_t, uint64_t, uint8_t) = 0;
+    virtual uint64_t CheckCast(uint64_t, uint32_t, uint32_t, uint64_t, uint8_t) = 0;
 };
 
 bool CheckCastMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t apCaster)
@@ -11584,7 +11584,7 @@ bool CheckCastMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t apCaster)
         const uint64_t value211 = *reinterpret_cast<const uint64_t*>(apCaster);
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(arg1 + 0x9);
         const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult481 = reinterpret_cast<DispatchInterface_30*>(apCaster)->Invoke(value291, static_cast<uint32_t>(value241), 0, value171, 0);
+        const uint64_t callResult481 = reinterpret_cast<DispatchInterface_30*>(apCaster)->CheckCast(value291, static_cast<uint32_t>(value241), 0, value171, 0);
         *reinterpret_cast<uint8_t*>(arg1 + 0x8) = static_cast<uint8_t>(callResult481);
     }
     const uint8_t value571 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);

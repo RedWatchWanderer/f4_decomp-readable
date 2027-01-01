@@ -3258,7 +3258,7 @@ namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_DefaultTree48Storage_Ra
 struct RaycastCollector
 {
     virtual void unk00() = 0;
-    virtual uint32_t calculate(int value, void* context, __m128& out) = 0;
+    virtual uint32_t processLeaf(int value, void* context, __m128& out) = 0;
 };
 
 struct WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage
@@ -3305,7 +3305,7 @@ void hkcdTreeQueries_UnaryTrampoline_processLeaf_RayCastWrapper(void* tree, void
 
     __m128 out = _mm_shuffle_ps(original, original, 0xff);
     int value = ((ValueHolder*)valueHolderAddress)->value;
-    uint32_t result = object->calculate(value, context, out);
+    uint32_t result = object->processLeaf(value, context, out);
     holder->m_hasHit |= result;
 
     __m128 fresh = query->m_ray_m_direction;

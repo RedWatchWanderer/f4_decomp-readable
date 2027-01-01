@@ -241,7 +241,7 @@ struct TESForm;
 // Virtual table of the tracked form; only the slot used here is named.
 struct TrackedFormVtbl {
     void* earlierSlots[46];
-    bool (*IsActive)(TESForm* form); // 170
+    bool (*IsBoundObject)(TESForm* form); // 170
 };
 
 // The globally tracked form.
@@ -258,7 +258,7 @@ bool TESObjectREFR_HasObjectId(void* owner, uint32_t formID, void* extra);
 bool IsTrackedFormActiveForOwner(void* arActor)
 {
     TESForm* pstimpak = StimpakObject_pForm;
-    if (pstimpak && pstimpak->vtable->IsActive(pstimpak) && TESObjectREFR_HasObjectId(arActor, pstimpak->iFormID, 0)) {
+    if (pstimpak && pstimpak->vtable->IsBoundObject(pstimpak) && TESObjectREFR_HasObjectId(arActor, pstimpak->iFormID, 0)) {
         return true;
     }
     return false;
@@ -394,7 +394,7 @@ namespace ns_ActorUtils_IsReconScopeTarget {
 // The sub-object's vtable: slot 1 takes the payload and a flag.  src: reasoned name
 struct SubVtbl {
     void* m_pad00;                                        // +0x00
-    void (*slot1)(void* self, void* pPayload, uint32_t uFlags);  // +0x08
+    void (*HasKeyword)(void* self, void* pPayload, uint32_t uFlags);  // +0x08
 };
 
 // The sub-object at +0x50.  src: reasoned name
@@ -423,7 +423,7 @@ void ActorUtils_IsReconScopeTarget(Actor* arActor)
     Target* pTarget = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(arActor);
 
     SubObject* pSub = &arActor->m_kSub50;
-    pSub->m_pVtable->slot1(pSub, pTarget->m_pFieldBF8, 0);
+    pSub->m_pVtable->HasKeyword(pSub, pTarget->m_pFieldBF8, 0);
 }
 }   // namespace ns_ActorUtils_IsReconScopeTarget
 
@@ -3096,7 +3096,7 @@ public:
 
 struct ItemVTable {
     char pad[0x2b8];
-    TBO_InstanceData* (*getInst)(void* self);
+    TBO_InstanceData* (*GetBaseInstanceData)(void* self);
 };
 
 class TESBoundObject {
@@ -3136,7 +3136,7 @@ BSContainer::ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEa
             if (obj && obj->cFormType == 0x1d) {
                 TBO_InstanceData* data = it->GetInstanceData(0);
                 if (!data) {
-                    data = (obj->vt)->getInst(obj);
+                    data = (obj->vt)->GetBaseInstanceData(obj);
                 }
                 if (data) {
                     BGSTypedFormValuePair_ForEachPair_ResistanceCollection(target, data->pair);
@@ -4305,7 +4305,7 @@ struct ArmorData;
 struct ArmorDispatch
 {
     void (*operations[0x2b8 / sizeof(void*)])();
-    ArmorInstance* (*getDefaultInstance)(Armor* armor);
+    ArmorInstance* (*GetBaseInstanceData)(Armor* armor);
 };
 
 struct Armor
@@ -4339,7 +4339,7 @@ uint32_t ResistanceCollection_operator_call_BGSInventoryItem(ArmorVisitor* visit
     {
         ArmorInstance* pinstanceData = BGSInventoryItem_GetInstanceData(arEquippedItem, 0);
         if (!pinstanceData)
-            pinstanceData = pobj->dispatch->getDefaultInstance(pobj);
+            pinstanceData = pobj->dispatch->GetBaseInstanceData(pobj);
         if (pinstanceData)
             BGSTypedFormValuePair_ForEachPair_ResistanceCollection(visitor, pinstanceData->armorData);
     }

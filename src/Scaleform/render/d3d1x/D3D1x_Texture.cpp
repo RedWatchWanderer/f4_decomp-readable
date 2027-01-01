@@ -1747,7 +1747,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf12();
     virtual void vf13();
-    virtual void* vf14(TextureManager*, int, void*);
+    virtual void* AllocAutoHeap(TextureManager*, int, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1764,7 +1764,7 @@ int32_t Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface(TextureM
     {
         uint32_t tmp;
         tmp = 0x48;
-        result = Scaleform_Memory_pGlobalHeap->vf14(apArg1, 0x48, &tmp);
+        result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(apArg1, 0x48, &tmp);
     }
     void* value3;
     value3 = result;

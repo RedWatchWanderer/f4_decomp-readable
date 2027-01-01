@@ -218,7 +218,7 @@ extern "C" void NiParticles_SaveBinary(void* self);
 // The stream's virtual table: the writer entry at 0x30.  src: reasoned name
 struct StreamVTable {
     void* pad000[0x30 / 8];
-    uint64_t (*write)(Stream* stream, const void* data, uint32_t size);  // 0x30
+    uint64_t (*DoWrite)(Stream* stream, const void* data, uint32_t size);  // 0x30
 };
 
 // The stream the object state is written to.  src: reasoned name
@@ -230,7 +230,7 @@ struct Stream {
 // The serializer's virtual table: the child visitor at 0x58.  src: reasoned name
 struct SerializerVTable {
     void* pad000[0x58 / 8];
-    void (*visit)(Serializer* self, void* child);  // 0x58
+    void (*SaveLinkID)(Serializer* self, void* child);  // 0x58
 };
 
 // What the writer is attached to: its vtable, the state flag at 0x19e, the value at 0x180,
@@ -268,17 +268,17 @@ void NiParticleSystem_SaveBinary(Writer* self, Serializer* serializer)
 
     uint8_t flag = self->m_bWorldSpace;
     Stream* stream = serializer->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->vtable->write(stream, &flag, 1);
+    stream->m_uiAbsoluteCurrentPos += stream->vtable->DoWrite(stream, &flag, 1);
 
     uint32_t value = self->m_kModifierList_m_kAllocator;
     stream = serializer->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->vtable->write(stream, &value, 4);
+    stream->m_uiAbsoluteCurrentPos += stream->vtable->DoWrite(stream, &value, 4);
 
     ChildNode* kIter = (ChildNode*)self->m_kModifierList_m_pkHead;
     while (kIter != NULL) {
         void*& child = kIter->child;
         kIter = kIter->next;
-        serializer->vtable->visit(serializer, child);
+        serializer->vtable->SaveLinkID(serializer, child);
     }
 }
 
@@ -1767,7 +1767,7 @@ OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** 
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1788,7 +1788,7 @@ RefCell42a* NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2(RefCell4
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

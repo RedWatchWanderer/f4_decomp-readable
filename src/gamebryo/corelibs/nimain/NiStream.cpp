@@ -2066,7 +2066,7 @@ struct OutStream3 {
     virtual void Seek(uint64_t delta);
     virtual uint64_t GetPosition();
     virtual void v4(); virtual void v5();
-    virtual uint64_t v30(const uint32_t* val, uint32_t sz);
+    virtual uint64_t DoWrite(const uint32_t* val, uint32_t sz);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -2085,7 +2085,7 @@ bool write_u32_arr(WriterObj* self, uint64_t auiStartOffset) {
     for (uint32_t ui = 0; ui < self->m_kObjectSizes_m_uiSize; ++ui) {
         uint32_t val = self->m_kObjectSizes_m_pBase[ui];
         OutStream3* s = self->m_pkOstr;
-        s->m_uiAbsoluteCurrentPos += s->v30(&val, 4);
+        s->m_uiAbsoluteCurrentPos += s->DoWrite(&val, 4);
     }
     return true;
 }

@@ -792,7 +792,7 @@ public:
         void* destructor;
         void (*DeleteThis)(bhkNPCollisionObject*);
         void* methods[0x170 / 8 - 2];
-        void (*SetWorld)(bhkNPCollisionObject*, bhkWorld*);
+        void (*AddToWorld)(bhkNPCollisionObject*, bhkWorld*);
     };
     void* operator new(size_t size) { return AllocateFromManager(size); }
     bhkNPCollisionObject(unsigned int systemBodyIndex, bhkPhysicsSystem& system);
@@ -857,7 +857,7 @@ BGSWaterCollisionManager::AutoWater::AutoWater(const hkAabb& arAabb, bhkWorld& a
             if (!count) previous->vtable->DeleteThis(previous);
         }
     }
-    spColObj->vtable->SetWorld(spColObj, &arPhysicsWorld);
+    spColObj->vtable->AddToWorld(spColObj, &arPhysicsWorld);
     WorldLock lock(&arPhysicsWorld);
     hknpBSWorld* world = arPhysicsWorld.spWorldNP;
     hkSignal2_subscribe_AutoWater(&hknpWorld_getEventSignal_hknpBodyId(world,hknpEventType::TRIGGER,spColObj->GetBodyId()),this,&BGSWaterUpdateI::onTriggerEvent,"AutoWater");

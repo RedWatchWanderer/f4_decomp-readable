@@ -3077,7 +3077,7 @@ struct bhkNPCollisionObject;
 
 struct TargetVTable {
     char pad[0x180];
-    void (*applyFlags)(bhkNPCollisionObject* obj, uint32_t flags);
+    void (*SetCollisionFilterInfo)(bhkNPCollisionObject* obj, uint32_t flags);
 };
 
 struct bhkNPCollisionObject {
@@ -3093,7 +3093,7 @@ int BSDismember_lambda_96b1420a_helper_func_cdecl(bhkNPCollisionObject* obj) {
     uint32_t flags;
     bhkNPCollisionObject_GetCollisionFilterInfo(obj, &flags);
     flags |= (1u << 14);
-    obj->vtable->applyFlags(obj, flags);
+    obj->vtable->SetCollisionFilterInfo(obj, flags);
     return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_96b1420a_helper_func_cdecl
@@ -4820,9 +4820,9 @@ struct ShaderProperty {
 struct Geometry;
 struct GeometryMethods {
   void *baseMethods[45];
-  void (*setState)(Geometry *, unsigned);
+  void (*SetAppCulled)(Geometry *, unsigned);
   void *geometryMethods[13];
-  void *(*getData)(Geometry *);
+  void *(*GetSegmentData)(Geometry *);
 };
 struct Geometry {
   GeometryMethods *methods;
@@ -4899,8 +4899,8 @@ int BSDismember_lambda_ee2718ad_operator_call(Context *context, BSDismember_Seve
       BSVisit_TraverseScenegraphGeometries_lambda_d67a0c70(spdata->spLimb, &visitor);
     }
   }
-  spdata->spLimb->methods->setState(spdata->spLimb, 0);
-  BSGeometrySegmentData_EnableAllSegments(spdata->spLimb->methods->getData(spdata->spLimb));
+  spdata->spLimb->methods->SetAppCulled(spdata->spLimb, 0);
+  BSGeometrySegmentData_EnableAllSegments(spdata->spLimb->methods->GetSegmentData(spdata->spLimb));
   BSDismember_AttachSkinPart(spdata->spLimb, *context->sprootBoneParent);
   return BSContainer::Continue;
 }
@@ -8959,9 +8959,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    NiAVObject* (*getOwner)(NiAVObject* self);
+    NiAVObject* (*IsNode)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(NiAVObject* self);
+    void* (*IsbhkNPCollisionObject)(NiAVObject* self);
 };
 
 struct NiAVObject {
@@ -8983,13 +8983,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_0f436a40(NiAVObject* apAVObject
     int econtrol = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             econtrol = BSDismember_lambda_0f436a40_operator_call(visitor, child);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int icount = owner->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -9010,9 +9010,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    NiAVObject* (*getOwner)(NiAVObject* self);
+    NiAVObject* (*IsNode)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(NiAVObject* self);
+    void* (*IsbhkNPCollisionObject)(NiAVObject* self);
 };
 
 struct NiAVObject {
@@ -9034,13 +9034,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_39606f33(NiAVObject* apAVObject
     int econtrol = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             econtrol = BSDismember_lambda_39606f33_operator_call(visitor, child);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int icount = owner->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -9266,9 +9266,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -9290,13 +9290,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_452de65a(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = BSDismember_lambda_452de65a_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -10846,7 +10846,7 @@ NiPointer_BSSubIndexTriShape& NiPointer_BSSubIndexTriShape::NiPointer_BSSubIndex
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -10867,7 +10867,7 @@ RefCell42a* NiPointer_BSSubIndexTriShape_operator_assign_BSDismember_2(RefCell42
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

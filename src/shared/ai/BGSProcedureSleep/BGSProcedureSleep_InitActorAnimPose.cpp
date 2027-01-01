@@ -73,7 +73,7 @@ struct ActorMethods {
     void *inherited[145];
     TESRace *(*GetRace)(Actor *);
     void *actorMethods[59];
-    void (*UseFurniture)(Actor *, TESObjectREFR *, unsigned);
+    void (*PutActorInChairBedQuick)(Actor *, TESObjectREFR *, unsigned);
 };
 struct StateMethods {
     void *inherited[35];
@@ -255,7 +255,7 @@ void BGSProcedureSleep::InitActorAnimPose(BGSProcessContext &arContext) const {
                 ObjectRefHandle target = hfurniture;
                 AIProcess_SetTarget(pproc, pActor, &target);
                 if (bOccupied)
-                    (*reinterpret_cast<ActorMethods **>(pActor))->UseFurniture(pActor, pFurniture, iindex);
+                    (*reinterpret_cast<ActorMethods **>(pActor))->PutActorInChairBedQuick(pActor, pFurniture, iindex);
                 else
                     AIProcess_SetSitSleepState(pActor->pCurrentProcess, pActor, rexecState->bSleep ? SS_SLEEPING : SS_SITTING);
                 return;

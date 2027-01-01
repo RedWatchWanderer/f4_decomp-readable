@@ -187,7 +187,7 @@ public:
     virtual void Unk09();
     virtual void Unk0A();
     virtual void Unk0B();
-    virtual void Unk0C();  // 60
+    virtual void ScheduleGC();  // 60
 };
 
 struct MovieImpl {
@@ -201,7 +201,7 @@ struct MovieImpl {
 
 void MovieImpl::Scaleform_GFx_MovieImpl_ScheduleGC()
 {
-    inner->Unk0C();
+    inner->ScheduleGC();
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ScheduleGC
 
@@ -2355,7 +2355,7 @@ public:
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk0A();
-    virtual void Unk0B();  // 58
+    virtual void SuspendGC();  // 58
 };
 
 struct Object_14210a860 {
@@ -2369,7 +2369,7 @@ struct Object_14210a860 {
 
 void Object_14210a860::Scaleform_GFx_MovieImpl_SuspendGC()
 {
-    inner->Unk0B();
+    inner->SuspendGC();
 }
 
 // @f4 0x14210a870  Scaleform/kernel/sf_alg.h:911

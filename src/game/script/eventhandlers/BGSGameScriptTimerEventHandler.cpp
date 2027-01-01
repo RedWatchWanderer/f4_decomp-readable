@@ -5750,7 +5750,7 @@ class Callable {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void* Slot02(int* first, float* second);
+    virtual void* _Do_call(int* first, float* second);
 };
 
 struct std__Func_class {
@@ -5765,7 +5765,7 @@ void* std_Func_class_operator_call_BSContainer_uint(const std__Func_class* funct
     if (!impl) {
         std::_Xbad_function_call();
     }
-    return impl->Slot02(&_Vx0, &_Vx1);
+    return impl->_Do_call(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSContainer_uint
 

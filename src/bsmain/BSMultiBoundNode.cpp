@@ -770,7 +770,7 @@ public:
     virtual void QType();
     virtual void QMultiBoundRadius();
     virtual bool unknown150(const BSMultiBound& bound);
-    virtual bool unknown158(const NiBound& bound);
+    virtual bool CheckBound(const NiBound& bound);
 };
 
 // src: RTTI (BSMultiBound); the field as the NIF format names it (src: nif.xml (NifTools), Data).
@@ -793,7 +793,7 @@ public:
 
 bool BSMultiBoundNode::BSMultiBoundNode_CheckBound_NiBound(const NiBound& aTargetBound)
 {
-    return spMultiBound->spShape->unknown158(aTargetBound);
+    return spMultiBound->spShape->CheckBound(aTargetBound);
 }
 }   // namespace ns_BSMultiBoundNode_CheckBound_NiBound
 
@@ -845,7 +845,7 @@ class BSMultiBoundShape : public NiObject
 public:
     virtual void QType();
     virtual void QMultiBoundRadius();
-    virtual bool unknown150(const BSMultiBound& bound);
+    virtual bool CheckBound(const BSMultiBound& bound);
     virtual bool unknown158(const NiBound& bound);
 };
 
@@ -869,7 +869,7 @@ public:
 
 bool BSMultiBoundNode::BSMultiBoundNode_CheckBound_BSMultiBound(const BSMultiBound& aTargetBound)
 {
-    return spMultiBound->spShape->unknown150(aTargetBound);
+    return spMultiBound->spShape->CheckBound(aTargetBound);
 }
 }   // namespace ns_BSMultiBoundNode_CheckBound_BSMultiBound
 

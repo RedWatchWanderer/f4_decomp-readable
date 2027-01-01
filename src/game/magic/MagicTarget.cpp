@@ -6365,7 +6365,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t) = 0;
+    virtual uint64_t FinishLoadGame(uint64_t, uint64_t, uint64_t) = 0;
 };
 
 uint32_t MagicTarget_lambda_028c0d67_operator_call(uint64_t self, uint64_t arspEffect, uint64_t arbShouldDelete)
@@ -6377,7 +6377,7 @@ uint32_t MagicTarget_lambda_028c0d67_operator_call(uint64_t self, uint64_t arspE
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-    reinterpret_cast<DispatchInterface_24*>(value1)->Invoke(value4, arbShouldDelete, self);
+    reinterpret_cast<DispatchInterface_24*>(value1)->FinishLoadGame(value4, arbShouldDelete, self);
     return 1;
 }
 
@@ -8002,7 +8002,7 @@ public:
     virtual void unknown020();
     virtual void unknown028();
     virtual void unknown030();
-    virtual void unknown038(float value, bool flag);
+    virtual void EvaluateActiveStatus(float value, bool flag);
 };
 
 class ElementArray
@@ -8023,7 +8023,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_7d23c849()
     {
         Element* item = *element;
         if (item)
-            item->unknown038(0.0f, true);
+            item->EvaluateActiveStatus(0.0f, true);
     }
     return BSContainer::Continue;
 }

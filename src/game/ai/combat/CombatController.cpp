@@ -2708,7 +2708,7 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
-    virtual bool Ask();  // 07 (reasoned name)
+    virtual bool CheckLocation();  // 07 (reasoned name)
 };
 
 // src: reasoned name. An object with an optional helper at +0xf8.
@@ -2721,7 +2721,7 @@ struct HelperAtf8_7 {
 bool CombatController_CheckMovement_NiPoint3(HelperAtf8_7* object)
 {
     AskedHelperSlot7* helper = object->helper;
-    if (helper && !helper->Ask()) {
+    if (helper && !helper->CheckLocation()) {
         return false;
     }
     return true;
@@ -2737,7 +2737,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void Unk05();
-    virtual bool Ask();  // 06 (reasoned name)
+    virtual bool CheckLocation();  // 06 (reasoned name)
 };
 
 // src: reasoned name. An object with an optional helper at +0xf8.
@@ -2750,7 +2750,7 @@ struct HelperAtf8_6 {
 bool CombatController_CheckMovement_BGSWorldLocation(HelperAtf8_6* object)
 {
     AskedHelperSlot6* helper = object->helper;
-    if (helper && !helper->Ask()) {
+    if (helper && !helper->CheckLocation()) {
         return false;
     }
     return true;
@@ -3901,7 +3901,7 @@ public:
     virtual void v0a();
     virtual void CheckExactAim();
     virtual void GetTargetLocation();
-    virtual void Expire();
+    virtual void Update();
 
     uint8_t unk08[0x2c];
     uint32_t Flags;
@@ -3928,7 +3928,7 @@ void CombatController::CombatController_UpdateAimControllers() {
     for (uint32_t i = 0; i < AimControllerArray_iSize; ++i) {
         CombatAimController* effect = AimControllerArray_pBuffer[i];
         if (AITimer_fTimer - effect->UpdateTimer_fStartTime >= effect->UpdateTimer_fTargetTime && IsBitClear(effect->Flags, 1)) {
-            effect->Expire();
+            effect->Update();
         }
     }
     CombatController_UpdateAimLocation();
@@ -9290,7 +9290,7 @@ namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Clear {
 struct CombatArea
 {
     virtual void FirstVirtual() {}
-    virtual void ReleaseRef() {}
+    virtual void DeleteThis() {}
     long uiRefCount;
 };
 
@@ -9322,7 +9322,7 @@ void BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Clear(BSTArray_NiPointe
                 {
                     long oldCount = _InterlockedDecrement(&pObject->uiRefCount);
                     if (oldCount == 0)
-                        pObject->ReleaseRef();
+                        pObject->DeleteThis();
                 }
                 ++pBuffer;
             } while (--i != 0);

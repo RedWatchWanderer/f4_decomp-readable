@@ -1512,7 +1512,7 @@ struct AllocatorVtable {
     void* reserved1;
     void* reserved2;
     void* reserved3;
-    void (*Release)(void* allocator, void* block, uint32_t byteCount);
+    void (*bufFree)(void* allocator, void* block, uint32_t byteCount);
 };
 
 struct GlobalAllocator {
@@ -1541,7 +1541,7 @@ void hkBinaryTagfile_Header_dtor(Header* self)
     self->m_truePredicates_m_size = 0;
 
     if (static_cast<int32_t>(storedCapacity) >= 0) {
-        hkContainerHeapAllocator_s_alloc.vtable->Release(&hkContainerHeapAllocator_s_alloc, self->m_truePredicates_m_data, (storedCapacity & 0x3fffffffu) * 2u);
+        hkContainerHeapAllocator_s_alloc.vtable->bufFree(&hkContainerHeapAllocator_s_alloc, self->m_truePredicates_m_data, (storedCapacity & 0x3fffffffu) * 2u);
     }
 
     self->m_truePredicates_m_data = nullptr;

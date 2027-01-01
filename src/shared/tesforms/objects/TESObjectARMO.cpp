@@ -602,10 +602,10 @@ namespace ns_TESObjectARMO_InstanceData_Clear {
 extern "C" void BGSTypedFormValuePair_Clear(void* p);
 
 struct LocalVT {
-    void* s0; void* s1; void (*s2)(void* self); void* s3;
-    void* s4; void (*s5)(void* self); void* s6; void* s7;
-    void (*s8)(void* self); void* s9; void* s10;
-    void (*s11)(void* self);
+    void* s0; void* s1; void (*DeleteKeywordData)(void* self); void* s3;
+    void* s4; void (*DeleteBlockBashData)(void* self); void* s6; void* s7;
+    void (*DeleteEnchantmentArray)(void* self); void* s9; void* s10;
+    void (*DeleteMaterialSwapArray)(void* self);
 };
 
 struct InstanceData {
@@ -617,10 +617,10 @@ struct InstanceData {
 
 void InstanceData::Clear()
 {
-    vt->s5(this);
-    vt->s8(this);
-    vt->s11(this);
-    vt->s2(this);
+    vt->DeleteBlockBashData(this);
+    vt->DeleteEnchantmentArray(this);
+    vt->DeleteMaterialSwapArray(this);
+    vt->DeleteKeywordData(this);
     BGSTypedFormValuePair_Clear(&pDamageTypesA);
     BGSTypedFormValuePair_Clear(&pActorValuesA);
 }
@@ -5683,12 +5683,12 @@ class BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_O
 public:
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
-    virtual BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* unknown010() = 0;
+    virtual BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* GetPropertyName() = 0;
 };
 
 BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* BGSMod_Property_Bridge_GetViewablePropertyName_TESObjectARMO(BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Object* object)
 {
-    BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* result = object->unknown010();
+    BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* result = object->GetPropertyName();
     uint8_t code = result->unknown000;
     if (code == 0x65 || code == 0x70 || code == 0x76)
         return result + 2;

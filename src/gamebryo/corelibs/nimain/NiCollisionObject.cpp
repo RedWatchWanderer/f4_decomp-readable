@@ -244,7 +244,7 @@ struct SelfObject;
 // src: reasoned name
 struct SelfVtbl {
     void (*unknown00)(SelfObject*);       // +0x00
-    void (*release)(SelfObject*);         // +0x08
+    void (*DeleteThis)(SelfObject*);         // +0x08
     char pad10[0x140 - 0x10];
     void (*adopted)(SelfObject*, UserObject*);  // +0x140
 };
@@ -278,7 +278,7 @@ void NiCollisionObject_SetSceneGraphObject(SelfObject* self, UserObject* user)
     user->m_spCollisionObject = self;
 
     if (previous != NULL && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-        previous->vtbl->release(previous);
+        previous->vtbl->DeleteThis(previous);
 
     if (user->m_spCollisionObject != NULL && user->m_spCollisionObject->m_pkSceneObject != user)
         return user->m_spCollisionObject->vtbl->adopted(user->m_spCollisionObject, user);

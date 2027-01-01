@@ -6381,7 +6381,7 @@ struct ObjectVTable {
     void* pad000[0xa0 / 8];
     void* (*acquire)(NiAVObject*);          // +0xa0
     void* pad0a8[(0x168 - 0xa8) / 8];
-    void (*setActive)(NiAVObject*, bool);   // +0x168
+    void (*SetAppCulled)(NiAVObject*, bool);   // +0x168
 };
 
 struct NiAVObject {
@@ -6393,7 +6393,7 @@ struct NiAVObject {
 int TaskQueueInterface_lambda_49578dbc_helper_func_cdecl(NiAVObject* apObj)
 {
     if (apObj->vtable->acquire(apObj) != NULL)
-        apObj->vtable->setActive(apObj, true);
+        apObj->vtable->SetAppCulled(apObj, true);
 
     return BSVisit::Continue;
 }
@@ -7566,7 +7566,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetCollisionActive(bool active);  // 0x168
+    virtual void SetAppCulled(bool active);  // 0x168
 };
 
 // Array of child objects: data, capacity, count.
@@ -7631,7 +7631,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_93b8699e(NiAVObject* apAVObject, 
     int result = 0;
     if (apAVObject) {
         if (apAVObject->GetCollisionObject())
-            apAVObject->SetCollisionActive(false);
+            apAVObject->SetAppCulled(false);
         NiNode* node = apAVObject->IsNode();
         if (node) {
             uint32_t count = node->children.GetSize();
@@ -7902,7 +7902,7 @@ void BSTScatterTableBase_ConstIterator_dtor_NiPointer()
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -7923,7 +7923,7 @@ RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -8329,7 +8329,7 @@ namespace ns_BSPackedTaskQueue_Process {
 // The object's virtual table; slot 4 is the buffer predicate.  src: reasoned name
 struct ObjectVTable {
     void* m_pad000[4];
-    bool (*m_pMethod4)(void* self, void* buf);   // +0x20
+    bool (*TryPop)(void* self, void* buf);   // +0x20
 };
 
 // The object.  src: reasoned name
@@ -8349,7 +8349,7 @@ bool BSPackedTaskQueue::Process()
     bool more = true;
     while (more)
     {
-        more = m_pVTable->m_pMethod4(this, task);
+        more = m_pVTable->TryPop(this, task);
         if (more)
             pUnpackFunc(task);
     }

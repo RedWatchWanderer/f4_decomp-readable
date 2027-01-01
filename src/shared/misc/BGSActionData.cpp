@@ -158,7 +158,7 @@ struct BSHandleRefObject; // src: PDB 1.10.155
 struct RefCountVtbl // src: PDB 1.10.155
 {
     void (*dtr)(BSHandleRefObject* self);        // +0 dtr_NiRefObject
-    void (*deleteThis)(BSHandleRefObject* self); // +8 DeleteThis
+    void (*DeleteThis)(BSHandleRefObject* self); // +8 DeleteThis
 };
 
 struct BSHandleRefObject // src: PDB 1.10.155
@@ -204,7 +204,7 @@ void ActionInput::CopyTo(ActionInput& arDest)
         {
             BSHandleRefObject* handle = &oldRef->handleRef;
             if ((_InterlockedDecrement(&handle->m_uiRefCount) & 0x3FF) == 0)
-                handle->vftable->deleteThis(handle);
+                handle->vftable->DeleteThis(handle);
         }
     }
 
@@ -219,7 +219,7 @@ void ActionInput::CopyTo(ActionInput& arDest)
         {
             BSHandleRefObject* handle = &oldTarget->handleRef;
             if ((_InterlockedDecrement(&handle->m_uiRefCount) & 0x3FF) == 0)
-                handle->vftable->deleteThis(handle);
+                handle->vftable->DeleteThis(handle);
         }
     }
 

@@ -53531,7 +53531,7 @@ struct Timeline {
 struct DisplaySprite {
   struct Methods {
     void *prefix[66];
-    MovieDef *(*GetMovieDef)(DisplaySprite *);
+    MovieDef *(*GetResourceMovieDef)(DisplaySprite *);
   } *methods;
   unsigned RefCount;
   char state[260];
@@ -53637,7 +53637,7 @@ void MovieClip::scenesGet(SPtr<fl::Array> &result) {
   if (sprite->pDef->methods->GetType(sprite->pDef) == 2) {
     size_t cnt = 0;
     MovieDataDef *definition =
-        sprite->methods->GetMovieDef(sprite)->pBindData->pDataDef;
+        sprite->methods->GetResourceMovieDef(sprite)->pBindData->pDataDef;
     void *loadData = definition->pData;
     SceneInfo *scenes = static_cast<SceneInfo *>(Scaleform_GFx_MovieDataDef_LoadTaskData_GetScenes_GFx_MovieDef(loadData, &cnt));
     void *cls = lookup(StringData("flash.display.Scene"));

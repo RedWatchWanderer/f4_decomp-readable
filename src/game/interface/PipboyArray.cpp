@@ -137,7 +137,7 @@ struct Source {
 struct Unknown {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(void* out);
+    virtual void Serialize(void* out);
 };
 
 void Json_Value_ctor_ValueType(void* out, uint32_t index);
@@ -156,7 +156,7 @@ void PipboyArray_Serialize(Source* source, void* output)
         Json_Value_ctor_ValueType(parsed, Json::nullValue);
 
         Unknown* item = (Unknown*)source->Elements_pBuffer[i];
-        item->unk10(parsed);
+        item->Serialize(parsed);
 
         void* value = Json_Value_ctor_jsoncpp(other, parsed);
         Json_Value_operator_assign(Json_Value_operator_index_uint_jsoncpp(output, i), value);

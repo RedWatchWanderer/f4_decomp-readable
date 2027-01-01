@@ -3586,7 +3586,7 @@ struct BSFixedString {
 struct StreamVtbl {
     void (*dtor)(void* self, uint32_t flags);
     uint64_t f08[14];
-    bool (*GetName)(void* self, BSFixedString* out);
+    bool (*DoGetName)(void* self, BSFixedString* out);
 };
 
 struct Stream {
@@ -3655,7 +3655,7 @@ extern "C" uint32_t BSResource_EntryDBBase_DemandEntry_LipSynchAnimDB(void* self
     if (eaction == 1) {
         BSFixedString streamName;
         if (!apNameText || !apNameText[0]) {
-            if (pcurr->vtbl->GetName(pcurr, &streamName)) {
+            if (pcurr->vtbl->DoGetName(pcurr, &streamName)) {
                 apNameText = streamName.c_str();
             }
         }

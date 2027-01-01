@@ -1330,7 +1330,7 @@ namespace ns_NiPointer_NiLight_operator_assign_TESObjectREFR {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1351,7 +1351,7 @@ NiPointer_NiLight* NiPointer_NiLight_operator_assign_TESObjectREFR(NiPointer_NiL
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1915,9 +1915,9 @@ struct SceneDispatch
 {
     const void* destroy;
     const void* deleteThis;
-    const RuntimeType* (*getRuntimeType)(const SceneObject* object);
+    const RuntimeType* (*GetRTTI)(const SceneObject* object);
     const void* inheritedSlots[42];
-    void (*setFlag)(SceneObject* object, bool enabled);
+    void (*SetAppCulled)(SceneObject* object, bool enabled);
 };
 
 struct SceneObject
@@ -1938,14 +1938,14 @@ uint32_t CullAddonsFunctor::CullAddonsFunctor_operator_call(SceneObject* apNode)
 {
     if (apNode)
     {
-        const RuntimeType* type = apNode->dispatch->getRuntimeType(apNode);
+        const RuntimeType* type = apNode->dispatch->GetRTTI(apNode);
         if (type)
         {
             do
             {
                 if (type == &BSValueNode_ms_RTTI)
                 {
-                    apNode->dispatch->setFlag(apNode, bCull);
+                    apNode->dispatch->SetAppCulled(apNode, bCull);
                     return BSVisit::SkipChildren;
                 }
                 type = type->base;

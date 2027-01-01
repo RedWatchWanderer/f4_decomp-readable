@@ -83,7 +83,7 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
   void (*precedingMethods[27])();
-  void (*bindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
+  void (*BindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
 };
 struct PapyrusVM {
   const VMDispatch *methods;
@@ -229,19 +229,19 @@ void GameScript_BindTESImageSpaceModifierToScript(PapyrusVM **apVM) {
   typedef NativeFunction0<TESImageSpaceModifier, void> Remove;
   typedef NativeFunction1<StaticFunctionTag, void, float> StaticFade;
   MemoryContext registration(NativeRegistration);
-  (*apVM)->methods->bindNativeMethod(
+  (*apVM)->methods->BindNativeMethod(
       *apVM, new Apply("Apply", object, GameScript_mem_ImageSpaceModifier_Apply, BSScript_NativeFunction1_TESImageSpaceModifier_void_float_vftable));
-  (*apVM)->methods->bindNativeMethod(
+  (*apVM)->methods->BindNativeMethod(
       *apVM,
       new Apply("ApplyCrossFade", object, GameScript_mem_ImageSpaceModifier_ApplyCrossFade, BSScript_NativeFunction1_TESImageSpaceModifier_void_float_vftable));
   void *memory = NativeFunctionBase::operator new(sizeof(PopToNative));
   NativeFunctionBase *pop =
       memory ? BSScript_NativeFunction2_ctor_TESImageSpaceModifier(memory, "PopTo", object, GameScript_mem_ImageSpaceModifier_PopTo, apVM)
              : 0;
-  (*apVM)->methods->bindNativeMethod(*apVM, pop);
-  (*apVM)->methods->bindNativeMethod(
+  (*apVM)->methods->BindNativeMethod(*apVM, pop);
+  (*apVM)->methods->BindNativeMethod(
       *apVM, new Remove("Remove", object, GameScript_mem_ImageSpaceModifier_Remove, BSScript_NativeFunction0_TESImageSpaceModifier_void_vftable));
-  (*apVM)->methods->bindNativeMethod(
+  (*apVM)->methods->BindNativeMethod(
       *apVM, new StaticFade("RemoveCrossFade", object, GameScript_BindTESImageSpaceModifierToScript_st_ImageSpaceModifier_RemoveCrossFade_ImageSpaceModifie,
                                BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_float_vftable, true));
   registration.restore();

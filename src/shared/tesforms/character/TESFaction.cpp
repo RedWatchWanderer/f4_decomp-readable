@@ -3079,7 +3079,7 @@ struct FormStates;
 struct FormDispatch
 {
     const void* inheritedSlots[13];
-    void (*markChanged)(TrackedForm* form, uint32_t changeFlags);
+    void (*AddChange)(TrackedForm* form, uint32_t changeFlags);
 };
 
 struct TrackedForm
@@ -3122,7 +3122,7 @@ uint32_t ReactionsFunctor_operator_call(const FormStateListener* listener, const
             if (eReact != 2 && eReact != 3)
             {
                 TESReactionForm_SetFightReaction(states, listener->rFaction, 3);
-                pnewFaction->dispatch->markChanged(pnewFaction, 4);
+                pnewFaction->dispatch->AddChange(pnewFaction, 4);
             }
         }
     }

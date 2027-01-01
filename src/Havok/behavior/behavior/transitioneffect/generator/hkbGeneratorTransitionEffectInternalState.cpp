@@ -23,7 +23,7 @@ struct ThreadContext
 struct AllocatorVtable
 {
     void* unk00;
-    void* (*allocate)(void* allocator, uint32_t size);
+    void* (*blockAlloc)(void* allocator, uint32_t size);
 };
 
 struct State
@@ -37,7 +37,7 @@ void* hkbGeneratorTransitionEffect_createInternalState()
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadContext* context = (ThreadContext*)tls;
     AllocatorVtable* vtable = *(AllocatorVtable**)context->allocator;
-    State* state = (State*)vtable->allocate(context->allocator, 0x28);
+    State* state = (State*)vtable->blockAlloc(context->allocator, 0x28);
     if (state != 0)
     {
         state->flags = 0xffff0001;

@@ -852,7 +852,7 @@ struct BSTScatterTableEntry
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -871,7 +871,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFaceGenModelMap(BSTScatterTabl
         NiRefObject* value = apArg1->Value;
         if (_InterlockedDecrement((long*)&apArg1->Value->m_uiRefCount) == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     BSFixedString_dtor(apArg1);

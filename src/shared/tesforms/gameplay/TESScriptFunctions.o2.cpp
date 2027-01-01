@@ -5136,7 +5136,7 @@ struct TargetObject {
 
 struct TargetVTable {
     char pad[0x68];
-    void (*method)(void*, int);
+    void (*AddChange)(void*, int);
 };
 
 } // namespace
@@ -5159,7 +5159,7 @@ bool Script_SetZoneRespawnsFunction(void* apParameters, void* apCompiledParams, 
             obj->flags &= 0xfe;
 
         TargetVTable* vtable = *reinterpret_cast<TargetVTable**>(pzone);
-        vtable->method(pzone, 2);
+        vtable->AddChange(pzone, 2);
     }
     return true;
 }
@@ -5410,7 +5410,7 @@ struct TargetVTable {
     void* slot174;
     void* slot175;
     void* slot176;
-    void (*invoke)(void* self, int arg);
+    void (*ResetInventory)(void* self, int arg);
 };
 
 class TESObjectCELL;
@@ -5598,7 +5598,7 @@ struct TESObjectREFR {
 bool Script_ResetInventoryFunction(void* apParameters, void* apCompiledParams, TESObjectREFR* apRefObject, void* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset) {
     if (!apRefObject) return true;
-    apRefObject->vtbl->invoke(apRefObject, 0);
+    apRefObject->vtbl->ResetInventory(apRefObject, 0);
     void* matched = (apRefObject->cFormType == ACHR_ID) ? apRefObject : nullptr;
     if (!matched) return true;
     if (!TES_IsCellLoaded(tes, apRefObject->pParentCell, 0)) return true;
@@ -9215,7 +9215,7 @@ public:
     virtual void UpdateNoAI(); virtual void UpdateMotionDrivenState(); virtual void UpdateCharacterControllerSimulationSettings(); virtual void PotentiallyFixRagdollState();
     virtual void UpdateNonRenderSafe(); virtual void ShouldHandleEquipNow(); virtual void SetCrimeGoldValue(); virtual void ModCrimeGoldValue();
     virtual void RemoveCrimeGoldValue(); virtual void GetCrimeGoldValue();
-    virtual void GoToJail(TESFaction* faction, bool removeInventory, bool realJail);
+    virtual void GoToPrison(TESFaction* faction, bool removeInventory, bool realJail);
 };
 
 extern PlayerCharacter* pPlayer;  // the player
@@ -9237,7 +9237,7 @@ bool Cmd_GoToJail_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
                 &pfaction, &iremove, &irealjail);
             if (!pfaction)
                 pfaction = pactor->GetCrimeTrackingFaction();
-            pPlayer->GoToJail(pfaction, iremove <= 0, irealjail <= 0);
+            pPlayer->GoToPrison(pfaction, iremove <= 0, irealjail <= 0);
             return true;
         }
         return true;
@@ -9307,7 +9307,7 @@ struct Object;
 struct ObjectVtbl
 {
     void* m_pad000[0x6d8 / 8];      // +0x000
-    void (*m_pfn6d8)(Object*);      // +0x6d8
+    void (*ServePrisonTime)(Object*);      // +0x6d8
 };
 
 // The engine's global object.  src: reasoned name
@@ -9322,7 +9322,7 @@ extern "C" Object* pPlayer;
 bool Script_ServeTimeFunction()
 {
     Object* object = pPlayer;
-    object->m_pVtbl->m_pfn6d8(object);
+    object->m_pVtbl->ServePrisonTime(object);
     return true;
 }
 }   // namespace ns_Script_ServeTimeFunction

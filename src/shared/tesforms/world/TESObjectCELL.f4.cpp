@@ -6458,11 +6458,11 @@ class BSFile {
 public:
   struct Methods {
     void *beforeRead[5];
-    unsigned __int64 (*read)(BSFile *, void *, unsigned __int64);
+    unsigned __int64 (*DoRead)(BSFile *, void *, unsigned __int64);
     void *beforeSeek[3];
     bool (*seek)(BSFile *, int, int);
     void *tell;
-    unsigned __int64 (*size)(BSFile *);
+    unsigned __int64 (*GetSize)(BSFile *);
   } *methods;
   unsigned __int64 m_uiAbsoluteCurrentPos;
 };
@@ -6509,9 +6509,9 @@ void TESObjectCELL::LoadRenderFailureData(
   MemoryContext context;
   if (!apFile || !apOutList || !apFile->methods->seek(apFile, 0, 0))
     return;
-  unsigned size = static_cast<unsigned>(apFile->methods->size(apFile));
+  unsigned size = static_cast<unsigned>(apFile->methods->GetSize(apFile));
   char *buffer = static_cast<char *>(operator_new_array(size));
-  apFile->m_uiAbsoluteCurrentPos += apFile->methods->read(apFile, buffer, size);
+  apFile->m_uiAbsoluteCurrentPos += apFile->methods->DoRead(apFile, buffer, size);
   unsigned ilinenum = 0;
   unsigned ireadsize = 0;
   char *line = buffer;
@@ -10909,7 +10909,7 @@ public:
   virtual void InitHavok();
   virtual void Load3D();
   virtual void Release3DRelatedData();
-  virtual void SetState88(unsigned, bool);
+  virtual void Set3D(unsigned, bool);
   virtual void ShouldBackgroundClone();
   virtual void IsReadyForAttach();
   virtual void vfunc8b();
@@ -11108,7 +11108,7 @@ int lambda_40eac6fc85b88dcc6c01940b4d9ba373::operator()(TESObjectREFR *apRef) co
       }
     }
     BSTBTreePolicy_SetAtImpl_uint_TESObjectCELL(collectedgeommap, uikey, pobjdata);
-    apRef->SetState88(0, true);
+    apRef->Set3D(0, true);
   }
   return 1;
 }

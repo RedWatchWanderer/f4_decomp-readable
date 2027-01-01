@@ -299,7 +299,7 @@ public:
     virtual void unknown470();
     virtual void unknown478();
     virtual void unknown480();
-    virtual TESRace* unknown488();
+    virtual TESRace* GetVisualsRace();
     virtual void unknown490();
     virtual void unknown498();
     virtual void unknown4A0();
@@ -549,7 +549,7 @@ void BGSDismembermentManager::SpawnGoreEffects(const DISMEMBERMENT_CREATION_DATA
     NiAVObject* p3D = pactor->TESObjectREFR::Get3D();
     BGSBodyPartData* pbodyPartData = pactor->GetBodyPartData();
     BGSBodyPart* pBodyPart = pbodyPartData ? pbodyPartData->GetBodyPart(arInput.eLimb) : 0;
-    TESRace* prace = pactor->unknown488();
+    TESRace* prace = pactor->GetVisualsRace();
     NiAVObject* pGoreNode = 0;
     if (pBodyPart)
         pGoreNode = p3D->GetObjectByName(pBodyPart->GoreObjectName);

@@ -1191,14 +1191,14 @@ struct BSTextureStreamer_StreamDetailI;
 struct ReaderMethods {
   void *beforeSelect[2];
   void (*select)(BSTextureStreamer_StreamDetailI *, unsigned);
-  void (*setLength)(BSTextureStreamer_StreamDetailI *, unsigned);
+  void (*SetAvailableIn)(BSTextureStreamer_StreamDetailI *, unsigned);
   void *beforeSource[2];
-  void (*setSource)(BSTextureStreamer_StreamDetailI *, void *);
+  void (*SetInputBuffer)(BSTextureStreamer_StreamDetailI *, void *);
   void *beforeReset[2];
   void (*reset)(BSTextureStreamer_StreamDetailI *);
   void *beforeOffset;
-  void (*setOffset)(BSTextureStreamer_StreamDetailI *, unsigned __int64);
-  bool (*process)(BSTextureStreamer_StreamDetailI *);
+  void (*SetOutputBuffer)(BSTextureStreamer_StreamDetailI *, unsigned __int64);
+  bool (*Inflate)(BSTextureStreamer_StreamDetailI *);
 };
 struct BSTextureStreamer_StreamDetailI {
   ReaderMethods *methods;
@@ -1281,10 +1281,10 @@ bool ReadState::BSTextureStreamer_ReadState_ReadMipsToTexture(BSTextureStreamer_
     uiPos += uiRemainIn;
     do {
       complete(arStream);
-      arStream.pStreamDetail->methods->setLength(arStream.pStreamDetail, uiRemainIn);
-      arStream.pStreamDetail->methods->setSource(arStream.pStreamDetail, pBuffers[uiWhichWait]);
-      arStream.pStreamDetail->methods->setOffset(arStream.pStreamDetail, pCurrentOut);
-      success = arStream.pStreamDetail->methods->process(arStream.pStreamDetail);
+      arStream.pStreamDetail->methods->SetAvailableIn(arStream.pStreamDetail, uiRemainIn);
+      arStream.pStreamDetail->methods->SetInputBuffer(arStream.pStreamDetail, pBuffers[uiWhichWait]);
+      arStream.pStreamDetail->methods->SetOutputBuffer(arStream.pStreamDetail, pCurrentOut);
+      success = arStream.pStreamDetail->methods->Inflate(arStream.pStreamDetail);
       uiRemainIn = 0;
       pCurrentOut += arStream.pChunkA[arStream.uiCurrentChunk].uiUncompressedSize;
       uiWhichWait ^= 1;
@@ -1303,8 +1303,8 @@ bool ReadState::BSTextureStreamer_ReadState_ReadMipsToTexture(BSTextureStreamer_
         uitoread = uiRemainIn;
       if (uitoread) {
         uiRemainIn -= uitoread;
-        arStream.pStreamDetail->methods->setLength(arStream.pStreamDetail, uitoread);
-        arStream.pStreamDetail->methods->setSource(arStream.pStreamDetail, pBuffers[uiWhichWait]);
+        arStream.pStreamDetail->methods->SetAvailableIn(arStream.pStreamDetail, uitoread);
+        arStream.pStreamDetail->methods->SetInputBuffer(arStream.pStreamDetail, pBuffers[uiWhichWait]);
         success = arStream.BSTextureStreamer_DecompressThroughShadowBuffer(&pCurrentOut);
         uiWhichWait ^= 1;
         if (!uiRemainIn && --uiChunkRemain)
@@ -1338,7 +1338,7 @@ public:
     virtual void FUN_09();
     virtual void FUN_0a();
     virtual void FUN_0b();
-    virtual void DoBeginRead(void* apDest, unsigned int auiSize, unsigned __int64 auiOffset,
+    virtual void DoStartTaggedPrioritizedRead(void* apDest, unsigned int auiSize, unsigned __int64 auiOffset,
                              unsigned int auiPriority, volatile unsigned int* apuiTags,
                              unsigned int* apuiTagVals, BSEventFlag* apEventFlag);
 
@@ -1352,7 +1352,7 @@ public:
     virtual void FUN_00();
     virtual void FUN_01();
     virtual void FUN_02();
-    virtual void FUN_03(void* apArg);
+    virtual void SetAvailableIn(void* apArg);
 };
 
 struct BSTextureStreamer {
@@ -1434,9 +1434,9 @@ bool BSTextureStreamer::ReadState::BeginMipIteration(BSTextureStreamer::Stream& 
 
     BSResource_Stream* pStream = spStream;
     if ((pStream->uiFlags & 1) == 0)
-        pStream->DoBeginRead(pBuffers[0], uiToFetch, uiOffset, uiPriority, uiTags, uiTagVals, arStream.pEventFlag);
+        pStream->DoStartTaggedPrioritizedRead(pBuffers[0], uiToFetch, uiOffset, uiPriority, uiTags, uiTagVals, arStream.pEventFlag);
 
-    arStream.pStreamDetail->FUN_03(0);
+    arStream.pStreamDetail->SetAvailableIn(0);
 
     uiRemainFetch -= uiToFetch;
     uiPos += uiToFetch;

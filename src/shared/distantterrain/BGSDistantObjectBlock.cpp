@@ -696,7 +696,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
+    virtual uint64_t IsNode(uint64_t, uint64_t) = 0;
 };
 class DispatchInterface_38 {
 public:
@@ -713,7 +713,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsSubIndexTriShape() = 0;
 };
 
 uint64_t BGSDistantObjectBlock_GetMesh(uint64_t self, uint64_t auiMesh)
@@ -725,11 +725,11 @@ uint64_t BGSDistantObjectBlock_GetMesh(uint64_t self, uint64_t auiMesh)
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(value2) * 8));
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value5)->Invoke(auiMesh, value1);
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value5)->IsNode(auiMesh, value1);
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x128);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8);
         const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value9);
-        return reinterpret_cast<DispatchInterface_38*>(value9)->Invoke();
+        return reinterpret_cast<DispatchInterface_38*>(value9)->IsSubIndexTriShape();
     }
     return static_cast<uint64_t>(0);
 }
@@ -4595,7 +4595,7 @@ struct NiObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf3();
-    virtual Object6* vf4(BGSDistantObjectBlock*, void*);
+    virtual Object6* IsNode(BGSDistantObjectBlock*, void*);
 };
 
 struct Object6
@@ -4727,7 +4727,7 @@ unsigned int BGSBtoDB_EnableBlockVisibilityFunctor_operator_call(void* apArg1, v
             if (i < cur2->spNode->m_kChildren_m_usESize)
             {
                 NiObject* sub = (NiObject*)(((void**)cur2->spNode->m_kChildren_m_pBase)[i]);
-                Object6* result = sub->vf4(cur2, cur2->spNode);
+                Object6* result = sub->IsNode(cur2, cur2->spNode);
                 value9 = result->m128->m0->IsSubIndexTriShape();
             }
             else

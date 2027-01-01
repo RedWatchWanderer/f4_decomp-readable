@@ -3371,7 +3371,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -3395,7 +3395,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyRetreat(RefPtr* destinati
 {
     SourceScope scope;
     RefPtr fetched;
-    scope.source.vtable->fetch(&scope.source, &fetched);
+    scope.source.vtable->DoReadPathingRequest(&scope.source, &fetched);
     *destination = fetched;
 }
 

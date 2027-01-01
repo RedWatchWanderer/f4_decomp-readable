@@ -1130,7 +1130,7 @@ namespace hkAlgorithm
 // @f4 0x141786580  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.inl:118
 struct vc0 {
     virtual void s0();
-    virtual void s1(void*, void*, void*, void*, void*, void*, int);
+    virtual void postMeshCollideCallback(void*, void*, void*, void*, void*, void*, int);
 };
 
 struct Manager {
@@ -1156,7 +1156,7 @@ void Manager::hknpModifierManager_fireWeldingModifier(void* tl, void* sharedData
             wInfo = self.m_triangleWeldingModifier;
         __declspec(align(16)) uint32_t flagsCopy;
         flagsCopy = flags;
-        wInfo->s1(tl, sharedData, &flagsCopy, cdBodyA, cdBodyB, manifolds, numManifolds);
+        wInfo->postMeshCollideCallback(tl, sharedData, &flagsCopy, cdBodyA, cdBodyB, manifolds, numManifolds);
     }
 }
 

@@ -1136,7 +1136,7 @@ struct NiUpdateData {
 struct NiCollisionObject;
 struct CollisionOperations {
     void* inherited[41];
-    void (*updateWorldData)(NiCollisionObject*, NiUpdateData&);
+    void (*UpdateWorldData)(NiCollisionObject*, NiUpdateData&);
 };
 struct NiCollisionObject { CollisionOperations* operations; };
 struct NiAVObject {
@@ -1155,7 +1155,7 @@ struct NiAVObject {
 void NiAVObject::UpdateWorldData(NiUpdateData* apData) {
     if (apData && m_spCollisionObject) {
         if (!apData->skipsCollisionUpdate())
-            m_spCollisionObject->operations->updateWorldData(m_spCollisionObject, *apData);
+            m_spCollisionObject->operations->UpdateWorldData(m_spCollisionObject, *apData);
         return;
     }
     m_kPreviousWorld = m_kWorld;

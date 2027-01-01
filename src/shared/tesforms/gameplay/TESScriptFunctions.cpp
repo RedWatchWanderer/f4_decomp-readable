@@ -707,7 +707,7 @@ struct TESObjectREFR
     virtual void GetStartingLocation();
     virtual void SetStartingPosition();
     virtual void UpdateRefLight();
-    virtual void invoke(uint32_t* first, BSTSmallArrayHeapAllocatorCore* second);
+    virtual void RemoveItem(uint32_t* first, BSTSmallArrayHeapAllocatorCore* second);
 };
 
 struct CallResult
@@ -767,7 +767,7 @@ bool Script_DropItemFunction(void* apParameters, void* apCompiledParams, TESObje
         data.type = 3;
         data.unk40 = 0;
 
-        apRefObject->invoke(&locals.subcode, &data.flags);
+        apRefObject->RemoveItem(&locals.subcode, &data.flags);
 
         if (data.flags.local || data.cleanup != 0) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(&data.flags);
@@ -2617,7 +2617,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf458();
-    virtual void* vf460();              // 460: the loaded 3D data
+    virtual void* Get3D();              // 460: the loaded 3D data
     virtual void GetFullyLoaded3D();
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
@@ -2793,7 +2793,7 @@ bool Cmd_ResetReference_Execute(const SCRIPT_PARAMETER* apParameters, const char
         Actor* pactor = thisObj->AsActor();
         if (pactor) {
             if (ptargRef && pactor->IsDead(false) && pactor->m_currentProcess) {
-                if (pactor->vf460()) {
+                if (pactor->Get3D()) {
                     pactor->SetLifeState(5);
                     pactor->FadeOut();
                     pactor->SetCurrentTarget(ptargRef);
@@ -2806,7 +2806,7 @@ bool Cmd_ResetReference_Execute(const SCRIPT_PARAMETER* apParameters, const char
                 return true;
             }
             pactor->RecalcLeveledActor(-1);
-            if (pactor->vf460())
+            if (pactor->Get3D())
                 pactor->Set3D(false, true);
             pactor->Resurrect(false, false);
         }
@@ -2817,11 +2817,11 @@ bool Cmd_ResetReference_Execute(const SCRIPT_PARAMETER* apParameters, const char
             thisObj->MoveToEditorLocation(0, 0);
         TESObjectCELL* cell = thisObj->pParentCell;
         if (cell) {
-            if (thisObj->vf460() && !tes->IsCellLoaded(cell, false)) {
+            if (thisObj->Get3D() && !tes->IsCellLoaded(cell, false)) {
                 thisObj->Set3D(false, true);
                 return true;
             }
-            if (!thisObj->vf460() && tes->IsCellLoaded(cell, false)) {
+            if (!thisObj->Get3D() && tes->IsCellLoaded(cell, false)) {
                 CellLoadManager* manager = BSTSingletonSDMBase_pinstanceS_ModelLoader;
                 manager->ModelLoader_QueueReference(thisObj, tes->GetCellPriority(cell, false), 0);
             }
@@ -3978,7 +3978,7 @@ extern "C" void TESObjectREFR_SetScale(void* aSelf);
 struct SelfVtbl
 {
     char pad000[0x148];
-    void (*m_pfn148)(void* aSelf, bool aFlag);  // 0x148
+    void (*SetAltered)(void* aSelf, bool aFlag);  // 0x148
 };
 
 // The object.  src: reasoned name
@@ -3995,7 +3995,7 @@ void Script_SetScaleBase(Self* self)
         return;
 
     TESObjectREFR_SetScale(self);
-    self->m_pVtbl->m_pfn148(self, true);
+    self->m_pVtbl->SetAltered(self, true);
 }
 
 // @f4 0x1404f3ec0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13432
@@ -18739,7 +18739,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual void* AsNode();  // 4
+    virtual void* IsNode();  // 4
 };
 
 // An animation sequence (only its state is used: nonzero while it plays).
@@ -18778,7 +18778,7 @@ bool Cmd_IsAnimPlaying_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     afReturnValue = 0.0f;
     if (apRefObject) {
         NiAVObject* pav = reinterpret_cast<TESObjectREFRVirtuals140*>(apRefObject)->Get3D();
-        NiControllerManager* pmanager = NiControllerManager_GetNiControllerManager(pav ? reinterpret_cast<NiObjectVirtuals4*>(pav)->AsNode() : NULL);
+        NiControllerManager* pmanager = NiControllerManager_GetNiControllerManager(pav ? reinterpret_cast<NiObjectVirtuals4*>(pav)->IsNode() : NULL);
         if (pmanager) {
             if (eAnimGroup == ANIM_GROUP_NONE) {
                 for (uint32_t n = 0; n < pmanager->m_kSequenceArray_m_usSize; ++n) {

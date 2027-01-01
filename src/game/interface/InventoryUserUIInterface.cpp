@@ -3030,7 +3030,7 @@ namespace ns_InventoryUserUIInterface_lambda_e1ea9bd4_helper_func_cdecl {
 struct VTable
 {
     char pad000[0x2b8];
-    void* (*m_pVf2b8)(void* aObj);   // 0x2b8
+    void* (*GetBaseInstanceData)(void* aObj);   // 0x2b8
 };
 
 // The object.  src: reasoned name
@@ -3069,7 +3069,7 @@ float InventoryUserUIInterface_lambda_e1ea9bd4_helper_func_cdecl(BGSInventoryIte
         if (apStack != NULL)
             r = ExtraDataList_GetInstanceData(apStack->spExtra);
         if (r == NULL)
-            r = p->m_pVtable->m_pVf2b8(p);
+            r = p->m_pVtable->GetBaseInstanceData(p);
 
         return CombatFormulas_GetWeaponDisplayRateOfFire(p, r);
     }

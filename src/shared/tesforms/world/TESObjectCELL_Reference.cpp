@@ -1712,9 +1712,9 @@ public:
     void *dtor;
     void (*DeleteThis)(BSMultiBoundShape *);
     void *objectQueries[38];
-    int (*GetType)(BSMultiBoundShape *);
+    int (*QType)(BSMultiBoundShape *);
     void *shapeQueries[7];
-    void (*SetPosition)(BSMultiBoundShape *, const NiPoint3 &);
+    void (*SetCenter)(BSMultiBoundShape *, const NiPoint3 &);
   } *methods;
   long m_uiRefCount;
   char shapeBounds[0x40 - 12];
@@ -1762,7 +1762,7 @@ class BGSPrimitive {
 public:
   struct Methods {
     void *queries[4];
-    BSMultiBoundShape *(*GetShape)(BGSPrimitive *, const NiPoint3 &);
+    BSMultiBoundShape *(*MakeMultiBoundShape)(BGSPrimitive *, const NiPoint3 &);
   } *methods;
 };
 class ExtraDataList {
@@ -2016,13 +2016,13 @@ BSMultiBoundNode *TESObjectCELL::AddMultiBoundRef(Handle ahRef,
       akangle.x = spref.ptr->angle.x;
       akangle.y = spref.ptr->angle.y;
       akangle.z = spref.ptr->angle.z;
-      shape = pprimitive->methods->GetShape(pprimitive, akangle);
+      shape = pprimitive->methods->MakeMultiBoundShape(pprimitive, akangle);
       pmb->SetShape(shape);
     }
   }
   if (shape) {
-    shape->methods->SetPosition(shape, spref.ptr->position);
-    if (shape->methods->GetType(shape) == 2) {
+    shape->methods->SetCenter(shape, spref.ptr->position);
+    if (shape->methods->QType(shape) == 2) {
       NiMatrix3 rot;
       shape->rotation = TESObjectREFR_GetOrientation(spref.ptr, rot);
     }
@@ -5435,9 +5435,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -5459,13 +5459,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_35d78784(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = TESObjectCELL_Reference_lambda_35d78784_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {

@@ -662,7 +662,7 @@ struct BSShaderAccumulator;
 
 struct PreviewDispatch {
     void (*otherMethods[40])();
-    void (*setObject)(BSShaderAccumulator*, PreviewObject*);
+    void (*StartAccumulating)(BSShaderAccumulator*, PreviewObject*);
     void (*windowMethods[5])();
     void (*refresh)(BSShaderAccumulator*);
 };
@@ -683,7 +683,7 @@ void BSShaderUtil_RenderScenePreResolveDepth(PreviewObject* apCamera, BSShaderAc
         BSGraphics_State_SetCameraData(&BSGraphics_gState, apCamera, abAddTemporalAAJitter, 0.0f, 1.0f);
         BSShaderManager_spCamera = apCamera;
         BSShaderManager_SetCurrentAccumulator(apAccumulator);
-        apAccumulator->dispatch->setObject(apAccumulator, apCamera);
+        apAccumulator->dispatch->StartAccumulating(apAccumulator, apCamera);
         apAccumulator->dispatch->refresh(apAccumulator);
     }
 }
@@ -1151,7 +1151,7 @@ extern void BSShaderProperty_SetFlag(BSEffectShaderProperty*, unsigned, bool);
 
 struct BSTriShapeMethods {
     void* inherited[42];
-    void (*attach)(BSTriShape*, NiProperty*);
+    void (*AttachProperty)(BSTriShape*, NiProperty*);
 };
 struct BSTriShape {
     const BSTriShapeMethods* methods;
@@ -1276,7 +1276,7 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
     alpha->flags.flags |= 1;
     alpha->flags.flags = (alpha->flags.flags & ~0x1e) | 12;
     alpha->flags.flags = (alpha->flags.flags & ~0x1e0) | 0xe0;
-    ptrishape->methods->attach(ptrishape, alpha);
+    ptrishape->methods->AttachProperty(ptrishape, alpha);
     void* storage = MemoryManager_Allocate(meshHeap(), 0x88, 0, false);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     BSShaderProperty_SetFlag(property, 3, true);
@@ -1344,7 +1344,7 @@ extern void BSShaderProperty_SetFlag(BSEffectShaderProperty*, unsigned, bool);
 
 struct BSTriShapeMethods {
     void* inherited[42];
-    void (*attach)(BSTriShape*, NiProperty*);
+    void (*AttachProperty)(BSTriShape*, NiProperty*);
 };
 struct BSTriShape {
     const BSTriShapeMethods* methods;
@@ -1391,7 +1391,7 @@ BSTriShape* BSShaderUtil_GenerateBox(float afLength, float afWidth, float afHeig
     palph->flags.flags |= 1;
     palph->flags.flags = (palph->flags.flags & ~0x1e) | 12;
     palph->flags.flags = (palph->flags.flags & ~0x1e0) | 0xe0;
-    ptrishape->methods->attach(ptrishape, palph);
+    ptrishape->methods->AttachProperty(ptrishape, palph);
     void* storage = MemoryManager_Allocate(meshHeap(), 0x88, 0, false);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     BSShaderProperty_SetFlag(property, 3, true);
@@ -1428,7 +1428,7 @@ struct BSTriShape;
 struct NiProperty;
 struct NiPropertyMethods {
   void *destructor;
-  void (*deleteThis)(NiProperty *);
+  void (*DeleteThis)(NiProperty *);
   void *inherited[40];
   void (*attach)(NiProperty *, BSTriShape *);
 };
@@ -1460,7 +1460,7 @@ extern void BSShaderProperty_SetFlag(BSEffectShaderProperty *, unsigned, bool);
 
 struct BSTriShapeMethods {
   void *inherited[42];
-  void (*attach)(BSTriShape *, NiProperty *);
+  void (*AttachProperty)(BSTriShape *, NiProperty *);
 };
 class BSGeometry {};
 struct BSTriShape : BSGeometry {
@@ -1503,7 +1503,7 @@ BSGeometry *BSShaderUtil::GenerateUnscaledBox() {
   palph->flags.flags |= 1;
   palph->flags.flags = (palph->flags.flags & ~0x1e) | 12;
   palph->flags.flags = (palph->flags.flags & ~0x1e0) | 0xe0;
-  ptrishape->methods->attach(ptrishape, palph);
+  ptrishape->methods->AttachProperty(ptrishape, palph);
   void *storage = MemoryManager_Allocate(meshHeap(), 0x88, 0, false);
   BSEffectShaderProperty *property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
   BSShaderProperty_SetFlag(property, 3, true);
@@ -1519,7 +1519,7 @@ BSGeometry *BSShaderUtil::GenerateUnscaledBox() {
     if (old) {
       long remaining = _InterlockedDecrement(&old->refCount);
       if (!remaining)
-        old->methods->deleteThis(old);
+        old->methods->DeleteThis(old);
     }
   }
   return ptrishape;

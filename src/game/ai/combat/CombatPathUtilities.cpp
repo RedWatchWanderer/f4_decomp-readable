@@ -1499,7 +1499,7 @@ struct CombatPath {
     virtual void unk70();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual MatchList* findMatches();
+    virtual MatchList* GetRequest();
 };
 
 void* CombatPathUtilities_GetChildPath(void* holder);
@@ -1516,7 +1516,7 @@ void CombatPathUtilities::StartFollowingPath(Actor* context, CombatPath* holder)
     if (CombatPathUtilities_GetChildPath(holder) != 0)
         return;
 
-    MatchList* list = holder->findMatches();
+    MatchList* list = holder->GetRequest();
     if (list == 0)
         return;
 
@@ -2188,7 +2188,7 @@ struct VTable {
     void* unk50;
     void* unk58;
     void* unk60;
-    void (*unk68)(void* self, void* arg);
+    void (*DoWritePathingSolution)(void* self, void* arg);
 };
 
 struct Obj {
@@ -2202,7 +2202,7 @@ extern "C" void CombatPathingSolution_SaveGame(Obj* self)
     uint64_t local[2];
     PathingStreamSaveGame_ctor(local);
     VTable* vt = *reinterpret_cast<VTable**>(local);
-    vt->unk68(local, self);
+    vt->DoWritePathingSolution(local, self);
     vt = *reinterpret_cast<VTable**>(local);
     vt->unk08(local, self->unk08);
     PathingStreamSaveGame_dtor(local);

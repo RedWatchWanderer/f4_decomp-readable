@@ -76,7 +76,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_56 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t BSPSysHavokUpdateModifier_CopyMembers(layout::BSPSysHavokUpdateModifier* self, layout::BSPSysHavokUpdateModifier* apDest, uint64_t arCloning)
@@ -96,7 +96,7 @@ uint64_t BSPSysHavokUpdateModifier_CopyMembers(layout::BSPSysHavokUpdateModifier
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
                 if (!(atomicValue771 != 0)) {
                     const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value501);
-                    const uint64_t callResult861 = reinterpret_cast<DispatchInterface_56*>(value501)->Invoke();
+                    const uint64_t callResult861 = reinterpret_cast<DispatchInterface_56*>(value501)->DeleteThis();
                     return callResult861;
                 } else {
                     return callResult441;
@@ -943,7 +943,7 @@ struct vc0 {
 };
 struct vc1 {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 struct SmartPtr {
@@ -1030,7 +1030,7 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, NiPSysMeshUpdate
                     if (v_lh2) {
                         long cnt = _InterlockedDecrement((long*)((char*)v_lh2.operator->() + 8));
                         if (cnt == 0) {
-                            v_lh2.operator->()->s1();
+                            v_lh2.operator->()->DeleteThis();
                         }
                     }
                 }
@@ -1103,7 +1103,7 @@ OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateMod
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1124,7 +1124,7 @@ RefCell42a* NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateMo
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

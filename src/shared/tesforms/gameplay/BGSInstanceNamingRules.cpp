@@ -1778,8 +1778,8 @@ struct StringValue;
 struct StringValueDispatch
 {
     void (*otherOperations[57])();
-    uint32_t (*length)(StringValue* value);
-    const char* (*text)(StringValue* value);
+    uint32_t (*GetFormEditorIDLength)(StringValue* value);
+    const char* (*GetFormEditorID)(StringValue* value);
 };
 
 struct StringValue
@@ -1791,8 +1791,8 @@ extern unsigned char* BGSInstanceNamingRulesUtils_pCurrentTarget;
 
 int BGSInstanceNamingRules_lambda_58078e5e_operator_call(SerializedValue*, StringValue* apKeyword)
 {
-    size_t length = apKeyword->dispatch->length(apKeyword);
-    const char* text = apKeyword->dispatch->text(apKeyword);
+    size_t length = apKeyword->dispatch->GetFormEditorIDLength(apKeyword);
+    const char* text = apKeyword->dispatch->GetFormEditorID(apKeyword);
 
     const unsigned char stringTag = 9;
     *BGSInstanceNamingRulesUtils_pCurrentTarget = stringTag;
@@ -2440,7 +2440,7 @@ struct Context {
 
 struct Matcher {
     virtual void unk00();
-    virtual bool unk08(void* element, void* arg);
+    virtual bool HasKeyword(void* element, void* arg);
 };
 
 struct MatcherHolder {
@@ -2459,14 +2459,14 @@ void BGSKeywordForm_ForEachKeyword_lambda_ce548e73(Context* context, CallbackSta
     for (uint32_t i = 0; i < context->uiNumKeywords; ++i)
     {
         void* element = context->pKeywordsA[i];
-        *arFunc->bok = (*arFunc->pkeywordForm)->iface.unk08(element, *arFunc->apInstanceData);
+        *arFunc->bok = (*arFunc->pkeywordForm)->iface.HasKeyword(element, *arFunc->apInstanceData);
         if (!*arFunc->bok)
             i = context->uiNumKeywords;
     }
 
     void* pdef = context->GetDefaultKeyword();
     if (pdef != 0)
-        *arFunc->bok = (*arFunc->pkeywordForm)->iface.unk08(pdef, *arFunc->apInstanceData);
+        *arFunc->bok = (*arFunc->pkeywordForm)->iface.HasKeyword(pdef, *arFunc->apInstanceData);
 }
 
 // @f4 0x1402d5090  shared/tesforms/gameplay/BGSInstanceNamingRules.h:133

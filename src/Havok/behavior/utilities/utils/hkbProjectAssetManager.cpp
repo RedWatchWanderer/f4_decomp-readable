@@ -479,7 +479,7 @@ void hkbProjectAssetManager::findBehavior(void* behaviorName)
 namespace ns_hkbProjectAssetManager_getDependentResources {
 // src: PC_PDB_2019 0x141991d80 hkbProjectAssetManager::getDependentResources
 struct hkAllocObj;
-struct hkAllocVT { void* v0; void* v1; void* v2; void* v3; void (*bufFreeAlt)(hkAllocObj*, void*, int); };
+struct hkAllocVT { void* v0; void* v1; void* v2; void* v3; void (*bufFree)(hkAllocObj*, void*, int); };
 struct hkAllocObj { hkAllocVT* vt; };
 extern hkAllocObj hkContainerTempAllocator_s_alloc;
 extern char hkContainerHeapAllocator_s_alloc;
@@ -507,7 +507,7 @@ void hkbProjectAssetManager_getDependentResources(char* self, const char* projec
     }
   }
   normalizedPath.m_string_m_size = 0;
-  if (normalizedPath.m_string_m_capacityAndFlags >= 0) hkContainerTempAllocator_s_alloc.vt->bufFreeAlt(&hkContainerTempAllocator_s_alloc, normalizedPath.m_string_m_data, normalizedPath.m_string_m_capacityAndFlags & 0x3fffffff);
+  if (normalizedPath.m_string_m_capacityAndFlags >= 0) hkContainerTempAllocator_s_alloc.vt->bufFree(&hkContainerTempAllocator_s_alloc, normalizedPath.m_string_m_data, normalizedPath.m_string_m_capacityAndFlags & 0x3fffffff);
 }
 }   // namespace ns_hkbProjectAssetManager_getDependentResources
 

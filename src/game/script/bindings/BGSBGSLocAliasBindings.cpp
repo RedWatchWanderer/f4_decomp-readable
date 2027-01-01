@@ -164,9 +164,9 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
     void (*precedingMethods[27])();
-    void (*bindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
+    void (*BindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
     void (*nextMethod)();
-    void (*setCallableFromTasklets)(PapyrusVM*, const char*, const char*, bool);
+    void (*SetCallableFromTasklets)(PapyrusVM*, const char*, const char*, bool);
 };
 struct PapyrusVM {
     const VMDispatch* methods;
@@ -271,19 +271,19 @@ void GameScript_BindBGSLocAliasToScript(PapyrusVM** apVM) {
     typedef BSScript::NativeFunction0<BGSLocAlias, void> Command;
     const char* object = "LocationAlias";
     MemoryContext registration(NativeRegistration);
-    (*apVM)->methods->bindNativeMethod(*apVM, new Command("Clear", object, GameScript_mem_LocationAlias_Clear, BSScript_NativeFunction0_BGSLocAlias_void_vftable));
-    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "Clear", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, new Command("Clear", object, GameScript_mem_LocationAlias_Clear, BSScript_NativeFunction0_BGSLocAlias_void_vftable));
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "Clear", true);
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction0_BGSLocAlias_BGSLocation_ctor(storage, "GetLocation", object, GameScript_mem_LocationAlias_GetLocation, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
-        (*apVM)->methods->setCallableFromTasklets(*apVM, object, "GetLocation", true);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
+        (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "GetLocation", true);
     }
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_ctor(storage, "ForceLocationTo", object, GameScript_mem_LocationAlias_ForceLocationTo, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
-        (*apVM)->methods->setCallableFromTasklets(*apVM, object, "ForceLocationTo", true);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
+        (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "ForceLocationTo", true);
     }
     registration.restore();
 }

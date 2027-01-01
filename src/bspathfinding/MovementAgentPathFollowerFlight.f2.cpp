@@ -571,10 +571,10 @@ namespace ns_MovementAgentPathFollowerFlight_ProcessUpdate {
 struct StateMethods {
   void *base[3];
   void (*GetPosition)(const IMovementState *, NiPoint3 &);
-  void (*GetAngles)(const IMovementState *, NiPoint3 &);
+  void (*DoGetEulerAngles)(const IMovementState *, NiPoint3 &);
   float (*GetSpeed)(const IMovementState *);
   void *otherSpeed[2];
-  void (*GetLastRotationSpeed)(const IMovementState *, NiPoint3 &);
+  void (*DoGetRotationSpeed)(const IMovementState *, NiPoint3 &);
   void *speedQueries[20];
   void (*GetMaxAngles)(const IMovementState *, NiPoint3 &);
 };
@@ -694,7 +694,7 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(
       (State.ePathFollowerState == ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE_FACING_GOAL_ANGLE || State.ePathFollowerState == ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE) ||
       (spRequest && Curve.EndsAt(spRequest->Goal.Location.Location));
   NiPoint3 targetAngles;
-  Queries(pMovementState)->GetAngles(pMovementState, targetAngles);
+  Queries(pMovementState)->DoGetEulerAngles(pMovementState, targetAngles);
   float goalAngleToFace;
   bool hasGoalAngleToFace;
   if (!CurrentFaceTarget.HasFaceTarget() && spRequest &&
@@ -764,7 +764,7 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(
     NiPoint3 lastRotationSpeed;
     if (useBank) {
       Queries(pMovementState)
-          ->GetLastRotationSpeed(pMovementState, lastRotationSpeed);
+          ->DoGetRotationSpeed(pMovementState, lastRotationSpeed);
       targetAngles.y = -(lastRotationSpeed.z * fFlightBankScaleC_uValue_str);
     }
     NiPoint3 maxAngles;

@@ -4600,7 +4600,7 @@ struct TESObjectREFR;
 
 struct TESObjectREFR_Vtbl {
     void* unk000[0x188 / 8];
-    bool (*Check188)(TESObjectREFR* self);
+    bool (*IsWater)(TESObjectREFR* self);
 };
 
 // A world reference: form data first, handle-counted base at +0x20.
@@ -4643,7 +4643,7 @@ void ActivateHandler_HandleEvent(ActivateHandler* menu, void* apEvent)
         TESObjectREFR* sppickRef = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(playerHandle, &sppickRef);
         TESObjectREFR* ref = sppickRef;
-        bool useAlternate = ref && ref->vtbl->Check188(ref) && !TESObjectREFR_IsFurniture(ref);
+        bool useAlternate = ref && ref->vtbl->IsWater(ref) && !TESObjectREFR_IsFurniture(ref);
         if (!menu->bProcessingLoopingActivate && !useAlternate)
             ActivateHandler_HandleNormalActivate(menu, apEvent);
         else

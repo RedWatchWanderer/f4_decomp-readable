@@ -52,7 +52,7 @@ using Scaleform::GFx::Value;
 class ButtonEvent;
 struct ButtonMethods {
     void *reserved[2];
-    const BSFixedString &(*getUserEvent)(const ButtonEvent *);
+    const BSFixedString &(*QUserEvent)(const ButtonEvent *);
 };
 class ButtonEvent {
   public:
@@ -84,7 +84,7 @@ class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 };
 // src: PC_PDB_2019 0x14210f730
 void IMenu::HandleEvent(const ButtonEvent *apEvent) {
-    BSFixedString strEvent(apEvent->methods->getUserEvent(apEvent));
+    BSFixedString strEvent(apEvent->methods->QUserEvent(apEvent));
     if (apEvent->bDisabled && methods()->useRawEvent(this, apEvent))
         strEvent = apEvent->strUserEvent;
     if (static_cast<unsigned char>(MenuObj.kind()) != 0 &&

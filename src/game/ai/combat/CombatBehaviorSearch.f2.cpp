@@ -3299,7 +3299,7 @@ void* CombatNavmeshSearchT::AddStartNode(const BSFastNavmeshTriLocation* arStart
 // @f4 0x1411aa680  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel {
 struct NiPoint3 { float x, y, z; };
-struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
+struct LocalVt { void* f0; uint32_t (*QNavmeshID)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
 struct CombatNavmeshSearchNode {
@@ -3343,7 +3343,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
     node.pNavMesh = obj; node.usTriangle = w;
     node.fDistance = 0.0f;
     node.Flags = fl;
-    uint32_t hi = obj->vtbl->GetType(obj);
+    uint32_t hi = obj->vtbl->QNavmeshID(obj);
     uint32_t p = hi << 16;
     float dy = y - this->WanderLocation.y;
     float dx = x - this->WanderLocation.x;
@@ -3358,7 +3358,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
 // @f4 0x1411aa7d0  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard {
 struct NiPoint3 { float x, y, z; };
-struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
+struct LocalVt { void* f0; uint32_t (*QNavmeshID)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
 struct CombatNavmeshSearchNode {
@@ -3402,7 +3402,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
     node.pNavMesh = obj; node.usTriangle = w;
     node.fDistance = 0.0f;
     node.Flags = fl;
-    uint32_t hi = obj->vtbl->GetType(obj);
+    uint32_t hi = obj->vtbl->QNavmeshID(obj);
     uint32_t p = hi << 16;
     float dy = y - this->WanderLocation.y;
     float dx = x - this->WanderLocation.x;

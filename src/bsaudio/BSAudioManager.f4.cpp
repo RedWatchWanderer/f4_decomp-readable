@@ -137,7 +137,7 @@ class BSGameSound {
 public:
   struct Methods {
     void *soundOperations[15];
-    void (*seek)(BSGameSound *, unsigned);
+    void (*Seek)(BSGameSound *, unsigned);
     void (*pause)(BSGameSound *);
   } *methods;
   char properties[0x88];
@@ -226,7 +226,7 @@ bool BSAudioManager::SyncedPlaybackManager::HandleSeek(BSGameSound &arSound,
           *dest = id;
       }
     }
-    boss->methods->seek(boss, auiSeekMS);
+    boss->methods->Seek(boss, auiSeekMS);
     if (held.pPtr && !held.pPtr->DecRef()) {
       held.pPtr = info.pPtr;
       held.pPtr->~SyncedSeekInfo();

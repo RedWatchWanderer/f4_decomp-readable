@@ -62,7 +62,7 @@ public:
 
 struct ActorVtbl {
     void* slots[0x840 / 8];
-    void (*AdvanceSkill)(void* self, TESForm* av, float amount, uint32_t unused);
+    void (*UseSkill)(void* self, TESForm* av, float amount, uint32_t unused);
 };
 
 class LocalActor {
@@ -99,7 +99,7 @@ namespace BSScript {
 
     struct IVirtualMachineVtbl {
         void* slots[0x1e0 / 8];
-        void (*ReportError)(void* self, const ICachedErrorMessage& msg, uint32_t stackID, ErrorLogger::Severity severity);
+        void (*PostCachedErrorToLogger)(void* self, const ICachedErrorMessage& msg, uint32_t stackID, ErrorLogger::Severity severity);
     };
 
     class IVirtualMachine {
@@ -119,7 +119,7 @@ namespace GameScript {
             TESForm* pForm = TESForm::GetFormByEditorID(arg1);
             if (pForm && pForm->formType == 2) {
                 if (arg2 > 0.0f) {
-                    pPlayer->vtbl->AdvanceSkill(pPlayer, pForm, arg2, 0);
+                    pPlayer->vtbl->UseSkill(pPlayer, pForm, arg2, 0);
                 } else {
                     apVM->PostErrorToLogger("Invalid skill advancement amount, must be positive.", auiStackID, BSScript::ErrorLogger::Severity_Error);
                 }
@@ -127,7 +127,7 @@ namespace GameScript {
                 char smessageBuffer[0x100];
                 FormatTextBuffer(smessageBuffer, sizeof(smessageBuffer), "Actor value \"%s\" is not a Skill.", arg1.QString());
                 BSScript::Internal::CachedErrorMessageImpl<char*> errMsg(smessageBuffer);
-                apVM->vtbl->ReportError(apVM, errMsg, auiStackID, BSScript::ErrorLogger::Severity_Error);
+                apVM->vtbl->PostCachedErrorToLogger(apVM, errMsg, auiStackID, BSScript::ErrorLogger::Severity_Error);
             }
         }
     }

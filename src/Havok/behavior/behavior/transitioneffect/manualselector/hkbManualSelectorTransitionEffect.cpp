@@ -607,7 +607,7 @@ void hkbManualSelectorTransitionEffect_setParentStateMachine(hkbManualSelectorTr
 namespace ns_hkbManualSelectorTransitionEffect_getFromGeneratorBlendOutTime {
 struct Vtable {
     void* pad0[31];
-    float (*unkf8)(void* self);
+    float (*getFromGeneratorBlendOutTime)(void* self);
 };
 
 class hkbTransitionEffect;
@@ -620,7 +620,7 @@ float hkbManualSelectorTransitionEffect_getFromGeneratorBlendOutTime(hkbManualSe
     void* inner = self->m_currentTransitionEffect;
     if (inner != 0) {
         Vtable* vt = *(Vtable**)inner;
-        return vt->unkf8(inner);
+        return vt->getFromGeneratorBlendOutTime(inner);
     }
     return 0.0f;
 }
@@ -630,7 +630,7 @@ float hkbManualSelectorTransitionEffect_getFromGeneratorBlendOutTime(hkbManualSe
 namespace ns_hkbManualSelectorTransitionEffect_getToGeneratorBlendInTime {
 struct Vtable {
     void* pad0[32];
-    float (*unk100)(void* self);
+    float (*getToGeneratorBlendInTime)(void* self);
 };
 
 class hkbTransitionEffect;
@@ -643,7 +643,7 @@ float hkbManualSelectorTransitionEffect_getToGeneratorBlendInTime(hkbManualSelec
     void* inner = self->m_currentTransitionEffect;
     if (inner != 0) {
         Vtable* vt = *(Vtable**)inner;
-        return vt->unk100(inner);
+        return vt->getToGeneratorBlendInTime(inner);
     }
     return 0.0f;
 }

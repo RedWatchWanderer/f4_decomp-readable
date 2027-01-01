@@ -18531,7 +18531,7 @@ namespace LocalSr {
 
 struct StreamVtbl {
     uint64_t f00[3];
-    uint64_t (*GetHash)(void* self);
+    uint64_t (*DoGetKey)(void* self);
 };
 struct Stream {
     StreamVtbl* vtbl;
@@ -18591,7 +18591,7 @@ extern "C" bool BSResource_Streamer_Request_BGSCombinedCellGeometryDB(LocalSr::S
         ::new (slot) Slot(*arArgs);
     }
     uint32_t seq = static_cast<uint32_t>(_InterlockedIncrement(&self->seqCounter));
-    uint64_t hash = apEntry->f10 ? apEntry->f10->vtbl->GetHash(apEntry->f10) : 0;
+    uint64_t hash = apEntry->f10 ? apEntry->f10->vtbl->DoGetKey(apEntry->f10) : 0;
     req->f38 = apEntry;
     req->f30 = 0;
     req->f00 = (static_cast<uint64_t>(aPriority) << 32) | (hash >> 32);

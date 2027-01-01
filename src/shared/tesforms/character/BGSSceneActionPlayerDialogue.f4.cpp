@@ -235,7 +235,7 @@ public:
 };
 struct RefMethods {
   void *formMethods[81];
-  void (*UpdateSayTo)(TESObjectREFR *, bool);
+  void (*UpdateSoundCallBack)(TESObjectREFR *, bool);
   void *sceneMethods[15];
   void (*StopCurrentDialogue)(TESObjectREFR *, bool);
 };
@@ -331,7 +331,7 @@ void BGSSceneActionPlayerDialogue::EndAction(BGSScene *apParentScene) {
       ExtraSayToTopicInfo *psayextra = ExtraDataList_GetSayToExtra(spref->spExtraList);
       if (psayextra) {
         psayextra->bVoiceDone = true;
-        Methods(spref)->UpdateSayTo(spref, false);
+        Methods(spref)->UpdateSoundCallBack(spref, false);
       }
     } else {
       Actor *pact = spref->AsActor();

@@ -3673,7 +3673,7 @@ struct ResourceData;
 struct ResourceDispatch
 {
     std::aligned_storage<0x18, 8>::type resourceMethods;
-    ResourceData* (*getData)(Stream* resource);
+    ResourceData* (*DoGetKey)(Stream* resource);
 };
 
 struct Stream
@@ -3692,7 +3692,7 @@ ResourceData* BSResource_StreamRequestGetStreamKey_CoordData(const BSResource_En
 {
     Stream* resource = aEntry->pStream;
     if (resource)
-        return resource->dispatch->getData(resource);
+        return resource->dispatch->DoGetKey(resource);
     return 0;
 }
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_CoordData
@@ -5991,7 +5991,7 @@ void** BSTSmartPointer_operator_assign_BSFaceGenDB_TRI_TriData_BSFaceGenDB_2(voi
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -6012,7 +6012,7 @@ RefCell42a* NiPointer_BSFaceGenMorphData_operator_assign(RefCell42a* self, RefCo
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -11137,7 +11137,7 @@ namespace LocalSr {
 
 struct StreamVtbl {
     uint64_t f00[3];
-    uint64_t (*GetHash)(void* self);
+    uint64_t (*DoGetKey)(void* self);
 };
 struct Stream {
     StreamVtbl* vtbl;
@@ -11197,7 +11197,7 @@ extern "C" bool BSResource_Streamer_Request_CoordData(LocalSr::Streamer* self, L
         ::new (slot) Slot(*arArgs);
     }
     uint32_t seq = static_cast<uint32_t>(_InterlockedIncrement(&self->seqCounter));
-    uint64_t hash = apEntry->f10 ? apEntry->f10->vtbl->GetHash(apEntry->f10) : 0;
+    uint64_t hash = apEntry->f10 ? apEntry->f10->vtbl->DoGetKey(apEntry->f10) : 0;
     req->f38 = apEntry;
     req->f30 = 0;
     req->f00 = (static_cast<uint64_t>(aPriority) << 32) | (hash >> 32);

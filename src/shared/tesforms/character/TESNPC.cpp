@@ -9724,7 +9724,7 @@ struct InstanceData {
 
 struct Vtbl {
     uint8_t unk00[0x2b8];
-    void* (*fn2b8)(void* self);
+    void* (*GetBaseInstanceData)(void* self);
 };
 
 extern "C" void ModsXPOffset(InstanceData* arData, void* arMod, void* apObj, uint8_t acRank)
@@ -9732,10 +9732,10 @@ extern "C" void ModsXPOffset(InstanceData* arData, void* arMod, void* apObj, uin
     int16_t cx;
     if (apObj != nullptr) {
         Vtbl* vtbl = *reinterpret_cast<Vtbl**>(apObj);
-        void* r = vtbl->fn2b8(apObj);
+        void* r = vtbl->GetBaseInstanceData(apObj);
         if (r != nullptr) {
             Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(apObj);
-            void* r2 = vtbl2->fn2b8(apObj);
+            void* r2 = vtbl2->GetBaseInstanceData(apObj);
             cx = *reinterpret_cast<int16_t*>(reinterpret_cast<uint8_t*>(r2) + 0x34);
         } else {
             cx = 0;

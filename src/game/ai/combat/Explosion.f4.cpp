@@ -339,11 +339,11 @@ struct BSFadeNode : NiAVObject {
 class TESObjectREFR;
 struct RefMethods {
   void *base[136];
-  void (*set3D)(TESObjectREFR *, void *, bool);
+  void (*Set3D)(TESObjectREFR *, void *, bool);
   void *sceneAccess[3];
   NiAVObject *(*get3D)(TESObjectREFR *);
   void *updateDispatch[58];
-  void (*update)(TESObjectREFR *, float);
+  void (*Update)(TESObjectREFR *, float);
 };
 struct HandleObject {
   struct Methods {
@@ -435,7 +435,7 @@ void Explosion::Manager::Update(float afSecondsElapsed) {
     NiPointer<Explosion> spref(resolved);
     if (spref.ptr) {
       if (!spref.ptr->IsDeleted())
-        spref.ptr->methods->update(spref.ptr, afSecondsElapsed);
+        spref.ptr->methods->Update(spref.ptr, afSecondsElapsed);
       if (spref.ptr->IsDeleted() && !TESObjectREFR_GetRefPersists(spref.ptr)) {
         BSPointerHandle<TESObjectREFR> handle;
         DeferredDeleter_Add_BSPointerHandle(*TESObjectREFR_GetHandle(spref.ptr, &handle));
@@ -460,7 +460,7 @@ void Explosion::Manager::Update(float afSecondsElapsed) {
         if (TransientRefA[i].time < 0.0f) {
           if (!root->testFlag(15) && BSFadeNode_bFadeEnabled &&
               root->fCurrentFade < 1.0f) {
-            spref.ptr->methods->set3D(spref.ptr, 0, true);
+            spref.ptr->methods->Set3D(spref.ptr, 0, true);
             if (!TESObjectREFR_GetRefPersists(spref.ptr)) {
               BSPointerHandle<TESObjectREFR> handle;
               DeferredDeleter_Add_BSPointerHandle(*TESObjectREFR_GetHandle(spref.ptr, &handle));

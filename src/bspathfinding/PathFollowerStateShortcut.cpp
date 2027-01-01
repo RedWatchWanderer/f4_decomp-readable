@@ -50,7 +50,7 @@ public:
     virtual void Unknown07();
     virtual void Unknown08();
     virtual void Unknown09();
-    virtual void WriteBool(bool value);
+    virtual void DoWrite(bool value);
 };
 
 struct SavedStateRecord {
@@ -67,7 +67,7 @@ void SavedStateRecord::Save(SaveDataStream* arStream) const
 {
     arStream->WriteUInt32(valueA);
     arStream->WriteUInt32(valueB);
-    arStream->WriteBool(flag);
+    arStream->DoWrite(flag);
 }
 
 // @f4 0x142569890  bspathfinding/PathFollowerStateShortcut.cpp:311

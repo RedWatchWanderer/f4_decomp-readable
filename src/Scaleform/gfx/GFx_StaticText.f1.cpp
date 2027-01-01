@@ -49,7 +49,7 @@ public:
     virtual void v4();
     virtual void v5();
     virtual void v6();
-    virtual Rect<float>& GetObjectBounds(Rect<float>* pBounds, float afValue);
+    virtual Rect<float>& GetBoundsLocal(Rect<float>* pBounds, float afValue);
 };
 
 class StaticTextCharacter
@@ -64,7 +64,7 @@ public:
 Rect<float> StaticTextCharacter::GetBounds(const Matrix2x4<float>& transform) const
 {
     Rect<float> kBounds;
-    Rect<float>& rObjectBounds = pDef->GetObjectBounds(&kBounds, 0.0f);
+    Rect<float>& rObjectBounds = pDef->GetBoundsLocal(&kBounds, 0.0f);
 
     Rect<float> kResult;
     transform.EncloseTransform(&kResult, rObjectBounds);

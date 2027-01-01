@@ -11618,7 +11618,7 @@ namespace ns_BSPathingStream_Trait_BSNavmeshWaypoint_Read {
 class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DoRead() = 0;
 };
 class DispatchInterface_20 {
 public:
@@ -11651,7 +11651,7 @@ public:
 
 uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Read(uint64_t arStream, uint64_t arVal)
 {
-    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke();
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead();
     reinterpret_cast<DispatchInterface_20*>(arStream)->DoRead(arVal + 0x4);
     reinterpret_cast<DispatchInterface_2d*>(arStream)->DoRead(arVal + 0x8);
     reinterpret_cast<DispatchInterface_3a*>(arStream)->DoRead(arVal + 0xc);
@@ -13178,7 +13178,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t DoWrite(uint32_t) = 0;
 };
 class DispatchInterface_4c {
 public:
@@ -13198,7 +13198,7 @@ uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Write(uint64_t arStream, BSNavme
     const float value8 = arVal->Position.z;
     reinterpret_cast<DispatchInterface_33*>(arStream)->DoWrite(value8);
     const uint16_t value11 = arVal->usTriangleIndex;
-    reinterpret_cast<DispatchInterface_40*>(arStream)->Invoke(static_cast<uint32_t>(value11));
+    reinterpret_cast<DispatchInterface_40*>(arStream)->DoWrite(static_cast<uint32_t>(value11));
     const uint32_t value14 = arVal->uiFlags;
     reinterpret_cast<DispatchInterface_4c*>(arStream)->DoWrite(value14);
     return 1;

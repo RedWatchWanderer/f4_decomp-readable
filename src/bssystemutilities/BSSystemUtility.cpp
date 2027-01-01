@@ -17,7 +17,7 @@ namespace ns_BSSystemUtility_dtor {
 struct CallbackVtbl
 {
     void* copied[4];
-    void (*DeleteThis)(void* impl, bool local);
+    void (*_Delete_this)(void* impl, bool local);
 };
 
 struct std_function_void_void
@@ -44,7 +44,7 @@ BSSystemUtility::~BSSystemUtility()
     {
         CallbackVtbl* vtbl = *(CallbackVtbl**)impl;
         bool local = (impl != cb);
-        vtbl->DeleteThis(impl, local);
+        vtbl->_Delete_this(impl, local);
         cb->_Impl = nullptr;
     }
     impl = cb->_Impl;
@@ -52,7 +52,7 @@ BSSystemUtility::~BSSystemUtility()
     {
         CallbackVtbl* vtbl = *(CallbackVtbl**)impl;
         bool local = (impl != cb);
-        vtbl->DeleteThis(impl, local);
+        vtbl->_Delete_this(impl, local);
         cb->_Impl = nullptr;
     }
 }
@@ -247,14 +247,14 @@ struct BSSystemUtility {
     virtual void s4();
     virtual void s5();
     virtual void s6();
-    virtual void s7();
+    virtual void DoGetUserName();
 };
 
 
 void BSSystemUtility_GetUserNameA(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->s7();
+    ((BSSystemUtility*)((__int64)(self)))->DoGetUserName();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetUserNameA
@@ -270,14 +270,14 @@ struct BSSystemUtility {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual void s8();
+    virtual void DoGetUserIcon();
 };
 
 
 void BSSystemUtility_GetUserIcon(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->s8();
+    ((BSSystemUtility*)((__int64)(self)))->DoGetUserIcon();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetUserIcon
@@ -365,14 +365,14 @@ struct BSSystemUtility {
     virtual void s8();
     virtual void s9();
     virtual void s10();
-    virtual void s11();
+    virtual void DoDisplaySelectUserDialogAsync();
 };
 
 
 void BSSystemUtility_DisplaySelectUserDialogAsync(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->s11();
+    ((BSSystemUtility*)((__int64)(self)))->DoDisplaySelectUserDialogAsync();
     return;
 }
 }   // namespace ns_BSSystemUtility_DisplaySelectUserDialogAsync
@@ -417,14 +417,14 @@ struct BSSystemUtility {
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual void s12();
+    virtual void DoDisplayMarketplaceDialog();
 };
 
 
 void BSSystemUtility_DisplayMarketplaceDialog(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->s12();
+    ((BSSystemUtility*)((__int64)(self)))->DoDisplayMarketplaceDialog();
     return;
 }
 }   // namespace ns_BSSystemUtility_DisplayMarketplaceDialog
@@ -445,14 +445,14 @@ struct BSSystemUtility {
     virtual void s10();
     virtual void s11();
     virtual void s12();
-    virtual void s13();
+    virtual void DoGetAdditionalContentIsOwned();
 };
 
 
 void BSSystemUtility_GetAdditionalContentIsOwned(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->s13();
+    ((BSSystemUtility*)((__int64)(self)))->DoGetAdditionalContentIsOwned();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsOwned
@@ -475,14 +475,14 @@ struct BSSystemUtility {
     virtual void s12();
     virtual void s13();
     virtual void s14();
-    virtual void s15();
+    virtual void DoGetAdditionalContentIsAvailable();
 };
 
 
 void BSSystemUtility_GetAdditionalContentIsAvailable(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->s15();
+    ((BSSystemUtility*)((__int64)(self)))->DoGetAdditionalContentIsAvailable();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsAvailable

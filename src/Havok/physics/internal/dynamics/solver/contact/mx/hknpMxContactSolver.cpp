@@ -251,7 +251,7 @@ struct AllocatorVtable {
     void* unk08;
     void* unk10;
     void* unk18;
-    void (*unk20)(void* self, void* context, uint32_t size);
+    void (*bufFree)(void* self, void* context, uint32_t size);
 };
 
 struct Allocator {
@@ -269,7 +269,7 @@ struct LocalObject {
 
 void hknpMxContactSolver_destroyInjectors(hknpMxContactSolver* context, LocalObject* injectors, int numInjectors)
 {
-    (*reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)).vtable->unk20(&hkContainerHeapAllocator_s_alloc, injectors->data, (uint32_t)(numInjectors * 0x8e0));
+    (*reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)).vtable->bufFree(&hkContainerHeapAllocator_s_alloc, injectors->data, (uint32_t)(numInjectors * 0x8e0));
 
     uint64_t* words = (uint64_t*)injectors;
     for (int i = 0; i < numInjectors; ++i)

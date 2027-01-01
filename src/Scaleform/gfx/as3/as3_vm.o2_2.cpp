@@ -3028,7 +3028,7 @@ struct RefCountVImpl
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 struct MemoryHeap
@@ -3055,7 +3055,7 @@ void* Scaleform_Render_Text_ImageDesc_scalar_deleting_dtor(ImageDesc* apArg1, in
 {
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -7580,7 +7580,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(int, int, int);
+    virtual void* Alloc(int, int, int);
 };
 
 void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_utils(void*, void*, void*, int);
@@ -7588,7 +7588,7 @@ void Scaleform_GFx_MovieImpl_AddLoadQueueEntry(void*, void*);
 
 void MovieRoot::AddNewLoadQueueEntry(void* bytes, void* loader, int method)
 {
-    void* result = pMovieImpl->pHeap->vf10(0 + 0x60, 0, method);
+    void* result = pMovieImpl->pHeap->Alloc(0 + 0x60, 0, method);
     if (result != 0)
     {
         void* result2 = Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_utils(result, bytes, loader, method);
@@ -12445,7 +12445,7 @@ struct Heap
     virtual void* Unknown7();
     virtual void* Unknown8();
     virtual void* Unknown9();
-    virtual void* Alloc_2(unsigned int size, void* hint);
+    virtual void* Alloc(unsigned int size, void* hint);
 };
 
 struct MovieImpl : MovieImplBase, StateBag
@@ -12545,7 +12545,7 @@ bool Scaleform::GFx::AS3::MovieRoot::CheckAvm()
         self.root->state = 3;
 
         AllocHolder alloc;
-        alloc.mem = self.root->pMovieImpl->pHeap->Alloc_2(0x3c8, nullptr);
+        alloc.mem = self.root->pMovieImpl->pHeap->Alloc(0x3c8, nullptr);
         if (alloc.mem != nullptr)
         {
             AddrPair pair;
@@ -13219,7 +13219,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 
@@ -13247,7 +13247,7 @@ void Value::Clean()
         {
             WeakProxy* block = this->Bonus;
             if (--block->refCount == 0)
-                (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->unk60((*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap)), block);
+                (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->Free((*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap)), block);
             this->Bonus = 0;
             unk10 = 0;
             unk18 = 0;

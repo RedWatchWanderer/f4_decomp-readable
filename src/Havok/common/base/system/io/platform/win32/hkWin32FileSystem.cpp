@@ -201,7 +201,7 @@ struct ThreadContext {
 
 struct AllocatorVtable {
     void* unk00;
-    void* (*unk08)(void* allocator, uint32_t size);
+    void* (*blockAlloc)(void* allocator, uint32_t size);
 };
 
 struct Allocator {
@@ -224,7 +224,7 @@ void* hkWin32FileSystem_createIterator(void* owner, Win32Impl** out, const void*
 {
     ThreadContext* context = (ThreadContext*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = (Allocator*)context->allocator;
-    Win32Impl* impl = (Win32Impl*)allocator->vtable->unk08(allocator, 0x30);
+    Win32Impl* impl = (Win32Impl*)allocator->vtable->blockAlloc(allocator, 0x30);
 
     if (impl)
     {

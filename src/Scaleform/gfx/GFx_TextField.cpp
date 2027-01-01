@@ -4190,7 +4190,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct DataDesc
@@ -4219,7 +4219,7 @@ void Scaleform_HashsetCachedNodeEntry_Clear_Text(Scaleform_HashsetCachedNodeEntr
 
     DataDesc* block = (DataDesc*)((uintptr_t)handle->Value_First & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&block->refCount) == 0)
-        (*reinterpret_cast<MemoryManager**>(reinterpret_cast<Object**>(&Scaleform_Memory_pGlobalHeap)))->vtbl->unk60((*reinterpret_cast<MemoryManager**>(reinterpret_cast<Object**>(&Scaleform_Memory_pGlobalHeap))), block);
+        (*reinterpret_cast<MemoryManager**>(reinterpret_cast<Object**>(&Scaleform_Memory_pGlobalHeap)))->vtbl->Free((*reinterpret_cast<MemoryManager**>(reinterpret_cast<Object**>(&Scaleform_Memory_pGlobalHeap))), block);
 
     handle->NextInChain = 0xfffffffffffffffe;
 }
@@ -5419,7 +5419,7 @@ public:
     virtual void slot9();
     virtual void slot10();
     virtual void slot11();
-    virtual void reclaim();
+    virtual void Free();
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -5445,7 +5445,7 @@ void Scaleform_HashsetCachedNodeEntry_Free_Text(Scaleform_HashsetCachedNodeEntry
     if (_InterlockedDecrement((long*)((char*)p + 8)) == 0)
     {
         MemoryHeap* manager = Scaleform_Memory_pGlobalHeap;
-        manager->reclaim();
+        manager->Free();
     }
     self->NextInChain = -2;
 }
@@ -6920,13 +6920,13 @@ struct TextField
     virtual void vf58();
     virtual void vf59();
     virtual void vf60();
-    virtual void vf61(void*);
+    virtual void GetBounds(void*);
 };
 
 
 void* Scaleform_GFx_TextField_GetRectBounds(TextField* apArg1, void* apArg2)
 {
-    apArg1->vf61(apArg2);
+    apArg1->GetBounds(apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetRectBounds
@@ -7749,7 +7749,7 @@ struct EditorKit
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void* vf7(void*, void*, int);
+    virtual void* GetCompositionString(void*, void*, int);
 };
 
 void Scaleform_RefCountImpl_AddRef(void*);
@@ -7762,7 +7762,7 @@ void TextField::HighlightCompositionStringText(void* posInCompStr, void* len, in
 {
     if (pDocument->pEditorKit != 0)
     {
-        void* result = pDocument->pEditorKit->vf7(posInCompStr, len, hcategory);
+        void* result = pDocument->pEditorKit->GetCompositionString(posInCompStr, len, hcategory);
         if (result != 0)
         {
             Scaleform_RefCountImpl_AddRef(result);

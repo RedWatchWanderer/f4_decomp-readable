@@ -1944,7 +1944,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual Object7* vf14(DICommandQueue*, int, void*);
+    virtual Object7* AllocAutoHeap(DICommandQueue*, int, void*);
 };
 
 struct Object7
@@ -1990,7 +1990,7 @@ void* DICommandQueue::allocPage()
     else
     {
         tmp = 2;
-        Object7* result = (Object7*)(Scaleform_Memory_pGlobalHeap->vf14(this, 0x208, &tmp));
+        Object7* result = (Object7*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x208, &tmp));
         if (result != 0)
         {
             result->m200 = 0;

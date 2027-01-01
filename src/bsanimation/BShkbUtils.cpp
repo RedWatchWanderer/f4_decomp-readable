@@ -5836,7 +5836,7 @@ public:
     virtual void Slot11();
     virtual void Slot12();
     virtual void Slot13();
-    virtual void Slot14();
+    virtual void precompute();
     char unk08[0x3b];
     unsigned char m_type;  // 43
 };
@@ -5845,7 +5845,7 @@ public:
 bool CompileExpressionFunctor_operator_call_hkbModifier(void* unused0, void* arContext, Form* arModifier)
 {
     if (arModifier->m_type == 0x49) {
-        arModifier->Slot14();
+        arModifier->precompute();
     }
     return true;
 }

@@ -1379,7 +1379,7 @@ namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTr
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1400,7 +1400,7 @@ NiPointer_BSTextureArray_StaticTexture* NiPointer_BSTextureArray_StaticTexture_o
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

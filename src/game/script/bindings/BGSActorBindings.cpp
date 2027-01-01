@@ -1254,7 +1254,7 @@ typedef void (*ReportError)(ScriptLog*, CachedErrorMessage*, uint32_t, uint32_t)
 struct ScriptLogDispatch
 {
     void* inheritedSlots[60];
-    ReportError reportError;
+    ReportError PostCachedErrorToLogger;
 };
 
 struct ScriptLog
@@ -1292,7 +1292,7 @@ void GameScript_mem_Actor_UnequipSpell(ScriptLog* apVM, uint32_t auiStackID, Act
         message.dispatchTable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.text = "Cannot unequip a None spell";
         BSFixedString_ctor(&message.cachedText);
-        apVM->dispatchTable->reportError(apVM, &message, auiStackID, errorSeverity);
+        apVM->dispatchTable->PostCachedErrorToLogger(apVM, &message, auiStackID, errorSeverity);
         BSFixedString_dtor(&message.cachedText);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -2742,7 +2742,7 @@ namespace ns_GameScript_mem_Actor_GetSleepState {
 struct VT
 {
     char pad000[0x120];
-    int (*m_pVf120)(void* aObj);   // 0x120
+    int (*DoGetSitSleepState)(void* aObj);   // 0x120
 };
 
 // The queried object.  src: reasoned name
@@ -2756,7 +2756,7 @@ struct Obj
 int GameScript_mem_Actor_GetSleepState(void* apVM, void* auiStackID, char* apSelf, void* a4)
 {
     Obj* o = (Obj*)(apSelf + 0x128);
-    int r = o->m_pVtable->m_pVf120(o);
+    int r = o->m_pVtable->DoGetSitSleepState(o);
 
     switch (r)
     {
@@ -4593,7 +4593,7 @@ struct Actor {
     virtual void Slot113() {}
     virtual void SetEquipStateLocked() {}
     virtual void SendContainerChangedEvent() {}
-    virtual void UnequipSlotVirtual(unsigned int slot, void* extra) {}
+    virtual void UnequipArmorFromSlot(unsigned int slot, void* extra) {}
 };
 
 struct CachedErrorMessageBase {
@@ -4617,7 +4617,7 @@ void BSFixedString_dtor(BSFixedString* name);
 void GameScript_mem_Actor_UnequipItemSlot(IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, int arg1)
 {
     if ((unsigned int)arg1 < 44) {
-        apSelf->UnequipSlotVirtual((unsigned int)arg1, nullptr);
+        apSelf->UnequipArmorFromSlot((unsigned int)arg1, nullptr);
     } else {
         char sbuffer[0x400];
         FormatTextBuffer(sbuffer, 0x400, "Slot of %u is out of range", arg1);
@@ -6834,13 +6834,13 @@ struct Object;
 struct Operations
 {
     void* preceding[254];
-    void (*invoke)(Object*);
+    void (*IsInCombat)(Object*);
 };
 struct Object { Operations* operations; };
 
 void GameScript_BindActorToScript_mem_Actor_IsInCombat_Actor_IsInCombat(void*, void*, Object* apSelf)
 {
-    apSelf->operations->invoke(apSelf);
+    apSelf->operations->IsInCombat(apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsInCombat_Actor_IsInCombat
 
@@ -7335,13 +7335,13 @@ struct Object;
 struct Operations
 {
     void* preceding[78];
-    void (*invoke)(Object*);
+    void (*IsTalking)(Object*);
 };
 struct Object { Operations* operations; };
 
 void GameScript_BindActorToScript_mem_Actor_IsTalking_Actor_IsTalking(void*, void*, Object* apSelf)
 {
-    apSelf->operations->invoke(apSelf);
+    apSelf->operations->IsTalking(apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsTalking_Actor_IsTalking
 
@@ -8599,7 +8599,7 @@ struct SinkVTable {
     void* slot_20;
     void* slot_28;
     void* (*current)(IObjectHandlePolicy* self);
-    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
+    void* (*GetHandleForObject)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
 struct IObjectHandlePolicy {
     SinkVTable* vtable;
@@ -8619,7 +8619,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
+    bool (*GetTypeIDForScriptObject)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -8660,7 +8660,7 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(IVirtualMachine* self);
+    void* (*GetObjectBindPolicy)(IVirtualMachine* self);
 };
 struct IVirtualMachine {
     SourceVTable* vtable;
@@ -8677,10 +8677,10 @@ void BSScript_Internal_BindCObject_Actor_BGSActorBindings(BSTSmartPointer_BSScri
         held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
-        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+    if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
         }
     }
     if (held) {
@@ -9498,7 +9498,7 @@ public:
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
-    virtual bool Check170();
+    virtual bool IsBoundObject();
 };
 
 extern "C" bool TESObjectREFR_WearingObject(void* a, Actor* b, int c);
@@ -9526,7 +9526,7 @@ public:
 void BGSListForm::Visit(Ctx* arFunc)
 {
     for (Actor* actor : ArrayOfForms) {
-        if (actor->Check170()) {
+        if (actor->IsBoundObject()) {
             if (TESObjectREFR_WearingObject(*arFunc->apSelf, actor, 0)) {
                 *arFunc->bretVal = 1;
                 break;
@@ -9744,7 +9744,7 @@ typedef void (*ReportError)(IVirtualMachine*, CachedErrorMessage*, uint32_t, uin
 struct ScriptLogDispatch
 {
     void* inheritedSlots[60];
-    ReportError reportError;
+    ReportError PostCachedErrorToLogger;
 };
 
 struct IVirtualMachine
@@ -9766,7 +9766,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
     message.dispatchTable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.cachedText);
-    dispatchTable->reportError(this, &message, aStackID, aSeverity);
+    dispatchTable->PostCachedErrorToLogger(this, &message, aStackID, aSeverity);
     BSFixedString_dtor(&message.cachedText);
     BSScript_ICachedErrorMessage_dtor(&message);
 }

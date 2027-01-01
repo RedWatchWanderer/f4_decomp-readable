@@ -71,7 +71,7 @@ public:
   virtual void ReadFloat(float &) = 0;
   virtual void ReadDouble(double &) = 0;
   virtual void ReadSigned(int &) = 0;
-  virtual void ReadUnsigned(unsigned &) = 0;
+  virtual void DoRead(unsigned &) = 0;
   virtual void ReadShort(short &) = 0;
   virtual void ReadUnsignedShort(unsigned short &) = 0;
 };
@@ -114,7 +114,7 @@ void BSNavmeshBounds::Read(BSPathingStreamRead &aStream) {
     pVertices = 0;
   }
   unsigned uisize = 0;
-  aStream.ReadUnsigned(uisize);
+  aStream.DoRead(uisize);
   uiNumTriangles = static_cast<unsigned short>(uisize);
   if (uiNumTriangles) {
     unsigned bytes = uiNumTriangles * unsigned(sizeof(*pTriangles));
@@ -123,7 +123,7 @@ void BSNavmeshBounds::Read(BSPathingStreamRead &aStream) {
     for (unsigned short i = 0; i < uiNumTriangles; ++i)
       pTriangles[i].Read(aStream);
   }
-  aStream.ReadUnsigned(uisize);
+  aStream.DoRead(uisize);
   uiNumVertices = static_cast<unsigned short>(uisize);
   if (uiNumVertices) {
     unsigned bytes = uiNumVertices * unsigned(sizeof(*pVertices));
@@ -164,7 +164,7 @@ struct BSPathingStreamWrite {
     virtual void WriteFloat(float value);
     virtual void unk10();
     virtual void unk18();
-    virtual void WriteCount(uint16_t count);
+    virtual void DoWrite(uint16_t count);
     virtual void unk28();
     virtual void WriteUInt16(uint16_t value);
 };
@@ -178,7 +178,7 @@ void BSNavmeshBounds_Write(BSNavmeshBounds* source, BSPathingStreamWrite& aStrea
     aStream.WriteFloat(source->BoundingBoxMax_y);
     aStream.WriteFloat(source->BoundingBoxMax_z);
 
-    aStream.WriteCount(source->uiNumTriangles);
+    aStream.DoWrite(source->uiNumTriangles);
     for (uint16_t i = 0; i < source->uiNumTriangles; ++i) {
         Ref<const NavMeshBoundsTriangle> triples = { source->pTriangles };
         aStream.WriteUInt16(triples.p[i].unk00);
@@ -186,7 +186,7 @@ void BSNavmeshBounds_Write(BSNavmeshBounds* source, BSPathingStreamWrite& aStrea
         aStream.WriteUInt16(triples.p[i].unk04);
     }
 
-    aStream.WriteCount(source->uiNumVertices);
+    aStream.DoWrite(source->uiNumVertices);
     for (uint16_t i = 0; i < source->uiNumVertices; ++i) {
         Ref<const NiPoint3> triples = { source->pVertices };
         aStream.WriteFloat(triples.p[i].x);
@@ -353,7 +353,7 @@ void BSNavmeshBounds_NavMeshBoundsTriangle_Read(uint16_t* values, BSPathingStrea
 namespace ns_BSNavmeshBounds_NavMeshBoundsTriangle_Write {
 struct VTable {
     uint64_t unk_field_1[6];
-    void (*func30)(void* self, uint16_t value);
+    void (*DoWrite)(void* self, uint16_t value);
 };
 
 struct BSPathingStreamWrite {
@@ -369,11 +369,11 @@ struct NavMeshBoundsTriangle {
 extern "C" void BSNavmeshBounds_NavMeshBoundsTriangle_Write(NavMeshBoundsTriangle* src, BSPathingStreamWrite& aStream)
 {
     VTable* vt = aStream.vtable;
-    vt->func30(&aStream, src->unk00);
+    vt->DoWrite(&aStream, src->unk00);
     vt = aStream.vtable;
-    vt->func30(&aStream, src->unk02);
+    vt->DoWrite(&aStream, src->unk02);
     vt = aStream.vtable;
-    vt->func30(&aStream, src->unk04);
+    vt->DoWrite(&aStream, src->unk04);
 }
 }   // namespace ns_BSNavmeshBounds_NavMeshBoundsTriangle_Write
 

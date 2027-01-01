@@ -1389,7 +1389,7 @@ struct NiAVObject;
 struct AnimationDispatch
 {
     void (*baseMethods[48])();
-    void (*update)(NiAVObject*, const NiUpdateData*, bool);
+    void (*UpdateDownwardPass)(NiAVObject*, const NiUpdateData*, bool);
 };
 
 struct NiAVObject
@@ -1438,7 +1438,7 @@ void NiSwitchNode_OnVisible(NiSwitchNode* controller, UpdateTarget* kCuller)
         UpdateData.Flags = (controller->m_uFlags & 2) ? true : false;
         UpdateData.RenderObjects = 0;
         UpdateData.FadeNodeDepth = 0;
-        pkChild->dispatch->update(pkChild, &UpdateData, false);
+        pkChild->dispatch->UpdateDownwardPass(pkChild, &UpdateData, false);
     }
     NiAVObject_Cull(pkChild, kCuller);
 }

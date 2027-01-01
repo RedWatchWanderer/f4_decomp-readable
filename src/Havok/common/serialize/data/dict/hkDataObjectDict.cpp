@@ -7966,7 +7966,7 @@ struct IndexedStore;
 struct IndexedStoreDispatch
 {
     void (*otherOperations[15])();
-    void (*SelectEntry)(IndexedStore* store, uint32_t index);
+    void (*asReal)(IndexedStore* store, uint32_t index);
 };
 
 struct IndexedStore
@@ -7995,7 +7995,7 @@ void ArrayOfTuplesImplementation_View_asReal(StoreRange* range, uint32_t index)
     StoreBinding* binding = range->m_owner;
     index += range->m_baseIndex;
     IndexedStore* store = binding->store;
-    return store->dispatch->SelectEntry(store, index);
+    return store->dispatch->asReal(store, index);
 }
 
 // @f4 0x1417d21b0  Havok/common/serialize/data/hkDataObjectImpl.h:136
@@ -13067,7 +13067,7 @@ struct hkDataClassDict;
 struct hkDataClassImplVTable
 {
     void* m_slots[9];
-    int (*m_getNumMembers)(const hkDataClassDict*);
+    int (*getNumMembers)(const hkDataClassDict*);
 };
 
 struct hkDataClassDict
@@ -13081,7 +13081,7 @@ struct hkDataClassDict
 
 void hkDataClassDict_getMemberInfo(const hkDataClassDict* self, int memberIndex, hkDataClass_MemberInfo& info)
 {
-    int index = memberIndex - self->m_vtable->m_getNumMembers(self);
+    int index = memberIndex - self->m_vtable->getNumMembers(self);
     const hkDataClassDict* dict = self;
     while (dict)
     {

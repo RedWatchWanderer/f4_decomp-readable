@@ -559,7 +559,7 @@ public:
     virtual void vf03() = 0;
     virtual void vf04() = 0;
     virtual void vf05() = 0;
-    virtual BSFlagObject* getRelated() = 0;
+    virtual BSFlagObject* IsFadeNode() = 0;
 
     uint64_t unk08, m_kName, m_spControllers, pExtra, m_pkParent, unk30, unk38, unk40;
     uint64_t unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80;
@@ -572,7 +572,7 @@ void BSFadeNode_AddMovingSoundCallback(BSFlagObject* apObj) {
     if (!apObj)
         return;
     if (((uint32_t)(apObj->m_uFlags >> 14) & 1) == 0) return;
-    BSFlagObject* pfadenode = apObj->getRelated();
+    BSFlagObject* pfadenode = apObj->IsFadeNode();
     if (pfadenode)
         pfadenode->m_uFlags |= (1ULL << 49);
 }

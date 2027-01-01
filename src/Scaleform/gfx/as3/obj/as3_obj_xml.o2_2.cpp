@@ -10008,7 +10008,7 @@ struct XML
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38(void* target, Multiname* record);
+    virtual void GetDescendants(void* target, Multiname* record);
 };
 
 struct XMLElement
@@ -10054,7 +10054,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLElement_GetDescendants(XMLElement* owner,
             if (Scaleform_GFx_AS3_Instances_fl_XML_Matches(element, prop_name))
                 Scaleform_GFx_AS3_Instances_fl_XMLList_Apppend_XML(capturedTarget, element);
         }
-        element->unk38(capturedTarget, prop_name);
+        element->GetDescendants(capturedTarget, prop_name);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_GetDescendants
@@ -16448,7 +16448,7 @@ public:
     virtual void Slot20();
     virtual void Slot21();
     virtual void Slot22();
-    virtual void Slot23();      // 0xb8
+    virtual void InitPrototype();      // 0xb8
 };
 
 namespace Classes { namespace fl { class Boolean; } }
@@ -16493,7 +16493,7 @@ void Scaleform::GFx::AS3::Classes::fl::Boolean::InitPrototype(Scaleform::GFx::AS
 {
     using namespace Scaleform::GFx::AS3;
     if (pTraits)
-        pTraits->Slot23();
+        pTraits->InitPrototype();
     for (int i = 0; i < 2; ++i)
         obj.AddDynamicFunc(Scaleform_GFx_AS3_Classes_fl_Boolean_ti[i]);
     AddConstructor(obj);
@@ -16652,7 +16652,7 @@ public:
     virtual void Slot20();
     virtual void Slot21();
     virtual void Slot22();
-    virtual void Slot23();      // 0xb8
+    virtual void InitPrototype();      // 0xb8
 };
 
 namespace Classes { namespace fl { class Namespace; } }
@@ -16697,7 +16697,7 @@ void Scaleform::GFx::AS3::Classes::fl::Namespace::InitPrototype(Scaleform::GFx::
 {
     using namespace Scaleform::GFx::AS3;
     if (pTraits)
-        pTraits->Slot23();
+        pTraits->InitPrototype();
     for (int i = 0; i < 2; ++i)
         obj.AddDynamicFunc(Scaleform_GFx_AS3_Classes_fl_Namespace_ti[i]);
     AddConstructor(obj);
@@ -16733,7 +16733,7 @@ struct Class
     virtual void unka0();
     virtual void unka8();
     virtual void unkb0();
-    virtual void unkb8();
+    virtual void InitPrototype();
 };
 
 struct Number
@@ -16751,7 +16751,7 @@ void Scaleform_GFx_AS3_Classes_fl_Number_InitPrototype(Number* self, void* obj)
 {
     Class* vtbl = self->ParentClass;
     if (vtbl != 0)
-        vtbl->unkb8();
+        vtbl->InitPrototype();
 
     uint8_t* entry = &Scaleform_GFx_AS3_Classes_fl_Number_ti;
     for (int i = 0; i < 6; ++i)
@@ -16794,7 +16794,7 @@ public:
     virtual void unka0();
     virtual void unka8();
     virtual void unkb0();
-    virtual void unkb8();
+    virtual void InitPrototype();
 };
 
 struct Object
@@ -16812,7 +16812,7 @@ void Scaleform_GFx_AS3_Classes_fl_Object_InitPrototype(Object* self, void* obj)
 {
     Class* object = self->ParentClass;
     if (object != 0)
-        object->unkb8();
+        object->InitPrototype();
 
     uint8_t* entry = &Scaleform_GFx_AS3_Classes_fl_Object_ti;
     for (int i = 0; i < 7; ++i)
@@ -16962,7 +16962,7 @@ public:
     virtual void unka0();
     virtual void unka8();
     virtual void unkb0();
-    virtual void unkb8();
+    virtual void InitPrototype();
 };
 
 struct String {
@@ -16990,7 +16990,7 @@ void Scaleform_GFx_AS3_Classes_fl_String_InitPrototype(String* source, void* obj
 {
     Class* handler = source->ParentClass;
     if (handler != 0)
-        handler->unkb8();
+        handler->InitPrototype();
 
     Descriptor descriptor = { &Scaleform_GFx_AS3_Class_ConvertCopy, 0 };
     Scaleform_GFx_AS3_Class_InitPrototypeFromVTable(source, obj, descriptor);
@@ -17268,7 +17268,7 @@ struct Class
     virtual void unka0();
     virtual void unka8();
     virtual void unkb0();
-    virtual void unkb8();
+    virtual void InitPrototype();
 };
 
 struct uint
@@ -17286,7 +17286,7 @@ void Scaleform_GFx_AS3_Classes_fl_uint_InitPrototype(uint* self, void* obj)
 {
     Class* vtbl = self->ParentClass;
     if (vtbl != 0)
-        vtbl->unkb8();
+        vtbl->InitPrototype();
 
     uint8_t* entry = &Scaleform_GFx_AS3_Classes_fl_uint_ti;
     for (int i = 0; i < 6; ++i)
@@ -21324,7 +21324,7 @@ struct MemoryHeap
     virtual void unk58() = 0;
     virtual void unk60() = 0;
     virtual void unk68() = 0;
-    virtual void* unk70(void* source, uint32_t size, uint32_t* capacity) = 0;
+    virtual void* AllocAutoHeap(void* source, uint32_t size, uint32_t* capacity) = 0;
 };
 
 struct Scaleform_GFx_AS3_Traits
@@ -21371,7 +21371,7 @@ Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_InstanceTraits_fl_Catch* Scaleform_GFx_
                                 void* file, void* e)
 {
     uint32_t capacity = 0x148;
-    void* created = Scaleform_Memory_pGlobalHeap->unk70(source, 0xf0, &capacity);
+    void* created = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(source, 0xf0, &capacity);
 
     if (created)
     {

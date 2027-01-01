@@ -213,7 +213,7 @@ extern "C" void ActiveEffect_Revert(void* self, void* a2);
 // The context's virtual table; slot 232 is the apply.  src: reasoned name
 struct VTable {
     void* m_pad000[0xe8];
-    void (*m_pMethod232)(void* self, bool a2, float a3);   // +0x740
+    void (*SetRefraction)(void* self, bool a2, float a3);   // +0x740
 };
 
 // The context.  src: reasoned name
@@ -226,7 +226,7 @@ void InvisibilityEffect_Revert(void* self, void* apLoadGameBuffer)
 {
     Result* pactor = (Result*)BGSLoadFormData_GetActor((char*)apLoadGameBuffer + 0x28);
     ActiveEffect_Revert(self, apLoadGameBuffer);
-    pactor->m_pVTable->m_pMethod232(pactor, true, 0.0f);
+    pactor->m_pVTable->SetRefraction(pactor, true, 0.0f);
 }
 
 // @f4 0x140c60110  game/magic/InvisibilityEffect.cpp:71

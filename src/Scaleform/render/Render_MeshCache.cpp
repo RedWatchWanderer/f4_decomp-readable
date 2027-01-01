@@ -2760,7 +2760,7 @@ extern "C" void Scaleform_Render_MeshStagingBuffer_Reset(void* self);
 struct MemoryHeapVtable
 {
     void* slots[10];
-    unsigned char* (*Alloc_2)(void* self, unsigned __int64 size, int flags);
+    unsigned char* (*Alloc)(void* self, unsigned __int64 size, int flags);
 };
 
 struct MemoryHeap
@@ -2782,7 +2782,7 @@ bool MeshStagingBuffer::Initialize(MemoryHeap* pheap, unsigned __int64 size)
     if (pBuffer != nullptr && size != BufferSize)
         Scaleform_Render_MeshStagingBuffer_Reset(this);
 
-    unsigned char* buffer = pheap->vtable->Alloc_2(pheap, size, 0);
+    unsigned char* buffer = pheap->vtable->Alloc(pheap, size, 0);
     pBuffer = buffer;
     if (buffer == nullptr)
         return false;

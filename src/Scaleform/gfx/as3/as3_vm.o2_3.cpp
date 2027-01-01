@@ -4127,7 +4127,7 @@ struct Object2
 struct Object3
 {
     virtual void vf0();
-    virtual void* vf1(int, unsigned __int64);
+    virtual void* Output(int, unsigned __int64);
 };
 
 struct Object4
@@ -4180,7 +4180,7 @@ void ThunkInfo::EmptyFunc(Object* ti, Object2* vm)
         Scaleform_String_AppendString_char(&str, "()", -1);
     }
     Scaleform_String_AppendString_char(&str, " is not implemented\012", -1);
-    vm->UI->vf1(2, (((unsigned __int64)str) & 0xfffffffffffffffc) + 0xc);
+    vm->UI->Output(2, (((unsigned __int64)str) & 0xfffffffffffffffc) + 0xc);
     Object4* sub = (Object4*)(((unsigned __int64)str) & 0xfffffffffffffffc);
     long result8 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
     if ((result8 - 1) == 0)
@@ -6384,7 +6384,7 @@ struct Traits {
     virtual void Unk_04();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual __int64 Unk_07();
+    virtual __int64 GetFilePtr();
 };
 typedef __int64 (*Callback)(__int64);
 
@@ -6416,7 +6416,7 @@ void Scaleform_GFx_AS3_FindGOProperty(__int64 result, __int64 vm, __int64 go, __
     if (value5 != 0) {
         do {
             ptr = *(__int64*)((char*)*(__int64*)go + index * 8);
-            if (ctr == 0 || value4 == ((Traits*)*(__int64*)(ptr + 0x28))->Unk_07()) {
+            if (ctr == 0 || value4 == ((Traits*)*(__int64*)(ptr + 0x28))->GetFilePtr()) {
                 locals.first = 12;
                 locals.third = 0;
                 locals.fourth = ptr;
@@ -15417,7 +15417,7 @@ struct DisplayObjectBase
     virtual void unk208();
     virtual void unk210();
     virtual void unk218();
-    virtual Result* unk220();
+    virtual Result* GetTopParent();
 
     uint8_t unk08Data[0x18];
     State* state;
@@ -15442,7 +15442,7 @@ Enclosing* Scaleform_GFx_AS3_AvmInteractiveObj_GetAvmTopParent(AvmInteractiveObj
     State* state = manager->state;
     if (state->kind == 2)
     {
-        Result* result = manager->unk220();
+        Result* result = manager->GetTopParent();
         uint32_t index = result->selector;
         AvmDisplayObjBase* target = reinterpret_cast<AvmDisplayObjBase*>(&result->unk00[index]);
         Enclosing* child = target->ToAvmInteractiveObjBase();
@@ -21362,7 +21362,7 @@ struct NestedTraits
     virtual void unknown018();
     virtual void unknown020();
     virtual void unknown028();
-    virtual uint32_t unknown030();
+    virtual uint32_t GetFixedMemSize();
 };
 
 struct RTraits
@@ -21375,7 +21375,7 @@ uint32_t Scaleform_GFx_AS3_InstanceTraits_RTraits_GetFixedMemSize(const RTraits*
 {
     NestedTraits* nestedTraits = object->pParent;
     if (nestedTraits != nullptr)
-        return nestedTraits->unknown030();
+        return nestedTraits->GetFixedMemSize();
     return 0x40;
 }
 

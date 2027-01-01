@@ -161,7 +161,7 @@ struct VTable
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
     void* VTMethods_Data_Policy_Capacity;
-    void (*getType)(void* self, Object* buffer, uint32_t flags);
+    void (*bufFree)(void* self, Object* buffer, uint32_t flags);
 };
 
 struct Dispatch
@@ -195,7 +195,7 @@ void hkResourceContainer::getPath(void* pathOut)
     if ((int32_t)flags >= 0)
     {
         VTable* vtable = hkContainerTempAllocator_s_alloc.vtable;
-        vtable->getType(&hkContainerTempAllocator_s_alloc, request.buffer, flags & 0x3fffffff);
+        vtable->bufFree(&hkContainerTempAllocator_s_alloc, request.buffer, flags & 0x3fffffff);
     }
 }
 }   // namespace ns_hkResourceContainer_getPath
@@ -1280,7 +1280,7 @@ struct HandlerVtable
 {
     void* unk00;
     void* unk08;
-    void (*unk10)(void* context, void* resource, uint32_t size);
+    void (*blockFree)(void* context, void* resource, uint32_t size);
 };
 
 struct hkContainerResourceMap
@@ -1299,7 +1299,7 @@ void* hkContainerResourceMap_scalar_deleting_dtor(hkContainerResourceMap* resour
         ThreadContext* context = (ThreadContext*)tls;
         void* handler = context->handler;
         HandlerVtable* handlerVtable = *(HandlerVtable**)handler;
-        handlerVtable->unk10(handler, resourceMap, 0x20);
+        handlerVtable->blockFree(handler, resourceMap, 0x20);
     }
 
     return resourceMap;

@@ -452,7 +452,7 @@ typedef size_t (*ReadBytes)(NiBinaryStream* stream, void* destination, size_t si
 struct InputStreamDispatch
 {
     void (*streamOperations[5])();
-    ReadBytes read;
+    ReadBytes DoRead;
 };
 
 struct NiBinaryStream
@@ -470,7 +470,7 @@ struct NiStream
 void NiBSplineBasis_float_3_LoadBinary(uint32_t* value, NiStream* kStream)
 {
     NiBinaryStream* stream = kStream->m_pkIstr;
-    stream->m_uiAbsoluteCurrentPos += stream->dispatch->read(stream, value, sizeof(*value));
+    stream->m_uiAbsoluteCurrentPos += stream->dispatch->DoRead(stream, value, sizeof(*value));
 }
 }   // namespace ns_NiBSplineBasis_float_3_LoadBinary
 

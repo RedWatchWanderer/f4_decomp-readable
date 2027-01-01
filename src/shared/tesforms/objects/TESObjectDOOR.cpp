@@ -4079,7 +4079,7 @@ struct NodeVtable {
     void* slots_00_1f[4];
     Node* (*getOwner)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -4101,7 +4101,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = TESObjectDOOR_lambda_1c064025_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {

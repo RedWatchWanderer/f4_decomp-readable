@@ -1485,14 +1485,14 @@ struct BSIMusicTrack {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual void s4();
+    virtual void DoFinish();
 };
 
 
 void BSIMusicTrack_Finish(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSIMusicTrack*)((__int64)(self)))->s4();
+    ((BSIMusicTrack*)((__int64)(self)))->DoFinish();
     return;
 }
 }   // namespace ns_BSIMusicTrack_Finish

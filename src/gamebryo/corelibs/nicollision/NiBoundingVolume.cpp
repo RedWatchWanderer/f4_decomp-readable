@@ -155,7 +155,7 @@ struct Operand
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
-    virtual int unk18();
+    virtual int Type();
 };
 
 typedef void (*Handler)(float value, Operand* first, void* mid, Operand* second, void* data1, void* data2, void* data3, uint8_t flags, void* data4, void* data5);
@@ -164,8 +164,8 @@ extern Handler* NiBoundingVolume_ms_pfnFindFuncTable;
 
 void NiBoundingVolume_FindIntersect(float value, Operand* first, void* mid, Operand* second, void* data1, void* data2, void* data3, uint8_t flags, void* data4, void* data5)
 {
-    intptr_t firstRow = (intptr_t)first->unk18() * 6;
-    Handler pFunc = NiBoundingVolume_ms_pfnFindFuncTable[firstRow + second->unk18()];
+    intptr_t firstRow = (intptr_t)first->Type() * 6;
+    Handler pFunc = NiBoundingVolume_ms_pfnFindFuncTable[firstRow + second->Type()];
 
     if (pFunc != 0)
     {
@@ -173,8 +173,8 @@ void NiBoundingVolume_FindIntersect(float value, Operand* first, void* mid, Oper
     }
     else
     {
-        intptr_t secondRow = (intptr_t)second->unk18() * 6;
-        pFunc = NiBoundingVolume_ms_pfnFindFuncTable[secondRow + first->unk18()];
+        intptr_t secondRow = (intptr_t)second->Type() * 6;
+        pFunc = NiBoundingVolume_ms_pfnFindFuncTable[secondRow + first->Type()];
         pFunc(value, second, data1, first, mid, data2, data3, flags, data5, data4);
     }
 }

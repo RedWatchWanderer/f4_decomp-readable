@@ -264,7 +264,7 @@ namespace ns_IFormFactory_FindObjectTypeFactory {
 struct ObjectTypeFinder {
     struct Vtable {
         void* slot0;                                                    // 0x00
-        int32_t (*visit)(ObjectTypeFinder* finder, void* object);       // 0x08
+        int32_t (*VisitFactory)(ObjectTypeFinder* finder, void* object);       // 0x08
     };
     Vtable* vtable;   // 0x00
     int32_t eType;     // 0x08
@@ -292,7 +292,7 @@ void* ObjectType_FindByType(int32_t aeType)
                     break;
                 void* object = pFormFactoriesA[i];
                 if (object != 0)
-                    status = kfinder.vtable->visit(&kfinder, object);
+                    status = kfinder.vtable->VisitFactory(&kfinder, object);
             }
         }
         result = kfinder.pFactory;

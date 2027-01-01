@@ -3350,7 +3350,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* unk50(uint32_t kind, uint32_t param);
+    virtual void* Alloc(uint32_t kind, uint32_t param);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3371,7 +3371,7 @@ static inline void AssignRefField(void*& destField, void* const& incoming)
 
 LoadStates* LoadStates::CloneForImport()
 {
-    void* finder = Scaleform_Memory_pGlobalHeap->unk50(0x50, 0);
+    void* finder = Scaleform_Memory_pGlobalHeap->Alloc(0x50, 0);
     LoadStates* dest = 0;
     void* converted;
     if (finder)
@@ -3379,7 +3379,7 @@ LoadStates* LoadStates::CloneForImport()
     else
         converted = 0;
 
-    void* maker = Scaleform_Memory_pGlobalHeap->unk50(0x90, 0);
+    void* maker = Scaleform_Memory_pGlobalHeap->Alloc(0x90, 0);
     if (maker)
     {
         dest = (LoadStates*)Scaleform_GFx_LoadStates_ctor(maker);
@@ -3501,7 +3501,7 @@ void LoadProcess::CommitFrameTags() {
 struct ChildObject
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
 };
 
 struct MainObject
@@ -3528,7 +3528,7 @@ ChildObject* Scaleform_Render_WrapperImageSource_CreateCompatibleImage(MainObjec
 {
     if (object->unk58())
     {
-        object->pDelegate->unk08();
+        object->pDelegate->AddRef();
         return object->pDelegate;
     }
     return Scaleform_Render_ImageSource_CreateCompatibleImage(object, arg);

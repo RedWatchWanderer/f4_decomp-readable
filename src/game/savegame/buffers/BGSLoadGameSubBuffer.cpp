@@ -152,9 +152,9 @@ struct TESForm;
 struct FormVTable
 {
     void* unk00[51];
-    TESObjectREFR* (*unk198)(TESForm* form);
+    TESObjectREFR* (*IsReference)(TESForm* form);
     void* unk1a0[6];
-    const char* (*unk1d0)(TESForm* form);
+    const char* (*GetFormEditorID)(TESForm* form);
 };
 
 struct TESForm
@@ -210,7 +210,7 @@ void BGSLoadGameSubBuffer::LoadHavokData(TESForm* apForm)
 
     BGSLoadGameSubBuffer_CreateLoadFormData(this, &lfb, apForm);
 
-    TESObjectREFR* pref = apForm->vptr->unk198(apForm);
+    TESObjectREFR* pref = apForm->vptr->IsReference(apForm);
     if (pref)
     {
         if (FlagsEnabled(pref->pLoadedData))
@@ -221,7 +221,7 @@ void BGSLoadGameSubBuffer::LoadHavokData(TESForm* apForm)
     else
     {
         uint32_t formId = apForm->iFormID;
-        const char* name = apForm->vptr->unk1d0(apForm);
+        const char* name = apForm->vptr->GetFormEditorID(apForm);
         SaveGameWarning_char("Form '%s' %08X with queued havok data is not a reference", name, formId);
     }
 

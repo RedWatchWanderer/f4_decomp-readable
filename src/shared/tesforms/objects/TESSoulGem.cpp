@@ -1216,7 +1216,7 @@ struct CollectionDispatch
 {
     void (*destroy)(GameSettingCollection* collection, uint32_t flags);
     void (*add)(GameSettingCollection* collection, GameSetting* setting);
-    void (*remove)(GameSettingCollection* collection, GameSetting* setting);
+    void (*Remove)(GameSettingCollection* collection, GameSetting* setting);
 };
 
 struct GameSettingCollection
@@ -1236,7 +1236,7 @@ void atexit_TESSoulGem_iSoulLevelValueGreater()
     TESSoulGem_iSoulLevelValueGreater.dispatch = SettingT_GameSettingCollection_vftable;
     SettingT_GameSettingCollection_InitCollection();
     GameSettingCollection* collection = SettingT_GameSettingCollection_pCollection;
-    collection->dispatch->remove(collection, &TESSoulGem_iSoulLevelValueGreater);
+    collection->dispatch->Remove(collection, &TESSoulGem_iSoulLevelValueGreater);
     return Setting_dtor(&TESSoulGem_iSoulLevelValueGreater);
 }
 }   // namespace ns_atexit_TESSoulGem_iSoulLevelValueGreater

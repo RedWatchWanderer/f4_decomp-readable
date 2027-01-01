@@ -916,7 +916,7 @@ public:
     virtual void deleteThisReferencedObject();
     virtual void getTypeInfoRegistry();
     virtual void getClassNameRegistry();
-    virtual hkVtableClassRegistry* Get();
+    virtual hkVtableClassRegistry* getVtableClassRegistry();
 };
 
 extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
@@ -947,7 +947,7 @@ void hkbBehaviorLinkingUtils_compileExpressionConditions(void* context, hkArray_
         if (e->m_condition)
         {
             char tmp[8];
-            hkVtableClassRegistry* a = hkSingleton_hkBuiltinTypeRegistry_s_instance->Get();
+            hkVtableClassRegistry* a = hkSingleton_hkBuiltinTypeRegistry_s_instance->getVtableClassRegistry();
             void* b = a->getClassFromVirtualInstance(e->m_condition);
             if (*hkClass_isSuperClass(&hkbExpressionConditionClass, tmp, b))
                 hkbExpressionCondition_compile(e->m_condition, context);
@@ -1669,7 +1669,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 struct DispatchVtable {
     void* field_0;
     void* field_8;
-    void* (*dispatch)(void* object, void* owner, uint32_t index);
+    void* (*blockFree)(void* object, void* owner, uint32_t index);
 };
 
 struct DispatchObject {
@@ -1704,7 +1704,7 @@ void* hkbBehaviorGraphStringData_operator_delete(RoutedHandle* p, uint64_t nbyte
         index = p->id;
     }
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return context->dispatcher->vtable->dispatch(context->dispatcher, p, index);
+    return context->dispatcher->vtable->blockFree(context->dispatcher, p, index);
 }
 }   // namespace ns_hkbBehaviorGraphStringData_operator_delete
 

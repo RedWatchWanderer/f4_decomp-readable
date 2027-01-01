@@ -3622,7 +3622,7 @@ struct ArchiveStreamMethods {
   void *lifetimeAndOpen[6];
   unsigned (*read)(ArchiveStream *, void *, size_t, size_t *);
   void *writeAndPosition[2];
-  unsigned (*seek)(ArchiveStream *, size_t, unsigned, size_t *);
+  unsigned (*DoSeek)(ArchiveStream *, size_t, unsigned, size_t *);
 };
 struct ArchiveStream {
   ArchiveStreamMethods *methods;
@@ -3671,7 +3671,7 @@ BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
   directory->pFileStrings = 0;
   directory->pFileEntryA = 0;
   size_t nread = 0;
-  (*input)->methods->seek(*input, 0, 0, &nread);
+  (*input)->methods->DoSeek(*input, 0, 0, &nread);
   unsigned result = (*input)->read(directory, 36, nread);
   if (!result) {
     AutoScrapBuffer entryBuffer;
@@ -3708,7 +3708,7 @@ BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
             ArchiveStream *stream = *input;
             if (abStringsOnly) {
               size_t span = 16ull * directory->pDirA[i].fileCount;
-              result = stream->methods->seek(stream, span, 1, &nread);
+              result = stream->methods->DoSeek(stream, span, 1, &nread);
             } else {
               result = stream->read(
                   files, 16ull * directory->pDirA[i].fileCount, nread);

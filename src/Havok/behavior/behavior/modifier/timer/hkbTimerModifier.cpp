@@ -70,7 +70,7 @@ public:
 };
 class hkbSymbolIdMap : public hkReferencedObject {
 public:
-  virtual int getExternalId(int) const;
+  virtual int getExternal(int) const;
 };
 class hkbBehaviorGraph {
 public:
@@ -137,7 +137,7 @@ void hkbTimerModifier::update(const hkbContext &context, float timestep)
     hkbNode *sender = root->getNodeTemplate(this);
     hkbEvent event = {m_alarmEvent.m_id, m_alarmEvent.m_payload, sender};
     if (map)
-      event.m_id = map->getExternalId(m_alarmEvent.m_id);
+      event.m_id = map->getExternal(m_alarmEvent.m_id);
     hkQueue_hkbEvent_enqueue(queue, event);
   }
   m_secondsElapsed = newElapsed;

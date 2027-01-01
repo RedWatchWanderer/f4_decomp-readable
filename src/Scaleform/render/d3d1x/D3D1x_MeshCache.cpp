@@ -285,7 +285,7 @@ namespace ns_Scaleform_Render_D3D1x_IndexBuffer_dtor {
 struct Vtable {
     void* pad00;
     void* pad08;
-    void (*method)(void* self);
+    void (*Release)(void* self);
 };
 
 struct IndexBuffer {
@@ -300,7 +300,7 @@ void Scaleform_Render_D3D1x_IndexBuffer_dtor(IndexBuffer* self)
 {
     if (self->pBuffer != 0) {
         Vtable* vt = *(Vtable**)self->pBuffer;
-        vt->method(self->pBuffer);
+        vt->Release(self->pBuffer);
     }
 
     self->vtable = (const Vtable*)&Scaleform_Render_MeshBuffer_vftable;
@@ -449,7 +449,7 @@ namespace ns_Scaleform_Render_D3D1x_VertexBuffer_dtor {
 struct Vtable {
     void* pad00;
     void* pad08;
-    void (*method)(void* self);
+    void (*Release)(void* self);
 };
 
 struct VertexBuffer {
@@ -464,7 +464,7 @@ void Scaleform_Render_D3D1x_VertexBuffer_dtor(VertexBuffer* self)
 {
     if (self->pBuffer != 0) {
         Vtable* vt = *(Vtable**)self->pBuffer;
-        vt->method(self->pBuffer);
+        vt->Release(self->pBuffer);
     }
 
     self->vtable = (const Vtable*)&Scaleform_Render_MeshBuffer_vftable;

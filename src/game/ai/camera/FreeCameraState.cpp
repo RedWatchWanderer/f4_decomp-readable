@@ -210,7 +210,7 @@ struct ObjectVtable
 {
     void* unk00;
     void* unk08;
-    ResultObject* (*unk10)(InputEvent* self);
+    ResultObject* (*QUserEvent)(InputEvent* self);
 };
 
 struct InputEvent
@@ -225,7 +225,7 @@ bool FreeCameraState_ShouldHandleEvent(FreeCameraState* unused, InputEvent* apEv
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->flag != 0 && bUseDebugGamepad_uValue_str != 0 && apEvent->_DeviceID == 1)
         return true;
 
-    ResultObject* result = apEvent->vtable->unk10(apEvent);
+    ResultObject* result = apEvent->vtable->QUserEvent(apEvent);
 
     uint32_t flags = UserEvents_QRun_local_static_guard;
     if ((flags & 1) == 0)

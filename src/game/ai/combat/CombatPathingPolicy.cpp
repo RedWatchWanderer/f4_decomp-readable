@@ -600,7 +600,7 @@ struct ResolverVtbl {
     void (*slot10)();
     void (*slot11)();
     void (*slot12)();
-    void (*get)(ResolverObj* self, ResultObj** out);
+    void (*DoReadPathingRequest)(ResolverObj* self, ResultObj** out);
 };
 
 struct ResolverObj {
@@ -628,7 +628,7 @@ void CombatPathingSearchPolicyStandard_LoadGame(OwnerObj* owner, SinkObj* sink)
     PathingStreamLoadGame_ctor(&resolver);
 
     ResultObj* result = nullptr;
-    resolver.vtbl->get(&resolver, &result);
+    resolver.vtbl->DoReadPathingRequest(&resolver, &result);
     owner->pRequest = result;
 
     BGSLoadGameBuffer_LoadDataEndian(sink, &owner->identifier[0], 1, 1);

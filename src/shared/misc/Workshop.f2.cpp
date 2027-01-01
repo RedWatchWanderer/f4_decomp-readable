@@ -365,11 +365,11 @@ extern "C" void* CanBePoweredAV_pForm;
 
 struct CheckVtbl {
     void* pad000;
-    bool (*check)(void* self, void* key, int mode);
+    bool (*HasKeyword)(void* self, void* key, int mode);
 };
 struct ValueVtbl {
     void* pad000;
-    float (*value)(void* self, void* key);
+    float (*GetActorValue)(void* self, void* key);
 };
 struct SubCheck { CheckVtbl* vtable; };
 struct SubValue { ValueVtbl* vtable; };
@@ -389,10 +389,10 @@ Ret Workshop_GetNavmeshLayer(TESObjectREFR* apRef)
     Ret r = { false };
     if (apRef) {
         SubCheck* sub = &apRef->sub50;
-        bool ok = sub->vtable->check(sub, CanBePowered_pForm, 0);
+        bool ok = sub->vtable->HasKeyword(sub, CanBePowered_pForm, 0);
         if (!ok && CanBePoweredAV_pForm != 0) {
             SubValue* value = &apRef->sub58;
-            ok = !(value->vtable->value(value, CanBePoweredAV_pForm) == 0.0f);
+            ok = !(value->vtable->GetActorValue(value, CanBePoweredAV_pForm) == 0.0f);
         }
         if (ok) {
             if (Workshop_IsPowered(apRef)) {

@@ -251,7 +251,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void unknown010();
-    virtual void* unknown018(const void* apID);
+    virtual void* GetInterface(const void* apID);
 };
 
 // src: PC_PDB_2019 (bspathfinding/imovementstate.h; slot names as in the verified 0x142544cd0)
@@ -459,7 +459,7 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
     {
     case STATE_IDLE:
     {
-        const IMovementQueryPathFollowing* ppathFollowing = static_cast<const IMovementQueryPathFollowing*>(pRegisterInterface->unknown018(IMovementQueryPathFollowing_TypeString));
+        const IMovementQueryPathFollowing* ppathFollowing = static_cast<const IMovementQueryPathFollowing*>(pRegisterInterface->GetInterface(IMovementQueryPathFollowing_TypeString));
         if (ppathFollowing)
         {
             BSPathingLocation currentLocation;
@@ -546,7 +546,7 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
                         {
                             if (pRegisterInterface)
                             {
-                                IMovementMessageInterface* pmessageInterface = static_cast<IMovementMessageInterface*>(pRegisterInterface->unknown018(IMovementMessageInterface_TypeString));
+                                IMovementMessageInterface* pmessageInterface = static_cast<IMovementMessageInterface*>(pRegisterInterface->GetInterface(IMovementMessageInterface_TypeString));
                                 if (pmessageInterface)
                                 {
                                     BSTSmartPointer<MovementMessageActivateDoor, BSTSmartPointerIntrusiveRefCount> spMessage(new MovementMessageActivateDoor(res.spDoor));
@@ -559,7 +559,7 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
                         }
                         else
                         {
-                            const IMovementQueryPathFollowing* pPath = static_cast<const IMovementQueryPathFollowing*>(pRegisterInterface->unknown018(IMovementQueryPathFollowing_TypeString));
+                            const IMovementQueryPathFollowing* pPath = static_cast<const IMovementQueryPathFollowing*>(pRegisterInterface->GetInterface(IMovementQueryPathFollowing_TypeString));
                             if (pPath)
                             {
                                 IsTeleportDoorOnPath isDoorOnPath(spdoorHit);

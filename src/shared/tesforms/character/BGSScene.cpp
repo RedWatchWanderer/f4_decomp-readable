@@ -5327,7 +5327,7 @@ struct RefBlock;
 struct RefBlockVtable
 {
     void* m_pUnused;
-    void (*m_pDeleteThis)(RefBlock* self);  // src: PDB 1.10.155
+    void (*DeleteThis)(RefBlock* self);  // src: PDB 1.10.155
 };
 
 struct RefBlock
@@ -5374,7 +5374,7 @@ int BGSScene_lambda_ed088ae5_operator_call(ClosestActorFunctor* self, unsigned i
             }
             RefBlock* ref = reinterpret_cast<RefBlock*>(reinterpret_cast<char*>(target) + 0x20);
             if ((_InterlockedDecrement(&ref->m_iRefCount) & 0x3FF) == 0)
-                ref->m_pVtable->m_pDeleteThis(ref);
+                ref->m_pVtable->DeleteThis(ref);
         }
     }
     return BSContainer::Continue;

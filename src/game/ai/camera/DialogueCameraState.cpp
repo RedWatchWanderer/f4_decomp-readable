@@ -1231,7 +1231,7 @@ namespace ns_DialogueCameraState_SetCameraLocationAndTarget {
 class TESObjectREFR;
 struct ReferenceMethods {
   void *referenceMethods[139];
-  NiAVObject *(*get3D)(TESObjectREFR *, bool);
+  NiAVObject *(*Get3D)(TESObjectREFR *, bool);
 };
 class TESObjectREFR {
 public:
@@ -1268,7 +1268,7 @@ void DialogueCameraState::SetCameraLocationAndTarget(
     BGSCameraShot *apCamera, TESObjectREFR *apLocationRef,
     TESObjectREFR *apTargetRef) {
   NiAVObject *pprimary3d =
-      apLocationRef ? apLocationRef->methods->get3D(apLocationRef, false) : 0;
+      apLocationRef ? apLocationRef->methods->Get3D(apLocationRef, false) : 0;
   NiAVObject *pprimaryTorso = 0, *pprimaryHead = 0;
   if (pprimary3d && apLocationRef) {
     Actor *pprimaryActor = apLocationRef->asActor();
@@ -1278,7 +1278,7 @@ void DialogueCameraState::SetCameraLocationAndTarget(
     }
   }
   NiAVObject *ptarget3d =
-      apTargetRef ? apTargetRef->methods->get3D(apTargetRef, false) : 0;
+      apTargetRef ? apTargetRef->methods->Get3D(apTargetRef, false) : 0;
   NiAVObject *ptargetTorso = 0, *ptargetHead = 0;
   if (ptarget3d) {
     Actor *ptargetActor = apTargetRef ? apTargetRef->asActor() : 0;

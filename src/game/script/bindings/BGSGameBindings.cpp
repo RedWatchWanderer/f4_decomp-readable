@@ -3778,14 +3778,14 @@ void GameScript_BindGameToScript_st_Game_PrecacheCharGenClear_Game_PrecacheCharG
 // @f4 0x1413c58f0  game/script/bindings/BGSGameBindings.cpp:1272
 namespace ns_GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime {
 struct Service;
-struct Operations { void* preceding[219]; void (*invoke)(Service*); };
+struct Operations { void* preceding[219]; void (*ServePrisonTime)(Service*); };
 struct Service { Operations* operations; };
 extern void* pPlayer;
 
 void GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime()
 {
     Service* service = static_cast<Service*>(pPlayer);
-    service->operations->invoke(service);
+    service->operations->ServePrisonTime(service);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime
 
@@ -4933,7 +4933,7 @@ struct SinkVTable {
     void* slot_20;
     void* slot_28;
     void* (*current)(IObjectHandlePolicy* self);
-    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
+    void* (*GetHandleForObject)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
 struct IObjectHandlePolicy {
     SinkVTable* vtable;
@@ -4953,7 +4953,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
+    bool (*GetTypeIDForScriptObject)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -4994,7 +4994,7 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(IVirtualMachine* self);
+    void* (*GetObjectBindPolicy)(IVirtualMachine* self);
 };
 struct IVirtualMachine {
     SourceVTable* vtable;
@@ -5011,10 +5011,10 @@ void BSScript_Internal_BindCObject_Actor_BGSGameBindings(BSTSmartPointer_BSScrip
         held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
-        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+    if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
         }
     }
     if (held) {

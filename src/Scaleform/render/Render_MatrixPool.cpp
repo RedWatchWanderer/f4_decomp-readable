@@ -2318,7 +2318,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
+    virtual uint64_t Free(uint64_t, uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -2339,7 +2339,7 @@ uint64_t Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage(uint64_t self, 
     if (!(value9 == 0)) {
         const uint64_t value12 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
-        const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value12)->Invoke(value9, value4);
+        const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value12)->Free(value9, value4);
         *reinterpret_cast<uint64_t*>(self + 0x80) = page;
         return callResult1;
     }

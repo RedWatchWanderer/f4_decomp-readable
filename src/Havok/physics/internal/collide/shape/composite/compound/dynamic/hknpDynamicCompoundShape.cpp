@@ -23938,7 +23938,7 @@ struct Object4
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void* vf2(hknpDynamicCompoundShapeData*, int);
+    virtual void* blockFree(hknpDynamicCompoundShapeData*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -23966,7 +23966,7 @@ hknpDynamicCompoundShapeData* hknpDynamicCompoundShapeData_scalar_deleting_dtor(
             value3 = apArg1->ma;
         }
         Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(apArg1, value3);
+        result2->m58->blockFree(apArg1, value3);
         value6 = value3;
     }
     return apArg1;

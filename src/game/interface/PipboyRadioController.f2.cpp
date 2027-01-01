@@ -21,7 +21,7 @@ struct RadioEntry
 struct RadioHolderVtbl
 {
     uint8_t pad00[0x508];
-    RadioNode* (*getNode)(void* holder, bool flag);
+    RadioNode* (*GetBiped)(void* holder, bool flag);
 };
 
 struct RadioHolder
@@ -78,11 +78,11 @@ void PipboyRadioController::SetRadioStation(float afStation, bool abTemporary)
 
         RadioHolder* holder = pPlayer;
         IAnimationGraphManagerHolder_SetGraphVariable_float((uint8_t*)holder + 0x48, strRadioTuneVar, weight);
-        RadioNode* node = ((RadioHolderVtbl*)pPlayer->vtbl)->getNode(pPlayer, true);
+        RadioNode* node = ((RadioHolderVtbl*)pPlayer->vtbl)->GetBiped(pPlayer, true);
         if (node->entries != 0)
         {
             RadioHolder* holder2 = pPlayer;
-            RadioNode* node2 = ((RadioHolderVtbl*)holder2->vtbl)->getNode(holder2, true);
+            RadioNode* node2 = ((RadioHolderVtbl*)holder2->vtbl)->GetBiped(holder2, true);
             uint8_t* entriesBase = (uint8_t*)node2->entries;
             int index = TESObjectREFR_GetPipboyObject(holder2);
             RadioEntry* entry = (RadioEntry*)(entriesBase + 0x10 + (int64_t)index * 0x58);

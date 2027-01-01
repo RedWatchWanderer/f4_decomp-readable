@@ -237,7 +237,7 @@ public:
     virtual void unknown058();
     virtual void unknown060();
     virtual void unknown068();
-    virtual WeakPtrProxy* unknown070(const RefCountWeakSupportImpl* owner, uint32_t size, uint32_t* type);
+    virtual WeakPtrProxy* AllocAutoHeap(const RefCountWeakSupportImpl* owner, uint32_t size, uint32_t* type);
 };
 
 class RefCountWeakSupportImpl
@@ -259,7 +259,7 @@ WeakPtrProxy* RefCountWeakSupportImpl::CreateWeakProxy() const
     if (!pWeakProxy)
     {
         uint32_t type = 2;
-        WeakPtrProxy* proxy = Scaleform_Memory_pGlobalHeap->unknown070(this, 0x10, &type);
+        WeakPtrProxy* proxy = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x10, &type);
         if (proxy)
         {
             proxy->RefCount = 1;

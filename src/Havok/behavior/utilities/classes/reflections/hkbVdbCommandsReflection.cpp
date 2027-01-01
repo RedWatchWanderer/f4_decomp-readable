@@ -2621,7 +2621,7 @@ struct AllocatorVtable
 {
     void* unk00;
     void* unk08;
-    void (*free)(void* allocator, void* object, uint32_t size);
+    void (*blockFree)(void* allocator, void* object, uint32_t size);
 };
 
 void* hkbBehaviorInfo_IdToNamePair_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2634,7 +2634,7 @@ void* hkbBehaviorInfo_IdToNamePair_scalar_deleting_dtor(void* object, uint32_t f
         void* threadData = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = ((ThreadData*)threadData)->allocator;
         AllocatorVtable* vtable = *(AllocatorVtable**)allocator;
-        vtable->free(allocator, object, 0x18);
+        vtable->blockFree(allocator, object, 0x18);
     }
 
     return object;

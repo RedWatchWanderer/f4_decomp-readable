@@ -1817,13 +1817,13 @@ struct PlayerTable
     void* slot16;
     void* slot17;
     void* slot18;
-    int32_t (*SetPosition)(IXAudio2SourceVoice* player, int32_t position, int32_t flags);
+    int32_t (*Start)(IXAudio2SourceVoice* player, int32_t position, int32_t flags);
     void* slot20;
     void* slot21;
     void* slot22;
     void* slot23;
     void* slot24;
-    int32_t (*GetInfo)(IXAudio2SourceVoice* player, PlaybackInfo* info);
+    int32_t (*GetState)(IXAudio2SourceVoice* player, PlaybackInfo* info);
 };
 
 struct IXAudio2SourceVoice
@@ -1847,9 +1847,9 @@ int32_t BSXAudio2GameSound::BSXAudio2GameSound_StartXAudio2Voice(unsigned int au
     if (pSourceVoice)
     {
         PlaybackInfo state;
-        pSourceVoice->vtable->GetInfo(pSourceVoice, &state);
+        pSourceVoice->vtable->GetState(pSourceVoice, &state);
         iNetSamplesAtStart = state.position - auiCurrSampleOffset;
-        return pSourceVoice->vtable->SetPosition(pSourceVoice, 0, 0);
+        return pSourceVoice->vtable->Start(pSourceVoice, 0, 0);
     }
     return 0x80004005;
 }
@@ -3090,14 +3090,14 @@ struct BSISoundOutputModel {
     virtual void s0();
     virtual void s1();
     virtual void s2();
-    virtual void s3();
+    virtual void DoGetSpeakerBias();
 };
 
 
 void BSISoundOutputModel_GetSpeakerBias(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->s3();
+    ((BSISoundOutputModel*)((__int64)(self)))->DoGetSpeakerBias();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetSpeakerBias
@@ -3116,14 +3116,14 @@ struct BSISoundOutputModel {
     virtual void s8();
     virtual void s9();
     virtual void s10();
-    virtual void s11();
+    virtual void DoGetSupportsMonitor();
 };
 
 
 void BSISoundOutputModel_GetSupportsMonitor(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->s11();
+    ((BSISoundOutputModel*)((__int64)(self)))->DoGetSupportsMonitor();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetSupportsMonitor

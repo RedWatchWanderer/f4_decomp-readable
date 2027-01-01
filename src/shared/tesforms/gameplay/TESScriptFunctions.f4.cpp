@@ -1466,7 +1466,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void IsSwitchNode();
-    virtual NiAVObject* AsFadeNode();   // slot 6 (0x30); name and return type are guesses
+    virtual NiAVObject* IsFadeNode();   // slot 6 (0x30); name and return type are guesses
 
     const char* m_kName;              // 0x10
     NiTimeController* m_spControllers;             // 0x18
@@ -1677,7 +1677,7 @@ bool Script::EnableFunction(const SCRIPT_PARAMETER* apParameters, const char* ap
 
         NiAVObject* pav = apRefObject->Get3D();
         if (pav && pav->GetFlag14()) {
-            NiAVObject* pFadeNode = pav->AsFadeNode();
+            NiAVObject* pFadeNode = pav->IsFadeNode();
             if (pFadeNode && pFadeNode->eMultType == 9)
                 pFadeNode->eMultType = (unsigned char)TES::GetLODMult(apRefObject->data.pObjectReference);
         }

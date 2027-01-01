@@ -329,7 +329,7 @@ struct MemoryManager;
 
 struct MemoryManagerVtable {
     void* slots[4];
-    void (*Free)(MemoryManager* manager, void* block, uint32_t size);
+    void (*bufFree)(MemoryManager* manager, void* block, uint32_t size);
 };
 
 struct MemoryManager {
@@ -348,7 +348,7 @@ void hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Single(hkArray_hc
 {
     array->m_size = 0;
     if ((int)array->m_capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc.vtable->Free(&hkContainerHeapAllocator_s_alloc, array->m_data, (array->m_capacityAndFlags & 0x3fffffff) * 16);
+        hkContainerHeapAllocator_s_alloc.vtable->bufFree(&hkContainerHeapAllocator_s_alloc, array->m_data, (array->m_capacityAndFlags & 0x3fffffff) * 16);
     }
     array->m_data = 0;
     array->m_capacityAndFlags = 0x80000000;

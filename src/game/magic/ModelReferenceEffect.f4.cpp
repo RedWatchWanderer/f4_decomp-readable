@@ -307,7 +307,7 @@ public:
     virtual void VirtualSlot139();
     virtual NiAVObject* Get3D() const;
     virtual void VirtualSlot141();
-    virtual bool IsUsingFirstPerson3D();
+    virtual bool Is3rdPersonVisible();
 };
 
 class ReferenceEffectController {
@@ -408,7 +408,7 @@ bool ModelReferenceEffect::Init() // src: PC_PDB_2019 0x140c74af0
     if (sptarget) {
         if (sptarget->Get3D()) {
             if (sptarget == TESObjectREFR_pPlayerRefr) {
-                if (sptarget->IsUsingFirstPerson3D()) {
+                if (sptarget->Is3rdPersonVisible()) {
                     uiFlags |= ::ModelReferenceEffect::THIRDPERSON;
                 } else {
                     uiFlags &= ~::ModelReferenceEffect::THIRDPERSON;

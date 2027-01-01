@@ -1210,7 +1210,7 @@ struct WeaponPropertyBridge;
 struct WeaponPropertyOperations
 {
     std::aligned_storage<0x10, 8>::type baseOperations;
-    const char* (*getEncodedName)(const WeaponPropertyBridge*);
+    const char* (*GetPropertyName)(const WeaponPropertyBridge*);
 };
 
 struct WeaponPropertyBridge
@@ -1222,7 +1222,7 @@ struct WeaponPropertyBridge
 
 const char* WeaponPropertyBridge::BGSMod_Property_Bridge_GetViewablePropertyName_TESObjectWEAP() const
 {
-    const char* name = operations->getEncodedName(this);
+    const char* name = operations->GetPropertyName(this);
     switch (name[0])
     {
     case 'e':

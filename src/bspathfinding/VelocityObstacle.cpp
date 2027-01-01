@@ -323,7 +323,7 @@ struct Polygon {
 class BSPathingStreamWrite {
 public:
     virtual void unk00();
-    virtual void unk08(float value);
+    virtual void DoWrite(float value);
     virtual void unk02();
     virtual void unk03();
     virtual void unk20(uint32_t value);
@@ -331,21 +331,21 @@ public:
 
 void VelocityObstacle_Polygon_Write(Polygon* shape, BSPathingStreamWrite& arStream)
 {
-    arStream.unk08(shape->BoundsMin_x);
-    arStream.unk08(shape->BoundsMin_y);
-    arStream.unk08(shape->BoundsMin_z);
-    arStream.unk08(shape->BoundsMax_x);
-    arStream.unk08(shape->BoundsMax_y);
-    arStream.unk08(shape->BoundsMax_z);
+    arStream.DoWrite(shape->BoundsMin_x);
+    arStream.DoWrite(shape->BoundsMin_y);
+    arStream.DoWrite(shape->BoundsMin_z);
+    arStream.DoWrite(shape->BoundsMax_x);
+    arStream.DoWrite(shape->BoundsMax_y);
+    arStream.DoWrite(shape->BoundsMax_z);
     arStream.unk20(shape->Vertices_iSize);
 
     for (uint32_t i = 0; i < shape->Vertices_iSize; ++i) {
         Object_1425638f0* points = shape->inlinePoints;
         if ((shape->flags & 0x80000000) == 0)
             points = shape->points;
-        arStream.unk08(points[i].x);
-        arStream.unk08(points[i].y);
-        arStream.unk08(points[i].z);
+        arStream.DoWrite(points[i].x);
+        arStream.DoWrite(points[i].y);
+        arStream.DoWrite(points[i].z);
     }
 }
 }   // namespace ns_VelocityObstacle_Polygon_Write

@@ -2931,7 +2931,7 @@ struct ID3D11Device {
     virtual void CreateTexture1D() = 0;
     virtual void CreateTexture2D() = 0;
     virtual void CreateTexture3D() = 0;
-    virtual void submit(void* source, D3D11_SHADER_RESOURCE_VIEW_DESC* record, void* completion) = 0;
+    virtual void CreateShaderResourceView(void* source, D3D11_SHADER_RESOURCE_VIEW_DESC* record, void* completion) = 0;
 };
 
 extern "C" volatile uint32_t BSGraphics_PresentBarrier;
@@ -2953,7 +2953,7 @@ void BSD3DResourceCreator_CreateSRVRequested(BSD3DResourceCreator* unused, Buffe
         while (BSGraphics_PresentBarrier)
             Sleep(1);
 
-        pDeviceProxy->submit(apBuffer->pBuffer, &srvDesc, &apBuffer->pShaderResource);
+        pDeviceProxy->CreateShaderResourceView(apBuffer->pBuffer, &srvDesc, &apBuffer->pShaderResource);
     }
     _InterlockedDecrement(&apBuffer->PendingRequests);
 }

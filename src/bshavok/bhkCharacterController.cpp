@@ -2477,7 +2477,7 @@ typedef void* (*bhkCharacterController_IsRBController_Method210)(bhkCharacterCon
 
 struct bhkCharacterController_IsRBController_VTable {
     uint8_t unk000[0x208];
-    bhkCharacterController_IsRBController_Method208 method208;
+    bhkCharacterController_IsRBController_Method208 GetBodyIdImpl;
     bhkCharacterController_IsRBController_Method210 method210;
 };
 
@@ -2488,7 +2488,7 @@ struct bhkCharacterController {
 extern "C" bool bhkCharacterController_IsRBController(bhkCharacterController* self)
 {
     uint32_t value;
-    self->vtable->method208(self, &value);
+    self->vtable->GetBodyIdImpl(self, &value);
     if (value != 0x7FFFFFFF) {
         void* result = self->vtable->method210(self);
         if (*(reinterpret_cast<uint8_t*>(result) + 0x72) == 0x10) {
@@ -5502,9 +5502,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -5526,13 +5526,13 @@ int BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(Node* apA
     int result = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             result = FindCharacterWorldObjFunctor_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && result != 1; ++i) {

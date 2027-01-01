@@ -1430,7 +1430,7 @@ public:
     virtual void blockAlloc() = 0;
     virtual void blockFree() = 0;
     virtual int getBytesUsed() const = 0;
-    virtual int getPeakBytesUsed() const = 0;
+    virtual int getMaxBytesUsed() const = 0;
     virtual int getCapacity() const = 0;
 };
 
@@ -2001,8 +2001,8 @@ void hknpMultithreadedSimulation::solveStage2(hknpSimulationThreadContext* threa
         HK_MONITOR_ADD_VALUE("MiStepLocalBytesUsed", stepAllocator->getBytesUsed());
         HK_MONITOR_ADD_VALUE("MiStepLocalBytesUnused", stepAllocator->getCapacity() - stepAllocator->getBytesUsed());
         HK_MONITOR_ADD_VALUE("MiHeapBytesUsed", heapAllocator->getBytesUsed());
-        HK_MONITOR_ADD_VALUE("MiHeapBytesPeakUsed", heapAllocator->getPeakBytesUsed());
-        HK_MONITOR_ADD_VALUE("MiHeapBytesPeakUnused", heapAllocator->getCapacity() - heapAllocator->getPeakBytesUsed());
+        HK_MONITOR_ADD_VALUE("MiHeapBytesPeakUsed", heapAllocator->getMaxBytesUsed());
+        HK_MONITOR_ADD_VALUE("MiHeapBytesPeakUnused", heapAllocator->getCapacity() - heapAllocator->getMaxBytesUsed());
         HK_MONITOR_ADD_VALUE("MiInactiveCdCacheBytesUsed", world->m_collisionCacheManager->m_inactiveCacheStream.m_blocks.getSize() * 0x1000);
         HK_MONITOR_ADD_VALUE("MiInactiveChildCdCacheBytesUsed", world->m_collisionCacheManager->m_inactiveChildCacheStream.m_blocks.getSize() * 0x1000);
     }

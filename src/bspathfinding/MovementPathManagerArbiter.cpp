@@ -503,7 +503,7 @@ extern "C" void* IMovementQueryPathingState_TypeString;
 
 struct VTable {
     void* pTraits;
-    void (*func08)(void* self, void* key, void* out);
+    void (*RegisterInterface)(void* self, void* key, void* out);
 };
 
 struct MovementPathManagerArbiter {
@@ -522,9 +522,9 @@ extern "C" void MovementPathManagerArbiter_RegisterWithController(MovementPathMa
 {
     self->pRegisterInterface = arRegisterInterface;
     VTable* vtable = *reinterpret_cast<VTable**>(arRegisterInterface);
-    vtable->func08(arRegisterInterface, &IMovementSetGoal_TypeString, &self->unk18);
+    vtable->RegisterInterface(arRegisterInterface, &IMovementSetGoal_TypeString, &self->unk18);
     VTable* vtable2 = *reinterpret_cast<VTable**>(arRegisterInterface);
-    vtable2->func08(arRegisterInterface, &IMovementQueryPathingState_TypeString, &self->unk20);
+    vtable2->RegisterInterface(arRegisterInterface, &IMovementQueryPathingState_TypeString, &self->unk20);
 }
 }   // namespace ns_MovementPathManagerArbiter_RegisterWithController
 
@@ -806,7 +806,7 @@ public:
     virtual void OnDeactivated() = 0;
     virtual void OnRequestChanged() = 0;
     virtual void OnPathUpdated() = 0;
-    virtual void ApplyRequestRestrictions(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> const& arspRequest) = 0;
+    virtual void AddRestrictionsForRepath(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> const& arspRequest) = 0;
 };
 
 class MovementPathManagerArbiter {
@@ -830,7 +830,7 @@ void MovementPathManagerArbiter::SetRequestRestrictions(BSTSmartPointer<BSPathin
 
     for (uint32_t i = 0; i < agentCount; ++i) {
         IMovementPathManagerAgent* pAgent = pAgents[i];
-        pAgent->ApplyRequestRestrictions(arspRequest);
+        pAgent->AddRestrictionsForRepath(arspRequest);
     }
 }
 }   // namespace ns_MovementPathManagerArbiter_SetRequestRestrictions
@@ -1652,7 +1652,7 @@ struct IMovementPathManagerAgent {
     virtual void s0();
     virtual void s1();
     virtual void s2();
-    virtual void s3(__int64, __int64);
+    virtual void PathManagerUpdate(__int64, __int64);
 };
 struct vc1 {
     virtual void s0();
@@ -1793,7 +1793,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
             v1074 = (__int64)(*(__int64*)((char*)(v1071)));
             v1075 = (__int64)(v1069 + v1072);
             v1076 = (__int64)(v1071);
-            ((IMovementPathManagerAgent*)(v1076))->s3((__int64)(v1073), (__int64)(v1075));
+            ((IMovementPathManagerAgent*)(v1076))->PathManagerUpdate((__int64)(v1073), (__int64)(v1075));
             v1090 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
             v1091 = (__int64)((__int64)&v_lh0);
             v1092 = (unsigned int)(*(int*)((char*)(v1072) + v1090));

@@ -325,7 +325,7 @@ extern "C" void BSPathingLocation_Write(void* self, void* object);
 // The table of the object being configured.  src: reasoned name
 struct ObjectVTable {
     void* unknown[4];
-    void (*SetValue)(void* object, int32_t value);  // 0x20
+    void (*DoWrite)(void* object, int32_t value);  // 0x20
 };
 
 // The object being configured.  src: reasoned name
@@ -336,8 +336,8 @@ struct ConfigObject {
 // The optional helper object.  src: reasoned name
 struct HelperVTable {
     void* unknown[2];
-    int32_t (*GetValue)(void* helper);          // 0x10
-    void (*Apply)(void* helper, void* object);  // 0x18
+    int32_t (*GetType)(void* helper);          // 0x10
+    void (*Write)(void* helper, void* object);  // 0x18
 };
 
 // The helper object.  src: reasoned name
@@ -358,11 +358,11 @@ void Owner_Configure(Owner* self, ConfigObject* object)
     BSPathingLocation_Write(self, object);
 
     if (self->spActionAtNode != NULL) {
-        int32_t value = self->spActionAtNode->vtable->GetValue(self->spActionAtNode);
-        object->vtable->SetValue(object, value);
-        self->spActionAtNode->vtable->Apply(self->spActionAtNode, object);
+        int32_t value = self->spActionAtNode->vtable->GetType(self->spActionAtNode);
+        object->vtable->DoWrite(object, value);
+        self->spActionAtNode->vtable->Write(self->spActionAtNode, object);
     } else {
-        object->vtable->SetValue(object, 0);
+        object->vtable->DoWrite(object, 0);
     }
 }
 

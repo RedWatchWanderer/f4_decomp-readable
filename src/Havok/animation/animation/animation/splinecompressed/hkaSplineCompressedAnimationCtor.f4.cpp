@@ -174,7 +174,7 @@ public:
     virtual void samplePartialTracks() = 0;
     virtual void sampleIndividualTransformTracks() = 0;
     virtual void sampleIndividualFloatTracks() = 0;
-    virtual int getApproxMemoryFootprint() const = 0;        // +0x40
+    virtual int getSizeInBytes() const = 0;        // +0x40
     virtual int getNumOriginalFrames() const = 0;            // +0x48
     virtual void getNumDataChunks() = 0;
     virtual void getDataChunks() = 0;
@@ -479,8 +479,8 @@ void hkaSplineCompressedAnimation::initialize(
         hkError::messageReport(-1, reportBuf, "Animation\\SplineCompressed\\hkaSplineCompressedAnimationCtor.cpp", 0x17e);
     }
     {
-        int origSize = raw.getApproxMemoryFootprint();
-        int compSize = getApproxMemoryFootprint();
+        int origSize = raw.getSizeInBytes();
+        int compSize = getSizeInBytes();
         {
             char reportBuf[512];
             hkErrStream ostr(reportBuf, 512);

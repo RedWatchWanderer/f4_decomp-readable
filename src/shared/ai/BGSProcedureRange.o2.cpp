@@ -2346,7 +2346,7 @@ struct GameSettingCollectionDispatch
 {
     void (*destroy)(GameSettingCollection* collection);
     bool (*add)(GameSettingCollection* collection, GameSetting* setting);
-    bool (*remove)(GameSettingCollection* collection, GameSetting* setting);
+    bool (*Remove)(GameSettingCollection* collection, GameSetting* setting);
 };
 
 struct GameSettingCollection
@@ -2366,7 +2366,7 @@ void atexit_fRangingRetainCurrentWaypointTimeoutSC()
     fRangingRetainCurrentWaypointTimeoutSC.dispatch = SettingT_GameSettingCollection_vftable;
     SettingT_GameSettingCollection_InitCollection();
     GameSettingCollection* collection = SettingT_GameSettingCollection_pCollection;
-    collection->dispatch->remove(collection, &fRangingRetainCurrentWaypointTimeoutSC);
+    collection->dispatch->Remove(collection, &fRangingRetainCurrentWaypointTimeoutSC);
     return Setting_dtor(&fRangingRetainCurrentWaypointTimeoutSC);
 }
 }   // namespace ns_atexit_fRangingRetainCurrentWaypointTimeoutSC

@@ -693,7 +693,7 @@ struct NiBound {
 
 struct CullVtable {
     void* slots[31];
-    void (*accept)(void*, const NiBound&);
+    void (*TestBaseVisibility)(void*, const NiBound&);
 };
 
 // BSParabolicCullingProcess.  src: RTTI (class key ??_R0?AVBSParabolicCullingProcess@@@8,
@@ -718,7 +718,7 @@ void BSParabolicCullingProcess::Process(const BSOcclusionPlane* aPlane) {
     kbound.z = aPlane->position[2];
     kbound.radius = radius;
 
-    vtable->accept(this, kbound);
+    vtable->TestBaseVisibility(this, kbound);
 }
 }   // namespace ns_BSParabolicCullingProcess_TestBaseVisibility_BSOcclusionPlane
 

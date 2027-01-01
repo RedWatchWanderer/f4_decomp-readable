@@ -229,7 +229,7 @@ public:
     virtual void GetEnchantmentArray();
     virtual void DeleteEnchantmentArray();
     virtual void CreateEnchantmentArray();
-    virtual const MaterialSwapArray* GetMaterialSwaps() const;
+    virtual const MaterialSwapArray* GetMaterialSwapArray() const;
     virtual void DeleteMaterialSwapArray();
     virtual void CreateMaterialSwapArray();
     virtual void GetWeight();
@@ -307,7 +307,7 @@ void BGSModelMaterialSwap::SwapMaterials(
 
     if (apInstData)
     {
-        const MaterialSwapArray* pswapA = apInstData->GetMaterialSwaps();
+        const MaterialSwapArray* pswapA = apInstData->GetMaterialSwapArray();
         if (pswapA)
         {
             SwapMaterialsFunctor functor;
@@ -673,7 +673,7 @@ public:
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -691,7 +691,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
+        if (Leaf* leaf = apAVObject->IsGeometry()) {
             result = BGSModelMaterialSwap_lambda_c3b424f4_operator_call(visitor, leaf);
         } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;

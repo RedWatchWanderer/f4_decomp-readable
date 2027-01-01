@@ -315,7 +315,7 @@ struct LazyOwnerVtable {
     void* slot138;
     void* slot140;
     void* slot148;
-    void (*unk150)(LazyOwner* self);
+    void (*CreateModdedInventoryItem)(LazyOwner* self);
 };
 
 struct LazyOwner {
@@ -329,7 +329,7 @@ void* ExamineMenu_GetCurrentObj(LazyOwner* owner)
 {
     LazyOwner* self = owner;
     if (self->ModdedInventoryItem_pObject == 0) {
-        self->vtable->unk150(self);
+        self->vtable->CreateModdedInventoryItem(self);
     }
     void* value = self->ModdedInventoryItem_pObject;
     if (value == 0 || &self->ModdedInventoryItem_pObject == 0) {

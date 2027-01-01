@@ -6714,7 +6714,7 @@ struct RefCountVImpl
 struct GlobalVTable
 {
     char m_pad[0x60];
-    void (*m_method)(void* self, void* arg);
+    void (*Free)(void* self, void* arg);
 };
 
 struct GlobalObj
@@ -6753,7 +6753,7 @@ void* BitmapData::destroy(unsigned int flags)
     if (flags & 1)
     {
         GlobalObj* global = Scaleform_Memory_pGlobalHeap;
-        global->m_vtable->m_method(global, this);
+        global->m_vtable->Free(global, this);
     }
     return this;
 }
