@@ -118,10 +118,8 @@ unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 void NiPSysFieldModifier_LinkObject(NiPSysFieldModifier* apThis, unsigned __int64 kStream)
 {
 	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
-	unsigned __int64 v0 = linkObject;
 	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(kStream);
-	unsigned __int64 v1 = objectFromLinkID;
-	apThis->m_pkFieldObj = v1;
+	apThis->m_pkFieldObj = objectFromLinkID;
 }
 }   // namespace ns_NiPSysFieldModifier_LinkObject
 

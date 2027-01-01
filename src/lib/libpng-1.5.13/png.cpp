@@ -491,9 +491,8 @@ void png_destroy_info_struct(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>(arg2);
             if (!(value311 == 0)) {
                 png_info_destroy(arg1, value311, arg3, arg4);
-                const uint64_t value471 = *reinterpret_cast<const uint64_t*>(arg1 + 0x430);
                 const uint64_t value541 = *reinterpret_cast<const uint64_t*>(arg1 + 0x440);
-                png_destroy_struct_2(value311, value541, value471);
+                png_destroy_struct_2(value311, value541, *reinterpret_cast<const uint64_t*>(arg1 + 0x430));
                 *reinterpret_cast<uint64_t*>(arg2) = 0;
             }
         }

@@ -384,13 +384,10 @@ void BSAnimNoteListener_Update(uint64_t self, uint64_t apNote)
             const uint32_t value401 = *reinterpret_cast<const uint32_t*>(apNote + 0x10);
             const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value361);
             if (!(value431 != value401)) {
-                const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value361 + 0x8);
-                const uint64_t value541 = *reinterpret_cast<const uint64_t*>(value471);
-                reinterpret_cast<DispatchInterface_39*>(value471)->Update(apNote);
+                reinterpret_cast<DispatchInterface_39*>(*reinterpret_cast<const uint64_t*>(value361 + 0x8))->Update(apNote);
             }
-            const uint16_t value601 = *reinterpret_cast<const uint16_t*>(self + 0x12);
             loopValue1 = (loopValue1 + 1);
-            if (loopValue1 < static_cast<uint32_t>(value601)) {
+            if (loopValue1 < static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(self + 0x12))) {
                 continue;
             } else {
                 return;

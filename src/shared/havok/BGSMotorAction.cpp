@@ -1290,7 +1290,6 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
     __int64 value2;
     unsigned int value3;
     __int64 value4;
-    __int64 value5;
     bres = ((BGSMotorAction::Action*)obj)->bAttached == 0;
     if (bres) {
         value2 = apWorld;
@@ -1306,11 +1305,10 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
         hknpActionManager_addAction(hknpBSWorld_getActionManager(apWorld), (__int64)&value4, obj);
         ((BGSMotorAction::Action*)obj)->bAttached = 1;
         if (value2 != 0) {
-            value5 = value2;
             if (value3 == 0) {
-                hknpBSWorld_unmarkForRead(value5);
+                hknpBSWorld_unmarkForRead(value2);
             } else {
-                hknpBSWorld_unmarkForWrite(value5);
+                hknpBSWorld_unmarkForWrite(value2);
             }
         }
     }

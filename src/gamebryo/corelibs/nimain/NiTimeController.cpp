@@ -288,7 +288,6 @@ uint64_t NiTimeController_LinkObject(layout::NiTimeController* self, uint64_t kS
         if (!(value241 == 0)) {
             const uint32_t atomicValue511 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value241)->value));
             if (!(atomicValue511 != 0)) {
-                const uint64_t value571 = *reinterpret_cast<const uint64_t*>(value241);
                 reinterpret_cast<DispatchInterface141ba6680_3c*>(value241)->DeleteThis();
             }
         }

@@ -983,7 +983,6 @@ void BGSProcessContext_SetNodeSucceeded(Arg1*);
 void BGSProcedureDone_Process(void*, Arg1* arContext)
 {
 	BGSProcessContext_SetNodeSucceeded(arContext);
-	Type1_0* v0 = arContext->rParams;
 	arContext->rParams->bPackageDone = 1;
 }
 

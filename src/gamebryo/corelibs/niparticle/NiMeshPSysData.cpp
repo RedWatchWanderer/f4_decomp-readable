@@ -183,7 +183,6 @@ void NiMeshPSysData_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kClonin
         if (!(value481 == 0)) {
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
             if (!(atomicValue811 != 0)) {
-                const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value481);
                 reinterpret_cast<NiRefObject*>(value481)->DeleteThis();
             }
         }
@@ -364,7 +363,6 @@ void NiMeshPSysData_LinkObject(NiMeshPSysData* self, uint64_t kStream)
             if (atomicValue621 != 0) {
                 return;
             } else {
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value291);
                 reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
                 return;
             }

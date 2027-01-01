@@ -621,7 +621,6 @@ uint64_t HavokFileStreambufWriter_dtor(uint64_t self)
     if (!(value1 == 0)) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         if (!(value3 == 0)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
             delete reinterpret_cast<BSFile*>(value3);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
             return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
@@ -972,10 +971,8 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkDeallocate_char(uint64_t ptr)
 {
-    const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
-    const uint64_t a = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(a + 0x58);
-    hkMemoryRouter_easyFree(value3, ptr);
+    const uint64_t a = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(hkMemoryRouter_s_memoryRouter)));
+    hkMemoryRouter_easyFree(*reinterpret_cast<const uint64_t*>(a + 0x58), ptr);
 }
 }   // namespace ns_hkDeallocate_char
 
@@ -1571,12 +1568,11 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_scalar_deleting_dtor(HavokFil
 	apThis->pVtable = hkBaseObject_vftable;
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	unsigned short v1 = apThis->ua;
 	unsigned int v2;
 	v2 = 0x20;
-	if ((unsigned short)v1 != 0xffff)
+	if ((unsigned short)apThis->ua != 0xffff)
 	{
-	v2 = (unsigned short)v1;
+	v2 = (unsigned short)apThis->ua;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r1->p58->blockFree(apThis, v2);
@@ -2536,8 +2532,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 uint64_t HavokStreambufFactory_openWriter(uint64_t self, uint64_t apName)
 {
-    const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
-    const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
+    const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(hkMemoryRouter_s_memoryRouter)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
     const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value3)->blockAlloc(0x20);
     if (!(callResult2 == 0)) {

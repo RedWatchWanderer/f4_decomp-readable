@@ -3803,8 +3803,7 @@ Iterator* BSTObjectArena_Iterator_operator_inc_BSFixedString_32(Iterator* self)
 {
     Page* value1 = self->pCurrPage;
     self->pCurrPos = reinterpret_cast<BSFixedString*>(reinterpret_cast<uint64_t>(self->pCurrPos) + 8);
-    BSFixedString* value3 = self->pCurrPos;
-    if (reinterpret_cast<uint64_t>(value3) < (reinterpret_cast<uint64_t>(value1) + 0x100)) {
+    if (reinterpret_cast<uint64_t>(self->pCurrPos) < (reinterpret_cast<uint64_t>(value1) + 0x100)) {
         return self;
     }
     Page* value4 = value1->pNext;

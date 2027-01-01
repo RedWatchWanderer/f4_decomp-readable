@@ -201,8 +201,7 @@ void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
             void* value7 = 0;
             if (result4 != 0)
             {
-                void* result5 = PackageLocation_ctor(result4);
-                value7 = result5;
+                value7 = PackageLocation_ctor(result4);
             }
             apArg1->pTargetLocation = (PackageLocation*)value7;
             PackageLocation_Copy(value7, pcopy->pTargetLocation, 0);
@@ -229,12 +228,10 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 void TESDialoguePackageData_InitItem(uint64_t self, uint64_t apOwner)
 {
     uint32_t itempint;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    itempint = value61;
+    itempint = *reinterpret_cast<const uint32_t*>(self + 0x10);
     const uint64_t callResult251 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&itempint), callResult251);
-    const uint32_t value431 = itempint;
-    const uint64_t callResult471 = TESForm_GetFormByNumericID(value431);
+    const uint64_t callResult471 = TESForm_GetFormByNumericID(itempint);
     const uint64_t callResult791 = RTDynamicCast(callResult471, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESTopic_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x10) = callResult791;
 }

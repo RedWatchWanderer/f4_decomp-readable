@@ -1049,25 +1049,15 @@ void NiFloatData_ReplaceAnim(__int64, __int64, int, int);
 void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, unsigned int uiNumKeys, int eType)
 {
     __int64 v1007;
-    unsigned int v1008;
-    unsigned int v1009;
     NiPathController* v1010;
-    __int64 v1011;
     __int64 v1012;
-    __int64 v1013;
-    unsigned int v1027;
     __int64 v1028;
-    unsigned int v1029;
     unsigned int v1030;
     __int64 allocate;
     __int64 v1044;
-    __int64 v1045;
     __int64 v1059;
     NiFloatData* v1060;
-    NiFloatData* v1076;
-    unsigned int v1077;
     unsigned int v1078;
-    __int64 v1079;
     NiFloatData* v1093;
     unsigned char ucSize;
     __int64 v1098;
@@ -1080,25 +1070,18 @@ void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, uns
     __int64 t17;
     int t19;
     v1007 = (unsigned int)((unsigned int)0);
-    v1008 = (unsigned int)((unsigned int)(eType));
-    v1009 = (unsigned int)((unsigned int)(uiNumKeys));
     v1010 = self;
-    v1011 = (__int64)((__int64)(pkKeys));
     if ((__int64)self->m_spPctData.m_pObject == v1007) {
         if ((int)(*(int*)MemoryManager_Instance_uiinitFence_global) != (int)2) {
             v1012 = (__int64)((__int64)MemoryManager_Instance_uiinitFence_global);
-            v1013 = (__int64)((__int64)MemoryManager_Instance_cbuffer_global);
-            MemoryManager_UpdateInitState((__int64)(v1013), (__int64)(v1012));
+            MemoryManager_UpdateInitState((__int64)(MemoryManager_Instance_cbuffer_global), (__int64)(v1012));
         }
-        v1027 = (unsigned int)((unsigned int)0);
         v1028 = (__int64)((__int64)MemoryManager_Instance_cbuffer_global);
-        v1029 = (unsigned int)((unsigned int)0);
-        v1030 = (unsigned int)(v1027 + (unsigned int)40);
-        allocate = (__int64)MemoryManager_Allocate((__int64)(v1028), (int)((int)(v1030)), (int)((int)(v1029)), (int)((int)(v1027)));
+        v1030 = (unsigned int)((unsigned int)((unsigned int)0) + (unsigned int)40);
+        allocate = (__int64)MemoryManager_Allocate((__int64)(v1028), (int)((int)(v1030)), (int)((int)(0)), (int)((int)(0)));
         v1044 = (__int64)(allocate);
         if (allocate != (__int64)0) {
-            v1045 = (__int64)(allocate);
-            NiObject_ctor((__int64)(v1045));
+            NiObject_ctor((__int64)(allocate));
             v1059 = (__int64)((__int64)NiFloatData_vftable);
             *(int*)((char*)(v1044) + 16) = (int)((unsigned int)(v1007));
             *(__int64*)((char*)(v1044)) = (__int64)(v1059);
@@ -1125,11 +1108,8 @@ void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, uns
             }
         }
     }
-    v1076 = v1010->m_spPctData.m_pObject;
-    v1077 = (unsigned int)(v1008);
-    v1078 = (unsigned int)(v1009);
-    v1079 = (__int64)(v1011);
-    NiFloatData_ReplaceAnim((__int64)(v1076), (__int64)(v1079), (int)((int)(v1078)), (int)((int)(v1077)));
+    v1078 = (unsigned int)(uiNumKeys);
+    NiFloatData_ReplaceAnim((__int64)(v1010->m_spPctData.m_pObject), (__int64)(pkKeys), (int)((int)(v1078)), (int)((int)(eType)));
     v1093 = v1010->m_spPctData.m_pObject;
     v1010->m_uiLastPctIdx = (int)((unsigned int)(v1007));
     if (v1093 != (__int64)0) {

@@ -256,7 +256,6 @@ uint8_t BSResourceFaceGenBinaryFile_seek(uint64_t self, uint64_t offsetFromBegin
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (!(value1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
         reinterpret_cast<DispatchInterface_13*>(value1)->Seek(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(offsetFromBeginning))));
         return 1;
     }

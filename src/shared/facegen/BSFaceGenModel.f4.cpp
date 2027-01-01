@@ -250,7 +250,6 @@ inline uint32_t decref_17(int64_t * v1, int64_t * v3)
 
 bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *aspReturnMesh)
 {
-    int64_t *v1;
     int64_t *v3;
     uint8_t *v4;
     uint8_t *this_00;
@@ -266,8 +265,7 @@ bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *aspReturnMesh)
     v3 = *(int64_t **)aspReturnMesh;
     if (v3 != (int64_t *)0x0) {
         *(uint64_t *)aspReturnMesh = 0;
-        v1 = v3 + 1;
-        decref_17(v1, v3);
+        decref_17(v3 + 1, v3);
     }
     if ((*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr == 0) || (v4 = *(uint8_t **)(*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr + 0x10), v4 == (uint8_t *)0x0)) {
         v5 = false;

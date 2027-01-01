@@ -343,8 +343,7 @@ uint32_t InitItemPerkRankDataVisitor_operator_call(uint64_t arg1, uint64_t arg2)
     }
     const uint64_t callResult1 = TESForm_GetFile(value2, (static_cast<uint32_t>(arg2) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult1);
-    const uint32_t value6 = outputValue1;
-    const uint64_t callResult3 = TESForm_GetFormByNumericID(value6);
+    const uint64_t callResult3 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPerk_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(arg2) = callResult4;
     return BSContainer::Continue;

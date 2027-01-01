@@ -100,8 +100,7 @@ uint64_t NiFile_GetFileSize(layout::NiFile* self)
     const uint64_t callResult1 = BSSystemFile_DoGetSize(reinterpret_cast<uint64_t>(&self->m_kSystemFile), reinterpret_cast<uintptr_t>(&uiSize));
     self->m_kSystemFile.uiFlags = (self->m_kSystemFile.uiFlags & 0x80000000u);
     self->m_kSystemFile.uiFlags = (self->m_kSystemFile.uiFlags | static_cast<uint32_t>(callResult1));
-    const uint64_t value4 = uiSize;
-    return value4;
+    return uiSize;
 }
 
 // @f4 0x141b3ea30  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:211
@@ -346,8 +345,7 @@ uint64_t NiFile_DiskWrite(layout::NiFile* self, uint64_t pBuffer, uint64_t auiBy
     const uint64_t callResult1 = BSSystemFile_DoWrite(reinterpret_cast<uint64_t>(&self->m_kSystemFile), pBuffer, auiBytes, reinterpret_cast<uintptr_t>(&uibyteswritten));
     self->m_kSystemFile.uiFlags = (self->m_kSystemFile.uiFlags & 0x80000000u);
     self->m_kSystemFile.uiFlags = (self->m_kSystemFile.uiFlags | static_cast<uint32_t>(callResult1));
-    const uint64_t value5 = uibyteswritten;
-    return value5;
+    return uibyteswritten;
 }
 
 // @f4 0x141b3edc0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:389

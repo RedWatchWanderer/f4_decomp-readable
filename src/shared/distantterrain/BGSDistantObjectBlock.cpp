@@ -723,10 +723,8 @@ uint64_t BGSDistantObjectBlock_GetMesh(uint64_t self, uint64_t auiMesh)
     if (!(mesh >= static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(node + 0x134)))) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(node + 0x128);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(mesh) * 8));
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value5)->IsNode(auiMesh, node);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(callResult1 + 0x128));
-        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value9);
         return reinterpret_cast<DispatchInterface_38*>(value9)->IsSubIndexTriShape();
     }
     return static_cast<uint64_t>(0);
@@ -1188,20 +1186,13 @@ void BGSDistantObjectBlock::SetMapMode(bool abSet)
     __int64 v1004;
     __int64 v1005;
     __int64 v_lh2;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
     __int64 v1022;
-    __int64 v1023;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1026;
     __int64 v_lh1;
     __int64 v1040;
     __int64 v1041;
-    __int64 v1042;
     unsigned char releaseEntryAction;
-    __int64 v1057;
     __int64 v1062;
 
     v1003 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
@@ -1209,34 +1200,27 @@ void BGSDistantObjectBlock::SetMapMode(bool abSet)
     v1004 = (__int64)128;
     v1005 = (__int64)(v1003 + (__int64)256);
     v_lh2 = (__int64)(v1005);
-    v1006 = (__int64)(v1005 + (__int64)83456);
     do {
-        v1007 = (__int64)((__int64)&v_lh2);
-        v1008 = (__int64)(v1006);
-        BSResource_EntryBucketQueue_Process_lambda_102c47dd((__int64)(v1008), (__int64)(v1007));
+        BSResource_EntryBucketQueue_Process_lambda_102c47dd((__int64)(v1005 + (__int64)83456), (__int64)(&v_lh2));
         v1004 = (__int64)(v1004 - (__int64)1);
     } while (v1004 != (__int64)0);
 
     v1022 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
-    v1023 = (__int64)((__int64)&functor);
     v1024 = (__int64)((__int64)&lframe);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1023);
+    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(&functor);
     v1025 = (__int64)((__int64)&v_lh1);
-    v1026 = (__int64)(v1022 + (__int64)384);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1025);
     v_lh1 = (__int64)(v1004);
-    BSResource_REntryCache_ForEach_lambda_bd2eb0f3((__int64)(v1026), (__int64)(v1024));
+    BSResource_REntryCache_ForEach_lambda_bd2eb0f3((__int64)(v1022 + (__int64)384), (__int64)(v1024));
 
     v1040 = (__int64)(v_lh1);
     if (v1040 != (__int64)0) {
         v1041 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
-        v1042 = (__int64)(v1040);
-        releaseEntryAction = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1042));
+        releaseEntryAction = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1040));
         if (releaseEntryAction != (unsigned char)0) {
             LocalDB* pDB = (LocalDB*)v1041;
-            v1057 = (__int64)(v1040);
             v1062 = (__int64)((__int64)pDB->kRing.GetPrevQueue());
-            BSResource_EntryQueue_Push_BGSDistantObjectBlock((__int64)(v1062), (__int64)(v1057));
+            BSResource_EntryQueue_Push_BGSDistantObjectBlock((__int64)(v1062), (__int64)(v1040));
         }
     }
     return;
@@ -3881,8 +3865,7 @@ uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_BGSDistantObjectBlock(CArgs* self, CArgs* arRhs)
 {
-    BGSTerrainNode* value1 = arRhs->UserArgs.pNode;
-    self->UserArgs.pNode = value1;
+    self->UserArgs.pNode = arRhs->UserArgs.pNode;
     const uint32_t value3 = arRhs->UserArgs.iCellX;
     self->UserArgs.iCellX = value3;
     const uint32_t value5 = arRhs->UserArgs.iCellY;

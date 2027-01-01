@@ -918,20 +918,13 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
     void* value6;
     NiAVObjectPalette* ppal;
     void* result3;
-    void* result4;
-    void* result5;
     void* result6;
     Object7* value17;
-    void* result7;
     void* result8;
     Object7* result9;
     NiNode* value15;
     void* value14;
-    void* result10;
     void* value22;
-    void* result11;
-    void* result12;
-    void* result13;
     result = RemoveEditorMarkers(arNode->m_pObject, arArgs, apNameText, arNode);
     if (bRenameModel != 0)
     {
@@ -943,12 +936,12 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
             result3 = BSFixedString_QString(&arNode->m_pObject->m_kName);
             if (result3 != 0)
             {
-                result4 = ppal->SetAVObject(&arNode->m_pObject->m_kName, 0);
+                ppal->SetAVObject(&arNode->m_pObject->m_kName, 0);
             }
             value6 = ppal;
         }
     }
-    result5 = BSModelDB_BSModelProcessor_PostCreate(apThis, arArgs, apNameText, arNode, aruiFlags);
+    BSModelDB_BSModelProcessor_PostCreate(apThis, arArgs, apNameText, arNode, aruiFlags);
     if ((arArgs->m8 & 1) != 0)
     {
         aruiFlags->m0 = 2;
@@ -964,7 +957,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
         }
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            result7 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         result8 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1c0, 0x10, 1);
         Object7* value13;
@@ -992,7 +985,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
                 long count0 = _InterlockedDecrement((long*)&value15->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    result10 = value15->DeleteThis();
+                    value15->DeleteThis();
                 }
             }
         }
@@ -1007,9 +1000,9 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
         UpdateData.m10 = 8;
         UpdateData.FadeNodeDepth = 0;
         UpdateData.fTime = 0.0f;
-        result11 = NiAVObject_Update(value18, &UpdateData);
-        result12 = ConfigureFadeNodeRange(value18, (float)((__int64)((unsigned int)uGridsToLoad_uValue_str)), 0);
-        result13 = BSFadeNode_SetLODMultType(value18, arArgs->eLODFadeMult);
+        NiAVObject_Update(value18, &UpdateData);
+        ConfigureFadeNodeRange(value18, (float)((__int64)((unsigned int)uGridsToLoad_uValue_str)), 0);
+        BSFadeNode_SetLODMultType(value18, arArgs->eLODFadeMult);
         value22 = value18;
     }
 }

@@ -224,15 +224,12 @@ void TESProduceForm_CopyComponent(TESProduceForm* self, uint64_t apCopyFC)
     if (pCopy == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pCopy + 0x10);
-    self->pProduceItem = reinterpret_cast<TESBoundObject*>(value2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(pCopy + 0x8);
-    self->pHarvestSound = reinterpret_cast<BGSSoundDescriptorForm*>(value4);
+    self->pProduceItem = reinterpret_cast<TESBoundObject*>(*reinterpret_cast<const uint64_t*>(pCopy + 0x10));
+    self->pHarvestSound = reinterpret_cast<BGSSoundDescriptorForm*>(*reinterpret_cast<const uint64_t*>(pCopy + 0x8));
     if ((pCopy + 0x18) == 0) {
         return;
     }
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>((pCopy + 0x18));
-    *reinterpret_cast<uint32_t*>(&self->iProduceChance) = value6;
+    *reinterpret_cast<uint32_t*>(&self->iProduceChance) = *reinterpret_cast<const uint32_t*>((pCopy + 0x18));
     return;
 }
 

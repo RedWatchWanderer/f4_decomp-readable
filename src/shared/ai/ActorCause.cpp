@@ -388,12 +388,10 @@ extern float NiPoint3_ZERO_z;
 
 void ActorCause::Invalidate()
 {
-	unsigned int v0 = BSUntypedPointerHandle_21_5_hNull;
-	hActor = v0;
+	hActor = BSUntypedPointerHandle_21_5_hNull;
 	kOrigin_x = NiPoint3_ZERO;
 	kOrigin_y = NiPoint3_ZERO_y;
-	float v1 = NiPoint3_ZERO_z;
-	kOrigin_z = v1;
+	kOrigin_z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_ActorCause_Invalidate
 
@@ -830,8 +828,7 @@ void ActorCause::LoadActorCausesList(BGSLoadGameBuffer* apLoadGameBuffer)
             Object* value8;
             if (result4 != 0)
             {
-                Object* result5 = ActorCause_ctor(result4);
-                value8 = result5;
+                value8 = ActorCause_ctor(result4);
             }
             else
             {

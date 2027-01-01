@@ -168,7 +168,6 @@ inline uint32_t decref_19(int64_t * v1, int64_t * v4)
 
 void BGSGrassManager_dtor(uint8_t *self)
 {
-    int64_t *v1;
     struct { uint32_t v; } w_v2;
     uint8_t *v3;
     int64_t *v4;
@@ -186,8 +185,7 @@ void BGSGrassManager_dtor(uint8_t *self)
     etMemContextS = w_v2.v;
     v4 = *(int64_t * *)&((fields::BGSGrassManager *)self)->spGrassNode_m_pObject;
     if (v4 != (int64_t *)0x0) {
-        v1 = v4 + 1;
-        decref_19(v1, v4);
+        decref_19(v4 + 1, v4);
     }
     BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_dtor ((uint8_t *)(self + 0x40));
     BSTScatterTableBase_dtor_GrassType ((uint8_t *)(self + 0x10));

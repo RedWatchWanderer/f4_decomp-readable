@@ -249,12 +249,9 @@ NiPSysVortexFieldModifier* NiPSysVortexFieldModifier_ctor(NiPSysVortexFieldModif
 {
     NiPSysFieldModifier_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiPSysVortexFieldModifier_vftable);
-    const float value3 = NiPoint3_ZERO;
-    self->m_kDirection.x = value3;
-    const float value5 = NiPoint3_ZERO_y;
-    self->m_kDirection.y = value5;
-    const float value7 = NiPoint3_ZERO_z;
-    self->m_kDirection.z = value7;
+    self->m_kDirection.x = NiPoint3_ZERO;
+    self->m_kDirection.y = NiPoint3_ZERO_y;
+    self->m_kDirection.z = NiPoint3_ZERO_z;
     return self;
 }
 

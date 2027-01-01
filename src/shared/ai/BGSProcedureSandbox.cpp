@@ -401,16 +401,13 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
 
 void BGSProcedureSandboxExecState_CleanUp(BGSProcedureSandboxExecState* self, BGSProcedureCleanUpContext* arContext)
 {
-    Actor* value1 = arContext->rActor;
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
-    BGSSceneFillerSingleton_UnRegisterSceneFiller(value2, value1);
+    BGSSceneFillerSingleton_UnRegisterSceneFiller(BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton, arContext->rActor);
     const uint64_t value4 = reinterpret_cast<uint64_t>(self->pProcedureExecState);
     if (value4 == 0) {
         return;
     }
     reinterpret_cast<IProcedureTreeExecState*>(value4)->CleanUp(reinterpret_cast<uint64_t>(arContext));
-    Actor* value7 = arContext->rActor;
-    AIProcess* pproc = value7->pCurrentProcess;
+    AIProcess* pproc = arContext->rActor->pCurrentProcess;
     if (pproc == 0) {
         return;
     }
@@ -1703,11 +1700,9 @@ uint64_t IsTargetRefAllowed(TESObjectREFR*, uint64_t, uint32_t);
 
 uint32_t BGSProcedureSandbox_lambda_b3b0934e_operator_call(lambda_b3b0934e* self, uint64_t pforEachForm)
 {
-    TESObjectREFR* value1 = self->apRef;
-    const uint64_t callResult1 = IsTargetRefAllowed(value1, pforEachForm, 0);
+    const uint64_t callResult1 = IsTargetRefAllowed(self->apRef, pforEachForm, 0);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value3 = reinterpret_cast<uint64_t>(self->bresult);
-        *reinterpret_cast<uint8_t*>(value3) = 1;
+        *reinterpret_cast<uint8_t*>(self->bresult) = 1;
         return BSContainer::Stop;
     }
     return BSContainer::Continue;
@@ -2749,9 +2744,8 @@ void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_dtor(BSTArray_SandboxFu
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->spPathToRequest;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 if (cur->m0 != 0)

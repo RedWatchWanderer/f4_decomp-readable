@@ -353,17 +353,14 @@ void QueuedReference_dtor(__int64 self)
 {
     {
     struct { __int64 q[100]; } animloaderTask;
-    __int64 v1006;
     __int64 v1007;
     __int64 v1008;
-    __int64 v1009;
     __int64 v1010;
     unsigned int v1011;
     __int64 v1012;
     int v_lh0;
     __int64 spref;
     __int64 v1026;
-    unsigned int v1027;
     __int64 v1028;
     unsigned char hasAnimationGraphManager;
     __int64 v1042;
@@ -372,20 +369,13 @@ void QueuedReference_dtor(__int64 self)
     __int64 v1045;
     __int64 v1059;
     __int64 v1060;
-    unsigned int v1061;
     unsigned int interlockedDecrement;
-    __int64 v1064;
-    __int64 v1078;
     __int64 v1092;
-    unsigned int v1093;
     unsigned int interlockedDecrement2;
-    __int64 v1096;
     __int64 v1110;
     unsigned int v1111;
-    __int64 v1112;
     unsigned int v1113;
     __int64 v1127;
-    __int64 v1128;
     __int64 v1142;
     __int64 t13;
     unsigned int t15;
@@ -395,20 +385,17 @@ void QueuedReference_dtor(__int64 self)
     int t28;
     __int64 t33;
     int t35;
-    v1006 = (__int64)((__int64)QueuedReference_vftable_QueuedFile);
     v1007 = (__int64)((__int64)(self));
     v1008 = (__int64)((__int64)&spref);
-    *(__int64*)((char*)((__int64)(self))) = (__int64)(v1006);
-    v1009 = (__int64)((__int64)QueuedReference_vftable_BSResource);
+    *(__int64*)((char*)((__int64)(self))) = (__int64)(QueuedReference_vftable_QueuedFile);
     v1010 = (unsigned int)((unsigned int)0);
-    *(__int64*)((char*)((__int64)(self)) + 96) = (__int64)(v1009);
+    *(__int64*)((char*)((__int64)(self)) + 96) = (__int64)(QueuedReference_vftable_BSResource);
     v1011 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 776));
     v1012 = (__int64)((__int64)&v_lh0);
     v_lh0 = (int)(v1011);
     spref = (__int64)(v1010);
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1012), (__int64)(v1008));
     v1026 = (__int64)(spref);
-    v1027 = (unsigned int)((int)(-1));
     if (v1026 != (__int64)0) {
         if ((__int64)*(__int64*)((char*)(v1026) + 240) == v1010) {
             v1028 = (__int64)(v1026 + (__int64)72);
@@ -422,28 +409,23 @@ void QueuedReference_dtor(__int64 self)
                 v1059 = (__int64)(*(__int64*)((char*)((__int64)&animloaderTask) + 792));
                 if (v1059 != (__int64)0) {
                     v1060 = (__int64)(v1059 + (__int64)32);
-                    v1061 = (unsigned int)(v1027);
                     t13 = (__int64)((__int64)&*(int*)((char*)(v1060) + 8));
                     interlockedDecrement = (int)_InterlockedDecrement((long*)(t13));
                     t15 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                     if (t15 == (unsigned int)0) {
-                        v1064 = (__int64)(*(__int64*)((char*)(v1060)));
                         ((NiRefObject*)(v1060))->DeleteThis();
                     }
                 }
-                v1078 = (__int64)((__int64)&animloaderTask);
-                IAnimationGraphManagerLoadingTask_dtor((__int64)(v1078));
+                IAnimationGraphManagerLoadingTask_dtor((__int64)(&animloaderTask));
             }
             v1026 = (__int64)(spref);
         }
         if (v1026 != (__int64)0) {
             v1092 = (__int64)(v1026 + (__int64)32);
-            v1093 = (unsigned int)(v1027);
             t20 = (__int64)((__int64)&*(int*)((char*)(v1092) + 8));
             interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t20));
             t22 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
             if (t22 == (unsigned int)0) {
-                v1096 = (__int64)(*(__int64*)((char*)(v1092)));
                 ((vc1*)(v1092))->DeleteThis();
             }
         }
@@ -454,7 +436,6 @@ void QueuedReference_dtor(__int64 self)
         t26 = (__int64)((__int64)&*(int*)((char*)(v1110) + 48));
         t28 = (int)_InterlockedDecrement((long*)(t26));
         if (t28 == (int)0) {
-            v1112 = (__int64)(*(__int64*)((char*)(v1110)));
             v1113 = (unsigned int)(v1111);
             ((IOTask*)(v1110))->s0((int)((int)(v1113)));
         }
@@ -464,7 +445,6 @@ void QueuedReference_dtor(__int64 self)
         t33 = (__int64)((__int64)&*(int*)((char*)(v1127) + 8));
         t35 = (int)_InterlockedDecrement((long*)(t33));
         if (t35 == (int)0) {
-            v1128 = (__int64)(*(__int64*)((char*)(v1127)));
             ((vc3*)(v1127))->DeleteThis();
         }
     }
@@ -1827,8 +1807,7 @@ void ModelLoader_ResumeBackgroundProcessing(ModelLoader* self)
         return;
     }
     BSTaskThread_SignalTask(reinterpret_cast<uint64_t>(value1));
-    const uint64_t value5 = reinterpret_cast<uint64_t>(value1->PauseEvent.hEvent);
-    SetEvent(reinterpret_cast<void*>(value5));
+    SetEvent(reinterpret_cast<void*>(value1->PauseEvent.hEvent));
 }
 }   // namespace ns_ModelLoader_ResumeBackgroundProcessing
 
@@ -1870,8 +1849,7 @@ bool ModelLoader::UpdateAttachDistant3DQueue()
     IOManager_ProcessQueue_Pop(AttachDistant3DTaskQueue, taskSlot);
     if (*taskSlot != 0)
     {
-        void* value2 = *taskSlot;
-        IOTask* cur = (IOTask*)value2;
+        IOTask* cur = (IOTask*)*taskSlot;
         do
         {
             cur->PostProcess();
@@ -2302,8 +2280,7 @@ void ModelLoader_LoadAddonNodes(uint64_t self, TESObjectREFR* apRef, uint64_t ap
 {
     if (!(apNode == 0)) {
         if (!(apRef == 0)) {
-            const uint32_t value261 = apRef->iFormFlags;
-            if (!((static_cast<uint8_t>((value261 >> 7)) & 1) != 0)) {
+            if (!((static_cast<uint8_t>((apRef->iFormFlags >> 7)) & 1) != 0)) {
                 BSXFlags* pbsx = BSXFlags_Find(apNode);
                 if (!(pbsx == 0)) {
                     const uint32_t value491 = pbsx->m_iValue;
@@ -2436,8 +2413,7 @@ extern unsigned char QueuedActor_vftable_BSResource[];
 uint64_t QueuedActor_ctor(uint64_t self, uint64_t ahRef)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahRef);
-    outputValue1 = value1;
+    outputValue1 = *reinterpret_cast<const uint32_t*>(ahRef);
     QueuedReference_ctor(self, reinterpret_cast<uintptr_t>(&outputValue1));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(QueuedActor_vftable_QueuedFile);
     *reinterpret_cast<uint64_t*>(self + 0x60) = reinterpret_cast<uintptr_t>(QueuedActor_vftable_BSResource);
@@ -6767,7 +6743,6 @@ void BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_dtor(uint64_t self
     if (!(value331 == 0)) {
         const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1);
         if (!(atomicValue421 != 0)) {
-            const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
         }
     }
@@ -12969,19 +12944,13 @@ extern uint64_t tes;
 
 void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
 {
-    TESObjectREFR* value1 = self->pRef;
-    if (!(value1 == 0)) {
-        const uint64_t callResult1 = TESObjectREFR_Get3D(value1);
+    if (!(self->pRef == 0)) {
+        const uint64_t callResult1 = TESObjectREFR_Get3D(self->pRef);
         if (!(callResult1 != 0)) {
-            const uint64_t value3 = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
-            TESObjectREFR* value4 = self->pRef;
-            TESObjectREFR_Set3DSimple(value4, value3, 1);
+            TESObjectREFR_Set3DSimple(self->pRef, reinterpret_cast<uint64_t>(self->spNode.m_pObject), 1);
             const uint64_t value6 = reinterpret_cast<uint64_t>(self->pRef);
-            const uint64_t value7 = tes;
-            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value6 + 0xb8);
-            TES_AttachModel(value7, value6, value8, 0, 0, 0);
-            TESObjectREFR* value10 = self->pRef;
-            TESObjectREFR_SetHasTemp3D(value10, 1);
+            TES_AttachModel(tes, value6, *reinterpret_cast<const uint64_t*>(value6 + 0xb8), 0, 0, 0);
+            TESObjectREFR_SetHasTemp3D(self->pRef, 1);
             return;
         }
         const uint64_t value3 = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
@@ -12989,7 +12958,6 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
             self->spNode.m_pObject = nullptr;
             const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
             if (!(atomicValue5 != 0)) {
-                const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value3);
                 reinterpret_cast<DispatchInterface_83*>(value3)->DeleteThis();
                 return;
             }
@@ -13002,7 +12970,6 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
         self->spNode.m_pObject = nullptr;
         const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value2->m_uiRefCount)->fetch_sub(1) - 1);
         if (!(atomicValue4 != 0)) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value2);
             reinterpret_cast<DispatchInterface_83*>(value2)->DeleteThis();
             return;
         }
@@ -15723,10 +15690,8 @@ unsigned __int64 BSPrecisionTimer_GetTimer();
 void BSPrecisionTimer::Reset(float afTargetTime)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = timer;
-	iStartTime = v0;
+	iStartTime = timer;
 	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afTargetTime);
-	float v2 = BSPrecisionTimer_fFrequencyMS * afTargetTime;
 	iTargetTime = v1;
 }
 

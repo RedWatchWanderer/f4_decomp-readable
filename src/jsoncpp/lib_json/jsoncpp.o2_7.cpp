@@ -191,7 +191,6 @@ void StyledStreamWriter::write(unsigned __int64 out, unsigned __int64 root)
 	Json_StyledStreamWriter_writeValue(this, root);
 	Json_StyledStreamWriter_writeCommentAfterValueOnSameLine(this, root);
 	unsigned __int64 debris = std_operator_cast_std_char_traits_char_Debris(document_, "\n");
-	unsigned __int64 v0 = debris;
 	document_ = 0;
 }
 }   // namespace ns_Json_StyledStreamWriter_write

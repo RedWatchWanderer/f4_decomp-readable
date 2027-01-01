@@ -1635,7 +1635,6 @@ void Instance::SetNumBones(unsigned int auiBones)
 	unsigned __int64 u402 = spBoneData;
 	if (u402)
 	{
-	unsigned __int64 v1 = setSize;
 	BSTArray_SetSize_BSSkin(u402 + 0x10, (unsigned int)auiBones);
 	}
 }

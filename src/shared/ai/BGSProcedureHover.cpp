@@ -364,8 +364,7 @@ public:
 
 uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(arContext));
     const uint64_t callResult1 = Actor_DoesFly(value2);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
@@ -383,7 +382,6 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
         if (atomicValue9 != 0) {
             return callResult2;
         }
-        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value7);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_66*>(value7)->Invoke(1);
         return callResult3;
     }
@@ -397,7 +395,6 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
     if (atomicValue9 != 0) {
         return callResult2;
     }
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value7);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_66*>(value7)->Invoke(1);
     return callResult3;
 }

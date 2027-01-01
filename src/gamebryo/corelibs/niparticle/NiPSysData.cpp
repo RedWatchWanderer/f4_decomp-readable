@@ -250,8 +250,7 @@ uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 void NiPSysData_ReplaceRotationSpeeds(uint64_t self, uint64_t pfRotationSpeeds)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-    NiFree_NiMemoryDefines(value1);
+    NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x98));
     *reinterpret_cast<uint64_t*>(self + 0x98) = pfRotationSpeeds;
 }
 

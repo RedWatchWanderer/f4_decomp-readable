@@ -89,7 +89,6 @@ void NiBoolInterpolator_LoadBinary(layout::NiBoolInterpolator* self, NiStream* k
             if (atomicValue911 != 0) {
                 return;
             } else {
-                const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value641);
                 reinterpret_cast<DispatchInterface_64*>(value641)->DeleteThis();
                 return;
             }

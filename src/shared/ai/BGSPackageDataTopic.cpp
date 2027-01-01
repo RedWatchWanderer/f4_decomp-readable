@@ -208,8 +208,7 @@ uint64_t BGSPackageDataTopic_Load(uint64_t self, uint64_t apFile)
         outputValue1 = 0;
         const uint64_t callResult3 = TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&outputValue1), 4);
         const uint64_t callResult4 = TESFile_NextChunk(apFile);
-        const uint32_t value6 = outputValue1;
-        const uint64_t callResult5 = BGSTopicSubtypeUnion_SetTopic(self + 0x10, value6);
+        const uint64_t callResult5 = BGSTopicSubtypeUnion_SetTopic(self + 0x10, outputValue1);
         return callResult5;
     }
     if (!(static_cast<uint32_t>(callResult2) != 0x4f544450)) {

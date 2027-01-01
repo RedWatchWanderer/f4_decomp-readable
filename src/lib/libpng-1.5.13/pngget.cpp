@@ -187,8 +187,7 @@ uint32_t png_get_x_pixels_per_meter(uint64_t arg1, uint64_t arg2)
             if (!((value1 & 0x80) == 0)) {
                 const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg2 + 0x90);
                 if (!(value2 != 1)) {
-                    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x88);
-                    return value3;
+                    return *reinterpret_cast<const uint32_t*>(arg2 + 0x88);
                 }
                 return 0;
             }
@@ -208,8 +207,7 @@ uint32_t png_get_y_pixels_per_meter(uint64_t arg1, uint64_t arg2)
             if (!((value1 & 0x80) == 0)) {
                 const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg2 + 0x90);
                 if (!(value2 != 1)) {
-                    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8c);
-                    return value3;
+                    return *reinterpret_cast<const uint32_t*>(arg2 + 0x8c);
                 }
                 return 0;
             }
@@ -438,20 +436,15 @@ uint32_t png_get_iCCP(uint64_t arg1, const ObservedLayout2* typed2, uint64_t arg
 {
     if (!(arg1 == 0)) {
         if (!(reinterpret_cast<uintptr_t>(typed2) == 0)) {
-            const uint32_t value161 = typed2->field8;
-            if (!((value161 & 0x1000) == 0)) {
+            if (!((typed2->field8 & 0x1000) == 0)) {
                 if (!(arg3 == 0)) {
                     if (!(arg4 == 0)) {
                         if (!(arg5 == 0)) {
                             if (!(arg6 == 0)) {
-                                const uint64_t value551 = typed2->fieldf8;
-                                *reinterpret_cast<uint64_t*>(arg3) = value551;
-                                const uint64_t value701 = typed2->field100;
-                                *reinterpret_cast<uint64_t*>(arg5) = value701;
-                                const uint32_t value801 = typed2->field108;
-                                *reinterpret_cast<uint32_t*>(arg6) = value801;
-                                const uint8_t value891 = typed2->field10c;
-                                *reinterpret_cast<uint32_t*>(arg4) = static_cast<uint32_t>(value891);
+                                *reinterpret_cast<uint64_t*>(arg3) = typed2->fieldf8;
+                                *reinterpret_cast<uint64_t*>(arg5) = typed2->field100;
+                                *reinterpret_cast<uint32_t*>(arg6) = typed2->field108;
+                                *reinterpret_cast<uint32_t*>(arg4) = static_cast<uint32_t>(typed2->field10c);
                                 return 0x1000;
                             } else {
                                 return 0;
@@ -535,8 +528,7 @@ uint32_t png_get_hIST(uint64_t arg1, uint64_t arg2, uint64_t arg3)
             const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
             if (!((value1 & 0x40) == 0)) {
                 if (!(arg3 == 0)) {
-                    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x98);
-                    *reinterpret_cast<uint64_t*>(arg3) = value2;
+                    *reinterpret_cast<uint64_t*>(arg3) = *reinterpret_cast<const uint64_t*>(arg2 + 0x98);
                     return 0x40;
                 }
                 return 0;
@@ -816,10 +808,8 @@ uint32_t png_get_unknown_chunks(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     if (!(arg1 == 0)) {
         if (!(arg2 == 0)) {
             if (!(arg3 == 0)) {
-                const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0xe8);
-                *reinterpret_cast<uint64_t*>(arg3) = value1;
-                const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0xf0);
-                return value3;
+                *reinterpret_cast<uint64_t*>(arg3) = *reinterpret_cast<const uint64_t*>(arg2 + 0xe8);
+                return *reinterpret_cast<const uint32_t*>(arg2 + 0xf0);
             }
             return 0;
         }

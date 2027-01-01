@@ -5578,8 +5578,7 @@ void ExtraDataList_GetAttachRef(void* apThis, NiPointer_TESObjectREFR* arspOutRe
                 void* value10 = 0;
                 if (result7 != 0)
                 {
-                    void* result8 = result7->IsReference();
-                    value10 = result8;
+                    value10 = result7->IsReference();
                 }
                 NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive(arspOutRef, value10);
                 Object7* value14 = (Object7*)&result3->m18;
@@ -6785,8 +6784,7 @@ uint32_t ExtraDataList_GetIsLinkedTo(uint64_t self, uint64_t apRef, uint64_t app
     localState4 = 0;
     const uint64_t callResult1 = ExtraDataList_GetExtraData(self, EXTRA_LINKED_REF);
     if (callResult1 == 0) {
-        const uint8_t value3 = localState4;
-        return static_cast<uint32_t>(value3);
+        return static_cast<uint32_t>(localState4);
     }
     localState2.value2 = apRef;
     localState2.value1 = reinterpret_cast<uintptr_t>(&localState4);
@@ -6796,8 +6794,7 @@ uint32_t ExtraDataList_GetIsLinkedTo(uint64_t self, uint64_t apRef, uint64_t app
     localState3.value3 = reinterpret_cast<uintptr_t>(&localState1);
     localState3.value2 = callResult1;
     BSTArray_ForEach_lambda_348cf5da(callResult1 + 0x18, reinterpret_cast<uintptr_t>(&localState3));
-    const uint8_t value11 = localState4;
-    return static_cast<uint32_t>(value11);
+    return static_cast<uint32_t>(localState4);
 }
 
 // @f4 0x14008df50  shared/extradata/ExtraDataList.cpp:9432
@@ -11726,17 +11723,9 @@ extern "C" void BSReadWriteLock_UnlockWrite(void*);
 void ExtraDataList::ToggleAction(int aeType)
 {
     Object* result;
-    void* result2;
     BSExtraData* result3;
-    void* result4;
-    int value6;
-    void* result5;
     void* result6;
-    void* result7;
-    void* result8;
     void* result9;
-    void* result10;
-    void* result11;
     result = (Object*)(ExtraDataList_GetExtraData(this, 0xd));
     if (result != 0)
     {
@@ -11751,11 +11740,11 @@ void ExtraDataList::ToggleAction(int aeType)
         }
         if (newAction == 1 && result->m20 == 0)
         {
-            result2 = BSReadWriteLock_LockForWrite(ExtraRWLock);
+            BSReadWriteLock_LockForWrite(ExtraRWLock);
             result3 = (BSExtraData*)(BaseExtraList_UnlinkExtra(&m8, result->cEtype));
             if (result3 != 0)
             {
-                result4 = result3->vf0(1);
+                result3->vf0(1);
             }
             if (ExtraRWLock == 0)
             {
@@ -11764,7 +11753,6 @@ void ExtraDataList::ToggleAction(int aeType)
             BSReadWriteLock_UnlockWrite(ExtraRWLock);
             return;
         }
-        value6 = result->m18;
         result->m18 = (unsigned char)newAction;
         return;
     }
@@ -11773,21 +11761,20 @@ void ExtraDataList::ToggleAction(int aeType)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            result5 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         result6 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
         if (result6 == 0)
         {
             goto L_12d;
         }
-        result7 = ExtraAction_ctor_uchar(result6, 0);
-        value15 = result7;
+        value15 = ExtraAction_ctor_uchar(result6, 0);
     }
     else
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            result8 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         result9 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
         void* value14;
@@ -11795,8 +11782,7 @@ void ExtraDataList::ToggleAction(int aeType)
         {
             unsigned char value13 = (unsigned char)aeType;
             value13 = (unsigned char)(value13 | 1);
-            result10 = ExtraAction_ctor_uchar(result9, value13);
-            value14 = result10;
+            value14 = ExtraAction_ctor_uchar(result9, value13);
         }
         else
         {
@@ -11805,7 +11791,7 @@ void ExtraDataList::ToggleAction(int aeType)
         }
         value15 = value14;
     }
-    result11 = ExtraDataList_AddExtra(this, value15);
+    ExtraDataList_AddExtra(this, value15);
 }
 }   // namespace ns_ExtraDataList_ToggleAction
 
@@ -13189,8 +13175,7 @@ uint64_t ExtraDataList_GetForcedVoiceType(uint64_t self)
     finder.value2 = 0;
     finder.value1 = reinterpret_cast<uintptr_t>(VoiceTypeFinder_vftable);
     ExtraDataList_ForEachAliasInExtraInstanceArray(self, reinterpret_cast<uintptr_t>(&finder));
-    const uint64_t value22 = finder.value2;
-    return value22;
+    return finder.value2;
 }
 }   // namespace ns_ExtraDataList_GetForcedVoiceType
 

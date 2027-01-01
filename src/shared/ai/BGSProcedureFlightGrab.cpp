@@ -252,8 +252,7 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* a
         void* pintcell = value8->pParentCell;
         void* pworld = TESObjectREFR_GetWorldSpace(value8);
         void* value12 = TaskQueueInterface_pInstance;
-        float result5 = ractor->GetHeading();
-        TaskQueueInterface_QueueActorSetPosition(value12, ractor, pintcell, &elevatedPos, result5, 0, 0);
+        TaskQueueInterface_QueueActorSetPosition(value12, ractor, pintcell, &elevatedPos, ractor->GetHeading(), 0, 0);
         Actor_StartFlight(ractor, FLY_STATE_CRUISING);
         TESObjectREFR_MoveRefToNewSpace(ractor, pintcell, pworld);
         union { TESObjectREFR* value19; unsigned char pad_1[4]; }; value19 = value8;

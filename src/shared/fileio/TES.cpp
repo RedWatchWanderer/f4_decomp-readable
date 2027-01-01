@@ -4414,7 +4414,6 @@ void TES_UnloadDefaultModels(uint64_t self)
         *reinterpret_cast<uint64_t*>(self + 0x110) = 0;
         const uint32_t atomicValue361 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value131)->value));
         if (!(atomicValue361 != 0)) {
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value131);
             delete reinterpret_cast<IOTask*>(value131);
         }
     }
@@ -4423,7 +4422,6 @@ void TES_UnloadDefaultModels(uint64_t self)
         *reinterpret_cast<uint64_t*>(self + 0x100) = 0;
         const uint32_t atomicValue751 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
         if (!(atomicValue751 != 0)) {
-            const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value521);
             reinterpret_cast<NiRefObject*>(value521)->DeleteThis();
         }
     }
@@ -8225,12 +8223,10 @@ uint32_t TES_lambda_48b4e6ef_operator_call(uint64_t self, uint64_t apDecal)
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
     *reinterpret_cast<uint32_t*>(value2 + 0x10) = 0;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(apDecal + 0x68);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value5);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value4);
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x10));
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value6 + 0x18);
     ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape(value8, value10, value7, value9);
     return BSContainer::Continue;
@@ -11029,7 +11025,6 @@ static inline void Help_3(__int64& v1004, __int64 a0, __int64& v1003, __int64 a1
 int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64 self, __int64 aspRef, int a2)
 {
 
-    __int64 v1004;
     __int64 v1005;
 
     unsigned int v1007;
@@ -11040,9 +11035,7 @@ int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64
     __int64 v1012;
     __int64 v1013;
     unsigned int v1027;
-    unsigned int v1030;
     __int64 v1003;
-    v1004 = (__int64)((__int64)(self));
     v1003 = (__int64)(*(__int64*)((char*)((__int64)(aspRef))));
     __int64 v1011;
     if (v1003 != (__int64)0) {
@@ -11075,7 +11068,7 @@ int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64
           }
                 }
             }
-            v1012 = (__int64)(*(__int64*)((char*)(v1004) + 8));
+            v1012 = (__int64)(*(__int64*)((char*)(self) + 8));
             v1013 = (__int64)(*(__int64*)((char*)(v1012)));
             BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add((__int64)(v1013), (__int64)((__int64)(aspRef)));
         }
@@ -11084,8 +11077,7 @@ int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64
         return (int)((int)(v1027));
     }
     else {
-    v1030 = (unsigned int)((int)1);
-    return (int)((int)(v1030));
+    return (int)((int)(1));
 }
 }
 }   // namespace ns_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call

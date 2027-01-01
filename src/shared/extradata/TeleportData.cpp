@@ -570,10 +570,8 @@ uint64_t DoorTeleportData_GetTeleportWorldLocation(uint64_t self, BGSWorldLocati
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0xc);
     arOutTeleportWorld->pSpace = reinterpret_cast<TESForm*>(callResult1);
     *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.x) = value2;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.y) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x14);
-    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.z) = value7;
+    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.y) = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.z) = *reinterpret_cast<const uint32_t*>(self + 0x14);
     return callResult1;
 }
 

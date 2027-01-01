@@ -6480,8 +6480,7 @@ void BSTScatterTableKernel_ConstructEntry_TESFile(void* apEntry, void* apNext, v
         int value = *(int*)aKey;
         *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }

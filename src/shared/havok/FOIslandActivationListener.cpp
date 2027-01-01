@@ -696,8 +696,7 @@ bool FOIslandActivationListener_lambda_6675c7e1_operator_call(uint64_t self, uin
     const uint64_t callResult1 = bhkNPCollisionObject_IsActive(apColObj);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint8_t*>(value2) = static_cast<uint8_t>(static_cast<uint8_t>(callResult1) == 0);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
-    const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
+    const uint8_t value5 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self));
     return value5 == static_cast<uint8_t>(0);
 }
 

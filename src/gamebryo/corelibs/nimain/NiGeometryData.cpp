@@ -213,7 +213,6 @@ void NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
             if (atomicValue561 != 0) {
                 return;
             } else {
-                const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
                 reinterpret_cast<DispatchInterface_41*>(value291)->DeleteThis();
                 return;
             }

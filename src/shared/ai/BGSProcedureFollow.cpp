@@ -947,9 +947,8 @@ uint64_t BGSProcedureFollowExecState_ctor(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x60) = 0x43800000;
     *reinterpret_cast<uint64_t*>(self + 0x64) = 0x7f7fffff;
     *reinterpret_cast<uint16_t*>(self + 0x6c) = static_cast<uint16_t>(0);
-    const uint32_t value17 = uFollowingCompanionFailsBeforeWarpAttempt_uValue_str;
     const float value18 = fFollowingCompanionFailsAtDistanceRatio_uValue_str;
-    CompanionWarpUtil_Initialize(self + 0x48, value17, value18, 0x96, 1);
+    CompanionWarpUtil_Initialize(self + 0x48, uFollowingCompanionFailsBeforeWarpAttempt_uValue_str, value18, 0x96, 1);
     return self;
 }
 }   // namespace ns_BGSProcedureFollowExecState_ctor

@@ -118,14 +118,10 @@ uint64_t NiTArray_SetSize_BSTriShape(uint64_t, uint32_t);
 void NiPSysMeshEmitter_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     NiPSysEmitter_CopyMembers();
-    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(self + 0xc2);
-    NiTArray_SetSize_BSTriShape(pkDest + 0xb0, static_cast<uint32_t>(value2));
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0xe0);
-    *reinterpret_cast<uint32_t*>(pkDest + 0xe0) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0xe4);
-    *reinterpret_cast<uint32_t*>(pkDest + 0xe4) = value6;
-    const __m128 value8 = _mm_load_ps(reinterpret_cast<const float*>(self + 0xf0));
-    _mm_store_ps(reinterpret_cast<float*>(pkDest + 0xf0), value8);
+    NiTArray_SetSize_BSTriShape(pkDest + 0xb0, static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(self + 0xc2)));
+    *reinterpret_cast<uint32_t*>(pkDest + 0xe0) = *reinterpret_cast<const uint32_t*>(self + 0xe0);
+    *reinterpret_cast<uint32_t*>(pkDest + 0xe4) = *reinterpret_cast<const uint32_t*>(self + 0xe4);
+    _mm_store_ps(reinterpret_cast<float*>(pkDest + 0xf0), _mm_load_ps(reinterpret_cast<const float*>(self + 0xf0)));
     *reinterpret_cast<uint8_t*>(pkDest + 0xa0) = 1;
 }
 }   // namespace ns_NiPSysMeshEmitter_CopyMembers

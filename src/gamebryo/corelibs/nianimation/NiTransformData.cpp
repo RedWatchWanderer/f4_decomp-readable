@@ -667,10 +667,9 @@ void NiTransformData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTim
     }
     if (this->m_usNumPosKeys != 0)
     {
-        int value2 = this->m_ePosType;
         tmp = this->m_usNumPosKeys;
         pkKeys = this->m_pkPosKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::POSKEY, value2, &pkKeys, &tmp, fStartTime, fEndTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::POSKEY, this->m_ePosType, &pkKeys, &tmp, fStartTime, fEndTime);
         this->m_usNumPosKeys = (*(unsigned short*)&tmp);
         this->m_pkPosKeys = pkKeys;
     }

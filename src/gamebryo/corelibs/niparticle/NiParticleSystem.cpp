@@ -624,9 +624,8 @@ uint64_t BSGeometry_UpdateDownwardPass(uint64_t, NiUpdateData*, uint32_t);
 
 void NiParticleSystem_UpdateDownwardPass(NiParticleSystem* self, NiUpdateData* UpdateData, uint32_t uFlags)
 {
-    const uint32_t value181 = UpdateData->Flags;
-    if (!((static_cast<uint8_t>((value181 >> 1)) & 1) == 0)) {
-        UpdateData->Flags = (value181 | (1u << 16));
+    if (!((static_cast<uint8_t>((UpdateData->Flags >> 1)) & 1) == 0)) {
+        UpdateData->Flags = (UpdateData->Flags | (1u << 16));
     } else {
         NiParticleSystem_UpdateSystemTransform(self, UpdateData);
         BSGeometry_UpdateDownwardPass(reinterpret_cast<uint64_t>(self), UpdateData, uFlags);
@@ -1845,17 +1844,14 @@ void NiTPointerListBase_AddHead_NiPSysModifier(NiTPointerListBase* typed1, uint6
         if (!(value381 == 0)) {
             const uint32_t atomicValue681 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value381)->value));
             if (!(atomicValue681 != 0)) {
-                const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value381);
                 reinterpret_cast<NiRefObject*>(value381)->DeleteThis();
             }
         }
     }
     *reinterpret_cast<uint64_t*>(pkNode + 0x8) = 0;
-    const uint64_t value881 = typed1->m_pkHead;
-    *reinterpret_cast<uint64_t*>(pkNode) = value881;
-    const uint64_t value941 = typed1->m_pkHead;
-    if (!(value941 == 0)) {
-        *reinterpret_cast<uint64_t*>(value941 + 0x8) = pkNode;
+    *reinterpret_cast<uint64_t*>(pkNode) = typed1->m_pkHead;
+    if (!(typed1->m_pkHead == 0)) {
+        *reinterpret_cast<uint64_t*>(typed1->m_pkHead + 0x8) = pkNode;
     } else {
         typed1->m_pkTail = pkNode;
     }
@@ -2084,14 +2080,12 @@ uint64_t NiTPointerListBase_InsertBefore(NiTPointerListBase* typed1, uint64_t kP
         if (!(value361 == 0)) {
             const uint32_t atomicValue691 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value361)->value));
             if (!(atomicValue691 != 0)) {
-                const uint64_t value751 = *reinterpret_cast<const uint64_t*>(value361);
                 reinterpret_cast<NiRefObject*>(value361)->DeleteThis();
             }
         }
     }
     *reinterpret_cast<uint64_t*>(pkNode) = kPos;
-    const uint64_t value841 = *reinterpret_cast<const uint64_t*>(kPos + 0x8);
-    *reinterpret_cast<uint64_t*>(pkNode + 0x8) = value841;
+    *reinterpret_cast<uint64_t*>(pkNode + 0x8) = *reinterpret_cast<const uint64_t*>(kPos + 0x8);
     const uint64_t value921 = *reinterpret_cast<const uint64_t*>(kPos + 0x8);
     if (!(value921 == 0)) {
         *reinterpret_cast<uint64_t*>(value921) = pkNode;

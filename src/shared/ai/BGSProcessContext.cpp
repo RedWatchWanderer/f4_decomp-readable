@@ -557,8 +557,7 @@ void BGSVisitProceduresGetSandboxExecState_Visit(uint64_t self, uint64_t apProce
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
 }
 
 // @f4 0x140717160  bsmain/BSQueuedResourceCollection.h:216

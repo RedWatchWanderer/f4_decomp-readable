@@ -49,8 +49,6 @@ void BSGeometrySegmentFlagData_EnableAll(__int64 self)
     __int64 v1005;
     __int64 v1019;
 
-    __int64 v1022;
-    __int64 v1023;
     __int64 v_lh0;
     v1002 = (__int64)((__int64)(*(__int64*)BSGeometrySegmentFlagData_SegmentBoneDisabledC));
     v1003 = (__int64)((__int64)(self));
@@ -63,9 +61,7 @@ void BSGeometrySegmentFlagData_EnableAll(__int64 self)
         BSTScatterTableBase_ConditionalRemoveImpl_lambda_41e01226((__int64)(v1019), (__int64)(v1020));
         return;
     } else {
-      v1022 = (__int64)(v1003 + (__int64)8);
-      v1023 = (__int64)((__int64)&v_lh0);
-      BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2((__int64)(v1022), (__int64)(v1023));
+      BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2((__int64)(v1003 + (__int64)8), (__int64)(&v_lh0));
       return;
     }
 }

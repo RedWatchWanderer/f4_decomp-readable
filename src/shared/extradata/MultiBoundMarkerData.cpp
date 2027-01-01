@@ -16,12 +16,9 @@ extern float MultiBoundMarkerData_DefHalfExtents_z;
 
 MultiBoundMarkerData* MultiBoundMarkerData_ctor(MultiBoundMarkerData* self)
 {
-    const float value1 = MultiBoundMarkerData_DefHalfExtents;
-    self->HalfExtents.x = value1;
-    const float value3 = MultiBoundMarkerData_DefHalfExtents_y;
-    self->HalfExtents.y = value3;
-    const float value5 = MultiBoundMarkerData_DefHalfExtents_z;
-    self->HalfExtents.z = value5;
+    self->HalfExtents.x = MultiBoundMarkerData_DefHalfExtents;
+    self->HalfExtents.y = MultiBoundMarkerData_DefHalfExtents_y;
+    self->HalfExtents.z = MultiBoundMarkerData_DefHalfExtents_z;
     return self;
 }
 

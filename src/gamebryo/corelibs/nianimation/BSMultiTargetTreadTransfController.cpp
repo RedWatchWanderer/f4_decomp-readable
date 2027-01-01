@@ -268,8 +268,7 @@ uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(uint64_t self,
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausIndex))) * 8));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    return value3;
+    return *reinterpret_cast<const uint64_t*>(value2 + 0x8);
 }
 
 // @f4 0x141c1ab00  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:425

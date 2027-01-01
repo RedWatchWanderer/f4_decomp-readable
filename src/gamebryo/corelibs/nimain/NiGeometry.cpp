@@ -105,7 +105,6 @@ void NiGeometry_LoadBinary(uint8_t* self, NiStream* kStream)
     uint8_t bDefaultMaterialDirtyFlag;
     uint32_t uiNumMaterials;
     uint8_t uiMaterialExtraData[4];
-    uint64_t v0;
     NiBinaryStream* v1;
     uint32_t i;
     NiBinaryStream* v3;
@@ -122,7 +121,6 @@ void NiGeometry_LoadBinary(uint8_t* self, NiStream* kStream)
     uiNumMaterials = 0;
     r2 = t0->Read(&uiNumMaterials, 4);
     if ((uiNumMaterials > 0)) {
-        v0 = r2;
         v1 = t0;
         i = 0;
         do {

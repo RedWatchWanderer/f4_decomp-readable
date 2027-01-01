@@ -114,8 +114,7 @@ void TESEscortPackageData_Copy(TESEscortPackageData* apArg1, void* apCopy)
             void* value6 = 0;
             if (result4 != 0)
             {
-                void* result5 = PackageLocation_ctor(result4);
-                value6 = result5;
+                value6 = PackageLocation_ctor(result4);
             }
             apArg1->pSearchLocation = (PackageLocation*)value6;
             PackageLocation_Copy(value6, pcopy->pSearchLocation, 0);

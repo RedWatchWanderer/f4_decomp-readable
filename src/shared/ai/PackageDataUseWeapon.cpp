@@ -206,10 +206,8 @@ uint64_t TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2(uint64_t self, u
     *reinterpret_cast<uint16_t*>(self + 0x20) = static_cast<uint16_t>(static_cast<uint32_t>(value771));
     const uint16_t value851 = *reinterpret_cast<const uint16_t*>(eDialData + 0xa);
     *reinterpret_cast<uint16_t*>(self + 0x22) = static_cast<uint16_t>(static_cast<uint32_t>(value851));
-    const uint32_t value931 = *reinterpret_cast<const uint32_t*>(eDialData + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value931;
-    const uint32_t value991 = *reinterpret_cast<const uint32_t*>(eDialData + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value991;
+    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(eDialData + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0x28) = *reinterpret_cast<const uint32_t*>(eDialData + 0x10);
     return self;
 }
 }   // namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2
@@ -232,15 +230,13 @@ void TESUseWeaponPackageData_InitItem(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value1 == 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x30);
-        const uint64_t callResult1 = TESForm_GetFormByNumericID(value2);
+        const uint64_t callResult1 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(self + 0x30));
         const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectWEAP_RTTI_Type_Descriptor), 0);
         *reinterpret_cast<uint64_t*>(self + 0x30) = callResult2;
         return;
     }
     const uint64_t callResult1 = PackageTarget_InitItem(value1);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x30);
-    const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
+    const uint64_t callResult2 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(self + 0x30));
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectWEAP_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x30) = callResult3;
 }

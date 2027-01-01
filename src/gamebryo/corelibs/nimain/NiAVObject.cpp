@@ -593,16 +593,13 @@ void NiAVObject_SetAppCulled(NiAVObject* apArg1, bool bAppCulled)
         (*(__int64*)&apArg1->m108) |= 0x20000000;
         if ((&apArg1->m_pkParent)[0] != 0)
         {
-            void* value4 = apArg1->m_pkParent;
-            Object2* cur = (Object2*)value4;
-            unsigned __int64 value6;
+            Object2* cur = (Object2*)apArg1->m_pkParent;
             do
             {
                 if ((((uint8_t)(cur->m108 >> 29) & 1)) != 0)
                 {
                     return;
                 }
-                value6 = cur->m108 >> 0x1d;
                 cur->m108 = ((unsigned __int64)cur->m108) | 0x20000000;
                 cur = (Object2*)cur->m28;
             } while (cur != 0);

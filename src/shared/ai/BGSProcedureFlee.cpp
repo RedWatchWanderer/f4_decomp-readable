@@ -1317,7 +1317,6 @@ uint64_t BGSProcedureFleeExecState_dtor(uint64_t self)
     if (!(value691 == 0)) {
         const uint32_t atomicValue781 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value691 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue781 != 0)) {
-            const uint64_t value841 = *reinterpret_cast<const uint64_t*>(value691);
             delete reinterpret_cast<BSPathingRequest*>(value691);
         }
     }

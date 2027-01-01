@@ -169,8 +169,7 @@ uint64_t NiBlendFloatInterpolator_ctor_bool(uint64_t self)
 {
     NiBlendInterpolator_ctor_bool();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiBlendFloatInterpolator_vftable);
-    const float value3 = NiInterpolator_INVALID_FLOAT;
-    *reinterpret_cast<float*>(self + 0x48) = value3;
+    *reinterpret_cast<float*>(self + 0x48) = NiInterpolator_INVALID_FLOAT;
     return self;
 }
 
@@ -225,8 +224,7 @@ NiBlendFloatInterpolator* NiBlendFloatInterpolator_ctor(NiBlendFloatInterpolator
 {
     NiBlendInterpolator_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiBlendFloatInterpolator_vftable);
-    const float value3 = NiInterpolator_INVALID_FLOAT;
-    self->m_fFloatValue = value3;
+    self->m_fFloatValue = NiInterpolator_INVALID_FLOAT;
     return self;
 }
 

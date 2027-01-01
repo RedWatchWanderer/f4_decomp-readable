@@ -239,14 +239,12 @@ uint64_t NiPSysTurbulenceFieldModifier_ctor_char(uint64_t self, uint64_t pcName,
 {
     NiPSysFieldModifier_ctor_char(fAttenuation, pcName, pkFieldObj, fMagnitude, fAttenuation, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(bUseMaxDistance))), fMaxDistance);
     *reinterpret_cast<uint32_t*>(self + 0x58) = 0xff7fffffu;
-    const float value731 = 9.99999975e-05f;
     *reinterpret_cast<float*>(self + 0x50) = fFrequency;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiPSysTurbulenceFieldModifier_vftable);
-    if (!(fFrequency >= value731)) {
+    if (!(fFrequency >= 9.99999975e-05f)) {
         *reinterpret_cast<uint32_t*>(self + 0x54) = 0x461c4000;
     } else {
-        const float value1061 = 1.0f;
-        *reinterpret_cast<float*>(self + 0x54) = (value1061 / fFrequency);
+        *reinterpret_cast<float*>(self + 0x54) = (1.0f / fFrequency);
     }
     return self;
 }
@@ -685,13 +683,11 @@ const NiRTTI* NiPSysTurbulenceFieldModifier::GetRTTI() const
 // @f4 0x141c7bac0  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.inl:21
 void NiPSysTurbulenceFieldModifier_SetFrequency(NiPSysTurbulenceFieldModifier* self, float fFrequency)
 {
-    const float value1 = 9.99999975e-05f;
     self->m_fFrequency = fFrequency;
-    if (!(fFrequency >= value1)) {
+    if (!(fFrequency >= 9.99999975e-05f)) {
         self->m_fFrequencyUpdateTime = 10000.0f;
     } else {
-        const float value221 = 1.0f;
-        self->m_fFrequencyUpdateTime = (value221 / fFrequency);
+        self->m_fFrequencyUpdateTime = (1.0f / fFrequency);
     }
 }
 

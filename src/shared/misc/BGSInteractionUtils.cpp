@@ -158,8 +158,7 @@ uint64_t InteractionUtils_InteractionData_ctor(uint64_t self, uint64_t arIdleToP
     *reinterpret_cast<uint64_t*>((self + 0x18) - 0x10) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>((self + 0x18) - 0x8) = 0;
     BSTArrayBase_ctor((self + 0x18));
-    const uint64_t value5 = arIdentifierC->ulIdentifier;
-    *reinterpret_cast<uint64_t*>(self + 0x20) = value5;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = arIdentifierC->ulIdentifier;
     BSFixedString_ctor_2(self + 0x28, arDynamicAnimationFilenameC);
     *reinterpret_cast<uint64_t*>(self + 0x30) = arIdleToPlayC;
     return self;
@@ -1156,10 +1155,6 @@ int GetIdlesAndCreateInteractionData(TESRace* arRace, int aeSex, int auiAction, 
     __int64 v1211;
     __int64 v1225;
     __int64 v1239;
-    __int64 v1253;
-    __int64 v1255;
-    __int64 v1256;
-    __int64 v1257;
     __int64 v_l40;
     __int64 v_w_rsp;
     v1010 = (unsigned int)((unsigned int)0);
@@ -1247,11 +1242,7 @@ int GetIdlesAndCreateInteractionData(TESRace* arRace, int aeSex, int auiAction, 
     }
     v1239 = (__int64)((__int64)&lframe + (__int64)80);
     BSTArrayBase_dtor((__int64)(v1239));
-    v1253 = (__int64)((__int64)&v_l40);
-    v1255 = (__int64)(*(__int64*)((char*)(v1253) + 48));
-    v1256 = (__int64)(*(__int64*)((char*)(v1253) + 56));
-    v1257 = (__int64)(*(__int64*)((char*)(v1253) + 64));
-    v_w_rsp = (__int64)(v1253);
+    v_w_rsp = (__int64)(&v_l40);
     return (int)(v1016);
 }
 
@@ -5842,8 +5833,7 @@ extern "C" void hkMxRealf_4_setSelect(hkMxRealf_4_setSelect_Struct* self, const 
 {
     __m128 v0 = mask->unk00;
     __m128 v1 = _mm_and_ps(trueValue->unk00, v0);
-    __m128 v2 = _mm_andnot_ps(v0, falseValue->unk00);
-    v1 = _mm_or_ps(v1, v2);
+    v1 = _mm_or_ps(v1, _mm_andnot_ps(v0, falseValue->unk00));
     _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v1);
 
     __m128 v3 = mask->unk10;
@@ -5879,8 +5869,7 @@ extern "C" void hkMxVectorf_4_setSelect(hkMxRealf_4_setSelect_Struct* self, cons
 {
     __m128 v0 = mask->unk00;
     __m128 v1 = _mm_and_ps(trueValue->unk00, v0);
-    __m128 v2 = _mm_andnot_ps(v0, falseValue->unk00);
-    v1 = _mm_or_ps(v1, v2);
+    v1 = _mm_or_ps(v1, _mm_andnot_ps(v0, falseValue->unk00));
     _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v1);
 
     __m128 v3 = mask->unk10;

@@ -1004,7 +1004,6 @@ unsigned char LoadedAreaBound_lambda_87f288ee_operator_call(Object* apThis, unsi
 	{
 	unsigned int v0 = apThis->arBoundId;
 	hknpBody* accessBody = bhkNPCollisionObject_AccessBody(boundObject);
-	hknpBody* v1 = accessBody;
 	if (accessBody->m_id == v0)
 	{
 	return 1;

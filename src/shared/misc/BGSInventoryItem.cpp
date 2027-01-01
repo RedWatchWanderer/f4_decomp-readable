@@ -2199,8 +2199,7 @@ uint32_t BGSInventoryItem_GetEquippedSlots(uint64_t self, uint64_t arEquipSlotAr
     localState1.value2 = arEquipSlotArray;
     localState1.value1 = self;
     BGSInventoryItem_ForEachStack_lambda_5cf4822e(self, reinterpret_cast<uintptr_t>(&localState1));
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arEquipSlotArray + 0x18);
-    return value4;
+    return *reinterpret_cast<const uint32_t*>(arEquipSlotArray + 0x18);
 }
 
 // @f4 0x1401a6cd0  shared/misc/BGSInventoryItem.cpp:370
@@ -3616,10 +3615,9 @@ unsigned char ExtraDataList_CompareListForContainer(unsigned __int64, unsigned _
 
 unsigned char BGSInventoryItem_CompareExtraDataFunctor_CompareData(CompareExtraDataFunctor* apThis, Stack* arStack)
 {
-	unsigned __int64 v0 = apThis->pExtra;
-	if (v0)
+	if (apThis->pExtra)
 	{
-	unsigned char u182 = ExtraDataList_CompareListForContainer(v0, arStack->spExtra);
+	unsigned char u182 = ExtraDataList_CompareListForContainer(apThis->pExtra, arStack->spExtra);
 	unsigned __int64 v1 = u182;
 	if ((unsigned char)v1)
 	{
@@ -4328,8 +4326,7 @@ void BGSInventoryItemEvent_NotifyOfItemStackUpdated(BSPointerHandle_TESObjectREF
         event.hOwner = apThis->iBits;
         InventoryInterface_Handle_ctor_BGSInventoryInterface(&event.hItem, result);
         InventoryInterface_Handle_dtor(result);
-        void* result4 = BGSInventoryItemEvent_QEventSource();
-        BSTEventSource_BGSInventoryItemEvent_Event_Notify(result4, &event);
+        BSTEventSource_BGSInventoryItemEvent_Event_Notify(BGSInventoryItemEvent_QEventSource(), &event);
         InventoryInterface_Handle_dtor(&event.hItem);
     }
     InventoryInterface_Handle_dtor(ahItem);
@@ -5714,8 +5711,7 @@ unsigned int GetValueFunctor_operator_call(Object* apThis, BGSInventoryItem_Stac
 {
 	unsigned int u202 = arStack->uiCount;
 	unsigned __int64 u182 = ExtraDataList_GetInstanceData(arStack->spExtra);
-	unsigned __int64 v1 = u182;
-	unsigned int formValue = TESValueForm_GetFormValue(apThis->pObject, v1);
+	unsigned int formValue = TESValueForm_GetFormValue(apThis->pObject, u182);
 	apThis->iValue = apThis->iValue + ((unsigned int)formValue * u202);
 	return BSContainer::Continue;
 }
@@ -5973,7 +5969,6 @@ static __forceinline void Help_3(unsigned int& v1009, __int64& v1008, unsigned s
 void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1, __int64 arStack)
 {
     __int64 v1003;
-    __int64 v1004;
     __int64 v1005;
     unsigned int v1006;
 
@@ -5992,7 +5987,6 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
     unsigned int v1044;
     unsigned char t1;
     v1003 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
-    v1004 = (__int64)((__int64)(arStack));
     t1 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1003) + 36) & (unsigned char)7);
     v1005 = (__int64)((__int64)(self));
     if (t1 != (unsigned char)0) {
@@ -6019,7 +6013,7 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
     favorite = (unsigned char)ExtraDataList_IsFavorite((__int64)(v1013));
     __int64 v1029;
     if (favorite != (unsigned char)0) {
-        Help_1(v1027, v1005, v1028, v1004, v1029, v1034);
+        Help_1(v1027, v1005, v1028, (__int64)((__int64)(arStack)), v1029, v1034);
         v1043 = (__int64)(v1028);
         v1044 = (unsigned int)(v1034);
         ExtraDataList_SetFavorite((__int64)(v1043), (int)((int)(v1044)));

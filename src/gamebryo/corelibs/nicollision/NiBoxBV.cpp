@@ -582,8 +582,7 @@ NiSegment* NiSegment_ctor(NiSegment* apThis)
 	apThis->m_kOrigin_y = NiPoint3_ZERO_y;
 	apThis->m_kOrigin_z = NiPoint3_ZERO_z;
 	apThis->m_kDirection_x = NiPoint3_ZERO;
-	float v0 = NiPoint3_ZERO_y;
-	apThis->m_kDirection_y = v0;
+	apThis->m_kDirection_y = NiPoint3_ZERO_y;
 	apThis->m_kDirection_z = NiPoint3_ZERO_z;
 	return apThis;
 }

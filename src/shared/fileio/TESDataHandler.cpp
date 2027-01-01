@@ -4973,12 +4973,9 @@ uint64_t TESDataHandler_ConstructObjectList(TESDataHandler*, uint64_t, uint32_t)
 
 uint32_t TESDataHandler_lambda_e042c936_operator_call(lambda_e042c936* self, uint64_t apFile)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->initialload);
-    TESDataHandler* value2 = self->__this;
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value1);
-    TESDataHandler_ConstructObjectList(value2, apFile, static_cast<uint32_t>(value3));
-    const uint64_t value5 = reinterpret_cast<uint64_t>(self->initialload);
-    *reinterpret_cast<uint8_t*>(value5) = 0;
+    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self->initialload);
+    TESDataHandler_ConstructObjectList(self->__this, apFile, static_cast<uint32_t>(value3));
+    *reinterpret_cast<uint8_t*>(self->initialload) = 0;
     return 1;
 }
 }   // namespace ns_TESDataHandler_lambda_e042c936_operator_call
@@ -5277,8 +5274,7 @@ uint32_t TESDataHandler_lambda_b0b98d44_operator_call(uint64_t self, TESForm* ap
     if (apRace == 0) {
         return BSContainer::Continue;
     }
-    const uint8_t value1 = apRace->cFormType;
-    if (value1 != 0x11) {
+    if (apRace->cFormType != 0x11) {
         return BSContainer::Continue;
     }
     TESRace_InitializeRootBehaviorGraphNames(reinterpret_cast<uint64_t>(apRace));
@@ -5403,9 +5399,7 @@ extern layout::TES* tes;
 
 uint32_t TESDataHandler_lambda_48af346b_helper_func_cdecl(uint64_t arCell)
 {
-    layout::TES* value1 = tes;
-    NiNode* value2 = value1->pObjRoot;
-    TESObjectCELL_AttachToWorld(arCell, value2);
+    TESObjectCELL_AttachToWorld(arCell, tes->pObjRoot);
     TESObjectCELL_AttachModels(arCell, 1);
     return BSContainer::Continue;
 }

@@ -1592,8 +1592,7 @@ unsigned __int64 BSPrecisionTimer_GetTimer();
 void BSPrecisionTimeStamp::Reset()
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = timer;
-	iTimeStamp = v0;
+	iTimeStamp = timer;
 }
 
 // @f4 0x140630a10  shared/havok/BGSZoneTargetListener.h:103

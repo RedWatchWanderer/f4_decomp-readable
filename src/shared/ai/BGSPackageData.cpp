@@ -1450,8 +1450,7 @@ unsigned __int64 BGSAIWorldLocation_LoadLocation(unsigned __int64);
 void BGSPackageDataLocationWrapper_LoadGame(BGSPackageDataLocationWrapper* apThis, unsigned __int64 apLoadGameBuffer)
 {
 	unsigned __int64 loadLocation = BGSAIWorldLocation_LoadLocation(apLoadGameBuffer);
-	unsigned __int64 v0 = loadLocation;
-	apThis->u8 = v0;
+	apThis->u8 = loadLocation;
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_LoadGame
 
@@ -5166,8 +5165,7 @@ void BGSPackageDataBasicTemplate_Copy_IAITarget(uint64_t self, uint64_t apSource
     if (pvalidSource == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x18);
     return;
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_IAITarget
@@ -5187,8 +5185,7 @@ void BGSPackageDataBasicTemplate_Copy_int(BGSPackageDataBasicTemplate* self, uin
     if (pvalidSource == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x10);
-    self->Data = value2;
+    self->Data = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x10);
     return;
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_int
@@ -5206,8 +5203,7 @@ void BGSPackageDataBasicTemplate_Copy_float(uint64_t self, uint64_t apSource)
     if (pvalidSource == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x10);
     return;
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_float
@@ -5308,9 +5304,8 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
             void* value4 = psourcePtr;
             if (apArg1->NameAndFlags != 0)
             {
-                void* value2 = psourcePtr;
                 apArg1->NameAndFlags->vf0(0 + 1);
-                value4 = value2;
+                value4 = psourcePtr;
             }
             if (MemoryManager_Instance_uiinitFence != 2)
             {
@@ -5320,8 +5315,7 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
             void* value8 = 0;
             if (result4 != 0)
             {
-                void* result5 = PackageLocation_ctor(result4);
-                value8 = result5;
+                value8 = PackageLocation_ctor(result4);
             }
             apArg1->NameAndFlags = (PackageLocation*)value8;
             PackageLocation_Copy(value8, value4, 0);

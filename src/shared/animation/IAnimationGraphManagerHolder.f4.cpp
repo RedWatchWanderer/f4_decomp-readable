@@ -50,7 +50,6 @@ void IAnimationGraphManagerHolder::GetAnimationGraphProjectName(BSFixedString & 
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)&arProjectName;
-    uint8_t *v1;
     char v3;
     uint8_t *spmanager;
     uint8_t *getNameFunctor;
@@ -63,8 +62,7 @@ void IAnimationGraphManagerHolder::GetAnimationGraphProjectName(BSFixedString & 
         BSAnimationGraphManager_VisitActiveGraph_GetNameFunctor (spmanager,(uint8_t *)&getNameFunctor);
     }
     if (spmanager != (uint8_t *)0x0) {
-        v1 = spmanager + 8;
-        decref_14(v1, spmanager);
+        decref_14(spmanager + 8, spmanager);
     }
     return;
 }

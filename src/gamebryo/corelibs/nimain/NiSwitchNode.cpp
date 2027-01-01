@@ -465,7 +465,6 @@ uint64_t NiSwitchNode_DetachChild(uint64_t self, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -500,7 +499,6 @@ uint64_t NiSwitchNode_DetachChildAt(uint64_t self, uint64_t i)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -614,7 +612,6 @@ uint64_t NiSwitchNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -1649,8 +1646,7 @@ extern unsigned char NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftab
 uint64_t NiSwitchNode_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self + 0x150) = reinterpret_cast<uintptr_t>(NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x158);
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x158));
     return NiNode_dtor(self);
 }
 

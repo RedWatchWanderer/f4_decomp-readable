@@ -3351,9 +3351,8 @@ uint8_t BGSHavokGeometryAttach_AttachPolicy_Process(uint64_t self, uint64_t arDa
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arData + 0x30);
     if (!(value1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arData + 0x38);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
-        bhkWorld_AddObjects(value1, value3, 1, 0, value2, 0, 0);
+        bhkWorld_AddObjects(value1, value3, 1, 0, *reinterpret_cast<const uint32_t*>(arData + 0x38), 0, 0);
         return 1;
     }
     return 0;

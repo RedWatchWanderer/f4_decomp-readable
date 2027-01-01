@@ -472,36 +472,22 @@ extern float NiQuatTransform_INVALID_SCALE;
 
 AccumArrayItem* NiBlendAccumTransformInterpolator_AccumArrayItem_ctor(AccumArrayItem* self)
 {
-    const float value1 = NiQuatTransform_INVALID_TRANSLATE;
-    self->m_kLastValue.m_kTranslate.x = value1;
-    const float value3 = NiQuatTransform_INVALID_TRANSLATE_y;
-    self->m_kLastValue.m_kTranslate.y = value3;
-    const float value5 = NiQuatTransform_INVALID_TRANSLATE_z;
-    self->m_kLastValue.m_kTranslate.z = value5;
-    const uint32_t value7 = NiQuatTransform_INVALID_ROTATE;
-    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fW) = value7;
-    const uint32_t value9 = NiQuatTransform_INVALID_ROTATE_m_fX;
-    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fX) = value9;
-    const uint32_t value11 = NiQuatTransform_INVALID_ROTATE_m_fY;
-    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fY) = value11;
-    const uint32_t value13 = NiQuatTransform_INVALID_ROTATE_m_fZ;
-    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fZ) = value13;
-    const float value15 = NiQuatTransform_INVALID_SCALE;
-    self->m_kLastValue.m_fScale = value15;
-    const float value17 = NiQuatTransform_INVALID_TRANSLATE;
-    self->m_kDeltaValue.m_kTranslate.x = value17;
-    const float value19 = NiQuatTransform_INVALID_TRANSLATE_y;
-    self->m_kDeltaValue.m_kTranslate.y = value19;
+    self->m_kLastValue.m_kTranslate.x = NiQuatTransform_INVALID_TRANSLATE;
+    self->m_kLastValue.m_kTranslate.y = NiQuatTransform_INVALID_TRANSLATE_y;
+    self->m_kLastValue.m_kTranslate.z = NiQuatTransform_INVALID_TRANSLATE_z;
+    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fW) = NiQuatTransform_INVALID_ROTATE;
+    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fX) = NiQuatTransform_INVALID_ROTATE_m_fX;
+    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fY) = NiQuatTransform_INVALID_ROTATE_m_fY;
+    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fZ) = NiQuatTransform_INVALID_ROTATE_m_fZ;
+    self->m_kLastValue.m_fScale = NiQuatTransform_INVALID_SCALE;
+    self->m_kDeltaValue.m_kTranslate.x = NiQuatTransform_INVALID_TRANSLATE;
+    self->m_kDeltaValue.m_kTranslate.y = NiQuatTransform_INVALID_TRANSLATE_y;
     const float value21 = NiQuatTransform_INVALID_TRANSLATE_z;
     self->m_kDeltaValue.m_kTranslate.z = value21;
-    const uint32_t value23 = NiQuatTransform_INVALID_ROTATE;
-    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fW) = value23;
-    const uint32_t value25 = NiQuatTransform_INVALID_ROTATE_m_fX;
-    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fX) = value25;
-    const uint32_t value27 = NiQuatTransform_INVALID_ROTATE_m_fY;
-    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fY) = value27;
-    const uint32_t value29 = NiQuatTransform_INVALID_ROTATE_m_fZ;
-    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fZ) = value29;
+    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fW) = NiQuatTransform_INVALID_ROTATE;
+    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fX) = NiQuatTransform_INVALID_ROTATE_m_fX;
+    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fY) = NiQuatTransform_INVALID_ROTATE_m_fY;
+    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fZ) = NiQuatTransform_INVALID_ROTATE_m_fZ;
     const float value31 = NiQuatTransform_INVALID_SCALE;
     self->m_kDeltaValue.m_fScale = value31;
     NiBlendAccumTransformInterpolator_AccumArrayItem_ClearValues(value31, value21);
@@ -804,12 +790,9 @@ uint64_t NiTransformData_ReplacePosAnim(uint64_t, uint32_t, uint32_t, uint32_t);
 
 void NiTransformInterpolator_SetPoseTranslate(uint64_t self, uint64_t kTranslate)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(kTranslate);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(kTranslate + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(kTranslate + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value5;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(kTranslate);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(kTranslate + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(kTranslate + 0x8);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (value7 == 0) {
         return;

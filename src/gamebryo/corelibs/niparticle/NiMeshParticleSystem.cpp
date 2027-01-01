@@ -330,8 +330,7 @@ void NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, NiUpdateData
         return;
     }
     NiParticleSystem_UpdateSelectedDownwardPass(self, reinterpret_cast<uint64_t>(UpdateData), uFlags, value1);
-    const uint32_t value3 = *reinterpret_cast<uint32_t*>(&UpdateData->fTime);
-    *reinterpret_cast<uint32_t*>(self + 0x1a0) = value3;
+    *reinterpret_cast<uint32_t*>(self + 0x1a0) = *reinterpret_cast<uint32_t*>(&UpdateData->fTime);
 }
 
 // @f4 0x141c616f0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:128
@@ -636,13 +635,10 @@ void NiMeshParticleSystem_UpdateWorldBound(uint64_t self)
     BSGeometry_UpdateWorldBound();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x160);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0xb0);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0xb0);
     const float value5 = *reinterpret_cast<const float*>(value3 + 0xbc);
-    *reinterpret_cast<uint32_t*>(self + 0xb0) = value4;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value3 + 0xb4);
-    *reinterpret_cast<uint32_t*>(self + 0xb4) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(value3 + 0xb8);
-    *reinterpret_cast<uint32_t*>(self + 0xb8) = value9;
+    *reinterpret_cast<uint32_t*>(self + 0xb0) = *reinterpret_cast<const uint32_t*>(value3 + 0xb0);
+    *reinterpret_cast<uint32_t*>(self + 0xb4) = *reinterpret_cast<const uint32_t*>(value3 + 0xb4);
+    *reinterpret_cast<uint32_t*>(self + 0xb8) = *reinterpret_cast<const uint32_t*>(value3 + 0xb8);
     *reinterpret_cast<float*>(self + 0xbc) = value5;
 }
 

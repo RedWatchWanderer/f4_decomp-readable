@@ -1122,10 +1122,8 @@ public:
 
 uint8_t BShkNonTransformController_Init(uint64_t self, uint64_t arCInfo, uint64_t arg3, uint64_t arg4)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arCInfo + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arCInfo + 0x8);
-    reinterpret_cast<DispatchSlots*>(self)->FindTarget((arCInfo + 0x54), value3, arg4);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(arCInfo + 0x10);
+    reinterpret_cast<DispatchSlots*>(self)->FindTarget((arCInfo + 0x54), *reinterpret_cast<const uint64_t*>(arCInfo + 0x8), arg4);
     return 1;
 }
 

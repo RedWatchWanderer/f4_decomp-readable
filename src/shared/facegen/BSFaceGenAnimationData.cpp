@@ -565,7 +565,6 @@ unsigned __int64 BSFaceGenAnimationData_ResetCurrentMorphs();
 void BSFaceGenAnimationData::ResetCurrentMorphsForDeath(float afTime)
 {
 	unsigned __int64 resetCurrentMorphs = BSFaceGenAnimationData_ResetCurrentMorphs();
-	unsigned __int64 v0 = resetCurrentMorphs;
 	eBlinkState = 5;
 	fBlinkTime = afTime;
 }

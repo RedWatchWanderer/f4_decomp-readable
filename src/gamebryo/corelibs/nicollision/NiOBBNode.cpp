@@ -33,16 +33,14 @@ extern unsigned char NiOBBNode_vftable[];
 uint64_t NiOBBNode_dtor(NiOBBNode* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiOBBNode_vftable);
-    NiOBBNode* value2 = self->m_pLeft;
-    if (value2 == 0) {
+    if (self->m_pLeft == 0) {
         return reinterpret_cast<uintptr_t>(NiOBBNode_vftable);
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_27*>(value2)->Invoke(1);
-    NiOBBNode* value5 = self->m_pRight;
-    if (value5 == 0) {
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_27*>(self->m_pLeft)->Invoke(1);
+    if (self->m_pRight == 0) {
         return callResult1;
     }
-    return reinterpret_cast<DispatchInterface_42*>(value5)->Invoke(1);
+    return reinterpret_cast<DispatchInterface_42*>(self->m_pRight)->Invoke(1);
 }
 
 // @f4 0x141c035d0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:450

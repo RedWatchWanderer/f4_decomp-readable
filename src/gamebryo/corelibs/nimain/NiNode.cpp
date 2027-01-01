@@ -663,12 +663,10 @@ void NiNode_InsertChildAt(uint64_t self, uint32_t i, uint64_t pkChild)
         NiTArray_InsertAt(self + 0x120, i, reinterpret_cast<uintptr_t>(&outputValue1));
         const uint32_t atomicValue721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value));
         if (!(atomicValue721 != 0)) {
-            const uint64_t value781 = *reinterpret_cast<const uint64_t*>(pkChild);
             reinterpret_cast<NiRefObject*>(pkChild)->DeleteThis();
         }
         const uint32_t atomicValue871 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value));
         if (!(atomicValue871 != 0)) {
-            const uint64_t value931 = *reinterpret_cast<const uint64_t*>(pkChild);
             reinterpret_cast<DispatchInterface141b98ae0_63*>(pkChild)->DeleteThis();
         }
     }
@@ -702,7 +700,6 @@ uint64_t NiNode_DetachChild(uint64_t self, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -849,7 +846,6 @@ uint64_t NiNode_DetachChildAt(uint64_t self, uint64_t i)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -985,7 +981,6 @@ uint64_t NiNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }

@@ -399,9 +399,6 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(layout::ExtraAttachedAr
     __int64 v1017;
 
     float v1019;
-    float v1020;
-    unsigned char v1021;
-    unsigned char v1022;
     {
     unsigned char t2;
     unsigned char t6;
@@ -425,19 +422,16 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(layout::ExtraAttachedAr
                 t6 = (unsigned char)((unsigned char)(v1018) & (unsigned char)1);
                 if (t6 == (unsigned char)0) {
                     v1019 = (float)(*(float*)((char*)(v1001) + 416));
-                    v1020 = (float)((float)0);
-                    if (v1019 <= v1020) goto LocalL;
+                    if (v1019 <= (float)((float)0)) goto LocalL;
                     if (v1019 >= (float)(*(float*)real_3f800000)) goto LocalL;
                 }
-                v1021 = (unsigned char)((unsigned char)1);
-                return (unsigned char)(v1021);
+                return (unsigned char)(1);
             }
         }
     }
     }
     LocalL:;
-    v1022 = (unsigned char)((unsigned char)0);
-    return (unsigned char)(v1022);
+    return (unsigned char)(0);
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_IsFadingOut
 

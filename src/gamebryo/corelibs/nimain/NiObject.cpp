@@ -1569,10 +1569,8 @@ void BSTScatterTableBase::Grow()
 void DeepCopyStream_SaveHeader(uint64_t self)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x32c);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
-    outputValue1 = value1;
-    reinterpret_cast<NiBinaryStream*>(value2)->Write(&outputValue1, 4);
+    outputValue1 = *reinterpret_cast<const uint32_t*>(self + 0x32c);
+    reinterpret_cast<NiBinaryStream*>(*reinterpret_cast<const uint64_t*>(self + 0x3a0))->Write(&outputValue1, 4);
 }
 
 // @f4 0x141b95e70  bscore/BSTScatterTable.h:370

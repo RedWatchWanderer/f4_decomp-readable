@@ -55,19 +55,16 @@ public:
 
 void BGSPackageDataList_InitItems(BGSPackageDataList* self, uint64_t apOwner)
 {
-    const uint16_t value231 = self->uiDataSize;
-    if (static_cast<uint16_t>(0) >= value231) {
+    if (static_cast<uint16_t>(0) >= self->uiDataSize) {
         return;
     } else {
         uint32_t loopValue1 = 0;
         for (;;) {
             const uint64_t value321 = reinterpret_cast<uint64_t>(self->pDataA);
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value321 + (static_cast<uint64_t>(loopValue1) * 8));
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value381);
             reinterpret_cast<DispatchInterface_2d*>(value381)->InitItem(apOwner);
-            const uint16_t value481 = self->uiDataSize;
             loopValue1 = (loopValue1 + 1);
-            if (loopValue1 < static_cast<uint32_t>(value481)) {
+            if (loopValue1 < static_cast<uint32_t>(self->uiDataSize)) {
                 continue;
             } else {
                 return;

@@ -682,8 +682,7 @@ uint64_t XML_GetInputContext(uint64_t arg1, uint64_t arg2, uint64_t arg3)
             const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
             const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
             *reinterpret_cast<uint32_t*>(arg3) = (value6 - value7);
-            const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-            return value9;
+            return *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
         }
         return static_cast<uint64_t>(0);
     }
@@ -871,14 +870,12 @@ int poolClear(Object* apArg1)
     {
 
         void* value3;
-        void* value4;
         auto t1 = apArg1->m0;
         Object2* cur = (Object2*)((t1));
         do
         {
             value3 = cur->m0;
             cur->m0 = apArg1->m8;
-            value4 = (&apArg1->m8)[0];
             apArg1->m8 = cur;
             cur = (Object2*)value3;
         } while (cur);
@@ -977,8 +974,7 @@ uint64_t initializeEncoding(uint64_t arg1)
     if (!(static_cast<uint32_t>(callResult1) == 0)) {
         return static_cast<uint64_t>(0);
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1c8);
-    return handleUnknownEncoding(arg1, value4);
+    return handleUnknownEncoding(arg1, *reinterpret_cast<const uint64_t*>(arg1 + 0x1c8));
 }
 }   // namespace ns_initializeEncoding
 

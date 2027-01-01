@@ -1629,10 +1629,9 @@ void BGSProcedureGuardExecState_InitLoadGame(BGSProcedureGuardExecState* apThis,
 	{
 	p202->InitLoadGame(apLoadGameBuffer);
 	}
-	Type3_8* v2 = apThis->pWarnOnlyArea;
-	if (v2)
+	if (apThis->pWarnOnlyArea)
 	{
-	v2->InitLoadGame(apLoadGameBuffer);
+	apThis->pWarnOnlyArea->InitLoadGame(apLoadGameBuffer);
 	}
 	Type4_18* p182 = apThis->pAttackImmediatelyArea;
 	if (p182)

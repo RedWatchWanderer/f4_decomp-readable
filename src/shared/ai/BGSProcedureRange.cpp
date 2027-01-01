@@ -2272,16 +2272,10 @@ void BGSRangeFormationsSingleton_Revert(__int64 self)
     __int64 v1010;
     __int64 v1011;
     __int64 v1012;
-    __int64 v1013;
     __int64 v1014;
-    __int64 v1028;
-    unsigned int v1029;
-    __int64 v1030;
-    unsigned int v1045;
     unsigned int v1046;
     __int64 v1047;
     __int64 v1048;
-    unsigned int v1049;
     {
         __int64 v_lh0;
     v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 56));
@@ -2296,31 +2290,25 @@ void BGSRangeFormationsSingleton_Revert(__int64 self)
                 if ((__int64)*(__int64*)((char*)(v1010)) != v1011) {
                     v1012 = (__int64)(*(__int64*)((char*)(v1010) - 8));
                     if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                        v1013 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
                         v1014 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                        MemoryManager_UpdateInitState((__int64)(v1014), (__int64)(v1013));
+                        MemoryManager_UpdateInitState((__int64)(v1014), (__int64)(MemoryManager_Instance_uiinitFence));
                     }
-                    v1028 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                    v1029 = (unsigned int)((unsigned int)0);
-                    v1030 = (__int64)(v1012);
-                    MemoryManager_Deallocate((__int64)(v1028), (__int64)(v1030), (int)((int)(v1029)));
+                    MemoryManager_Deallocate((__int64)(MemoryManager_Instance_cbuffer), (__int64)(v1012), (int)((int)(0)));
                     *(__int64*)((char*)(v1010)) = (__int64)(v1011);
                 }
                 v1010 = (__int64)(v1010 + (__int64)24);
             } while (v1009 != (unsigned int)0);
         }
     } else {
-        v1045 = (unsigned int)((unsigned int)0);
-        *(int*)((char*)((__int64)(self)) + 28) = (int)(v1045);
+        *(int*)((char*)((__int64)(self)) + 28) = (int)(0);
     }
     v1046 = (unsigned int)(*(int*)((char*)(v1008) + 28));
     v1047 = (__int64)(v1008 + (__int64)72);
     v1048 = (__int64)((__int64)&v_lh0);
-    v1049 = (unsigned int)((unsigned int)0);
     *(int*)((char*)(v1008) + 32) = (int)(v1046);
     *(int*)((char*)(v1008) + 36) = (int)(v1046);
     }
-    BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2((__int64)(v1047), (__int64)(v1048), (int)((int)(v1049)));
+    BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2((__int64)(v1047), (__int64)(v1048), (int)((int)(0)));
     return;
 }
 }   // namespace ns_BGSRangeFormationsSingleton_Revert
@@ -7710,8 +7698,7 @@ void BSTScatterTableKernel_ConstructEntry_RangeFollowerInfo(void* apEntry, void*
         int value = *(int*)aKey;
         *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
@@ -7724,8 +7711,7 @@ void BSTScatterTableKernel_ConstructEntry_RangeLeaderInfo(void* apEntry, void* a
         int value = *(int*)aKey;
         *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }

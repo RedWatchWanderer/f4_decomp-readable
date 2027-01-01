@@ -464,8 +464,7 @@ void* ExtraAnimGraphPreload_ctor(ExtraAnimGraphPreload* apThis, TESRace* apRace)
     tmp.m0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (result4 != 0)
     {
-        void* value7 = sub->m0;
-        Object4* cur = (Object4*)value7;
+        Object4* cur = (Object4*)sub->m0;
         unsigned __int64 cur2 = (unsigned int)(0 + 7);
         do
         {
@@ -1152,8 +1151,7 @@ void ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     uint32_t outputValue1;
     outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = outputValue1;
-    const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
+    const uint64_t callResult2 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSVoiceType_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x18) = callResult3;
 }

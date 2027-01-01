@@ -357,12 +357,10 @@ void NiPosData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float
     if (value1 <= 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
-    pkKeys = value2;
+    pkKeys = *reinterpret_cast<const uint64_t*>(self + 0x18);
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(::NiAnimationKey::POSKEY, value3, reinterpret_cast<uintptr_t>(&pkKeys), self + 0x10, fStartTime, fEndTime);
-    const uint64_t value6 = pkKeys;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = pkKeys;
     return;
 }
 

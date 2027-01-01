@@ -259,14 +259,10 @@ uint64_t NiColorExtraData_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiColorExtraData_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
-    const uint32_t value5 = NiColorA_BLACK;
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value5;
-    const uint32_t value7 = NiColorA_BLACK_g;
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value7;
-    const uint32_t value9 = NiColorA_BLACK_b;
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value9;
-    const uint32_t value11 = NiColorA_BLACK_a;
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value11;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = NiColorA_BLACK;
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = NiColorA_BLACK_g;
+    *reinterpret_cast<uint32_t*>(self + 0x20) = NiColorA_BLACK_b;
+    *reinterpret_cast<uint32_t*>(self + 0x24) = NiColorA_BLACK_a;
     return self;
 }
 

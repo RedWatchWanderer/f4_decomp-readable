@@ -1838,12 +1838,10 @@ void BGSProcedureTreeOneChildExecState_SaveGame(uint64_t self, uint64_t apSaveGa
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
         const uint64_t callResult1 = reinterpret_cast<IProcedureTreeExecState*>(value1)->QType();
         const uint64_t callResult2 = BSFixedString_QString(callResult1);
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, callResult2, 0);
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
         reinterpret_cast<DispatchInterface_59*>(value6)->SaveGame(apSaveGameBuffer, apCustomData);
         return;
     }

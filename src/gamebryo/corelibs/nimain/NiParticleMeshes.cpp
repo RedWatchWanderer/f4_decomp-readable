@@ -522,7 +522,6 @@ void NiParticleMeshes_SetSelectiveUpdateFlags(Object* apThis, unsigned __int64 a
 	BSGeometry_SetSelectiveUpdateFlags(apThis, auiArg1, 1);
 	Type2_90* pkParticlesContainer = apThis->m_spModelData->p90;
 	unsigned __int64 r1 = pkParticlesContainer->V47(auiArg1, 1, apArg3);
-	unsigned __int64 v1 = r1;
 	apArg3->u0 = 0;
 	pkParticlesContainer->m_uFlags = pkParticlesContainer->m_uFlags & 0xffffffffffffffef;
 }

@@ -448,12 +448,10 @@ uint16_t NiPSysEmitterCtlr_GetInterpolatorIndex(NameResolver* resolver, const ch
 uint64_t NiPSysEmitterCtlr_GetInterpolator(uint64_t self, uint64_t usIndex)
 {
     if (!(static_cast<uint16_t>(usIndex) != 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-        return value1;
+        return *reinterpret_cast<const uint64_t*>(self + 0x48);
     }
     if (!(static_cast<uint16_t>(usIndex) != 1)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-        return value1;
+        return *reinterpret_cast<const uint64_t*>(self + 0x60);
     }
     return static_cast<uint64_t>(0);
 }
@@ -1315,12 +1313,9 @@ const NiRTTI* NiPSysEmitterCtlr::GetRTTI() const
 // @f4 0x141c5eb30  gamebryo/corelibs/nianimation/NiBlendInterpolator.inl:163
 float NiBlendInterpolator_GetTime(layout::NiBlendInterpolator* self, uint64_t ucIndex)
 {
-    const uint8_t value1 = self->m_ucInterpCount;
-    if (!(value1 != 1)) {
-        const uint8_t value2 = self->m_ucSingleIdx;
-        if (!(static_cast<uint8_t>(ucIndex) != value2)) {
-            const float value3 = self->m_fSingleTime;
-            return value3;
+    if (!(self->m_ucInterpCount != 1)) {
+        if (!(static_cast<uint8_t>(ucIndex) != self->m_ucSingleIdx)) {
+            return self->m_fSingleTime;
         }
         const uint64_t value3 = reinterpret_cast<uint64_t>(self->m_pkInterpArray);
         const float value4 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(ucIndex))) << 5) + value3 + 0x18);

@@ -14,8 +14,7 @@ extern uint64_t pAlloc;
 
 uint64_t BSPointerAllocator_Allocate(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = pAlloc;
-    const uint64_t presult = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator(value1, arg2, arg3, arg4);
+    const uint64_t presult = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator(pAlloc, arg2, arg3, arg4);
     *reinterpret_cast<uint64_t*>(presult) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(presult + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(presult + 0x10) = static_cast<uint64_t>(0);
@@ -70,8 +69,7 @@ extern uint64_t pAlloc;
 
 void BSPointerAllocator_SDMShutdown(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = pAlloc;
-    reinterpret_cast<DispatchSlots141bb7510*>(value1)->Invoke(0, arg3, arg4);
+    reinterpret_cast<DispatchSlots141bb7510*>(pAlloc)->Invoke(0, arg3, arg4);
     pAlloc = 0;
 }
 }   // namespace ns_BSPointerAllocator_SDMShutdown

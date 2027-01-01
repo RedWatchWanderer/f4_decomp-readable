@@ -70,8 +70,7 @@ void BGSNativeTerminalForm_InitComponent(uint64_t self, uint64_t apForm)
         if (!(apForm == 0)) {
             const uint64_t callResult341 = TESForm_GetFile(apForm, (static_cast<uint32_t>(apForm) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
-            const uint32_t value521 = outputValue1;
-            const uint64_t callResult561 = TESForm_GetFormByNumericID(value521);
+            const uint64_t callResult561 = TESForm_GetFormByNumericID(outputValue1);
             const uint64_t callResult881 = RTDynamicCast(callResult561, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSTerminal_RTTI_Type_Descriptor), 0);
             *reinterpret_cast<uint64_t*>(self + 0x8) = callResult881;
             if (!(callResult881 != 0)) {
@@ -95,8 +94,7 @@ void BGSNativeTerminalForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
     if (pcopy == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pcopy + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value2;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(pcopy + 0x8);
     return;
 }
 }   // namespace ns_BGSNativeTerminalForm_CopyComponent

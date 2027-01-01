@@ -54,7 +54,6 @@ void NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
             if (atomicValue621 != 0) {
                 return;
             } else {
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value291);
                 reinterpret_cast<DispatchInterface_47*>(value291)->DeleteThis();
                 return;
             }
@@ -270,8 +269,7 @@ void* NiParticleMeshesData_ctor(NiParticleMeshesData* apArg1)
     Object2* value5 = 0;
     if (result3 != 0)
     {
-        Object2* result4 = (Object2*)(NiNode_ctor(result3, 0));
-        value5 = result4;
+        value5 = (Object2*)(NiNode_ctor(result3, 0));
     }
     if (apArg1->m_spParticleMeshes != (void*)value5)
     {

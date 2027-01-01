@@ -256,8 +256,7 @@ TESDataHandler::TESDataHandler()
     void* value23;
     if (result16 != 0)
     {
-        void* result17 = TESRegionList_ctor(result16, 1);
-        value23 = result17;
+        value23 = TESRegionList_ctor(result16, 1);
     }
     else
     {
@@ -273,8 +272,7 @@ TESDataHandler::TESDataHandler()
     void* value27;
     if (result19 != 0)
     {
-        void* result20 = TESRegionDataManager_ctor(result19);
-        value27 = result20;
+        value27 = TESRegionDataManager_ctor(result19);
     }
     else
     {
@@ -288,8 +286,7 @@ TESDataHandler::TESDataHandler()
     void* result22 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
     if (result22 != 0)
     {
-        void* result23 = BGSCameraPathManager_ctor(result22);
-        pCameraPathManager = result23;
+        pCameraPathManager = BGSCameraPathManager_ctor(result22);
     }
     else
     {

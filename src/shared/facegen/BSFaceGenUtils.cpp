@@ -248,8 +248,7 @@ void BSFaceGenUtils_FaceGenData_Reset(uint64_t self)
             *reinterpret_cast<uint64_t*>(loopValue2) = static_cast<uint64_t>(0);
             const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value531)->value));
             if (!(atomicValue641 != 0)) {
-                const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value531);
-                loopValue1 = value701;
+                loopValue1 = *reinterpret_cast<const uint64_t*>(value531);
                 const uint64_t callResult731 = reinterpret_cast<NiRefObject*>(value531)->DeleteThis();
                 loopValue1 = callResult731;
             }
@@ -3303,63 +3302,43 @@ unsigned char BSTextureSet_GetTextureFileID(__int64, int, __int64);
 int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* apGroup)
 {
     struct { __int64 q[38]; } id;
-    lambda_ba125011* v1008;
-    layout::TESNPC* v1009;
-    unsigned int v1010;
-    Group* v1011;
     Preset* morphPreset;
-    Preset* v1025;
-    layout::TESNPC* v1026;
     unsigned int v1027;
     TESRace* v1028;
     Entry* tintingTemplateEntryByID;
-    Entry* v1042;
-    unsigned int v1043;
     unsigned int entryType;
-    BGSTextureSet* v1057;
     __int64 asShaderTextureSet;
-    __int64 v1071;
-    lambda_e6112ed1* v1072;
     __int64 v1086;
     __int64 v1087;
     __int64 string;
     __int64 v1101;
-    __int64 v1102;
     __int64 v1116;
     __int64 v1117;
     layout::BSResource_ID* bSResourceID;
-    unsigned int v1131;
     __int64 v1132;
     __int64 v1133;
-    __int64 v1134;
     __int64 v1135;
     __int64 v1136;
     __int64 v1137;
-    __int64 v1151;
     unsigned char existsIn;
     __int64 v1166;
     unsigned int v1167;
     __int64 v1168;
     __int64 v1169;
-    __int64 v1170;
     __int64 v1171;
     __int64 v1172;
     __int64 v1173;
     __int64 v1174;
     __int64 v1175;
     __int64 v1176;
-    unsigned int v1177;
-    layout::TESNPC* v1178;
     float morphSliderValue;
     __int64 v1192;
     __int64 v1193;
     __int64 v1194;
     __int64 v1195;
     __int64 v1196;
-    unsigned int v1197;
     __int64 v1198;
     unsigned char textureFileID;
-    __int64 v1212;
     unsigned char existsIn2;
     __int64 v1226;
     __int64 v1227;
@@ -3373,14 +3352,10 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
     __int64 v1235;
     __int64 v1236;
     __int64 v1237;
-    __int64 v1238;
     __int64 v1239;
     __int64 v1240;
-    __int64 v1241;
-    unsigned int v1242;
     __int64 v1243;
     unsigned char textureFileID2;
-    __int64 v1257;
     unsigned char existsIn3;
     __int64 v1271;
     __int64 v1272;
@@ -3390,14 +3365,10 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
     __int64 v1276;
     __int64 v1277;
     __int64 v1278;
-    __int64 v1279;
     __int64 v1280;
     __int64 v1281;
-    __int64 v1282;
-    unsigned int v1283;
     __int64 v1284;
     unsigned char textureFileID3;
-    __int64 v1298;
     unsigned char existsIn4;
     __int64 v1312;
     __int64 v1313;
@@ -3407,37 +3378,25 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
     unsigned int v1317;
     __int64 v1318;
     __int64 v1319;
-    __int64 v1320;
     __int64 v1321;
     __int64 v1322;
     __int64 v1323;
     __int64 v1337;
     unsigned int v1339;
-    v1008 = self;
-    v1009 = self->arNPC;
-    v1010 = (unsigned int)((unsigned int)0);
-    v1011 = apGroup;
-    morphPreset = TESNPC_GetMorphPreset((__int64)(v1009), (__int64)((__int64)(apGroup)), (int)((int)(v1010)));
-    v1025 = morphPreset;
+    morphPreset = TESNPC_GetMorphPreset((__int64)(self->arNPC), (__int64)((__int64)(apGroup)), (int)((int)(0)));
     if (morphPreset == (__int64)0) goto LCopy;
-    v1026 = v1008->arNPC;
-    v1027 = (unsigned int)(v1011->usPresetMaskID);
-    v1028 = v1026->pFormRace;
-    tintingTemplateEntryByID = TESRace_GetTintingTemplateEntryByID((__int64)(v1028), (int)((int)(v1027)), (__int64)(v1026));
-    v1042 = tintingTemplateEntryByID;
+    v1027 = (unsigned int)(apGroup->usPresetMaskID);
+    v1028 = self->arNPC->pFormRace;
+    tintingTemplateEntryByID = TESRace_GetTintingTemplateEntryByID((__int64)(v1028), (int)((int)(v1027)), (__int64)(self->arNPC));
     if (tintingTemplateEntryByID == (__int64)0) goto LCopy;
-    v1043 = (unsigned int)(tintingTemplateEntryByID->eSlot);
-    entryType = (int)BGSCharacterTint_GetEntryType((int)((int)(v1043)));
+    entryType = (int)BGSCharacterTint_GetEntryType((int)((int)(tintingTemplateEntryByID->eSlot)));
     if (entryType != (unsigned int)0) goto LCopy;
-    v1057 = v1025->pTextureSet;
-    if (v1057 == (__int64)0) goto LCopy;
-    asShaderTextureSet = (__int64)BGSTextureSet_GetAsShaderTextureSet((__int64)(v1057));
-    v1071 = (__int64)(asShaderTextureSet);
+    if (morphPreset->pTextureSet == (__int64)0) goto LCopy;
+    asShaderTextureSet = (__int64)BGSTextureSet_GetAsShaderTextureSet((__int64)(morphPreset->pTextureSet));
     if (asShaderTextureSet != (__int64)0) {
-        v1072 = v1008->resetLayer;
-        BSFaceGenUtils_lambda_e6112ed1_operator_call((__int64)(v1072));
+        BSFaceGenUtils_lambda_e6112ed1_operator_call((__int64)(self->resetLayer));
         v1086 = (unsigned int)((unsigned int)0);
-        v1087 = (__int64)(reinterpret_cast<__int64>(v1042) + (__int64)32);
+        v1087 = (__int64)(reinterpret_cast<__int64>(tintingTemplateEntryByID) + (__int64)32);
         *(__int64*)((char*)((__int64)&id)) = (__int64)(v1086);
         *(int*)((char*)((__int64)&id) + 8) = (int)((unsigned int)(v1086));
         string = (__int64)BSFixedString_QString((__int64)(v1087));
@@ -3446,132 +3405,114 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
             *(int*)((char*)((__int64)&id)) = (int)((unsigned int)(v1086));
         } else {
             v1101 = (__int64)((__int64)&id + (__int64)32);
-            v1102 = (__int64)(string);
-            BSTextureDB_NameContext_ctor((__int64)(v1101), (__int64)(v1102));
+            BSTextureDB_NameContext_ctor((__int64)(v1101), (__int64)(string));
             v1116 = (__int64)(*(__int64*)((char*)((__int64)&id) + 296));
             v1117 = (__int64)((__int64)&id + (__int64)16);
             bSResourceID = BSResource_ID_ctor_char_BSResourceID((__int64)(v1117), (__int64)(v1116));
-            v1131 = (unsigned int)(static_cast<int>(bSResourceID->uiDir));
-            *(int*)((char*)((__int64)&id) + 8) = (int)(v1131);
+            *(int*)((char*)((__int64)&id) + 8) = (int)(bSResourceID->uiDir);
             v1132 = (unsigned int)(static_cast<int>(bSResourceID->uiExt));
             v1133 = (unsigned int)(static_cast<int>(bSResourceID->uiFile));
-            v1134 = (__int64)(v1132 << (unsigned char)32);
-            v1135 = (__int64)(v1134 | v1133);
+            v1135 = (__int64)((__int64)(v1132 << (unsigned char)32) | v1133);
             *(int*)((char*)((__int64)&id)) = (int)((unsigned int)(v1135));
             v1136 = (__int64)((unsigned __int64)(v1135) >> (unsigned char)32);
             *(int*)((char*)((__int64)&id) + 4) = (int)((unsigned int)(v1136));
             v1137 = (__int64)((__int64)&id + (__int64)32);
             BSTextureDB_NameContext_dtor((__int64)(v1137));
         }
-        v1151 = (__int64)((__int64)&id);
-        existsIn = (unsigned char)BSTextureDB_ExistsIn((__int64)(v1151));
+        existsIn = (unsigned char)BSTextureDB_ExistsIn((__int64)(&id));
         if (existsIn != (unsigned char)0) {
-            v1166 = (__int64)(*(__int64*)((char*)(v1008) + 24));
+            v1166 = (__int64)(*(__int64*)((char*)(self) + 24));
             v1167 = (unsigned int)(*(int*)((char*)((__int64)&id) + 8));
             *(int*)((char*)(v1166) + 8) = (int)(v1167);
             v1168 = (unsigned int)(*(int*)((char*)((__int64)&id)));
             v1169 = (unsigned int)(*(int*)((char*)((__int64)&id) + 4));
-            v1170 = (__int64)(v1169 << (unsigned char)32);
-            v1171 = (__int64)(v1170 | v1168);
+            v1171 = (__int64)((__int64)(v1169 << (unsigned char)32) | v1168);
             *(int*)((char*)(v1166)) = (int)((unsigned int)(v1171));
             v1172 = (__int64)((unsigned __int64)(v1171) >> (unsigned char)32);
             *(int*)((char*)(v1166) + 4) = (int)((unsigned int)(v1172));
-            v1173 = (__int64)(*(__int64*)((char*)(v1008) + 40));
+            v1173 = (__int64)(*(__int64*)((char*)(self) + 40));
             v1174 = (unsigned int)(*(int*)((char*)(v1173)));
-            v1175 = (__int64)(*(__int64*)((char*)(v1008) + 32));
+            v1175 = (__int64)(*(__int64*)((char*)(self) + 32));
             v1176 = (__int64)(*(__int64*)((char*)(v1175)));
             *(int*)((char*)(v1176) + (v1174)*4) |= (int)1;
-            v1177 = (unsigned int)(static_cast<int>(v1025->uiID));
-            v1178 = v1008->arNPC;
-            morphSliderValue = (float)TESNPC_GetMorphSliderValue((__int64)(v1178), (int)((int)(v1177)));
-            v1192 = (__int64)(*(__int64*)((char*)(v1008) + 40));
+            morphSliderValue = (float)TESNPC_GetMorphSliderValue((__int64)(self->arNPC), (int)((int)(morphPreset->uiID)));
+            v1192 = (__int64)(*(__int64*)((char*)(self) + 40));
             v1193 = (__int64)((__int64)&id);
             v1194 = (unsigned int)(*(int*)((char*)(v1192)));
-            v1195 = (__int64)(*(__int64*)((char*)(v1008) + 48));
+            v1195 = (__int64)(*(__int64*)((char*)(self) + 48));
             v1196 = (__int64)(*(__int64*)((char*)(v1195)));
             *(float*)((char*)(v1196) + (v1194)*4) = (float)(morphSliderValue);
-            v1197 = (unsigned int)((unsigned int)0);
-            v1198 = (__int64)(v1071);
-            textureFileID = (unsigned char)BSTextureSet_GetTextureFileID((__int64)(v1198), (int)((int)(v1197)), (__int64)(v1193));
+            v1198 = (__int64)(asShaderTextureSet);
+            textureFileID = (unsigned char)BSTextureSet_GetTextureFileID((__int64)(v1198), (int)((int)(0)), (__int64)(v1193));
             if (textureFileID != (unsigned char)0) {
-                v1212 = (__int64)((__int64)&id);
-                existsIn2 = (unsigned char)BSTextureDB_ExistsIn((__int64)(v1212));
+                existsIn2 = (unsigned char)BSTextureDB_ExistsIn((__int64)(&id));
                 if (existsIn2 != (unsigned char)0) {
-                    v1226 = (__int64)(*(__int64*)((char*)(v1008) + 40));
+                    v1226 = (__int64)(*(__int64*)((char*)(self) + 40));
                     v1227 = (unsigned int)(*(int*)((char*)(v1226)));
-                    v1228 = (__int64)(*(__int64*)((char*)(v1008) + 32));
+                    v1228 = (__int64)(*(__int64*)((char*)(self) + 32));
                     v1229 = (__int64)(*(__int64*)((char*)(v1228)));
                     *(int*)((char*)(v1229) + (v1227)*4) |= (int)2;
-                    v1230 = (__int64)(*(__int64*)((char*)(v1008) + 40));
+                    v1230 = (__int64)(*(__int64*)((char*)(self) + 40));
                     v1231 = (unsigned int)(*(int*)((char*)(v1230)));
-                    v1232 = (__int64)(*(__int64*)((char*)(v1008) + 32));
+                    v1232 = (__int64)(*(__int64*)((char*)(self) + 32));
                     v1233 = (__int64)(*(__int64*)((char*)(v1232)));
                     *(int*)((char*)(v1233) + (v1231)*4) |= (int)128;
                     v1234 = (unsigned int)(*(int*)((char*)((__int64)&id) + 8));
-                    v1235 = (__int64)(*(__int64*)((char*)(v1008) + 24));
+                    v1235 = (__int64)(*(__int64*)((char*)(self) + 24));
                     *(int*)((char*)(v1235) + 20) = (int)(v1234);
                     v1236 = (unsigned int)(*(int*)((char*)((__int64)&id) + 4));
                     v1237 = (unsigned int)(*(int*)((char*)((__int64)&id)));
-                    v1238 = (__int64)(v1236 << (unsigned char)32);
-                    v1239 = (__int64)(v1238 | v1237);
+                    v1239 = (__int64)((__int64)(v1236 << (unsigned char)32) | v1237);
                     *(int*)((char*)(v1235) + 12) = (int)((unsigned int)(v1239));
                     v1240 = (__int64)((unsigned __int64)(v1239) >> (unsigned char)32);
                     *(int*)((char*)(v1235) + 16) = (int)((unsigned int)(v1240));
                 }
             }
-            v1241 = (__int64)((__int64)&id);
-            v1242 = (unsigned int)((int)1);
-            v1243 = (__int64)(v1071);
-            textureFileID2 = (unsigned char)BSTextureSet_GetTextureFileID((__int64)(v1243), (int)((int)(v1242)), (__int64)(v1241));
+            v1243 = (__int64)(asShaderTextureSet);
+            textureFileID2 = (unsigned char)BSTextureSet_GetTextureFileID((__int64)(v1243), (int)((int)(1)), (__int64)(&id));
             if (textureFileID2 != (unsigned char)0) {
-                v1257 = (__int64)((__int64)&id);
-                existsIn3 = (unsigned char)BSTextureDB_ExistsIn((__int64)(v1257));
+                existsIn3 = (unsigned char)BSTextureDB_ExistsIn((__int64)(&id));
                 if (existsIn3 != (unsigned char)0) {
-                    v1271 = (__int64)(*(__int64*)((char*)(v1008) + 40));
+                    v1271 = (__int64)(*(__int64*)((char*)(self) + 40));
                     v1272 = (unsigned int)(*(int*)((char*)(v1271)));
-                    v1273 = (__int64)(*(__int64*)((char*)(v1008) + 32));
+                    v1273 = (__int64)(*(__int64*)((char*)(self) + 32));
                     v1274 = (__int64)(*(__int64*)((char*)(v1273)));
                     *(int*)((char*)(v1274) + (v1272)*4) |= (int)4;
                     v1275 = (unsigned int)(*(int*)((char*)((__int64)&id) + 8));
-                    v1276 = (__int64)(*(__int64*)((char*)(v1008) + 24));
+                    v1276 = (__int64)(*(__int64*)((char*)(self) + 24));
                     *(int*)((char*)(v1276) + 32) = (int)(v1275);
                     v1277 = (unsigned int)(*(int*)((char*)((__int64)&id) + 4));
                     v1278 = (unsigned int)(*(int*)((char*)((__int64)&id)));
-                    v1279 = (__int64)(v1277 << (unsigned char)32);
-                    v1280 = (__int64)(v1279 | v1278);
+                    v1280 = (__int64)((__int64)(v1277 << (unsigned char)32) | v1278);
                     *(int*)((char*)(v1276) + 24) = (int)((unsigned int)(v1280));
                     v1281 = (__int64)((unsigned __int64)(v1280) >> (unsigned char)32);
                     *(int*)((char*)(v1276) + 28) = (int)((unsigned int)(v1281));
                 }
             }
-            v1282 = (__int64)((__int64)&id);
-            v1283 = (unsigned int)((int)7);
-            v1284 = (__int64)(v1071);
-            textureFileID3 = (unsigned char)BSTextureSet_GetTextureFileID((__int64)(v1284), (int)((int)(v1283)), (__int64)(v1282));
+            v1284 = (__int64)(asShaderTextureSet);
+            textureFileID3 = (unsigned char)BSTextureSet_GetTextureFileID((__int64)(v1284), (int)((int)(7)), (__int64)(&id));
             if (textureFileID3 != (unsigned char)0) {
-                v1298 = (__int64)((__int64)&id);
-                existsIn4 = (unsigned char)BSTextureDB_ExistsIn((__int64)(v1298));
+                existsIn4 = (unsigned char)BSTextureDB_ExistsIn((__int64)(&id));
                 if (existsIn4 != (unsigned char)0) {
-                    v1312 = (__int64)(*(__int64*)((char*)(v1008) + 40));
+                    v1312 = (__int64)(*(__int64*)((char*)(self) + 40));
                     v1313 = (unsigned int)(*(int*)((char*)(v1312)));
-                    v1314 = (__int64)(*(__int64*)((char*)(v1008) + 32));
+                    v1314 = (__int64)(*(__int64*)((char*)(self) + 32));
                     v1315 = (__int64)(*(__int64*)((char*)(v1314)));
                     *(int*)((char*)(v1315) + (v1313)*4) |= (int)8;
-                    v1316 = (__int64)(*(__int64*)((char*)(v1008) + 24));
+                    v1316 = (__int64)(*(__int64*)((char*)(self) + 24));
                     v1317 = (unsigned int)(*(int*)((char*)((__int64)&id) + 8));
                     *(int*)((char*)(v1316) + 44) = (int)(v1317);
                     v1318 = (unsigned int)(*(int*)((char*)((__int64)&id) + 4));
                     v1319 = (unsigned int)(*(int*)((char*)((__int64)&id)));
-                    v1320 = (__int64)(v1318 << (unsigned char)32);
-                    v1321 = (__int64)(v1320 | v1319);
+                    v1321 = (__int64)((__int64)(v1318 << (unsigned char)32) | v1319);
                     *(int*)((char*)(v1316) + 36) = (int)((unsigned int)(v1321));
                     v1322 = (__int64)((unsigned __int64)(v1321) >> (unsigned char)32);
                     *(int*)((char*)(v1316) + 40) = (int)((unsigned int)(v1322));
                 }
             }
-            v1323 = (__int64)(*(__int64*)((char*)(v1008) + 56));
+            v1323 = (__int64)(*(__int64*)((char*)(self) + 56));
             BSFaceGenUtils_lambda_5f145208_operator_call((__int64)(v1323));
-            v1337 = (__int64)(*(__int64*)((char*)(v1008) + 40));
+            v1337 = (__int64)(*(__int64*)((char*)(self) + 40));
             *(int*)((char*)(v1337)) += (int)1;
         }
     }
@@ -3698,9 +3639,8 @@ uint64_t BSFixedString_operator_assign(uint64_t, uint64_t, uint32_t, uint64_t);
 uint32_t BSFaceGenUtils_lambda_0b47755c_operator_call(lambda_0b47755c* self, uint64_t apN)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->auiNameListIndex);
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->apNameList);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self->apNameList);
     *reinterpret_cast<uint32_t*>(value1) = static_cast<uint32_t>(static_cast<uint64_t>(value3) + 0x1);
     BSFixedString_operator_assign(value4 + (static_cast<uint64_t>(value3) * 8), (apN + 16), value3, value1);
     return BSVisit::Continue;
@@ -6339,10 +6279,8 @@ void TESNPC::ForEachHeadPart(CopyOutHeadParts* t)
     int value7 = value2;
     if (result != 0)
     {
-        void* result2 = TESNPC_GetAlternateHeadPartList(this);
-        int result3 = TESNPC_GetAlternateHeadPartListSize(this);
-        value6 = result2;
-        value7 = result3;
+        value6 = TESNPC_GetAlternateHeadPartList(this);
+        value7 = TESNPC_GetAlternateHeadPartListSize(this);
     }
     Object3* value17 = (Object3*)value6;
     if (value7 != 0)
@@ -7720,11 +7658,9 @@ uint64_t memcmp_2(uint64_t, uint64_t, uint64_t, uint32_t);
 bool FR2MatrixVTC_float_operator_eq(FR2MatrixVTC_float* self, FR2MatrixVTC_float* m)
 {
     const uint32_t value1 = self->nrows;
-    const uint32_t value2 = m->nrows;
-    if (!(value2 != value1)) {
+    if (!(m->nrows != value1)) {
         const uint32_t value3 = self->ncols;
-        const uint32_t value4 = m->ncols;
-        if (!(value4 != value3)) {
+        if (!(m->ncols != value3)) {
             if (!(value1 == 0)) {
                 if (!(value3 == 0)) {
                     const uint64_t value5 = reinterpret_cast<uint64_t>(m->data._Myfirst);
@@ -7981,14 +7917,10 @@ uint32_t BSFaceGenUtils_DoUpdateBodyTint_operator_call(uint64_t arg1, uint64_t a
         return BSVisit::Continue;
     }
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(value7);
-    *reinterpret_cast<uint32_t*>(value4 + 0xc0) = value8;
-    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(value7 + 0x4);
-    *reinterpret_cast<uint32_t*>(value4 + 0xc4) = value10;
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(value7 + 0x8);
-    *reinterpret_cast<uint32_t*>(value4 + 0xc8) = value12;
-    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(value7 + 0xc);
-    *reinterpret_cast<uint32_t*>(value4 + 0xcc) = value14;
+    *reinterpret_cast<uint32_t*>(value4 + 0xc0) = *reinterpret_cast<const uint32_t*>(value7);
+    *reinterpret_cast<uint32_t*>(value4 + 0xc4) = *reinterpret_cast<const uint32_t*>(value7 + 0x4);
+    *reinterpret_cast<uint32_t*>(value4 + 0xc8) = *reinterpret_cast<const uint32_t*>(value7 + 0x8);
+    *reinterpret_cast<uint32_t*>(value4 + 0xcc) = *reinterpret_cast<const uint32_t*>(value7 + 0xc);
     BSShaderUtil_ClearRenderPasses(apGeometry);
     return BSVisit::Continue;
 }

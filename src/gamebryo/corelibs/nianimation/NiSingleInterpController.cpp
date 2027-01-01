@@ -64,7 +64,6 @@ void NiSingleInterpController_CopyMembers(uint64_t self, uint64_t pkDest, uint64
             if (!(value461 == 0)) {
                 const uint32_t atomicValue731 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value461)->value));
                 if (!(atomicValue731 != 0)) {
-                    const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value461);
                     reinterpret_cast<DispatchInterface141c1f7e0_52*>(value461)->DeleteThis();
                     return;
                 } else {

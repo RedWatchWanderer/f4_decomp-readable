@@ -2227,17 +2227,13 @@ uint64_t TESActorBaseData_IsActorBaseInTemplateHierarchy(uint64_t);
 void TESActorBaseData_lambda_94e5e77e_operator_call(lambda_94e5e77e* self, TESForm* apTemplate)
 {
     if (!(apTemplate == 0)) {
-        const uint64_t value101 = reinterpret_cast<uint64_t>(self->apCheckBase);
-        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value101);
+        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(self->apCheckBase);
         if (!(reinterpret_cast<uint64_t>(apTemplate) != value161)) {
-            const uint64_t value241 = reinterpret_cast<uint64_t>(self->bretval);
-            *reinterpret_cast<uint8_t*>(value241) = 1;
+            *reinterpret_cast<uint8_t*>(self->bretval) = 1;
         } else {
-            const uint8_t value371 = apTemplate->cFormType;
-            if (!(value371 != 0x2d)) {
+            if (!(apTemplate->cFormType != 0x2d)) {
                 const uint64_t callResult431 = TESActorBaseData_IsActorBaseInTemplateHierarchy(value161);
-                const uint64_t value481 = reinterpret_cast<uint64_t>(self->bretval);
-                *reinterpret_cast<uint8_t*>(value481) = static_cast<uint8_t>(callResult431);
+                *reinterpret_cast<uint8_t*>(self->bretval) = static_cast<uint8_t>(callResult431);
             }
         }
     }
@@ -3287,8 +3283,7 @@ uint64_t NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_dtor(uint64_t sel
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_vftable);
     NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    return NiFree_NiMemoryDefines(value3);
+    return NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x10));
 }
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_dtor
 
@@ -3763,8 +3758,7 @@ void BSTScatterTableKernel_ConstructEntry_TESLevCharacter(void* apEntry, void* a
         void* ptr = *(void**)aKey;
         *(void**)apEntry = ptr;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }

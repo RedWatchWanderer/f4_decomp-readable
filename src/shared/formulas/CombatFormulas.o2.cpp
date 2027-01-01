@@ -655,8 +655,7 @@ uint64_t CombatFormulas_CalcExplosionStagger(uint64_t apTarget, uint64_t apExplo
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apExplosion + 0x140);
     if (!(value1 == 0)) {
-        const float value2 = fCombatExplosionStaggerPowerThreshold_uValue_str;
-        if (!(!(afPower > value2))) {
+        if (!(!(afPower > fCombatExplosionStaggerPowerThreshold_uValue_str))) {
             return CombatFormulas_CalcStagger(0, apTarget, value1, arg4);
         }
         return static_cast<uint64_t>(0);
@@ -2774,19 +2773,16 @@ uint64_t CombatFormulas_lambda_ccbd8470_operator_call(lambda_ccbd8470* self, BGS
 {
     ActorValueInfo* value61 = arBodyPart->Data.pActorValue;
     if (!(value61 == 0)) {
-        const ActorValueInfo* value211 = self->arActorValue;
-        if (!(value61 != value211)) {
+        if (!(value61 != self->arActorValue)) {
             const Actor* value271 = self->arActor;
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value271) + 0x58);
             const float callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value311 + 0x8))((reinterpret_cast<uint64_t>(value271) + 0x58), reinterpret_cast<uint64_t>(value61));
             if (!(callResult391 > _mm_cvtss_f32(_mm_setzero_ps()))) {
-                const uint64_t value501 = reinterpret_cast<uint64_t>(self->bcrippled);
-                *reinterpret_cast<uint8_t*>(value501) = 1;
+                *reinterpret_cast<uint8_t*>(self->bcrippled) = 1;
             }
         }
     }
-    const uint64_t value561 = reinterpret_cast<uint64_t>(self->bcrippled);
-    const uint8_t value611 = *reinterpret_cast<const uint8_t*>(value561);
+    const uint8_t value611 = *reinterpret_cast<const uint8_t*>(self->bcrippled);
     return static_cast<uint8_t>(value611 == static_cast<uint8_t>(0));
 }
 }   // namespace ns_CombatFormulas_lambda_ccbd8470_operator_call
@@ -3256,15 +3252,13 @@ uint32_t GetCount_lambda_3309ef2b(uint64_t arFunc, uint64_t arActor)
     uicount = 0;
     const uint64_t callResult1 = Actor_GetBodyPartData(arActor);
     if (callResult1 == 0) {
-        const uint32_t value3 = uicount;
-        return value3;
+        return uicount;
     }
     numCrippled.value2 = arActor;
     numCrippled.value1 = reinterpret_cast<uintptr_t>(&uicount);
     numCrippled.value3 = arFunc;
     BGSBodyPartData_ForEachPart_lambda_057807cb(callResult1, reinterpret_cast<uintptr_t>(&numCrippled));
-    const uint32_t value7 = uicount;
-    return value7;
+    return uicount;
 }
 }   // namespace ns_GetCount_lambda_3309ef2b
 

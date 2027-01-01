@@ -240,11 +240,7 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
     unsigned char value7;
     void* result;
     unsigned char result2;
-    void* result3;
-    void* result4;
     unsigned char result5;
-    unsigned char result6;
-    void* result7;
     result = BSFixedString_ctor(clipGeneratorName, arEventName, arGraphName, arClipData);
     result2 = AnimationEventLookupSingleton_GetClipGeneratorForEvent(arGraphName, arEventName, clipGeneratorName);
     unsigned char value9;
@@ -253,8 +249,8 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-            result3 = BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
-            result4 = atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
+            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
+            atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
         tmp2.pClipData = 0;
         tmp2.pAnimData = 0;
@@ -264,7 +260,7 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
             value7 = result5;
             goto L_bb;
         }
-        result6 = BSTArray_Add_AnimationSystemUtils(arClipData, tmp2.pClipData, tmp2.pAnimData);
+        BSTArray_Add_AnimationSystemUtils(arClipData, tmp2.pClipData, tmp2.pAnimData);
         value9 = 1;
     }
     else
@@ -273,7 +269,7 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
         L_bb: ;
         value9 = 0;
     }
-    result7 = BSFixedString_dtor(clipGeneratorName);
+    BSFixedString_dtor(clipGeneratorName);
     return value9;
 }
 }   // namespace ns_AnimationSystemUtils_GetStoredClipInfoFromEvent
@@ -682,9 +678,7 @@ uint8_t AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(uint64_t arId
     clipData.value2 = static_cast<uint64_t>(0);
     const uint64_t callResult1 = AnimationClipDataSingleton_GetClipInformation_2(value1, arIdentifier, arClipGeneratorName, arAnimationName, reinterpret_cast<uintptr_t>(&clipData));
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value22 = clipData.value2;
-        const uint64_t value12 = clipData.value1;
-        BSTArray_Add_AnimationSystemUtils(arClipData, value12, value22);
+        BSTArray_Add_AnimationSystemUtils(arClipData, clipData.value1, clipData.value2);
         return 1;
     }
     return 0;

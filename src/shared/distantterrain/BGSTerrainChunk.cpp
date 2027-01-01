@@ -1768,20 +1768,13 @@ void BGSTerrainChunk_AttachWater(bool abSet)
     __int64 v1004;
     __int64 v1005;
     __int64 v_lh2;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
     __int64 v1022;
-    __int64 v1023;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1026;
     __int64 v_lh1;
     __int64 v1040;
     __int64 v1041;
-    __int64 v1042;
     unsigned char releaseEntryAction;
-    __int64 v1057;
     __int64 v1062;
 
     v1003 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB));
@@ -1789,36 +1782,29 @@ void BGSTerrainChunk_AttachWater(bool abSet)
     v1004 = (__int64)128;
     v1005 = (__int64)(v1003 + (__int64)256);
     v_lh2 = (__int64)(v1005);
-    v1006 = (__int64)(v1005 + (__int64)79360);
     do {
-        v1007 = (__int64)((__int64)&v_lh2);
-        v1008 = (__int64)(v1006);
-        BSResource_EntryBucketQueue_Process_lambda_ae42f537((__int64)(v1008), (__int64)(v1007));
+        BSResource_EntryBucketQueue_Process_lambda_ae42f537((__int64)(v1005 + (__int64)79360), (__int64)(&v_lh2));
         v1004 = (__int64)(v1004 - (__int64)1);
     } while (v1004 != (__int64)0);
 
     v1022 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB));
-    v1023 = (__int64)((__int64)&flag);
     v1024 = (__int64)((__int64)&lframe);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1023);
+    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(&flag);
     v1025 = (__int64)((__int64)&v_lh1);
-    v1026 = (__int64)(v1022 + (__int64)384);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1025);
     v_lh1 = (__int64)(v1004);
-    BSResource_REntryCache_ForEach_lambda_2c828c22((__int64)(v1026), (__int64)(v1024));
+    BSResource_REntryCache_ForEach_lambda_2c828c22((__int64)(v1022 + (__int64)384), (__int64)(v1024));
 
     v1040 = (__int64)(v_lh1);
     if (v1040 != (__int64)0) {
         v1041 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB));
-        v1042 = (__int64)(v1040);
-        releaseEntryAction = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1042));
+        releaseEntryAction = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1040));
         if (releaseEntryAction != (unsigned char)0) {
             LocalDB* pDB = (LocalDB*)v1041;
-            v1057 = (__int64)(v1040);
             uint32_t uNext = pDB->field_14300 + 0x7f;
             uint32_t uSlot = uNext ^ (uNext & ~0x7fu);
             v1062 = (__int64)((__int64)&pDB->maQueues[uSlot]);
-            BSResource_EntryQueue_Push_BGSTerrainChunk((__int64)(v1062), (__int64)(v1057));
+            BSResource_EntryQueue_Push_BGSTerrainChunk((__int64)(v1062), (__int64)(v1040));
         }
     }
     return;
@@ -1854,20 +1840,13 @@ void BGSTerrainChunk_SetMapMode(bool abSet)
     __int64 v1004;
     __int64 v1005;
     __int64 v_lh2;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
     __int64 v1022;
-    __int64 v1023;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1026;
     __int64 v_lh1;
     __int64 v1040;
     __int64 v1041;
-    __int64 v1042;
     unsigned char releaseEntryAction;
-    __int64 v1057;
     __int64 v1062;
 
     v1003 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB));
@@ -1875,36 +1854,29 @@ void BGSTerrainChunk_SetMapMode(bool abSet)
     v1004 = (__int64)128;
     v1005 = (__int64)(v1003 + (__int64)256);
     v_lh2 = (__int64)(v1005);
-    v1006 = (__int64)(v1005 + (__int64)79360);
     do {
-        v1007 = (__int64)((__int64)&v_lh2);
-        v1008 = (__int64)(v1006);
-        BSResource_EntryBucketQueue_Process_lambda_ae42f537((__int64)(v1008), (__int64)(v1007));
+        BSResource_EntryBucketQueue_Process_lambda_ae42f537((__int64)(v1005 + (__int64)79360), (__int64)(&v_lh2));
         v1004 = (__int64)(v1004 - (__int64)1);
     } while (v1004 != (__int64)0);
 
     v1022 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB));
-    v1023 = (__int64)((__int64)&functor);
     v1024 = (__int64)((__int64)&lframe);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1023);
+    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(&functor);
     v1025 = (__int64)((__int64)&v_lh1);
-    v1026 = (__int64)(v1022 + (__int64)384);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1025);
     v_lh1 = (__int64)(v1004);
-    BSResource_REntryCache_ForEach_lambda_c5b4623b((__int64)(v1026), (__int64)(v1024));
+    BSResource_REntryCache_ForEach_lambda_c5b4623b((__int64)(v1022 + (__int64)384), (__int64)(v1024));
 
     v1040 = (__int64)(v_lh1);
     if (v1040 != (__int64)0) {
         v1041 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB));
-        v1042 = (__int64)(v1040);
-        releaseEntryAction = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1042));
+        releaseEntryAction = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1040));
         if (releaseEntryAction != (unsigned char)0) {
             LocalDB* pDB = (LocalDB*)v1041;
-            v1057 = (__int64)(v1040);
             uint32_t uNext = pDB->field_14300 + 0x7f;
             uint32_t uSlot = uNext ^ (uNext & ~0x7fu);
             v1062 = (__int64)((__int64)&pDB->maQueues[uSlot]);
-            BSResource_EntryQueue_Push_BGSTerrainChunk((__int64)(v1062), (__int64)(v1057));
+            BSResource_EntryQueue_Push_BGSTerrainChunk((__int64)(v1062), (__int64)(v1040));
         }
     }
     return;
@@ -2308,18 +2280,11 @@ uint64_t BSResource_RHandleType_operator_assign_BGSTerrainChunk(RHandleType*, ui
 
 uint32_t BGSTerrainChunk_lambda_e8842704_operator_call(lambda_e8842704* self, uint64_t aKey, uint64_t apEntry)
 {
-    RHandleType* value1 = self->h;
-    BSResource_RHandleType_operator_assign_BGSTerrainChunk(value1, apEntry);
-    RHandleType* value3 = self->h;
+    BSResource_RHandleType_operator_assign_BGSTerrainChunk(self->h, apEntry);
     CountTerrainChunkFunc* value4 = self->aFunctor;
-    BSResource_Entry* value5 = value3->pEntry;
-    BGSTerrainChunk* value6 = value5->Data;
-    if (!(value6 == 0)) {
-        BGSTerrainNode* value7 = value6->pNode;
-        if (!(value7 == 0)) {
-            const BGSTerrainManager* value8 = value4->pManager;
-            BGSTerrainManager* value9 = value7->pManager;
-            if (!(value9 != value8)) {
+    if (!(self->h->pEntry->Data == 0)) {
+        if (!(self->h->pEntry->Data->pNode == 0)) {
+            if (!(self->h->pEntry->Data->pNode->pManager != value4->pManager)) {
                 value4->uiCount = (value4->uiCount + 1);
                 return BSContainer::Continue;
             }

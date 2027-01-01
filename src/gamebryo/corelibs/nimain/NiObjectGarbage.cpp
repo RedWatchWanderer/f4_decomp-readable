@@ -577,16 +577,14 @@ uint32_t BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add(BS
 {
     const uint64_t callResult161 = BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Reserve();
     if (!(callResult161 == 0)) {
-        NiRefObject* value261 = arElem->m_pObject;
-        *reinterpret_cast<uint64_t*>(callResult161) = reinterpret_cast<uint64_t>(value261);
+        *reinterpret_cast<uint64_t*>(callResult161) = reinterpret_cast<uint64_t>(arElem->m_pObject);
         NiRefObject* value321 = arElem->m_pObject;
         if (!(value321 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value321)->value);
         }
         *reinterpret_cast<uint64_t*>(callResult161) = reinterpret_cast<uint64_t>(value321);
     }
-    const uint32_t value471 = self->Size;
-    return (value471 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add
 

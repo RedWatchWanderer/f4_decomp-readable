@@ -67,10 +67,8 @@ BGSStoryEvent *BGSStoryEvent_ctor_2(BGSStoryEvent *output, const BGSStoryEvent& 
 // @f4 0x1407ec690  shared/events/BGSStoryEvent.cpp:135
 BGSStoryEvent* BGSStoryEvent_operator_assign(BGSStoryEvent* arg1, BGSStoryEvent* arg2)
 {
-    const uint32_t value1 = arg2->uiID;
-    arg1->uiID = value1;
-    const uint32_t value3 = arg2->uiIndex;
-    arg1->uiIndex = value3;
+    arg1->uiID = arg2->uiID;
+    arg1->uiIndex = arg2->uiIndex;
     static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(&arg1->MemberArray), static_cast<size_t>(0x30), reinterpret_cast<const void*>(&arg2->MemberArray), static_cast<size_t>(0x30)));
     return arg1;
 }

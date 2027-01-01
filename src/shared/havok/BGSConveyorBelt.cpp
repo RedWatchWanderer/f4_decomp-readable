@@ -592,8 +592,7 @@ uint32_t BGSConveyorBelt_lambda_1365669b_operator_call(uint64_t self, uint64_t a
     if (pworld == 0) {
         return 0;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(value2, pworld, apColObj, 0);
+    BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(*reinterpret_cast<const uint64_t*>(self), pworld, apColObj, 0);
     return 0;
 }
 
@@ -1190,8 +1189,7 @@ uint64_t bhkAutoWorldMark_ctor_hknpBSWorld(bhkAutoWorldMark* self, uint64_t apWo
 {
     *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self)) = apWorld;
     self->eMark = static_cast<uint32_t>(aeMark);
-    const uint8_t value411 = bhkAutoWorldMark_UseEmptyMarks;
-    if (!(value411 != 0)) {
+    if (!(bhkAutoWorldMark_UseEmptyMarks != 0)) {
         if (!(apWorld == 0)) {
             if (!(static_cast<uint32_t>(aeMark) != 0)) {
                 hknpBSWorld_markForRead(apWorld);

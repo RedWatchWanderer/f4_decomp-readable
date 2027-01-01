@@ -107,7 +107,6 @@ void NiFloatInterpolator_LoadBinary(NiFloatInterpolator* self, NiStream* kStream
             if (atomicValue911 != 0) {
                 return;
             } else {
-                const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value641);
                 reinterpret_cast<DispatchInterface141c1dc50_64*>(value641)->DeleteThis();
                 return;
             }

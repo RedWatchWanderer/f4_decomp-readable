@@ -374,7 +374,6 @@ uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t p
             *reinterpret_cast<uint64_t*>(value61 + 0x100) = 0;
             const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value151 + 0x8)->fetch_sub(1) - 1);
             if (!(atomicValue381 != 0)) {
-                const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value151);
                 reinterpret_cast<NiRefObject*>(value151)->DeleteThis();
             }
         }
@@ -382,7 +381,6 @@ uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t p
         if (!(value501 == 0)) {
             const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value501 + 0x10);
             if (!(value621 == value61)) {
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501);
                 reinterpret_cast<NiCollisionObject*>(value501)->SetSceneGraphObject(value61);
             }
         }
@@ -452,7 +450,6 @@ uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
             *reinterpret_cast<uint64_t*>(value61 + 0x100) = 0;
             const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value151 + 0x8)->fetch_sub(1) - 1);
             if (!(atomicValue381 != 0)) {
-                const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value151);
                 reinterpret_cast<NiRefObject*>(value151)->DeleteThis();
             }
         }
@@ -460,7 +457,6 @@ uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
         if (!(value501 == 0)) {
             const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value501 + 0x10);
             if (!(value621 == value61)) {
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501);
                 reinterpret_cast<NiCollisionObject*>(value501)->SetSceneGraphObject(value61);
             }
         }
@@ -1376,8 +1372,7 @@ void hkObjectResource_stealContents_hknpShape(uint64_t self)
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult2 = hknpShape_staticClass();
     const uint64_t callResult3 = hkClass_getName(callResult2);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4 + 0x48);
-    reinterpret_cast<HelperCallback_4e>(value7)(self, callResult3, callResult1);
+    reinterpret_cast<HelperCallback_4e>(*reinterpret_cast<const uint64_t*>(value4 + 0x48))(self, callResult3, callResult1);
     return;
 }
 }   // namespace ns_hkObjectResource_stealContents_hknpShape

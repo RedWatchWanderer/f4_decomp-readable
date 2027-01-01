@@ -1094,21 +1094,17 @@ extern __declspec(thread) uint64_t Script_pScopePackageDataList;
 
 uint64_t TESCondition_ScriptScopeData_ctor(uint64_t self, uint64_t arData)
 {
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
     const uint64_t value321 = Script_pScopeQuest;
-    Script_pScopeQuest = value231;
+    Script_pScopeQuest = *reinterpret_cast<const uint64_t*>(arData + 0x10);
     *reinterpret_cast<uint64_t*>(self) = value321;
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(arData + 0x18);
     const uint64_t value521 = Script_pScopeEvent;
-    Script_pScopeEvent = value481;
+    Script_pScopeEvent = *reinterpret_cast<const uint64_t*>(arData + 0x18);
     *reinterpret_cast<uint64_t*>(self + 0x8) = value521;
-    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(arData + 0x20);
     const uint64_t value741 = Script_pScopeActor;
-    Script_pScopeActor = value641;
+    Script_pScopeActor = *reinterpret_cast<const uint64_t*>(arData + 0x20);
     *reinterpret_cast<uint64_t*>(self + 0x10) = value741;
-    const uint64_t value921 = *reinterpret_cast<const uint64_t*>(arData + 0x28);
     const uint64_t value961 = Script_pScopePackageDataList;
-    Script_pScopePackageDataList = value921;
+    Script_pScopePackageDataList = *reinterpret_cast<const uint64_t*>(arData + 0x28);
     *reinterpret_cast<uint64_t*>(self + 0x18) = value961;
     return self;
 }

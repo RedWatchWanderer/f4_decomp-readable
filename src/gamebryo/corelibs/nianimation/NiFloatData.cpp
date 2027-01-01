@@ -358,12 +358,9 @@ void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
     }
     if (m_uiNumKeys != 0)
     {
-        int value2 = m_uiNumKeys;
-        void* value3 = m_pkKeys;
-        int value4 = m_eType;
         pkNewKeys = 0;
         uiNewNumKeys = 0;
-        NiAnimationKey_CopySequence(0, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
+        NiAnimationKey_CopySequence(0, m_eType, m_pkKeys, m_uiNumKeys, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiFloatData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m_pObject != (void*)value8)

@@ -545,7 +545,6 @@ void BGSSynchronizedAnimationInstance_PrepareActorForSyncAnim(uint64_t self, uin
     if (!(value871 == 0)) {
         const uint32_t atomicValue971 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value871 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue971 != 0)) {
-            const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(value871);
             reinterpret_cast<BSAnimationGraphManager*>(value871)->Invoke(1);
         }
     }
@@ -9416,7 +9415,6 @@ void* BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(B
     void* value;
     void* result;
     Object5* sub;
-    void* value6;
     Object7* presult;
     if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
     {
@@ -9439,7 +9437,6 @@ void* BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(B
         {
             sub = (Object5*)&value3->m2a00;
             sub->m0 = 0;
-            value6 = apArg1->ppTail;
             apArg1->ppTail->m0 = value3;
             apArg1->ppTail = (Object6*)sub;
         }

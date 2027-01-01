@@ -52,10 +52,8 @@ unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 void NiPSysVolumeEmitter_LinkObject(NiPSysVolumeEmitter* apThis, unsigned __int64 kStream)
 {
 	unsigned __int64 linkObject = NiPSysEmitter_LinkObject();
-	unsigned __int64 v0 = linkObject;
 	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(kStream);
-	unsigned __int64 v1 = objectFromLinkID;
-	apThis->m_pkEmitterObj = v1;
+	apThis->m_pkEmitterObj = objectFromLinkID;
 }
 }   // namespace ns_NiPSysVolumeEmitter_LinkObject
 
