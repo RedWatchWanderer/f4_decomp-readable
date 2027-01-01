@@ -5940,14 +5940,14 @@ class ByteEventCallback {
 
 public:
     // src: reasoned name — forwards two byte values by reference to the stored target.
-    void Dispatch(uint8_t first, uint8_t second) const;
+    bool Dispatch(uint8_t first, uint8_t second) const;
 };
 
-void ByteEventCallback::Dispatch(uint8_t first, uint8_t second) const
+bool ByteEventCallback::Dispatch(uint8_t first, uint8_t second) const
 {
     if (!_Impl)
         std::_Xbad_function_call();
-    _Impl->_Do_call(first, second);
+    return _Impl->_Do_call(first, second);
 }
 
 // @f4 0x140c2d5e0

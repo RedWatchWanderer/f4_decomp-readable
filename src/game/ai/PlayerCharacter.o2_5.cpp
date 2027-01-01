@@ -1994,12 +1994,12 @@ public:
 
 struct PlayerCharacter_IsInThirdPerson_Inner
 {
-    void PlayerCharacter_IsInThirdPerson();
+    bool PlayerCharacter_IsInThirdPerson();
 };
 
-void PlayerCharacter_IsInThirdPerson_Inner::PlayerCharacter_IsInThirdPerson()
+bool PlayerCharacter_IsInThirdPerson_Inner::PlayerCharacter_IsInThirdPerson()
 {
-    reinterpret_cast<PlayerCharacter_IsInThirdPerson_Outer*>(reinterpret_cast<char*>(this) - 0x4c0)->Is3rdPersonVisible();
+    return reinterpret_cast<PlayerCharacter_IsInThirdPerson_Outer*>(reinterpret_cast<char*>(this) - 0x4c0)->Is3rdPersonVisible();
 }
 
 // @f4 0x140ec1d50  game/ai/PlayerCharacter.cpp:15875
