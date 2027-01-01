@@ -136,10 +136,10 @@ void BGSStandardSoundDef_InitItem(int64_t self,int64_t apOwner)
   buffer8[0] = 0;
   if (((*(int64_t *)&((fields::BGSStandardSoundDef *)self)->pOutputModel != 0) &&
       (buffer8[0] = *(int *)(self + 0x48), buffer8[0] != 0)) && (apOwner != 0)) {
-    value1 = TESForm_GetFile((uint64_t)(apOwner), (uint32_t)(0xffffffff));
-    TESForm_AddCompileIndex((uint64_t)(buffer8), (uint64_t)(value1));
+    value1 = TESForm_GetFile((uint64_t)(apOwner), 0xffffffff);
+    TESForm_AddCompileIndex((uint64_t)(buffer8), value1);
     value1 = TESForm_GetFormByNumericID((uint32_t)(buffer8[0]));
-    value1 = (uint64_t)__RTDynamicCast((void *)(value1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundOutput_RTTI_Type_Descriptor), (int)(0));
+    value1 = (uint64_t)__RTDynamicCast((void *)(value1), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundOutput_RTTI_Type_Descriptor), 0);
     *(uint64_t *)&((fields::BGSStandardSoundDef *)self)->pOutputModel = value1;
   }
   if (*(int64_t *)&((fields::BGSStandardSoundDef *)self)->pConditions != 0) {
@@ -392,9 +392,9 @@ unsigned char TestConditions(unsigned __int64 apConditions)
 	if (apConditions)
 	{
 	unsigned char tESObjectREFR = TESCondition_IsTrue_TESObjectREFR(apConditions, pPlayer, pPlayer);
-	if (!(unsigned char)tESObjectREFR)
+	if (!tESObjectREFR)
 	{
-	return (unsigned char)tESObjectREFR;
+	return tESObjectREFR;
 	}
 	}
 	return 1;
@@ -559,19 +559,9 @@ const void** AutoRegisterFactory_BGSStandardSoundDef(const void** creator, const
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSStandardSoundDef {
 class BGSSoundDescriptor;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, int32_t alignment);
-
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Creator interface for a record type.
@@ -605,21 +595,12 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI (BSTDerivedCreator<BGSStandardSoundDef, BGSSoundDescriptor> vtable slot 0, the scalar deleting destructor)
 IBSTCreator<BGSSoundDescriptor>* StandardSoundDefCreator_ScalarDeletingDestructor(IBSTCreator<BGSSoundDescriptor>* creator, uint32_t flags)
 {
     creator->IBSTCreator<BGSSoundDescriptor>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -637,22 +618,13 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI (BSTDerivedCreator<BGSStandardSoundDef, BGSSoundDescriptor> vtable slot 0,
 // the scalar deleting destructor; the derived destructor is empty, so only the IBSTCreator vtable store remains)
 IBSTCreator<BGSSoundDescriptor>* BSTDerivedCreator_BGSStandardSoundDef_ScalarDeletingDestructor(IBSTCreator<BGSSoundDescriptor>* creator, uint32_t flags)
 {
     creator->IBSTCreator<BGSSoundDescriptor>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -660,20 +632,10 @@ IBSTCreator<BGSSoundDescriptor>* BSTDerivedCreator_BGSStandardSoundDef_ScalarDel
 
 // @f4 0x1404c29d0
 namespace ns_BGSStandardSoundDef_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class BGSStandardSoundDef
@@ -696,13 +658,7 @@ BGSStandardSoundDef* BGSStandardSoundDef::BGSStandardSoundDef_scalar_deleting_dt
 
 // @f4 0x1404c2a30
 namespace ns_BSISoundDescriptor_BSIPlaybackCharacteristics_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSISoundDescriptor_BSIPlaybackCharacteristics_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSISoundDescriptor_BSIPlaybackCharacteristics_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -711,12 +667,7 @@ void* BSISoundDescriptor_BSIPlaybackCharacteristics_scalar_deleting_dtor(Polymor
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -739,12 +690,7 @@ void* BGSStandardSoundDef_SoundPlaybackCharacteristics_scalar_deleting_dtor(Poly
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -833,14 +779,9 @@ uint32_t FormSmallArray::BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAlloca
 
 // @f4 0x1404c2bb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Create {
-class MemoryManager;
 class BGSStandardSoundDef;
 class BGSSoundDescriptor;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSStandardSoundDef* BGSStandardSoundDef_ctor(void* storage);
 
 template <class Derived, class Base>
@@ -857,12 +798,9 @@ public:
 BGSStandardSoundDef* BSTDerivedCreator<BGSStandardSoundDef, BGSSoundDescriptor>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x58;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BGSStandardSoundDef_ctor(storage);
     }
@@ -905,8 +843,8 @@ struct vc0 {
 
 void BSISoundOutputModel_GetAudibility(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoGetAudibility();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoGetAudibility();
 }
 
 // @f4 0x1404c2c30  shared/tesforms/gameplay/BGSSoundOutput.h:242

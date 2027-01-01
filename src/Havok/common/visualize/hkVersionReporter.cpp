@@ -16,7 +16,7 @@ uint64_t hkVersionReporter_receiveVersionInformation_hkStreamReader(uint64_t arg
   uint8_t buffer28 [32];
 
   hkDisplaySerializeIStream_ctor((uint64_t)(buffer28));
-  hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream((uint64_t)(argument1), (uint64_t)(buffer28), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5), (uint64_t)(argument6));
+  hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream(argument1, (uint64_t)(buffer28), argument3, argument4, argument5, argument6);
   hkIArchive_dtor((uint64_t)(buffer28));
   return argument1;
 }

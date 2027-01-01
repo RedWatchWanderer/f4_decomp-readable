@@ -840,25 +840,17 @@ bool BarrierProjectile_lambda_044d2bae_helper_func_cdecl(ManagedObject* const& a
 
 // @f4 0x140fa3a60  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_BarrierProjectile_lambda_5aabf553_operator_call {
-class MemoryManager;
 class BSXFlags;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BSXFlags* BSXFlags_ctor(void* storage);
 
 // src: RTTI identifies the constructed type.
 BSXFlags* BarrierProjectile_lambda_5aabf553_operator_call()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -868,25 +860,17 @@ BSXFlags* BarrierProjectile_lambda_5aabf553_operator_call()
 
 // @f4 0x140fa3ac0  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_BarrierProjectile_lambda_5aabf553_helper_func_cdecl {
-class MemoryManager;
 class BSXFlags;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BSXFlags* BSXFlags_ctor(void* storage);
 
 // src: RTTI identifies the constructed type.
 BSXFlags* BarrierProjectile_lambda_5aabf553_helper_func_cdecl()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -1047,32 +1031,21 @@ void* ScalarDeletingDestructor(BarrierProjectile* object, unsigned int flags)
 {
     BarrierProjectile_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }
 
 // @f4 0x140fa3e50
 namespace ns_Projectile_ImpactData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void Projectile_ImpactData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* Projectile_ImpactData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     Projectile_ImpactData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1219,7 +1192,7 @@ void Projectile_RemoveImpacts(int64_t self)
     }
     ((fields::Projectile *)self)->ImpactsA_iSize = 0;
   }
-  *(uint64_t *)&((fields::Projectile *)self)->uiFlags &= 0xffffff7fffbfffff;
+  *&((fields::Projectile *)self)->uiFlags &= 0xffffff7fffbfffff;
 }
 }   // namespace ns_Projectile_RemoveImpacts
 

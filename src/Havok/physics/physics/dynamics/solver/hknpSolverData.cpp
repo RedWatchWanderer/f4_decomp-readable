@@ -33,16 +33,16 @@ void hknpSolverData_clear(int64_t self,uint64_t jacobianAllocator,uint64_t tempA
     index = 0;
     do {
       value1 = *(int64_t *)&((fields::hknpSolverData *)self)->m_threadData_m_data + index;
-      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x100), (uint64_t)(jacobianAllocator));
-      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x200), (uint64_t)(jacobianAllocator));
-      hkBlockStreamBase_Stream_clear((uint64_t)(value1), (uint64_t)(tempAllocator));
-      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x300), (uint64_t)(tempAllocator));
-      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x400), (uint64_t)(tempAllocator));
+      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x100), jacobianAllocator);
+      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x200), jacobianAllocator);
+      hkBlockStreamBase_Stream_clear((uint64_t)(value1), tempAllocator);
+      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x300), tempAllocator);
+      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x400), tempAllocator);
       index += 0x500;
       --value3;
     } while (value3 != 0);
   }
-  hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x40), (uint64_t)(tempAllocator));
+  hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x40), tempAllocator);
 }
 
 // @f4 0x1418f43c0  Havok/physics/physics/dynamics/solver/hknpSolverData.cpp:95
@@ -1751,11 +1751,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpSingleThreadedSolverData_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x160);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x160);
   }
 }
 }   // namespace ns_hknpSingleThreadedSolverData_operator_delete
@@ -2059,7 +2059,7 @@ struct hknpCsContactJacRangeArray : public hkArrayBase<hknpCsContactJacRange>
 void hkArrayBase_hknpCsContactJacRange_setSize(hkArrayBase<hknpCsContactJacRange>* self, hkMemoryAllocator& alloc, int n)
 {
     hknpCsContactJacRangeArray* arr = static_cast<hknpCsContactJacRangeArray*>(self);
-    const int capacity = static_cast<int>(arr->m_capacityAndFlags & 0x3FFFFFFF);
+    const int capacity = arr->m_capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n)
     {
         int cap2 = 2 * capacity;

@@ -43,6 +43,7 @@
 #include "types/BGSEntryPoint.h"
 #include "types/bhkCharacterController.h"
 #include "layout/NiPointer_TESObjectREFR.h"
+#include "MemoryManager.h"
 
 // @f4 0x140fe3670  game/ai/combat/VATS.cpp:2497
 namespace ns_VATS_GetTargetPos {
@@ -896,49 +897,49 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, layout::NiPoint
       int t6;
       __int64 t14;
       unsigned int t16;
-      v1006 = (float)(real_7f7fffff);
+      v1006 = real_7f7fffff;
       std::atomic_signal_fence(std::memory_order_seq_cst);
       ((float*)arHitFrameSec)[0] = 3.402823466e+38f;
-      if ((unsigned char)(abSyncedAnim) != (bool)0) {
+      if (abSyncedAnim != (bool)0) {
           v1001 = (__int64)(arVATSTarget->m_pObject);
-          v1009 = (unsigned int)((unsigned int)0);
-          v1010 = (__int64)(((unsigned char)(&*(unsigned char*)((char*)(v1001) + 26))[0] == (unsigned char)65) ? v1001 : v1009);
-          sptarget = (__int64)(v1010);
+          v1009 = (unsigned int)0;
+          v1010 = ((&*(unsigned char*)((char*)(v1001) + 26))[0] == (unsigned char)65) ? v1001 : v1009;
+          sptarget = v1010;
           if (v1010 != (__int64)0) {
-              t4 = (__int64)((__int64)&*(int*)((char*)(v1010) + 40));
+              t4 = (__int64)&*(int*)((char*)(v1010) + 40);
               t6 = (int)_InterlockedIncrement((long*)(t4));
-              v1011 = (__int64)((__int64)"KillActor");
-              v1012 = (__int64)((__int64)&lframe);
-              v1017 = (__int64)BSFixedString_ctor_char((__int64)(v1012), (__int64)(v1011));
-              v1026 = (__int64)((__int64)&funused);
-              v1027 = (__int64)((__int64)&sptarget);
-              GetTimesForClipFromEventOnActor_NiPointer_Actor((__int64)(v1027), (__int64)(v1017), (__int64)(arHitFrameSec), (__int64)(v1026));
-              v1043 = (__int64)((__int64)&lframe);
-              v1048 = (int)BSFixedString_dtor((__int64)(v1043));
-              v1057 = (__int64)(v1010 + (__int64)32);
-              v1058 = (unsigned int)((int)(-1));
-              t14 = (__int64)((__int64)&*(int*)((char*)(v1057) + 8));
+              v1011 = (__int64)"KillActor";
+              v1012 = (__int64)&lframe;
+              v1017 = BSFixedString_ctor_char(v1012, v1011);
+              v1026 = (__int64)&funused;
+              v1027 = (__int64)&sptarget;
+              GetTimesForClipFromEventOnActor_NiPointer_Actor(v1027, v1017, arHitFrameSec, v1026);
+              v1043 = (__int64)&lframe;
+              v1048 = BSFixedString_dtor(v1043);
+              v1057 = v1010 + (__int64)32;
+              v1058 = (unsigned int)(-1);
+              t14 = (__int64)&*(int*)((char*)(v1057) + 8);
               v1001 = (unsigned int)_InterlockedDecrement((long*)(t14));
-              t16 = (unsigned int)((unsigned int)(v1001) & (unsigned int)1023);
+              t16 = (unsigned int)(v1001) & (unsigned int)1023;
               if (t16 == (unsigned int)0) {
-                  v1060 = (__int64)(*(__int64*)((char*)(v1057)));
-                  v1001 = (unsigned char)((NiRefObject*)(v1057))->DeleteThis();
+                  v1060 = *(__int64*)((char*)(v1057));
+                  v1001 = ((NiRefObject*)(v1057))->DeleteThis();
               }
-              if (v1006 != (float)((float*)arHitFrameSec)[0]) { ret_p2 = (unsigned char)1; {
+              if (v1006 != ((float*)arHitFrameSec)[0]) { ret_p2 = (unsigned char)1; {
                 return ret_p2;
               } }
           }
       }
-      if ((unsigned char)(abAutomaticMelee) != (unsigned char)0) {
-          v1073 = (float)(*(float*)fVATSCameraAutoMeleeHitTimeSec_uValue_str);
-          ((float*)arHitFrameSec)[0] = (float)(v1073);
+      if (abAutomaticMelee != (unsigned char)0) {
+          v1073 = *(float*)fVATSCameraAutoMeleeHitTimeSec_uValue_str;
+          ((float*)arHitFrameSec)[0] = v1073;
       } else {
-          v1074 = (__int64)((__int64)&funused);
-          v1075 = (__int64)((__int64)FixedStrings_strHitFrame);
-          v1001 = (unsigned char)GetTimesForClipFromEventOnActor_NiPointer_Actor((__int64)(arVATSAttacker), (__int64)(v1075), (__int64)(arHitFrameSec), (__int64)(v1074));
+          v1074 = (__int64)&funused;
+          v1075 = (__int64)FixedStrings_strHitFrame;
+          v1001 = GetTimesForClipFromEventOnActor_NiPointer_Actor(arVATSAttacker, v1075, arHitFrameSec, v1074);
       }
     }
-    ret_p2 = (unsigned char)(v1006 != (float)((float*)arHitFrameSec)[0]);
+    ret_p2 = (unsigned char)(v1006 != ((float*)arHitFrameSec)[0]);
 
     return ret_p2;
 }
@@ -1114,13 +1115,9 @@ extern bool VATSUtils_bWaitingForPath;
 extern float VATSUtils_DeferredPathLoc;
 extern float VATSUtils_DeferredPathLoc_y;
 extern float VATSUtils_DeferredPathLoc_z;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 bool BGSDeferredPathHelper_CheckAndReturnDeferredPath(void* owner, BSTSmartPointer_BSPathingSolution* curve);
 void BSPathingSolution_dtor(BSPathingSolution* curve);
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 
 namespace VATSUtils
 {
@@ -1179,9 +1176,7 @@ bool VATSUtils::HandleDeferredPath(float afTimeDelta)
 	if (curve && _InterlockedDecrement((long*)&curve->uiRefCount) == 0)
 	{
 		BSPathingSolution_dtor(curve);
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, curve, false);
+		MemoryManager::Instance().Deallocate(curve, false);
 	}
 	return result;
 }

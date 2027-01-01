@@ -40,11 +40,8 @@ struct BGSVoiceType
 	unsigned __int64 cFormEditorID_pString;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BGSVoiceType_vftable[];
 void TESForm_ClearData();
-void MemoryManager_UpdateInitState(void*, void*);
 void TESForm_dtor(BGSVoiceType*);
 
 void BGSVoiceType_dtor(BGSVoiceType* apThis)
@@ -54,11 +51,7 @@ void BGSVoiceType_dtor(BGSVoiceType* apThis)
 	unsigned __int64 u282 = apThis->cFormEditorID_pString;
 	if (u282)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u282, false);
+	MemoryManager::Instance().Deallocate((void*)u282, false);
 	apThis->cFormEditorID_pString = 0;
 	}
 	TESForm_dtor(apThis);
@@ -191,10 +184,6 @@ namespace ns_ConcreteFormFactory_BGSVoiceType_101_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSVoiceType_101_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteFormFactoryOfBGSVoiceType; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteFormFactoryOfBGSVoiceType(void* object, uint32_t flags) {
@@ -202,10 +191,7 @@ void* DeleteConcreteFormFactoryOfBGSVoiceType(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(101);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -215,10 +201,6 @@ void* DeleteConcreteFormFactoryOfBGSVoiceType(void* object, uint32_t flags) {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSVoiceType_101_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfBGSVoiceType; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfBGSVoiceType(void* object, uint32_t flags) {
@@ -226,23 +208,14 @@ void* DeleteConcreteObjectFormFactoryOfBGSVoiceType(void* object, uint32_t flags
     IFormFactory_UnregisterFormFactory(101);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x1405a1710
 namespace ns_BGSVoiceType_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSVoiceType_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSVoiceType_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -250,9 +223,7 @@ void* BGSVoiceType_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSVoiceType_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -260,11 +231,6 @@ void* BGSVoiceType_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1405a1770  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSVoiceType_101_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class TESForm;
 extern void TESForm_ctor(TESForm*) throw();
 
@@ -314,9 +280,7 @@ template<class Form, int FormID>
 // src: PC_PDB_2019 0x1405a1770
 TESForm* ConcreteFormFactory<Form, FormID>::Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Form), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(Form), 0, false);
     return new (storage) Form;
 }
 

@@ -24,7 +24,7 @@
 #include "types/TESTopicInfo.h"
 #include "types/BGSSceneActionConversationBase.h"
 #include "types/ExtraDataList.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "enums/BSContainer.h"
 #include "enums/DIALOGUE_TYPE.h"
 #include "enums/SCENE_ACTION_TYPE.h"
@@ -366,7 +366,6 @@ extern Type_145aa4388* pPlayer;
 
 void BGSSceneActionPlayerDialogue_SetInput(BGSSceneActionPlayerDialogue* apThis)
 {
-	Type_145aa4388* v0 = pPlayer;
 	apThis->ePlayerInput = pPlayer->ud3c;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_SetInput
@@ -502,7 +501,6 @@ void BGSSceneActionPlayerDialogue_Revert(BGSSceneActionPlayerDialogue* apThis)
 	apThis->iFlags &= 0xfdffbfff;
 	apThis->pTopic = 0;
 	unsigned __int64 revert = BGSSceneAction_Revert();
-	unsigned __int64 v0 = revert;
 	apThis->ue0 = 4;
 	apThis->pCurrentTopic = 0;
 }
@@ -571,7 +569,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >>
+        (spSmartPointerOut.pObject->m_uiRefCount >>
          11) != iIndex) {
       spSmartPointerOut = 0;
     }
@@ -823,7 +821,7 @@ float BGSSceneActionPlayerDialogue_GetActionPercentDone(uint8_t* self, uint8_t* 
     if ((uint8_t)((uint8_t)(((fields::BGSSceneActionPlayerDialogue *)self)->iFlags >> (uint8_t)0xe) & (uint8_t)0x1) == (uint8_t)0x0) {
         if ((uint8_t)((uint8_t)(((fields::BGSSceneActionPlayerDialogue *)self)->iFlags >> (uint8_t)0x19) & (uint8_t)0x1) != (uint8_t)0x0) {
             t0 = pPlayer;
-            t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x300);
+            t1 = *(uint64_t*)((uint8_t*)t0 + 0x300);
             greetingInfo = AIProcess_GetGreetingInfo((uint8_t*)t1);
             if ((uint64_t)greetingInfo != (uint64_t)0) {
                 hasNextResponse = DialogueItem_HasNextResponse(greetingInfo);
@@ -929,10 +927,6 @@ int BGSSceneActionPlayerDialogue_lambda_c43562b3_operator_call(Target** slot)
 // @f4 0x1402c6520  shared/tesforms/character/BGSSceneActionPlayerDialogue.cpp:928
 namespace ns_EvaluateSpeechChallengeText {
 class TESTopicInfo;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();
 
 template <class Char, int Max, class Policy> class BSStringT : public Policy {
 public:
@@ -940,9 +934,7 @@ public:
   ~BSStringT() throw() {
     Char *mem = pString;
     if (mem) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-      MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, mem, false);
+      MemoryManager::Instance().Deallocate(mem, false);
     }
   }
   Char *pString;
@@ -1005,7 +997,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex) {
+        (spSmartPointerOut.pObject->m_uiRefCount >> 11) != iIndex) {
       spSmartPointerOut = 0;
     }
   } else {
@@ -1381,11 +1373,7 @@ struct BGSSceneActionPlayerDialogue
     int iHeadTrackTargetA_iSize; // +0x78
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSSceneAction_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, BGSSceneActionPlayerDialogue*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -1402,11 +1390,7 @@ BGSSceneActionPlayerDialogue* BGSSceneActionPlayerDialogue_scalar_deleting_dtor(
     apArg1->m0 = BGSSceneAction_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

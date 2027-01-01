@@ -31,6 +31,7 @@
 #include "types/NiControllerManager.h"
 #include "types/NiQuatTransform.h"
 #include "types/NiObjectGroup.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c3e0b0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:315
 namespace ns_NiLookAtInterpolator_CopyMembers {
@@ -886,10 +887,6 @@ void NiStream::NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtInterpolator(v
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtInterpolator
 
 // @f4 0x141c3f530
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiLookAtInterpolator_dtor(void*, int);
 
 void* NiLookAtInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -897,11 +894,7 @@ void* NiLookAtInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiLookAtInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

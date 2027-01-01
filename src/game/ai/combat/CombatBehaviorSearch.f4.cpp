@@ -58,6 +58,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BSPathingLOSGridMap.h"
 #include "types/CombatPath.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1411960d0  game/ai/combat/CombatBehaviorSearch.cpp:163
 namespace ns_CombatBehaviorContextSearch_FindSearchLocation {
@@ -2605,9 +2606,6 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSearc
 
 // @f4 0x14119d5d0  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorSearch {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
 struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
 // src: RTTI
 class Actor : public NiRefObject {};
@@ -2623,7 +2621,7 @@ class __declspec(novtable) CombatPathBuilderOpen {
 public:
     CombatPathBuilderOpen(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderOpen_ctor(this, actor, data); }
     virtual ~CombatPathBuilderOpen();
-    static void* operator new(unsigned __int64 s) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.Allocate(s, 0, false); }
+    static void* operator new(unsigned __int64 s) { return MemoryManager::Instance().Allocate(s, 0, false); }
     static void operator delete(void* p);
     char pad[0x110];
 };
@@ -2646,9 +2644,6 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyInvestigateLoca
 
 // @f4 0x14119d6c0  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorSearch_2 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
 struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
 // src: RTTI
 class Actor : public NiRefObject {};
@@ -2664,7 +2659,7 @@ class __declspec(novtable) CombatPathBuilderStandard {
 public:
     CombatPathBuilderStandard(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderStandard_ctor(this, actor, data); }
     virtual ~CombatPathBuilderStandard();
-    static void* operator new(unsigned __int64 s) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.Allocate(s, 0, false); }
+    static void* operator new(unsigned __int64 s) { return MemoryManager::Instance().Allocate(s, 0, false); }
     static void operator delete(void* p);
     char pad[0x1c8];
 };
@@ -2683,9 +2678,6 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 
 // @f4 0x14119d7d0  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
 struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
 // src: RTTI
 class Actor : public NiRefObject {};
@@ -2701,7 +2693,7 @@ class __declspec(novtable) CombatPathBuilderOpen {
 public:
     CombatPathBuilderOpen(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderOpen_ctor(this, actor, data); }
     virtual ~CombatPathBuilderOpen();
-    static void* operator new(unsigned __int64 s) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.Allocate(s, 0, false); }
+    static void* operator new(unsigned __int64 s) { return MemoryManager::Instance().Allocate(s, 0, false); }
     static void operator delete(void* p);
     char pad[0x110];
 };
@@ -2720,9 +2712,6 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicySearch, CombatP
 
 // @f4 0x14119d8c0  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch_CombatBehaviorSearch {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
 struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
 // src: RTTI
 class Actor : public NiRefObject {};
@@ -2738,7 +2727,7 @@ class __declspec(novtable) CombatPathBuilderStandard {
 public:
     CombatPathBuilderStandard(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderStandard_ctor(this, actor, data); }
     virtual ~CombatPathBuilderStandard();
-    static void* operator new(unsigned __int64 s) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.Allocate(s, 0, false); }
+    static void* operator new(unsigned __int64 s) { return MemoryManager::Instance().Allocate(s, 0, false); }
     static void operator delete(void* p);
     char pad[0x1c8];
 };
@@ -2757,9 +2746,6 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 
 // @f4 0x14119d9d0  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorSearch_3 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
 struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
 // src: RTTI
 class Actor : public NiRefObject {};
@@ -2775,7 +2761,7 @@ class __declspec(novtable) CombatPathBuilderOpen {
 public:
     CombatPathBuilderOpen(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderOpen_ctor(this, actor, data); }
     virtual ~CombatPathBuilderOpen();
-    static void* operator new(unsigned __int64 s) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.Allocate(s, 0, false); }
+    static void* operator new(unsigned __int64 s) { return MemoryManager::Instance().Allocate(s, 0, false); }
     static void operator delete(void* p);
     char pad[0x110];
 };
@@ -2794,9 +2780,6 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicySearchWander, C
 
 // @f4 0x14119dac0  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorSearch_4 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
 struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
 // src: RTTI
 class Actor : public NiRefObject {};
@@ -2812,7 +2795,7 @@ class __declspec(novtable) CombatPathBuilderStandard {
 public:
     CombatPathBuilderStandard(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderStandard_ctor(this, actor, data); }
     virtual ~CombatPathBuilderStandard();
-    static void* operator new(unsigned __int64 s) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.Allocate(s, 0, false); }
+    static void* operator new(unsigned __int64 s) { return MemoryManager::Instance().Allocate(s, 0, false); }
     static void operator delete(void* p);
     char pad[0x1c8];
 };
@@ -3103,10 +3086,7 @@ public:
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class P> class BSTSmartPointer { public: BSTSmartPointer():pObject(0) {} T* pObject; T& operator*() const { return *pObject; } T* operator->() const { return pObject; } };
 extern NiPoint3 NiPoint3_ZERO;
-template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
-public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
-};
-template<class T,class E,unsigned int N> class AStarNodeHeap { public: BSTObjectArena<AStarNode<T,E>,BSTObjectArenaHeapAlloc,N> Arena; };
+template<class T,class E,unsigned int N> class AStarNodeHeap { public: BSTObjectArena<AStarNode<T,E>, BSTObjectArenaHeapAlloc, 512> Arena; };
 class SearchTreePolicy : public BSTObjectArenaHeapAlloc { public: struct Node;unsigned int uiActiveEntry,uiAllocatedSize;Node* pRoot;Node* pAvailNodes; };
 struct SearchTreeTraits {};
 class SearchTree : public SearchTreeTraits,public SearchTreePolicy {};
@@ -3225,10 +3205,7 @@ public:
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class P> class BSTSmartPointer { public: T* pObject; BSTSmartPointer():pObject(0){} T& operator*() const { return *pObject; } T* operator->() const { return pObject; } };
 extern NiPoint3 NiPoint3_ZERO;
-template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
-public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
-};
-template<class T,class E,unsigned int N> class AStarNodeHeap { public: BSTObjectArena<AStarNode<T,E>,BSTObjectArenaHeapAlloc,N> Arena; };
+template<class T,class E,unsigned int N> class AStarNodeHeap { public: BSTObjectArena<AStarNode<T,E>, BSTObjectArenaHeapAlloc, 512> Arena; };
 class SearchTreePolicy : public BSTObjectArenaHeapAlloc { public: struct Node;unsigned int uiActiveEntry,uiAllocatedSize;Node* pRoot;Node* pAvailNodes; };
 struct SearchTreeTraits {};
 class SearchTree : public SearchTreeTraits,public SearchTreePolicy {};
@@ -3675,14 +3652,6 @@ CombatPathingGoalPolicySearch::CombatPathingGoalPolicySearch(
 
 // @f4 0x1411aab70  game/ai/combat/CombatPath.inl:120
 namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyInvestigateLocation {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);    // src: symbol map (MemoryManager::Allocate)
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);                      // src: symbol map (MemoryManager::Deallocate)
-
 // Reference-counted object (count at 0x08), released through its first virtual function.
 class CombatPathingRequest {
 public:
@@ -3734,9 +3703,7 @@ struct BSTSmartPointer_BSPathingSolution {
         BSPathingSolution* held = pPtr;
         if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, reinterpret_cast<OwnedObject*>(held), 0);
+            MemoryManager::Instance().Deallocate(reinterpret_cast<OwnedObject*>(held), false);
         }
     }
 
@@ -3761,9 +3728,7 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 // both accept it.
 bool CombatPathRequest_Build_CombatPathingGoalPolicyInvestigateLocation(CombatPathRequest* source, void* apPath)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
@@ -3773,11 +3738,6 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyInvestigateLocation(CombatPa
 // @f4 0x1411aace0  game/ai/combat/CombatPath.inl:120
 namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicySearch {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-void __fastcall MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
 void* BSPathingSolution_ctor(void* mem);
 void BSPathingSolution_dtor(void* obj);
 extern void* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
@@ -3797,10 +3757,7 @@ struct BSTSmartPointer_BSPathingSolution {
         BSPathingSolution* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -3831,10 +3788,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPoin
 // Allocates a tracking node and registers it in both global tables.
 // src: reasoned name
 bool RegisterTrackingNode(Ref** self, void* apPath) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
     BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
@@ -3844,11 +3798,6 @@ bool RegisterTrackingNode(Ref** self, void* apPath) {
 // @f4 0x1411aae50  game/ai/combat/CombatPath.inl:120
 namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicySearchWander {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-void __fastcall MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
 void* BSPathingSolution_ctor(void* mem);
 void BSPathingSolution_dtor(void* obj);
 extern void* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
@@ -3868,10 +3817,7 @@ struct BSTSmartPointer_BSPathingSolution {
         BSPathingSolution* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -3902,10 +3848,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPoin
 // Allocates a tracking node and registers it in both global tables.
 // src: reasoned name
 bool RegisterTrackingNode(Ref** self, void* apPath) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
     BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
@@ -3914,12 +3857,6 @@ bool RegisterTrackingNode(Ref** self, void* apPath) {
 
 // @f4 0x1411aafc0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyInvestigateLocation {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
-
 struct BSPathingSolution {
     int uiRefCount;
     void Release() {
@@ -3935,10 +3872,7 @@ void BSPathingSolution_dtor(BSPathingSolution* object);
 inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    MemoryManager::Instance().Deallocate(this, false);
 }
 
 struct BSTSmartPointer_BSPathingSolution {
@@ -4002,12 +3936,6 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyInvestigate
 // @f4 0x1411ab0c0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicySearch {
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
-
 struct BSPathingSolution {
     int uiRefCount;
     void Release() {
@@ -4023,10 +3951,7 @@ void BSPathingSolution_dtor(BSPathingSolution* object);
 inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    MemoryManager::Instance().Deallocate(this, false);
 }
 
 struct BSTSmartPointer_BSPathingSolution {
@@ -4092,12 +4017,6 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicySearch(Owne
 // @f4 0x1411ab1c0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicySearchWander {
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
-
 struct BSPathingSolution {
     int uiRefCount;
     void Release() {
@@ -4113,10 +4032,7 @@ void BSPathingSolution_dtor(BSPathingSolution* object);
 inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    MemoryManager::Instance().Deallocate(this, false);
 }
 
 struct BSTSmartPointer_BSPathingSolution {
@@ -4971,7 +4887,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -5144,7 +5060,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -5317,7 +5233,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;

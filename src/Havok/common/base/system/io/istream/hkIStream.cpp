@@ -113,12 +113,11 @@ hkIstream* hkIstream_ctor_int(hkIstream* apArg1, void* mem, int memSize)
     (&apArg1->m0)[0] = hkIstream_vftable;
     apArg1->m_streamReader = 0;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result2 = result->m58->blockAlloc(0 + 0x28);
+    void* memory = result->m58->blockAlloc(0 + 0x28);
     void* value4 = 0;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        void* result3 = hkMemoryStreamReader_ctor(result2, mem, memSize, 0 + 2);
-        value4 = result3;
+        value4 = hkMemoryStreamReader_ctor(memory, mem, memSize, 0 + 2);
     }
     if (apArg1->m_streamReader != 0 && apArg1->m_streamReader != value4)
     {
@@ -186,11 +185,11 @@ hkIstream* hkIstream_ctor_hkMemoryTrack(hkIstream* apArg1, void* track)
     (&apArg1->m0)[0] = hkIstream_vftable;
     apArg1->m_streamReader = 0;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result2 = result->m58->blockAlloc(0x28);
+    void* memory = result->m58->blockAlloc(0x28);
     void* value4 = 0;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        void* result3 = hkMemoryTrackStreamReader_ctor(result2, track, hkMemoryTrackStreamReader::MEMORY_INPLACE, 0);
+        void* result3 = hkMemoryTrackStreamReader_ctor(memory, track, hkMemoryTrackStreamReader::MEMORY_INPLACE, 0);
         value4 = result3;
     }
     if (apArg1->m_streamReader != 0 && apArg1->m_streamReader != value4)

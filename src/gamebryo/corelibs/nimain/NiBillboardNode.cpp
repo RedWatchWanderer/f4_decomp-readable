@@ -106,7 +106,7 @@ void NiBillboardNode::CopyMembers(Arg1* pkDest)
 {
 	NiNode_CopyMembers();
 	unsigned short u1402 = m_uFlags;
-	pkDest->m_uFlags = (unsigned short)u1402;
+	pkDest->m_uFlags = u1402;
 }
 }   // namespace ns_NiBillboardNode_CopyMembers
 

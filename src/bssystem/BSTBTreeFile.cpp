@@ -1,6 +1,7 @@
 // Functions of bssystem/BSTBTreeFile in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/BSSystemFile.h"
+#include "MemoryManager.h"
 
 // @f4 0x141b59380  bssystem/BSTBTreeFile.cpp:133
 namespace ns_BSBTreeFile_PageFile_dtor {
@@ -229,7 +230,7 @@ uint64_t * BSBTreeFile_PageInfoTable_ctor(uint64_t *self,uint64_t appTable,uint3
       *self = (uint64_t)value1;
       --value2;
     } while (value2 != 0);
-    memset((void *)(self[2]), (int)(0), (size_t)((uint64_t)auiTableSize << 3));
+    memset((void *)(self[2]), 0, (uint64_t)auiTableSize << 3);
   }
   return self;
 }
@@ -408,8 +409,8 @@ bool PageInfoTable::AcquireInfo(PageInfo*& arpPage, unsigned long long auiPageIn
     if (pPage)
     {
         unsigned int uicount = uiTableSize;
-        unsigned int uiMask = uicount - 1;
-        unsigned int uiIndex = (unsigned int)auiPageIndex & uiMask;
+        unsigned int uimask = uicount - 1;
+        unsigned int uiIndex = (unsigned int)auiPageIndex & uimask;
         do
         {
             PageInfo* pExisting = ppTable[uiIndex];
@@ -423,7 +424,7 @@ bool PageInfoTable::AcquireInfo(PageInfo*& arpPage, unsigned long long auiPageIn
             }
             else
             {
-                uiIndex = (uiIndex * 5 + 1) & uiMask;
+                uiIndex = (uiIndex * 5 + 1) & uimask;
             }
             --uicount;
         } while (uicount && !bResult);
@@ -463,10 +464,10 @@ public:
 // src: PC_PDB_2019 0x141b59900
 void PageInfoTable::ReleaseInfo(PageInfo*& arpPage)
 {
-    unsigned int uiFlags = arpPage->uiFlags - 1;
-    if ((uiFlags & 0x0FFFFFFFu) == 0)
+    unsigned int uiflags = arpPage->uiFlags - 1;
+    if ((uiflags & 0x0FFFFFFFu) == 0)
     {
-        if ((uiFlags & 0x10000000u) != 0)
+        if ((uiflags & 0x10000000u) != 0)
         {
             arpPage->uiFlags = 0;
             arpPage->pLeft = pAvail;
@@ -486,14 +487,14 @@ void PageInfoTable::ReleaseInfo(PageInfo*& arpPage)
                 arpPage->pLeft = arpPage->pRight = arpPage;
                 pLRU = arpPage;
             }
-            uiDirtyOnLRU += (uiFlags >> 31);
-            arpPage->uiFlags = uiFlags | 0x40000000u;
+            uiDirtyOnLRU += (uiflags >> 31);
+            arpPage->uiFlags = uiflags | 0x40000000u;
         }
         arpPage = 0;
     }
     else
     {
-        arpPage->uiFlags = uiFlags;
+        arpPage->uiFlags = uiflags;
     }
 }
 }
@@ -889,14 +890,8 @@ bool MemoryPager::AllocatePage(void*& arpPage, uint64_t& aruiPageIndex) {
 
 // @f4 0x141b59e80  bssystem/BSTBTreeFile.cpp:706
 namespace ns_BSBTreeFile_MemoryPager_DeallocatePage {
-struct MemoryManager;
 struct HeapAllocator;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int32_t etMemContextS;
-
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 
 struct AllocationContextScope {
     int32_t previous;
@@ -912,10 +907,7 @@ struct AllocationContextScope {
 
 inline void FreeAligned(void* allocation)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, true);
+    MemoryManager::Instance().Deallocate(allocation, true);
 }
 
 void BSBTreeFile_MemoryPager_DeallocatePage(HeapAllocator*, void* apPage)

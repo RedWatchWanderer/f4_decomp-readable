@@ -482,11 +482,6 @@ BSContainer::ForEachResult TelekinesisEffect::RemoveSpringFunctor::operator()(co
 
 // @f4 0x140c89a20
 namespace ns_TelekinesisEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class TelekinesisEffect;
 
 void ActiveEffect_dtor(TelekinesisEffect* object);  // TelekinesisEffect's destructor
@@ -497,10 +492,7 @@ void* ScalarDeletingDestructor(TelekinesisEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -940,7 +932,7 @@ static __forceinline void Help_1(Spring**& end, Manager*& manager)
 
 inline char Cond_1(int64_t& self, Spring** current)
 {
-    return (uint32_t)TelekinesisEffect_RemoveSpringFunctor_operator_call((int64_t*)&self, (((int64_t*)current))) != BSContainer::Continue;
+    return (uint32_t)TelekinesisEffect_RemoveSpringFunctor_operator_call(&self, (((int64_t*)current))) != BSContainer::Continue;
 }
 __forceinline bool Cond_2(Spring** current, Spring** end)
 {
@@ -950,7 +942,6 @@ __forceinline bool Cond_2(Spring** current, Spring** end)
 void TelekinesisEffect_RemoveSpring(uint64_t a1)
 {
     {
-
         Spring** end;
         int64_t self = a1;
         union { Manager* manager; unsigned char pad_1[4]; }; manager = (Manager*)pPlayer;

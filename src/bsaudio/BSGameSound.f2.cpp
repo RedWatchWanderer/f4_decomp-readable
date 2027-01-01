@@ -61,20 +61,20 @@ float BSGameSound::CalcEffectiveDistance(const NiPoint3& arActualPosition, NiPoi
     bool bBeam = ((uiStateFlags >> 6) & 1) != 0;
     if (bBeam)
     {
-        NiPoint3 beamEnd = vBeamEnd;
-        NiPoint3 toBeamEnd = beamEnd - arActualPosition;
-        float c1 = (listenerPos - arActualPosition) * toBeamEnd;
+        NiPoint3 toPt = vBeamEnd;
+        NiPoint3 projPath = toPt - arActualPosition;
+        float c1 = (listenerPos - arActualPosition) * projPath;
         if (c1 > 0.0f)
         {
-            float c2 = toBeamEnd * toBeamEnd;
+            float c2 = projPath * projPath;
             if (c2 <= c1)
             {
-                arEffectivePosition = beamEnd;
+                arEffectivePosition = toPt;
             }
             else
             {
                 float fRatio = c1 / c2;
-                arEffectivePosition = toBeamEnd * fRatio + arActualPosition;
+                arEffectivePosition = projPath * fRatio + arActualPosition;
             }
         }
     }

@@ -10,6 +10,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BGSMaterialSwap.h"
 #include "types/BGSKeyword.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402f3360  shared/tesforms/objects/BGSMod_Object.cpp:600
 class NiObject;
@@ -318,17 +319,11 @@ public:
     void* Allocate(size_t auiSize, uint32_t auiAlign, bool abAlign);
 };
 
-extern "C" char MemoryManager_Instance_cbuffer[1];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
 struct BGSTypedKeywordValue_4 {
     uint16_t KeywordIndex;
     __forceinline BGSTypedKeywordValue_4() : KeywordIndex(0xFFFF) {}
     void* operator new[](size_t auiSize) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
+        return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
 };
 
@@ -406,17 +401,11 @@ public:
     void* Allocate(size_t auiSize, uint32_t auiAlign, bool abAlign);
 };
 
-extern "C" char MemoryManager_Instance_cbuffer[1];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
 struct BGSTypedKeywordValue_5 {
     uint16_t KeywordIndex;
     __forceinline BGSTypedKeywordValue_5() : KeywordIndex(0xFFFF) {}
     void* operator new[](size_t auiSize) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
+        return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
 };
 

@@ -4,36 +4,17 @@
 #include <new>
 #include "NiPoint3.h"
 #include "types/NiCloningProcess.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428be5c0  bsshader/BSOrderedNode.cpp:130
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 // src: PC_PDB_2019 0x1428be5c0
 class __declspec(align(16)) BSNiNode:public NiObject{public:void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;void*f98;void*fa0;void*fa8;void*fb0;void*fb8;void*fc0;void*fc8;void*fd0;void*fd8;void*fe0;void*fe8;void*ff0;void*ff8;void*f100;void*f108;void*f110;void*f118;void*f120;void*f128;void*f130;void*f138;void CopyMembers(BSNiNode*,NiCloningProcess&);};class NiBound{public:NiPoint3 m_kCenter;float radius;NiBound&operator=(const NiBound&o){float copyRadius=o.radius;m_kCenter=o.m_kCenter;radius=copyRadius;return*this;}};class BSOrderedNode:public BSNiNode{public:NiBound StaticBound;bool bHasStaticBound;BSOrderedNode();virtual NiObject*CreateClone(NiCloningProcess&);};
-NiObject* BSOrderedNode::CreateClone(NiCloningProcess&kCloning){Tag tag(0x3b);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(BSOrderedNode),0x10,true);BSOrderedNode*result=memory?new(memory)BSOrderedNode:0;CopyMembers(result,kCloning);result->StaticBound=StaticBound;result->bHasStaticBound=bHasStaticBound;return result;}
+NiObject* BSOrderedNode::CreateClone(NiCloningProcess&kCloning){Tag tag(0x3b);void*memory=MemoryManager::Instance().Allocate(sizeof(BSOrderedNode),0x10,true);BSOrderedNode*result=memory?new(memory)BSOrderedNode:0;CopyMembers(result,kCloning);result->StaticBound=StaticBound;result->bHasStaticBound=bHasStaticBound;return result;}
 
 // @f4 0x1428be910  bsshader/BSOrderedNode.cpp:143
 namespace ns_BSOrderedNode_CreateObject {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -59,7 +40,7 @@ public:
 NiObject* BSOrderedNode::CreateObject()
 {
     MemoryContextScope context(59);
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0x160, 0x10, true);  // sizeof(BSOrderedNode)
+    void* memory = MemoryManager::Instance().Allocate(0x160, 0x10, true);  // sizeof(BSOrderedNode)
     if (memory) {
         return static_cast<BSOrderedNode*>(memory)->BSOrderedNode_ctor();
     }

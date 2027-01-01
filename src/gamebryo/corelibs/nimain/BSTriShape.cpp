@@ -12,6 +12,7 @@
 #include "types/NiSkinInstance.h"
 #include "types/NiRTTI.h"
 #include "types/BSDynPosData.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bb6090  gamebryo/corelibs/nimain/BSTriShape.cpp:61
 namespace ns_BSTriShape_CopyMembers {
@@ -342,20 +343,10 @@ BSDynPosData* BSDynPosData_ctor(BSDynPosData* apThis, unsigned __int64 apData)
 
 // @f4 0x141bb6720  gamebryo/corelibs/nimain/BSDynPosData.h:53
 namespace ns_BSDynPosData_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned) throw();
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Engine object base; its teardown runs out of line.
@@ -403,31 +394,19 @@ struct BSDynPosData
     void* pBuffer; // +0x18
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSDynPosData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiExtraData_dtor(BSDynPosData*);
 
 BSDynPosData* BSDynPosData_scalar_deleting_dtor(BSDynPosData* apArg1, int apArg2)
 {
     void* value = apArg1->pBuffer;
     apArg1->m0 = BSDynPosData_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+    MemoryManager::Instance().Deallocate(value, false);
     apArg1->pBuffer = 0;
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -458,11 +437,7 @@ struct IRendererResourceManager
 };
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTriShape_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, BSTriShape*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSGeometry_dtor(BSTriShape*);
 void* BSGeometry_SetRendererData(BSTriShape*, int);
 
@@ -478,11 +453,7 @@ BSTriShape* BSTriShape_scalar_deleting_dtor(BSTriShape* apArg1, int apArg2)
     BSGeometry_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

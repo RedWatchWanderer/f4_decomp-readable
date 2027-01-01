@@ -17,7 +17,7 @@
 #include "types/BSRenderPass.h"
 #include "types/BSLight.h"
 #include "types/ImageSpaceTexture.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142818510  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:75
@@ -847,18 +847,10 @@ void BSImagespaceShaderLensFlare_dtor(BSImagespaceShaderLensFlare* apThis)
 // @f4 0x14281a650
 namespace ns_BSImagespaceShaderLensFlare_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 
@@ -900,10 +892,6 @@ BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::BSImagespaceShaderLens
 
 // @f4 0x14281a6e0
 namespace ns_BSImagespaceShaderLensFlareVisibility_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderLensFlareVisibility_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -911,11 +899,7 @@ void* BSImagespaceShaderLensFlareVisibility_scalar_deleting_dtor(void* apArg1, i
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1127,9 +1111,8 @@ void atexit_BSImagespaceShaderLensFlare_SceneLights()
         if (BSImagespaceShaderLensFlare_SceneLights_iSize != 0)
         {
             void* value = BSImagespaceShaderLensFlare_SceneLights;
-            int value2 = BSImagespaceShaderLensFlare_SceneLights_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)BSImagespaceShaderLensFlare_SceneLights_iSize;
             do
             {
                 if (cur->m0 != 0)

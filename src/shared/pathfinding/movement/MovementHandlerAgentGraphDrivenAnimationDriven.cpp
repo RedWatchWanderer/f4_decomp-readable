@@ -633,12 +633,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<MovementHandlerAgentGraphDrivenAnimationDriven, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -646,10 +640,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentGraphDrivenA
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -666,35 +657,20 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI (AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>> vtable slot 0,
 // the scalar deleting destructor)
 IBSTCreator<MovementAgent>* MovementHandlerAgentGraphDrivenAnimationDrivenCreator_ScalarDeletingDestructor(IBSTCreator<MovementAgent>* creator, uint32_t flags)
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x1402833c0
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_MovementAgent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven(PolymorphicObject* object, uint32_t flags)
@@ -703,12 +679,7 @@ void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgent
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -717,19 +688,9 @@ void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgent
 // @f4 0x140283410
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
-
 inline void ReleaseMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 template <class Product>
@@ -754,10 +715,6 @@ template class IBSTCreator<MovementAgent>;
 
 // @f4 0x140283460
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct MovementHandlerAgentGraphDrivenAnimationDriven
 {
 	void** pVtable;
@@ -778,9 +735,7 @@ MovementHandlerAgentGraphDrivenAnimationDriven* MovementHandlerAgentGraphDrivenA
 	MovementHandlerAgent_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -788,12 +743,6 @@ MovementHandlerAgentGraphDrivenAnimationDriven* MovementHandlerAgentGraphDrivenA
 
 // @f4 0x1402834e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentGraphDrivenAnimationDriven {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // src: RTTI vtable ??_7MovementHandlerAgentGraphDrivenAnimationDriven@@6B@
 extern const void* const MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent[];
 // src: RTTI vtable ??_7MovementHandlerAgentGraphDrivenAnimationDriven@@6BIMovementHandlerAgent@@@
@@ -817,9 +766,7 @@ void MovementHandlerAgent_ctor(MovementHandlerAgentGraphDrivenAnimationDriven* o
 // src: RTTI (allocates and constructs a MovementHandlerAgentGraphDrivenAnimationDriven)
 MovementHandlerAgentGraphDrivenAnimationDriven* CreateMovementHandlerAgentGraphDrivenAnimationDriven()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MovementHandlerAgentGraphDrivenAnimationDriven* object = static_cast<MovementHandlerAgentGraphDrivenAnimationDriven*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementHandlerAgentGraphDrivenAnimationDriven), 0, false));
+    MovementHandlerAgentGraphDrivenAnimationDriven* object = static_cast<MovementHandlerAgentGraphDrivenAnimationDriven*>(MemoryManager::Instance().Allocate(sizeof(MovementHandlerAgentGraphDrivenAnimationDriven), 0, false));
     if (object) {
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent;
@@ -871,8 +818,8 @@ struct IMovementState {
 
 void IMovementState_GetMovementRotation(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetMovementRotation();
+    (*(__int64*)((char*)(self)));
+    ((IMovementState*)(self))->DoGetMovementRotation();
 }
 }   // namespace ns_IMovementState_GetMovementRotation
 
@@ -893,8 +840,8 @@ struct IMovementState {
 
 void IMovementState_GetRotationSpeed(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetRotationSpeed();
+    (*(__int64*)((char*)(self)));
+    ((IMovementState*)(self))->DoGetRotationSpeed();
 }
 }   // namespace ns_IMovementState_GetRotationSpeed
 

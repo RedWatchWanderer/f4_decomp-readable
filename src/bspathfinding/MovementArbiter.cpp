@@ -519,12 +519,6 @@ void BSTScatterTableBase_dtor_uchar_6(BSTScatterTableBase* self)
 
 // @f4 0x14253aa40
 namespace ns_MovementArbiter_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (MovementArbiter, vtable slot 0 is its scalar deleting destructor)
 class MovementArbiter
 {
@@ -538,9 +532,7 @@ void* MovementArbiter::MovementArbiter_scalar_deleting_dtor(unsigned int flags)
 {
 	this->MovementArbiter::~MovementArbiter();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -652,9 +644,9 @@ BSTScatterTableEntry_unsigned_char_BSFixedString* BSTScatterTableKernel::BSTScat
 {
     BSTScatterTableEntry_unsigned_char_BSFixedString* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

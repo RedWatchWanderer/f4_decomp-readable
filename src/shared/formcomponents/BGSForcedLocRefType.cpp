@@ -115,12 +115,6 @@ void* TESForm_DefaultFormIDResolver_BGSLocationRefType_operator_call(void* a, ui
 
 // @f4 0x140049f50
 namespace ns_BGSForcedLocRefType_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 class BaseFormComponent
 {
 public:
@@ -135,9 +129,7 @@ BaseFormComponent* BGSForcedLocRefType_scalar_deleting_dtor(BaseFormComponent* c
     component->BaseFormComponent::~BaseFormComponent();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, component, false);
+        MemoryManager::Instance().Deallocate(component, false);
     }
     return component;
 }

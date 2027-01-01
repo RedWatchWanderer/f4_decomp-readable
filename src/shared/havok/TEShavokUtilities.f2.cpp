@@ -65,18 +65,18 @@ extern float fPhysicsDamageSpeedMin_uValue_str;
 
 float TESHavokUtilities_GetDamageForImpact(float afMass, float afSpeed)
 {
-    float multiplier;
+    float fdamage;
     if (afMass < fPhysicsDamage1Mass_uValue_str)
-        multiplier = 0.0f;
+        fdamage = 0.0f;
     else if (afMass < fPhysicsDamage2Mass_uValue_str)
-        multiplier = fPhysicsDamage1Damage_uValue_str;
+        fdamage = fPhysicsDamage1Damage_uValue_str;
     else if (afMass < fPhysicsDamage3Mass_uValue_str)
-        multiplier = fPhysicsDamage2Damage_uValue_str;
+        fdamage = fPhysicsDamage2Damage_uValue_str;
     else
-        multiplier = fPhysicsDamage3Damage_uValue_str;
+        fdamage = fPhysicsDamage3Damage_uValue_str;
 
     float fspeedMult = 0.0f;
     if (afSpeed > fPhysicsDamageSpeedMin_uValue_str)
         fspeedMult = fPhysicsDamageSpeedMult_uValue_str * afSpeed + fPhysicsDamageSpeedBase_uValue_str;
-    return fspeedMult * multiplier;
+    return fspeedMult * fdamage;
 }

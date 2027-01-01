@@ -11,6 +11,7 @@
 #include "layout/BGSLoadGameBuffer.h"
 #include "layout/BGSSaveLoadScrapBuffer.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x140d069a0  game/savegame/buffers/BGSLoadGameBuffer.cpp:21
 namespace ns_BGSLoadGameBuffer_ctor {
@@ -44,7 +45,7 @@ void BGSLoadGameBuffer_dtor(uint64_t *self)
 
 {
   *self = (uint64_t)BGSLoadGameBuffer_vftable;
-  ScrapHeap_Deallocate((uint64_t)(self[2]),(uint64_t)(self[1]));
+  ScrapHeap_Deallocate(self[2],self[1]);
   self[1] = 0;
   self[2] = 0;
   *(uint32_t *)(self + 3) = 0;
@@ -102,7 +103,7 @@ void BGSLoadGameBuffer::BGSLoadGameBuffer_Load_uint(BGSSaveLoadFile* apFile, uin
 void BGSLoadGameBuffer_SetBuffer(layout::BGSLoadGameBuffer* self, layout::BGSSaveLoadScrapBuffer* arBuffer, uint32_t aiSize, uint32_t aiPosition)
 {
     char* value1 = arBuffer->pBuffer;
-    self->Buffer.pBuffer = reinterpret_cast<char*>(value1);
+    self->Buffer.pBuffer = value1;
     ScrapHeap* value2 = arBuffer->pScrapHeap;
     self->Buffer.pScrapHeap = value2;
     char* value3 = *reinterpret_cast<char**>((reinterpret_cast<char*>(arBuffer) + 0x10));
@@ -490,11 +491,7 @@ struct BGSLoadGameBuffer
     int Buffer_uiSize; // +0x18
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSLoadGameBuffer_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* ScrapHeap_Deallocate(void*, void*);
 
 void* BGSLoadGameBuffer_scalar_deleting_dtor(BGSLoadGameBuffer* apArg1, int apArg2)
@@ -506,11 +503,7 @@ void* BGSLoadGameBuffer_scalar_deleting_dtor(BGSLoadGameBuffer* apArg1, int apAr
     apArg1->Buffer_uiSize = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

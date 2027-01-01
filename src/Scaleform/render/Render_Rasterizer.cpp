@@ -216,7 +216,6 @@ void Scaleform_Render_Rasterizer_Clear(Rasterizer* apThis)
 	apThis->SortedYs_Size = 0;
 	apThis->SortedYs_Array = 0;
 	unsigned __int64 r0 = Scaleform_Render_LinearHeap_ClearAndRelease(&apThis->k8);
-	unsigned __int64 v0 = r0;
 	apThis->CurrCell_x = 0x7fffffff;
 	apThis->u29c = 0x7fffffff;
 	apThis->CurrCell_Area = 0;
@@ -624,7 +623,6 @@ unsigned __int64 Scaleform_Render_Rasterizer_setGamma(Rasterizer*, unsigned int,
 void Rasterizer::SetGamma1(float g)
 {
 	unsigned __int64 setGamma = Scaleform_Render_Rasterizer_setGamma(this, 0, g);
-	unsigned __int64 v0 = setGamma;
 	Gamma1 = g;
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_SetGamma1
@@ -645,7 +643,6 @@ unsigned __int64 Scaleform_Render_Rasterizer_setGamma(Rasterizer*, unsigned int,
 void Rasterizer::SetGamma2(float g)
 {
 	unsigned __int64 setGamma = Scaleform_Render_Rasterizer_setGamma(this, 1, g);
-	unsigned __int64 v0 = setGamma;
 	Gamma2 = g;
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_SetGamma2

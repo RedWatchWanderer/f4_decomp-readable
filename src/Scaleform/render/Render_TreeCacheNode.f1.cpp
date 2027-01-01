@@ -535,10 +535,10 @@ public:
     static RectF ScaleToViewport( T left, T top, T width, T height, RectF & bounds )
     {
         RectF viewportBounds;
-        viewportBounds.x1 = scaleX((int)left, (int)width,  bounds.x1);
-        viewportBounds.y1 = scaleY((int)top,  (int)height, bounds.y2);
-        viewportBounds.x2 = scaleX((int)left, (int)width,  bounds.x2);
-        viewportBounds.y2 = scaleY((int)top,  (int)height, bounds.y1);
+        viewportBounds.x1 = scaleX(left, width,  bounds.x1);
+        viewportBounds.y1 = scaleY(top,  height, bounds.y2);
+        viewportBounds.x2 = scaleX(left, width,  bounds.x2);
+        viewportBounds.y2 = scaleY(top,  height, bounds.y1);
         return viewportBounds;
     }
     static float scaleX(int left, int width, float x)
@@ -1981,7 +1981,6 @@ extern "C" float floorf(float);
 extern "C" float ceilf(float);
 
 namespace Scaleform { namespace Render {
-
 typedef size_t UPInt;
 
 namespace Alg { template <typename T> inline void Swap(T& a, T& b) { T tmp = a; a = b; b = tmp; } }
@@ -2087,10 +2086,10 @@ public:
     static RectF ScaleToViewport(T left, T top, T width, T height, RectF& bounds)
     {
         RectF viewportBounds;
-        viewportBounds.x1 = scaleX((int)left, (int)width,  bounds.x1);
-        viewportBounds.y1 = scaleY((int)top,  (int)height, bounds.y2);
-        viewportBounds.x2 = scaleX((int)left, (int)width,  bounds.x2);
-        viewportBounds.y2 = scaleY((int)top,  (int)height, bounds.y1);
+        viewportBounds.x1 = scaleX(left, width,  bounds.x1);
+        viewportBounds.y1 = scaleY(top,  height, bounds.y2);
+        viewportBounds.x2 = scaleX(left, width,  bounds.x2);
+        viewportBounds.y2 = scaleY(top,  height, bounds.y1);
         return viewportBounds;
     }
     static float scaleX(int left, int width, float x) { return width * (x+1) / 2.f; }
@@ -2256,7 +2255,6 @@ TreeCacheNode::CacheableBoundResult TreeCacheNode::calcCacheableBounds(
     areaMatrix->SetMatrix(viewClipRect.Width(), 0.0f, viewClipRect.x1, 0.0f, viewClipRect.Height(), viewClipRect.y1);
     return fullyVisible ? CacheableBoundResult_FullyVisible : CacheableBoundResult_PartiallyClipped;
 }
-
 }}
 }   // namespace ns_Scaleform_Render_TreeCacheNode_calcCacheableBounds
 
@@ -2723,10 +2721,10 @@ public:
     static RectF ScaleToViewport( T left, T top, T width, T height, RectF & bounds )
     {
         RectF viewportBounds;
-        viewportBounds.x1 = scaleX((int)left, (int)width,  bounds.x1);
-        viewportBounds.y1 = scaleY((int)top,  (int)height, bounds.y2);
-        viewportBounds.x2 = scaleX((int)left, (int)width,  bounds.x2);
-        viewportBounds.y2 = scaleY((int)top,  (int)height, bounds.y1);
+        viewportBounds.x1 = scaleX(left, width,  bounds.x1);
+        viewportBounds.y1 = scaleY(top,  height, bounds.y2);
+        viewportBounds.x2 = scaleX(left, width,  bounds.x2);
+        viewportBounds.y2 = scaleY(top,  height, bounds.y1);
         return viewportBounds;
     }
     static float scaleX(int left, int width, float x)
@@ -2952,7 +2950,6 @@ extern "C" float floorf(float);
 extern "C" float ceilf(float);
 
 namespace Scaleform { namespace Render {
-
 typedef size_t UPInt;
 
 template<class T>
@@ -3089,10 +3086,10 @@ public:
     static RectF ScaleToViewport(int left, int top, int width, int height, RectF& bounds)
     {
         RectF viewportBounds;
-        viewportBounds.x1 = scaleX((int)left, (int)width, bounds.x1);
-        viewportBounds.y1 = scaleY((int)top, (int)height, bounds.y2);
-        viewportBounds.x2 = scaleX((int)left, (int)width, bounds.x2);
-        viewportBounds.y2 = scaleY((int)top, (int)height, bounds.y1);
+        viewportBounds.x1 = scaleX(left, width, bounds.x1);
+        viewportBounds.y1 = scaleY(top, height, bounds.y2);
+        viewportBounds.x2 = scaleX(left, width, bounds.x2);
+        viewportBounds.y2 = scaleY(top, height, bounds.y1);
         return viewportBounds;
     }
 };
@@ -3280,7 +3277,6 @@ MaskEffectState TreeCacheNode::calcMaskBounds(RectF* maskBounds, Matrix2F* bound
         return MES_Combinable;
     }
 }
-
 } }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_calcMaskBounds
 
@@ -3522,7 +3518,6 @@ extern "C" double fabs(double);
 bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(unsigned v);
 
 namespace Scaleform { namespace Render {
-
 typedef size_t UPInt;
 
 template<class T>
@@ -3629,10 +3624,10 @@ public:
     static RectF ScaleToViewport(int left, int top, int width, int height, RectF& bounds)
     {
         RectF viewportBounds;
-        viewportBounds.x1 = scaleX((int)left, (int)width, bounds.x1);
-        viewportBounds.y1 = scaleY((int)top, (int)height, bounds.y2);
-        viewportBounds.x2 = scaleX((int)left, (int)width, bounds.x2);
-        viewportBounds.y2 = scaleY((int)top, (int)height, bounds.y1);
+        viewportBounds.x1 = scaleX(left, width, bounds.x1);
+        viewportBounds.y1 = scaleY(top, height, bounds.y2);
+        viewportBounds.x2 = scaleX(left, width, bounds.x2);
+        viewportBounds.y2 = scaleY(top, height, bounds.y1);
         return viewportBounds;
     }
 };
@@ -4050,7 +4045,6 @@ TransformFlags TreeCacheNode::updateCulling(
 
     return flags;
 }
-
 } }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_updateCulling
 

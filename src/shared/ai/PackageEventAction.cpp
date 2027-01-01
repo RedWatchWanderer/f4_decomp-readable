@@ -193,7 +193,6 @@ void PackageEventAction::Copy(Arg1* apCopy)
 {
 	pIdle = apCopy->pIdle;
 	BGSTopicSubtypeUnion_Copy(&TopicSubtypeUnion, &apCopy->TopicSubtypeUnion);
-	unsigned int v0 = apCopy->eType;
-	eType = v0;
+	eType = apCopy->eType;
 }
 }   // namespace ns_PackageEventAction_Copy

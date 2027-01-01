@@ -25,6 +25,7 @@
 #include "types/SkinnedDecalCSData.h"
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x14018a5d0  shared/misc/BGSDecalNode.cpp:239
 namespace ns_BGSDecalNode_CreateClone {
@@ -198,9 +199,9 @@ void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal)
         _InterlockedIncrement((long*)&result->m_uiRefCount);
         result->m_uFlags &= -0x40000001;
     }
-    int value2 = bSkinnedNode;
+    int skinnedNode = bSkinnedNode;
     void* tmp2 = apDecal;
-    RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&m140, &m158, &tmp2, value2);
+    RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&m140, &m158, &tmp2, skinnedNode);
     void* result3 = apDecal->Get3D();
     NiNode_DetachChild_NiPointer(this, result3, &spobject);
     if (result != 0)
@@ -362,7 +363,7 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* arCuller)
     uint8_t* v5;
     uint64_t v6;
     uint64_t t0;
-    uint64_t r2;
+    uint64_t pdecal;
     if (*(uint32_t *)&((fields::BGSDecalNode *)self)->m_kWorldBound_m_iRadiusAsInt != 0) {
         v0 = ((((fields::BGSDecalNode *)self)->DecalA_iSize == 0) ? (0) : ((*(uint64_t *)&((fields::BGSDecalNode *)self)->DecalA_pBuffer + ((uint64_t)(((fields::BGSDecalNode *)self)->DecalA_iSize + 0xffffffffu) * (uint64_t)8))));
         decalA_iSize = ((((fields::BGSDecalNode *)self)->DecalA_iSize == 0) ? (0) : (((fields::BGSDecalNode *)self)->DecalA_iSize));
@@ -377,10 +378,10 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* arCuller)
             v4 = v0;
             v5 = arCuller;
             do {
-                t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v4);
-                r2 = (uint64_t)((BSTempEffect *)t0)->Get3D();
-                if (r2 != (uint64_t)0) {
-                    NiAVObject_Cull((uint8_t*)r2, arCuller);
+                t0 = *(uint64_t*)((uint8_t*)v4);
+                pdecal = (uint64_t)((BSTempEffect *)t0)->Get3D();
+                if (pdecal != (uint64_t)0) {
+                    NiAVObject_Cull((uint8_t*)pdecal, arCuller);
                 }
                 v4 = (v4 - (uint64_t)8);
             } while (v4 != v3);
@@ -821,20 +822,9 @@ unsigned int BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add_BSTempEff
 
 // @f4 0x14018b190  gamebryo/corelibs/nimain/NiAVObject.h:63
 namespace ns_NiAVObject_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void NiAVObject_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_NiAVObject_operator_delete
 
@@ -873,22 +863,14 @@ int RemoveTempDecalFunctor_operator_call(__int64 obj, __int64 arEffectPtr, __int
 }   // namespace ns_RemoveTempDecalFunctor_operator_call
 
 // @f4 0x14018b2a0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSDecalNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSDecalNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSDecalNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

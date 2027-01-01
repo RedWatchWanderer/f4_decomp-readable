@@ -256,13 +256,13 @@ uint64_t hkbContext_getPhysicsInterface(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (value1 == 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0xa0);
-        if (value3 != 0) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0xf8);
+        const uint64_t character = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t world = *reinterpret_cast<const uint64_t*>(character + 0xa0);
+        if (world != 0) {
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(world + 0xf8);
             return value4;
         }
-        return value3;
+        return world;
     }
     return value1;
 }
@@ -304,17 +304,17 @@ void* hkbContext::getWorldUpWS() const
 // @f4 0x141720680  Havok/behavior/behavior/context/hkbContext.cpp:136
 uint64_t hkbContext_getAttachmentManager(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    if (value1 == 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0xa0);
-        if (value3 != 0) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0xf0);
+    const uint64_t attachmentManager = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    if (attachmentManager == 0) {
+        const uint64_t character = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t world = *reinterpret_cast<const uint64_t*>(character + 0xa0);
+        if (world != 0) {
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(world + 0xf0);
             return value4;
         }
-        return value3;
+        return world;
     }
-    return value1;
+    return attachmentManager;
 }
 
 // @f4 0x1417206b0  Havok/behavior/behavior/context/hkbContext.cpp:89

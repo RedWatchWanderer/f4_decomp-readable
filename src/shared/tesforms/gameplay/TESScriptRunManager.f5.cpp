@@ -8,23 +8,16 @@
 #include "types/TESObject.h"
 #include "types/Script.h"
 #include "types/TESObjectCELL.h"
+#include "MemoryManager.h"
 
 // @f4 0x140556a50  shared/tesforms/gameplay/TESScriptRunManager.cpp:394
 namespace ns_ScriptRunner_EvaluateLine {
 struct HeapManager;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern HeapManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(HeapManager* heap, int* initState);
-void MemoryManager_Deallocate(HeapManager* heap, void* memory, int alignment);
-
 // Returns a block to the engine's heap.
 inline void HeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // The engine's small heap string: the text pointer and its 16-bit length and capacity.

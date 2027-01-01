@@ -323,13 +323,9 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 uint8_t CombatBehaviorEquipContext_EquipItem(uint64_t self)
 {
-    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value371 = CombatBehaviorController_pCurrentThread;
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value371 + 0x158);
-    const uint32_t value481 = *reinterpret_cast<const uint32_t*>(self);
+    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(CombatBehaviorController_pCurrentThread + 0x158);
     const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value411 + 0x68);
-    const uint64_t value541 = *reinterpret_cast<const uint64_t*>(value501 + 0x50);
-    CombatInventory_Equip(value541, value481, value281);
+    CombatInventory_Equip(*reinterpret_cast<const uint64_t*>(value501 + 0x50), *reinterpret_cast<const uint32_t*>(self), *reinterpret_cast<const uint64_t*>(self + 0x8));
     *reinterpret_cast<uint8_t*>(self + 0x10) = 1;
     return 1;
 }

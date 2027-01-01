@@ -322,18 +322,15 @@ struct HAL {
 
 extern "C" void* Scaleform_Render_DICommand_Compare_ExecuteHWCopyAction(Cls* self, Cls_arg2* context, void** out, void* r9)
 {
-    void* v1 = self->pSource;
-    void* r = reinterpret_cast<Scaleform::Render::DrawableImage*>(v1)->GetRenderTarget();
+    void* r = reinterpret_cast<Scaleform::Render::DrawableImage*>(self->pSource)->GetRenderTarget();
     void* res1 = reinterpret_cast<Scaleform::Render::RenderTarget*>(r)->GetTexture();
     *out = res1;
 
-    void* v2 = self->pImageCompare1;
-    void* r2 = reinterpret_cast<Scaleform::Render::DrawableImage*>(v2)->GetRenderTarget();
+    void* r2 = reinterpret_cast<Scaleform::Render::DrawableImage*>(self->pImageCompare1)->GetRenderTarget();
     void* res2 = reinterpret_cast<Scaleform::Render::RenderTarget*>(r2)->GetTexture();
     out[1] = res2;
 
-    void* v3 = context->pHAL;
-    return reinterpret_cast<Scaleform::Render::HAL*>(v3)->DrawableCompare(out, r9);
+    return reinterpret_cast<Scaleform::Render::HAL*>(context->pHAL)->DrawableCompare(out, r9);
 }
 
 // @f4 0x1423fb300  Scaleform/render/Render_DrawableImage_HW.cpp:366

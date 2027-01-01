@@ -600,40 +600,14 @@ void BuildABot::SetEnable(bool abEnabled) {
 
 // @f4 0x1409e89c0  game/interface/BuildABot.cpp:1488
 namespace ns_BuildABot_VATSHighlightUtils_SetHightlightedAvObject {
-class MemoryManager;
-
-// The game's heap and its initialization state (no symbols yet).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-	static MemoryManager& GetSingleton()
-	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-		{
-			UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-		}
-		return MemoryManager_Instance_cbuffer;
-	}
-
-	void* Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAligned);
-	void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-	static void UpdateInitState(char* apMemory, unsigned int* apState);
-};
-
-
 class VatsEffectTarget
 {
 public:
 	VatsEffectTarget(NiAVObject* apObject);
 	~VatsEffectTarget();
 
-	void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
-	void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+	void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
+	void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	volatile long uiRefCount;
 	unsigned char pad04[0xa8 - 4];

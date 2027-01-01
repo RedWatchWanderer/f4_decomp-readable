@@ -27,8 +27,8 @@ extern uint64_t bnet_g_bnet;
 
 uint64_t bnet_GlobalInfo_GetBeamKey()
 {
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)bnet_g_bnet + 0x1b160) - *(uint64_t*)((uint8_t*)(uint8_t*)bnet_g_bnet + 0x1b150) != 0) {
-        return *(uint64_t*)((uint8_t*)(uint8_t*)bnet_g_bnet + 0x1b150);
+    if (*(uint64_t*)((uint8_t*)bnet_g_bnet + 0x1b160) - *(uint64_t*)((uint8_t*)bnet_g_bnet + 0x1b150) != 0) {
+        return *(uint64_t*)((uint8_t*)bnet_g_bnet + 0x1b150);
     } else {
         return (bnet_g_bnet + (uint64_t)0x1b170);
     }

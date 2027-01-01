@@ -6,11 +6,6 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 
-extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
-extern void * MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 extern const NiPoint3 NiPoint3_ZERO;
 
 class BGSStaticCollection {
@@ -33,8 +28,7 @@ public:
 
     BSSimpleList(const T& item) : m_item(item), m_pkNext(0) {}
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate((MemoryManager*)MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
 
     void AddHead(const T& item, BSSimpleList* (*apAllocateFn)(T, void*), void* apArg);

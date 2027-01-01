@@ -82,7 +82,7 @@ uint64_t * hkMemoryMeshTexture_Sampler_ctor(uint64_t *self,uint64_t imgFilename)
 {
   hkMeshTexture_Sampler_ctor();
   *self = reinterpret_cast<uint64_t>(hkMemoryMeshTexture_Sampler_vftable);
-  hkStringPtr_ctor_2((uint64_t)(self + 2), (uint64_t)(imgFilename));
+  hkStringPtr_ctor_2((uint64_t)(self + 2), imgFilename);
   return self;
 }
 
@@ -327,7 +327,7 @@ extern void hkMemoryMeshTexture_Sampler_ctor(uint64_t, uint64_t);
 
 void hkMemoryMeshTexture_createSampler(int64_t self)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
   if (value1 == 0) {
     return;

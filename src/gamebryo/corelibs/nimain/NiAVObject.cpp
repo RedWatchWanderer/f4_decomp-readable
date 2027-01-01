@@ -45,6 +45,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiUpdateData.h"
 #include "layout/NiPointer_NiCollisionObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141ba3730  gamebryo/corelibs/nimain/NiAVObject.cpp:442
 // src: PC_PDB_2019 0x141ba3730 (declaration types; members are read and written at byte offsets)
@@ -59,7 +60,7 @@ void NiAVObject_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
     uint8_t* t12;
     uint64_t t13;
     NiObjectNET_CopyMembers(self, pkDest, kCloning);
-    *(uint64_t *)&((fields::NiAVObject *)pkDest)->m_uFlags_Flags = *(uint64_t *)&((fields::NiAVObject *)self)->m_uFlags_Flags;
+    *&((fields::NiAVObject *)pkDest)->m_uFlags_Flags = *&((fields::NiAVObject *)self)->m_uFlags_Flags;
     float t0 = *(float*)(self + 0x3c);
     float t1 = *(float*)(self + 0x38);
     float t2 = *(float*)(self + 0x34);
@@ -87,13 +88,13 @@ void NiAVObject_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
     *(uint32_t *)&((fields::NiAVObject *)pkDest)->m_kLocal_m_fScale = *(uint32_t *)&((fields::NiAVObject *)self)->m_kLocal_m_fScale;
     uint64_t t9 = *(uint64_t *)&((fields::NiAVObject *)self)->m_spCollisionObject_m_pObject;
     if (t9 != (uint64_t)0) {
-        t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t9);
+        t10 = *(uint64_t*)((uint8_t*)t9);
         r11 = (uint64_t)((NiCollisionObject *)t9)->CreateClone(*(NiCloningProcess *)kCloning);
-        t12 = *(uint8_t**)((uint8_t*)(uint8_t*)t10 + 0xd0);
+        t12 = *(uint8_t**)((uint8_t*)t10 + 0xd0);
         t13 = *(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject;
         if (t13 != r11) {
             if (r11 != (uint64_t)0) {
-                _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)r11 + 0x8));
+                _InterlockedIncrement((long*)((uint8_t*)r11 + 0x8));
                 v0 = r11;
             } else {
                 v0 = (uint64_t)0;
@@ -104,7 +105,7 @@ void NiAVObject_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
             }
         }
         if (*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject != (uint64_t)0) {
-            if (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject + 0x10) != (uint64_t)pkDest) {
+            if (*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject + 0x10) != (uint64_t)pkDest) {
                 ((NiCollisionObject *)(*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject))->SetSceneGraphObject((NiAVObject *)pkDest);
             }
         }
@@ -593,7 +594,7 @@ void NiAVObject_SetAppCulled(NiAVObject* apArg1, bool bAppCulled)
                     return;
                 }
                 value6 = cur->m108 >> 0x1d;
-                cur->m108 = ((unsigned __int64)cur->m108) | 0x20000000;
+                cur->m108 |= 0x20000000;
                 cur = (Object2*)cur->m28;
             } while (cur != 0);
         }
@@ -1920,11 +1921,11 @@ public:
 // whether any controller has flag 0x100 set).
 bool NiObjectNET::HasControllerWithFlag100() const
 {
-    bool found = false;
-    for (NiTimeController* pcontroller = m_spControllers; pcontroller && !found; pcontroller = pcontroller->m_spNext) {
-        found = (pcontroller->m_uFlags & 0x100) != 0;
+    bool bupdateNode = false;
+    for (NiTimeController* pcontroller = m_spControllers; pcontroller && !bupdateNode; pcontroller = pcontroller->m_spNext) {
+        bupdateNode = (pcontroller->m_uFlags & 0x100) != 0;
     }
-    return found;
+    return bupdateNode;
 }
 }   // namespace ns_NiAVObject_ShouldMandatoryUpdate
 
@@ -1962,10 +1963,6 @@ extern "C" bool NiAVObject_HasTransformController(Node_141ba4990* self)
 }
 
 // @f4 0x141ba4a10
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiAVObject_dtor(void*, int);
 
 void* NiAVObject_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1973,11 +1970,7 @@ void* NiAVObject_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiAVObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

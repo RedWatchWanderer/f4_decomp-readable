@@ -44,8 +44,6 @@ class TESLandTexture : public TESForm {
 public:
   virtual void InitItemImpl();
 };
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern __declspec(thread) unsigned etMemContextS;
 extern TESFile *TESForm_GetFile(const TESForm *, int);
 extern void TESForm_AddCompileIndex(unsigned &, TESFile *);
@@ -53,13 +51,6 @@ extern TESForm *TESForm_GetFormByNumericID(unsigned);
 extern void TESForm_SetInitialized(TESForm *, bool);
 typedef BSSimpleList<TESGrass *> GrassList;
 extern void BSSimpleList_TESGrass_RemoveAll(GrassList *, void *, void *);
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-static MemoryManager *GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 struct MemoryContext {
   unsigned previous;
   MemoryContext() : previous(etMemContextS) { etMemContextS = 98; }
@@ -97,14 +88,14 @@ void TESLandTexture::InitItemImpl() {
                 head->m_item = next->m_item;
                 next->m_pkNext = 0;
                 BSSimpleList_TESGrass_RemoveAll(next, 0, 0);
-                MemoryManager_Deallocate(GetMemoryManager(), next, false);
+                MemoryManager::Instance().Deallocate(next, false);
               } else
                 head->m_item = 0;
             } else {
               previous->m_pkNext = node->m_pkNext;
               node->m_pkNext = 0;
               BSSimpleList_TESGrass_RemoveAll(node, 0, 0);
-              MemoryManager_Deallocate(GetMemoryManager(), node, false);
+              MemoryManager::Instance().Deallocate(node, false);
             }
             break;
           }
@@ -119,7 +110,7 @@ void TESLandTexture::InitItemImpl() {
         node->m_item = next->m_item;
         next->m_pkNext = 0;
         BSSimpleList_TESGrass_RemoveAll(next, 0, 0);
-        MemoryManager_Deallocate(GetMemoryManager(), next, false);
+        MemoryManager::Instance().Deallocate(next, false);
       } else
         node->m_item = 0;
     }

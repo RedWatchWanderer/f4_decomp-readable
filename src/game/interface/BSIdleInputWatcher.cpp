@@ -24,6 +24,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct IdleInputEvent;
@@ -389,11 +390,6 @@ void BSIdleInputWatcher_dtor(BSIdleInputWatcher* apThis)
 
 // @f4 0x1409e6750
 namespace ns_BSIdleInputWatcher_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // BSIdleInputWatcher (src: RTTI)
 struct BSIdleInputWatcher {
     const void* const* vtable;
@@ -421,9 +417,7 @@ BSIdleInputWatcher* BSIdleInputWatcher_ScalarDeletingDestructor(BSIdleInputWatch
     object->vtable10 = BSTEventSink_MenuOpenCloseEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

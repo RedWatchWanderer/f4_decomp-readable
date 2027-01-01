@@ -526,7 +526,7 @@ extern uint8_t * ImageSpaceManager_pInstance;
 void WorldCameraMode::UndoCameraMoveTransition()
 {
     uint8_t *self;
-    uint8_t *v1;
+    uint8_t *waterReflectionCubeMap;
 
     if (WorldCameraMode_bInMapMode != '\0') {
         BGSTerrainManager_bLockedUpdates = 1;
@@ -560,9 +560,9 @@ void WorldCameraMode::UndoCameraMoveTransition()
             ((Sky *)(self))->ClearStoredCloudTextures();
         }
         WorldCameraMode_pPreviousRegion = 0;
-        v1 = ((uint8_t *)(((TESWaterSystem *)(BSTSingletonSDMBase_pinstanceS_TESWaterSystem))->FindWaterReflectionCubeMap(false)));
-        if (v1 != nullptr) {
-            *(uint16_t *)(v1 + 0x10) &= 0xefff;
+        waterReflectionCubeMap = ((uint8_t *)(((TESWaterSystem *)(BSTSingletonSDMBase_pinstanceS_TESWaterSystem))->FindWaterReflectionCubeMap(false)));
+        if (waterReflectionCubeMap != nullptr) {
+            *(uint16_t *)(waterReflectionCubeMap + 0x10) &= 0xefff;
         }
         *(uint64_t *)(BSTSingletonSDMBase_pinstanceS_TESWaterSystem + 0xa0) = 0;
         WorldCameraMode_bUndidCameraMoveTransition = 1;
@@ -1165,7 +1165,7 @@ void WorldCameraMode::ReturnWorldToNormal()
         }
 
         void* skyCell = TES_GetSkyCell(tes);
-        if (skyCell != 0 && *(uint8_t*)((uint8_t*)skyCell + 0x44) == 8)
+        if (skyCell != 0 && *((uint8_t*)skyCell + 0x44) == 8)
         {
             CullCellNodeFunctor_operator_call(cullNodeFunc, skyCell);
         }

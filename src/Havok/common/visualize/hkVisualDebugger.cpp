@@ -52,8 +52,8 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
     uint8_t *clients_m_data;
 
     (**(vfunc_t **)(*hkSingleton_hkError_s_instance + 0x50))(hkSingleton_hkError_s_instance,0xbebefec4,"Capturing to memory stream");
-    uint8_t * v1 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    uint8_t *this_00 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)v1 + 0x58) + 8)) (*(int64_t **)((int64_t)v1 + 0x58),0x20);
+    uint8_t * memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    uint8_t *this_00 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)memoryRouter + 0x58) + 8)) (*(int64_t **)((int64_t)memoryRouter + 0x58),0x20);
     if (this_00 != nullptr) {
         *(uint32_t *)(this_00 + 8) = 0xffff0001;
         *(uint8_t ***)this_00 = (uint8_t **)(&hkMemoryTrackStreamWriter_vftable);
@@ -63,8 +63,8 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
     else {
         this_00 = nullptr;
     }
-    v1 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    uint8_t *this_01 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)v1 + 0x58) + 8)) (*(int64_t **)((int64_t)v1 + 0x58),0x28);
+    memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    uint8_t *this_01 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)memoryRouter + 0x58) + 8)) (*(int64_t **)((int64_t)memoryRouter + 0x58),0x28);
     if (this_01 != nullptr) {
         this_02 = (uint8_t *)hkMemoryTrackStreamReader_ctor(this_01,incommingMemory,hkMemoryTrackStreamReader::MEMORY_INPLACE,true);
     }
@@ -196,10 +196,9 @@ void hkVisualDebugger::shutdown()
     {
         unsigned char reportBuf[512];
         unsigned char ostr[32];
-        if (((int)(this->m_clients_m_size - 1)) >= 0)
+        if ((this->m_clients_m_size - 1) >= 0)
         {
-            int value2 = this->m_clients_m_size - 1;
-            int cur = value2;
+            int cur = this->m_clients_m_size - 1;
             do
             {
                 hkVisualDebugger_writeStep(this, cur, 0.0f);
@@ -1334,7 +1333,7 @@ void hkStopwatch_getElapsedSeconds(int64_t *self)
     value3 += (tickCounter - *self);
   }
   uint64_t ticksPerSecond = hkStopwatch_getTicksPerSecond();
-  hkStopwatch_divide64((uint64_t)(value3), (uint64_t)(ticksPerSecond));
+  hkStopwatch_divide64((uint64_t)(value3), ticksPerSecond);
 }
 
 // @f4 0x1419c7c40  Havok/common/base/system/stopwatch/hkStopwatch.inl:84

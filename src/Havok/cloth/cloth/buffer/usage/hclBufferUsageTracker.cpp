@@ -339,7 +339,7 @@ void hclBufferUsageTracker::flagVertexWritten(int buffer, unsigned int vertex, h
     __int64 offset = (__int64)buffer * 0x128 + index * 8;
     uint8_t* usage = (uint8_t*)m_bufferUsage + offset;
     __int64 wordIndex = (__int64)(int)vertex >> 5;
-    unsigned int bitIndex = (unsigned int)vertex & 0x1f;
+    unsigned int bitIndex = vertex & 0x1f;
     unsigned int* flags = (unsigned int*)(*(uint8_t**)usage + wordIndex * 4);
     *flags |= 1u << bitIndex;
 }

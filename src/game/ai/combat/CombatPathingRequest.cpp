@@ -313,11 +313,7 @@ struct CombatPathingSearchArea
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char CombatPathingRequest_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingSolution_dtor(void*);
 void BSPathingRequest_dtor(CombatPathingRequest*);
 
@@ -331,19 +327,15 @@ void CombatPathingRequest_dtor(CombatPathingRequest* apArg1)
         if (count0 == 0)
         {
             BSPathingSolution_dtor(value);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            MemoryManager::Instance().Deallocate(value, false);
         }
     }
     if (apArg1->spSearchArea != 0)
     {
-        CombatPathingSearchArea* value5 = apArg1->spSearchArea;
+        CombatPathingSearchArea* oldSearchArea = apArg1->spSearchArea;
         if (_InterlockedDecrement((long*)&apArg1->spSearchArea->m_uiRefCount) == 0)
         {
-            value5->DeleteThis();
+            oldSearchArea->DeleteThis();
         }
     }
     BSPathingRequest_dtor(apArg1);
@@ -463,10 +455,6 @@ void CombatPathingRequest_FinishedSearch(CombatPathingRequest*)
 // @f4 0x1411edae0  game/ai/combat/CombatPathingRequest.cpp:231
 namespace ns_CombatPathingRequest_FinishedBuilding {
 extern "C" void BSPathingSolution_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 class BSPathingSolution;
 struct CombatPathingRequest {
@@ -492,10 +480,7 @@ extern "C" void CombatPathingRequest_FinishedBuilding(CombatPathingRequest* self
         RefCounted* rc = static_cast<RefCounted*>(rbx);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             BSPathingSolution_dtor(rbx);
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+            MemoryManager::Instance().Deallocate(rbx, false);
         }
     }
 }
@@ -505,15 +490,9 @@ extern "C" void CombatPathingRequest_FinishedBuilding(CombatPathingRequest* self
 namespace ns_CombatPathingRequest_AddAvoidNode {
 extern "C" long _InterlockedIncrement(long volatile* value);
 
-struct MemoryManager;
 struct BSPathingAvoidNodeArray;
 struct SoundDefArrayBase;
 
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t flags, uint32_t align);
 extern "C" void* BSTArrayHeapAllocator_ctor(void* array);
 extern "C" void* BSTArrayBase_ctor(void* array);
 extern "C" void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(BSPathingAvoidNodeArray* object);
@@ -548,10 +527,7 @@ void* CombatPathingRequest::AddAvoidNode(void* arAvoidNode)
 {
     BSPathingAvoidNodeArray* array = Restrictions_spAvoidNodeArray;
     if (!array) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSPathingAvoidNodeArray), 0, 0);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(BSPathingAvoidNodeArray), 0, false);
         BSPathingAvoidNodeArray* fresh;
         if (memory) {
             fresh = (BSPathingAvoidNodeArray*)memory;
@@ -637,9 +613,9 @@ void CombatPathingRequest_CopyTo(uint8_t* self, uint8_t* apRequest)
         }
         *(uint64_t*)(apRequest + 0x158) = (uint64_t)v1;
         if (t2 != (uint64_t)0) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
             if (interlockedDecrement == 0) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t2) + 0x8))();
             }
         }
     }
@@ -804,14 +780,8 @@ void CombatPathingRequest_AddAlternatePathStarts(CombatPathingRequest* self, BST
 
 // @f4 0x1411edee0  game/ai/combat/CombatPathingRequest.cpp:270
 namespace ns_CombatPathingRequest_AddSearchArea_CombatMathUtilities {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct Item {
@@ -972,7 +942,6 @@ class CombatPathingRequest;
 
 class Arg1
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -996,7 +965,6 @@ public:
 
 class CombatPathingRequest
 {
-
 public:
 	virtual void V0();
 	virtual void GetType();
@@ -1023,9 +991,9 @@ void BSPathingRequest_Write(CombatPathingRequest*, Arg1*);
 void CombatPathingRequest_Write(CombatPathingRequest* apThis, Arg1* arStream)
 {
 	unsigned int r0 = arStream->GetType();
-	unsigned int v0 = (unsigned int)r0;
+	unsigned int v0 = r0;
 	unsigned int classType = PathingStreamSaveGame_GetClassType();
-	if (v0 == (unsigned int)classType)
+	if (v0 == classType)
 	{
 	apThis->SaveGame(arStream->u8);
 	return;
@@ -1041,7 +1009,6 @@ class CombatPathingRequest;
 
 class Arg1
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -1066,7 +1033,6 @@ public:
 
 class CombatPathingRequest
 {
-
 public:
 	virtual void V0();
 	virtual void GetType();
@@ -1094,9 +1060,9 @@ void BSPathingRequest_Read(CombatPathingRequest*, Arg1*);
 void CombatPathingRequest_Read(CombatPathingRequest* apThis, Arg1* arStream)
 {
 	unsigned int r0 = arStream->GetType();
-	unsigned int v0 = (unsigned int)r0;
+	unsigned int v0 = r0;
 	unsigned int classType = PathingStreamLoadGame_GetClassType();
-	if (v0 == (unsigned int)classType)
+	if (v0 == classType)
 	{
 	apThis->LoadGame(arStream->u8);
 	return;
@@ -1235,11 +1201,11 @@ uint8_t PathingStreamLoadGame_ctor(uint8_t *, uint8_t *);
 void PathingStreamLoadGame_dtor(uint8_t *);
 uint8_t * CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(uint8_t *);
 
-inline uint32_t decref_20(uint8_t * v1, uint8_t * v2)
+inline uint32_t decref_20(uint8_t * oldSearchArea, uint8_t * newSearchArea)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*v2);
+    uint32_t count = _InterlockedDecrement((long *)&*newSearchArea);
     if (count == 0) {
-        (*(void (**)(uint8_t *))(*(int64_t *)v1 + 8))(v1);
+        (*(void (**)(uint8_t *))(*(int64_t *)oldSearchArea + 8))(oldSearchArea);
     }
     return count;
 }
@@ -1253,21 +1219,21 @@ void CombatPathingRequest::LoadGame(BGSLoadGameBuffer * apLoadGameBuffer)
 
     PathingStreamLoadGame_ctor((uint8_t *)stream,a1);
     ((BSPathingRequest *)(self))->BSPathingRequest::Read(*(BSPathingStreamRead *)(stream));
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5 (a1,(uint8_t *)(self + 0x140));
-    CombatFlagsT_int_LoadGame((uint8_t *)(self + 0x144),a1);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5 (a1,self + 0x140);
+    CombatFlagsT_int_LoadGame(self + 0x144,a1);
     ((BGSLoadGameBuffer *)(a1))->LoadDataEndian((void *)(self + 0x148), 4, 4);
     ((BGSLoadGameBuffer *)(a1))->LoadDataEndian((void *)(self + 0x14c), 4, 4);
     ((BGSLoadGameBuffer *)(a1))->LoadDataEndian((void *)(self + 0x150), 4, 4);
-    uint8_t *v2 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a1);
-    uint8_t *v1 = *(uint8_t **)(self + 0x158);
-    if (v1 != v2) {
-        if (v2 != nullptr) {
-            _InterlockedIncrement((long *)&*(int *)(v2 + 8));
+    uint8_t *newSearchArea = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a1);
+    uint8_t *oldSearchArea = *(uint8_t **)(self + 0x158);
+    if (oldSearchArea != newSearchArea) {
+        if (newSearchArea != nullptr) {
+            _InterlockedIncrement((long *)&*(int *)(newSearchArea + 8));
         }
-        *(uint8_t **)(self + 0x158) = v2;
-        if (v1 != nullptr) {
-            v2 = v1 + 8;
-            decref_20(v1, v2);
+        *(uint8_t **)(self + 0x158) = newSearchArea;
+        if (oldSearchArea != nullptr) {
+            newSearchArea = oldSearchArea + 8;
+            decref_20(oldSearchArea, newSearchArea);
         }
     }
     ((PathingStreamLoadGame *)stream)->DoReadPathingSolution((void *)(self + 0x160));
@@ -1337,9 +1303,9 @@ void CombatPathingRequestAdapter_CopyTo(uint8_t* self, uint8_t* apRequest)
         }
         *(uint64_t*)(apRequest + 0x158) = (uint64_t)v1;
         if (t2 != (uint64_t)0) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
             if (interlockedDecrement == 0) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t2) + 0x8))();
             }
         }
     }
@@ -1347,16 +1313,16 @@ void CombatPathingRequestAdapter_CopyTo(uint8_t* self, uint8_t* apRequest)
     uint64_t t5 = *(uint64_t*)(apRequest + 0x168);
     if (t4 != t5) {
         if (t4 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t4 + 0x8));
             v2 = t4;
         } else {
             v2 = (uint64_t)0;
         }
         *(uint64_t*)(apRequest + 0x168) = v2;
         if (t5 != (uint64_t)0) {
-            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t5 + 0x8));
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)t5 + 0x8));
             if (interlockedDecrement2 == 0) {
-                ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5)))(t5, 1);
+                ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t5)))(t5, 1);
             }
         }
     }
@@ -1447,7 +1413,7 @@ void CombatPathingRequestAdapter_LoadGame(int64_t self,uint64_t apLoadGameBuffer
   int64_t stream [2];
 
   CombatPathingRequest_LoadGame();
-  PathingStreamLoadGame_ctor((uint64_t)(stream),(uint64_t)(apLoadGameBuffer));
+  PathingStreamLoadGame_ctor((uint64_t)(stream),apLoadGameBuffer);
   reinterpret_cast<PathingStreamLoadGame*>(stream)->DoReadPathingRequest(reinterpret_cast<void*>(self + 0x168));
   PathingStreamLoadGame_dtor((uint64_t)(stream));
 }
@@ -1542,14 +1508,14 @@ inline bool bit_1(uint32_t f) { return (f >> 1) & 1; }
 
 uint8_t * CombatPathingRequestMultiGoal_CreateBuilder(uint8_t *self, uint8_t *arspSolution)
 {
-    uint8_t *v1;
+    uint8_t *result;
 
-    if (((!bit_1(*(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags)) || (((uint8_t)self[0x144] & 1) == 0)) && (!bit_1(*(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags) || (((uint8_t)self[0x144] & 1) != 0))) {
-        v1 = CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal (self,arspSolution);
-        return v1;
+    if (((!bit_1(*(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags)) || ((self[0x144] & 1) == 0)) && (!bit_1(*(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags) || ((self[0x144] & 1) != 0))) {
+        result = CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal (self,arspSolution);
+        return result;
     }
-    v1 = CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal (self,arspSolution);
-    return v1;
+    result = CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal (self,arspSolution);
+    return result;
 }
 
 // @f4 0x1411eecc0  game/ai/combat/CombatPathingRequest.cpp:474
@@ -1589,9 +1555,9 @@ void CombatPathingRequestMultiGoal_CopyTo(uint8_t* self, uint8_t* apRequest)
         }
         *(uint64_t*)(apRequest + 0x158) = (uint64_t)v1;
         if (t2 != (uint64_t)0) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
             if (interlockedDecrement == 0) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t2) + 0x8))();
             }
         }
     }
@@ -1640,8 +1606,6 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
     } locals;
     unsigned int value;
     __int64 count;
-    __int64 value2;
-    __int64 value3;
     __int64 ptr2;
     unsigned int value4;
     float f;
@@ -1649,7 +1613,7 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
     unsigned int value6;
     float f2;
     __int64 ptr3;
-    __int64 value7;
+    __int64 buffer;
     CombatPathingRequest_SaveGame();
     PathingStreamSaveGame_ctor((__int64)&locals, obj2);
     __int64 ptr = obj + 360;
@@ -1663,10 +1627,8 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
     if (value != 0) {
         count = value;
         do {
-            value2 = *(__int64*)ptr;
-            value3 = (__int64)&locals;
-            ptr2 = value2 + index;
-            BSPathingLocation_Write(ptr2, value3);
+            ptr2 = *(__int64*)ptr + index;
+            BSPathingLocation_Write(ptr2, (__int64)&locals);
             value4 = *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
             f = *(float*)(ptr2 + 0x30);
             value5 = value4 + 4;
@@ -1681,20 +1643,20 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
                 BGSSaveGameBuffer_ExpandBuffer(obj2, value6);
             }
             ptr3 = (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
-            value7 = *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer;
+            buffer = *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer;
             index += 64;
-            *(float*)(ptr3 + value7) = f2;
+            *(float*)(ptr3 + buffer) = f2;
             *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition = value6;
             --count;
         } while (count != 0);
     }
     unsigned int value8 = *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
-    unsigned int value9 = *(int *)&((fields::CombatPathingRequestMultiGoal *)obj)->uiChosenGoal;
+    unsigned int chosenGoal = *(int *)&((fields::CombatPathingRequestMultiGoal *)obj)->uiChosenGoal;
     unsigned int value10 = value8 + 4;
     if (value10 > (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(obj2, value10);
     }
-    *(int*)((char*)(__int64)(unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition + *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer) = value9;
+    *(int*)((char*)(__int64)(unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition + *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer) = chosenGoal;
     __int64 value11 = (__int64)&locals;
     *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition = value10;
     PathingStreamSaveGame_dtor(value11);
@@ -2377,12 +2339,7 @@ struct ElementList {
     Element** end() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data) + base.size; }
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void CombatPathingDebugData_PathData_dtor(Element* element);
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
 
 // Destroys and frees every element, then optionally releases the array's storage.
 void ClearArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator(ElementList* arArray, bool abFreeMemory)
@@ -2390,9 +2347,7 @@ void ClearArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator(ElementLis
     for (Element* element : *arArray) {
         if (element) {
             CombatPathingDebugData_PathData_dtor(element);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, false);
+            MemoryManager::Instance().Deallocate(element, false);
         }
     }
     if (arArray->allocator.data) {
@@ -2607,18 +2562,6 @@ namespace ns_BSTArray_ForEach_CombatPathingDebugData {
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class Item;
 
 void CombatPathingDebugData_PathData_dtor(Item* item);
@@ -2640,7 +2583,7 @@ uint32_t BSTArray_ForEach_CombatPathingDebugData(ItemArray* items)
         if (item)
         {
             CombatPathingDebugData_PathData_dtor(item);
-            GetMemoryManager().Deallocate(item, false);
+            MemoryManager::Instance().Deallocate(item, false);
         }
     }
     return BSContainer::Continue;
@@ -4131,9 +4074,9 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSe
     sub->m14 = 0;
     sub->m18 = 0;
     sub->bTunneled = 0;
-    CombatPathingRequest* value3 = apArg1->spRequest;
+    CombatPathingRequest* request = apArg1->spRequest;
     apArg1->m0 = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyMultiGoal;
-    unsigned char result2 = value3->SetupSearch(apArg1);
+    unsigned char result2 = request->SetupSearch(apArg1);
     if (result2 == 0)
     {
         apArg1->eState = 2;
@@ -4736,10 +4679,8 @@ void CombatPathingRequestMultiGoal_dtor(CombatPathingRequestMultiGoal* apArg1)
         void* value10 = sub->pBuffer;
         if (sub->m10 != 0)
         {
-            int value5 = sub->m10;
-            void* value6 = sub->pBuffer;
-            void* cur = value6;
-            unsigned __int64 cur2 = (unsigned int)value5;
+            void* cur = sub->pBuffer;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSPathingLocation_dtor(cur);
@@ -4760,10 +4701,6 @@ void CombatPathingRequestMultiGoal_dtor(CombatPathingRequestMultiGoal* apArg1)
 
 // @f4 0x1411f28e0
 namespace ns_CombatPathingDebugData_PathData_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 void BSPathingSolution_dtor(BSPathingSolution*) throw();
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*) throw();
@@ -4789,9 +4726,7 @@ struct PathSolutionPtr {
         BSPathingSolution* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -4866,22 +4801,14 @@ Record& Record::CombatPathingLocationWeightedGoal_operator_assign(const Record& 
 
 // @f4 0x1411f2b50  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_CombatPathingDebugData {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatPathingDebugData_PathData_dtor(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 int BSContainer_ArrayElementDeleter_operator_call_CombatPathingDebugData(void* apArg1, void* apThing)
 {
     if (apThing != 0)
     {
         CombatPathingDebugData_PathData_dtor(apThing, apThing);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
+        MemoryManager::Instance().Deallocate(apThing, false);
     }
     return BSContainer::Continue;
 }
@@ -4889,13 +4816,6 @@ int BSContainer_ArrayElementDeleter_operator_call_CombatPathingDebugData(void* a
 
 // @f4 0x1411f2be0
 namespace ns_AutoRegisterCombatObject_CombatPathingDebugData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -4911,9 +4831,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_CombatPathingDebug
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -4922,18 +4840,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_CombatPathingDebug
 // @f4 0x1411f2c30
 namespace ns_AutoRegisterCombatObject_CombatPathingSearchArea_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class CombatPathingSearchArea;
@@ -4979,12 +4889,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<CombatPathingDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -4992,10 +4896,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathingDebugData_Scalar
 {
     object->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5012,12 +4913,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<CombatPathingRequestAdapter, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -5025,10 +4920,7 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_CombatPathingRequestAdapter_S
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -5045,12 +4937,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<CombatPathingRequestMultiGoal, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -5058,10 +4944,7 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_CombatPathingRequestMultiGoal
 {
     object->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5078,12 +4961,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<CombatPathingRequestStandard, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -5091,10 +4968,7 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_CombatPathingRequestStandard_
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -5111,11 +4985,6 @@ struct AutoRegisterCreator
 };
 
 extern const unsigned char IBSTCreator_CombatObjectBase_vftable[];  // IBSTCreator<CombatObjectBase>::`vftable'
-extern unsigned char MemoryManager_Instance_cbuffer[];        // memory manager initialization buffer
-extern unsigned int MemoryManager_Instance_uiinitFence;           // memory manager initialization fence
-
-extern void MemoryManager_Deallocate(void* buffer, const void* memory, bool aligned);  // MemoryManager::Deallocate
-extern void MemoryManager_UpdateInitState(void* buffer, unsigned int* fence);              // MemoryManager::UpdateInitState
 
 AutoRegisterCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatPathingSearchArea(AutoRegisterCreator* self, int flags)
 {
@@ -5123,9 +4992,7 @@ AutoRegisterCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatPathingSearc
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -5134,11 +5001,6 @@ AutoRegisterCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatPathingSearc
 // @f4 0x1411f2e10
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatPathingDebugData {
 extern const unsigned char IBSTCreator_CombatObjectBase_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_Deallocate(unsigned char* a1, void* a2, bool a3);
-extern void MemoryManager_UpdateInitState(unsigned char* a1, unsigned* a2);
 
 // Scalar deleting destructor of AutoRegisterFactory<BSTDerivedCreator<
 // CombatPathingDebugData, CombatObjectBase>, BSTCreateFactoryManager<
@@ -5152,9 +5014,7 @@ CombatFactoryRegistrar* AutoRegisterFactory_scalar_deleting_dtor_CombatPathingDe
     self->vftable = IBSTCreator_CombatObjectBase_vftable;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -5162,13 +5022,6 @@ CombatFactoryRegistrar* AutoRegisterFactory_scalar_deleting_dtor_CombatPathingDe
 
 // @f4 0x1411f2e60
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatPathingRequestAdapter {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -5184,9 +5037,7 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -5194,13 +5045,6 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x1411f2eb0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatPathingRequestMultiGoal {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -5216,9 +5060,7 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -5226,13 +5068,6 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x1411f2f00
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatPathingRequestStandard {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -5248,9 +5083,7 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -5258,13 +5091,6 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x1411f2f50
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatPathingSearchArea {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -5280,9 +5106,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -5290,12 +5114,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x1411f2fa0
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_CombatPathingRequestMultiGoal {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IPathBuilderFactoryBase, vtable slot 0 is its scalar deleting destructor)
 class IPathBuilderFactoryBase
 {
@@ -5309,9 +5127,7 @@ void* IPathBuilderFactoryBase::AutoRegisterPathBuilderFactory_scalar_deleting_dt
 {
 	this->IPathBuilderFactoryBase::~IPathBuilderFactoryBase();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -5319,12 +5135,6 @@ void* IPathBuilderFactoryBase::AutoRegisterPathBuilderFactory_scalar_deleting_dt
 
 // @f4 0x1411f2ff0
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_CombatPathingRequestStandard {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IPathBuilderFactoryBase, vtable slot 0 is its scalar deleting destructor)
 class IPathBuilderFactoryBase
 {
@@ -5338,9 +5148,7 @@ void* IPathBuilderFactoryBase::AutoRegisterPathBuilderFactory_scalar_deleting_dt
 {
 	this->IPathBuilderFactoryBase::~IPathBuilderFactoryBase();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -5353,11 +5161,6 @@ namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatP
 // // src: PDB 1.10.155
 
 extern const unsigned char IBSTCreator_BSPathingRequest_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_Deallocate(void* a1, void* a2, bool a3);
-extern "C" void MemoryManager_UpdateInitState(void* a1, unsigned* a2);
 
 struct PathingFactoryHolder
 {
@@ -5369,9 +5172,7 @@ PathingFactoryHolder* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dto
     thisPtr->vftable = IBSTCreator_BSPathingRequest_vftable;
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, false);
+        MemoryManager::Instance().Deallocate(thisPtr, false);
     }
     return thisPtr;
 }
@@ -5379,13 +5180,6 @@ PathingFactoryHolder* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dto
 
 // @f4 0x1411f3090
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatPathingRequestMultiGoal {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -5401,9 +5195,7 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterSmartPtrDerivedPathingType_scal
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -5411,13 +5203,6 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterSmartPtrDerivedPathingType_scal
 
 // @f4 0x1411f30e0
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatPathingRequestStandard {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -5433,9 +5218,7 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterSmartPtrDerivedPathingType_scal
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -5452,12 +5235,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatPathingDebugData, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -5465,10 +5242,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathingDebugData_ScalarDe
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -5485,12 +5259,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatPathingRequestAdapter, BSPathingRequest>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -5498,10 +5266,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_CombatPathingRequestAdapter_Sca
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -5518,12 +5283,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatPathingRequestMultiGoal, BSPathingRequest>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -5531,10 +5290,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_CombatPathingRequestMultiGoal_S
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -5551,12 +5307,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatPathingRequestStandard, BSPathingRequest>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -5564,10 +5314,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_CombatPathingRequestStandard_Sc
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -5575,11 +5322,6 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_CombatPathingRequestStandard_Sc
 
 // @f4 0x1411f3270
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathingSearchArea {
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 template<class Product>
 class IBSTCreator
@@ -5599,9 +5341,7 @@ SearchAreaCreator* SearchAreaCreator::BSTDerivedCreator_scalar_deleting_dtor_Com
     this->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5609,22 +5349,14 @@ SearchAreaCreator* SearchAreaCreator::BSTDerivedCreator_scalar_deleting_dtor_Com
 
 // @f4 0x1411f32c0
 namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatNavmeshSearch_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel(void* apArg1, int apArg2)
 {
     CombatNavmeshSearch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5632,22 +5364,14 @@ void* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyMultiGoal
 
 // @f4 0x1411f3320
 namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatNavmeshSearch_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard(void* apArg1, int apArg2)
 {
     CombatNavmeshSearch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5655,22 +5379,14 @@ void* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyMultiGoal
 
 // @f4 0x1411f3380
 namespace ns_CombatNavmeshSearchTunnel_scalar_deleting_dtor_CombatPathingGoalPolicyMultiGoal {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatNavmeshSearch_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatNavmeshSearchTunnel_scalar_deleting_dtor_CombatPathingGoalPolicyMultiGoal(void* apArg1, int apArg2)
 {
     CombatNavmeshSearch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5678,10 +5394,6 @@ void* CombatNavmeshSearchTunnel_scalar_deleting_dtor_CombatPathingGoalPolicyMult
 
 // @f4 0x1411f33e0
 namespace ns_CombatPathBuilderT_scalar_deleting_dtor_CombatPathingGoalPolicyMultiGoal {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct CombatRayCastPath
 {
 	char data[0x8];
@@ -5701,9 +5413,7 @@ CombatPathBuilderT* CombatPathBuilderT_scalar_deleting_dtor_CombatPathingGoalPol
 	CombatPathBuilder_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -5711,22 +5421,14 @@ CombatPathBuilderT* CombatPathBuilderT_scalar_deleting_dtor_CombatPathingGoalPol
 
 // @f4 0x1411f3450
 namespace ns_CombatPathingDebugData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatPathingDebugData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatPathingDebugData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatPathingDebugData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5734,10 +5436,6 @@ void* CombatPathingDebugData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1411f34b0
 namespace ns_CombatPathingLocationWeightedGoal_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingLocation_dtor(void*, int);
 
 void* CombatPathingLocationWeightedGoal_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -5745,11 +5443,7 @@ void* CombatPathingLocationWeightedGoal_scalar_deleting_dtor(void* apArg1, int a
     BSPathingLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5757,22 +5451,14 @@ void* CombatPathingLocationWeightedGoal_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x1411f3510
 namespace ns_CombatPathingRequest_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatPathingRequest_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatPathingRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatPathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5796,11 +5482,7 @@ struct BSPathingRequest
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* CombatPathingRequest_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatPathingRequestAdapter_scalar_deleting_dtor(CombatPathingRequestAdapter* apArg1, int apArg2)
 {
@@ -5815,11 +5497,7 @@ void* CombatPathingRequestAdapter_scalar_deleting_dtor(CombatPathingRequestAdapt
     CombatPathingRequest_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5827,13 +5505,6 @@ void* CombatPathingRequestAdapter_scalar_deleting_dtor(CombatPathingRequestAdapt
 
 // @f4 0x1411f35f0
 namespace ns_CombatPathingRequestMultiGoal_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct CombatPathingRequestMultiGoal
 {
     void CombatPathingRequestMultiGoal_dtor();
@@ -5845,9 +5516,7 @@ CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::CombatPathingReque
     CombatPathingRequestMultiGoal_dtor();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5855,22 +5524,14 @@ CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::CombatPathingReque
 
 // @f4 0x1411f3650
 namespace ns_CombatPathingRequestStandard_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatPathingRequest_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatPathingRequestStandard_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatPathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5878,22 +5539,14 @@ void* CombatPathingRequestStandard_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x1411f36b0
 namespace ns_CombatPathingDebugData_PathData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatPathingDebugData_PathData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatPathingDebugData_PathData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatPathingDebugData_PathData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6154,11 +5807,6 @@ void BSTArray_CombatPathingLocationWeightedGoal_BSTArrayHeapAllocator_Clear(BSTA
 
 // @f4 0x1411f48e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatPathingRequestAdapter_BSPathingRequest_Create {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
-
 class BSPathingRequest_ctor_
 {
 public:
@@ -6190,9 +5838,7 @@ public:
     CombatPathingRequestAdapter() throw() {}
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     virtual void Dummy0();
 
@@ -6215,14 +5861,9 @@ BSPathingRequest* BSTDerivedCreator<CombatPathingRequestAdapter, BSPathingReques
 
 // @f4 0x1411f4980  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatPathingRequestMultiGoal_BSPathingRequest_Create {
-class MemoryManager;
 class CombatPathingRequestMultiGoal;
 class BSPathingRequest;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal_ctor(void* storage);
 
 template <class Derived, class Base>
@@ -6239,12 +5880,9 @@ public:
 CombatPathingRequestMultiGoal* BSTDerivedCreator<CombatPathingRequestMultiGoal, BSPathingRequest>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x1a0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return CombatPathingRequestMultiGoal_ctor(storage);
     }
@@ -6254,11 +5892,6 @@ CombatPathingRequestMultiGoal* BSTDerivedCreator<CombatPathingRequestMultiGoal, 
 
 // @f4 0x1411f49d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatPathingRequestStandard_BSPathingRequest_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class BSPathingAvoidNodeArray;
 
 
@@ -6340,9 +5973,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x1411f49d0
 BSPathingRequest* BSTDerivedCreator<CombatPathingRequestStandard, BSPathingRequest>::Create() const {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CombatPathingRequestStandard), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(CombatPathingRequestStandard), 0, false);
     return new (storage) CombatPathingRequestStandard;
 }
 }   // namespace ns_BSTDerivedCreator_CombatPathingRequestStandard_BSPathingRequest_Create
@@ -6376,13 +6007,8 @@ namespace ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMulti
 // CombatPathBuilderT, virtual slot 6: makes the navmesh search for this
 // builder. Mode 0 makes the plain search; modes 1-3 make the tunnel search.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 // vtable of CombatNavmeshSearchTunnel<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>
 extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyMultiGoal;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
 struct CombatPathingRequest
 {
@@ -6410,9 +6036,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     {
     case 0:
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x210, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x210, 0, false);
             if (memory)
                 return CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard(memory, self, &self->spRequest);
             return 0;
@@ -6421,9 +6045,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     case 2:
     case 3:
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x218, 0, false);
+            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager::Instance().Allocate(0x218, 0, false);
             if (search)
             {
                 CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel(search, self, &self->spRequest);

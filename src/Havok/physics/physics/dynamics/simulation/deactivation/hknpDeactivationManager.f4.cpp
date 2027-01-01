@@ -314,7 +314,7 @@ void hknpDeactivationManager::deactivateIsland(
       motion.m_linearVelocity.setZero();
     }
     body.m_indexIntoActiveListOrDeactivatedIslandId = islandId.value();
-    body.m_aabb = previous[static_cast<unsigned>(id.m_value)];
+    body.m_aabb = previous[id.m_value];
     if (all || m_world->getEventDispatcher()->hasActivationSignal(id)) {
       hknpBodyActivationEvent event(id);
       tl.m_commandWriter->exec(event);

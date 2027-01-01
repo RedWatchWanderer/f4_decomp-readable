@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ImageSpaceEffectParam.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "types/BSTriShape.h"
 #include "types/ImageSpaceTexture.h"
 
@@ -80,11 +80,6 @@ extern "C" void ImageSpaceEffectHDR_dtor(ImageSpaceEffectHDR* self)
 
 // @f4 0x142868af0  bsshader/ImageSpaceEffectHDR.cpp:115
 namespace ns_ImageSpaceEffectHDR_Setup {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int* state);
-void* MemoryManager_Allocate(MemoryManager*, size_t size, unsigned alignment, bool aligned);
-
 struct ShaderPass;
 struct ShaderBase {
     char shaderState[0x118];
@@ -140,9 +135,7 @@ extern const float fDownSample1024[];
 extern const float fDownSample1024NoFiltering[];
 
 static inline ShaderPass* NewShaderPass() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(0x90, 0, false);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
@@ -348,10 +341,6 @@ bool ImageSpaceEffectHDR::UpdateParams(ImageSpaceEffectParam*)
 }   // namespace ns_ImageSpaceEffectHDR_UpdateParams
 
 // @f4 0x142869d20
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectHDR_dtor(void*, int);
 
 void* ImageSpaceEffectHDR_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -359,11 +348,7 @@ void* ImageSpaceEffectHDR_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectHDR_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -395,7 +380,7 @@ void ImageSpaceTexture::AcquireTarget()
 	if ((int)u102 >= 0)
 	{
 	unsigned char isAcquiredRenderTarget = BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(BSGraphics_gRenderTargetManager, u102);
-	unsigned char v1 = !(unsigned char)isAcquiredRenderTarget;
+	unsigned char v1 = !isAcquiredRenderTarget;
 	AcquiredTarget = v1;
 	if (!v1)
 	{
@@ -408,7 +393,7 @@ void ImageSpaceTexture::AcquireTarget()
 	if ((int)u142 >= 0)
 	{
 	unsigned char isAcquiredDepthStencil = BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(BSGraphics_gRenderTargetManager, u142);
-	unsigned char v3 = !(unsigned char)isAcquiredDepthStencil;
+	unsigned char v3 = !isAcquiredDepthStencil;
 	AcquiredTarget = v3;
 	if (!v3)
 	{
@@ -421,7 +406,7 @@ void ImageSpaceTexture::AcquireTarget()
 	if ((int)u182 >= 0)
 	{
 	unsigned char isAcquiredDepthStencil2 = BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(BSGraphics_gRenderTargetManager, u182);
-	unsigned char v5 = !(unsigned char)isAcquiredDepthStencil2;
+	unsigned char v5 = !isAcquiredDepthStencil2;
 	AcquiredTarget = v5;
 	if (v5)
 	{

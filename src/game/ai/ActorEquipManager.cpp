@@ -277,15 +277,14 @@ void ActorEquipManager_UnequipItem(unsigned __int64 auiArg0, unsigned __int64 ap
 {
 	if (apActor)
 	{
-	TESForm* v0 = arEquippedItem->Item_pObject;
 	if (arEquippedItem->Item_pObject->cFormType == SPEL_ID)
 	{
 	unsigned __int64 u102 = arEquippedItem->pEquipSlot;
-	ActorEquipManager_UnequipSpell_BGSEquipSlot(auiArg0, apActor, v0, arEquippedItem->pEquipSlot);
+	ActorEquipManager_UnequipSpell_BGSEquipSlot(auiArg0, apActor, arEquippedItem->Item_pObject, arEquippedItem->pEquipSlot);
 	return;
 	}
 	unsigned __int64 u103 = arEquippedItem->pEquipSlot;
-	ActorEquipManager_UnequipObject(auiArg0, apActor, arEquippedItem, (unsigned int)abQueueEquip | 0xffffffff, arEquippedItem->pEquipSlot, 0xffffffff, (unsigned char)abQueueEquip, 1, 0, 0, 0);
+	ActorEquipManager_UnequipObject(auiArg0, apActor, arEquippedItem, abQueueEquip | 0xffffffff, arEquippedItem->pEquipSlot, 0xffffffff, (unsigned char)abQueueEquip, 1, 0, 0, 0);
 	}
 }
 }   // namespace ns_ActorEquipManager_UnequipItem
@@ -353,7 +352,7 @@ void ActorEquipManager_ToggleEquipSpell(unsigned __int64 auiArg0, Actor* apActor
 	v1 = desiredEquipSlot;
 	}
 	unsigned int esource = Actor_GetMagicCastingSource_BGSEquipSlot(apActor, v1);
-	if (apActor->a3e8[(int)((unsigned int)esource)] != apSpell)
+	if (apActor->a3e8[(int)(esource)] != apSpell)
 	{
 	unsigned __int64 selectedSpellPower = Actor_GetSelectedSpellPower(apActor);
 	if (selectedSpellPower != apSpell)
@@ -1139,55 +1138,55 @@ void ActorEquipManager_RestoreLastOneHandItem(__int64 self, Actor* apEquipper, l
     if ((__int64)(apEquipper) != (__int64)0) {
         v1006 = apEquipper;
         v1007 = arLastHandItem->pObject;
-        v1008 = (__int64)((__int64)(apSlot));
+        v1008 = apSlot;
         v1009 = arLastHandItem;
-        v1010 = (__int64)((__int64)(self));
+        v1010 = self;
         if (v1007 != (__int64)0) {
-            if ((__int64)(apSlot) != (__int64)0) {
-                if ((unsigned char)v1007->cFormType == (unsigned char)25) {
-                    v1011 = (__int64)((__int64)(apSlot));
+            if (apSlot != (__int64)0) {
+                if (v1007->cFormType == (unsigned char)25) {
+                    v1011 = apSlot;
                     v1012 = v1006;
-                    esource = (int)Actor_GetMagicCastingSource_BGSEquipSlot((__int64)(v1012), (__int64)(v1011));
+                    esource = Actor_GetMagicCastingSource_BGSEquipSlot((__int64)(v1012), v1011);
                     v1026 = v1009->pObject;
                     v1027 = v1006;
-                    v1028 = (unsigned int)(esource);
-                    v1029 = (__int64)(v1010);
-                    ActorEquipManager_EquipSpell_MagicSystem((__int64)(v1029), (__int64)(v1027), (__int64)(v1026), (int)((int)(v1028)));
+                    v1028 = esource;
+                    v1029 = v1010;
+                    ActorEquipManager_EquipSpell_MagicSystem(v1029, (__int64)(v1027), (__int64)(v1026), (int)(v1028));
                     goto LCopy;
                 }
                 if ((__int64)v1006->pInventoryList != (__int64)0) {
-                    v1043 = (unsigned int)((unsigned int)0);
+                    v1043 = (unsigned int)0;
                     v1044 = v1006;
-                    bequipped = (unsigned char)TESObjectREFR_WearingObject((__int64)(v1044), (__int64)(v1007), (int)((int)(v1043)));
+                    bequipped = TESObjectREFR_WearingObject((__int64)(v1044), (__int64)(v1007), (int)(v1043));
                     v1058 = v1009->pObject;
                     v1059 = v1006;
                     v1060 = (unsigned int)(bequipped);
                     iitemCount = TESObjectREFR_GetInventoryObjectCount((__int64)(v1059), (__int64)(v1058));
-                    if ((int)(iitemCount) > (int)0) {
+                    if (iitemCount > 0) {
                         if ((unsigned char)(v1060) != (unsigned char)0) {
-                            if ((int)(iitemCount) <= (int)1) goto LocalL;
+                            if (iitemCount <= 1) goto LocalL;
                         }
                         v1074 = v1009;
                         v1075 = v1006;
-                        uistack = (int)TESObjectREFR_GetInventoryItemStack((__int64)(v1075), (__int64)(v1074));
-                        v1089 = (unsigned int)((unsigned int)0);
+                        uistack = TESObjectREFR_GetInventoryItemStack((__int64)(v1075), (__int64)(v1074));
+                        v1089 = (unsigned int)0;
                         v1090 = v1009;
-                        v1091 = (unsigned int)((uistack == (unsigned int)(-1)) ? v1089 : uistack);
+                        v1091 = (uistack == (unsigned int)(-1)) ? v1089 : uistack;
                         v1092 = v1006;
-                        v1093 = (__int64)(v1010);
-                        v1094 = (unsigned int)(v1091);
-                        ActorEquipManager_EquipObject((__int64)(v1093), (__int64)(v1092), (__int64)(v1090), (int)((int)(v1094)), (int)((int)1), (__int64)(v1008), (unsigned char)((unsigned char)(v1089)), (unsigned char)((unsigned char)(v1089)), (unsigned char)((unsigned char)1), (unsigned char)((unsigned char)(v1089)), (unsigned char)((unsigned char)(v1089)));
+                        v1093 = v1010;
+                        v1094 = v1091;
+                        ActorEquipManager_EquipObject(v1093, (__int64)(v1092), (__int64)(v1090), (int)(v1094), 1, v1008, (unsigned char)(v1089), (unsigned char)(v1089), (unsigned char)1, (unsigned char)(v1089), (unsigned char)(v1089));
                     }
                     LocalL:;
                 }
             }
         }
         LCopy:;
-        v1109 = (__int64)((__int64)&lframe);
-        v1110 = (__int64)(*(__int64*)((char*)(v1109) + 24));
-        v1111 = (__int64)(*(__int64*)((char*)(v1109) + 32));
-        v1112 = (__int64)(*(__int64*)((char*)(v1109) + 40));
-        v_w_rsp = (__int64)(v1109);
+        v1109 = (__int64)&lframe;
+        v1110 = *(__int64*)((char*)(v1109) + 24);
+        v1111 = *(__int64*)((char*)(v1109) + 32);
+        v1112 = *(__int64*)((char*)(v1109) + 40);
+        v_w_rsp = v1109;
     }
     return;
 }
@@ -1376,7 +1375,7 @@ unsigned int ActorEquipManager_lambda_919b325d_operator_call(Object* apThis)
 {
 	Type2_28* p282 = apThis->p28;
 	unsigned __int64 r0 = BGSEquipSlot_GetBaseSlot(apThis->p20->u0);
-	ActorEquipManager_UnequipObject(apThis->u0, apThis->p8->u0, apThis->u10, apThis->p18->u0, r0, 0xffffffff, (unsigned char)p282->u0, 0, 1, 0, 0);
+	ActorEquipManager_UnequipObject(apThis->u0, apThis->p8->u0, apThis->u10, apThis->p18->u0, r0, 0xffffffff, p282->u0, 0, 1, 0, 0);
 	return BSContainer::Continue;
 }
 }   // namespace ns_ActorEquipManager_lambda_919b325d_operator_call
@@ -1416,7 +1415,6 @@ struct Local10
 
 class TBO_InstanceData
 {
-
 public:
 	virtual ~TBO_InstanceData();
 	volatile long uiRefCount;
@@ -1448,7 +1446,7 @@ void ActorEquipManager_DoEquip(void*, unsigned __int64 auiArg1, BGSObjectInstanc
 	if (v0)
 	{
 	unsigned int esource = Actor_GetMagicCastingSource_BGSEquipSlot(auiArg1, v0);
-	Actor_SetSelectedSpell(auiArg1, (unsigned int)esource, aObject->pObject);
+	Actor_SetSelectedSpell(auiArg1, esource, aObject->pObject);
 	}
 	}
 	Type2_0* v1 = aObject->pObject;
@@ -1478,9 +1476,9 @@ void ActorEquipManager_DoEquip_SpellItem_MagicEquipParams(uint64_t self, uint64_
 {
     if (apEquipper != 0) {
         if (apSpell != 0) {
-            const BGSEquipSlot* value261 = arParams->pEquipSlot;
-            if (value261 != 0) {
-                const uint64_t callResult371 = Actor_GetMagicCastingSource_BGSEquipSlot(apEquipper, reinterpret_cast<uint64_t>(value261));
+            const BGSEquipSlot* equipSlot = arParams->pEquipSlot;
+            if (equipSlot != 0) {
+                const uint64_t callResult371 = Actor_GetMagicCastingSource_BGSEquipSlot(apEquipper, reinterpret_cast<uint64_t>(equipSlot));
                 Actor_SetSelectedSpell(apEquipper, static_cast<uint32_t>(callResult371), apSpell);
                 const uint64_t value551 = TESObjectREFR_pPlayerRefr;
                 if (apEquipper == value551) {
@@ -2278,7 +2276,6 @@ ForEachResult LocalBSTArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach
 
 // @f4 0x140e1f2d0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598 {
-
 struct EquippedItem
 {
     void* Item_pObject;
@@ -2334,7 +2331,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator::BSTArray_EquippedItem_BSScrapAr
         if (spell != 0)
         {
             void* object = it->Item_pObject;
-            if (*(uint8_t*)((uint8_t*)object + 0x1a) == 0x19)
+            if (*((uint8_t*)object + 0x1a) == 0x19)
             {
                 ActorEquipManager_UnequipSpell_BGSEquipSlot(actor, spell, object, it->pEquipSlot);
             }
@@ -2897,7 +2894,7 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
     lambda_0dd7b510* v1005;
     __int64 v1006;
     layout::BGSEquipSlot* v1007;
-    unsigned int v1008;
+    unsigned int flags;
     unsigned int v1009;
     unsigned char v1010;
     __int64 v1011;
@@ -2911,7 +2908,7 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
     unsigned int v1023;
     unsigned int v1032;
     unsigned int v1037;
-    layout::ActorValueInfo* v1041;
+    layout::ActorValueInfo* conditionActorValue;
     unsigned int v1042;
     __int64 v1043;
 
@@ -2927,17 +2924,17 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
     unsigned char t2;
     ;
     v1005 = arFunctor;
-    v1006 = (__int64)((__int64)(arCheckSlotFunctor));
+    v1006 = arCheckSlotFunctor;
     v1007 = self;
-    if ((int)self->ParentSlotA.iSize != (int)0) {
-        v1008 = (unsigned int)(static_cast<int>(self->uiFlags));
-        v1009 = (unsigned int)(v1008 >> (int)1);
+    if ((int)self->ParentSlotA.iSize != 0) {
+        flags = (unsigned int)(static_cast<int>(self->uiFlags));
+        v1009 = flags >> 1;
         v1010 = (unsigned char)(~(unsigned char)(v1009));
         t2 = (unsigned char)(v1010 & (unsigned char)1);
         if (t2 != (unsigned char)0) {
             v1011 = (unsigned int)(static_cast<int>(self->ParentSlotA.iSize));
             ;
-            v1013 = (unsigned int)((int)1);
+            v1013 = (unsigned int)(1);
             ;
             v1014 = (__int64)(((BA_cee7*)((char*)((__int64)(self)) + 32))->begin()); v1012 = (__int64)(((BA_cee7*)((char*)((__int64)(self)) + 32))->end());
             ;
@@ -2948,44 +2945,44 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
             ;
             if (v1014 != v1012) {
                 LocalL:;
-                v1016 = (__int64)(*(__int64*)((char*)(v1014)));
+                v1016 = *(__int64*)((char*)(v1014));
                 v1017 = v1005;
-                v1018 = (__int64)(v1006);
-                v1023 = (int)BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510(reinterpret_cast<layout::BGSEquipSlot*>((__int64)(v1016)), (__int64)(v1018), v1017);
-                v1013 = (unsigned int)(v1023);
+                v1018 = v1006;
+                v1023 = BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510(reinterpret_cast<layout::BGSEquipSlot*>(v1016), v1018, v1017);
+                v1013 = v1023;
                 if (v1023 == (unsigned int)1) {
-                    v1014 = (__int64)(v1014 + (__int64)8);
+                    v1014 = v1014 + (__int64)8;
                     if (v1014 != v1012) goto LocalL;
                 }
             }
-            v1032 = (unsigned int)(v1013);
-            return (int)((int)(v1032));
+            v1032 = v1013;
+            return (int)(v1032);
         }
-        v1037 = (unsigned int)((int)1);
-        return (int)((int)(v1037));
+        v1037 = (unsigned int)(1);
+        return (int)(v1037);
     }
-    v1041 = self->pConditionActorValue;
-    v1042 = (unsigned int)((unsigned int)0);
-    if (v1041 != (__int64)0) {
+    conditionActorValue = self->pConditionActorValue;
+    v1042 = (unsigned int)0;
+    if (conditionActorValue != (__int64)0) {
         v1043 = (__int64)(arFunctor->apEquipper);
 
-        crippled = (unsigned char)Actor_IsCrippled((__int64)(((__int64)(*(__int64*)((char*)(v1043))))), (__int64)(v1041));
+        crippled = Actor_IsCrippled((*(__int64*)((char*)(v1043))), (__int64)(conditionActorValue));
         if (crippled != (unsigned char)0) {
             v1058 = (__int64)(v1005->apEquipper);
 
-            inCanUseForCombatFurniture = (unsigned char)ActorUtils_InCanUseForCombatFurniture((__int64)(((__int64)(*(__int64*)((char*)(v1058))))));
-            std::atomic_signal_fence(std::memory_order_seq_cst); v1073 = (unsigned int)(v1042 + (unsigned int)1);
+            inCanUseForCombatFurniture = (unsigned char)ActorUtils_InCanUseForCombatFurniture((*(__int64*)((char*)(v1058))));
+            std::atomic_signal_fence(std::memory_order_seq_cst); v1073 = v1042 + (unsigned int)1;
             if (inCanUseForCombatFurniture == (unsigned char)0) goto LCopy;
         }
     }
-    v1073 = (unsigned int)(v1042);
+    v1073 = v1042;
     LCopy:;
     v1074 = (__int64)(v1005->bcrippled);
-    *(unsigned char*)((char*)(v1074)) = (unsigned char)((unsigned char)(v1073));
+    *(unsigned char*)((char*)(v1074)) = (unsigned char)(v1073);
     v1076 = (__int64)(v1005->bcrippled);
-    v1078 = (unsigned int)((unsigned char)*(unsigned char*)((char*)(v1076)) == (unsigned char)(v1042));
-    v1079 = (unsigned int)(v1078);
-    return (int)((int)(v1079));
+    v1078 = (unsigned int)(*(unsigned char*)((char*)(v1076)) == (unsigned char)(v1042));
+    v1079 = v1078;
+    return (int)(v1079);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510
 
@@ -3001,7 +2998,7 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
     lambda_5a997000* v1005;
     __int64 v1006;
     layout::BGSEquipSlot* v1007;
-    unsigned int v1008;
+    unsigned int flags;
     unsigned int v1009;
     unsigned char v1010;
     __int64 v1011;
@@ -3015,7 +3012,7 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
     unsigned int v1023;
     unsigned int v1032;
     unsigned int v1037;
-    layout::ActorValueInfo* v1041;
+    layout::ActorValueInfo* conditionActorValue;
     unsigned int v1042;
     __int64 v1043;
 
@@ -3031,17 +3028,17 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
     unsigned char t2;
     ;
     v1005 = arFunctor;
-    v1006 = (__int64)((__int64)(arCheckSlotFunctor));
+    v1006 = arCheckSlotFunctor;
     v1007 = self;
-    if ((int)self->ParentSlotA.iSize != (int)0) {
-        v1008 = (unsigned int)(static_cast<int>(self->uiFlags));
-        v1009 = (unsigned int)(v1008 >> (int)1);
+    if ((int)self->ParentSlotA.iSize != 0) {
+        flags = (unsigned int)(static_cast<int>(self->uiFlags));
+        v1009 = flags >> 1;
         v1010 = (unsigned char)(~(unsigned char)(v1009));
         t2 = (unsigned char)(v1010 & (unsigned char)1);
         if (t2 != (unsigned char)0) {
             v1011 = (unsigned int)(static_cast<int>(self->ParentSlotA.iSize));
             ;
-            v1013 = (unsigned int)((int)1);
+            v1013 = (unsigned int)(1);
             ;
             v1014 = (__int64)(((BA_cee7*)((char*)((__int64)(self)) + 32))->begin()); v1012 = (__int64)(((BA_cee7*)((char*)((__int64)(self)) + 32))->end());
             ;
@@ -3052,44 +3049,44 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
             ;
             if (v1014 != v1012) {
                 LocalL:;
-                v1016 = (__int64)(*(__int64*)((char*)(v1014)));
+                v1016 = *(__int64*)((char*)(v1014));
                 v1017 = v1005;
-                v1018 = (__int64)(v1006);
-                v1023 = (int)BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(reinterpret_cast<layout::BGSEquipSlot*>((__int64)(v1016)), (__int64)(v1018), v1017);
-                v1013 = (unsigned int)(v1023);
+                v1018 = v1006;
+                v1023 = BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(reinterpret_cast<layout::BGSEquipSlot*>(v1016), v1018, v1017);
+                v1013 = v1023;
                 if (v1023 == (unsigned int)1) {
-                    v1014 = (__int64)(v1014 + (__int64)8);
+                    v1014 = v1014 + (__int64)8;
                     if (v1014 != v1012) goto LocalL;
                 }
             }
-            v1032 = (unsigned int)(v1013);
-            return (int)((int)(v1032));
+            v1032 = v1013;
+            return (int)(v1032);
         }
-        v1037 = (unsigned int)((int)1);
-        return (int)((int)(v1037));
+        v1037 = (unsigned int)(1);
+        return (int)(v1037);
     }
-    v1041 = self->pConditionActorValue;
-    v1042 = (unsigned int)((unsigned int)0);
-    if (v1041 != (__int64)0) {
+    conditionActorValue = self->pConditionActorValue;
+    v1042 = (unsigned int)0;
+    if (conditionActorValue != (__int64)0) {
         v1043 = (__int64)(arFunctor->apEquipper);
 
-        crippled = (unsigned char)Actor_IsCrippled((__int64)(((__int64)(*(__int64*)((char*)(v1043))))), (__int64)(v1041));
+        crippled = Actor_IsCrippled((*(__int64*)((char*)(v1043))), (__int64)(conditionActorValue));
         if (crippled != (unsigned char)0) {
             v1058 = (__int64)(v1005->apEquipper);
 
-            inCanUseForCombatFurniture = (unsigned char)ActorUtils_InCanUseForCombatFurniture((__int64)(((__int64)(*(__int64*)((char*)(v1058))))));
-            std::atomic_signal_fence(std::memory_order_seq_cst); v1073 = (unsigned int)(v1042 + (unsigned int)1);
+            inCanUseForCombatFurniture = (unsigned char)ActorUtils_InCanUseForCombatFurniture((*(__int64*)((char*)(v1058))));
+            std::atomic_signal_fence(std::memory_order_seq_cst); v1073 = v1042 + (unsigned int)1;
             if (inCanUseForCombatFurniture == (unsigned char)0) goto LCopy;
         }
     }
-    v1073 = (unsigned int)(v1042);
+    v1073 = v1042;
     LCopy:;
     v1074 = (__int64)(v1005->bcrippled);
-    *(unsigned char*)((char*)(v1074)) = (unsigned char)((unsigned char)(v1073));
+    *(unsigned char*)((char*)(v1074)) = (unsigned char)(v1073);
     v1076 = (__int64)(v1005->bcrippled);
-    v1078 = (unsigned int)((unsigned char)*(unsigned char*)((char*)(v1076)) == (unsigned char)(v1042));
-    v1079 = (unsigned int)(v1078);
-    return (int)((int)(v1079));
+    v1078 = (unsigned int)(*(unsigned char*)((char*)(v1076)) == (unsigned char)(v1042));
+    v1079 = v1078;
+    return (int)(v1079);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000
 

@@ -56,14 +56,14 @@ void* Scaleform_GFx_DataAllocator_OverflowAlloc(void*, int, void*);
 void* LoadProcess::AllocTag()
 {
     Scaleform_GFx_AS3_DoAbc* value6;
-    if ((unsigned __int64)((unsigned __int64)pLoadData->TagMemAllocator_BytesLeft) >= 0x10)
+    if ((unsigned __int64)pLoadData->TagMemAllocator_BytesLeft >= 0x10)
     {
         LoadTaskData* value = pLoadData;
-        void* value2 = pLoadData->TagMemAllocator_BytesLeft;
-        void* value3 = pLoadData->TagMemAllocator_pCurrent;
+        void* bytesLeft = pLoadData->TagMemAllocator_BytesLeft;
+        void* oldCurrent = pLoadData->TagMemAllocator_pCurrent;
         pLoadData->TagMemAllocator_pCurrent = (Object3*)&pLoadData->TagMemAllocator_pCurrent->m10;
-        value->TagMemAllocator_BytesLeft = ((uint8_t*)value2 - 0x10);
-        value6 = (Scaleform_GFx_AS3_DoAbc*)value3;
+        value->TagMemAllocator_BytesLeft = ((uint8_t*)bytesLeft - 0x10);
+        value6 = (Scaleform_GFx_AS3_DoAbc*)oldCurrent;
     }
     else
     {
@@ -1115,8 +1115,7 @@ void* Scaleform_GFx_AS3Support_CreateASIMEManager(void* apArg1, Scaleform_Ptr_Sc
     void* result = Scaleform_Memory_pGlobalHeap->Alloc(0xe0, 0);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_AS3_IMEManager_ctor(result);
-        apArg2->pObject = result2;
+        apArg2->pObject = Scaleform_GFx_AS3_IMEManager_ctor(result);
         return apArg2;
     }
     apArg2->pObject = 0;
@@ -1199,8 +1198,8 @@ struct vc0 {
 
 void Scaleform_GFx_AS3_DoAbc_ExecuteWithPriority(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->Execute();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->Execute();
 }
 
 // @f4 0x1422eed00  Scaleform/gfx/GFx_LoadProcess.h:486

@@ -1415,7 +1415,7 @@ struct hkRefPtr_hkaAnimation
 
 struct hkArray_short
 {
-    hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -1424,7 +1424,7 @@ struct hkArray_short
 
 struct hkArray_short_hkContainerHeapAllocator_30
 {
-    hkArray_short_hkContainerHeapAllocator_30() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_short_hkContainerHeapAllocator_30() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -1433,7 +1433,7 @@ struct hkArray_short_hkContainerHeapAllocator_30
 
 struct hkArray_short_hkContainerHeapAllocator_40
 {
-    hkArray_short_hkContainerHeapAllocator_40() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_short_hkContainerHeapAllocator_40() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08

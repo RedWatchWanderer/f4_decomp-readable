@@ -24,6 +24,7 @@
 #include "types/ExtraDataList.h"
 #include "types/BGSEquipSlot.h"
 #include "enums/BSContainer.h"
+#include "MemoryManager.h"
 
 // @f4 0x1401a5bb0  shared/misc/BGSInventoryItem.cpp:828
 namespace ns_BGSInventoryItem_Stack_InitLoadGame {
@@ -258,28 +259,6 @@ void BGSInventoryItem::Stack::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x1401a5db0  shared/misc/BGSInventoryItem.cpp:51
 namespace ns_BGSInventoryItem_ctor_ExtraDataList {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 (bound name)
-    void Deallocate(void* block, bool aligned);
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // A reference count kept in the object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BSIntrusiveRefCounted {
 public:
@@ -325,8 +304,8 @@ public:
     public:
         Stack(ExtraDataList* apExtra, unsigned int auiCount) : spExtra(apExtra), uiCount(auiCount), usFlags(0) {}
         virtual ~Stack();
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         BSTSmartPointer<Stack> spNextStack;
         BSTSmartPointer<ExtraDataList> spExtra;
         unsigned int uiCount;
@@ -346,30 +325,6 @@ BGSInventoryItem::BGSInventoryItem(TESBoundObject* apObject, ExtraDataList* apEx
 
 // @f4 0x1401a5f80  shared/misc/BGSInventoryItem.cpp:87
 namespace ns_BGSInventoryItem_GetScratchItem {
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager {
-public:
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 class TESBoundObject;
 
 // src: PC_PDB_2019 (class name)
@@ -942,10 +897,6 @@ struct BGSInventoryItem_WriteTextExtra {
     void* pName;
 };
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(void* mm, uint32_t* pId);
-extern void* MemoryManager_Allocate(void* mm, size_t sz, uint32_t align, uint8_t flag);
 extern ExtraTextDisplayData* ExtraDataList_GetTextData(ExtraDataList* sub);
 extern ExtraTextDisplayData* ExtraTextDisplayData_ctor_ExtraDataList(void* mem);
 extern void BaseExtraList_AddExtra(void* sub, ExtraTextDisplayData* e);
@@ -956,10 +907,7 @@ void LocalFn(BGSInventoryItem_WriteTextExtra* self, void* arg2, BGSInventoryItem
     ExtraDataList* rextralist = arStack->spExtra;
     ExtraTextDisplayData* ptextData = ExtraDataList_GetTextData(rextralist);
     if (!ptextData) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, 0);
+        void* mem = MemoryManager::Instance().Allocate(0x48, 0, false);
         ptextData = mem ? ExtraTextDisplayData_ctor_ExtraDataList(mem) : 0;
         {
             ScopedWriteLock guard(&rextralist->ExtraRWLock);
@@ -976,26 +924,6 @@ void LocalFn(BGSInventoryItem_WriteTextExtra* self, void* arg2, BGSInventoryItem
 // @f4 0x1401a8280  shared/misc/BGSInventoryItem.cpp:1437
 namespace ns_BGSInventoryItem_ModifyModDataFunctor_WriteDataImpl {
 // src: PC_PDB_2019 0x1401a8280
-
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 
 // Holds a read lock for its scope.
 class BSAutoReadLock {
@@ -1156,7 +1084,7 @@ void BGSInventoryItem::ModifyModDataFunctor::WriteDataImpl(TESBoundObject& arBas
     if (!pextra) {
         if (!bAttach)
             return;
-        pextra = new (MemoryManager::GetSingleton().Allocate(sizeof(BGSObjectInstanceExtra), 0, false)) BGSObjectInstanceExtra();
+        pextra = new (MemoryManager::Instance().Allocate(sizeof(BGSObjectInstanceExtra), 0, false)) BGSObjectInstanceExtra();
         rextralist->AddExtra(pextra);
         if (!pextra)
             return;

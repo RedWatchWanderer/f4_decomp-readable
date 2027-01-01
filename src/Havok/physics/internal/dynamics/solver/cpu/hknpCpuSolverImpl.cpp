@@ -162,9 +162,9 @@ struct hknpSpaceSplitter
 {
     static int getLinkIdxUnchecked(short a, short b)
     {
-        short major = static_cast<short>(a >= b ? a : b);
-        short minor = static_cast<short>(a >= b ? b : a);
-        return (static_cast<short>(major + 1) * static_cast<short>(major) >> 1) + minor;
+        short major = a >= b ? a : b;
+        short minor = a >= b ? b : a;
+        return (static_cast<short>(major + 1) * major >> 1) + minor;
     }
 };
 

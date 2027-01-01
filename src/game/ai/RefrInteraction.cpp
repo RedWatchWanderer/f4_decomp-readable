@@ -221,10 +221,9 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
 unsigned char RefrInteraction::IsInteractionTarget(BSPointerHandle_TESObjectREFR* arhTargetRefr)
 {
-	unsigned int v0 = arhTargetRefr->iBits;
-	if (v0 != BSUntypedPointerHandle_21_5_hNull)
+	if (arhTargetRefr->iBits != BSUntypedPointerHandle_21_5_hNull)
 	{
-	if (v0 == hTargetRefr)
+	if (arhTargetRefr->iBits == hTargetRefr)
 	{
 	return 1;
 	}
@@ -439,8 +438,8 @@ public:
 void RefrInteraction_FinishLoadGame(uint64_t self)
 {
     reinterpret_cast<DispatchInterface_c*>(self)->FinishLoadGameImpl();
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-    if (value3 == 0) {
+    const uint8_t synced = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    if (synced == 0) {
         return;
     }
     reinterpret_cast<DispatchInterface_20*>(self)->SyncImpl();
@@ -515,9 +514,9 @@ bool RefrInteraction::GetActor(NiPointer_Actor* arspActor)
         Actor* value3 = arspActor->m_pObject;
         if (tmp != 0)
         {
-            void* value2 = arspActor->m_pObject;
+            void* actor = arspActor->m_pObject;
             _InterlockedIncrement((long*)&tmp->m28);
-            value3 = (Actor*)value2;
+            value3 = (Actor*)actor;
         }
         arspActor->m_pObject = (Actor*)tmp;
         if (value3 != 0)
@@ -1286,10 +1285,10 @@ void RefrInteraction::Desync(TESObjectREFR const & arRef, bool aDeleting)
     int64_t *v1;
     int64_t *spint;
 
-    int64_t v2 = *(int64_t *)(a1 + 0x100);
-    w_self.v = (uint8_t *)(v2 + 0x20);
+    int64_t extraList = *(int64_t *)(a1 + 0x100);
+    w_self.v = (uint8_t *)(extraList + 0x20);
     ((BSReadWriteLock *)(w_self.v))->LockForRead();
-    bool v3 = ((BaseExtraList *)((uint8_t *)(v2 + 8)))->HasExtra(EXTRA_ACTOR_INTERACTION);
+    bool v3 = ((BaseExtraList *)((uint8_t *)(extraList + 8)))->HasExtra(EXTRA_ACTOR_INTERACTION);
     if (w_self.v != nullptr) {
         ((BSReadWriteLock *)(w_self.v))->UnlockRead();
     }
@@ -1889,8 +1888,8 @@ struct vc0 {
 
 void RefrInteraction_BeginInteractionFinalizeImpl(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->SyncImpl();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->SyncImpl();
 }
 
 // @f4 0x140f1dbe0  game/ai/RefrInteraction.cpp:590
@@ -2302,12 +2301,6 @@ bool BSTScatterTableKernel_GetAt_RefrInteraction(BSTScatterTableKernel* table, B
 
 // @f4 0x140f1e3b0
 namespace ns_RefrInteraction_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVSyncQueueObj@@)
 class SyncQueueObj : public BSIntrusiveRefCounted {
 public:
@@ -2326,10 +2319,7 @@ void* ScalarDeletingDestructor(RefrInteraction* object, unsigned int flags)
 {
     object->RefrInteraction::~RefrInteraction();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2337,12 +2327,6 @@ void* ScalarDeletingDestructor(RefrInteraction* object, unsigned int flags)
 
 // @f4 0x140f1e400
 namespace ns_SyncQueueObj_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVSyncQueueObj@@)
 class SyncQueueObj : public BSIntrusiveRefCounted {
 public:
@@ -2355,10 +2339,7 @@ void* ScalarDeletingDestructor(SyncQueueObj* object, unsigned int flags)
 {
     object->SyncQueueObj::~SyncQueueObj();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

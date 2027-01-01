@@ -371,7 +371,7 @@ hkResult hkBsdSocket::setBlocking(hkBool blocking)
 
 hkResult hkBsdSocket::createSocket()
 {
-    ((hkBsdSocket *)this)->close();
+    this->close();
 
     OSVERSIONINFOEXW osvi = { sizeof(OSVERSIONINFOEXW), 0, 0, 0, 0, {0}, 0, 0, 0, 0, 0 };
 
@@ -388,7 +388,7 @@ hkResult hkBsdSocket::createSocket()
 
     DWORD flags = modern ? WSA_FLAG_NO_HANDLE_INHERIT : 0;
     SOCKET s = WSASocketW(AF_INET, SOCK_STREAM, 0, NULL, 0, flags);
-    m_socket = (unsigned __int64)s;
+    m_socket = s;
 
     hkResult r;
     if (s == INVALID_SOCKET) { r = HK_FAILURE; }
@@ -456,7 +456,7 @@ struct hkBool {
 
 hkBool* hkIsDigit(hkBool* self, uint32_t c)
 {
-    self->m_bool = (uint32_t)(c - 0x30) <= 9;
+    self->m_bool = (c - 0x30) <= 9;
     return self;
 }
 }   // namespace ns_hkIsDigit

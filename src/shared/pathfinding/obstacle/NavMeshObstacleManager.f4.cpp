@@ -752,11 +752,11 @@ public:
 void NavMeshObstacleManager::Update()
 {
     uint8_t *self = (uint8_t *)this;
-    uint32_t v5;
+    uint32_t processedTaskCount;
     uint32_t iBackgroundTaskCount;
 
     MemoryContextScope ctx0(0x4b);
-    ((BSReadWriteLock *)((uint8_t *)&UpdateLock))->LockForWrite();
+    ((BSReadWriteLock *)(&UpdateLock))->LockForWrite();
     *(float *)(self + 0x2b0) -= appTimer_fDelta;
     switch (*(int *)(self + 0x2a8)) {
     case 3:
@@ -767,9 +767,9 @@ void NavMeshObstacleManager::Update()
         break;
     case 2:
         if (((NavMeshObstacleManager *)(self))->GetBackgroundTaskCount() != 0) {
-            v5 = ((NavMeshObstacleManager *)(self))->GetProcessedTaskCount();
+            processedTaskCount = ((NavMeshObstacleManager *)(self))->GetProcessedTaskCount();
             iBackgroundTaskCount = ((NavMeshObstacleManager *)(self))->GetBackgroundTaskCount();
-            if (v5 != iBackgroundTaskCount) break;
+            if (processedTaskCount != iBackgroundTaskCount) break;
             if (self[0x2ac] == 0) {
                 ((BSPathManager *)(((uint8_t *)(BSPathManager::QInstance()))))->RequestPause();
                 self[0x2ac] = 1;
@@ -820,7 +820,7 @@ void NavMeshObstacleManager::Update()
             ((NavMeshObstacleManager *)(self))->ProcessActivatedObstacles();
         }
         ((NavMeshObstacleManager *)(self))->ProcessMovingReferences();
-        v5 = ((NavMeshObstacleManager *)(self))->GetProcessedTaskCount();
+        processedTaskCount = ((NavMeshObstacleManager *)(self))->GetProcessedTaskCount();
         iBackgroundTaskCount = ((NavMeshObstacleManager *)(self))->GetBackgroundTaskCount();
         if ((int)(*(uint32_t *)(self + 0x24c) - *(uint32_t *)(self + 0x250)) != 0) {
             if (iBackgroundTaskCount != 0) goto chk;
@@ -829,7 +829,7 @@ void NavMeshObstacleManager::Update()
             if (iBackgroundTaskCount == 0) break;
         }
     chk:
-        if (iBackgroundTaskCount != v5) break;
+        if (iBackgroundTaskCount != processedTaskCount) break;
     ready:
         if (0.0f >= *(float *)(self + 0x2b0)) {
             if (self[0x2ac] == 0) {
@@ -840,7 +840,7 @@ void NavMeshObstacleManager::Update()
         }
         break;
     }
-    ((BSReadWriteLock *)((uint8_t *)&UpdateLock))->UnlockWrite();
+    ((BSReadWriteLock *)(&UpdateLock))->UnlockWrite();
 }
 }   // namespace ns_NavMeshObstacleManager_Update
 

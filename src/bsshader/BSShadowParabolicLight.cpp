@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428dad50  bsshader/BSShadowParabolicLight.cpp:132
 namespace ns_BSShadowParabolicLight_dtor {
@@ -49,9 +50,9 @@ uint64_t BSShadowParabolicLight_dtor(uint64_t self)
     }
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     *reinterpret_cast<uint64_t*>(value521 + 0xe0) = static_cast<uint64_t>(0);
-    const uint32_t value681 = *reinterpret_cast<const uint32_t*>(self + 0x190);
+    const uint32_t shadowMapCount = *reinterpret_cast<const uint32_t*>(self + 0x190);
     *reinterpret_cast<uint64_t*>(self + 0x140) = static_cast<uint64_t>(0);
-    if (value681 == 2) {
+    if (shadowMapCount == 2) {
         const uint64_t value841 = *reinterpret_cast<const uint64_t*>(self + 0x198);
         *reinterpret_cast<uint64_t*>(value841 + 0x1d0) = static_cast<uint64_t>(0);
     }
@@ -268,10 +269,6 @@ bool BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl(void* aHandle)
 }   // namespace ns_BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl
 
 // @f4 0x1428db8d0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShadowParabolicLight_dtor(void*, int);
 
 void* BSShadowParabolicLight_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -279,11 +276,7 @@ void* BSShadowParabolicLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShadowParabolicLight_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

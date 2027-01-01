@@ -8,7 +8,6 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "shared/BSTArrayIterator.h"
-#include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/BSTValueEventSourceSingleton.h"
 #include "shared/BSTValueState.h"
 #include "shared/CanDisplayNextHUDMessage.h"
@@ -36,6 +35,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -84,6 +84,13 @@ bool HUDMessagesModel_lambda_4b841932_operator_call(void* context, Entry** aHand
 
 // @f4 0x140a48780  game/interface/hud/HUDMessagesModel.cpp:36
 namespace ns_HUDMessagesModel_ctor {
+struct BSTObjectArenaHeapAlloc {
+public:
+    BSTObjectArenaHeapAlloc() {}
+    ~BSTObjectArenaHeapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
+};
 struct ClearHUDMessagesEvent;
 struct HUDModeEvent;
 
@@ -1823,12 +1830,6 @@ void HUDMessageDisplayDataEvent_dtor(HUDMessageDisplayDataEvent* optional)
 
 // @f4 0x140a4b090
 namespace ns_BSTEventSink_HUDInventoryChangeMessageEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct HUDInventoryChangeMessageEvent;
 
 // src: RTTI (BSTEventSink<HUDInventoryChangeMessageEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -1846,9 +1847,7 @@ void* BSTEventSink<HUDInventoryChangeMessageEvent>::BSTEventSink_HUDInventoryCha
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1856,12 +1855,6 @@ void* BSTEventSink<HUDInventoryChangeMessageEvent>::BSTEventSink_HUDInventoryCha
 
 // @f4 0x140a4b0e0
 namespace ns_BSTEventSink_ShowHUDMessageEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct ShowHUDMessageEvent;
 
 // src: RTTI (BSTEventSink<ShowHUDMessageEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -1879,9 +1872,7 @@ void* BSTEventSink<ShowHUDMessageEvent>::BSTEventSink_ShowHUDMessageEvent_scalar
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1889,14 +1880,6 @@ void* BSTEventSink<ShowHUDMessageEvent>::BSTEventSink_ShowHUDMessageEvent_scalar
 
 // @f4 0x140a4b130
 namespace ns_BSTEventSink_scalar_deleting_dtor_HUDMessageDisplayDataEvent {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* a, uint32_t* b);
-void MemoryManager_Deallocate(void* a, void* sink, uint32_t c);
-}
-
-
 template <class T>
 class BSTEventSink {
 public:
@@ -1909,9 +1892,7 @@ template <>
 BSTEventSink<BSTValueRequestEvent<HUDMessageDisplayDataEvent>>::BSTEventSink(uint8_t flags)
 {
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 
@@ -1920,13 +1901,6 @@ template class BSTEventSink<BSTValueRequestEvent<HUDMessageDisplayDataEvent>>;
 
 // @f4 0x140a4b180
 namespace ns_BSTEventSink_CanDisplayNextHUDMessage_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (BSTEventSink<CanDisplayNextHUDMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class BSTEventSink
@@ -1942,9 +1916,7 @@ void* BSTEventSink<CanDisplayNextHUDMessage>::BSTEventSink_CanDisplayNextHUDMess
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1952,13 +1924,6 @@ void* BSTEventSink<CanDisplayNextHUDMessage>::BSTEventSink_CanDisplayNextHUDMess
 
 // @f4 0x140a4b1d0
 namespace ns_BSTEventSink_HasHUDMessagesEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (BSTEventSink<HasHUDMessagesEvent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class BSTEventSink
@@ -1974,9 +1939,7 @@ void* BSTEventSink<HasHUDMessagesEvent>::BSTEventSink_HasHUDMessagesEvent_scalar
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1984,12 +1947,6 @@ void* BSTEventSink<HasHUDMessagesEvent>::BSTEventSink_HasHUDMessagesEvent_scalar
 
 // @f4 0x140a4b220
 namespace ns_BSTValueEventSink_CanDisplayNextHUDMessage_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -2032,10 +1989,7 @@ BSTValueEventSink<CanDisplayNextHUDMessage>* BSTValueEventSink_CanDisplayNextHUD
 {
     sink->BSTValueEventSink<CanDisplayNextHUDMessage>::~BSTValueEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -2043,12 +1997,6 @@ BSTValueEventSink<CanDisplayNextHUDMessage>* BSTValueEventSink_CanDisplayNextHUD
 
 // @f4 0x140a4b2b0
 namespace ns_BSTValueEventSink_HasHUDMessagesEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -2091,10 +2039,7 @@ BSTValueEventSink<HasHUDMessagesEvent>* BSTValueEventSink_HasHUDMessagesEvent_sc
 {
     sink->BSTValueEventSink<HasHUDMessagesEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -2102,22 +2047,14 @@ BSTValueEventSink<HasHUDMessagesEvent>* BSTValueEventSink_HasHUDMessagesEvent_sc
 
 // @f4 0x140a4b340
 namespace ns_BSTValueEventSource_HUDMessageDisplayDataEvent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_HUDMessageDisplayDataEvent_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSource_HUDMessageDisplayDataEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSource_HUDMessageDisplayDataEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2127,8 +2064,6 @@ void* BSTValueEventSource_HUDMessageDisplayDataEvent_scalar_deleting_dtor(void* 
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDInventoryChangeMessageEvent {
 extern const void* BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
 
 struct ShutdownEventSinkStorage
 {
@@ -2138,8 +2073,6 @@ struct ShutdownEventSinkStorage
 };
 
 extern void BSTEventSource_HUDInventoryChangeMessageEvent_dtor(void* state);
-extern void MemoryManager_UpdateInitState(void* allocator, unsigned int* state);
-extern void MemoryManager_Deallocate(void* allocator, void* memory, bool aligned);
 
 // src: RTTI BSTEventSink<BSTGlobalEvent::KillSDMEvent>; reasoned deleting-destructor name.
 ShutdownEventSinkStorage* DestroyShutdownEventSink(
@@ -2149,9 +2082,7 @@ ShutdownEventSinkStorage* DestroyShutdownEventSink(
     object->vtable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2161,12 +2092,6 @@ ShutdownEventSinkStorage* DestroyShutdownEventSink(
 namespace ns_BSTGlobalEvent_EventSource_ShowHUDMessageEvent_scalar_deleting_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent;
@@ -2190,11 +2115,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_ShowHUDMessageEve
     BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2202,22 +2123,14 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_ShowHUDMessageEve
 
 // @f4 0x140a4b480
 namespace ns_HUDMessagesModel_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDMessagesModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDMessagesModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDMessagesModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2225,10 +2138,6 @@ void* HUDMessagesModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140a4b4e0
 namespace ns_ThrottleMessageData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* ThrottleMessageData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2236,11 +2145,7 @@ void* ThrottleMessageData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3640,204 +3545,16 @@ template void BSTArray<BSTEventSink<HUDInventoryChangeMessageEvent>*, BSTArrayHe
 template void BSTArray<BSTEventSink<ShowHUDMessageEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a4d690  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_ShowHUDMessageEvent {
-extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
-struct BSTObjectArena_Page {
-    char cBuffer[0xc0];
-    BSTObjectArena_Page* pNext;
-};
-struct BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8 {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-};
-void BSTObjectArena_RemoveHeadPage_ShowHUDMessageEvent(BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8* q, bool abFreeMemory) {
-    BSTObjectArena_Page* h = q->pHead;
-    BSTObjectArena_Page* pnext = h->pNext;
-    if (h == q->pCurr) {
-        q->ppTail = &q->pHead;
-        q->pCurrAddPos = 0;
-        q->pCurrHeadPos = 0;
-        q->pCurr = 0;
-    } else {
-        q->pCurrHeadPos = (char*)pnext;
-    }
-    if (abFreeMemory) {
-        BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->pHead = pnext;
-    } else {
-        h->pNext = q->pAvail;
-        q->pAvail = q->pHead;
-        q->pHead = pnext;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_ShowHUDMessageEvent
+template void BSTObjectArena<ShowHUDMessageEvent, BSTObjectArenaHeapAlloc, 8>::RemoveHeadPage(bool);
 
 // @f4 0x140a4d710  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_ThrottleMessageData {
-struct Node
-{
-    char pad000[0xc0];
-    Node* next;           // 0xC0
-};
-
-struct Pool
-{
-    Node* head;           // 0x00
-    Pool* self;           // 0x08
-    Node* tail;           // 0x10
-    Node* freeList;       // 0x18
-    void* cursor20;                 // 0x20
-    Node* cursor28;       // 0x28
-};
-
-void BSTObjectArenaHeapAlloc_Deallocate(Pool* pool, Node* node);
-
-// Removes the head node; frees it with BSTObjectArenaHeapAlloc_Deallocate when release is set, otherwise keeps it on the free list.
-void BSTObjectArena_RemoveHeadPage_ThrottleMessageData(Pool* pool, bool abFreeMemory)
-{
-    Node* node = pool->head;
-    Node* pnext = node->next;
-    if (node == pool->tail)
-    {
-        pool->self = pool;
-        pool->cursor20 = 0;
-        pool->cursor28 = 0;
-        pool->tail = 0;
-    }
-    else
-    {
-        pool->cursor28 = pnext;
-    }
-    if (abFreeMemory)
-    {
-        BSTObjectArenaHeapAlloc_Deallocate(pool, node);
-        pool->head = pnext;
-    }
-    else
-    {
-        node->next = pool->freeList;
-        Node* old = pool->head;
-        pool->head = pnext;
-        pool->freeList = old;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_ThrottleMessageData
+template void BSTObjectArena<ThrottleMessageData, BSTObjectArenaHeapAlloc, 8>::RemoveHeadPage(bool);
 
 // @f4 0x140a4d790  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Reserve {
-// src: reasoned name. The allocator embedded at the start of the pool; 0x141b138a0 is its Allocate(size).
-class EmbeddedPoolHeap18 {
-public:
-    void* BSTObjectArenaHeapAlloc_Allocate(size_t size);
-
-    void* unk00;  // 00
-};
-
-// src: reasoned name. One pool block: 8 items of 0x18 bytes, then the link to the next block.
-struct PoolBlock18 {
-    char items[0xc0];   // 00
-    PoolBlock18* next;  // c0
-};
-
-// src: reasoned name. A pool of 0x18-byte items carved out of linked blocks.
-struct BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8 {
-    EmbeddedPoolHeap18 pHead;   // 00
-    PoolBlock18** ppTail;        // 08  link field of the last block
-    PoolBlock18* pCurr;      // 10  block items are taken from
-    PoolBlock18* pAvail;   // 18  blocks to reuse
-    char* pCurrAddPos;              // 20  next free item in the current block
-    PoolBlock18* pCurrHeadPos;        // 28
-    uint32_t Size;            // 30
-};
-
-// src: reasoned name (one instance of a block-pool template). Returns room for one more item, starting a new
-// block (reused or from the embedded allocator) when the current one is full.
-void* BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Reserve(BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8* pool)
-{
-    if (!pool->pCurr || pool->pCurrAddPos == pool->pCurr->items + 0xc0) {
-        PoolBlock18* block = pool->pAvail;
-        if (block) {
-            pool->pAvail = block->next;
-        } else {
-            block = static_cast<PoolBlock18*>(pool->pHead.BSTObjectArenaHeapAlloc_Allocate(sizeof(PoolBlock18)));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->ppTail = block;
-            pool->ppTail = &block->next;
-        }
-        pool->pCurr = block;
-        pool->pCurrAddPos = block->items;
-        if (!pool->pCurrHeadPos) {
-            pool->pCurrHeadPos = block;
-        }
-    }
-    char* presult = pool->pCurrAddPos;
-    ++pool->Size;
-    pool->pCurrAddPos = presult + 0x18;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Reserve
+template void* BSTObjectArena<ShowHUDMessageEvent, BSTObjectArenaHeapAlloc, 8>::Reserve();
 
 // @f4 0x140a4d820  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Reserve {
-// src: reasoned name. The allocator embedded at the start of the pool; 0x141b138a0 is its Allocate(size).
-class EmbeddedPoolHeap18 {
-public:
-    void* BSTObjectArenaHeapAlloc_Allocate(size_t size);
-
-    void* unk00;  // 00
-};
-
-// src: reasoned name. One pool block: 8 items of 0x18 bytes, then the link to the next block.
-struct PoolBlock18 {
-    char items[0xc0];   // 00
-    PoolBlock18* next;  // c0
-};
-
-// src: reasoned name. A pool of 0x18-byte items carved out of linked blocks.
-struct BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8 {
-    EmbeddedPoolHeap18 pHead;   // 00
-    PoolBlock18** ppTail;        // 08  link field of the last block
-    PoolBlock18* pCurr;      // 10  block items are taken from
-    PoolBlock18* pAvail;   // 18  blocks to reuse
-    char* pCurrAddPos;              // 20  next free item in the current block
-    PoolBlock18* pCurrHeadPos;        // 28
-    uint32_t Size;            // 30
-};
-
-// src: reasoned name (one instance of a block-pool template). Returns room for one more item, starting a new
-// block (reused or from the embedded allocator) when the current one is full.
-void* BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Reserve(BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8* pool)
-{
-    if (!pool->pCurr || pool->pCurrAddPos == pool->pCurr->items + 0xc0) {
-        PoolBlock18* block = pool->pAvail;
-        if (block) {
-            pool->pAvail = block->next;
-        } else {
-            block = static_cast<PoolBlock18*>(pool->pHead.BSTObjectArenaHeapAlloc_Allocate(sizeof(PoolBlock18)));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->ppTail = block;
-            pool->ppTail = &block->next;
-        }
-        pool->pCurr = block;
-        pool->pCurrAddPos = block->items;
-        if (!pool->pCurrHeadPos) {
-            pool->pCurrHeadPos = block;
-        }
-    }
-    char* presult = pool->pCurrAddPos;
-    ++pool->Size;
-    pool->pCurrAddPos = presult + 0x18;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Reserve
+template void* BSTObjectArena<ThrottleMessageData, BSTObjectArenaHeapAlloc, 8>::Reserve();
 
 // @f4 0x140a4d8b0  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_HUDMessageDisplayDataEvent_SetValue {

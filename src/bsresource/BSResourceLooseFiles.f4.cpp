@@ -14,25 +14,6 @@
 namespace ns_BSResource_LooseFileLocation_CreateStreamFromNames {
 // src: PC_PDB_2019 0x141b83bb0
 
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 // The memory context of the calling thread: allocations are tagged with it.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -112,7 +93,7 @@ ErrorCode LooseFileLocation::CreateStreamFromNames(const char* apDirName, const 
     ErrorCode eResult = RC_NOT_EXIST;
     if (abWritable || FileExists(path, uitotalSize)) {
         MemoryContextScope context(9);
-        Stream* pStream = new (MemoryManager::GetSingleton().Allocate(sizeof(BSResource_LooseFileStream_ctor_BSFixedString_), 0, false))
+        Stream* pStream = new (MemoryManager::Instance().Allocate(sizeof(BSResource_LooseFileStream_ctor_BSFixedString_), 0, false))
             BSResource_LooseFileStream_ctor_BSFixedString_(BSFixedString(Prefix), BSFixedString(apDirName), BSFixedString(apFileName), uitotalSize, abWritable, this);
         apResult = pStream;
         arpLocation = this;
@@ -127,25 +108,6 @@ ErrorCode LooseFileLocation::CreateStreamFromNames(const char* apDirName, const 
 // @f4 0x141b83dd0  bsresource/BSResourceLooseFiles.cpp:1336
 namespace ns_BSResource_LooseFileLocation_CreateAsyncStreamFromNames {
 // src: PC_PDB_2019 0x141b83dd0
-
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 
 // The memory context of the calling thread: allocations are tagged with it.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -239,7 +201,7 @@ ErrorCode LooseFileLocation::CreateAsyncStreamFromNames(const char* apDirName, c
                 eResult = RC_NOT_EXIST;
         } else {
             MemoryContextScope context(9);
-            AsyncStream* pStream = new (MemoryManager::GetSingleton().Allocate(sizeof(BSResource_LooseFileAsyncStream_ctor_), 0, false))
+            AsyncStream* pStream = new (MemoryManager::Instance().Allocate(sizeof(BSResource_LooseFileAsyncStream_ctor_), 0, false))
                 BSResource_LooseFileAsyncStream_ctor_(BSFixedString(Prefix), BSFixedString(apDirName), BSFixedString(apFileName), uitotalSize, abWritable, this);
             arspResult = pStream;
             arpLocation = this;

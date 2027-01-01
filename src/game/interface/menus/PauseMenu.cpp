@@ -260,8 +260,7 @@ void PauseMenu_dtor(PauseMenu* apThis)
     {
         UISaveLoadManager_Shutdown(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
     }
-    void* result6 = HUDMode_QPauseMode();
-    SendHUDMessage_PopHudMode(result6);
+    SendHUDMessage_PopHudMode(HUDMode_QPauseMode());
     Scaleform_GFx_Value* sub = (Scaleform_GFx_Value*)&apThis->m200;
     uint8_t flags = (uint8_t)(sub->Type >> 6);
     if ((flags & 1) != 0)
@@ -737,8 +736,7 @@ void PauseMenu_DoLoadGame(PauseMenu* self, int aiSaveIndex)
 {
     self->HideScreen3D = false;
     IMenu_SetMenuCanBeVisible(reinterpret_cast<char*>(self), 0);
-    char* value2 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
-    UISaveLoadManager_LoadSavedGame(value2, aiSaveIndex);
+    UISaveLoadManager_LoadSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, aiSaveIndex);
 }
 }   // namespace ns_PauseMenu_DoLoadGame
 
@@ -753,18 +751,18 @@ void UIMessageQueue_AddMessage(unsigned __int64, unsigned __int64, unsigned int)
 
 void PauseMenu_DoSaveGame(void*, int aiSaveIndex)
 {
-	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
+	unsigned __int64 uiSaveLoadManager = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 	if (!(unsigned int)aiSaveIndex)
 	{
-	UISaveLoadManager_SaveNewGame(v0);
+	UISaveLoadManager_SaveNewGame(uiSaveLoadManager);
 	}
 	else
 	{
-	UISaveLoadManager_OverwriteSave(v0, (unsigned int)aiSaveIndex - 1);
+	UISaveLoadManager_OverwriteSave(uiSaveLoadManager, (unsigned int)aiSaveIndex - 1);
 	}
-	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+	unsigned __int64 uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 	unsigned __int64 pauseMenu = InterfaceStrings_QPauseMenu();
-	UIMessageQueue_AddMessage(v1, pauseMenu, UIMT_HIDE);
+	UIMessageQueue_AddMessage(uiMessageQueue, pauseMenu, UIMT_HIDE);
 }
 }   // namespace ns_PauseMenu_DoSaveGame
 
@@ -1439,19 +1437,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_25(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_25
@@ -1481,19 +1472,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_33(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_33
@@ -1523,19 +1507,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_43(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_43
@@ -1565,19 +1542,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_45(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_45
@@ -1607,19 +1577,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_48(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_48
@@ -1649,19 +1612,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_55(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_55
@@ -1726,11 +1682,8 @@ struct Type1_18
 	unsigned __int64 pString;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSUIMessageData_vftable[];
 extern void* IUIMessageData_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void UIMessage_dtor(BSUIMessageData*);
 
 void BSUIMessageData_dtor(BSUIMessageData* apThis)
@@ -1742,18 +1695,10 @@ void BSUIMessageData_dtor(BSUIMessageData* apThis)
 	unsigned __int64 v1 = p182->pString;
 	if (v1)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
+	MemoryManager::Instance().Deallocate((void*)v1, false);
 	p182->pString = 0;
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate(p182, false);
+	MemoryManager::Instance().Deallocate(p182, false);
 	}
 	apThis->FixedString.~BSFixedString();
 	apThis->pVtable = IUIMessageData_vftable;
@@ -2166,8 +2111,8 @@ void NoExitSaveQuitConfirmCallBack_operator_call(uint64_t arg1, uint64_t acButto
         const uint64_t callResult281 = InterfaceStrings_QPauseMenu();
         BSUIMessageData_SendUIStringMessage(callResult281, UIMT_USER_EVENT, callResult201);
     } else {
-        const uint8_t value581 = bQuitConfirmed;
-        bQuitConfirmed = static_cast<uint8_t>((static_cast<uint8_t>(acButtonPressed) == 1) ? 0 : static_cast<uint32_t>(value581));
+        const uint8_t quitConfirmed = bQuitConfirmed;
+        bQuitConfirmed = static_cast<uint8_t>((static_cast<uint8_t>(acButtonPressed) == 1) ? 0 : static_cast<uint32_t>(quitConfirmed));
     }
 }
 }   // namespace ns_NoExitSaveQuitConfirmCallBack_operator_call
@@ -2193,8 +2138,8 @@ void NoExitSaveQuitToDesktopConfirmCallBack_operator_call(void* apArg1, unsigned
             BSFixedString_ctor_char(QQuitToDesktop_QuitToDesktopStr, "QuitToDesktop");
             atexit_atonexit(atexit_QQuitToDesktop_QuitToDesktopStr);
         }
-        void* result3 = InterfaceStrings_QPauseMenu();
-        BSUIMessageData_SendUIStringMessage(result3, UIMT_USER_EVENT, QQuitToDesktop_QuitToDesktopStr); return;
+        void* pauseMenuName = InterfaceStrings_QPauseMenu();
+        BSUIMessageData_SendUIStringMessage(pauseMenuName, UIMT_USER_EVENT, QQuitToDesktop_QuitToDesktopStr); return;
     }
     bQuitConfirmed = (apArg2 == 1 ? 0 : bQuitConfirmed);
 }
@@ -2305,7 +2250,7 @@ void nsPauseMenu_UserDisengagedCallback_operator_call()
 	unsigned __int64 v2 = pauseMenu;
 	unsigned __int64 v3 = v2;
 	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v1, v3);
-	if (!(unsigned char)bSFixedString)
+	if (!bSFixedString)
 	{
 	PauseMenu_TogglePauseMenu();
 	}
@@ -2319,11 +2264,6 @@ void nsPauseMenu_UserDisengagedCallback_operator_call()
 
 // @f4 0x140b817d0
 namespace ns_BSUIMessageData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSUIMessageData;
 
 void BSUIMessageData_dtor(BSUIMessageData* object);  // BSUIMessageData's destructor
@@ -2334,10 +2274,7 @@ void* ScalarDeletingDestructor(BSUIMessageData* object, unsigned int flags)
 {
     BSUIMessageData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2345,12 +2282,6 @@ void* ScalarDeletingDestructor(BSUIMessageData* object, unsigned int flags)
 
 // @f4 0x140b81830
 namespace ns_ExitSurvivalModeCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVIMessageBoxCallback@@)
 class IMessageBoxCallback : public BSIntrusiveRefCounted {
 public:
@@ -2369,10 +2300,7 @@ void* ScalarDeletingDestructor(ExitSurvivalModeCallback* object, unsigned int fl
 {
     object->ExitSurvivalModeCallback::~ExitSurvivalModeCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2380,12 +2308,6 @@ void* ScalarDeletingDestructor(ExitSurvivalModeCallback* object, unsigned int fl
 
 // @f4 0x140b81880
 namespace ns_NoExitSaveQuitConfirmCallBack_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVIMessageBoxCallback@@)
 class IMessageBoxCallback : public BSIntrusiveRefCounted {
 public:
@@ -2404,10 +2326,7 @@ void* ScalarDeletingDestructor(NoExitSaveQuitConfirmCallBack* object, unsigned i
 {
     object->NoExitSaveQuitConfirmCallBack::~NoExitSaveQuitConfirmCallBack();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2415,12 +2334,6 @@ void* ScalarDeletingDestructor(NoExitSaveQuitConfirmCallBack* object, unsigned i
 
 // @f4 0x140b818d0
 namespace ns_NoExitSaveQuitToDesktopConfirmCallBack_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVIMessageBoxCallback@@)
 class IMessageBoxCallback : public BSIntrusiveRefCounted {
 public:
@@ -2439,10 +2352,7 @@ void* ScalarDeletingDestructor(NoExitSaveQuitToDesktopConfirmCallBack* object, u
 {
     object->NoExitSaveQuitToDesktopConfirmCallBack::~NoExitSaveQuitToDesktopConfirmCallBack();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2473,12 +2383,6 @@ void *PauseMenu::PauseMenu_scalar_deleting_dtor(unsigned int flag)
 
 // @f4 0x140b81960
 namespace ns_nsPauseMenu_UserDisengagedCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVIMessageBoxCallback@@)
 class IMessageBoxCallback : public BSIntrusiveRefCounted {
 public:
@@ -2499,10 +2403,7 @@ void* ScalarDeletingDestructor(nsPauseMenu::UserDisengagedCallback* object, unsi
 {
     object->nsPauseMenu::UserDisengagedCallback::~UserDisengagedCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2535,8 +2436,8 @@ void PlayerCharacter_TogglePlayingTimeFreezing(uint64_t self, uint8_t freeze)
     const uint8_t value101 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
     if ((value101 & 0x20) == 0) {
         const uint64_t callResult251 = GetTickCount64();
-        const uint64_t value311 = *reinterpret_cast<const uint64_t*>(self + 0xc08);
-        *reinterpret_cast<uint64_t*>(self + 0xc10) = (*reinterpret_cast<const uint64_t*>(self + 0xc10) + (callResult251 - value311));
+        const uint64_t lastPlayingTimeUpdate = *reinterpret_cast<const uint64_t*>(self + 0xc08);
+        *reinterpret_cast<uint64_t*>(self + 0xc10) = (*reinterpret_cast<const uint64_t*>(self + 0xc10) + (callResult251 - lastPlayingTimeUpdate));
     }
     const uint8_t value451 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
     if ((value451 & 0x20) == 0) {

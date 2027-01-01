@@ -16,14 +16,15 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/IUnknown.h"
 #include "types/tWAVEFORMATEX.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141afaf40  bsaudio/xaudio2/BSXAudio2GameSound.cpp:161
 namespace ns_BSXAudio2GameSound_SyncOpen {
 // src: checked FO4 clone template; target reference-counted object creation and assignment. Field defaults, base constructor/copy bindings and TLS category recovered independently.
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 struct Ctor_BSXAudio2DataSrc_ctor{virtual ~Ctor_BSXAudio2DataSrc_ctor();long refs;unsigned fieldC;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;void* f68;void* f70;void* f78;void* f80;void* f88;void* f90;void* f98;void* fa0;void* fa8;void* fb0;void* fb8;void* fc0;void* fc8;void* fd0;void* fd8;Ctor_BSXAudio2DataSrc_ctor();bool BSXAudio2DataSrc_DoQueuedSyncOpen(void*);};
 struct BSXAudio2GameSound{void* f0;void* f8;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* QueuedMessages_pHead;void* QueuedMessages_pTail;Ctor_BSXAudio2DataSrc_ctor* spSource;void* pCategory;void* pOutputModel;void* pEffectChain;void* uiLastPositionSetTime;void* f90;unsigned uiStateFlags;void BSGameSound_OpenResult(unsigned);void BSXAudio2GameSound_SyncOpen();};
-void BSXAudio2GameSound::BSXAudio2GameSound_SyncOpen(){Tag tag(0x2f);uiStateFlags|=1;if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_BSXAudio2DataSrc_ctor),0,false);Ctor_BSXAudio2DataSrc_ctor* next=memory?new(memory)Ctor_BSXAudio2DataSrc_ctor:0;Ctor_BSXAudio2DataSrc_ctor*old=spSource;if(next!=old){if(next)_InterlockedIncrement(&next->refs);spSource=next;if(old&&_InterlockedDecrement(&old->refs)==0)delete old;}BSGameSound_OpenResult(spSource->BSXAudio2DataSrc_DoQueuedSyncOpen(&f48));}
+void BSXAudio2GameSound::BSXAudio2GameSound_SyncOpen(){Tag tag(0x2f);uiStateFlags|=1;void* memory=MemoryManager::Instance().Allocate(sizeof(Ctor_BSXAudio2DataSrc_ctor),0,false);Ctor_BSXAudio2DataSrc_ctor* next=memory?new(memory)Ctor_BSXAudio2DataSrc_ctor:0;Ctor_BSXAudio2DataSrc_ctor*old=spSource;if(next!=old){if(next)_InterlockedIncrement(&next->refs);spSource=next;if(old&&_InterlockedDecrement(&old->refs)==0)delete old;}BSGameSound_OpenResult(spSource->BSXAudio2DataSrc_DoQueuedSyncOpen(&f48));}
 }   // namespace ns_BSXAudio2GameSound_SyncOpen
 
 // @f4 0x141afb020  bsaudio/xaudio2/BSXAudio2GameSound.cpp:179
@@ -497,66 +498,6 @@ namespace ns_BSXAudio2GameSound_RecalcAttenuationCurveImpl {
 
 
 
-template <class T, class Allocator, unsigned PageSize>
-class BSTObjectArena : public Allocator {
-    struct Page {
-        T items[PageSize];
-        Page* next;
-    };
-
-public:
-    struct Iterator {
-        T* item;
-        Page* page;
-
-        Iterator(T* item, Page* page) : item(item), page(page) {}
-
-        void operator++()
-        {
-            ++item;
-            if (item >= page->items + PageSize) {
-                page = page->next;
-                if (page) {
-                    item = page->items;
-                }
-            }
-        }
-
-        bool operator!=(const Iterator& rhs) const { return item != rhs.item; }
-        const T& operator*() const { return *item; }
-    };
-
-    BSTObjectArena() : pHead(nullptr), ppTail(&pHead), tail(nullptr), pAvail(nullptr),
-                       pCurrAddPos(nullptr), pCurrHeadPos(nullptr), Size(0)
-    {}
-    ~BSTObjectArena();
-
-    Iterator end() const
-    {
-        T* item = pCurrAddPos;
-        if (tail && item >= tail->items + PageSize && tail->next) {
-            item = tail->next->items;
-        }
-        return Iterator(item, nullptr);
-    }
-
-    Iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : nullptr, pHead);
-    }
-
-    uint32_t size() const { return Size; }
-
-private:
-    Page* pHead;
-    Page** ppTail;
-    Page* tail;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    uint32_t Size;
-};
-
 class BSISoundOutputModel {
 public:
     struct BSAttenuationCurvePoint {
@@ -625,7 +566,7 @@ void BSXAudio2GameSound::RecalcAttenuationCurveImpl()
         pattenChars->GetAttenCurve(attenCurve);
         const float maxDistance = pattenChars->GetMaxDistance();
         Emitter_CurveDistanceScaler = maxDistance;
-        attenuationPointCount = attenCurve.size();
+        attenuationPointCount = attenCurve.QSize();
 
         uint32_t index = 0;
         for (const auto& point : attenCurve) {

@@ -23,14 +23,10 @@
 namespace ns_BSScaleformManager_dtor {
 extern "C" const unsigned char BSTEventSink_SFRendererInitializedEvent_vftable[];
 extern "C" const unsigned char BSScaleformManager_vftable[];
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned MemoryManager_Instance_uiinitFence;
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern "C" unsigned char BSGraphics_gRenderer[];
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged;
 
-extern "C" void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool isStack);
-extern "C" void MemoryManager_UpdateInitState(void* cbuffer, void* pFence);
 extern "C" void BSGraphics_Renderer_Lock(void* renderer);
 extern "C" void BSGraphics_Renderer_Unlock(void* renderer);
 extern "C" void Scaleform_GFx_System_Destroy();
@@ -82,9 +78,7 @@ void BSScaleformManager_dtor(BSScaleformManager* self)
     self->pLoader = nullptr;
     if (pRenderer != nullptr) {
         BSScaleformRenderer_dtor(pRenderer);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pRenderer, false);
+        MemoryManager::Instance().Deallocate(pRenderer, false);
     }
     self->pRenderer = nullptr;
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
@@ -99,9 +93,7 @@ void BSScaleformManager_dtor(BSScaleformManager* self)
 
     char* pString = self->ValidNameChars_pString;
     if (pString != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pString, false);
+        MemoryManager::Instance().Deallocate(pString, false);
         self->ValidNameChars_pString = nullptr;
     }
 
@@ -533,12 +525,8 @@ namespace ns_BSScaleformAllocatorPaged_ctor {
 extern const void* const Scaleform_SysAllocPaged_vftable;
 extern const void* const BSScaleformAllocatorPaged_vftable;
 extern const void* const BSScaleformSysMemMapper_vftable;
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged;
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_Allocate(void* pool, size_t size, uint32_t flags, bool zero);
 void* Scaleform_SysAllocMapper_ctor(void* mapper, void* sysMemMapper, size_t granularity, size_t heapSize, bool autoAlign);
 
 struct ScaleformSysAllocPaged {
@@ -570,11 +558,7 @@ BSScaleformAllocatorPaged::BSScaleformAllocatorPaged()
     vtable = &BSScaleformAllocatorPaged_vftable;
     sysMemMapperVtable = &BSScaleformSysMemMapper_vftable;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    void* block = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x358u, 0u, false);
+    void* block = MemoryManager::Instance().Allocate(0x358u, 0u, false);
     if (block) {
         pAllocator = Scaleform_SysAllocMapper_ctor(block, (uint8_t*)this + 0x10, 0x8000000u, 0x10000u, true);
     } else {
@@ -893,12 +877,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSScaleformMana
 
 // @f4 0x142112980
 namespace ns_BSTEventSink_SFRendererInitializedEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct SFRendererInitializedEvent;
 
 // src: RTTI (BSTEventSink<SFRendererInitializedEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -916,9 +894,7 @@ void* BSTEventSink<SFRendererInitializedEvent>::BSTEventSink_SFRendererInitializ
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -926,11 +902,6 @@ void* BSTEventSink<SFRendererInitializedEvent>::BSTEventSink_SFRendererInitializ
 
 // @f4 0x1421129d0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringWCS {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-
 struct BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS
 {
 	char pad00[0x8];
@@ -946,9 +917,7 @@ BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS* BSTScatterTableEntry_sca
 	BSFixedStringWCS_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -991,11 +960,6 @@ void* Scaleform_RefCountBase_Scaleform_Log_2_scalar_deleting_dtor(void* apArg1, 
 
 // @f4 0x142112a80
 namespace ns_BSResourceStreamParser_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSResourceStreamParser;
 
 void BSResourceStreamParser_dtor(BSResourceStreamParser* object);  // BSResourceStreamParser's destructor
@@ -1006,10 +970,7 @@ void* ScalarDeletingDestructor(BSResourceStreamParser* object, unsigned int flag
 {
     BSResourceStreamParser_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1033,14 +994,10 @@ struct SysAllocMapper
     virtual void vf0(int);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char Scaleform_SysAllocBase_vftable[];
 extern unsigned char Scaleform_SysMemMapper_vftable[];
 extern unsigned char BSScaleformAllocatorPaged_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSScaleformAllocatorPaged_scalar_deleting_dtor(BSScaleformAllocatorPaged* apArg1, int apArg2)
 {
@@ -1055,11 +1012,7 @@ void* BSScaleformAllocatorPaged_scalar_deleting_dtor(BSScaleformAllocatorPaged* 
     apArg1->m0 = Scaleform_SysAllocBase_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1067,10 +1020,6 @@ void* BSScaleformAllocatorPaged_scalar_deleting_dtor(BSScaleformAllocatorPaged* 
 
 // @f4 0x142112b80
 namespace ns_BSScaleformManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScaleformManager_dtor(void*, int);
 
 void* BSScaleformManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1078,21 +1027,13 @@ void* BSScaleformManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSScaleformManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_BSScaleformManager_scalar_deleting_dtor
 
 // @f4 0x142112be0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScaleformRenderer_dtor(void*, int);
 
 void* BSScaleformRenderer_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1100,11 +1041,7 @@ void* BSScaleformRenderer_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSScaleformRenderer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1114,16 +1051,10 @@ namespace ns_BSScaleformSysMemMapper_scalar_deleting_dtor {
 // The event sink's virtual table.
 extern const void* const Scaleform_SysMemMapper_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct BSScaleformSysMemMapper
 {
     const void* const* vtable; // 0x00
 };
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, BSScaleformSysMemMapper* object, int mode);
 
 void* BSScaleformSysMemMapper_scalar_deleting_dtor(BSScaleformSysMemMapper* sink, uint32_t flags)
 {
@@ -1131,9 +1062,7 @@ void* BSScaleformSysMemMapper_scalar_deleting_dtor(BSScaleformSysMemMapper* sink
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, sink, 0);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -1176,11 +1105,6 @@ void* BSScaleformTranslator_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142112cd0
 namespace ns_BSStreamParserData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSStreamParserData;
 
 void BSStreamParserData_dtor(BSStreamParserData* object);  // BSStreamParserData's destructor
@@ -1191,10 +1115,7 @@ void* ScalarDeletingDestructor(BSStreamParserData* object, unsigned int flags)
 {
     BSStreamParserData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1267,22 +1188,14 @@ struct SysMemMapper
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char Scaleform_SysMemMapper_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* Scaleform_SysMemMapper_scalar_deleting_dtor(SysMemMapper* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_SysMemMapper_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

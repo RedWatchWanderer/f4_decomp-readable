@@ -98,8 +98,6 @@ class hkbModifier : public hkbNode
 {
 public:
     hkbModifier(hkFinishLoadedObjectFlag c0) : hkbNode(c0) {}
-
-
 };
 
 class BSAssignVariablesModifier : public hkbModifier
@@ -161,7 +159,7 @@ BSAssignVariablesModifier::BSAssignVariablesModifier(hkFinishLoadedObjectFlag aF
     : hkbModifier(aFlag)
 {
     if (aFlag.m_finishing) {
-        *(uint8_t*)((uint8_t*)this + 0x43) = (uint8_t)0x7d;
+        *((uint8_t*)this + 0x43) = (uint8_t)0x7d;
     }
 }
 }   // namespace ns_BSAssignVariablesModifier_ctor_hkFinishLoadedObjectFlag

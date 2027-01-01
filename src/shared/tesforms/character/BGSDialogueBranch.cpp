@@ -65,10 +65,10 @@ extern unsigned char BGSDialogueBranch_vftable[];
 uint64_t BGSDialogueBranch_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSDialogueBranch_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value191 != 0) {
+    const uint64_t quest = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (quest != 0) {
         const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x38);
-        TESQuest_RemoveBranch(value191, value281, self);
+        TESQuest_RemoveBranch(quest, value281, self);
     }
     reinterpret_cast<BGSDialogueBranch*>(self)->InitializeData();
     return TESForm_dtor(self);
@@ -902,11 +902,6 @@ ConcreteFormFactory<BGSDialogueBranch, 119>::~ConcreteFormFactory()
 
 // @f4 0x140560ab0
 namespace ns_BGSDialogueBranch_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Stand-in for the base class; its destructor is TESForm_dtor.
 class Base_TESForm_dtor
 {
@@ -932,9 +927,7 @@ class BGSDialogueBranch : public Base_TESForm_dtor
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     virtual ~BGSDialogueBranch() throw()
@@ -978,19 +971,12 @@ struct Result1
 	unsigned int u38;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BGSDialogueBranch_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void TESForm_ctor(Result1*);
 
 Result1* ConcreteFormFactory_BGSDialogueBranch_119_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x40, 0, false));
 	if (r1)
 	{
 	TESForm_ctor(r1);

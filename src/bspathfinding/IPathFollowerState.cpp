@@ -168,13 +168,6 @@ void ICheckEndReachedFunctorMapper_dtor(void* self)
 
 // @f4 0x1425679a0
 namespace ns_ICheckEndReachedFunctor_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ICheckEndReachedFunctor, vtable slot 0 is its scalar deleting destructor)
 class ICheckEndReachedFunctor
 {
@@ -188,9 +181,7 @@ void* ICheckEndReachedFunctor::ICheckEndReachedFunctor_scalar_deleting_dtor(unsi
 {
 	this->ICheckEndReachedFunctor::~ICheckEndReachedFunctor();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -198,12 +189,6 @@ void* ICheckEndReachedFunctor::ICheckEndReachedFunctor_scalar_deleting_dtor(unsi
 
 // @f4 0x1425679f0
 namespace ns_IPathFollowerState_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IPathFollowerState, vtable slot 0 is its scalar deleting destructor)
 class IPathFollowerState
 {
@@ -217,9 +202,7 @@ void* IPathFollowerState::IPathFollowerState_scalar_deleting_dtor(unsigned int f
 {
 	this->IPathFollowerState::~IPathFollowerState();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

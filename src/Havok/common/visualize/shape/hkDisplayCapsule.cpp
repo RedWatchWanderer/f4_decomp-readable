@@ -128,7 +128,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void hkDisplayCapsule_buildGeometry(hkDisplayCapsule* apArg1)
 {
     hkGeometry* __restrict value3;
-    hkGeometry* __restrict result2 = (hkGeometry*)(TlsGetValue(hkMemoryRouter_s_memoryRouter))->m58->blockAlloc(0x30);
+    hkGeometry* __restrict result2 = (TlsGetValue(hkMemoryRouter_s_memoryRouter))->m58->blockAlloc(0x30);
     if (0 != result2) {
         result2->m_memSizeAndRefCount = 0xffff0001;
         result2->m0 = hkGeometry_vftable;
@@ -142,10 +142,10 @@ void hkDisplayCapsule_buildGeometry(hkDisplayCapsule* apArg1)
     } else {
         value3 = 0;
     }
-    int value4 = apArg1->m_numSides;
-    float value5 = apArg1->m_radius;
+    int numSides = apArg1->m_numSides;
+    float radius = apArg1->m_radius;
     apArg1->m_geometry = value3;
-    hkGeometryUtils_createCapsuleGeometry(&apArg1->m70, &apArg1->m80, value5, (apArg1->m_numHeightSegments), value4, (g_vectorfConstants_29_m128_f32_0), value3);
+    hkGeometryUtils_createCapsuleGeometry(&apArg1->m70, &apArg1->m80, radius, (apArg1->m_numHeightSegments), numSides, (g_vectorfConstants_29_m128_f32_0), value3);
 }
 }   // namespace ns_hkDisplayCapsule_buildGeometry
 

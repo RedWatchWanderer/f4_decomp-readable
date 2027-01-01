@@ -670,11 +670,11 @@ void KeyQueue::Put(short code, unsigned char ascii, unsigned long wcharCode, int
 {
     if (Count < 0x64)
     {
-        (*(unsigned short*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8 + 0x4)) = code;
-        (*(unsigned char*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8 + 0xc)) = ascii;
-        (*(int*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8)) = wcharCode;
-        (*(int*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8 + 0x8)) = event;
-        (*(unsigned char*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8 + 0xd)) = specialKeysState;
+        (*(unsigned short*)((uint8_t*)this + (((unsigned __int64)PutIdx) + ((unsigned __int64)PutIdx)) * 8 + 0x4)) = code;
+        (*((uint8_t*)this + (((unsigned __int64)PutIdx) + ((unsigned __int64)PutIdx)) * 8 + 0xc)) = ascii;
+        (*(int*)((uint8_t*)this + (((unsigned __int64)PutIdx) + ((unsigned __int64)PutIdx)) * 8)) = wcharCode;
+        (*(int*)((uint8_t*)this + (((unsigned __int64)PutIdx) + ((unsigned __int64)PutIdx)) * 8 + 0x8)) = event;
+        (*((uint8_t*)this + (((unsigned __int64)PutIdx) + ((unsigned __int64)PutIdx)) * 8 + 0xd)) = specialKeysState;
         ++PutIdx;
         int value2 = (PutIdx >= 0x64 ? 0 : PutIdx);
         ++Count;

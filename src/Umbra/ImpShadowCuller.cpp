@@ -224,7 +224,6 @@ void Umbra_ImpShadowCuller_initReceiverMask(void* self, void* a2, void* a3, void
 // @f4 0x1428b0c20
 namespace ns_Umbra_ImpShadowCuller_isAABBActive {
 namespace Umbra {
-
 struct ActivePlaneSet {
   int count;
   int indices[22];
@@ -320,9 +319,8 @@ public:
       minimum = _mm_min_ps(minimum, volume.sum(product));
     }
     }
-    return static_cast<bool>(
-        _mm_movemask_ps(
-            _mm_or_ps(_mm_cmplt_ps(minimum, _mm_setzero_ps()), outside)) == 0);
+    return _mm_movemask_ps(
+            _mm_or_ps(_mm_cmplt_ps(minimum, _mm_setzero_ps()), outside)) == 0;
   }
 
   __m128 cameraTransforms[4];
@@ -558,8 +556,8 @@ public:
         minimum = _mm_min_ps(minimum, volume.sum(product));
     }
     }
-    return static_cast<bool>(_mm_movemask_ps(_mm_or_ps(_mm_cmplt_ps(minimum, _mm_setzero_ps()), outside)) ==
-                             0);
+    return _mm_movemask_ps(_mm_or_ps(_mm_cmplt_ps(minimum, _mm_setzero_ps()), outside)) ==
+                             0;
 }
     bool isAABBActivePlanes(__m128 lowArg, __m128 highArg, ActivePlaneSet *selection) const;
     __m128 transforms[15];

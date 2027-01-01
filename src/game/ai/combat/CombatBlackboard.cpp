@@ -26,6 +26,7 @@
 #include "shared/CombatBehaviorStack.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "MemoryManager.h"
 
 // @f4 0x141001360  game/ai/combat/CombatBlackboard.cpp:20
 namespace ns_CombatBlackboardMemberBase_ctor {
@@ -1024,22 +1025,11 @@ template BSTDefaultScatterTable<CombatBlackboardMemberBase const*, unsigned int>
 
 // @f4 0x1410029f0  game/ai/combat/CombatBehaviorStack.inl:19
 namespace ns_CombatBehaviorStack_dtor {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void CombatBehaviorStack_dtor(const CombatBehaviorStack* storage)
 {
     void* block = storage->pBuffer;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 }   // namespace ns_CombatBehaviorStack_dtor
 
@@ -1052,18 +1042,11 @@ struct BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int
     void *pNext;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void *allocator, int *state);
-void MemoryManager_Deallocate(void *allocator, void *memory, unsigned int flags);
-
 BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int *BSTScatterTableEntry_scalar_deleting_dtor_CombatBlackboardMemberBase_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int *object, unsigned char flags)
 {
     object->pNext = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1071,19 +1054,12 @@ BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int *BSTScatterTabl
 
 // @f4 0x141002af0
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t CombatBlackboardMemberBase_vftable[];
 void BSFixedString_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* CombatBlackboardMemberBase_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1103,11 +1079,6 @@ template BSTScatterTableEntry<BSFixedString, CombatBlackboardMemberBase const*, 
 
 // @f4 0x141002cc0  game/ai/combat/CombatBehaviorStack.inl:179
 namespace ns_CombatBehaviorStack_Clear {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct CombatBehaviorStack {
     void* pBuffer;
     void* unk08;
@@ -1116,10 +1087,7 @@ struct CombatBehaviorStack {
 extern "C" void CombatBehaviorStack_Clear(CombatBehaviorStack* self)
 {
     void* node = self->pBuffer;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+    MemoryManager::Instance().Deallocate(node, false);
     self->pBuffer = nullptr;
     self->unk08 = nullptr;
 }

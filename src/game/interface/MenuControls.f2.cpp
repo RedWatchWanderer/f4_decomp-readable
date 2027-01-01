@@ -548,7 +548,7 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
             if ((uint8_t)r2 != (uint8_t)0x0) {
                 quicksave = UserEvents_QQuicksave();
                 r5 = (uint64_t)(&((ButtonEvent *)apEvent)->QUserEvent());
-                if (*(uint64_t*)((uint8_t*)(uint8_t*)r5) == *(uint64_t*)(quicksave)) {
+                if (*(uint64_t*)((uint8_t*)r5) == *(uint64_t*)(quicksave)) {
                     t6 = pSaveLoadManager;
                     savingAllowed = BGSSaveLoadManager_IsSavingAllowed((uint8_t*)t6);
                     if ((uint8_t)savingAllowed != (uint8_t)0x0) {
@@ -561,7 +561,7 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
                         } else {
                             quickload = UserEvents_QQuickload();
                             r12 = (uint64_t)(&((ButtonEvent *)apEvent)->QUserEvent());
-                            if (*(uint64_t*)((uint8_t*)(uint8_t*)r12) == *(uint64_t*)(quickload)) {
+                            if (*(uint64_t*)((uint8_t*)r12) == *(uint64_t*)(quickload)) {
                                 t13 = pSaveLoadManager;
                                 loadingAllowed = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t13);
                                 if ((uint8_t)loadingAllowed != (uint8_t)0x0) {
@@ -574,7 +574,7 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
                     } else {
                         quickload2 = UserEvents_QQuickload();
                         r17 = (uint64_t)(&((ButtonEvent *)apEvent)->QUserEvent());
-                        if (*(uint64_t*)((uint8_t*)(uint8_t*)r17) == *(uint64_t*)(quickload2)) {
+                        if (*(uint64_t*)((uint8_t*)r17) == *(uint64_t*)(quickload2)) {
                             t18 = pSaveLoadManager;
                             loadingAllowed2 = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t18);
                             if ((uint8_t)loadingAllowed2 != (uint8_t)0x0) {
@@ -587,7 +587,7 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
                 } else {
                     quickload3 = UserEvents_QQuickload();
                     r22 = (uint64_t)(&((ButtonEvent *)apEvent)->QUserEvent());
-                    if (*(uint64_t*)((uint8_t*)(uint8_t*)r22) == *(uint64_t*)(quickload3)) {
+                    if (*(uint64_t*)((uint8_t*)r22) == *(uint64_t*)(quickload3)) {
                         t23 = pSaveLoadManager;
                         loadingAllowed3 = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t23);
                         if ((uint8_t)loadingAllowed3 != (uint8_t)0x0) {

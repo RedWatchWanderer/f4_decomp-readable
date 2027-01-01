@@ -234,6 +234,7 @@ public:
     unsigned int Map_uiAllocatedSize;
     RagdollSetNode* Map_pRoot;
     RagdollSetNode* Map_pAvailNodes;
+    ~BSTScrapSet();
 };
 
 // One registered contact listener.  src: PC_PDB_2019 (element stride 0x58)
@@ -245,7 +246,6 @@ struct ContactListenerData {
 // Helpers of this translation unit that the shared map does not bind yet.
 bool BSVisit_TraverseScenegraphNPCollision_lambda_79390127(NiAVObject* apObject, void* apFunctor);
 bool BSTArray_ConditionalRemove_lambda_fc862017(void* apArray, void* apPredicate, bool abMoveUp);
-void BSTBTreePolicy_dtor_bhkPhysicsSystem(void* apSet);
 
 // Visitor that files one ragdoll physics system into the set being released.
 struct CollectPhysicsSystem {
@@ -302,7 +302,6 @@ bool BSRagdollContactListenerModifierInterface::ReleaseRagdoll(NiAVObject* ap3d)
         QueueLock.Unlock();
     }
 
-    BSTBTreePolicy_dtor_bhkPhysicsSystem(&physicsSystemSet);
     return bReleasedRagdoll;
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterface_ReleaseRagdoll
@@ -341,11 +340,11 @@ bool ShouldBodiesCollide(const hknpBody& arRagdollBody, const hknpBody& arOtherB
     bhkNPCollisionObject* potherColObj = bhkNPCollisionObject_Getbhk_hknpBody(arOtherBody);
     BSFadeNode* pragdollFade = pragdollColObj ? BSFadeNode_FindParentFadeNode(pragdollColObj->m_pkSceneObject) : 0;
     BSFadeNode* potherFade = potherColObj ? BSFadeNode_FindParentFadeNode(potherColObj->m_pkSceneObject) : 0;
-    bool result = true;
+    bool bodiesShouldCollide = true;
     if (pragdollFade && potherFade && pragdollFade == potherFade) {
-        result = false;
+        bodiesShouldCollide = false;
     } else if (potherColObj && bhkNPCollisionObject_IsTrigger(potherColObj)) {
-        result = false;
+        bodiesShouldCollide = false;
     } else {
         TESObjectREFR* pragdollRefr = TESObjectREFR_FindReferenceFor3D(pragdollFade);
         TESObjectREFR* potherRefr = TESObjectREFR_FindReferenceFor3D(potherFade);
@@ -356,10 +355,10 @@ bool ShouldBodiesCollide(const hknpBody& arRagdollBody, const hknpBody& arOtherB
             uint32_t h1[2]; uint32_t h2[2];
             uint32_t* p1 = (uint32_t*)TESObjectREFR_GetHandle(pragdollRefr, h1);
             uint32_t* p2 = (uint32_t*)ExtraDataList_GetItemDropper(extra2, h2);
-            result = *p2 != *p1;
+            bodiesShouldCollide = *p2 != *p1;
         }
     }
-    return result;
+    return bodiesShouldCollide;
 }
 }   // namespace ns_ShouldBodiesCollide
 
@@ -808,13 +807,9 @@ uint64_t bhkPhysicsSystem_ContainsBodyId(bhkPhysicsSystem*, uint32_t);
 
 bool BSRagdollContactListenerModifierInterfac_lambda_0290a2ce_operator_call(lambda_0290a2ce* self, layout::NiPointer_bhkPhysicsSystem* arspPhysicsSystem)
 {
-    const uint32_t value1 = self->ragdollBodyId.m_value;
-    bhkPhysicsSystem* value2 = arspPhysicsSystem->m_pObject;
-    const uint64_t callResult1 = bhkPhysicsSystem_ContainsBodyId(value2, value1);
-    const uint64_t value4 = reinterpret_cast<uint64_t>(self->systemContainsBody);
-    *reinterpret_cast<uint8_t*>(value4) = static_cast<uint8_t>(callResult1);
-    const uint64_t value6 = reinterpret_cast<uint64_t>(self->systemContainsBody);
-    const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value6);
+    const uint64_t callResult1 = bhkPhysicsSystem_ContainsBodyId(arspPhysicsSystem->m_pObject, self->ragdollBodyId.m_value);
+    *reinterpret_cast<uint8_t*>(self->systemContainsBody) = static_cast<uint8_t>(callResult1);
+    const uint8_t value7 = *reinterpret_cast<const uint8_t*>(self->systemContainsBody);
     return value7 == static_cast<uint8_t>(0);
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_0290a2ce_operator_call
@@ -1454,7 +1449,7 @@ int BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call(Objec
             value2->DeleteThis();
         }
     }
-    hknpBodyId* result6 = (hknpBodyId*)(bhkNPCollisionObject_GetBodyId(apArg2, &tmp4));
+    hknpBodyId* result6 = bhkNPCollisionObject_GetBodyId(apArg2, &tmp4);
     void* result7 = bhkNPCollisionObject_AccessWorld(apArg2);
     SubscribeToBodyContact_hknpBodyId_hknpBSWorld(result6->m_value, result7);
     return BSVisit::Continue;
@@ -2437,12 +2432,6 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
-
 struct bhkPhysicsSystem {
     virtual void v0();
     virtual void Destroy();
@@ -2481,9 +2470,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_bhkPhysicsSyst
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+            MemoryManager::Instance().Deallocate(block, false);
             uiSize = 0;
             pTable = 0;
         }
@@ -3293,31 +3280,22 @@ uint64_t bhkPhysicsSystem_ContainsBodyId(uint64_t, uint32_t);
 bool BSTSetBase_SetForEachConstShimFunctor_lambda_0290a2ce_operator_call(uint64_t self, uint64_t akKey)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(akKey);
-    const uint64_t callResult1 = bhkPhysicsSystem_ContainsBodyId(value3, value2);
+    const uint64_t callResult1 = bhkPhysicsSystem_ContainsBodyId(value3, *reinterpret_cast<const uint32_t*>(value1 + 0x8));
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value1);
     *reinterpret_cast<uint8_t*>(value5) = static_cast<uint8_t>(callResult1);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint8_t value8 = *reinterpret_cast<const uint8_t*>(value7);
+    const uint8_t value8 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(value1));
     return value8 == static_cast<uint8_t>(0);
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_0290a2ce_operator_call
 
 // @f4 0x140f9f400
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1760(void** self, uint32_t flags) {
@@ -3330,9 +3308,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1
 
 // @f4 0x140f9f450
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_bhkPhysicsSystem {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -3358,9 +3333,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_bhkPhy
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -3371,10 +3344,6 @@ namespace ns_BSRagdollContactListenerModifierInterface_scalar_deleting_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;
 extern const void* const BSRagdollContactListenerModifierInterface_vftable[];
 void BSIRagdollContactListenerModifierSingleton_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSRagdollContactListenerModifierInterface; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteBSRagdollContactListenerModifierInterface(void* object, uint32_t flags) {
@@ -3382,10 +3351,7 @@ void* DeleteBSRagdollContactListenerModifierInterface(void* object, uint32_t fla
     BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface = nullptr;
     BSIRagdollContactListenerModifierSingleton_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3393,22 +3359,14 @@ void* DeleteBSRagdollContactListenerModifierInterface(void* object, uint32_t fla
 
 // @f4 0x140f9f530
 namespace ns_ContactListenerData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void ContactListenerData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ContactListenerData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     ContactListenerData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3416,20 +3374,11 @@ void* ContactListenerData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140f9f590
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_bhkPhysicsSystem {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScrapSet_Entry_scalar_deleting_dtor_bhkPhysicsSystem(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4299,20 +4248,20 @@ void hkBitFieldBase<STORAGE>::assignRange(int startBit, int numBits, int bitVal)
     const int startWord = startBit >> 5;
     const int endWord = endBit >> 5;
     const hkUint32 startMask = 0xffffffff << (startBit & 31);
-    const hkUint32 endMask = ~(0xffffffff << (endBit & 31));
+    const hkUint32 eMask = ~(0xffffffff << (endBit & 31));
     const hkUint32 c = hkUint32(-bitVal);
     hkUint32* words = m_storage.m_words.m_data;
 
     if (startWord != endWord)
     {
         words[startWord] = (words[startWord] & ~startMask) | (c & startMask);
-        if (endMask)
-            words[endWord] = (words[endWord] & ~endMask) | (c & endMask);
+        if (eMask)
+            words[endWord] = (words[endWord] & ~eMask) | (c & eMask);
         hkString::memSet4(&words[startWord + 1], c, endWord - startWord - 1);
     }
     else
     {
-        const int mask = startMask & endMask;
+        const int mask = startMask & eMask;
         if (mask)
             words[startWord] = (words[startWord] & ~mask) | (c & mask);
     }

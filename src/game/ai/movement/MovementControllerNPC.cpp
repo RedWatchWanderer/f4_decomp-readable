@@ -61,6 +61,7 @@
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage.h"
 #include "layout/MovementControllerNPC.h"
 #include "BSTArray.inl"
+#include "BSTObjectArena.h"
 
 // @f4 0x140f27460  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementControllerNPC_lambda_3917b636_operator_call {
@@ -198,10 +199,10 @@ MovementControllerNPC::~MovementControllerNPC()
     etMemContextS = value;
     if (this->spIdleMessage_pPtr != 0)
     {
-        MovementMessagePlayIdle* value10 = this->spIdleMessage_pPtr;
+        MovementMessagePlayIdle* idleMessage = this->spIdleMessage_pPtr;
         if (_InterlockedDecrement((long*)&this->spIdleMessage_pPtr->uiRefCount) == 0)
         {
-            value10->vf0(1);
+            idleMessage->vf0(1);
         }
     }
     Object3* sub = (Object3*)&this->m170;
@@ -211,10 +212,8 @@ MovementControllerNPC::~MovementControllerNPC()
         void* value18 = sub->m0;
         if (sub->m10 != 0)
         {
-            int value13 = sub->m10;
-            void* value14 = sub->m0;
-            void* cur = value14;
-            unsigned __int64 cur2 = (unsigned int)value13;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSPathingLocation_dtor(cur);
@@ -398,49 +397,6 @@ struct IdleResultMovementData {
 };
 class ScrapHeap;
 extern void *ScrapHeap_Allocate(ScrapHeap *, size_t, size_t) throw();
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *heap;
-  BSTObjectArenaScrapAllocBase() throw();
-};
-struct BSTObjectArena : BSTObjectArenaScrapAllocBase {
-  struct Page {
-    IdleResultMovementData cBuffer[32];
-    Page *pNext;
-  };
-  Page *pHead;
-  Page **ppTail;
-  Page *pCurr;
-  Page *pAvail;
-  IdleResultMovementData *pCurrAddPos;
-  IdleResultMovementData *pCurrHeadPos;
-  unsigned Size;
-  void BSTObjectArena_dtor_IdleResultMovementData() throw();
-  BSTObjectArena() throw()
-      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
-        Size(0) {}
-  ~BSTObjectArena() throw() { BSTObjectArena_dtor_IdleResultMovementData(); }
-  __forceinline void Add(const IdleResultMovementData &data) throw() {
-    if (!pCurr || pCurrAddPos == pCurr->cBuffer + 32) {
-      Page *page = pAvail;
-      if (page)
-        pAvail = page->pNext;
-      else
-        page = static_cast<Page *>(
-            ScrapHeap_Allocate(heap, sizeof(page->cBuffer) + sizeof(Page *), 16));
-      if (page) {
-        page->pNext = 0;
-        *ppTail = page;
-        ppTail = &page->pNext;
-        pCurr = page;
-      } else
-        pCurr = 0;
-      pCurrAddPos = reinterpret_cast<IdleResultMovementData *>(pCurr);
-      pCurrHeadPos = pCurrHeadPos ? pCurrHeadPos : pCurrAddPos;
-    }
-    ++Size;
-    new (pCurrAddPos++) IdleResultMovementData(data);
-  }
-};
 class BSScrapArrayAllocator {
 public:
   ScrapHeap *pScrapHeap;
@@ -500,13 +456,13 @@ struct InteractionData {
 } // namespace InteractionUtils
 struct ISelectIdleFilter {
   virtual ~ISelectIdleFilter();
-  virtual const IdleResultMovementData *Select(const BSTObjectArena &) = 0;
+  virtual const IdleResultMovementData *Select(const BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32> &) = 0;
   virtual bool RequireTweenability() const = 0;
   bool Tweenable() const throw() {
     bool value = RequireTweenability();
     return value;
   }
-  const IdleResultMovementData *Choose(const BSTObjectArena &arena) throw() {
+  const IdleResultMovementData *Choose(const BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32> &arena) throw() {
     const IdleResultMovementData *value = Select(arena);
     return value;
   }
@@ -562,7 +518,7 @@ bool MovementControllerNPC::SelectIdle(
     if (Actor_GetProcessLevel(pActor) == PROCESS_TYPE_HIGH) {
       AIProcess_SetDesiredPathingData(pprocess, arMovementDataC);
       if (MovementControllerNPC_GetActionForPathingIdleType(this, arMovementDataC.eType)) {
-        BSTObjectArena resultDataA;
+        BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32> resultDataA;
         BSScrapArray<InteractionUtils::InteractionData> possibleIdleA(32);
         const unsigned noAction = 0x18a;
         int type = arMovementDataC.eType;
@@ -596,7 +552,7 @@ bool MovementControllerNPC::SelectIdle(
               resultDataA.Add(idleResultData);
           } while (++i < possibleIdleA.size);
         }
-        bret = resultDataA.Size != 0;
+        bret = resultDataA.QSize() != 0;
         if (bret) {
           const IdleResultMovementData *item = arFilter.Choose(resultDataA);
           bret = item != 0;
@@ -615,12 +571,7 @@ bool MovementControllerNPC::SelectIdle(
 
 // @f4 0x140f28070  game/ai/movement/MovementControllerNPC.cpp:822
 namespace ns_MovementControllerNPC_PlayIdle {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern char IMovementMessageInterface_TypeString;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 class MovementMessagePlayIdle
 {
@@ -657,9 +608,7 @@ struct MovementControllerNPC
 
 void MovementControllerNPC_PlayIdle(MovementControllerNPC* self, uint32_t aIdleFormIDC, void* arDynamicIdleNameC, void* arCorrectionC, void* aspRequesterC)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb8, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb8, 0, false);
     MovementMessagePlayIdle* created = memory ? MovementMessagePlayIdle_ctor_uint(memory, aIdleFormIDC, arDynamicIdleNameC, arCorrectionC, aspRequesterC) : 0;
     MovementMessagePlayIdle* old = self->object;
     if (created != old)
@@ -2783,7 +2732,7 @@ void* MovementControllerNPC_GetActionForPathingIdleType(const MovementController
         }
     }
     void* value9 = 0;
-    if ((int)value7 < 0x18a)
+    if (value7 < 0x18a)
     {
         Object* sub = (Object*)BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
         value9 = *(void**)((uint8_t*)sub + (__int64)(value7) * 8 + 0x20);
@@ -3658,15 +3607,14 @@ unsigned char MovementControllerNPC_GetGraphMovementDelta(const MovementControll
 	arOutDelta.x = NiPoint3_ZERO;
 	float v0 = NiPoint3_ZERO_y;
 	arOutDelta.y = v0;
-	float v1 = NiPoint3_ZERO_z;
-	arOutDelta.z = v1;
+	arOutDelta.z = NiPoint3_ZERO_z;
 	unsigned __int64 u3002 = apThis->p48->u300;
 	kLocal8.f0 = 0.0f;
 	unsigned __int64 v3 = (unsigned __int64)apThis->p48;
 	if (u3002)
 	{
 	unsigned char animationGraphDelta = AIProcess_GetAnimationGraphDelta(u3002, v0, &kLocal8);
-	if ((unsigned char)animationGraphDelta)
+	if (animationGraphDelta)
 	{
 	return 1;
 	}
@@ -3735,16 +3683,15 @@ unsigned int MovementControllerNPC_ProcessMessageAndCheckProcessLevel(MovementCo
 {
 	unsigned int p1902 = Actor_ProcessMessage(apThis->pActor);
 	unsigned __int64 v0 = p1902;
-	unsigned int v1 = (unsigned int)v0;
 	unsigned int p1903 = Actor_GetDesiredProcessLevel(apThis->pActor);
-	if ((unsigned int)p1903 == (unsigned int)aeCurrentProcessLevel)
+	if (p1903 == aeCurrentProcessLevel)
 	{
 	unsigned int u102 = apThis->pActor->iFormFlags;
 	if (!((unsigned char)(u102 >> 0xb) & 1))
 	{
 	if (!((unsigned char)(u102 >> 5) & 1))
 	{
-	return v1;
+	return (unsigned int)v0;
 	}
 	}
 	}
@@ -5145,80 +5092,33 @@ Obj* BSTArray_ctor_BSTSmartPointer_MovementMessage(Obj* self)
 }   // namespace ns_BSTArray_ctor_MovementControllerNPC_3
 
 // @f4 0x140f2cc30  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_IdleResultMovementData {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_IdleResultMovementData(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_ctor_IdleResultMovementData
+template BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::BSTObjectArena();
 
 // @f4 0x140f2ce80
 namespace ns_IdleMovementData_ctor_MovementControllerNPC {
 uint64_t IdleMovementData_ctor_MovementControllerNPC(uint64_t self, uint64_t arg2)
 {
-    const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(arg2));
-    _mm_store_ps(reinterpret_cast<float*>(self), value1);
-    const __m128 value3 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value3);
-    const __m128 value5 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x20));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), value5);
-    const __m128 value7 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x30));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x30), value7);
-    const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x40));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x40), value9);
-    const __m128 value11 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x50));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x50), value11);
-    const __m128 value13 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x60));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x60), value13);
-    const __m128 value15 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x70));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x70), value15);
-    const __m128 value17 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x80));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x80), value17);
-    const __m128 value19 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x90));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x90), value19);
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa0);
-    *reinterpret_cast<uint32_t*>(self + 0xa0) = value21;
-    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa4);
-    *reinterpret_cast<uint32_t*>(self + 0xa4) = value23;
-    const uint32_t value25 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa8);
-    *reinterpret_cast<uint32_t*>(self + 0xa8) = value25;
-    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(arg2 + 0xac);
-    *reinterpret_cast<uint32_t*>(self + 0xac) = value27;
-    const uint32_t value29 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb0);
-    *reinterpret_cast<uint32_t*>(self + 0xb0) = value29;
-    const uint32_t value31 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb4);
-    *reinterpret_cast<uint32_t*>(self + 0xb4) = value31;
-    const uint32_t value33 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb8);
-    *reinterpret_cast<uint32_t*>(self + 0xb8) = value33;
-    const uint32_t value35 = *reinterpret_cast<const uint32_t*>(arg2 + 0xbc);
-    *reinterpret_cast<uint32_t*>(self + 0xbc) = value35;
-    const uint32_t value37 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc0);
-    *reinterpret_cast<uint32_t*>(self + 0xc0) = value37;
-    const uint8_t value39 = *reinterpret_cast<const uint8_t*>(arg2 + 0xc4);
-    *reinterpret_cast<uint8_t*>(self + 0xc4) = static_cast<uint8_t>(static_cast<uint32_t>(value39));
+    _mm_store_ps(reinterpret_cast<float*>(self), _mm_load_ps(reinterpret_cast<const float*>(arg2)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x10), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x10)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x20)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x30), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x30)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x40), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x40)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x50), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x50)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x60), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x60)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x70), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x70)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x80), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x80)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x90), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x90)));
+    *reinterpret_cast<uint32_t*>(self + 0xa0) = *reinterpret_cast<const uint32_t*>(arg2 + 0xa0);
+    *reinterpret_cast<uint32_t*>(self + 0xa4) = *reinterpret_cast<const uint32_t*>(arg2 + 0xa4);
+    *reinterpret_cast<uint32_t*>(self + 0xa8) = *reinterpret_cast<const uint32_t*>(arg2 + 0xa8);
+    *reinterpret_cast<uint32_t*>(self + 0xac) = *reinterpret_cast<const uint32_t*>(arg2 + 0xac);
+    *reinterpret_cast<uint32_t*>(self + 0xb0) = *reinterpret_cast<const uint32_t*>(arg2 + 0xb0);
+    *reinterpret_cast<uint32_t*>(self + 0xb4) = *reinterpret_cast<const uint32_t*>(arg2 + 0xb4);
+    *reinterpret_cast<uint32_t*>(self + 0xb8) = *reinterpret_cast<const uint32_t*>(arg2 + 0xb8);
+    *reinterpret_cast<uint32_t*>(self + 0xbc) = *reinterpret_cast<const uint32_t*>(arg2 + 0xbc);
+    *reinterpret_cast<uint32_t*>(self + 0xc0) = *reinterpret_cast<const uint32_t*>(arg2 + 0xc0);
+    const uint8_t usesAllowRotation = *reinterpret_cast<const uint8_t*>(arg2 + 0xc4);
+    *reinterpret_cast<uint8_t*>(self + 0xc4) = static_cast<uint8_t>(static_cast<uint32_t>(usesAllowRotation));
     return self;
 }
 }   // namespace ns_IdleMovementData_ctor_MovementControllerNPC
@@ -5499,82 +5399,7 @@ void BSTArray_dtor_BSTSmartPointer_MovementMessage(RefCountedItemArray* array)
 }   // namespace ns_BSTArray_dtor_BSTSmartPointer_MovementMessage
 
 // @f4 0x140f2d3c0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_dtor_IdleResultMovementData {
-// src: reasoned name
-extern "C" void BSFixedString_dtor(void* str);
-extern "C" void ScrapHeap_Deallocate(void* alloc, void* page);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
-
-struct FixedStr {
-    void* pData;
-    ~FixedStr() { BSFixedString_dtor(this); }
-};
-
-struct Item {
-    uint8_t pad00[0xd0];
-    FixedStr str;
-    uint8_t padD8[0x8];
-};
-
-struct Page {
-    Item cBuffer[32];
-    Page* pNext;
-};
-
-struct BSTObjectArena {
-    void* pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    Item* pCurrAddPos;
-    Item* pCurrHeadPos;
-    uint32_t Size;
-
-    void PopFrontPage(Page* cur, Page* next) {
-        if (cur == pCurr) {
-            pCurrAddPos = NULL;
-            pCurrHeadPos = NULL;
-            ppTail = &pHead;
-            pCurr = NULL;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        ScrapHeap_Deallocate(pScrapHeap, cur);
-        pHead = next;
-    }
-
-    void PopFreePage(Page* cur, Page* next) {
-        ScrapHeap_Deallocate(pScrapHeap, cur);
-        pAvail = next;
-    }
-
-    ~BSTObjectArena();
-};
-
-BSTObjectArena::~BSTObjectArena() {
-    while (Size != 0) {
-        pCurrHeadPos->str.~FixedStr();
-        Page* cur = pHead;
-        ++pCurrHeadPos;
-        if ((uint8_t*)pCurrHeadPos >= (uint8_t*)&cur->pNext) {
-            PopFrontPage(cur, cur->pNext);
-        }
-        --Size;
-    }
-    while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext);
-    }
-    pCurr = NULL;
-    pCurrAddPos = NULL;
-    pCurrHeadPos = NULL;
-    ppTail = &pHead;
-    while (pAvail != NULL) {
-        PopFreePage(pAvail, pAvail->pNext);
-    }
-    BSTObjectArenaScrapAllocBase_dtor(this);
-}
-}   // namespace ns_BSTObjectArena_dtor_IdleResultMovementData
+template BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::~BSTObjectArena();
 
 // @f4 0x140f2d510  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_MovementMessage {
@@ -5803,44 +5628,25 @@ BSTSmartPointer_MovementMessagePlayIdle* BSTSmartPointer_MovementMessagePlayIdle
 namespace ns_IdleMovementData_operator_assign {
 uint64_t IdleMovementData_operator_assign(uint64_t arg1, uint64_t arg2)
 {
-    const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(arg2));
-    _mm_store_ps(reinterpret_cast<float*>(arg1), value1);
-    const __m128 value3 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x10), value3);
-    const __m128 value5 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x20));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x20), value5);
-    const __m128 value7 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x30));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x30), value7);
-    const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x40));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x40), value9);
-    const __m128 value11 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x50));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x50), value11);
-    const __m128 value13 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x60));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x60), value13);
-    const __m128 value15 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x70));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x70), value15);
-    const __m128 value17 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x80));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x80), value17);
-    const __m128 value19 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x90));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x90), value19);
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa0) = value21;
-    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa4) = value23;
-    const uint32_t value25 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa8) = value25;
-    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(arg2 + 0xac);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xac) = value27;
-    const uint32_t value29 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb0) = value29;
-    const uint32_t value31 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb4) = value31;
-    const uint32_t value33 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb8) = value33;
-    const uint32_t value35 = *reinterpret_cast<const uint32_t*>(arg2 + 0xbc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xbc) = value35;
-    const uint32_t value37 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc0) = value37;
+    _mm_store_ps(reinterpret_cast<float*>(arg1), _mm_load_ps(reinterpret_cast<const float*>(arg2)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x10), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x10)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x20), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x20)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x30), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x30)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x40), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x40)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x50), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x50)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x60), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x60)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x70), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x70)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x80), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x80)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x90), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x90)));
+    *reinterpret_cast<uint32_t*>(arg1 + 0xa0) = *reinterpret_cast<const uint32_t*>(arg2 + 0xa0);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xa4) = *reinterpret_cast<const uint32_t*>(arg2 + 0xa4);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xa8) = *reinterpret_cast<const uint32_t*>(arg2 + 0xa8);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xac) = *reinterpret_cast<const uint32_t*>(arg2 + 0xac);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xb0) = *reinterpret_cast<const uint32_t*>(arg2 + 0xb0);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xb4) = *reinterpret_cast<const uint32_t*>(arg2 + 0xb4);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xb8) = *reinterpret_cast<const uint32_t*>(arg2 + 0xb8);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xbc) = *reinterpret_cast<const uint32_t*>(arg2 + 0xbc);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xc0) = *reinterpret_cast<const uint32_t*>(arg2 + 0xc0);
     const uint8_t value39 = *reinterpret_cast<const uint8_t*>(arg2 + 0xc4);
     *reinterpret_cast<uint8_t*>(arg1 + 0xc4) = static_cast<uint8_t>(static_cast<uint32_t>(value39));
     return arg1;
@@ -6204,18 +6010,8 @@ extern "C" uint32_t SaveArbiter_operator_call(Holder* self, Obj* apArbiter)
 
 // @f4 0x140f2e070
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MovementMessage {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_MovementMessage(void** self, uint32_t flags) {
@@ -6229,10 +6025,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MovementMessage(void** self, uin
 
 // @f4 0x140f2e0c0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MovementArbiter {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_MovementArbiter(void* apArg1, int apArg2)
@@ -6241,11 +6033,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MovementArbiter(void* apArg1, in
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6253,18 +6041,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MovementArbiter(void* apArg1, in
 
 // @f4 0x140f2e120
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_MovementMessage {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_MovementMessage(void** self, uint32_t flags) {
@@ -6281,13 +6059,6 @@ void* BSTSmartPointer_scalar_deleting_dtor_MovementMessage(void** self, uint32_t
 
 // @f4 0x140f2e190
 namespace ns_IMovementDirectControl_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -6304,9 +6075,7 @@ void* IMovementDirectControl::IMovementDirectControl_scalar_deleting_dtor(unsign
 {
 	this->IMovementDirectControl::~IMovementDirectControl();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -6314,11 +6083,6 @@ void* IMovementDirectControl::IMovementDirectControl_scalar_deleting_dtor(unsign
 
 // @f4 0x140f2e1f0
 namespace ns_IMovementMessageInterface_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // src: RTTI IMovementMessageInterface
 struct IMovementMessageInterface {
     const void* const* vtable;
@@ -6334,9 +6098,7 @@ IMovementMessageInterface* IMovementMessageInterface_ScalarDeletingDestructor(IM
     object->vtable = IMovementMessageInterface_vftable;
     IMovementInterface_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6344,13 +6106,6 @@ IMovementMessageInterface* IMovementMessageInterface_ScalarDeletingDestructor(IM
 
 // @f4 0x140f2e250
 namespace ns_IMovementMotionDrivenControl_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -6367,9 +6122,7 @@ void* IMovementMotionDrivenControl::IMovementMotionDrivenControl_scalar_deleting
 {
 	this->IMovementMotionDrivenControl::~IMovementMotionDrivenControl();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -6377,13 +6130,6 @@ void* IMovementMotionDrivenControl::IMovementMotionDrivenControl_scalar_deleting
 
 // @f4 0x140f2e2b0
 namespace ns_IMovementPlannerDirectControl_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -6400,9 +6146,7 @@ void* IMovementPlannerDirectControl::IMovementPlannerDirectControl_scalar_deleti
 {
 	this->IMovementPlannerDirectControl::~IMovementPlannerDirectControl();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -6410,11 +6154,6 @@ void* IMovementPlannerDirectControl::IMovementPlannerDirectControl_scalar_deleti
 
 // @f4 0x140f2e310
 namespace ns_IMovementQueryAnimDeltas_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IMovementQueryAnimDeltas;
 
 void IMovementQueryAnimDeltas_dtor(IMovementQueryAnimDeltas* object);  // IMovementQueryAnimDeltas's destructor
@@ -6425,10 +6164,7 @@ void* ScalarDeletingDestructor(IMovementQueryAnimDeltas* object, unsigned int fl
 {
     IMovementQueryAnimDeltas_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6436,11 +6172,6 @@ void* ScalarDeletingDestructor(IMovementQueryAnimDeltas* object, unsigned int fl
 
 // @f4 0x140f2e370
 namespace ns_IMovementSelectIdle_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IMovementSelectIdle;
 
 void IMovementSelectIdle_dtor(IMovementSelectIdle* object);  // IMovementSelectIdle's destructor
@@ -6451,10 +6182,7 @@ void* ScalarDeletingDestructor(IMovementSelectIdle* object, unsigned int flags)
 {
     IMovementSelectIdle_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6462,11 +6190,6 @@ void* ScalarDeletingDestructor(IMovementSelectIdle* object, unsigned int flags)
 
 // @f4 0x140f2e3d0
 namespace ns_IdleResultMovementData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: PDB 1.10.155 (name). An object seen only as the parts its destructor destroys.
 struct IdleResultMovementData {
     char unk000[0xd0];
@@ -6481,20 +6204,13 @@ void* IdleResultMovementData_scalar_deleting_dtor(IdleResultMovementData* object
 {
     BSFixedString_dtor(object->DynamicAnimationFilename);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 }   // namespace ns_IdleResultMovementData_scalar_deleting_dtor
 
 // @f4 0x140f2e430
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class MovementControllerNPC;
 
@@ -6506,20 +6222,13 @@ void* ScalarDeletingDestructor(MovementControllerNPC* object, unsigned int flags
 {
     MovementControllerNPC_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x140f2e490
 namespace ns_OptWarpToMessage_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingLocation_dtor(void*, int);
 
 void* OptWarpToMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -6527,11 +6236,7 @@ void* OptWarpToMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6675,13 +6380,10 @@ uint32_t BSTObjectArena_Add_IdleResultMovementData(BSTObjectArena* self, IdleRes
     if (callResult1 != 0) {
         IdleMovementData_ctor_MovementControllerNPC(callResult1, reinterpret_cast<uint64_t>(arElem));
         BSFixedString_ctor_2(callResult1 + 0xd0, reinterpret_cast<uint64_t>(&arElem->DynamicAnimationFilename));
-        const uint32_t value4 = arElem->IdleFormID;
-        *reinterpret_cast<uint32_t*>(callResult1 + 0xd8) = value4;
-        const uint32_t value6 = self->Size;
-        return (value6 - 1);
+        *reinterpret_cast<uint32_t*>(callResult1 + 0xd8) = arElem->IdleFormID;
+        return (self->Size - 1);
     }
-    const uint32_t value2 = self->Size;
-    return (value2 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_IdleResultMovementData
 
@@ -6899,133 +6601,10 @@ void BSTArray_Clear_MovementControllerNPC(RefCountedArray* array, bool abFreeMem
 }   // namespace ns_BSTArray_Clear_MovementControllerNPC
 
 // @f4 0x140f2ea10  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_Clear_IdleResultMovementData {
-
-// The page allocator of an object arena: aligned pages from the scrap heap.  src: PC_PDB_2019 (class name)
-template <uint32_t ALIGN>
-struct BSTObjectArenaScrapAlignAlloc {
-    void Deallocate(void* block) { heap->Deallocate(block); }
-
-    ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
-};
-
-
-// Movement data of an idle result (0xe0 bytes).  src: PC_PDB_2019 (class name); layout src: reasoned
-struct IdleResultMovementData {
-    uint8_t pad00[0xd0];
-    BSFixedString unkD0;
-    uint8_t padD8[0x8];
-};
-
-// An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
-// src: PC_PDB_2019 (class name)
-template <class T, class Allocator, uint32_t N>
-class BSTObjectArena : public Allocator {
-public:
-    // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
-    struct Page {
-        T cBuffer[N];
-        Page* pNext;
-    };
-
-    void Clear(bool freePages);
-
-    // src: reasoned (the field offsets are read from the code)
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    uint32_t Size;
-};
-
-// Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 0x140f2ea10
-template <>
-void BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Clear(bool abFreeMemory)
-{
-    while (Size) {
-        pCurrHeadPos->~IdleResultMovementData();
-        ++pCurrHeadPos;
-        Page* page = pHead;
-        Page** link = &page->pNext;
-        if (pCurrHeadPos >= reinterpret_cast<IdleResultMovementData*>(link)) {
-            Page* next = *link;
-            if (page == pCurr) {
-                pCurrAddPos = 0;
-                pCurrHeadPos = 0;
-                ppTail = &pHead;
-                pCurr = 0;
-            } else {
-                pCurrHeadPos = next->cBuffer;
-            }
-            if (abFreeMemory) {
-                this->Deallocate(page);
-                pHead = next;
-            } else {
-                *link = this->pAvail;
-                this->pAvail = pHead;
-                pHead = next;
-            }
-        }
-        --Size;
-    }
-    while (pHead) {
-        Page* next = pHead->pNext;
-        if (pHead == pCurr) {
-            pCurrAddPos = 0;
-            pCurrHeadPos = 0;
-            ppTail = &pHead;
-            pCurr = 0;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        if (abFreeMemory) {
-            this->Deallocate(pHead);
-        } else {
-            pHead->pNext = this->pAvail;
-            this->pAvail = pHead;
-        }
-        pHead = next;
-    }
-    pCurr = 0;
-    pCurrAddPos = 0;
-    pCurrHeadPos = 0;
-    ppTail = &pHead;
-    if (abFreeMemory) {
-        while (this->pAvail) {
-            Page* pnext = this->pAvail->pNext;
-            this->Deallocate(this->pAvail);
-            this->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_Clear_IdleResultMovementData
+template void BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Clear(bool);
 
 // @f4 0x140f2eb70  bscore/BSTObjectArena.h:346
-namespace ns_BSTObjectArena_ClearFront_IdleResultMovementData {
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" void BSTObjectArena_RemoveHeadPage_IdleResultMovementData(void* self, uint8_t flag);
-
-struct BSTObjectArena {
-    uint8_t unk00[8];
-    void* pHead;
-    uint8_t unk10[0x20];
-    void* pCurrHeadPos;
-    uint32_t Size;
-};
-
-extern "C" void BSTObjectArena_ClearFront_IdleResultMovementData(BSTObjectArena* self, uint8_t abFreeMemory)
-{
-    BSFixedString_dtor(static_cast<uint8_t*>(self->pCurrHeadPos) + 0xd0);
-    uint8_t* limit = static_cast<uint8_t*>(self->pHead) + 0x1c00;
-    self->pCurrHeadPos = static_cast<uint8_t*>(self->pCurrHeadPos) + 0xe0;
-    if (self->pCurrHeadPos >= limit) {
-        BSTObjectArena_RemoveHeadPage_IdleResultMovementData(self, abFreeMemory);
-    }
-    --self->Size;
-}
-}   // namespace ns_BSTObjectArena_ClearFront_IdleResultMovementData
+template void BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::ClearFront(bool);
 
 // @f4 0x140f2ebd0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_ConstructDefaultItems {
@@ -7776,11 +7355,7 @@ void BSTScatterTableKernel_NoOpFunctor_MovementArbiter()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_MovementArbiter
 
 // @f4 0x140f2f5e0  bscore/BSTObjectArena.h:66
-// src: reasoned - address of subobject at 0x1c00
-void* BSTObjectArena_PageEnd_IdleResultMovementData(void* apPage)
-{
-    return (char*)apPage + 0x1c00;
-}
+template const char* BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::PageEnd(const BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page*);
 
 // @f4 0x140f2f5f0  bspathfinding/MovementControllerAI.h:234
 namespace ns_MovementControllerAI_QAgentCount {
@@ -8520,65 +8095,7 @@ void BSTArray_Remove_BSTSmartPointer_MovementMessage(BSTArray* array, uint32_t a
 }   // namespace ns_BSTArray_Remove_BSTSmartPointer_MovementMessage
 
 // @f4 0x140f30040  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_IdleResultMovementData {
-
-// The page allocator of an object arena: aligned pages from the scrap heap.  src: modding community (Buffout 4 PDB)
-template <uint32_t ALIGN>
-class BSTObjectArenaScrapAlignAlloc {
-public:
-    void Deallocate(void* block) { heap->Deallocate(block); }
-
-    ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
-};
-
-
-// An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
-// src: modding community (Buffout 4 PDB)
-template <class T, class Allocator, uint32_t N>
-class BSTObjectArena : public Allocator {
-public:
-    // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
-    struct Page {
-        T cBuffer[N];
-        Page* pNext;
-    };
-
-    void RemoveHeadPage(bool freePage);
-
-    // src: reasoned (the field offsets are read from the code)
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    uint32_t Size;
-};
-
-// Removes the first page; frees it, or keeps it for reuse.  src: modding community (Buffout 4 PDB)
-template <>
-void BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool abFreeMemory)
-{
-    Page* page = pHead;
-    Page* next = page->pNext;
-    if (page == pCurr) {
-        ppTail = &pHead;
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next->cBuffer;
-    }
-    if (abFreeMemory) {
-        Deallocate(page);
-        pHead = next;
-    } else {
-        page->pNext = pAvail;
-        pAvail = pHead;
-        pHead = next;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_IdleResultMovementData
+template void BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140f300c0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_IdleResultMovementData {
@@ -9090,14 +8607,10 @@ public:
 uint8_t BSPathingStream_Trait_OptWarpToMessage_Write(uint64_t arStream, OptWarpToMessage* arVal)
 {
     BSPathingLocation_Write(reinterpret_cast<uint64_t>(arVal), arStream);
-    const float value3 = arVal->Angle.x;
-    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(value3);
-    const float value6 = arVal->Angle.y;
-    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(value6);
-    const float value9 = arVal->Angle.z;
-    reinterpret_cast<DispatchInterface_42*>(arStream)->DoWrite(value9);
-    const uint32_t value12 = arVal->uiMessageCount;
-    reinterpret_cast<DispatchInterface_4e*>(arStream)->DoWrite(value12);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(arVal->Angle.x);
+    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(arVal->Angle.y);
+    reinterpret_cast<DispatchInterface_42*>(arStream)->DoWrite(arVal->Angle.z);
+    reinterpret_cast<DispatchInterface_4e*>(arStream)->DoWrite(arVal->uiMessageCount);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_OptWarpToMessage_Write

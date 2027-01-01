@@ -542,7 +542,7 @@ extern "C" void std_Sort_heap_bnet_ExternalIdAccountInfo(uint8_t* self, uint8_t*
 {
     uint8_t* rbx = end;
     uint8_t* rsi = self;
-    int64_t count = (int64_t)((end - self) / 0xa8);
+    int64_t count = (end - self) / 0xa8;
     if (count > 1) {
         int64_t rdi = -static_cast<int64_t>(reinterpret_cast<uintptr_t>(self));
         do {

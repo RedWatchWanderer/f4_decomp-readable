@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "types/NiUpdateData.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bc2c00  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:43
 extern "C" void NiLight_CopyMembers(void* self, void* other);
@@ -150,10 +151,6 @@ void NiDirectionalLight::UpdateWorldData(NiUpdateData* apData)
 }   // namespace ns_NiDirectionalLight_UpdateWorldData
 
 // @f4 0x141bc2e20
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiLight_dtor(void*, int);
 
 void* NiDirectionalLight_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -161,11 +158,7 @@ void* NiDirectionalLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiLight_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

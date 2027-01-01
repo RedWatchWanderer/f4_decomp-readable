@@ -11,7 +11,7 @@
 #include <math.h>
 #include <stdint.h>
 #include <string.h>
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "BSTArray.inl"
 
 // @f4 0x14288ee50  bsshader/ImageSpaceEffectWaterDisplacement.cpp:85
@@ -88,11 +88,6 @@ ImageSpaceEffectWaterDisplacement::~ImageSpaceEffectWaterDisplacement()
 
 // @f4 0x14288ef10  bsshader/ImageSpaceEffectWaterDisplacement.cpp:98
 namespace ns_ImageSpaceEffectWaterDisplacement_Setup {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int* state);
-void* MemoryManager_Allocate(MemoryManager*, size_t size, unsigned alignment, bool aligned);
-
 struct ShaderPass { char passState[0xc]; bool useRenderTarget; };
 struct ShaderBase {
     char shaderState[0x118];
@@ -144,9 +139,7 @@ void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(Ren
 void ImageSpaceEffect_SetEffect(ImageSpaceEffectWaterDisplacement*, unsigned index, ImageSpaceEffect& shader, ShaderPass* pass, unsigned flags);
 
 static inline ShaderPass* NewShaderPass() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(0x90, 0, false);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
@@ -238,10 +231,6 @@ void ImageSpaceEffectWaterDisplacement_Setup(ImageSpaceEffectWaterDisplacement* 
 template BSTArray<NiPoint2, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x14288ffc0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectWaterDisplacement_dtor(void*, int);
 
 void* ImageSpaceEffectWaterDisplacement_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -249,11 +238,7 @@ void* ImageSpaceEffectWaterDisplacement_scalar_deleting_dtor(void* apArg1, int a
     ImageSpaceEffectWaterDisplacement_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -432,14 +432,14 @@ bool Script_ToggleCharControllerShapeFunction(void* apParameters, void* apCompil
     if (apRefObject) {
         Actor* pactor = dynamic_cast<Actor*>(apRefObject);
         if (pactor) {
-            ActorMode* target = Actor_GetCharController(pactor);
-            if (target) {
-                uint32_t etype = target->eShapeType;
+            ActorMode* pcon = Actor_GetCharController(pactor);
+            if (pcon) {
+                uint32_t etype = pcon->eShapeType;
                 if (etype == 0)
                     etype = ST_CONVEX;
                 else if (etype == ST_CONVEX)
                     etype = 0;
-                bhkCharacterController_SetShapeType(target, etype);
+                bhkCharacterController_SetShapeType(pcon, etype);
             }
         }
     }
@@ -593,8 +593,8 @@ uint8_t Script_ToggleMenusFunction(const SCRIPT_PARAMETER* apParameters, const c
     if (value731 != 0) {
         const uint64_t value791 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         const uint8_t value1001 = *reinterpret_cast<const uint8_t*>(value791 + 0x248);
-        const uint64_t value1181 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        ConsoleLog_PrintLine(value1181, reinterpret_cast<uintptr_t>("Menus -> %s"), (value1001 != 0) ? reinterpret_cast<uintptr_t>("On") : reinterpret_cast<uintptr_t>("Off"));
+        const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+        ConsoleLog_PrintLine(consoleLog, reinterpret_cast<uintptr_t>("Menus -> %s"), (value1001 != 0) ? reinterpret_cast<uintptr_t>("On") : reinterpret_cast<uintptr_t>("Off"));
     }
     return 1;
 }
@@ -745,9 +745,9 @@ uint8_t Script_ToggleCollisionFunction(uint64_t apParameters, uint64_t apCompile
         TES_ToggleCollision(value431);
         const uint8_t value791 = Script_m_bSystemOutput;
         if (value791 != 0) {
-            const uint8_t value851 = TES_bCollisionDisable;
-            const uint64_t value921 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            ConsoleLog_PrintLine(value921, reinterpret_cast<uintptr_t>("Collision -> %s"), (value851 != 0) ? reinterpret_cast<uintptr_t>("Off") : reinterpret_cast<uintptr_t>("On"));
+            const uint8_t collisionDisable = TES_bCollisionDisable;
+            const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+            ConsoleLog_PrintLine(consoleLog, reinterpret_cast<uintptr_t>("Collision -> %s"), (collisionDisable != 0) ? reinterpret_cast<uintptr_t>("Off") : reinterpret_cast<uintptr_t>("On"));
         }
     }
     return 1;
@@ -845,8 +845,7 @@ extern uint8_t BSShaderManager_St_bLiteBrite;
 uint8_t Script_ToggleLiteBriteFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    const uint8_t value1 = BSShaderManager_St_bLiteBrite;
-    BSShaderManager_St_bLiteBrite = static_cast<uint8_t>(value1 == 0);
+    BSShaderManager_St_bLiteBrite = static_cast<uint8_t>(BSShaderManager_St_bLiteBrite == 0);
     return 1;
 }
 
@@ -1291,23 +1290,7 @@ public:
                            Script*, ScriptLocals*, float&, unsigned int&);
 };
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
 // src: PC_PDB_2019 0x141b0f2e0
-class MemoryManager {
-public:
-    void Deallocate(void* memory, bool aligned);
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 extern void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -1341,7 +1324,7 @@ public:
         T* target = pPtr;
         if (target && _InterlockedDecrement(&target->refCount) == 0) {
             target->~T();
-            MemoryManager::GetSingleton()->Deallocate(target, false);
+            MemoryManager::Instance().Deallocate(target, false);
         }
     }
 
@@ -3546,8 +3529,7 @@ bool Script_PickLastRefFunction(void* apParameters, void* apCompiledParams, void
     {
         Script_pScopeRef = spref;
         Object2* value5 = (Object2*)spref;
-        void* result2 = TESObjectREFR_GetHandle(spref, tmp3);
-        Console_SetTargetREFR(result2);
+        Console_SetTargetREFR(TESObjectREFR_GetHandle(spref, tmp3));
         tmp4 = value5->m14;
         Script_PutNumericIDInFloat(&tmp4, afReturnValue);
         value9 = (TESObjectREFR*)value5;
@@ -3559,10 +3541,9 @@ bool Script_PickLastRefFunction(void* apParameters, void* apCompiledParams, void
         int value13;
         if (value9 != 0)
         {
-            int value10 = value9->iFormID;
-            void* result5 = value9->GetFormEditorID();
-            value12 = result5;
-            value13 = value10;
+            int formID = value9->iFormID;
+            value12 = value9->GetFormEditorID();
+            value13 = formID;
         }
         else
         {
@@ -3575,8 +3556,8 @@ bool Script_PickLastRefFunction(void* apParameters, void* apCompiledParams, void
     if (value9 != 0)
     {
         NiRefObject* sub = (NiRefObject*)&value9->m20;
-        long result7 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result7 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -4485,8 +4466,8 @@ uint8_t Script_ToggleAnimations(const SCRIPT_PARAMETER* apParameters, const char
     if (value401 != 0) {
         const uint64_t value461 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
         const uint8_t value671 = *reinterpret_cast<const uint8_t*>(value461 + 0x216);
-        const uint64_t value851 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        ConsoleLog_PrintLine(value851, reinterpret_cast<uintptr_t>("All Animation Processing is  %s"), (value671 != 0) ? reinterpret_cast<uintptr_t>("On") : reinterpret_cast<uintptr_t>("Off"));
+        const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+        ConsoleLog_PrintLine(consoleLog, reinterpret_cast<uintptr_t>("All Animation Processing is  %s"), (value671 != 0) ? reinterpret_cast<uintptr_t>("On") : reinterpret_cast<uintptr_t>("Off"));
     }
     return 1;
 }
@@ -5744,10 +5725,8 @@ extern Main* appMain;
 
 uint8_t Script_QuitGame()
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-    ConsoleLog_PrintLine(value1, reinterpret_cast<uintptr_t>("Bye."));
-    Main* value3 = appMain;
-    value3->bQuitGame = true;
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, reinterpret_cast<uintptr_t>("Bye."));
+    appMain->bQuitGame = true;
     return 1;
 }
 }   // namespace ns_Script_QuitGame
@@ -6063,8 +6042,8 @@ uint8_t Script_SetTargetDOF()
 {
     const uint8_t value281 = Script_m_bSystemOutput;
     if (value281 != 0) {
-        const uint64_t value341 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        ConsoleLog_PrintLine(value341, reinterpret_cast<uintptr_t>("This function is no longer supported"));
+        const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+        ConsoleLog_PrintLine(consoleLog, reinterpret_cast<uintptr_t>("This function is no longer supported"));
     }
     return 1;
 }
@@ -6209,10 +6188,8 @@ extern Main* appMain;
 uint8_t Script_StepOneFrame(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
     Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    Main* value1 = appMain;
-    value1->bFreezeNextFrame = true;
-    Main* value3 = appMain;
-    value3->bFreezeTime = false;
+    appMain->bFreezeNextFrame = true;
+    appMain->bFreezeTime = false;
     return 1;
 }
 }   // namespace ns_Script_StepOneFrame
@@ -6282,7 +6259,7 @@ bool Cmd_ToggleFlyCam_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     }
     PlayerCamera_ToggleFreeCameraMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, ifreezeTime == 1 || ifreezeTime == 2 || ifreezeTime == 5);
     const bool flying = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 3);
-    reinterpret_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera)->SetEnabled(flying || bcameraPreviouslyEnabled);
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetEnabled(flying || bcameraPreviouslyEnabled);
     if (flying) {
         ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_TFC);
     } else {
@@ -7436,7 +7413,7 @@ bool Cmd_PlayExplosion_Execute(const SCRIPT_PARAMETER* apParameters, const char*
                                ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     if (apRefObject) {
-        NiAVObject* root = reinterpret_cast<TESObjectREFR*>(apRefObject)->Get3D();
+        NiAVObject* root = apRefObject->Get3D();
         if (root) {
             void* node = reinterpret_cast<NiObject*>(root)->IsNode();
             if (node && *reinterpret_cast<void**>(static_cast<char*>(node) + 0x18)) {
@@ -7701,7 +7678,7 @@ inline bool IsCulled(const NiAVObject* object)
 // The player as its virtuals class.
 inline PlayerCharacter* Player()
 {
-    return reinterpret_cast<PlayerCharacter*>(pPlayer);
+    return pPlayer;
 }
 
 // src: STRING "Show1stPerson" in the console command table (its execute slot points here); named the way the modding
@@ -7919,23 +7896,23 @@ bool Script_SetDisplayPlayerID(uint8_t *apParameters,const char* apCompiledParam
 
     pstring[0] = '\0';
     if (apParameters != nullptr) {
-        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), (char const *)(apCompiledParams), *(unsigned int *)(&auiOffset), (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), pstring);
+        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), apCompiledParams, *&auiOffset, (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), pstring);
         if (!v1) {
             return false;
         }
     }
     pend[0] = nullptr;
     uint32_t strtoui = (uint32_t)(_strtoui64(pstring,pend,0x10));
-    ((BGSSaveLoadManager *)(pSaveLoadManager))->ChangeDisplayPlayerID(strtoui & 0xffffffff);
+    pSaveLoadManager->ChangeDisplayPlayerID(strtoui & 0xffffffff);
     if ((int)strtoui != 0) {
         BSFixedString_ctor((uint8_t *)(&name));
-        ((BGSSaveLoadManager *)(pSaveLoadManager))->GetDisplayPlayerName(strtoui & 0xffffffff, *(BSFixedString *)((uint8_t *)(&name)));
+        pSaveLoadManager->GetDisplayPlayerName(strtoui & 0xffffffff, *(BSFixedString *)((uint8_t *)(&name)));
         v3 = ((char *)(((BSFixedString *)((uint8_t *)(&name)))->QString()));
-        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine((char const *)("SaveGame list filtered for player ID %08X ('%s')"), strtoui & 0xffffffff, v3);
+        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine("SaveGame list filtered for player ID %08X ('%s')", strtoui & 0xffffffff, v3);
         BSFixedString_dtor((uint8_t *)(&name));
     }
     else {
-        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine((char const *)("SaveGame list displaying ALL."));
+        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine("SaveGame list displaying ALL.");
     }
     return true;
 }
@@ -9435,16 +9412,16 @@ uint8_t Script_ReloadCurrentClimate(const SCRIPT_PARAMETER* apParameters, const 
   uint64_t value3;
 
   int64_t value2 = Sky_GetInstance();
-  int64_t *value1 = *(int64_t **)(value2 + 0x40);
-  value2 = TESForm_GetFile((uint64_t)(value1),(uint32_t)(0xffffffff));
+  int64_t *currentClimate = *(int64_t **)(value2 + 0x40);
+  value2 = TESForm_GetFile((uint64_t)(currentClimate),0xffffffff);
   if (value2 != 0) {
     value3 = TESFile_GetThreadSafeFile((uint64_t)(value2),(uint64_t)(0x4000));
-    TESFile_OpenTES((uint64_t)(value3),(uint64_t)(0),(uint64_t)(0));
-    TESFile_FindForm((uint64_t)(value3),(uint64_t)(value1));
-    reinterpret_cast<TESForm*>(value1)->ClearData();
-    reinterpret_cast<TESForm*>(value1)->Load(reinterpret_cast<TESFile*>(value3));
+    TESFile_OpenTES(value3,(uint64_t)(0),(uint64_t)(0));
+    TESFile_FindForm(value3,(uint64_t)(currentClimate));
+    reinterpret_cast<TESForm*>(currentClimate)->ClearData();
+    reinterpret_cast<TESForm*>(currentClimate)->Load(reinterpret_cast<TESFile*>(value3));
     value3 = Sky_GetInstance();
-    Sky_SetCurrentClimate((uint64_t)(value3),(uint64_t)(value1),(uint8_t)(1));
+    Sky_SetCurrentClimate(value3,(uint64_t)(currentClimate),(uint8_t)(1));
   }
   return 1;
 }
@@ -9465,14 +9442,14 @@ uint8_t Script_ReloadCurrentWeather(const SCRIPT_PARAMETER* apParameters, const 
   uint64_t threadSafeFile;
 
   int64_t value2 = Sky_GetInstance();
-  int64_t *value1 = *(int64_t **)(value2 + 0x48);
-  value2 = TESForm_GetFile((uint64_t)(value1),(uint32_t)(0xffffffff));
+  int64_t *currentWeather = *(int64_t **)(value2 + 0x48);
+  value2 = TESForm_GetFile((uint64_t)(currentWeather),0xffffffff);
   if (value2 != 0) {
     threadSafeFile = TESFile_GetThreadSafeFile((uint64_t)(value2),(uint64_t)(0x4000));
-    TESFile_OpenTES((uint64_t)(threadSafeFile),(uint64_t)(0),(uint64_t)(0));
-    TESFile_FindForm((uint64_t)(threadSafeFile),(uint64_t)(value1));
-    reinterpret_cast<TESForm*>(value1)->ClearData();
-    reinterpret_cast<TESForm*>(value1)->Load(reinterpret_cast<TESFile*>(threadSafeFile));
+    TESFile_OpenTES(threadSafeFile,(uint64_t)(0),(uint64_t)(0));
+    TESFile_FindForm(threadSafeFile,(uint64_t)(currentWeather));
+    reinterpret_cast<TESForm*>(currentWeather)->ClearData();
+    reinterpret_cast<TESForm*>(currentWeather)->Load(reinterpret_cast<TESFile*>(threadSafeFile));
   }
   return 1;
 }
@@ -10032,12 +10009,11 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 uint8_t Script_ToggleWaterRadius(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xa8);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(BSTSingletonSDMBase_pinstanceS_TESWaterSystem + 0xa8);
     if (value2 == 0) {
         return 1;
     }
-    *reinterpret_cast<uint8_t*>(value1 + 0xbd) = 1;
+    *reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_TESWaterSystem + 0xbd) = 1;
     return 1;
 }
 }   // namespace ns_Script_ToggleWaterRadius
@@ -11083,14 +11059,12 @@ bool Script_HideMenu(void* apParameters, void* apCompiledParams, void* apRefObje
     void* value8;
     if (1 == iindex) {
         void* value2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        void* result2 = BSFixedString_ctor_char(tmp3, movieName);
-        value7 = result2;
+        value7 = BSFixedString_ctor_char(tmp3, movieName);
         value6 = 4;
         value8 = value2;
     } else {
         void* value4 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        void* result3 = BSFixedString_ctor_char(tmp3, movieName);
-        value7 = result3;
+        value7 = BSFixedString_ctor_char(tmp3, movieName);
         value6 = 3;
         value8 = value4;
     }
@@ -12475,10 +12449,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    ...);
 
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;  // the process lists, which play effect shaders and art on references
 
 // A terrain effect as used here: slot 0 is its scalar deleting destructor, slot 58 (vtable offset 0x1D0) sets it up
@@ -12546,7 +12516,6 @@ public:
     virtual bool Initialize(const char* modelName, void* target, void* unk);  // 58
 };
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // allocates from the heap
 BSTerrainEffect* BSTerrainEffect_ctor(void* memory);                                    // constructs a terrain effect
 void* TESObjectREFR_GetHandle(TESObjectREFR* ref, void* out);                                        // the reference's target data
 void ProcessLists_AddTempEffect(ProcessLists* processLists, BSTerrainEffect* effect);         // starts a temporary effect
@@ -12564,10 +12533,7 @@ bool Cmd_PlayTerrainEffect_Execute(const SCRIPT_PARAMETER* apParameters, const c
                                       effectNameA);
     if (parsed) {
         if (apRefObject) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0xB8, 0, false);
             BSTerrainEffect* effect = memory ? BSTerrainEffect_ctor(memory) : NULL;
             void* target;
             if (effect->Initialize(effectNameA, TESObjectREFR_GetHandle(apRefObject, &target), NULL)) {
@@ -14027,18 +13993,18 @@ bool Script_DumpFormListFunction(void* apParameters, void* apCompiledParams, voi
     int value9 = 0;
     if (plist.m0 != 0)
     {
-        int value2 = 0;
+        int scriptAddedTempFormSize = 0;
         if (plist.m0->pScriptAddedTempFormA != 0)
         {
-            value2 = plist.m0->pScriptAddedTempFormA->iSize;
+            scriptAddedTempFormSize = plist.m0->pScriptAddedTempFormA->iSize;
         }
-        int value3 = plist.m0->iFormID;
-        void* value4 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        int result2 = BGSListForm_QSizeOfArray(plist.m0);
-        void* result3 = plist.m0->GetFormEditorID();
-        ConsoleLog_PrintLine(value4, "FormList '%s' (%08X) contains %u forms and %u temp forms:", result3, value3, result2, value2);
+        int formID = plist.m0->iFormID;
+        void* consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+        int size = BGSListForm_QSizeOfArray(plist.m0);
+        void* formEditorID = plist.m0->GetFormEditorID();
+        ConsoleLog_PrintLine(consoleLog, "FormList '%s' (%08X) contains %u forms and %u temp forms:", formEditorID, formID, size, scriptAddedTempFormSize);
         BGSListForm_ForEachIDAndItemInList_lambda_b95d244f(plist.m0, tmp2);
-        value9 = value2;
+        value9 = scriptAddedTempFormSize;
     }
     return true;
 }
@@ -14143,13 +14109,10 @@ namespace ns_Script_ResetInputEnableLayer {
 struct ObjectReference;
 struct ScriptEventList;
 struct InputLayerManager;
-struct MemoryManager;
 
 
 extern InputLayerManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern Console* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
     uint32_t* offset, ObjectReference* subject, ObjectReference* owner, Script* script,
@@ -14158,8 +14121,6 @@ bool BSInputEnableManager_GetLayer(InputLayerManager* manager, int32_t id, BSInp
 void BSInputEnableManager_ResetLayer(InputLayerManager* manager, int32_t id);
 uint32_t BSInputEnableLayer_DecRef(BSInputEnableLayer* layer);
 void ConsoleLog_PrintLine(Console* console, const char* format, ...);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 bool Script_ResetInputEnableLayer(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
     ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
@@ -14185,11 +14146,7 @@ bool Script_ResetInputEnableLayer(const ScriptParameter* apParameters, const uin
     BSInputEnableLayer* acquiredLayer = penableLayer;
     if (acquiredLayer && BSInputEnableLayer_DecRef(acquiredLayer) == 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, acquiredLayer, false);
+        MemoryManager::Instance().Deallocate(acquiredLayer, false);
     }
     return true;
 }
@@ -15520,7 +15477,7 @@ unsigned char Script_SwitchSkeletonFunction(unsigned __int64 apParameters, unsig
 	uiskeleton.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uiskeleton);
 	unsigned __int64 v2 = parseParameters;
-	if ((unsigned char)parseParameters)
+	if (parseParameters)
 	{
 	unsigned __int64 v1 = parseParameters;
 	if (apRefObject)
@@ -15599,13 +15556,13 @@ bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,const char* apCompil
     bool v1;
     uint32_t SVar2;
     uint8_t *self;
-    uint8_t *v3;
+    uint8_t *facialBoneRegion;
     uint8_t *this_00;
     int iregionIndex;
 
     if (apRefObject != nullptr) {
         iregionIndex = 0x7fffffff;
-        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), (char const *)(apCompiledParams), *(unsigned int *)(&auiOffset), (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), &iregionIndex);
+        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), apCompiledParams, *&auiOffset, (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), &iregionIndex);
         if (!v1) {
             return false;
         }
@@ -15616,16 +15573,16 @@ bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,const char* apCompil
         }
         if ((self != nullptr) && (this_00 != nullptr)) {
             SVar2 = ((uint32_t)(((TESActorBase *)(this_00))->GetSex()));
-            v3 = ((uint8_t *)(((TESRace *)(self))->GetFacialBoneRegionByIndex((SEX)(SVar2), iregionIndex)));
-            if (v3 != nullptr) {
-                BSFaceGenUtils::AddBoneTint((TESObjectREFR *)(apRefObject), *(int *)(v3 + 0x88));
+            facialBoneRegion = ((uint8_t *)(((TESRace *)(self))->GetFacialBoneRegionByIndex((SEX)(SVar2), iregionIndex)));
+            if (facialBoneRegion != nullptr) {
+                BSFaceGenUtils::AddBoneTint((TESObjectREFR *)(apRefObject), *(int *)(facialBoneRegion + 0x88));
                 return true;
             }
         }
     }
     else {
         if (Script_m_bSystemOutput != '\0') {
-            ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine((char const *)("No Reference Selected"));
+            ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine("No Reference Selected");
         }
     }
     return true;
@@ -15829,11 +15786,11 @@ unsigned char Script_HasSharedPowerGridFunction(unsigned __int64 apParameters, u
 	Localm88 pCompareRefr;
 	pCompareRefr.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pCompareRefr);
-	if ((unsigned char)parseParameters)
+	if (parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&pCompareRefr.k10, apRefObject);
 	unsigned char bresult = Script_HasSharedPowerGridConditionFunction(&pCompareRefr.k10, pCompareRefr.u0, 0, afReturnValue);
-	return (unsigned char)bresult;
+	return bresult;
 	}
 	return 1;
 }
@@ -15940,11 +15897,7 @@ namespace ns_Script_PrintAudioDeviceInfo {
 extern "C" void* BSAudioManager_QInstance();
 extern "C" void* BSAudioManager_QPlatformInstance();
 extern "C" void ConsoleLog_PrintLine(void* a, const char* b);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct BSStringT_char_1 {
     void* pString;
@@ -15984,10 +15937,7 @@ extern "C" bool Script_PrintAudioDeviceInfo()
     ConsoleLog_PrintLine(rcx, rdx);
     void* rbx = details.pString;
     if (rbx != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+        MemoryManager::Instance().Deallocate(rbx, false);
     }
     return true;
 }
@@ -16945,12 +16895,7 @@ uint8_t Script_CalculateWorkshopBudgetFunction(uint64_t apParameters, uint64_t a
     uint32_t scrapped = 0;
     uint32_t stored = 0;
     Workshop_ScrapAll(reinterpret_cast<uintptr_t>(&scrapped), reinterpret_cast<uintptr_t>(&stored));
-    const uint32_t value7 = stored;
-    const uint32_t value8 = scrapped;
-    const uint32_t value9 = trianglesBefore;
-    const uint32_t value10 = drawsBefore;
-    const uint64_t value11 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueGetWorkshopBudgetCounts(value11, value10, value9, value8, value7);
+    TaskQueueInterface_QueueGetWorkshopBudgetCounts(TaskQueueInterface_pInstance, drawsBefore, trianglesBefore, scrapped, stored);
     return 1;
 }
 }   // namespace ns_Script_CalculateWorkshopBudgetFunction

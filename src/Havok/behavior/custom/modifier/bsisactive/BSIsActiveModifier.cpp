@@ -209,20 +209,20 @@ BSIsActiveModifier* BSIsActiveModifier_ctor(BSIsActiveModifier* apThis, BSIsActi
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)arToCopy->m_enable;
+	apThis->m_enable = arToCopy->m_enable;
 	apThis->pVtable = BSIsActiveModifier_vftable;
-	apThis->m_bIsActive0 = (unsigned char)arToCopy->m_bIsActive0;
-	apThis->m_bInvertActive0 = (unsigned char)arToCopy->m_bInvertActive0;
-	apThis->m_bIsActive1 = (unsigned char)arToCopy->m_bIsActive1;
-	apThis->m_bInvertActive1 = (unsigned char)arToCopy->m_bInvertActive1;
-	apThis->m_bIsActive2 = (unsigned char)arToCopy->m_bIsActive2;
-	apThis->m_bInvertActive2 = (unsigned char)arToCopy->m_bInvertActive2;
-	apThis->m_bIsActive3 = (unsigned char)arToCopy->m_bIsActive3;
-	apThis->m_bInvertActive3 = (unsigned char)arToCopy->m_bInvertActive3;
-	apThis->m_bIsActive4 = (unsigned char)arToCopy->m_bIsActive4;
+	apThis->m_bIsActive0 = arToCopy->m_bIsActive0;
+	apThis->m_bInvertActive0 = arToCopy->m_bInvertActive0;
+	apThis->m_bIsActive1 = arToCopy->m_bIsActive1;
+	apThis->m_bInvertActive1 = arToCopy->m_bInvertActive1;
+	apThis->m_bIsActive2 = arToCopy->m_bIsActive2;
+	apThis->m_bInvertActive2 = arToCopy->m_bInvertActive2;
+	apThis->m_bIsActive3 = arToCopy->m_bIsActive3;
+	apThis->m_bInvertActive3 = arToCopy->m_bInvertActive3;
+	apThis->m_bIsActive4 = arToCopy->m_bIsActive4;
 	unsigned char u612 = arToCopy->m_bInvertActive4;
 	apThis->m_userData |= 2;
-	apThis->m_bInvertActive4 = (unsigned char)u612;
+	apThis->m_bInvertActive4 = u612;
 	return apThis;
 }
 }   // namespace ns_BSIsActiveModifier_ctor_2

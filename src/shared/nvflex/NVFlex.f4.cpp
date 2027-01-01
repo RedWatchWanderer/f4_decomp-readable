@@ -27,14 +27,8 @@ namespace ns_NVFlex_Initialize {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-
 static __forceinline void *HeapAllocate(unsigned __int64 aSize) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer)->Allocate(aSize, 0, false);
+    return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
 class BSThread {
@@ -424,12 +418,12 @@ void NVFlex_SpawnDebrisFromCreature(const BGSObjectInstance& weapon, Actor& acto
 {
     if (!bNVFlexEnable_uValue_str || NVFlex_disabled)
         return;
-    CreatureTemplate* pTemplate = NVFlex_GetCreatureTemplate(Actor_GetClassFullName(&actor));
-    if (!pTemplate)
+    CreatureTemplate* creatureTemplate = NVFlex_GetCreatureTemplate(Actor_GetClassFullName(&actor));
+    if (!creatureTemplate)
         return;
     TESAmmo* pAmmo = Actor_GetCurrentAmmo(&actor, equipIndex);
     BGSProjectile* pprojectile = TESObjectWEAP_GetProjectile(weapon.pObject, pAmmo, weapon.spInstanceData);
-    if (pTemplate->formId && pprojectile->iFormID != pTemplate->formId)
+    if (creatureTemplate->formId && pprojectile->iFormID != creatureTemplate->formId)
         return;
 
     ProjectileLaunchData launchData;
@@ -446,7 +440,7 @@ void NVFlex_SpawnDebrisFromCreature(const BGSObjectInstance& weapon, Actor& acto
         const float fSpeed = pprojectile->Data_fSpeed;
         const float fHorizontal = cosf(fPitch) * fSpeed;
         const NiPoint3 kVelocity(sinf(launchData.fZAngle) * fHorizontal, cosf(launchData.fZAngle) * fHorizontal, sinf(fPitch) * fSpeed);
-        DebrisSpawn e = { launchData.pParentCell, pTemplate->creature, launchData.origin, kVelocity };
+        DebrisSpawn e = { launchData.pParentCell, creatureTemplate->creature, launchData.origin, kVelocity };
         EnterCriticalSection(&NVFlex_spawnCritSec);
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&NVFlex_creatureEvents.allocator);
         const uint32_t uiIndex = NVFlex_creatureEvents.base.AddUninitialized(functor, NVFlex_creatureEvents.allocator.capacity, sizeof(DebrisSpawn));

@@ -41,7 +41,7 @@ public:
 
 struct hkArray_hkbBlenderGenerator_ptr
 {
-    hkArray_hkbBlenderGenerator_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkbBlenderGenerator_ptr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -50,7 +50,7 @@ struct hkArray_hkbBlenderGenerator_ptr
 
 struct hkArray_short
 {
-    hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -88,7 +88,7 @@ BSCyclicBlendTransitionGenerator::BSCyclicBlendTransitionGenerator(hkFinishLoade
     : hkbGenerator(aFlag), m_pTransitionBlenderGeneratorsA(), m_sortedChildren(), m_pTempOutput(0), m_currentMode()
 {
     if (aFlag.m_finishing) {
-        *(uint8_t*)((uint8_t*)this + 0x43) = (uint8_t)0x10;
+        *((uint8_t*)this + 0x43) = (uint8_t)0x10;
     }
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag

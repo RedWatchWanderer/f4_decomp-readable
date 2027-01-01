@@ -8,11 +8,7 @@
 
 // @f4 0x141cfe190  bsmain/BSPSysScaleModifier.cpp:76
 namespace ns_BSPSysScaleModifier_CreateClone {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -69,9 +65,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     struct CurvePtr

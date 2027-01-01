@@ -61,8 +61,8 @@ void BSParticleShaderEmitter::InitParticle(unsigned int auiIndex, NiPoint3& arPo
 {
     ParticleData& rparticle = InstanceDataA[auiIndex];
     float fRandom = BSRandom_Float(-1.0f, 1.0f);
-    float fSpeed = fRandom * pProperty->fBirthOffsetRange * 0.5f + pProperty->fBirthOffset;
-    NiPoint3 birthOffset = arVel * fSpeed;
+    float fbirthOffsetMagnitude = fRandom * pProperty->fBirthOffsetRange * 0.5f + pProperty->fBirthOffset;
+    NiPoint3 birthOffset = arVel * fbirthOffsetMagnitude;
     rparticle.kPosition.x = birthOffset.x + arPos.x;
     rparticle.kPosition.y = birthOffset.y + arPos.y;
     rparticle.kPosition.z = birthOffset.z + arPos.z;

@@ -5,16 +5,6 @@
 #include <new>
 
 // @f4 0x141d02700  bsmain/BSDistantObjectInstanceDataBlock.cpp:27
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 extern volatile long NiRefObject_ms_uiObjects;
 
@@ -37,34 +27,14 @@ public:
 
 BSDistantObjectInstanceDataBlock::~BSDistantObjectInstanceDataBlock() {
     void* oldInstances = pData;
-    GetMemoryManager().Deallocate(oldInstances, false);
+    MemoryManager::Instance().Deallocate(oldInstances, false);
     void* oldTransforms = pIDs;
-    GetMemoryManager().Deallocate(oldTransforms, false);
+    MemoryManager::Instance().Deallocate(oldTransforms, false);
 }
 
 // @f4 0x141d02c40  bsmain/BSDistantObjectInstanceDataBlock.cpp:85
 namespace ns_BSDistantObjectInstanceDataBlock_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -101,7 +71,7 @@ public:
 NiObject* BSDistantObjectInstanceDataBlock::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = GetMemoryManager().Allocate(sizeof(BSDistantObjectInstanceDataBlock), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(BSDistantObjectInstanceDataBlock), 0, false);
     if (memory) {
         return new (memory) BSDistantObjectInstanceDataBlock;
     }

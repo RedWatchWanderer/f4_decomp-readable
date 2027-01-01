@@ -330,12 +330,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSGameScriptDelayFunctor(RefObj
 
 // @f4 0x1412d4a40
 namespace ns_GameScript_DelayFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVDelayFunctor@GameScript@@)
 namespace GameScript {
     class DelayFunctor : public BSIntrusiveRefCounted {
@@ -350,10 +344,7 @@ void* ScalarDeletingDestructor(GameScript::DelayFunctor* object, unsigned int fl
 {
     object->GameScript::DelayFunctor::~DelayFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -361,11 +352,6 @@ void* ScalarDeletingDestructor(GameScript::DelayFunctor* object, unsigned int fl
 
 // @f4 0x1412d4a90
 namespace ns_GameScript_DelayFunctorFactory_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVDelayFunctorFactory@GameScript@@)
 namespace GameScript {
     class DelayFunctorFactory {
@@ -380,10 +366,7 @@ void* ScalarDeletingDestructor(GameScript::DelayFunctorFactory* object, unsigned
 {
     object->GameScript::DelayFunctorFactory::~DelayFunctorFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -398,8 +381,7 @@ extern uint8_t GameScript_bDelayFunctorFactoriesInitialized;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_InitializeFactories()
 {
-    uint8_t value1 = GameScript_bDelayFunctorFactoriesInitialized;
-    if (value1 == 0) {
+    if (GameScript_bDelayFunctorFactoriesInitialized == 0) {
         memset_2(GameScript_pDelayFunctorFactoriesA, 0, 0xF8);
         GameScript_bDelayFunctorFactoriesInitialized = 1;
     }

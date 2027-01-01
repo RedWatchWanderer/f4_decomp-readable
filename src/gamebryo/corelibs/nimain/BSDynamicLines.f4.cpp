@@ -15,18 +15,6 @@
 namespace ns_BSDynamicLines_CreateClone {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // Sets the thread's memory context for the allocations made while it is in scope.
 class MemoryContextScope
 {
@@ -43,8 +31,8 @@ public:
 class __declspec(align(16)) NiAVObject : public NiObject
 {
 public:
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0x10, true); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, true); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0x10, true); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, true); }
 };
 
 // The game builds its lock members with BSSpinLock() : owningThread(0), lockCount(0) {}, a constructor the shared
@@ -94,18 +82,6 @@ NiObject* BSDynamicLines::CreateClone(NiCloningProcess& kCloning)
 namespace ns_BSDynamicLines_CreateObject {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // Sets the thread's memory context for the allocations made while it is in scope.
 class MemoryContextScope
 {
@@ -122,8 +98,8 @@ public:
 class __declspec(align(16)) NiAVObject : public NiObject
 {
 public:
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0x10, true); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, true); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0x10, true); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, true); }
 };
 
 // The game builds its lock members with BSSpinLock() : owningThread(0), lockCount(0) {}, a constructor the shared

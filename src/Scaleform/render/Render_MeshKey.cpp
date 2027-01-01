@@ -203,12 +203,12 @@ uint64_t Scaleform_Render_MeshKeySet_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_MeshKeySet_vftable);
     Scaleform_Render_MeshKeySet_DestroyAllKeys();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (value3 == 0) {
+    const uint64_t oldManager = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    if (oldManager == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
         return reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
     }
-    Scaleform_RefCountImpl_Release(value3);
+    Scaleform_RefCountImpl_Release(oldManager);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
     return reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
 }
@@ -259,7 +259,7 @@ MeshKeySet* Scaleform_Render_MeshKeySet_scalar_deleting_dtor(MeshKeySet* apThis,
 	Scaleform_RefCountImpl_Release(u182);
 	}
 	apThis->p0 = Scaleform_Render_MeshProvider_vftable;
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -427,12 +427,12 @@ public:
 
 void Scaleform_Render_MeshBase_ClearProvider(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    if (value1 == 0) {
+    const uint64_t oldProvider = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    if (oldProvider == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
         return;
     }
-    reinterpret_cast<DispatchInterface_15*>(value1)->Release();
+    reinterpret_cast<DispatchInterface_15*>(oldProvider)->Release();
     *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
 }
 
@@ -549,14 +549,14 @@ void Scaleform_Render_MeshKeySet_CreateKey(unsigned __int64, unsigned __int64, u
 
 void Scaleform_Render_MeshKeyManager_CreateMatchingKey(void*, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
 {
-	Result0* findMatchingKey = Scaleform_Render_MeshKeySet_findMatchingKey(auiArg1, (unsigned int)auiArg2, (unsigned int)auiArg3, auiArg4, auiArg5);
+	Result0* findMatchingKey = Scaleform_Render_MeshKeySet_findMatchingKey(auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	Result0* v0 = findMatchingKey;
 	if (v0)
 	{
 	++v0->UseCount;
 	return;
 	}
-	Scaleform_Render_MeshKeySet_CreateKey(auiArg1, auiArg4, (unsigned int)auiArg3);
+	Scaleform_Render_MeshKeySet_CreateKey(auiArg1, auiArg4, auiArg3);
 }
 
 // @f4 0x14236e190  Scaleform/render/Render_MeshKey.cpp:386
@@ -589,7 +589,7 @@ public:
         Root.pNext = Root.pPrev = (ValueType*)&Root;
     }
           ValueType* GetFirst()       { return Root.pNext; }
-    bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+    bool IsNull (const ValueType* p) const { return p == (const B*)&Root; }
 private:
     ListNode<B> Root;
 };
@@ -1909,7 +1909,7 @@ template<class T, class B = T> class List
 public:
     typedef T ValueType;
           ValueType* GetFirst()       { return Root.pNext; }
-    bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+    bool IsNull (const ValueType* p) const { return p == (const B*)&Root; }
 private:
     ListNode<B> Root;
 };
@@ -2518,7 +2518,7 @@ void Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread(uint64_t self)
         return;
     }
     *reinterpret_cast<uint64_t*>(value1 + 0x20) = 0;
-    const uint64_t atomicValue3 = static_cast<uint64_t>(reinterpret_cast<std::atomic<uint64_t>*>(value1 + 0x18)->exchange(static_cast<uint64_t>(0)));
+    const uint64_t atomicValue3 = reinterpret_cast<std::atomic<uint64_t>*>(value1 + 0x18)->exchange(static_cast<uint64_t>(0));
     if (atomicValue3 == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
         return;

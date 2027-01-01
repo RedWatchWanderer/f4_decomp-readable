@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "types/NiNode.h"
 #include "layout/NiPointer_NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x140658b80  shared/sky/SkyObject.cpp:27
 namespace ns_SkyObject_ctor {
@@ -170,23 +171,15 @@ struct Object4
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void*, int, int, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 Object2* NiNode_ctor(void*, int);
 
 void SkyObject::InitSkyObj(Object4* apSkyRoot)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
+    void* memory = MemoryManager::Instance().Allocate(0x140, 0x10, true);
+    Object2* value4 = (Object2*)memory;
+    if (memory != 0)
     {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x140, 0x10, 1);
-    Object2* value4 = (Object2*)result2;
-    if (result2 != 0)
-    {
-        Object2* result3 = (Object2*)(NiNode_ctor(result2, 0));
+        Object2* result3 = NiNode_ctor(memory, 0);
         value4 = result3;
     }
     if (spRoot != (void*)value4)
@@ -260,9 +253,6 @@ extern "C" void SkyObject_SetDisplayObject(void* rcx, uint8_t bDisplay)
 namespace ns_SkyObject_scalar_deleting_dtor {
 extern "C" const void* const SkyObject_vftable[];
 
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint64_t MemoryManager_Instance_cbuffer;
-
 struct NiNode
 {
     virtual void unk00();
@@ -270,9 +260,6 @@ struct NiNode
 
     long m_uiRefCount;
 };
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, void* object, int mode);
 
 // src: RTTI
 class SkyObject
@@ -303,9 +290,7 @@ void* SkyObject::SkyObject_scalar_deleting_dtor(uint32_t flags)
     }
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

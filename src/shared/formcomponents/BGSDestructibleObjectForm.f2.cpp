@@ -220,25 +220,25 @@ void BGSDestructibleObjectForm::InitComponent(TESForm* apOwner)
     if (!pData)
         return;
 
-    bool bHasExplosion = false;
+    bool bhasExplosion = false;
     BGSTypedFormValuePair::InitItem(pData->pStages, apOwner);
 
     for (unsigned int i = 0; i < pData->ucStageCount; ++i)
     {
         if (pData->ppStages[i]->pExplosion)
         {
-            unsigned int uitempint = (unsigned int)pData->ppStages[i]->uiExplosionID;
+            unsigned int uitempint = pData->ppStages[i]->uiExplosionID;
             TESForm::AddCompileIndex(uitempint, apOwner->GetFile(-1));
             pData->ppStages[i]->pExplosion =
                 dynamic_cast<BGSExplosion*>(TESForm::GetFormByNumericID(uitempint));
-            bHasExplosion = bHasExplosion || (pData->ppStages[i]->pExplosion &&
+            bhasExplosion = bhasExplosion || (pData->ppStages[i]->pExplosion &&
                                              0.0f < pData->ppStages[i]->pExplosion->Data_fDamage);
             if (!pData->ppStages[i]->pExplosion && apOwner)
                 apOwner->GetFormEditorIDLength();
         }
         if (pData->ppStages[i]->pDebris)
         {
-            unsigned int uitempint = (unsigned int)pData->ppStages[i]->uiDebrisID;
+            unsigned int uitempint = pData->ppStages[i]->uiDebrisID;
             TESForm::AddCompileIndex(uitempint, apOwner->GetFile(-1));
             pData->ppStages[i]->pDebris =
                 dynamic_cast<BGSDebris*>(TESForm::GetFormByNumericID(uitempint));
@@ -251,7 +251,7 @@ void BGSDestructibleObjectForm::InitComponent(TESForm* apOwner)
 
     if (pData)
     {
-        if (bHasExplosion)
+        if (bhasExplosion)
             pData->ucFlags |= 0x80;
         else
             pData->ucFlags &= 0x7F;
@@ -586,18 +586,18 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(TESObjectREFR
     uint8_t *self;
     float fcurrentHealth;
 
-    float v3 = 3.402823466e+38f;
+    float result = 3.402823466e+38f;
     if ((((a1 != nullptr) && (bit_24(*(uint32_t *)(a1 + 0x10)))) && (!bit_23(*(uint32_t *)(a1 + 0x10)))) && ((self = ((uint8_t *)(BGSDestructibleObjectForm::GetDestructionForm((TESForm *)(*(uint8_t **)(a1 + 0xe0))))), self != nullptr && (v1 = *(uint32_t **)(self + 8), v1 != nullptr)) && ((*(uint8_t *)((int64_t)v1 + 5) & 0x80) > 0))) {
         fcurrentHealth = ((ExtraDataList *)(*(uint8_t **)(a1 + 0x100)))->GetObjectHealth();
         if (fcurrentHealth == -1.0f) {
             fcurrentHealth = (float)*v1;
         }
         if (fcurrentHealth > 0.0f) {
-            v3 = FloatCeil((fcurrentHealth * 100.0f) / (float)*v1);
-            v3 = ((BGSDestructibleObjectForm *)(self))->CalculateDangerousExplosionDamage((uint8_t)(int64_t)v3, afRequiredRadius, afRequiredDamage, (BGSExplosion **)(a4)) ;
+            result = FloatCeil((fcurrentHealth * 100.0f) / (float)*v1);
+            result = ((BGSDestructibleObjectForm *)(self))->CalculateDangerousExplosionDamage((uint8_t)(int64_t)result, afRequiredRadius, afRequiredDamage, (BGSExplosion **)(a4)) ;
         }
     }
-    return v3;
+    return result;
 }
 
 // @f4 0x14013cd60  shared/formcomponents/BGSDestructibleObjectForm.cpp:1395

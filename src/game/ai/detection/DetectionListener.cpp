@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "MemoryManager.h"
 
 // @f4 0x140f5f710  game/ai/detection/DetectionListener.cpp:28
 struct Object
@@ -187,13 +188,9 @@ void DetectionCollector_DetectionListenerAdded(UnknownRecord* record)
 // @f4 0x140f5f890
 namespace ns_DetectionCollector_scalar_deleting_dtor {
 extern "C" void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* DetectionCollector_vftable;
 extern "C" void* NiRefObject_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct DetectionCollector {
     void* vtable;
@@ -208,10 +205,7 @@ extern "C" DetectionCollector* DetectionCollector_scalar_deleting_dtor(Detection
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

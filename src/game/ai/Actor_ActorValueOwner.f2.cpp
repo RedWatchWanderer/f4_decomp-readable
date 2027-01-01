@@ -72,10 +72,10 @@ void Actor_RestoreHealth(__int64 obj, float afSecondsElapsed)
             unsigned int value = ((unsigned int)*(int*)(ptr2 + 0x2c) >> 21) & 1;
             if ((unsigned char)value != 0) {
                 if (bdelay == 0) {
-                    __int64 value2 = *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance((int)value) + 0xd8);
-                    float f = Actor_GetRestoreActorValueRate(obj, value2);
+                    __int64 health = *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance((int)value) + 0xd8);
+                    float f = Actor_GetRestoreActorValueRate(obj, health);
                     if (!(f <= (float)0))
-                        ((Actor*)(obj + 0x58))->RestoreActorValue(value2, f * afSecondsElapsed);
+                        ((Actor*)(obj + 0x58))->RestoreActorValue(health, f * afSecondsElapsed);
                 }
             }
         }
@@ -217,7 +217,7 @@ void Actor_RestoreActorValue(__int64 obj, __int64 obj2, float x)
         if (((VObject*)obj)->GetModifier(2, obj2) < (float)0) goto done;
     }
     if (((unsigned char)((unsigned int)*(int*)(obj2 + 0x16c) >> 26) & 1) == 0) return;
-    f = -(float)fabsf(f);
+    f = -fabsf(f);
     done:
     ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x30))(obj, 2, obj2, f);
 }
@@ -303,25 +303,25 @@ void Actor::ModActorValue(ACTOR_VALUE_MODIFIER aeModifier, const ActorValueInfo&
     if (aeModifier == AVM_DAMAGE) {
         afDelta = vtable->CheckClampDamageModifier(this, arInfo, afDelta);
     }
-    float total = afDelta + modifiers->fModifiers[aeModifier];
+    float fnewValue = afDelta + modifiers->fModifiers[aeModifier];
     if (aeModifier == AVM_DAMAGE) {
         if (arInfo.DamageCanBePositive()) {
-            if (total >= 0.0f) {
+            if (fnewValue >= 0.0f) {
                 goto checkEpsilon;
             }
             goto clampModifier;
         }
-        if (total > 0.0f) {
+        if (fnewValue > 0.0f) {
             goto clampModifier;
         }
     }
 checkEpsilon:
-    if (total != 0.0f && !(fabsf(total) > 0.0001f)) {
+    if (fnewValue != 0.0f && !(fabsf(fnewValue) > 0.0001f)) {
     clampModifier:
-        total = 0.0f;
+        fnewValue = 0.0f;
     }
 
-    ModActorValueFunctor procedure = {modifiers, aeModifier, total};
+    ModActorValueFunctor procedure = {modifiers, aeModifier, fnewValue};
     AlterActorValue(arInfo, procedure, apSource);
     if (&arInfo == ActorValue::QInstance().health && afDelta < 0.0f) {
         vtable->HandleHealthDamage(this, apSource, afDelta);

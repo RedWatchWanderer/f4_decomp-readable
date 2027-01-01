@@ -28,11 +28,11 @@ void ImageSpaceEffect_dtor(__int64 obj)
     __int64 value2;
     __int64 ptr2;
     __int64 value3;
-    unsigned int value4;
+    unsigned int effectOutputSize;
     __int64 value = (__int64)ImageSpaceEffect_vftable;
     *(__int64*)obj = value;
     unsigned int index = 0;
-    if (0 < *(unsigned short *)&((fields::ImageSpaceEffect *)obj)->pEffectInputs_m_usSize) {
+    if (0 < *&((fields::ImageSpaceEffect *)obj)->pEffectInputs_m_usSize) {
         do {
             ptr = (__int64)index << 3;
             value2 = *(__int64*)(ptr + *(__int64 *)&((fields::ImageSpaceEffect *)obj)->pEffectInputs_m_pBase);
@@ -41,19 +41,19 @@ void ImageSpaceEffect_dtor(__int64 obj)
                     MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
                 }
                 MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, value2, 0);
-                if (index >= *(unsigned short *)&((fields::ImageSpaceEffect *)obj)->pEffectInputs_m_usSize) {
-                    *(unsigned short *)&((fields::ImageSpaceEffect *)obj)->pEffectInputs_m_usSize = (unsigned short)(index + 1);
+                if (index >= *&((fields::ImageSpaceEffect *)obj)->pEffectInputs_m_usSize) {
+                    *&((fields::ImageSpaceEffect *)obj)->pEffectInputs_m_usSize = (unsigned short)(index + 1);
                 } else if (*(__int64*)(ptr + *(__int64 *)&((fields::ImageSpaceEffect *)obj)->pEffectInputs_m_pBase) != 0) {
-                    *(unsigned short *)&((fields::ImageSpaceEffect *)obj)->pEffectInputs_m_usESize += (unsigned short)65535;
+                    *&((fields::ImageSpaceEffect *)obj)->pEffectInputs_m_usESize += (unsigned short)65535;
                 }
                 *(__int64*)(ptr + *(__int64 *)&((fields::ImageSpaceEffect *)obj)->pEffectInputs_m_pBase) = 0;
             }
-            value = (unsigned int)*(unsigned short *)&((fields::ImageSpaceEffect *)obj)->pEffectInputs_m_usSize;
+            value = (unsigned int)*&((fields::ImageSpaceEffect *)obj)->pEffectInputs_m_usSize;
             ++index;
         } while (index < (unsigned int)value);
     }
     unsigned int index2 = 0;
-    if (0 < *(unsigned short *)&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_usSize) {
+    if (0 < *&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_usSize) {
         do {
             ptr2 = (__int64)index2 << 3;
             value3 = *(__int64*)(ptr2 + *(__int64 *)&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_pBase);
@@ -62,16 +62,16 @@ void ImageSpaceEffect_dtor(__int64 obj)
                     MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
                 }
                 MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, value3, 0);
-                if (index2 >= *(unsigned short *)&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_usSize) {
-                    *(unsigned short *)&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_usSize = (unsigned short)(index2 + 1);
+                if (index2 >= *&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_usSize) {
+                    *&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_usSize = (unsigned short)(index2 + 1);
                 } else if (*(__int64*)(ptr2 + *(__int64 *)&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_pBase) != 0) {
-                    *(unsigned short *)&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_usESize += (unsigned short)65535;
+                    *&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_usESize += (unsigned short)65535;
                 }
                 *(__int64*)(ptr2 + *(__int64 *)&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_pBase) = 0;
             }
-            value4 = *(unsigned short *)&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_usSize;
+            effectOutputSize = *&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_usSize;
             ++index2;
-        } while (index2 < value4);
+        } while (index2 < effectOutputSize);
     }
     __int64 value5 = *(__int64 *)&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_pBase;
     *(__int64*)(obj + 0x88) = (__int64)NiTArray_int_NiTMallocInterface_int_vftable;
@@ -508,15 +508,15 @@ void ImageSpaceEffect_SetEffect(ImageSpaceEffect* owner, uint32_t aiEffectIndex,
 {
     owner->pEffectList.SetAt(aiEffectIndex, apEffect);
     owner->pEffectParamList.SetAt(aiEffectIndex, apParam);
-    int* rec = (int*)owner->pEffectOutput.base[aiEffectIndex];
-    if (rec == 0)
+    int* piOutputTex = (int*)owner->pEffectOutput.base[aiEffectIndex];
+    if (piOutputTex == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        rec = (int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+        piOutputTex = (int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
     }
-    *rec = aiOutput;
-    owner->pEffectOutput.SetAt(aiEffectIndex, rec);
+    *piOutputTex = aiOutput;
+    owner->pEffectOutput.SetAt(aiEffectIndex, piOutputTex);
     apEffect->iNbOutput = 1;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect

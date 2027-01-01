@@ -30,10 +30,6 @@
 
 // @f4 0x1428316e0  bsshader/shaders/BSWaterShaderProperty.cpp:195
 namespace ns_BSWaterShaderProperty_CreateClone {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
 // src: RTTI for the class; reasoned names for shader state and clone fields.
 class NiTimeController;
 class NiExtraDataContainer;
@@ -74,10 +70,7 @@ extern void BSShaderProperty_CopyMembers(BSWaterShaderProperty* source,
 // src: PDB 1.10.155 (name), allocates and copies a water shader property.
 BSWaterShaderProperty* BSWaterShaderProperty::CreateClone(void* arCloneData)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* storage = MemoryManager_Instance_cbuffer.Allocate(0xc0, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(0xc0, 0, false);
     BSWaterShaderProperty* pprop = storage ? BSWaterShaderProperty_ctor(storage) : 0;
     BSShaderProperty_CopyMembers(this, pprop, arCloneData);
     pprop->waterFlags = waterFlags;
@@ -107,14 +100,10 @@ void BSWaterShaderProperty::CopyMembers(BSWaterShaderProperty* pDest)
 
 // @f4 0x1428317b0  bsshader/shaders/BSWaterShaderProperty.cpp:36
 namespace ns_BSWaterShaderProperty_LoadBinary {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" void* ScrapHeap_Allocate(void* heap, uint32_t size, uint32_t align);
 extern "C" void* BSWaterShaderMaterial_ctor(void* mem);
 extern "C" void BSShaderProperty_SetMaterial(void* self, uint32_t a, uint32_t b);
 extern "C" void BSShaderProperty_LoadBinary_BSShaderMaterial(void* self, void* a, void* b);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct BSWaterShaderProperty {
     uint8_t unk00[0x58];
@@ -126,10 +115,7 @@ struct BSWaterShaderProperty {
 
 extern "C" void BSWaterShaderProperty_LoadBinary(BSWaterShaderProperty* self, NiStream& kStream)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* heap = MemoryManager::Instance().GetThreadScrapHeap();
     void* mem = ScrapHeap_Allocate(heap, 0x168, 8);
     void* pmat;
     if (mem != nullptr) {
@@ -169,10 +155,10 @@ void BSWaterShaderProperty_LinkObject(int64_t self)
   if (pMaterial2 != nullptr) {
     reinterpret_cast<BSShaderMaterial*>(pMaterial2)->~BSShaderMaterial();
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-    ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(pMaterial2));
+    threadScrapHeap = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
+    ScrapHeap_Deallocate(threadScrapHeap,(uint64_t)(pMaterial2));
   }
 }
 }   // namespace ns_BSWaterShaderProperty_LinkObject
@@ -451,7 +437,7 @@ RenderPassArray* BSWaterShaderProperty::GetRenderPasses(BSGeometry* apGeom, unsi
 {
     if (!BSWaterShaderProperty_bEnabled)
         return 0;
-    if ((uint32_t)(auiRenderMode - 13) <= 4)
+    if ((auiRenderMode - 13) <= 4)
         return 0;
     if (BSShaderAccumulator_bSimpleWaterMode)
         return BSWaterShaderProperty_GetSimpleRenderPassArray(this, apGeom, auiRenderMode, apAccumulator);
@@ -930,8 +916,8 @@ void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t self)
             }
         }
     }
-    const uint32_t value521 = *reinterpret_cast<const uint32_t*>(self + 0x70);
-    if (!((value521 & 0x1000) > 0)) {
+    const uint32_t waterFlags = *reinterpret_cast<const uint32_t*>(self + 0x70);
+    if (!((waterFlags & 0x1000) > 0)) {
         *reinterpret_cast<uint8_t*>(pwaterMat + 0x160) = 0;
     }
 }
@@ -977,10 +963,6 @@ void CreateNS_BSWaterShaderProperty_Create(void)
 
 // @f4 0x142832500
 namespace ns_BSWaterShaderProperty_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSWaterShaderProperty_dtor(void*, int);
 
 void* BSWaterShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -988,11 +970,7 @@ void* BSWaterShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSWaterShaderProperty_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

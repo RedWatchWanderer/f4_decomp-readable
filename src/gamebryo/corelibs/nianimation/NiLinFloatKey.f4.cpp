@@ -7,13 +7,6 @@
 
 // @f4 0x141c4eb60  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:128
 namespace ns_NiLinFloatKey_CreateFromStream {
-extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    void MemoryManager_UpdateInitState(char*, unsigned int*);
-}
-
-
 class NiAnimationKey
 {
 public:
@@ -36,9 +29,7 @@ class NiLinFloatKey : public NiFloatKey
 public:
     static void* operator new[](size_t uiSize)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(uiSize, 0, false);
+        return MemoryManager::Instance().Allocate(uiSize, 0, false);
     }
 
 protected:
@@ -57,19 +48,11 @@ NiAnimationKey* NiLinFloatKey::CreateFromStream(NiStream& stream, unsigned int u
 
 // @f4 0x141c4ece0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:72
 // src: PDB 1.10.155 name NiLinFloatKey::CreateArray.
-extern "C" {
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer[];
-    void MemoryManager_UpdateInitState(void* mm, uint32_t* flag);
-}
 
 struct Elem {
     void* operator new[](size_t bytes)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(bytes, 0, false);
+        return MemoryManager::Instance().Allocate(bytes, 0, false);
     }
 
     void operator delete[](void*) {}
@@ -93,26 +76,6 @@ namespace ns_NiLinFloatKey_Insert {
 // NiLinFloatKey::Insert: inserts a linear float key at fTime, growing the key array by one and filling the new key
 // with the default interpolated value.
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager singleton storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its init state
-
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 // Gamebryo's checked memcpy.  src: PC_PDB_2019
 inline void NiMemcpy(void* pvDest, size_t uiDestSize, const void* pvSrc, size_t uiCount)
 {
@@ -129,11 +92,11 @@ public:
 
     static void* operator new[](unsigned __int64 uiSize)
     {
-        return MemoryManager::GetSingleton().Allocate(uiSize, 0, false);
+        return MemoryManager::Instance().Allocate(uiSize, 0, false);
     }
     static void operator delete[](void* pvMem)
     {
-        MemoryManager::GetSingleton().Deallocate(pvMem, false);
+        MemoryManager::Instance().Deallocate(pvMem, false);
     }
 
     static bool OkayToInsert(float fTime, const NiAnimationKey* pkKeys, unsigned int uiNumKeys,

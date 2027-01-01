@@ -47,30 +47,30 @@ void PersistentPassList::AlphaSort(const NiCamera* apCamera, bool abGetSortByClo
     while (!bDone) {
         BSRenderPass* psublist1 = pHead;
         unsigned int uinummerges = 0;
-        BSRenderPass** ppTail = &pHead;
+        BSRenderPass** pptail = &pHead;
         pHead = 0;
         while (psublist1) {
             ++uinummerges;
-            BSRenderPass* q = psublist1;
+            BSRenderPass* psublist2 = psublist1;
             unsigned int uisublist1size = 0;
-            for (unsigned int i = 0; i < uisubsize && q; ++i) {
+            for (unsigned int i = 0; i < uisubsize && psublist2; ++i) {
                 ++uisublist1size;
-                q = q->pNext;
+                psublist2 = psublist2->pNext;
             }
             unsigned int uisublist2size = uisubsize;
-            while (uisublist1size > 0 || (uisublist2size > 0 && q != 0)) {
-                BSRenderPass* e;
+            while (uisublist1size > 0 || (uisublist2size > 0 && psublist2 != 0)) {
+                BSRenderPass* pnext;
                 if (uisublist1size == 0) {
-                    e = q;
-                    q = q->pNext;
+                    pnext = psublist2;
+                    psublist2 = psublist2->pNext;
                     --uisublist2size;
-                } else if (uisublist2size == 0 || !q) {
-                    e = psublist1;
+                } else if (uisublist2size == 0 || !psublist2) {
+                    pnext = psublist1;
                     psublist1 = psublist1->pNext;
                     --uisublist1size;
                 } else {
                     const NiBound& kP = psublist1->pGeometry->m_kWorldBound;
-                    const NiBound& kQ = q->pGeometry->m_kWorldBound;
+                    const NiBound& kQ = psublist2->pGeometry->m_kWorldBound;
                     float fP = fX * kP.m_kCenter.x + fY * kP.m_kCenter.y + fZ * kP.m_kCenter.z;
                     float fQ = fX * kQ.m_kCenter.x + fY * kQ.m_kCenter.y + fZ * kQ.m_kCenter.z;
                     if (abGetSortByClosestPoint) {
@@ -81,20 +81,20 @@ void PersistentPassList::AlphaSort(const NiCamera* apCamera, bool abGetSortByClo
                     if (fP != fQ)
                         iResult = fQ > fP ? 1 : -1;
                     if (iResult <= 0) {
-                        e = psublist1;
+                        pnext = psublist1;
                         psublist1 = psublist1->pNext;
                         --uisublist1size;
                     } else {
-                        e = q;
-                        q = q->pNext;
+                        pnext = psublist2;
+                        psublist2 = psublist2->pNext;
                         --uisublist2size;
                     }
                 }
-                *ppTail = e;
-                pTail = e;
-                ppTail = &e->pNext;
+                *pptail = pnext;
+                pTail = pnext;
+                pptail = &pnext->pNext;
             }
-            psublist1 = q;
+            psublist1 = psublist2;
         }
         pTail->pNext = 0;
         if (uinummerges <= 1)

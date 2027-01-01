@@ -1,11 +1,11 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "fields/Actor.h"
+#include "MemoryManager.h"
 typedef uint64_t vfunc_t(...);
 
 class Actor;
 class BSTSmallArrayHeapAllocatorCore;
-class MemoryManager;
 void Actor_dtor(uint8_t *self);
 class Actor {
 public:
@@ -14,13 +14,6 @@ public:
 class BSTSmallArrayHeapAllocatorCore {
 public:
     void Deallocate();
-};
-class MemoryManager {
-    friend void ::Actor_dtor(uint8_t *self);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
 };
 
 extern uint8_t BSTEventSink_BSTransformDeltaEvent_vftable;
@@ -47,8 +40,6 @@ extern uint8_t Actor_vftable_bhkCharacterMoveFinishEvent;
 extern uint8_t Actor_vftable_bhkNonSupportContactEvent;
 extern uint8_t Actor_vftable_bhkCharacterStateChangeEvent;
 extern uint8_t Actor_vftable_IPostAnimationChannelUpdateFunctor;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 void BipedAnim_dtor(uint8_t *);
 void TESObjectREFR_dtor(uint8_t *);
 void MagicTarget_dtor(uint8_t *);
@@ -114,10 +105,7 @@ void Actor_dtor(uint8_t *self)
     if (this_00 != (uint8_t *)0x0) {
         if (_InterlockedDecrement((long *)&*this_00) == 0) {
             BipedAnim_dtor(this_00);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            ((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+            MemoryManager::Instance().Deallocate((void *)(this_00), false);
         }
     }
     ((SmallArray *)(self + 0x3b0))->Destroy();

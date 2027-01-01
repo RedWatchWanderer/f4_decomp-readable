@@ -76,9 +76,9 @@ hknpInternalCollideSharedData* hknpInternalCollideSharedData_ctor(hknpInternalCo
 {
     __m128 value = apArg2->m_collisionTolerance;
     apArg1->m_solverInfo = apArg2->m_solverInfo;
-    void* value2 = apArg2->m_spaceSplitter;
+    void* spaceSplitter = apArg2->m_spaceSplitter;
     apArg1->m_collisionTolerance = value;
-    apArg1->m_spaceSplitter = value2;
+    apArg1->m_spaceSplitter = spaceSplitter;
     apArg1->m_intSpaceUtil = &apArg2->m180;
     auto t2 = apArg2->m_contactCachingEnabled;
     auto t1 = t2 ? &apArg2->m210 : 0;

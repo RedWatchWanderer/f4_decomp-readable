@@ -618,19 +618,19 @@ private:
 // src: PC_PDB_2019 0x141af6d40
 unsigned int BSXAudio2DataSrc::GetTotalSamples() const
 {
-    unsigned int samples = 0;
+    unsigned int uitotalSamples = 0;
     switch (format.formatTag) {
     case 0x166: // XMA2
-        samples = format.samplesEncoded;
+        uitotalSamples = format.samplesEncoded;
         break;
     case 0x161: // WMAudio2
-        samples = pDPDSArray[RiffData_uiDPDSPackets - 1] * 8 / (format.channels * format.bitsPerSample);
+        uitotalSamples = pDPDSArray[RiffData_uiDPDSPackets - 1] * 8 / (format.channels * format.bitsPerSample);
         break;
     case 0x1: // PCM
-        samples = RiffData_uiDataSize / format.blockAlign;
+        uitotalSamples = RiffData_uiDataSize / format.blockAlign;
         break;
     }
-    return samples;
+    return uitotalSamples;
 }
 }   // namespace ns_BSXAudio2DataSrc_GetTotalSamples
 
@@ -991,7 +991,6 @@ struct BSXAudio2DataSrc
 
 class AsyncStream
 {
-
 public:
 	virtual void V0();
 	virtual void DoOpen();
@@ -1016,7 +1015,7 @@ unsigned char BSXAudio2DataSrc::TestReadFromStream()
 	etMemContextS = 0x30;
 	unsigned int r0 = spAsyncStream->DoWait(&uidummy, 0);
 	etMemContextS = v0;
-	return !(unsigned int)r0;
+	return !r0;
 }
 }   // namespace ns_BSXAudio2DataSrc_TestReadFromStream
 
@@ -1583,16 +1582,9 @@ void TrackInstance(bool abCreating)
 
 // @f4 0x141af7970  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:82
 namespace ns_BSXAudio2DataSrc_lambda_7e3a8f9c_operator_call {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 inline void Free(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct BSResource_AsyncStream_PacketAlignedBuffer
@@ -2100,11 +2092,6 @@ template void BSTDefaultScatterTable<BSXAudio2DataSrc const*, ns_BSTScatterTable
 // @f4 0x141af8250  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_7e3a8f9c {
 struct OwnedObject;
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
-void MemoryManager_UpdateInitState(uint64_t*, int*);
-
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct PacketAlignedBuffer {
     uint64_t uiResultOffset;
@@ -2140,16 +2127,8 @@ void BSTScatterTableBase_KillTable_lambda_7e3a8f9c(BSTScatterTableBase* self, vo
             {
                 PacketAlignedBuffer* object = pentry->Value;
                 void* inner = object->pPacketBuffer;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)inner, 0);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, 0);
+                MemoryManager::Instance().Deallocate((OwnedObject*)inner, false);
+                MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
                 pentry->pNext = 0;
             }
             ++pentry;
@@ -2157,11 +2136,7 @@ void BSTScatterTableBase_KillTable_lambda_7e3a8f9c(BSTScatterTableBase* self, vo
         if (abFreeMemory)
         {
             BSTScatterTableEntry* released = self->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)released, 0);
+            MemoryManager::Instance().Deallocate((OwnedObject*)released, false);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -2909,18 +2884,11 @@ extern "C" int32_t BSAudioDataSrc_StreamFinder_operator_call_SyncStreamFinder(BS
 // @f4 0x141af9280
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_36 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_36(void** self, uint32_t flags) {
@@ -2934,21 +2902,13 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_3
 
 // @f4 0x141af92d0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSXAudio2DataSrc {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSXAudio2DataSrc(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2956,12 +2916,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSXAudio2DataSrc(OwnedObject* ob
 
 // @f4 0x141af9320
 namespace ns_BSAudioDataSrcBase_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVBSAudioDataSrcBase@@)
 class BSAudioDataSrcBase : public BSIntrusiveRefCounted {
 public:
@@ -2974,10 +2928,7 @@ void* ScalarDeletingDestructor(BSAudioDataSrcBase* object, unsigned int flags)
 {
     object->BSAudioDataSrcBase::~BSAudioDataSrcBase();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2985,11 +2936,6 @@ void* ScalarDeletingDestructor(BSAudioDataSrcBase* object, unsigned int flags)
 
 // @f4 0x141af9370
 namespace ns_BSXAudio2DataSrc_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSXAudio2DataSrc;
 
 void BSXAudio2DataSrc_dtor(BSXAudio2DataSrc* object);  // BSXAudio2DataSrc's destructor
@@ -3000,10 +2946,7 @@ void* ScalarDeletingDestructor(BSXAudio2DataSrc* object, unsigned int flags)
 {
     BSXAudio2DataSrc_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3011,20 +2954,11 @@ void* ScalarDeletingDestructor(BSXAudio2DataSrc* object, unsigned int flags)
 
 // @f4 0x141af93d0
 namespace ns_BSXAudio2DataSrc_StreamPacket_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSXAudio2DataSrc_StreamPacket_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

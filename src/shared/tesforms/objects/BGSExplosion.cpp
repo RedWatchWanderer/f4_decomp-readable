@@ -16,6 +16,7 @@
 #include "types/TESModel.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "layout/Explosion.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402eca60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSExplosion_lambda_3917b636_operator_call {
@@ -138,8 +139,8 @@ void BGSExplosion_dtor(uint8_t *self)
     *(uint8_t ***)(self + 200) = (uint8_t **)(&BaseFormComponent_vftable);
     *(uint8_t ***)(self + 0xc0) = (uint8_t **)(&BaseFormComponent_vftable);
     *(uint8_t ***)(self + 0xa8) = (uint8_t **)(&BaseFormComponent_vftable);
-    TESModel_dtor((uint8_t *)(self + 0x78));
-    BSFixedStringCS_dtor((uint8_t *)(self + 0x70));
+    TESModel_dtor(self + 0x78);
+    BSFixedStringCS_dtor(self + 0x70);
     *(uint8_t ***)(self + 0x68) = (uint8_t **)(&BaseFormComponent_vftable);
     TESBoundObject_dtor(self);
 }
@@ -150,7 +151,7 @@ namespace ns_BGSExplosion_GetData {
     struct BGSExplosion { char m_pad[1];
     BGSExplosion* GetData();
 };
-BGSExplosion* BGSExplosion::GetData() { return (BGSExplosion*)(this + 0xd8); }
+BGSExplosion* BGSExplosion::GetData() { return this + 0xd8; }
 }   // namespace ns_BGSExplosion_GetData
 
 // @f4 0x1402ed3d0  shared/tesforms/objects/BGSExplosion.cpp:180
@@ -657,9 +658,9 @@ uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t, unsigned int);
 
 uint64_t BGSExplosion_GetDecalTextureSet(uint64_t self, unsigned int aehkMatType)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xf0);
-    if (value1 != 0) {
-        const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(value1, aehkMatType);
+    const uint64_t impactDataSet = *reinterpret_cast<const uint64_t*>(self + 0xf0);
+    if (impactDataSet != 0) {
+        const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(impactDataSet, aehkMatType);
         if (callResult1 != 0) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x68);
             return value3;
@@ -1059,10 +1060,6 @@ ConcreteFormFactory<BGSExplosion, 90>::~ConcreteFormFactory()
 // @f4 0x1402ee170
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSExplosion_90_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1084,10 +1081,7 @@ ConcreteFormFactory<BGSExplosion, 90>* ConcreteFormFactory_BGSExplosion_90_scala
 {
     object->ConcreteFormFactory<BGSExplosion, 90>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1097,10 +1091,6 @@ ConcreteFormFactory<BGSExplosion, 90>* ConcreteFormFactory_BGSExplosion_90_scala
 // @f4 0x1402ee1e0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSExplosion_90_34_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1122,10 +1112,7 @@ ConcreteFormFactory<BGSExplosion, 90>* ConcreteObjectFormFactory_BGSExplosion_90
 {
     object->ConcreteFormFactory<BGSExplosion, 90>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1134,13 +1121,7 @@ ConcreteFormFactory<BGSExplosion, 90>* ConcreteObjectFormFactory_BGSExplosion_90
 
 // @f4 0x1402ee250
 namespace ns_BGSExplosion_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSExplosion_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSExplosion_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1148,9 +1129,7 @@ void* BGSExplosion_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSExplosion_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1158,14 +1137,9 @@ void* BGSExplosion_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1402ee2b0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSExplosion_90_Create {
-class MemoryManager;
 class BGSExplosion;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSExplosion* BGSExplosion_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1181,12 +1155,9 @@ public:
 BGSExplosion* ConcreteFormFactory<BGSExplosion, static_cast<ENUM_FORM_ID>(90)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x148;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return BGSExplosion_ctor(storage);
     }

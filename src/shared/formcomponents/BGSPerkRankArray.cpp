@@ -238,10 +238,10 @@ void EntryCollection::BGSPerkRankArray_ForEachPerk(PerkRankVisitor& arVisitor)
 {
     if (entries)
     {
-        int status = 1;
-        for (uint32_t i = 0; i < uiPerkCount && status == 1; ++i)
+        int eresult = 1;
+        for (uint32_t i = 0; i < uiPerkCount && eresult == 1; ++i)
         {
-            status = arVisitor.Visit(entries[i]);
+            eresult = arVisitor.Visit(entries[i]);
         }
     }
 }
@@ -306,12 +306,12 @@ unsigned int BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int(Object* apThis,
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 4);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)auiArg1;
+	v1->u0 = auiArg1;
 	}
 	}
 	return iindex;
@@ -342,8 +342,7 @@ uint32_t InitItemPerkRankDataVisitor_operator_call(uint64_t arg1, uint64_t arg2)
     }
     const uint64_t callResult1 = TESForm_GetFile(value2, (static_cast<uint32_t>(arg2) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult1);
-    const uint32_t value6 = outputValue1;
-    const uint64_t callResult3 = TESForm_GetFormByNumericID(value6);
+    const uint64_t callResult3 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPerk_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(arg2) = callResult4;
     return BSContainer::Continue;
@@ -351,11 +350,6 @@ uint32_t InitItemPerkRankDataVisitor_operator_call(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140146d80
 namespace ns_BGSPerkRankArray_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // src: RTTI
 class BaseFormComponent
 {
@@ -369,9 +363,7 @@ class BGSPerkRankArray : public BaseFormComponent
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     virtual ~BGSPerkRankArray() throw()

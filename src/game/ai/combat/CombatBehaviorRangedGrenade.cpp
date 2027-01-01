@@ -873,10 +873,6 @@ inline void TreeBranch::Release() {
     BSTArrayHeapAllocator_dtor(this);
 }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void CombatBehaviorTreeNode_ctor(TreeNode*);
 TreeBranch* CombatBehaviorTree_AddNode(TreeBranch*, const char*, TreeNode*);
 TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranch*);
@@ -891,9 +887,7 @@ int FormatTextBuffer(char*, size_t, const char*, ...);
 
 template<class T>
 inline T* AllocateNode() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return static_cast<T*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(T), 0, false));
+    return static_cast<T*>(MemoryManager::Instance().Allocate(sizeof(T), 0, false));
 }
 
 
@@ -1630,9 +1624,9 @@ unsigned int BSTArray_Add_CombatController(Object* apThis, float aP0, unsigned _
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm28(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm28, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->f0 = aP0;
@@ -2046,21 +2040,13 @@ struct CombatBehaviorExpression_Base // src: PDB 1.10.155
 
 // Callee declarations
 extern CombatBehaviorTreeNode *CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode *thisPtr);
-extern void *MemoryManager_Allocate(void *cbuffer, size_t size, unsigned align, bool zero);
-extern void MemoryManager_UpdateInitState(void *cbuffer, void *initFence);
 
 // Globals from DECLS.txt
 extern const unsigned char CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextGrenade[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 CombatBehaviorTreeNode *CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextGrenade(CombatBehaviorExpression_Base *arCondition, bool abFail)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    CombatBehaviorTreeNode *node = (CombatBehaviorTreeNode *)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, false);
+    CombatBehaviorTreeNode *node = (CombatBehaviorTreeNode *)MemoryManager::Instance().Allocate(0x48, 0, false);
     if (node != nullptr)
     {
         CombatBehaviorTreeNode_ctor(node);
@@ -2077,16 +2063,6 @@ CombatBehaviorTreeNode *CombatBehaviorTree_CreateConditionalNode_CombatBehaviorC
 
 // @f4 0x140889c10  game/ai/combat/CombatBehaviorTree.inl:178
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorFunc1_Actor {
-// The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 // The condition a node tests: a function and its target.  src: reasoned name
 struct NodeExpression {
     void* Value_Function;
@@ -2121,9 +2097,7 @@ struct ConditionalNode : NodeBase {
 // Creates a conditional node for the expression.
 ConditionalNode* CombatBehaviorTree_CreateConditionalNode_Actor_CombatBehaviorAttacker(const NodeExpression* arCondition, bool abFail)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ConditionalNode), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(ConditionalNode), 0, false);
     return memory ? new (memory) ConditionalNode(*arCondition, abFail) : nullptr;
 }
 }   // namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorFunc1_Actor
@@ -2136,21 +2110,14 @@ struct Node {
     uint64_t field_28;
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern char CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorContextGrenade;
 
-extern void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool flag);
-extern void MemoryManager_UpdateInitState(void* heap, void* state);
 extern void CombatBehaviorTreeNode_ctor(Node* node);
 
 // Allocates and constructs a node holding a copy of the source value.
 Node* CombatBehaviorTree_CreateContext_CombatBehaviorContextGrenade(uint64_t* arData1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Node* node = static_cast<Node*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false));
+    Node* node = static_cast<Node*>(MemoryManager::Instance().Allocate(0x30, 0, false));
     if (node != 0) {
         CombatBehaviorTreeNode_ctor(node);
         node->vtable = &CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorContextGrenade;
@@ -2180,11 +2147,6 @@ Pair* CombatBehaviorTree_CreateExpression_bool_Actor(Pair* result, void* aFunc)
 
 // @f4 0x140889da0  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGrenadeFlushTarget {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
 
 // src: RTTI. Fields are set up by its out-of-line constructor.
@@ -2195,9 +2157,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* block);
 
@@ -2235,11 +2195,6 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorGren
 
 // @f4 0x140889e10  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGrenadeThrow {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
 
 // src: RTTI. Fields are set up by its out-of-line constructor.
@@ -2250,9 +2205,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* block);
 
@@ -2290,11 +2243,6 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorGren
 
 // @f4 0x140889e80  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGrenadeThrowAtGroup {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
 
 // src: RTTI. Fields are set up by its out-of-line constructor.
@@ -2305,9 +2253,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* block);
 
@@ -3989,18 +3935,8 @@ NiPointer* NiPointer_CombatProjectileAimController_operator_assign(NiPointer* se
 
 // @f4 0x14088bbd0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBlackboardFlag {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBlackboardFlag(void** self, uint32_t flags) {
@@ -4014,10 +3950,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBlackboardFlag(void** self
 
 // @f4 0x14088bc20
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_CombatBlackboardMemberBase {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_CombatBlackboardMemberBase(void* apArg1, int apArg2)
@@ -4026,11 +3958,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_CombatBlackboardMe
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4038,11 +3966,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_CombatBlackboardMe
 
 // @f4 0x14088bc80
 namespace ns_BSTTuple_NiPointer_Actor_NiPoint3_scalar_deleting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
 struct Actor {
@@ -4068,10 +3991,7 @@ extern "C" BSTTuple_NiPointer_Actor_NiPoint3* BSTTuple_NiPointer_Actor_NiPoint3_
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -4079,22 +3999,14 @@ extern "C" BSTTuple_NiPointer_Actor_NiPoint3* BSTTuple_NiPointer_Actor_NiPoint3_
 
 // @f4 0x14088bd00
 namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorContextGrenade {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorContextGrenade(void* apArg1, int apArg2)
 {
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4102,22 +4014,14 @@ void* CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorConte
 
 // @f4 0x14088bd60
 namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorFunc1_bool_Actor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorFunc1_Actor(void* apArg1, int apArg2)
 {
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4125,22 +4029,14 @@ void* CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorFunc1
 
 // @f4 0x14088bdc0
 namespace ns_CombatBehaviorTreeCreateContextNode1_scalar_deleting_dtor_CombatBehaviorContextGrenade {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorTreeCreateContextNode1_scalar_deleting_dtor_CombatBehaviorContextGrenade(void* apArg1, int apArg2)
 {
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4148,22 +4044,14 @@ void* CombatBehaviorTreeCreateContextNode1_scalar_deleting_dtor_CombatBehaviorCo
 
 // @f4 0x14088be20
 namespace ns_CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextGrenade {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextGrenade(void* apArg1, int apArg2)
 {
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4171,66 +4059,42 @@ void* CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorCon
 
 // @f4 0x14088be80
 namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGrenadeFlushTarget {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGrenadeFlushTarget(void* apArg1, int apArg2)
 {
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGrenadeFlushTarget
 
 // @f4 0x14088bee0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGrenadeThrow(void* apArg1, int apArg2)
 {
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x14088bf40
 namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGrenadeThrowAtGroup {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGrenadeThrowAtGroup(void* apArg1, int apArg2)
 {
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4238,22 +4102,14 @@ void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGrenadeThr
 
 // @f4 0x14088bfa0
 namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorGrenadeFlushTarget {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorGrenadeFlushTarget(void* apArg1, int apArg2)
 {
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4261,22 +4117,14 @@ void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorGrenad
 
 // @f4 0x14088c000
 namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorGrenadeThrow {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorGrenadeThrow(void* apArg1, int apArg2)
 {
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4284,22 +4132,14 @@ void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorGrenad
 
 // @f4 0x14088c060
 namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorGrenadeThrowAtGroup {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorGrenadeThrowAtGroup(void* apArg1, int apArg2)
 {
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4307,24 +4147,16 @@ void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorGrenad
 
 // @f4 0x14088c0c0
 namespace ns_CombatBlackboardKey_AITimeStamp_scalar_deleting_dtor {
-struct MemoryManager;
 class CombatBlackboardMemberBase;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void CombatBlackboardMemberBase_dtor(CombatBlackboardMemberBase* member);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 CombatBlackboardMemberBase* CombatBlackboardKey_AITimeStamp_scalar_deleting_dtor(CombatBlackboardMemberBase* member, uint32_t flags)
 {
     CombatBlackboardMemberBase_dtor(member);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, member, false);
+        MemoryManager::Instance().Deallocate(member, false);
     }
     return member;
 }
@@ -4332,22 +4164,14 @@ CombatBlackboardMemberBase* CombatBlackboardKey_AITimeStamp_scalar_deleting_dtor
 
 // @f4 0x14088c120
 namespace ns_CombatBlackboardMember_scalar_deleting_dtor_CombatBlackboardMemberBase_AITimeStamp {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBlackboardMemberBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBlackboardMember_scalar_deleting_dtor_AITimeStamp(void* apArg1, int apArg2)
 {
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4355,22 +4179,14 @@ void* CombatBlackboardMember_scalar_deleting_dtor_AITimeStamp(void* apArg1, int 
 
 // @f4 0x14088c180
 namespace ns_CombatBehaviorContextGrenade_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorContextGrenade_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorContextGrenade_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatBehaviorContextGrenade_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

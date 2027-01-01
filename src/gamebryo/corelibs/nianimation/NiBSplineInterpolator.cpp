@@ -98,15 +98,15 @@ void NiBSplineInterpolator::CopyMembers(Object2* pkDest, void* kCloning)
     }
     if (m_spBasisData != 0)
     {
-        NiObject* result3 = (NiObject*)(NiObject_CreateSharedClone(m_spBasisData, kCloning));
+        NiObject* result3 = NiObject_CreateSharedClone(m_spBasisData, kCloning);
         if (pkDest->m_spBasisData != (void*)result3)
         {
             NiBSplineBasisData* value9 = pkDest->m_spBasisData;
             if (result3 != 0)
             {
-                void* value8 = pkDest->m_spBasisData;
+                void* basisData = pkDest->m_spBasisData;
                 _InterlockedIncrement((long*)&result3->m_uiRefCount);
-                value9 = (NiBSplineBasisData*)value8;
+                value9 = (NiBSplineBasisData*)basisData;
             }
             pkDest->m_spBasisData = (NiBSplineBasisData*)result3;
             if (value9 != 0)
@@ -189,7 +189,6 @@ struct NiBSplineInterpolator
 
 class NiBSplineData
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -225,7 +224,6 @@ public:
 
 class NiBSplineBasisData
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -264,9 +262,9 @@ unsigned char NiInterpolator_RegisterStreamables();
 unsigned char NiBSplineInterpolator_RegisterStreamables(NiBSplineInterpolator* apThis, unsigned __int64 kStream)
 {
 	unsigned char registerStreamables = NiInterpolator_RegisterStreamables();
-	if (!(unsigned char)registerStreamables)
+	if (!registerStreamables)
 	{
-	return (unsigned char)registerStreamables;
+	return registerStreamables;
 	}
 	NiBSplineData* p202 = apThis->m_spData;
 	if (p202)
@@ -400,13 +398,13 @@ uint64_t NiBSplineBasisData_GetDegree3Basis(uint64_t);
 uint32_t NiBSplineInterpolator_GetControlPointCount(int64_t *self,uint16_t usChannel)
 
 {
-  int value2;
+  int controlHandle;
   uint32_t *degree3Basis;
 
-  uint16_t value1 = (uint16_t)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetChannelCount());
-  if ((usChannel < value1) && (self[4] != 0)) {
-    value2 = (int)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetControlHandle(usChannel));
-    if (value2 != 0xffff) {
+  uint16_t channelCount = reinterpret_cast<NiBSplineInterpolator*>(self)->GetChannelCount();
+  if ((usChannel < channelCount) && (self[4] != 0)) {
+    controlHandle = (int)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetControlHandle(usChannel));
+    if (controlHandle != 0xffff) {
       degree3Basis = (uint32_t *)NiBSplineBasisData_GetDegree3Basis((uint64_t)(self[5]));
       return *degree3Basis;
     }
@@ -770,11 +768,7 @@ struct NiBSplineData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiBSplineInterpolator_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiInterpolator_dtor(void*);
 
 void* NiBSplineInterpolator_scalar_deleting_dtor(NiBSplineInterpolator* apArg1, int apArg2)
@@ -800,11 +794,7 @@ void* NiBSplineInterpolator_scalar_deleting_dtor(NiBSplineInterpolator* apArg1, 
     NiInterpolator_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

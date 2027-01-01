@@ -210,8 +210,8 @@ struct BSSystemUtility {
 
 void BSSystemUtility_Update(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->DoUpdate();
+    (*(__int64*)((char*)(self)));
+    ((BSSystemUtility*)(self))->DoUpdate();
 }
 }   // namespace ns_BSSystemUtility_Update
 
@@ -230,8 +230,8 @@ struct BSSystemUtility {
 
 void BSSystemUtility_GetUserSignedIn(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->DoGetUserSignedIn();
+    (*(__int64*)((char*)(self)));
+    ((BSSystemUtility*)(self))->DoGetUserSignedIn();
 }
 }   // namespace ns_BSSystemUtility_GetUserSignedIn
 
@@ -251,8 +251,8 @@ struct BSSystemUtility {
 
 void BSSystemUtility_GetUserNameA(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->DoGetUserName();
+    (*(__int64*)((char*)(self)));
+    ((BSSystemUtility*)(self))->DoGetUserName();
 }
 }   // namespace ns_BSSystemUtility_GetUserNameA
 
@@ -273,8 +273,8 @@ struct BSSystemUtility {
 
 void BSSystemUtility_GetUserIcon(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->DoGetUserIcon();
+    (*(__int64*)((char*)(self)));
+    ((BSSystemUtility*)(self))->DoGetUserIcon();
 }
 }   // namespace ns_BSSystemUtility_GetUserIcon
 
@@ -367,8 +367,8 @@ struct BSSystemUtility {
 
 void BSSystemUtility_DisplaySelectUserDialogAsync(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->DoDisplaySelectUserDialogAsync();
+    (*(__int64*)((char*)(self)));
+    ((BSSystemUtility*)(self))->DoDisplaySelectUserDialogAsync();
 }
 }   // namespace ns_BSSystemUtility_DisplaySelectUserDialogAsync
 
@@ -391,8 +391,8 @@ struct BSSystemUtility {
 
 void BSSystemUtility_DisplayNoUserWarningDialog(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->DoDisplayNoUserWarningDialog();
+    (*(__int64*)((char*)(self)));
+    ((BSSystemUtility*)(self))->DoDisplayNoUserWarningDialog();
 }
 }   // namespace ns_BSSystemUtility_DisplayNoUserWarningDialog
 
@@ -417,8 +417,8 @@ struct BSSystemUtility {
 
 void BSSystemUtility_DisplayMarketplaceDialog(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->DoDisplayMarketplaceDialog();
+    (*(__int64*)((char*)(self)));
+    ((BSSystemUtility*)(self))->DoDisplayMarketplaceDialog();
 }
 }   // namespace ns_BSSystemUtility_DisplayMarketplaceDialog
 
@@ -444,8 +444,8 @@ struct BSSystemUtility {
 
 void BSSystemUtility_GetAdditionalContentIsOwned(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->DoGetAdditionalContentIsOwned();
+    (*(__int64*)((char*)(self)));
+    ((BSSystemUtility*)(self))->DoGetAdditionalContentIsOwned();
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsOwned
 
@@ -473,8 +473,8 @@ struct BSSystemUtility {
 
 void BSSystemUtility_GetAdditionalContentIsAvailable(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->DoGetAdditionalContentIsAvailable();
+    (*(__int64*)((char*)(self)));
+    ((BSSystemUtility*)(self))->DoGetAdditionalContentIsAvailable();
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsAvailable
 
@@ -797,11 +797,7 @@ struct Object3
     virtual void* _Delete_this(bool);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSSystemUtility_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, BSSystemUtility*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 BSSystemUtility* BSSystemUtility_scalar_deleting_dtor(BSSystemUtility* apArg1, int apArg2)
 {
@@ -819,11 +815,7 @@ BSSystemUtility* BSSystemUtility_scalar_deleting_dtor(BSSystemUtility* apArg1, i
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

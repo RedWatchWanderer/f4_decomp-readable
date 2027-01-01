@@ -359,11 +359,6 @@ void BSDistantTreeShaderProperty_ForEachTexture(BSDistantTreeShaderProperty* pro
 namespace ns_BSDistantTreeShaderProperty_scalar_deleting_dtor {
 extern const void* const BSDistantTreeShaderProperty_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, void* object, int mode);
 void BSShaderProperty_dtor(void* object);
 
 struct NiRefObject
@@ -415,9 +410,7 @@ void* BSDistantTreeShaderProperty_scalar_deleting_dtor(BSDistantTreeShaderProper
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

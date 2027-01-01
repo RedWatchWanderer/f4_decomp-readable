@@ -204,12 +204,12 @@ hkOstream* hkOstream_ctor_hkArray(hkOstream* apArg1, void* buf)
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     (&apArg1->m0)[0] = hkOstream_vftable;
     apArg1->m_writer = 0;
-    Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, buf));
-    void* result2 = result->m58->blockAlloc(0 + 0x28);
+    Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, buf);
+    void* memory = result->m58->blockAlloc(0 + 0x28);
     void* value4 = 0;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        void* result3 = hkArrayStreamWriter_ctor(result2, buf, 0 + 1);
+        void* result3 = hkArrayStreamWriter_ctor(memory, buf, 0 + 1);
         value4 = result3;
     }
     if (apArg1->m_writer != 0 && apArg1->m_writer != value4)
@@ -822,7 +822,7 @@ static inline void printNull(Printer* printer)
 
 Wrapper* hkOstream_operator_shl_hkStringBuf(Wrapper* wrapper, PrintArgs* args)
 {
-    Printer* printer = (Printer*)*(void* *)&((fields::hkOstream *)wrapper)->m_writer_m_pntr;
+    Printer* printer = (Printer*)*&((fields::hkOstream *)wrapper)->m_writer_m_pntr;
     const char* text = args->m_string_m_data;
 
     if (text != 0)
@@ -1293,11 +1293,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMemoryTrack_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
 }
 }   // namespace ns_hkMemoryTrack_operator_delete

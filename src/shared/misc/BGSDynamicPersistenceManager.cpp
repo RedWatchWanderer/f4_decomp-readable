@@ -10,7 +10,6 @@
 #include "BSScrapArray.h"
 #include <emmintrin.h>
 #include <string.h>
-#include "shared/ArenaPage.h"
 #include "shared/BlockPool.h"
 #include "shared/DispatchView.h"
 #include "shared/Form.h"
@@ -18,7 +17,6 @@
 #include "shared/FormTypeCollector.h"
 #include "shared/InstancePool.h"
 #include "shared/ManagedObject.h"
-#include "shared/ObjectArena.h"
 #include "shared/PoolBlock.h"
 #include "shared/PoolState.h"
 #include "shared/QueuedPromoteReferencesTask.h"
@@ -32,6 +30,8 @@
 #include "enums/BS_TASK_STATE.h"
 #include "BSTArray.inl"
 #include "NiPointer.h"
+#include "BSTObjectArena.h"
+#include "MemoryManager.h"
 
 template <class T, class Allocator> class BSTArray;
 template <class T> class NiPointer;
@@ -405,15 +405,11 @@ void BGSDynamicPersistenceManager::Create()
 
 // @f4 0x14018b960  shared/misc/BGSDynamicPersistenceManager.cpp:111
 namespace ns_BGSDynamicPersistenceManager_Destroy {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 class BGSDynamicPersistenceManager;
 extern BGSDynamicPersistenceManager* pDynamicPersistenceManager;
 
 void BSTArray_dtor_QueuedPromoteReferencesTask(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSDynamicPersistenceManager_Destroy()
 {
@@ -421,10 +417,7 @@ void BGSDynamicPersistenceManager_Destroy()
     if (value != 0) {
         BSTArray_dtor_QueuedPromoteReferencesTask(value);
         BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager = 0;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
     }
     pDynamicPersistenceManager = 0;
 }
@@ -1716,35 +1709,7 @@ BSTHashMapBase* BSTHashMapBase_ctor_BGSDynamicPersistenceManager(BSTHashMapBase*
 }   // namespace ns_BSTHashMapBase_ctor_BGSDynamicPersistenceManager
 
 // @f4 0x14018ddd0  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* pHead;
-    void* ppTail;
-    void* field3;
-    void* field4;
-    void* pCurrAddPos;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->pHead = nullptr;
-    obj->ppTail = (uint8_t*)apArg1 + 8;
-    obj->pCurrAddPos = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<UnloadedRefData const*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x14018de10  bscore/bstscrapset.h:48
 namespace ns_BSTScrapSet_unsigned_int_ctor_BGSDynamicPersistenceManager {
@@ -2022,64 +1987,13 @@ void BSTBTreePolicy::BSTBTreePolicy_dtor_uint_BSTScrapSet()
 }   // namespace ns_BSTBTreePolicy_dtor_uint_BSTScrapSet
 
 // @f4 0x14018e1e0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_dtor {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<UnloadedRefData const*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x14018e500
 namespace ns_NiPointer_QueuedPromoteReferencesTask_scalar_deleting_dtor {
 // NiPointer_QueuedPromoteReferencesTask_scalar_deleting_dtor: deleting destructor of a holder that keeps one reference to a counted object.
 // Drops the reference, deleting the object with the last one, then returns the holder to its
 // pool when bit 0 of a_flags asks for it.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 class QueuedPromoteReferencesTask
 {
@@ -2104,10 +2018,7 @@ NiPointer_QueuedPromoteReferencesTask* NiPointer_QueuedPromoteReferencesTask::Ni
         delete counted;
     }
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2115,12 +2026,8 @@ NiPointer_QueuedPromoteReferencesTask* NiPointer_QueuedPromoteReferencesTask::Ni
 
 // @f4 0x14018e570
 namespace ns_BGSDynamicPersistenceManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 void BSTArray_dtor_QueuedPromoteReferencesTask(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSDynamicPersistenceManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
@@ -2128,11 +2035,7 @@ void* BGSDynamicPersistenceManager_scalar_deleting_dtor(void* apArg1, int apArg2
     BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2140,20 +2043,11 @@ void* BGSDynamicPersistenceManager_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x14018e5d0
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BGSDynamicPersistenceManager {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScrapSet_Entry_scalar_deleting_dtor_BGSDynamicPersistenceManager(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2165,8 +2059,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
 void QueuedPromoteReferencesTask_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* QueuedPromoteReferencesTask_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2174,9 +2066,7 @@ void* QueuedPromoteReferencesTask_scalar_deleting_dtor(void* object, uint32_t fl
     QueuedPromoteReferencesTask_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2292,33 +2182,7 @@ unsigned int BSTArrayAdd<NiPointer_QueuedPromoteReferencesTask, BSTArrayHeapAllo
 }   // namespace ns_BSTArray_NiPointer_QueuedPromoteReferencesTask_BSTArrayHeapAllocator_Add
 
 // @f4 0x14018e7f0  bscore/BSTObjectArena.h:185
-namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Add {
-struct BSTObjectArena_UnloadedRefData_ptr_BSTObjectArenaScrapAlloc_32
-{
-    uint8_t unknown000[0x38];
-    uint32_t Size;
-};
-
-struct SourceObject
-{
-    void* unknown000;
-};
-
-struct DestinationObject
-{
-    void* unknown000;
-};
-
-DestinationObject* BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Reserve(BSTObjectArena_UnloadedRefData_ptr_BSTObjectArenaScrapAlloc_32* object, SourceObject* source);
-
-uint32_t BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Add(BSTObjectArena_UnloadedRefData_ptr_BSTObjectArenaScrapAlloc_32* object, SourceObject* amValue)
-{
-    DestinationObject* result = BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Reserve(object, amValue);
-    if (result != NULL)
-        result->unknown000 = amValue->unknown000;
-    return object->Size - 1;
-}
-}   // namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Add
+template unsigned int BSTObjectArena<UnloadedRefData const*, BSTObjectArenaScrapAlloc, 32>::Add(const UnloadedRefData*&&);
 
 // @f4 0x14018e830  bscore/BSTArray.inl:731
 namespace ns_BSTArray_QueuedDemote_BSTArrayHeapAllocator_AddUninitialized {
@@ -2382,72 +2246,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSTScrapSet_Entry(Stream* dst, Buf
 }
 
 // @f4 0x14018e980  bscore/BSTObjectArena.h:554
-// A two-pointer value: the position a chunk cursor reports and the queue it
-// belongs to.
-struct QueuePosition {
-    void* pCurrPos;
-    void* pCurrPage;
-
-    QueuePosition() {}
-    QueuePosition(const QueuePosition& other)
-    {
-        pCurrPos = other.pCurrPos;
-        pCurrPage = other.pCurrPage;
-    }
-};
-
-// Queue storage: the element marker, the block pointer, its block links and
-// the position inside the current block.
-struct ChunkedQueueState {
-    void* pScrapHeap;
-    void* pHead;
-    void* ppTail;
-    void* pCurr;
-    void* pAvail;
-    void* pCurrAddPos;
-    void* pCurrHeadPos;
-};
-
-// The two markers are equal, so the walk stays on the current block: report
-// the block's position, or the link stored at the end of the block when the
-// position has reached it.
-static QueuePosition AtBlockEnd(ChunkedQueueState* cursor)
-{
-    QueuePosition position;
-    void* value = cursor->pCurrAddPos;
-
-    if (cursor->pCurr) {
-        char* blockEnd = (char*)cursor->pCurr + 0x100;
-        if (value >= blockEnd) {
-            void* link = *(void**)blockEnd;
-            if (link)
-                value = link;
-        }
-    }
-    position.pCurrPos = value;
-    position.pCurrPage = 0;
-    return position;
-}
-
-// The two markers differ, so the walk reports the element marker together
-// with the pointer the cursor holds at 0x08; a null element yields a null
-// position.
-static QueuePosition AtElement(ChunkedQueueState* cursor)
-{
-    QueuePosition position;
-    void* element = cursor->pHead;
-
-    position.pCurrPage = element;
-    position.pCurrPos = element ? cursor->pCurrHeadPos : 0;
-    return position;
-}
-
-// Writes the position the walk reached into out and returns out.
-QueuePosition* BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Begin(ChunkedQueueState* cursor, QueuePosition* out)
-{
-    *out = (cursor->pCurrHeadPos == cursor->pCurrAddPos) ? AtBlockEnd(cursor) : AtElement(cursor);
-    return out;
-}
+template BSTObjectArena<UnloadedRefData const*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<UnloadedRefData const*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x14018e9f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_QueuedDemote_BSTArrayHeapAllocator_Clear {
@@ -2575,57 +2374,7 @@ template void BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAlloc
 }   // namespace ns_BSTArray_Clear_NiPointer
 
 // @f4 0x14018eb50  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Clear {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bool release)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    } else {
-        page->next = arena->freePages;
-        arena->freePages = arena->head;
-    }
-    arena->head = next;
-}
-
-// Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Clear(ObjectArena* arena, bool abFreeMemory)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next, abFreeMemory);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, abFreeMemory);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    if (abFreeMemory) {
-    while (arena->freePages) {
-        ArenaPage* pnext = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = pnext;
-    }
-    }
-}
-}   // namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<UnloadedRefData const*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x14018eca0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_ClearFront {
@@ -2994,82 +2743,10 @@ void BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::Re
 }   // namespace ns_BSTArray_RemoveFast_QueuedPromoteReferencesTask
 
 // @f4 0x14018f280  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_UnloadedRefData {
-struct QueuePage {
-    void* entries[32];
-    QueuePage* next;
-};
-
-struct BSTObjectArena_UnloadedRefData_ptr_BSTObjectArenaScrapAlloc_32 {
-    void* pScrapHeap;
-    QueuePage* pHead;
-    QueuePage** ppTail;
-    QueuePage* pCurr;
-    QueuePage* pAvail;
-    void* pCurrAddPos;
-    QueuePage* pCurrHeadPos;
-
-    void BSTObjectArena_RemoveHeadPage_UnloadedRefData(bool releasePage);
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_UnloadedRefData_ptr_BSTObjectArenaScrapAlloc_32*, QueuePage*);
-
-void BSTObjectArena_UnloadedRefData_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena_RemoveHeadPage_UnloadedRefData(bool abFreeMemory)
-{
-    QueuePage*& head = pHead;
-    QueuePage* page = head;
-    QueuePage* next = page->next;
-    if (page == pCurr) {
-        ppTail = &head;
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next;
-    }
-
-    if (abFreeMemory) {
-        BSTObjectArenaScrapAlloc_Deallocate(this, page);
-        head = next;
-    } else {
-        page->next = pAvail;
-        QueuePage* recycled = head;
-        head = next;
-        pAvail = recycled;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_UnloadedRefData
+template void BSTObjectArena<UnloadedRefData const*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x14018f300  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Reserve {
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Reserve
+template void* BSTObjectArena<UnloadedRefData const*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x14018f3b0  bscore/bstbtree.h:291
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_uint_BSTScrapSet {
@@ -3151,29 +2828,29 @@ int BSTBTreePolicy_SetAtIfNotPresentImpl_uint_BSTScrapSet(Object* arKey, void* a
         arKey->pRoot = value4;
         value4->m20 = 0;
     }
-    void* value5 = arKey->pRoot;
+    void* root = arKey->pRoot;
     tmp2.rHandler = &tmp;
     tmp3.pNode = 0;
     int tmp4 = 0;
     tmp2.uiUniqueKey = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry_PreviousValueInvokedDetect_EntryAccum(arKey, value5, &tmp4, &tmp3, arValue, apArg1, &tmp2, 1);
+    unsigned char result2 = BSTBTreePolicy_InsertEntry_PreviousValueInvokedDetect_EntryAccum(arKey, root, &tmp4, &tmp3, arValue, apArg1, &tmp2, 1);
     if (tmp4 != 0)
     {
         Object4* value9;
         if (arKey->pAvailNodes != 0)
         {
-            void* value7 = arKey->pAvailNodes;
+            void* oldAvailNodes = arKey->pAvailNodes;
             arKey->pAvailNodes = (Object2*)arKey->pAvailNodes->m20;
-            value9 = (Object4*)value7;
+            value9 = (Object4*)oldAvailNodes;
         }
         else
         {
-            void* result3 = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x80);
+            void* memory = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x80);
             arKey->uiAllocatedSize += 8;
-            value9 = (Object4*)result3;
+            value9 = (Object4*)memory;
         }
         value9->m68 = 1;
-        value9->m20 = value5;
+        value9->m20 = root;
         value9->m0 = tmp3.Entry;
         value9->m28 = tmp3.pNode;
         arKey->pRoot = value9;
@@ -3206,50 +2883,7 @@ void BSTBTreePolicy_ShiftRight_BSTScrapSet_Entry(Object* apNode, uint32_t auiSta
 }   // namespace ns_BSTBTreePolicy_ShiftRight_BSTScrapSet_Entry
 
 // @f4 0x14018f620  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_begin {
-struct Entry;
-
-struct BSTObjectArena_Page
-{
-    Entry* cBuffer[32];   // 0x000
-    Entry* pNext;        // 0x100
-};
-
-struct Iterator
-{
-    Iterator(Entry* a_entry, void* a_owner) : entry(a_entry), owner(a_owner) {}
-
-    Entry* entry;       // 00
-    void* owner;        // 08
-};
-
-struct BSTObjectArena_UnloadedRefData_ptr_BSTObjectArenaScrapAlloc_32
-{
-    uint64_t pScrapHeap;     // 00
-    void* pHead;        // 08
-    uint64_t ppTail;     // 10
-    BSTObjectArena_Page* pCurr;       // 18
-    uint64_t pAvail;     // 20
-    Entry* pCurrAddPos;         // 28
-    Entry* pCurrHeadPos;         // 30
-
-    Entry* GetEndEntry() const
-    {
-        Entry* entry = pCurrAddPos;
-        BSTObjectArena_Page* b = pCurr;
-        if (b && entry >= (Entry*)&b->pNext && b->pNext)
-            entry = b->pNext;
-        return entry;
-    }
-
-    Iterator BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_begin();
-};
-
-Iterator BSTObjectArena_UnloadedRefData_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_begin()
-{
-    return pCurrHeadPos == pCurrAddPos ? Iterator(GetEndEntry(), 0) : Iterator(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_begin
+template BSTObjectArena<UnloadedRefData const*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<UnloadedRefData const*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x1429ae0e0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];

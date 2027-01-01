@@ -434,10 +434,6 @@ void ScrollItem_dtor(char* self) {
 // @f4 0x14007cf40
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_ScrollItem_26_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -459,10 +455,7 @@ ConcreteFormFactory<ScrollItem, 26>* ConcreteFormFactory_ScrollItem_26_scalar_de
 {
     object->ConcreteFormFactory<ScrollItem, 26>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -472,10 +465,6 @@ ConcreteFormFactory<ScrollItem, 26>* ConcreteFormFactory_ScrollItem_26_scalar_de
 // @f4 0x14007cfb0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_ScrollItem_26_100_9_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -497,10 +486,7 @@ ConcreteFormFactory<ScrollItem, 26>* ConcreteObjectFormFactory_ScrollItem_26_100
 {
     object->ConcreteFormFactory<ScrollItem, 26>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -515,10 +501,6 @@ extern "C" void BGSPickupPutdownSounds_dtor(void*);
 extern "C" void BGSDestructibleObjectForm_dtor(void*);
 extern "C" void BGSModelMaterialSwap_dtor(void*);
 extern "C" void SpellItem_dtor(void*);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, int c);
 
 struct ScrollItem { char pad[0x200]; };
 
@@ -531,23 +513,16 @@ void* ScrollItem_scalar_deleting_dtor(ScrollItem* self, uint32_t flags)
     BGSModelMaterialSwap_dtor((char*)self + 0x130);
     SpellItem_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
 }   // namespace ns_ScrollItem_scalar_deleting_dtor
 
 // @f4 0x14007d0c0  shared/formcomponents/TESForm.h:210
-class MemoryManager;
 class ScrollItem;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern ScrollItem* ScrollItem_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -563,12 +538,9 @@ public:
 ScrollItem* ConcreteFormFactory<ScrollItem, static_cast<ENUM_FORM_ID>(26)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x1b8;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return ScrollItem_ctor(storage);
     }
@@ -588,7 +560,7 @@ unsigned int SpellItem_GetChunkID(const ScrollItem*)
 // @f4 0x14007d120  shared/magic/SpellItem.h:169
 namespace ns_SpellItem_GetData_ScrollItem {
 struct SpellItem { char m_pad[1]; };
-SpellItem* SpellItem_GetData_ScrollItem(SpellItem* self) { return (SpellItem*)(self + 0x108); }
+SpellItem* SpellItem_GetData_ScrollItem(SpellItem* self) { return self + 0x108; }
 }   // namespace ns_SpellItem_GetData_ScrollItem
 
 // @f4 0x14007d130  shared/magic/SpellItem.h:170

@@ -15,7 +15,7 @@ extern void Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_Ar
 
 void Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint(int64_t arr,uint64_t val,uint64_t less)
 {
-  Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
+  Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint((uint64_t)(arr), (uint64_t)(0), *(uint64_t *)(arr + 8), val, less);
 }
 
 // @f4 0x1422f7170  Scaleform/kernel/sf_alg.h:564
@@ -23,7 +23,7 @@ extern void Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_Ar
 
 void Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_int(int64_t arr,uint64_t val,uint64_t less)
 {
-  Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_int((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
+  Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_int((uint64_t)(arr), (uint64_t)(0), *(uint64_t *)(arr + 8), val, less);
 }
 
 // @f4 0x1422f7190  Scaleform/kernel/sf_alg.h:515
@@ -189,7 +189,7 @@ public:
 
 
 Scaleform::GFx::TextKeyMap::KeyMapEntry::KeyMapEntry(Scaleform::GFx::TextKeyMap::KeyAction ka, unsigned int kc, unsigned char specKeys, Scaleform::GFx::TextKeyMap::KeyState ks)
-    : Action((uint32_t)ka), KeyCode((unsigned int)kc), SpecKeysPressed((unsigned int)specKeys), mState((uint32_t)ks)
+    : Action((uint32_t)ka), KeyCode(kc), SpecKeysPressed((unsigned int)specKeys), mState((uint32_t)ks)
 {
 }
 }   // namespace ns_Scaleform_GFx_TextKeyMap_KeyMapEntry_ctor_KeyAction
@@ -1258,7 +1258,7 @@ void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx
 // @f4 0x1422f78c0  Scaleform/kernel/sf_allocator.h:338
 void Scaleform_ConstructorMov_ConstructArray_TextKeyMap(int64_t p,int64_t count)
 {
-  for (; count != 0; count = count - 1) {
+  for (; count != 0; --count) {
     if (p != 0) {
       *(uint32_t *)(p + 4) = 0xffffffff;
     }

@@ -5,6 +5,7 @@
 #include "shared/RefCounted.h"
 #include "shared/InputEvent.h"
 #include "NiRefObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x14082e640  shared/camera/TESCamera.cpp:17
 namespace ns_TESCamera_ctor {
@@ -70,20 +71,20 @@ extern unsigned char TESCamera_vftable[];
 void TESCamera_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESCamera_vftable);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value231 != 0) {
-        const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At10*>(value231)->value));
+    const uint64_t oldCurrentState = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (oldCurrentState != 0) {
+        const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At10*>(oldCurrentState)->value));
         if (atomicValue321 == 0) {
-            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value231);
-            delete reinterpret_cast<TESCameraState*>(value231);
+            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(oldCurrentState);
+            delete reinterpret_cast<TESCameraState*>(oldCurrentState);
         }
     }
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (value481 != 0) {
-        const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
+    const uint64_t oldCameraRoot = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    if (oldCameraRoot != 0) {
+        const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldCameraRoot)->value));
         if (atomicValue571 == 0) {
-            const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value481);
-            reinterpret_cast<NiRefObject*>(value481)->DeleteThis();
+            const uint64_t value631 = *reinterpret_cast<const uint64_t*>(oldCameraRoot);
+            reinterpret_cast<NiRefObject*>(oldCameraRoot)->DeleteThis();
         }
     }
 }
@@ -293,11 +294,7 @@ struct NiNode
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESCamera_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* TESCamera_scalar_deleting_dtor(TESCamera* apArg1, int apArg2)
 {
@@ -313,19 +310,15 @@ void* TESCamera_scalar_deleting_dtor(TESCamera* apArg1, int apArg2)
     }
     if (apArg1->spCameraRoot != 0)
     {
-        NiNode* value3 = apArg1->spCameraRoot;
+        NiNode* oldCameraRoot = apArg1->spCameraRoot;
         if (_InterlockedDecrement((long*)&apArg1->spCameraRoot->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldCameraRoot->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

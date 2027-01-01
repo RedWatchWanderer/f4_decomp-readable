@@ -238,7 +238,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -443,7 +443,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -648,7 +648,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -853,7 +853,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -1265,7 +1265,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.iBits & Handle::IN_USE_BIT) || (rEntry.iBits & Handle::AGE_MASK) != uiAge
-                || ((unsigned int)aspObject->m_uiRefCount >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
                 aspObject = 0;
         } else {
             aspObject = 0;
@@ -1293,24 +1293,6 @@ public:
 
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > TESObjectREFRSmartPointer;
 
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
 class Pathing {
 public:
     TESForm* GetFormByNumericID(unsigned int id) const;
@@ -1344,7 +1326,7 @@ public:
 class PathingDoor : public BSPathingDoor {
 public:
     static void* operator new(size_t size) {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     PathingDoor(unsigned int id);
     virtual bool GetOtherSideDoor(BSTSmartPointer<BSPathingDoor>& aspOutMatchingDoor) const;
@@ -1490,11 +1472,6 @@ void PathingDoor::PrintDebugText(char* apDebugText, int aiMaxSize) const {
 
 // @f4 0x1407795e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingDoor_BSPathingDoor_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-
 class BSPathingLocation;
 extern void BSPathingLocation_ctor(BSPathingLocation*);
 
@@ -1542,10 +1519,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1407795e0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Derived), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
     return new (storage) Derived;
 }
 

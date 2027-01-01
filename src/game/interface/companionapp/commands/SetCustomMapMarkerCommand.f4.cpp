@@ -4,6 +4,7 @@
 #include <new>
 #include "TESForm.h"
 #include "types/TESObjectCELL.h"
+#include "MemoryManager.h"
 
 // @f4 0x1409fa080  game/interface/companionapp/commands/SetCustomMapMarkerCommand.cpp:56
 namespace ns_SetCustomMapMarkerCommand_DoExecute {
@@ -36,24 +37,6 @@ extern "C" PlayerCharacter* pPlayer;
 class WorldCameraMode {
 public:
     static TESWorldSpace* DetermineMapWorld();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t, unsigned int, bool);
 };
 
 class PipboyCommandResult {
@@ -104,7 +87,7 @@ const PipboyCommandResult* SetCustomMapMarkerCommand::DoExecute()
             static_cast<TESWorldSpace*>(pmarkerSpace)->AdjustMapMarkerCoord(markerMapCoord, true);
         pPlayer->SetPlayerMapMarker(markerMapCoord, pmarkerSpace);
     }
-    void* storage = MemoryManager::GetSingleton().Allocate(sizeof(PipboyCommandResult), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(PipboyCommandResult), 0, false);
     return storage ? new (storage) PipboyCommandResult(commandID, true, false) : nullptr;
 }
 }   // namespace ns_SetCustomMapMarkerCommand_DoExecute

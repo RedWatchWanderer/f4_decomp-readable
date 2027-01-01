@@ -51,10 +51,8 @@ struct BSCurrent_Point_ctor_Struct {
 
 extern "C" BSCurrent_Point_ctor_Struct* BSCurrent_Point_ctor(BSCurrent_Point_ctor_Struct* self, void* arPoint, const __m128* arInitialLinear, const __m128* arInitialAngular)
 {
-    __m128 v0 = *arInitialLinear;
-    _mm_store_ps(reinterpret_cast<float*>(&self->FinalLinear), v0);
-    __m128 v1 = *arInitialAngular;
-    _mm_store_ps(reinterpret_cast<float*>(&self->FinalAngular), v1);
+    _mm_store_ps(reinterpret_cast<float*>(&self->FinalLinear), *arInitialLinear);
+    _mm_store_ps(reinterpret_cast<float*>(&self->FinalAngular), *arInitialAngular);
     __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(arPoint));
     v2 = _mm_and_ps(v2, x1y1z1w0C);
     _mm_store_ps(reinterpret_cast<float*>(&self->Position), v2);
@@ -607,11 +605,7 @@ bool BSCurrent::Action::PlaneVsPoint(const Point& arPoint, __m128& arResult) con
 
 // @f4 0x141ca9780  bsmain/BSCurrent.cpp:196
 namespace ns_BSCurrent_ActionArray_ctor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
 extern "C" uint32_t BSCurrent_Action_Size;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct ActionArray {
     void* pBuffer;
@@ -626,10 +620,7 @@ extern "C" ActionArray* BSCurrent_ActionArray_ctor(ActionArray* self, uint32_t a
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 0xc) = 0;
     self->uiBufferSize = total;
     uint32_t size = total << 4;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    self->pBuffer = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0x10, true);
+    self->pBuffer = MemoryManager::Instance().Allocate(size, 0x10, true);
     return self;
 }
 }   // namespace ns_BSCurrent_ActionArray_ctor
@@ -669,13 +660,6 @@ ActionArray::ActionArray(XMVECTOR* apBuffer, unsigned auiEffectiveSize, unsigned
 
 // @f4 0x141ca9a00  bsmain/BSCurrent.cpp:246
 namespace ns_BSCurrent_ActionArray_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 struct ActionArray
 {
     void* pBuffer;
@@ -688,9 +672,7 @@ void ActionArray::BSCurrent_ActionArray_dtor()
     void* buffer = pBuffer;
     if (buffer)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, true);
+        MemoryManager::Instance().Deallocate(buffer, true);
     }
 }
 }   // namespace ns_BSCurrent_ActionArray_dtor

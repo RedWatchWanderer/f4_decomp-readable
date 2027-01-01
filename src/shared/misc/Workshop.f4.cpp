@@ -376,10 +376,6 @@ void Workshop::ScrapAll(unsigned int& arScrapped, unsigned int& arStored)
 
 // @f4 0x1401ee3e0  shared/misc/Workshop.cpp:15350
 namespace ns_Workshop_GetLoadedCounts {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
@@ -1994,32 +1990,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-// The engine heap.  src: PC_PDB_2019 MemoryManager
-class MemoryManager;
-
-// The heap and its init fence.  src: PC_PDB_2019 (cbuffer, uiinitFence)
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    // Returns the heap, setting it up on first use.
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* apMemoryManager, unsigned int* apInitFence);
-};
-
 namespace Workshop {
     // src: PC_PDB_2019 Workshop::ContextData
     struct ContextData {
@@ -2049,7 +2019,7 @@ namespace Workshop {
         // src: PC_PDB_2019 0x1402366d0
         RequestStoreCallback(TESObjectREFR& arRef, const ContextData& arContext);
 
-        static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+        static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
         static void operator delete(void* apMem);
 
         uint64_t unk8;
@@ -3417,7 +3387,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -3666,7 +3636,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -3857,12 +3827,7 @@ namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern const void* const std_Func_impl_vftable_lambda_99b9e662;
-
-void MemoryManager_UpdateInitState(char* apHeap, unsigned int* apInitFlag);
-void* MemoryManager_Allocate(char* apHeap, size_t aSize, unsigned int aAlign, bool aAligned);
 
 struct GridScatterTable;
 struct GridSetShimFunctor;
@@ -3899,9 +3864,7 @@ struct FuncBase
 
     FuncBase(const void* ap0, const void* ap1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* pMem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(FuncImpl), 0, false);
+        void* pMem = MemoryManager::Instance().Allocate(sizeof(FuncImpl), 0, false);
         if (!pMem)
             std::_Xbad_alloc();
         pImpl = ::new (pMem) FuncImpl(ap0, ap1);
@@ -4363,7 +4326,7 @@ public:
         arOut = obj;
         uint32_t flags = entry.m_flags;
         if ((flags & (1u << 26)) == 0 || (flags & 0x3e00000) != age ||
-            (static_cast<uint32_t>(arOut.m_pObject->m_uiRefCount) >> 11) != index) {
+            (arOut.m_pObject->m_uiRefCount >> 11) != index) {
             arHandle.m_handle.m_handle = 0;
             arOut = 0;
         }
@@ -4391,11 +4354,9 @@ extern uint32_t Workshop_Budget_TriangleCount;
 extern BSPointerHandle<TESObjectREFR> Workshop_hCurrentWorkshop;
 
 namespace Workshop {
-
 bool IsMannequin(const TESObjectREFR* apObject);
 
 namespace Budget {
-
 // src: PC_PDB_2019 0x1402050f0
 void AddObject(TESObjectREFR& arObject) {
     Actor* actor = (arObject.cFormType == ACHR_ID) ? static_cast<Actor*>(&arObject) : 0;
@@ -4430,7 +4391,6 @@ void AddObject(TESObjectREFR& arObject) {
         }
     }
 }
-
 } // namespace Budget
 } // namespace Workshop
 }   // namespace ns_Workshop_Budget_AddObject
@@ -7171,7 +7131,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -7216,25 +7176,6 @@ void BSTArrayBase_ctor(BSTArrayBase* apBase);
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apBase, const BSTArrayBase::IAllocatorFunctor& arAllocator, unsigned int auiCount,
                    unsigned int auiItemSize);
-
-// The memory manager's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
 
 class TESFileArray;
 class TESForm
@@ -7286,7 +7227,7 @@ typedef BSTTuple<TESBoundObject*, unsigned int> ScrapItem;
 class HeapScrapArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-    static void* operator new(unsigned __int64 auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    static void* operator new(unsigned __int64 auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void*) {}
 
     __forceinline explicit HeapScrapArray(unsigned int auiReserve)
@@ -7499,9 +7440,9 @@ void Workshop::RequestScrapRef(TESObjectREFR& arRef, const ContextData& arContex
             strcpy_s(message, 260, Workshop_sWorkshopScrapPrompt_uValue_str);
     }
 
-    void* pCallbackMemory = MemoryManager::GetSingleton().Allocate(0x50, 0, false);
+    void* pCallbackMemory = MemoryManager::Instance().Allocate(0x50, 0, false);
     ExamineConfirmMenu::SetConfirmCallback(pCallbackMemory ? Workshop_RequestScrapCallback_ctor(pCallbackMemory, arRef, arContext, pItems) : 0);
-    void* pDataMemory = MemoryManager::GetSingleton().Allocate(0x40, 0, false);
+    void* pDataMemory = MemoryManager::Instance().Allocate(0x40, 0, false);
     ExamineConfirmMenu::InitDataScrap* pdata =
         pDataMemory ? ExamineConfirmMenu::ExamineConfirmMenu_InitDataScrap_ctor(pDataMemory, message, "$SCRAP", pname, *pItems) : 0;
     BSUIMessageData::SendUIPtrMessage(InterfaceStrings::QExamineConfirmMenu(), UIMT_SHOW, pdata);
@@ -8223,26 +8164,7 @@ template void BSTArray<PowerUtils::PowerGrid*>::ConditionalRemove<lambda_7a77919
 
 // @f4 0x140221ad0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_WorkshopMenuNode {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -8295,7 +8217,7 @@ public:
     // Workshop::WorkshopMenuNode::Clear  // src: modding community (Buffout 4 PDB)
     void Clear();
 
-    static void operator delete(void* memory) { GetMemoryManager().Deallocate(memory, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     uint8_t pad00[0x10];
     ChildArray children;  // src: reasoned (+0x10)
@@ -10435,7 +10357,6 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
 
 // @f4 0x140226860  shared/extradata/ExtraDataList.h:1193
 namespace ns_ExtraDataList_ForEachLinkedRefChild_RunBedChecksLinkedRefChildVisitor {
-
 template <uint32_t Bits1 = 21, uint32_t Bits2 = 5>
 class BSUntypedPointerHandle {
 public:
@@ -10506,7 +10427,7 @@ public:
         arOut = obj;
         uint32_t flags = entry.m_flags;
         if ((flags & (1u << 26)) == 0 || (flags & 0x3e00000) != age ||
-            (static_cast<uint32_t>(arOut.m_pObject->m_uiRefCount) >> 11) != index) {
+            (arOut.m_pObject->m_uiRefCount >> 11) != index) {
             arHandle.m_handle.m_handle = 0;
             arOut = 0;
         }
@@ -10570,7 +10491,6 @@ public:
 
 
 namespace Workshop {
-
 void CheckBed(TESObjectREFR& arBed);
 
 class RunBedChecksLinkedRefChildVisitor {
@@ -10579,7 +10499,6 @@ public:
         CheckBed(arRef);
     }
 };
-
 } // namespace Workshop
 
 class ExtraDataList {
@@ -11286,25 +11205,6 @@ int TESObjectCELL::ForEachReference(void* aFunc)
 
 // @f4 0x14023a900  shared/misc/Workshop.cpp:2236
 namespace ns_PowerUtils_PowerGrid_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -11357,7 +11257,7 @@ public:
 
     void operator delete(void* apMemory)
     {
-        MemoryManager::GetSingleton().Deallocate(apMemory, false);
+        MemoryManager::Instance().Deallocate(apMemory, false);
     }
 
     unsigned __int64 uiPad00;
@@ -11456,22 +11356,9 @@ PowerUtils::PowerGrid::~PowerGrid()
 
 // @f4 0x14023af30
 namespace ns_Workshop_hknpCountIntersectingRefsCollector_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// The engine's heap.  src: modding community (MemoryManager::GetSingleton)
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // A shared pair of names.
 struct Parent {
-    static void operator delete(void* memory) { GetMemoryManager().Deallocate(memory, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     volatile long uiRefCount;
     BSFixedString ParentName;
@@ -11616,7 +11503,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -12610,7 +12497,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;

@@ -581,13 +581,13 @@ extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
 void hkVectorNf_alias(uint64_t *self,uint64_t vecs,int size)
 {
-  uint64_t value1;
-  int64_t value2;
+  uint64_t oldElements;
+  int64_t memoryRouter;
 
   if ((*(uint32_t *)&((fields::hkVectorNf *)self)->m_flags & 0x80000000) != 0) {
-    value1 = *self;
-    value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value1));
+    oldElements = *self;
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter_alignedFree(*(uint64_t *)(memoryRouter + 0x58), oldElements);
   }
   *self = vecs;
   *(uint32_t *)(self + 1) = size;
@@ -656,7 +656,7 @@ void hkVectorNf_calcUnitAxes(uint8_t* a, uint8_t* b, uint8_t* c, uint8_t* e1, ui
     hkVectorNf_setSub(e1, b, a);
     hkVectorNf_normalize(e1, ((uint8_t*)t));
     hkVectorNf_setSub(e2, c, a);
-    *(uint64_t*)(t) = (uint64_t)0;
+    *t = (uint64_t)0;
     *(uint64_t*)((uint8_t*)t + 0x8) = (uint64_t)0;
     uint64_t dot = hkVectorNf_dot(e1, ((uint8_t*)l18), (uint64_t)e2);
     hkVectorNf_setMul(((uint8_t*)t), (uint8_t*)dot, e1);
@@ -665,7 +665,7 @@ void hkVectorNf_calcUnitAxes(uint8_t* a, uint8_t* b, uint8_t* c, uint8_t* e1, ui
     if ((*(uint32_t*)((uint8_t*)t + 0xc) & 0x80000000u) != 0) {
         t1 = hkMemoryRouter_s_memoryRouter;
         r2 = TlsGetValue(t1);
-        hkMemoryRouter_alignedFree((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x58), (uint8_t*)*(uint64_t*)(t));
+        hkMemoryRouter_alignedFree((uint8_t*)*(uint64_t*)((uint8_t*)r2 + 0x58), (uint8_t*)*t);
     }
 }
 }   // namespace ns_hkVectorNf_calcUnitAxes
@@ -766,7 +766,7 @@ extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
 void hkVectorNf_setSize(uint64_t *self,int size)
 {
-  int64_t value2;
+  int64_t memoryRouter;
   uint64_t value3;
 
   int value4 = (size + 3) >> 2;
@@ -782,14 +782,14 @@ finish:
   else {
     if (value1 != 0) {
       value3 = *self;
-      value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-      hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value3));
+      memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+      hkMemoryRouter_alignedFree(*(uint64_t *)(memoryRouter + 0x58), value3);
       *(uint32_t *)&((fields::hkVectorNf *)self)->m_flags = 0;
     }
     if (value4 == 0) goto done;
   }
-  value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value3 = hkMemoryRouter_alignedAlloc((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint32_t)(value4 << 4), (uint64_t)(0x10));
+  memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  value3 = hkMemoryRouter_alignedAlloc(*(uint64_t *)(memoryRouter + 0x58), (uint32_t)(value4 << 4), (uint64_t)(0x10));
   *(uint32_t *)&((fields::hkVectorNf *)self)->m_flags = 0x80000000;
   *self = value3;
 done:
@@ -842,8 +842,8 @@ void hkVectorNf_dtor(uint64_t *self)
   if ((*(uint32_t *)&((fields::hkVectorNf *)self)->m_flags & 0x80000000) == 0) {
     return;
   }
-  uint64_t value1 = *self;
-  int64_t value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value1));
+  uint64_t elements = *self;
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_alignedFree(*(uint64_t *)(memoryRouter + 0x58), elements);
 }
 }   // namespace ns_hkVectorNf_dtor

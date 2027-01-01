@@ -52,10 +52,6 @@ void AudioSystem::BSAudioManager_StartAudioThread() {
 
 // @f4 0x141ad23b0  bsaudio/BSAudioManager.cpp:1300
 namespace ns_BSAudioManager_ClearMaps {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *instance, unsigned *fence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *mem, bool aligned);
 extern void BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_dtor(void *array);
 extern void BSTScatterTableKernel_NoOpFunctor_SndCallbackEntry(unsigned const &key, void const *value);
 extern void BSTScatterTableKernel_NoOpFunctor_NiPointer_NiAVObject(unsigned const &key, void const *value);
@@ -64,9 +60,7 @@ extern void BSTScatterTableKernel_NoOpFunctor_BSISoundOutputModel_float(void con
 extern void BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiPoint3(void const *const &key, void const *value);
 
 static __forceinline void FreeMemory(void *mem) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, mem, false);
+  MemoryManager::Instance().Deallocate(mem, false);
 }
 
 class BSAudio {
@@ -241,18 +235,6 @@ void BSAudioManager::ClearMaps() {
 
 // @f4 0x141ad2700  bsaudio/BSAudioManager.cpp:1854
 namespace ns_BSAudioManager_AddToCache {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* apInstance, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-
 template <class T, class Allocator>
 class BSTList
 {
@@ -274,7 +256,7 @@ public:
         apNode->pNext->pPrev = apNode->pPrev;
         apNode->pPrev = 0;
         apNode->pNext = 0;
-        GetMemoryManager().Deallocate(apNode, false);
+        MemoryManager::Instance().Deallocate(apNode, false);
     }
 
     Node* pList;
@@ -466,7 +448,7 @@ void BSAudioManager::AddToCache(BSGameSound* apToCache)
                     pNode->pNext->pPrev = pNode->pPrev;
                     pNode->pPrev = 0;
                     pNode->pNext = 0;
-                    GetMemoryManager().Deallocate(pNode, false);
+                    MemoryManager::Instance().Deallocate(pNode, false);
                     if (poldCachedSound->uiSoundTypeFlags & 0x200)
                     {
                         CachedSoundList.AddFront(poldCachedSound);

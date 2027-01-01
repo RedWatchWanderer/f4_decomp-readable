@@ -43,20 +43,20 @@ extern unsigned char BSAttachTechniques_AttachTechniqueInput_vftable[];
 void BSAttachTechniques_AttachTechniqueInput_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAttachTechniques_AttachTechniqueInput_vftable);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (value231 != 0) {
-        const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
+    const uint64_t oldAttaching = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (oldAttaching != 0) {
+        const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAttaching)->value));
         if (atomicValue321 == 0) {
-            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value231);
-            reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
+            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(oldAttaching);
+            reinterpret_cast<NiRefObject*>(oldAttaching)->DeleteThis();
         }
     }
-    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value441 != 0) {
-        const uint32_t atomicValue531 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value441)->value));
+    const uint64_t oldRoot = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (oldRoot != 0) {
+        const uint32_t atomicValue531 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldRoot)->value));
         if (atomicValue531 == 0) {
-            const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value441);
-            reinterpret_cast<DispatchInterface_3e*>(value441)->DeleteThis();
+            const uint64_t value591 = *reinterpret_cast<const uint64_t*>(oldRoot);
+            reinterpret_cast<DispatchInterface_3e*>(oldRoot)->DeleteThis();
         }
     }
 }
@@ -81,22 +81,22 @@ public:
 
 void BSAttachTechniques_AttachTechniqueInput_Clear(uint64_t self)
 {
-    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value181 != 0) {
+    const uint64_t oldRoot = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (oldRoot != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
-        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value181)->value));
+        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldRoot)->value));
         if (atomicValue331 == 0) {
-            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value181);
-            reinterpret_cast<NiRefObject*>(value181)->DeleteThis();
+            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(oldRoot);
+            reinterpret_cast<NiRefObject*>(oldRoot)->DeleteThis();
         }
     }
-    const uint64_t value451 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (value451 != 0) {
+    const uint64_t oldAttaching = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (oldAttaching != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
-        const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value451)->value));
+        const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAttaching)->value));
         if (atomicValue581 == 0) {
-            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value451);
-            reinterpret_cast<DispatchInterface_43*>(value451)->DeleteThis();
+            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(oldAttaching);
+            reinterpret_cast<DispatchInterface_43*>(oldAttaching)->DeleteThis();
         }
     }
     *reinterpret_cast<uint32_t*>(self + 0x18) = 0;

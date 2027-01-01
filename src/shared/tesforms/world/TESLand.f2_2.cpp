@@ -179,10 +179,6 @@ void TESObjectLAND::InitDistantTextureBlending() {
 
 // @f4 0x1403a7190  shared/tesforms/world/TESLand.cpp:5778
 namespace ns_TESObjectLAND_LoadedLandData_InitSDM {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool) throw();
 extern __declspec(thread) unsigned etMemContextS;
 struct AutoMemContext {
   unsigned previous;
@@ -191,13 +187,8 @@ struct AutoMemContext {
   }
   ~AutoMemContext() throw() { etMemContextS = previous; }
 };
-static inline MemoryManager *GetMemoryManager() throw() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 static inline void *Allocate(size_t size) throw() {
-  return MemoryManager_Allocate(GetMemoryManager(), size, 0, false);
+  return MemoryManager::Instance().Allocate(size, 0, false);
 }
 template <class T> static inline T *AllocateArray(size_t count) throw() {
   return static_cast<T *>(Allocate(count * sizeof(T)));

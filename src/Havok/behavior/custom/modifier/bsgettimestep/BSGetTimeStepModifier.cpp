@@ -168,7 +168,7 @@ BSGetTimeStepModifier* BSGetTimeStepModifier_ctor_2(BSGetTimeStepModifier* apThi
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)mod->m_enable;
+	apThis->m_enable = mod->m_enable;
 	apThis->pVtable = BSGetTimeStepModifier_vftable;
 	unsigned int u582 = mod->m_timeStep;
 	apThis->m_userData |= 2;

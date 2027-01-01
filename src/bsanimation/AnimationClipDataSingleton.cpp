@@ -738,11 +738,8 @@ struct BoundAnimationData
 };
 
 extern "C" void* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 extern "C" void AnimationClipDataSingleton_RemoveAnimationOffsetData(void* global, void* string, void* self);
-extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern "C" void BSFixedString_dtor(void* string);
 
 // Releases the object's strings and tagged allocations.
@@ -754,14 +751,10 @@ extern "C" void BoundAnimationData_dtor(BoundAnimationData* self)
     BSFixedString_dtor(&self->AnimationFilepath);
 
     void* first = (void*)((uintptr_t)self->Rotation_InterpolatorDataA & ~(uintptr_t)1);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(first, false);
+    MemoryManager::Instance().Deallocate(first, false);
 
     void* second = (void*)((uintptr_t)self->Translation_InterpolatorDataA & ~(uintptr_t)1);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(second, false);
+    MemoryManager::Instance().Deallocate(second, false);
 }
 }   // namespace ns_BoundAnimationData_dtor
 
@@ -774,10 +767,10 @@ __int64 BSLinearInterpolate(__int64, __int64, __int64, __int64);
 
 static __forceinline void Help_1(unsigned int& v1001, __int64& a0, __int64& v1002, unsigned int& v1003, unsigned int& v1004)
 {
-    v1001 = (unsigned int)(*(unsigned char*)((char*)((__int64)(a0)) + 8));
-    v1002 = (__int64)((__int64)(a0) + (__int64)8);
+    v1001 = (unsigned int)(*(unsigned char*)((char*)(a0) + 8));
+    v1002 = a0 + (__int64)8;
     v1003 = (unsigned char)(~(unsigned char)(v1001));
-    v1004 = (unsigned int)(v1003 & (unsigned int)1);
+    v1004 = v1003 & (unsigned int)1;
 }
 
 void BoundAnimationData_GetTranslationAtTime(__int64 self, __int64 afDelta, __int64 arOut)
@@ -793,15 +786,15 @@ void BoundAnimationData_GetTranslationAtTime(__int64 self, __int64 afDelta, __in
         if ((unsigned int)*(int*)((char*)(v1002) + 8) > v1004) {
             {
                 __int64 v_lh0;
-                v1005 = (__int64)((__int64)&v_lh0);
+                v1005 = (__int64)&v_lh0;
             }
-            BSLinearInterpolate((__int64)(v1002), (__int64)((__int64)(afDelta)), (__int64)((__int64)(arOut)), (__int64)(v1005));
+            BSLinearInterpolate(v1002, afDelta, arOut, v1005);
             return;
         }
     }
-    *(float*)((char*)((__int64)(arOut))) = NiPoint3_ZERO;
-    *(float*)((char*)((__int64)(arOut)) + 4) = NiPoint3_ZERO_y;
-    *(float*)((char*)((__int64)(arOut)) + 8) = NiPoint3_ZERO_z;
+    *(float*)((char*)(arOut)) = NiPoint3_ZERO;
+    *(float*)((char*)(arOut) + 4) = NiPoint3_ZERO_y;
+    *(float*)((char*)(arOut) + 8) = NiPoint3_ZERO_z;
 }
 }   // namespace ns_BoundAnimationData_GetTranslationAtTime
 
@@ -815,10 +808,10 @@ __int64 BSLinearInterpolate_NiQuaternion_SlerpCalculationPolicy(__int64, __int64
 
 static __forceinline void Help_1(unsigned int& v1001, __int64& a0, __int64& v1002, unsigned int& v1003, unsigned int& v1004)
 {
-    v1001 = (unsigned int)(*(unsigned char*)((char*)((__int64)(a0)) + 24));
-    v1002 = (__int64)((__int64)(a0) + (__int64)24);
+    v1001 = (unsigned int)(*(unsigned char*)((char*)(a0) + 24));
+    v1002 = a0 + (__int64)24;
     v1003 = (unsigned char)(~(unsigned char)(v1001));
-    v1004 = (unsigned int)(v1003 & (unsigned int)1);
+    v1004 = v1003 & (unsigned int)1;
 }
 
 int BoundAnimationData_GetRotationAtTime(__int64 self, __int64 afDelta, __int64 arOut)
@@ -839,21 +832,21 @@ int BoundAnimationData_GetRotationAtTime(__int64 self, __int64 afDelta, __int64 
       if ((unsigned int)*(int*)((char*)(v1002) + 8) > v1004) {
           {
             __int64 v_lh0;
-            v1005 = (__int64)((__int64)&v_lh0);
+            v1005 = (__int64)&v_lh0;
           }
-          t6 = (__int64)BSLinearInterpolate_NiQuaternion_SlerpCalculationPolicy((__int64)(v1002), (__int64)((__int64)(afDelta)), (__int64)((__int64)(arOut)), (__int64)(v1005));
+          t6 = BSLinearInterpolate_NiQuaternion_SlerpCalculationPolicy(v1002, afDelta, arOut, v1005);
           return (int)(t6);
       }
     }
-    v1006 = (unsigned int)((int)(*(int*)NiQuaternion_IDENTITY));
-    *(int*)((char*)((__int64)(arOut))) = (int)(v1006);
-    v1007 = (unsigned int)((int)(*(int*)NiQuaternion_IDENTITY_m_fX));
-    *(int*)((char*)((__int64)(arOut)) + 4) = (int)(v1007);
-    v1008 = (unsigned int)((int)(*(int*)NiQuaternion_IDENTITY_m_fY));
-    *(int*)((char*)((__int64)(arOut)) + 8) = (int)(v1008);
-    v1009 = (unsigned int)((int)(*(int*)NiQuaternion_IDENTITY_m_fZ));
-    *(int*)((char*)((__int64)(arOut)) + 12) = (int)(v1009);
-    return (int)((int)(v1009));
+    v1006 = (unsigned int)(*(int*)NiQuaternion_IDENTITY);
+    *(int*)((char*)(arOut)) = (int)(v1006);
+    v1007 = (unsigned int)(*(int*)NiQuaternion_IDENTITY_m_fX);
+    *(int*)((char*)(arOut) + 4) = (int)(v1007);
+    v1008 = (unsigned int)(*(int*)NiQuaternion_IDENTITY_m_fY);
+    *(int*)((char*)(arOut) + 8) = (int)(v1008);
+    v1009 = (unsigned int)(*(int*)NiQuaternion_IDENTITY_m_fZ);
+    *(int*)((char*)(arOut) + 12) = (int)(v1009);
+    return (int)(v1009);
 }
 }   // namespace ns_BoundAnimationData_GetRotationAtTime
 
@@ -1176,17 +1169,6 @@ struct GraphTable
     GraphTableKernel kernel;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager*, unsigned int*);
-
-static inline MemoryManager& GetGameHeap()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct LoadedGraphData
 {
     GraphTable clips;
@@ -1195,12 +1177,12 @@ struct LoadedGraphData
 
     static void* operator new(size_t size)
     {
-        return GetGameHeap().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* graph)
     {
-        GetGameHeap().Deallocate(graph, false);
+        MemoryManager::Instance().Deallocate(graph, false);
     }
 };
 
@@ -1324,7 +1306,7 @@ int ReadClipGeneratorData::operator()(const FILETIME& arFileID, const ResourceSt
             if (!inserted)
             {
                 graph->~LoadedGraphData();
-                GetGameHeap().Deallocate(graph, false);
+                MemoryManager::Instance().Deallocate(graph, false);
             }
         }
         BSFixedString_dtor(generatorDataFile);
@@ -1785,11 +1767,6 @@ bool AnimationClipDataSingleton_lambda_0a80c5f0_helper_func_cdecl(ManagedObject*
 
 // @f4 0x1416129c0  bsanimation/bslinearinterpolator.h:59
 namespace ns_BSTInterpolatorData_NiPoint3_ctor {
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(void* initState, unsigned int* fence);
-extern "C" void* MemoryManager_Allocate(void* manager, size_t size, unsigned int flags, bool clear);
 extern "C" unsigned short BSUtilities_ConvertFloatToHalf(float value);
 
 struct BSTTuple_float_NiPoint3 {
@@ -1820,10 +1797,8 @@ BSTInterpolatorData_NiPoint3* BSTInterpolatorData_NiPoint3_ctor(BSTInterpolatorD
         return thisPtr;
 
     size_t allocSize = (size_t)count * 14;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    char* buffer = (char*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, allocSize, 0, false);
+    char* buffer = (char*)MemoryManager::Instance().Allocate(allocSize, 0, false);
     thisPtr->InterpolatorDataA = (uintptr_t)buffer;
 
     uintptr_t base = (uintptr_t)buffer & ~(uintptr_t)1;
@@ -2581,11 +2556,7 @@ struct BSTScatterTableBase {
     Slot* pTable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 void BSFixedString_dtor(Slot* slot);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BoundAnimationData(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
@@ -2602,9 +2573,7 @@ void BSTScatterTableBase_KillTable_BoundAnimationData(BSTScatterTableBase* conta
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+            MemoryManager::Instance().Deallocate(memory, false);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -2634,11 +2603,7 @@ struct BSTScatterTableBase {
     Slot* pTable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 void BSFixedString_dtor(Slot* slot);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_LoadedGraphData(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
@@ -2655,9 +2620,7 @@ void BSTScatterTableBase_KillTable_LoadedGraphData(BSTScatterTableBase* containe
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+            MemoryManager::Instance().Deallocate(memory, false);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -2687,11 +2650,7 @@ struct BSTScatterTableBase {
     Slot* pTable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 void BSFixedString_dtor(Slot* slot);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BSFixedString_ClipGeneratorData(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
@@ -2708,9 +2667,7 @@ void BSTScatterTableBase_KillTable_BSFixedString_ClipGeneratorData(BSTScatterTab
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+            MemoryManager::Instance().Deallocate(memory, false);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -2792,12 +2749,7 @@ struct BSTScatterTableBase {
 
 extern "C" {
     void BSContainer_HashMapDeleter_operator_call_SubgraphClipData(void* arg, BSTScatterTableEntry_SubgraphIdentifier_SubgraphClipData_ptr* entry, void* object);
-    void MemoryManager_UpdateInitState(void* manager, void* state);
-    void MemoryManager_Deallocate(void* manager, void* block, void* flags);
 }
-
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* MemoryManager_Instance_cbuffer;
 
 void BSTScatterTableBase_KillTable_SubgraphIdentifier_SubgraphClipData_BSContainer(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
 {
@@ -2817,9 +2769,7 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_SubgraphClipData_BSContain
         if (abFreeMemory)
         {
             entry = self->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, nullptr);
+            MemoryManager::Instance().Deallocate(entry, false);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -2845,18 +2795,6 @@ public:
 
     void* pData;  // 0x00
 };
-
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(void* pObject, uint32_t* puiState);
-
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return (MemoryManager*)MemoryManager_Instance_cbuffer;
-}
 
 // Cleans the nested table held by an entry.  src: reasoned name
 extern "C" void LoadedGraphData_dtor(void* pObject);
@@ -2896,7 +2834,7 @@ void BSTScatterTableBase::Clear(void* aFunctor, bool abFreeMemory)
                 if (pObject != NULL)
                 {
                     LoadedGraphData_dtor(pObject);
-                    GetMemoryManager()->Deallocate(pObject, false);
+                    MemoryManager::Instance().Deallocate(pObject, false);
                 }
                 pentry->pNext = NULL;
                 pentry->Key.~BSFixedString();
@@ -2906,7 +2844,7 @@ void BSTScatterTableBase::Clear(void* aFunctor, bool abFreeMemory)
         if (abFreeMemory)
         {
             BSTScatterTableEntry_BSFixedString_LoadedGraphData_ptr* pData = this->pTable;
-            GetMemoryManager()->Deallocate(pData, false);
+            MemoryManager::Instance().Deallocate(pData, false);
             this->uiSize = 0;
             this->pTable = NULL;
         }
@@ -2987,9 +2925,7 @@ void __fastcall BSTScatterTableBase_KillTable_ClipGeneratorData_BSContainer(BSTS
         if (abFreeMemory)
         {
             BSTScatterTableEntry_BSFixedString_ClipGeneratorData_ptr *block = table->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, false);
+            MemoryManager::Instance().Deallocate(block, false);
             table->uiSize = 0;
             table->pTable = nullptr;
         }
@@ -4818,17 +4754,10 @@ struct BSTInterpolatorData_NiPoint3
     void* InterpolatorDataA;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
-
 void BSTInterpolatorData_NiPoint3_dtor(BSTInterpolatorData_NiPoint3* reference)
 {
     void* object = (void*)((uintptr_t)reference->InterpolatorDataA & 0xfffffffffffffffeULL);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTInterpolatorData_NiPoint3_dtor
 
@@ -4839,17 +4768,10 @@ struct BSTInterpolatorData_NiQuaternion
     void* InterpolatorDataA;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
-
 void BSTInterpolatorData_NiQuaternion_dtor(BSTInterpolatorData_NiQuaternion* reference)
 {
     void* object = (void*)((uintptr_t)reference->InterpolatorDataA & 0xfffffffffffffffeULL);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTInterpolatorData_NiQuaternion_dtor
 
@@ -4880,17 +4802,10 @@ struct MemoryPool;
 
 void BSTScatterTableKernel_NoOpFunctor_BoundAnimationData(TableEntry* entry, void** value);
 void BSFixedString_dtor(TableEntry* entry);
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
-
-extern MemoryPool MemoryManager_Instance_cbuffer;  // g_mainHeap (src: F4SE 0.6.23 GameAPI.cpp)
-extern int MemoryManager_Instance_uiinitFence;
 
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -4948,17 +4863,10 @@ struct MemoryPool;
 
 void BSTScatterTableKernel_NoOpFunctor_LoadedGraphData(TableEntry* entry, void** value);
 void BSFixedString_dtor(TableEntry* entry);
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
-
-extern MemoryPool MemoryManager_Instance_cbuffer;  // g_mainHeap (src: F4SE 0.6.23 GameAPI.cpp)
-extern int MemoryManager_Instance_uiinitFence;
 
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -5016,17 +4924,10 @@ struct MemoryPool;
 
 void BSTScatterTableKernel_NoOpFunctor_ClipGeneratorData(TableEntry* entry, void** value);
 void BSFixedString_dtor(TableEntry* entry);
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
-
-extern MemoryPool MemoryManager_Instance_cbuffer;  // g_mainHeap (src: F4SE 0.6.23 GameAPI.cpp)
-extern int MemoryManager_Instance_uiinitFence;
 
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -5114,12 +5015,8 @@ void BSTScatterTableBase_dtor_BSTTuple_float(BSTScatterTableBase* container) {
 // @f4 0x141616c70  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_BoundAnimationData_BSTSmartPointerIntrusiveRefCount_dtor {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void BoundAnimationData_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void*,void*);
-void MemoryManager_Deallocate(void*,void*,int);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -5134,10 +5031,7 @@ void BSTSmartPointer_BoundAnimationData_BSTSmartPointerIntrusiveRefCount_dtor(Re
 
     BoundAnimationData_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (void*)&MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_BoundAnimationData_BSTSmartPointerIntrusiveRefCount_dtor
 
@@ -5170,19 +5064,12 @@ struct Object3
     void* pNext;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSFixedString_dtor(void* object);
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 void BSTScatterTableBase_dtor_ClipGeneratorData(Object2* object);
 
 static inline void FreeMemory(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void LoadedGraphData_dtor(LoadedGraphData* object)
@@ -5278,38 +5165,20 @@ void SubgraphClipData_dtor(SubgraphClipData* entry)
 
 // @f4 0x141616f30  bsanimation/AnimationClipDataSingleton.h:342
 namespace ns_BoundAnimationData_operator_delete {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BoundAnimationData_operator_delete(void* apMem)
 {
     if (apMem != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apMem, 0);
+        MemoryManager::Instance().Deallocate(apMem, false);
     }
 }
 }   // namespace ns_BoundAnimationData_operator_delete
 
 // @f4 0x141616f80  bsanimation/AnimationClipDataSingleton.h:291
 namespace ns_ClipGeneratorData_operator_delete {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void ClipGeneratorData_operator_delete(void* apMem)
 {
     if (apMem != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apMem, 0);
+        MemoryManager::Instance().Deallocate(apMem, false);
     }
 }
 }   // namespace ns_ClipGeneratorData_operator_delete
@@ -5324,11 +5193,7 @@ struct BSTSmartPointer_BoundAnimationData {
     BoundAnimationData* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void BoundAnimationData_dtor(BoundAnimationData* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_BoundAnimationData* BSTSmartPointer_operator_assign_AnimationClipDataSingleton(BSTSmartPointer_BoundAnimationData* handle, BSTSmartPointer_BoundAnimationData* aRhs)
@@ -5341,9 +5206,7 @@ BSTSmartPointer_BoundAnimationData* BSTSmartPointer_operator_assign_AnimationCli
         handle->pPtr = incoming;
         if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0) {
             BoundAnimationData_dtor(previous);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+            MemoryManager::Instance().Deallocate(previous, false);
         }
     }
     return handle;
@@ -5353,10 +5216,6 @@ BSTSmartPointer_BoundAnimationData* BSTSmartPointer_operator_assign_AnimationCli
 // @f4 0x141617050  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_AnimationClipDataSingleton_2 {
 // Intrusive ref-counted smart pointer assignment (refcount at offset 0); frees the old object when its count reaches zero.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 struct BoundAnimationData
 {
@@ -5380,10 +5239,7 @@ BSTSmartPointer_BoundAnimationData* BSTSmartPointer_operator_assign_AnimationCli
         a_this->pPtr = apRhs;
         if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
             BoundAnimationData_dtor(old);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(old, false);
+            MemoryManager::Instance().Deallocate(old, false);
         }
     }
     return a_this;
@@ -5583,16 +5439,12 @@ struct SubgraphClipData
     void Release();
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 void BSTArray_Clear_BoundAnimationData(ResourceList* resources, bool releaseStorage);
 void BSTArrayBase_dtor(ListState* state);
 void BSTArrayHeapAllocator_dtor(ResourceList* resources);
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTScatterTableHeapAllocator();
 void BSTScatterTableBase_KillTable_BSFixedString_BSTScatterTableHeapAllocator(Registration* registration, void (*callback)(), bool remove);
 void BSFixedString_dtor(FixedString* name);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 inline void SubgraphClipData::Release()
 {
@@ -5608,11 +5460,7 @@ uint32_t BSContainer_HashMapDeleter_operator_call_SubgraphClipData(void* context
     if (apItem)
     {
         apItem->Release();
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
+        MemoryManager::Instance().Deallocate(apItem, false);
     }
     return BSContainer::Continue;
 }
@@ -5620,24 +5468,16 @@ uint32_t BSContainer_HashMapDeleter_operator_call_SubgraphClipData(void* context
 
 // @f4 0x1416173e0  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_BSFixedString_LoadedGraphData_operator_call {
-struct MemoryManager;
 struct LoadedGraphData;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void LoadedGraphData_dtor(LoadedGraphData* collection);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 int32_t BSContainer_HashMapDeleter_BSFixedString_LoadedGraphData_operator_call(void* owner, void* key, LoadedGraphData* apItem)
 {
     if (apItem)
     {
         LoadedGraphData_dtor(apItem);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
+        MemoryManager::Instance().Deallocate(apItem, false);
     }
     return BSContainer::Continue;
 }
@@ -5645,10 +5485,6 @@ int32_t BSContainer_HashMapDeleter_BSFixedString_LoadedGraphData_operator_call(v
 
 // @f4 0x141617430  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_BSFixedString_ClipGeneratorData_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, void*, void*);
 
 int BSContainer_HashMapDeleter_BSFixedString_ClipGeneratorData_operator_call(void* apArg1, void* apArg2, void* apItem)
@@ -5656,11 +5492,7 @@ int BSContainer_HashMapDeleter_BSFixedString_ClipGeneratorData_operator_call(voi
     if (apItem != 0)
     {
         BSFixedString_dtor(apItem, apArg2, apItem);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
+        MemoryManager::Instance().Deallocate(apItem, false);
     }
     return BSContainer::Continue;
 }
@@ -5677,12 +5509,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<SubgraphAndOffsetDBData, BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -5690,10 +5516,7 @@ IBSTCreator<BSAnimationDBData>* AutoRegisterCreator_SubgraphAndOffsetDBData_Scal
 {
     object->IBSTCreator<BSAnimationDBData>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5701,13 +5524,6 @@ IBSTCreator<BSAnimationDBData>* AutoRegisterCreator_SubgraphAndOffsetDBData_Scal
 
 // @f4 0x141617500
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_SubgraphAndOffsetDBData {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<BSAnimationDBData>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -5723,9 +5539,7 @@ void* IBSTCreator<BSAnimationDBData>::AutoRegisterFactory_scalar_deleting_dtor_S
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -5742,12 +5556,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<SubgraphAndOffsetDBData, BSAnimationDBData>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -5755,10 +5563,7 @@ IBSTCreator<BSAnimationDBData>* BSTDerivedCreator_SubgraphAndOffsetDBData_Scalar
 {
     creator->IBSTCreator<BSAnimationDBData>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -5766,12 +5571,6 @@ IBSTCreator<BSAnimationDBData>* BSTDerivedCreator_SubgraphAndOffsetDBData_Scalar
 
 // @f4 0x1416175a0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SubgraphClipData {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 struct BSTScatterTableEntry_SubgraphIdentifier_SubgraphClipData_ptr {
     void* Key;  // 00
     char pad08[8];
@@ -5786,11 +5585,7 @@ BSTScatterTableEntry_SubgraphIdentifier_SubgraphClipData_ptr* BSTScatterTableEnt
     pNext = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5798,10 +5593,6 @@ BSTScatterTableEntry_SubgraphIdentifier_SubgraphClipData_ptr* BSTScatterTableEnt
 
 // @f4 0x1416175f0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BoundAnimationData {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BoundAnimationData(void* apArg1, int apArg2)
@@ -5810,11 +5601,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BoundAnimationData(void* apArg1,
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5822,10 +5609,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BoundAnimationData(void* apArg1,
 
 // @f4 0x141617650
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_LoadedGraphData {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_LoadedGraphData(void* apArg1, int apArg2)
@@ -5834,11 +5617,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_LoadedGraphData(void* apArg1, in
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5846,10 +5625,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_LoadedGraphData(void* apArg1, in
 
 // @f4 0x1416176b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ClipGeneratorData {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_ClipGeneratorData(void* apArg1, int apArg2)
@@ -5858,11 +5633,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ClipGeneratorData(void* apArg1, 
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5870,10 +5641,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ClipGeneratorData(void* apArg1, 
 
 // @f4 0x141617710
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTTuple_float {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSTTuple_float(void* apArg1, int apArg2)
@@ -5882,11 +5649,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTTuple_float(void* apArg1, int
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5899,10 +5662,6 @@ namespace ns_BSTSmartPointer_scalar_deleting_dtor_BoundAnimationData {
 
 extern "C" {
 void BoundAnimationData_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* tracker, void* state);
-void MemoryManager_Deallocate(void* tracker, void* ptr, void* tag);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 }
 
 extern "C" long _InterlockedDecrement(volatile long* value);
@@ -5922,17 +5681,11 @@ BSTSmartPointer_BoundAnimationData* BSTSmartPointer_BoundAnimationData::BSTSmart
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0) {
             BoundAnimationData_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5941,18 +5694,10 @@ BSTSmartPointer_BoundAnimationData* BSTSmartPointer_BoundAnimationData::BSTSmart
 // @f4 0x141617810
 namespace ns_BSTTuple_float_BSFixedString_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Interned engine string.
@@ -5994,9 +5739,6 @@ struct HeapPool
 	void MemoryManager_Deallocate(void* a_memory, int32_t a_flags);
 };
 
-extern HeapPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 struct AnimBoundDataTemp
 {
 	void AnimBoundDataTemp_dtor();
@@ -6009,9 +5751,7 @@ AnimBoundDataTemp* AnimBoundDataTemp::AnimBoundDataTemp_scalar_deleting_dtor(uin
 {
 	AnimBoundDataTemp_dtor();
 	if (a_flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this, 0);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -6019,23 +5759,16 @@ AnimBoundDataTemp* AnimBoundDataTemp::AnimBoundDataTemp_scalar_deleting_dtor(uin
 
 // @f4 0x1416178d0
 namespace ns_AnimationClipDataSingleton_scalar_deleting_dtor {
-struct MemoryManager;
 struct AnimationClipDataSingleton
 {
     AnimationClipDataSingleton* AnimationClipDataSingleton_scalar_deleting_dtor(uint32_t deleteFlags);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 void AnimationClipDataSingleton_dtor(AnimationClipDataSingleton* clipData);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 inline void FreeClipData(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 AnimationClipDataSingleton* AnimationClipDataSingleton::AnimationClipDataSingleton_scalar_deleting_dtor(uint32_t deleteFlags)
@@ -6049,11 +5782,7 @@ AnimationClipDataSingleton* AnimationClipDataSingleton::AnimationClipDataSinglet
 
 // @f4 0x141617930
 namespace ns_BoundAnimationData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BoundAnimationData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BoundAnimationData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
@@ -6062,11 +5791,7 @@ void* BoundAnimationData_scalar_deleting_dtor(void* apArg1, int apArg2)
     {
         if (apArg1 != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+            MemoryManager::Instance().Deallocate(apArg1, false);
         }
     }
     return apArg1;
@@ -6075,10 +5800,6 @@ void* BoundAnimationData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141617990
 namespace ns_ClipGeneratorData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* ClipGeneratorData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -6088,11 +5809,7 @@ void* ClipGeneratorData_scalar_deleting_dtor(void* apArg1, int apArg2)
     {
         if (apArg1 != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+            MemoryManager::Instance().Deallocate(apArg1, false);
         }
     }
     return apArg1;
@@ -6101,22 +5818,14 @@ void* ClipGeneratorData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1416179f0
 namespace ns_LoadedGraphData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void LoadedGraphData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* LoadedGraphData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     LoadedGraphData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6132,14 +5841,10 @@ struct SubgraphAndOffsetDBData
     void* IdentifierForData; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char SubgraphAndOffsetDBData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 void* BSAnimationDBData_dtor(void*);
 void* AnimationClipDataSingleton_RemoveSubgraphAndOffsetData(void*, void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* SubgraphAndOffsetDBData_scalar_deleting_dtor(SubgraphAndOffsetDBData* apArg1, int apArg2)
 {
@@ -6151,11 +5856,7 @@ void* SubgraphAndOffsetDBData_scalar_deleting_dtor(SubgraphAndOffsetDBData* apAr
     BSAnimationDBData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6163,9 +5864,6 @@ void* SubgraphAndOffsetDBData_scalar_deleting_dtor(SubgraphAndOffsetDBData* apAr
 
 // @f4 0x141617ad0
 namespace ns_SubgraphClipData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* manager, int* state);
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTScatterTableHeapAllocator(void* p);
 void BSTScatterTableBase_KillTable_BSFixedString_BSTScatterTableHeapAllocator(void* p, void (*dtor)(void*), bool flag);
 void BSTArray_Clear_BoundAnimationData(void* p, bool flag);
@@ -6190,9 +5888,7 @@ struct SubgraphClipData
     void* SubgraphClipData_scalar_deleting_dtor(uint32_t flags);
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 
@@ -6419,10 +6115,6 @@ public:
 struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
 void BoundAnimationData_dtor(BoundAnimationData* element);
-extern void MemoryManager_UpdateInitState(unsigned char* heap, int* state);
-extern void MemoryManager_Deallocate(unsigned char* heap, void* block, void* flags);
-extern unsigned char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSTArray_Clear_BoundAnimationData(ElementArray* self, bool abFreeMemory)
 {
@@ -6436,10 +6128,7 @@ void BSTArray_Clear_BoundAnimationData(ElementArray* self, bool abFreeMemory)
                 if (element != nullptr) {
                     if (_InterlockedDecrement(&element->uiRefCount) == 0) {
                         BoundAnimationData_dtor(element);
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, nullptr);
+                        MemoryManager::Instance().Deallocate(element, false);
                     }
                 }
                 ++items;
@@ -6524,19 +6213,12 @@ struct Result1
 	Member8_Result1 k8;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* SubgraphAndOffsetDBData_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(void*);
 
 Result1* BSTDerivedCreator_SubgraphAndOffsetDBData_BSAnimationDBData_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x10, 0, false));
 	if (r1)
 	{
 	r1->pVtable = SubgraphAndOffsetDBData_vftable;
@@ -6707,10 +6389,6 @@ void BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_DestructItems(ElementOwner
 
 // @f4 0x1416186b0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BoundAnimationData {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // A reference-counted object whose class is not identified yet; the count is its first field.
 struct BoundAnimationData {
     long uiRefCount;
@@ -6730,10 +6408,7 @@ void BSTArray_DestructItems_BoundAnimationData(BSTArray* buffer, uint32_t aiStar
         BoundAnimationData* object = *entry;
         if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             BoundAnimationData_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(object, false);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 }
@@ -6971,17 +6646,17 @@ bool SubgraphAndOffsetDBData_LoadImpl(uint8_t *self,char *apAssetName, uint8_t *
     }
     uint64_t strtoui = _strtoui64(v3,(char **)0x0,10);
     SubgraphIdentifier_ctor_uint64((uint8_t *)&identifier,strtoui);
-    bool v1 = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->ContainsSubgraphAndOffsetData(*(SubgraphIdentifier const *)((uint8_t *)&identifier));
-    if (!v1) {
-        *(uint64_t *)&((fields::SubgraphAndOffsetDBData *)self)->IdentifierForData_ulIdentifier = identifier;
+    bool result = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->ContainsSubgraphAndOffsetData(*(SubgraphIdentifier const *)((uint8_t *)&identifier));
+    if (!result) {
+        *&((fields::SubgraphAndOffsetDBData *)self)->IdentifierForData_ulIdentifier = identifier;
         BSResourceNiBinaryStream_ctor_BSTSmartPointer(subgraphDataFile,arpStream,true,false);
-        v1 = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->ReadSubgraphDataHelper(*(BSResourceNiBinaryStream *)(subgraphDataFile), *(SubgraphIdentifier const *)((uint8_t *)(self + 8)), *(_FILETIME const *)((uint8_t *)(&s3a8)), true, false, false);
+        result = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->ReadSubgraphDataHelper(*(BSResourceNiBinaryStream *)(subgraphDataFile), *(SubgraphIdentifier const *)(self + 8), *(_FILETIME const *)((uint8_t *)(&s3a8)), true, false, false);
         BSResourceNiBinaryStream_dtor(subgraphDataFile);
     }
     else {
-        v1 = false;
+        result = false;
     }
-    return v1;
+    return result;
 }
 }   // namespace ns_SubgraphAndOffsetDBData_LoadImpl
 
@@ -7065,28 +6740,18 @@ template void BSTDefaultScatterTable<BSFixedString, BSFixedString>::TableBase::R
 
 // @f4 0x14161a0b0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BoundAnimationData_Release {
-class MemoryManager;
-
 struct BoundAnimationData {
     volatile long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void BoundAnimationData_dtor(BoundAnimationData* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(BoundAnimationData* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BoundAnimationData_dtor(apPtr);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BoundAnimationData_Release
@@ -7337,39 +7002,39 @@ void init_registerASubgraphAndOffsetDBData(void)
         __int64 v1073;
         unsigned char bShkbHkxDB2;
         char v_lh0;
-        v1003 = (__int64)((__int64)registerASubgraphAndOffsetDBData);
-        v_lh2 = (__int64)(v1003);
-        bSAnimationDBData = (__int64)BSTSingletonImplicit_QInstance_BSAnimationDBData();
-        v1017 = (__int64)((__int64)(*(__int64*)SubgraphClipDataDBDataNameSC));
-        v1018 = (__int64)((__int64)&v_lh1);
-        v1019 = (unsigned int)((unsigned int)0);
-        v1020 = (__int64)(bSAnimationDBData + (__int64)8);
-        BSCRC32_GenerateCRC_uint64((__int64)(v1018), (__int64)(v1017), (int)((int)(v1019)));
+        v1003 = (__int64)registerASubgraphAndOffsetDBData;
+        v_lh2 = v1003;
+        bSAnimationDBData = BSTSingletonImplicit_QInstance_BSAnimationDBData();
+        v1017 = *(__int64*)SubgraphClipDataDBDataNameSC;
+        v1018 = (__int64)&v_lh1;
+        v1019 = (unsigned int)0;
+        v1020 = bSAnimationDBData + (__int64)8;
+        BSCRC32_GenerateCRC_uint64(v1018, v1017, (int)(v1019));
         v1034 = (unsigned int)(v_lh1);
-        v1035 = (__int64)(*(__int64*)((char*)(v1020) + 792));
-        v1036 = (__int64)((__int64)&v_lh0);
-        v1037 = (__int64)((__int64)SubgraphClipDataDBDataNameSC);
-        v1038 = (unsigned int)(v1034);
-        v1039 = (__int64)((__int64)&v_lh2);
-        v1040 = (__int64)(v1020);
-        bShkbHkxDB = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1040), (__int64)(v1035), (int)((int)(v1038)), (__int64)(v1037), (__int64)(v1039), (__int64)(v1036));
+        v1035 = *(__int64*)((char*)(v1020) + 792);
+        v1036 = (__int64)&v_lh0;
+        v1037 = (__int64)SubgraphClipDataDBDataNameSC;
+        v1038 = v1034;
+        v1039 = (__int64)&v_lh2;
+        v1040 = v1020;
+        bShkbHkxDB = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(v1040, v1035, (int)(v1038), v1037, v1039, v1036);
         if (bShkbHkxDB == (unsigned char)0) {
             do {
-                v1054 = (__int64)(v1020);
-                BSTScatterTableBase_Rehash_BSAnimationDBData((__int64)(v1054));
-                v1068 = (__int64)(*(__int64*)((char*)(v1020) + 792));
-                v1069 = (__int64)((__int64)&v_lh0);
-                v1070 = (__int64)((__int64)&v_lh2);
-                v1071 = (__int64)((__int64)SubgraphClipDataDBDataNameSC);
-                v1072 = (unsigned int)(v1034);
-                v1073 = (__int64)(v1020);
-                bShkbHkxDB2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1073), (__int64)(v1068), (int)((int)(v1072)), (__int64)(v1071), (__int64)(v1070), (__int64)(v1069));
+                v1054 = v1020;
+                BSTScatterTableBase_Rehash_BSAnimationDBData(v1054);
+                v1068 = *(__int64*)((char*)(v1020) + 792);
+                v1069 = (__int64)&v_lh0;
+                v1070 = (__int64)&v_lh2;
+                v1071 = (__int64)SubgraphClipDataDBDataNameSC;
+                v1072 = v1034;
+                v1073 = v1020;
+                bShkbHkxDB2 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(v1073, v1068, (int)(v1072), v1071, v1070, v1069);
             } while (bShkbHkxDB2 == (unsigned char)0);
         }
     }
-    __int64 v1087 = (__int64)((__int64)AutoRegisterCreator_vftable_SubgraphAndOffsetDBData);
-    __int64 v1088 = (__int64)((__int64)atexit_registerASubgraphAndOffsetDBData);
-    *(__int64*)registerASubgraphAndOffsetDBData = (__int64)(v1087);
+    __int64 v1087 = (__int64)AutoRegisterCreator_vftable_SubgraphAndOffsetDBData;
+    __int64 v1088 = (__int64)atexit_registerASubgraphAndOffsetDBData;
+    *(__int64*)registerASubgraphAndOffsetDBData = v1087;
     atexit((void (*)())v1088);
 }
 }   // namespace ns_init_registerASubgraphAndOffsetDBData

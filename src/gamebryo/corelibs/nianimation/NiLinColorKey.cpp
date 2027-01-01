@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <new>
 #include "shared/NiAnimationKey.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c4e350  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:20
 namespace ns_NiLinColorKey_RegisterLoader {
@@ -69,13 +70,13 @@ void NiLinColorKey_Insert();
 
 void NiLinColorKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
 {
-	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinColorKey_Interpolate;
-	NiAnimationKey_ms_curves[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinColorKey_Equal_address;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinColorKey_Insert;
+	NiAnimationKey_ms_interps[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinColorKey_Interpolate;
+	NiAnimationKey_ms_curves[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_equals[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinColorKey_Equal_address;
+	NiAnimationKey_ms_interpd1s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_interpd2s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_fillderived[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_inserts[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinColorKey_Insert;
 }
 
 // @f4 0x141c4e590  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:127
@@ -99,21 +100,13 @@ void NiLinColorKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 }   // namespace ns_NiLinColorKey_Copy
 
 // @f4 0x141c4e6e0  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:51
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void NiLinColorKey_DeleteArray(void* apArg1)
 {
     if (apArg1 != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        MemoryManager::Instance().Deallocate(rbx, false);
     }
 }
 

@@ -81,11 +81,6 @@ bool ScopeMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 
 // @f4 0x140bb7160  game/interface/menus/ScopeMenu.cpp:257
 namespace ns_ScopeMenu_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 char* Interface3D_Renderer_GetByName(char*);
 void Interface3D_Renderer_Disable(char*);
 void Interface3D_Renderer_Release(char*);
@@ -101,12 +96,11 @@ void ScopeMenu_dtor(char* self)
 {
     *reinterpret_cast<char**>(((self + 0x48) - 0x48)) = ScopeMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>(((self + 0x48) - 0x38)) = ScopeMenu_vftable_BSInputEventUser;
-    char* value1 = pPlayer;
-    *((value1 + 0xE01)) &= 0xF7;
-    char* result2 = Interface3D_Renderer_GetByName((self + 0x48));
-    if (result2 != 0) {
-        Interface3D_Renderer_Disable(result2);
-        Interface3D_Renderer_Release(result2);
+    *((pPlayer + 0xE01)) &= 0xF7;
+    char* prenderer = Interface3D_Renderer_GetByName((self + 0x48));
+    if (prenderer != 0) {
+        Interface3D_Renderer_Disable(prenderer);
+        Interface3D_Renderer_Release(prenderer);
     }
     char* value6 = *reinterpret_cast<char**>((self + 0xF0));
     if (value6 != 0) {
@@ -121,22 +115,18 @@ void ScopeMenu_dtor(char* self)
     if (value15 != 0) {
         reinterpret_cast<NiRefObject*>(value15)->DecRefCount();
     }
-    char* value21 = *reinterpret_cast<char**>((self + 0xE8));
-    if (value21 != 0) {
-        uint32_t result22 = BSInputEnableLayer_DecRef(value21);
+    char* oldInputLayer = *reinterpret_cast<char**>((self + 0xE8));
+    if (oldInputLayer != 0) {
+        uint32_t result22 = BSInputEnableLayer_DecRef(oldInputLayer);
         if (result22 == 0) {
-            int value23 = MemoryManager_Instance_uiinitFence;
-            if (value23 != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(value21, false);
+            MemoryManager::Instance().Deallocate(oldInputLayer, false);
         }
     }
-    char* value29 = *reinterpret_cast<char**>((self + 0xE0));
-    if (value29 != 0) {
-        long interlockedDecrement3 = _InterlockedDecrement(reinterpret_cast<long*>((value29 + 0x8)));
+    char* oldFadeCallback = *reinterpret_cast<char**>((self + 0xE0));
+    if (oldFadeCallback != 0) {
+        long interlockedDecrement3 = _InterlockedDecrement(reinterpret_cast<long*>((oldFadeCallback + 0x8)));
         if (interlockedDecrement3 == 0) {
-            delete reinterpret_cast<ScopeMenuUtil::FadeCallback*>(value29);
+            delete reinterpret_cast<ScopeMenuUtil::FadeCallback*>(oldFadeCallback);
         }
     }
     GameMenuBase_dtor(self);
@@ -607,10 +597,10 @@ L_82:
     pPlayer->me01 |= 4;
     if (weapon.spInstanceData != 0)
     {
-        Object2* value12 = weapon.spInstanceData;
+        Object2* instanceData = weapon.spInstanceData;
         if (_InterlockedDecrement((long*)&weapon.spInstanceData->uiRefCount) == 0)
         {
-            value12->vf0(1);
+            instanceData->vf0(1);
         }
     }
 }
@@ -667,7 +657,7 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
             ((NiRefObject *)t8)->DecRefCount();
         }
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)pPlayer + 0xe01) = (uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)pPlayer + 0xe01) & (uint8_t)0xfb);
+    *((uint8_t*)pPlayer + 0xe01) = (uint8_t)(*((uint8_t*)pPlayer + 0xe01) & (uint8_t)0xfb);
 }
 }   // namespace ns_ScopeMenu_OnExitingFade
 
@@ -930,9 +920,9 @@ extern char IFadeDoneCallback_vftable[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ScopeMenuUtil_FadeCallback_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    if (value1 != 0) {
-        Scaleform_RefCountImpl_Release(value1);
+    char* oldMenu = *reinterpret_cast<char**>((self + 0x18));
+    if (oldMenu != 0) {
+        Scaleform_RefCountImpl_Release(oldMenu);
     }
     *reinterpret_cast<char**>(self) = IFadeDoneCallback_vftable;
 }
@@ -1008,10 +998,6 @@ namespace ns_ScopeMenuUtil_FadeCallback_scalar_deleting_dtor {
 // Releases the owned object, installs the IFadeDoneCallback vtable, and optionally re-registers the callback.
 
 extern "C" void Scaleform_RefCountImpl_Release(void*);
-extern "C" void MemoryManager_UpdateInitState(char*, int32_t*);
-extern "C" void MemoryManager_Deallocate(char*, void*, int);
-extern "C" char  MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" char  IFadeDoneCallback_vftable[];   // ??_7IFadeDoneCallback@@6B@
 
 struct FadeCallback {
@@ -1028,9 +1014,7 @@ FadeCallback* ScopeMenuUtil_FadeCallback_scalar_deleting_dtor(FadeCallback* self
         Scaleform_RefCountImpl_Release(owned);
     self->vtable = IFadeDoneCallback_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

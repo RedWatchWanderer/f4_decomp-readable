@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSPathingLocation.h"
+#include "MemoryManager.h"
 
 // @f4 0x14074cd80  shared/pathfinding/navmeshinfo/NavMeshInfo.cpp:318
 namespace ns_NavMeshInfo_RemoveDuplicateConnections {
@@ -194,26 +195,6 @@ bool NavMeshInfo::RemoveDuplicateConnections()
 namespace ns_BSTSmartPointer_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14074d5f0
 
-extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-}
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton() throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* apPtr, bool abAligned) throw();
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence) throw();
-};
-
 class BSPathingDoor {
 public:
     virtual ~BSPathingDoor() throw();
@@ -236,11 +217,11 @@ public:
     }
 
     static void operator delete(void* apPtr) throw() {
-        MemoryManager::GetSingleton()->Deallocate(apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 
     static void operator delete[](void* apPtr) throw() {
-        MemoryManager::GetSingleton()->Deallocate(apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 
     T* pPtr;

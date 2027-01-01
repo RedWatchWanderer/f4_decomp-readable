@@ -348,7 +348,7 @@ NiStringsExtraData* NiStringsExtraData_ctor_uint(NiStringsExtraData* apThis, uns
 	apThis->pVtable = NiStringsExtraData_vftable;
 	apThis->m_ppcValue = 0;
 	apThis->m_uiSize = 0;
-	NiStringsExtraData_SetArray(apThis, (unsigned int)uiSize, ppcValue);
+	NiStringsExtraData_SetArray(apThis, uiSize, ppcValue);
 	return apThis;
 }
 }   // namespace ns_NiStringsExtraData_ctor_uint
@@ -452,18 +452,10 @@ void __thiscall NiStringsExtraData::NiStringsExtraData_dtor()
 // @f4 0x141bd52e0
 namespace ns_NiStringsExtraData_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class NiExtraData;

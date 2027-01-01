@@ -142,10 +142,10 @@ void hkDisplayCylinder_buildGeometry(hkDisplayCylinder* apArg1)
     {
         value3 = 0;
     }
-    int value4 = apArg1->m_numSides;
-    float value5 = apArg1->m_radius;
+    int numSides = apArg1->m_numSides;
+    float radius = apArg1->m_radius;
     apArg1->m_geometry = value3;
-    hkGeometryUtils_createCylinderGeometry(&apArg1->m70, &apArg1->m80, value5, value4, apArg1->m_numHeightSegments, value3);
+    hkGeometryUtils_createCylinderGeometry(&apArg1->m70, &apArg1->m80, radius, numSides, apArg1->m_numHeightSegments, value3);
 }
 }   // namespace ns_hkDisplayCylinder_buildGeometry
 

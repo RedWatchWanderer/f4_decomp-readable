@@ -323,9 +323,9 @@ void BSMultiBoundRoom_AddOccluder(uint64_t self, uint64_t apOccluder)
         *reinterpret_cast<uint64_t*>(callResult331) = 0;
         const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x170);
         *reinterpret_cast<uint64_t*>(callResult331 + 0x8) = value491;
-        const uint64_t value601 = *reinterpret_cast<const uint64_t*>(self + 0x170);
-        if (value601 != 0) {
-            *reinterpret_cast<uint64_t*>(value601) = callResult331;
+        const uint64_t oldOccluderListTail = *reinterpret_cast<const uint64_t*>(self + 0x170);
+        if (oldOccluderListTail != 0) {
+            *reinterpret_cast<uint64_t*>(oldOccluderListTail) = callResult331;
         } else {
             *reinterpret_cast<uint64_t*>(self + 0x168) = callResult331;
         }
@@ -1102,10 +1102,6 @@ void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_dtor(NiTPoin
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_dtor
 
 // @f4 0x141cab4f0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSMultiBoundRoom_dtor(void*, int);
 
 void* BSMultiBoundRoom_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1113,11 +1109,7 @@ void* BSMultiBoundRoom_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSMultiBoundRoom_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

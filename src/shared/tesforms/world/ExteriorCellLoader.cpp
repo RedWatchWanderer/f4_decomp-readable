@@ -48,6 +48,7 @@
 #include "NiPoint3.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140391250  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExteriorCellLoader_lambda_3917b636_operator_call {
@@ -588,7 +589,7 @@ void CellLoaderTask_Cancel(CellLoaderTask* apThis)
 	if (pcell)
 	{
 	unsigned char cellLoaded = TES_IsCellLoaded(tes, pcell, 0);
-	if ((unsigned char)cellLoaded)
+	if (cellLoaded)
 	{
 	TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pcell);
 	return;
@@ -839,21 +840,14 @@ void ExteriorCellLoader_dtor(ExteriorCellLoader* apThis)
 
 // @f4 0x140391a90  shared/tesforms/world/ExteriorCellLoader.cpp:316
 namespace ns_ExteriorCellLoader_Initialize {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* pExteriorCellLoader;
 
 void* ExteriorCellLoader_ctor(void*);
-void* MemoryManager_Allocate(void*, uint32_t, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void ExteriorCellLoader_Initialize()
 {
     if (pExteriorCellLoader == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 56, 0, 0);
+        void* result = MemoryManager::Instance().Allocate(56, 0, false);
         if (result != 0) {
             pExteriorCellLoader = ExteriorCellLoader_ctor(result);
             return;
@@ -865,20 +859,10 @@ void ExteriorCellLoader_Initialize()
 
 // @f4 0x140391b00  shared/tesforms/world/ExteriorCellLoader.cpp:323
 namespace ns_ExteriorCellLoader_Release {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Singleton manager with a container at 0x10.
@@ -2373,10 +2357,6 @@ struct BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask
     uint64_t pNext;              // 0x10
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 typedef void (*Callback)(BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask*, CellLoaderTask**);
 
 struct BSTScatterTableBase
@@ -2407,9 +2387,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_CellLoaderTask
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* p = pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             uiSize = 0;
             pTable = 0;
         }
@@ -2681,35 +2659,7 @@ template BSTHashMap<unsigned int, NiPointer<CellLoaderTask>>::BSTHashMap(unsigne
 template BSTHashMapBase<BSTHashMapTraits<unsigned int, NiPointer<CellLoaderTask>, BSTDefaultScatterTable<unsigned int, NiPointer<CellLoaderTask>>>>::BSTHashMapBase(unsigned int);
 
 // @f4 0x1403945d0  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_ctor
+template BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::BSTObjectArena();
 
 // @f4 0x140394610  bscore/BSTScatterTable.h:1593
 template BSTScatterTable<unsigned int, NiPointer<CellLoaderTask>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
@@ -2760,7 +2710,6 @@ BSTObjectArena::~BSTObjectArena() {
 
 // @f4 0x140394a80  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CellLoaderTask {
-
 struct CellLoaderTask
 {
     virtual void unk00(int flags) = 0;
@@ -2791,12 +2740,7 @@ struct HashMap
     MapEntry* buckets;
 };
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSTScatterTableKernel_NoOpFunctor_CellLoaderTask(MapEntry* entry, CellLoaderTask** value);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 void BSTScatterTableBase_dtor_CellLoaderTask(HashMap* map)
 {
@@ -2816,9 +2760,7 @@ void BSTScatterTableBase_dtor_CellLoaderTask(HashMap* map)
             ++entry;
         }
         void* block = map->buckets;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)block, false);
+        MemoryManager::Instance().Deallocate((OwnedObject*)block, false);
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
@@ -2982,20 +2924,6 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CellLoad
 
 // @f4 0x140394e30
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CellLoaderTask {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 // A shared object: its reference count is at 0x30 and its first virtual function destroys it.
 class CellLoaderTask {
 public:
@@ -3043,7 +2971,7 @@ BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* BSTScatterTableEntry
 {
     this->~BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask();
     if (flags & 1) {
-        MemoryManager_Deallocate(GetMemoryManager(), this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3054,14 +2982,10 @@ extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_CellLoaderTask_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3079,10 +3003,6 @@ void* NiPointer_CellLoaderTask_scalar_deleting_dtor(void** self, uint32_t flags)
 namespace ns_CellLoaderTask_scalar_deleting_dtor {
 extern "C" void* CellLoaderTask_vftable;
 extern "C" void IOTask_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct CellLoaderTask {
     void* vtable;
@@ -3109,10 +3029,7 @@ extern "C" CellLoaderTask* CellLoaderTask_scalar_deleting_dtor(CellLoaderTask* s
     }
     IOTask_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -3120,10 +3037,6 @@ extern "C" CellLoaderTask* CellLoaderTask_scalar_deleting_dtor(CellLoaderTask* s
 
 // @f4 0x140394fa0
 namespace ns_ExteriorCellLoader_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Member10
 {
 	char data[0x8];
@@ -3143,9 +3056,7 @@ ExteriorCellLoader* ExteriorCellLoader_scalar_deleting_dtor(ExteriorCellLoader* 
 	BSTScatterTableBase_dtor_CellLoaderTask(&apThis->k10);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -3185,49 +3096,7 @@ extern "C" uint32_t BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapA
 template BSTScatterTableEntry<unsigned int, NiPointer<CellLoaderTask>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CellLoaderTask>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1403950e0  bscore/BSTObjectArena.h:554
-// Returns a pair of pointers taken from the object's cursor fields.
-struct CursorPair {
-    void* first;
-    void* second;
-
-    CursorPair() {}
-    CursorPair(void* firstValue, void* secondValue) : first(firstValue), second(secondValue) {}
-};
-
-struct CursorRange {
-    void* pScrapHeap;
-    void* pHead;
-    void* ppTail;
-    void* pCurr;
-    void* pAvail;
-    void* pCurrAddPos;
-    void* pCurrHeadPos;
-
-    CursorPair BSTObjectArena_Begin_CellLoaderTask();
-};
-
-inline CursorPair CursorBeginPair(CursorRange* range) {
-    void* cursor = range->pCurrAddPos;
-    if (range->pCurr != nullptr) {
-        void* limit = static_cast<char*>(range->pCurr) + 0x200;
-        if (cursor >= limit) {
-            void* link = *static_cast<void**>(limit);
-            if (link != nullptr) {
-                cursor = link;
-            }
-        }
-    }
-    return CursorPair(cursor, nullptr);
-}
-
-inline CursorPair CursorLinkPair(CursorRange* range) {
-    void* first = range->pHead != nullptr ? range->pCurrHeadPos : nullptr;
-    return CursorPair(first, range->pHead);
-}
-
-CursorPair CursorRange::BSTObjectArena_Begin_CellLoaderTask() {
-    return pCurrHeadPos == pCurrAddPos ? CursorBeginPair(this) : CursorLinkPair(this);
-}
+template BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::Iterator BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::Begin() const;
 
 // @f4 0x140395190  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_CellLoaderTask {
@@ -3357,10 +3226,10 @@ void BSTObjectArena_ClearFront_CellLoaderTask(BSTObjectArena* self, uint8_t abFr
             reinterpret_cast<IOTask*>(value201)->Invoke(1);
         }
     }
-    Page* value441 = self->pHead;
+    Page* head = self->pHead;
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 8);
-    const uint64_t value591 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    if (value591 < (reinterpret_cast<uint64_t>(value441) + 0x200)) {
+    const uint64_t currHeadPos = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    if (currHeadPos < (reinterpret_cast<uint64_t>(head) + 0x200)) {
         self->Size = (self->Size - 1);
         return;
     } else {
@@ -3393,16 +3262,10 @@ void BSTScatterTableKernel_NoOpFunctor_CellLoaderTask()
 template void BSTDefaultScatterTable<unsigned int, NiPointer<CellLoaderTask>>::TableKernel::NoOpFunctor(const unsigned int&, const NiPointer<CellLoaderTask>&);
 
 // @f4 0x140395740  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_CellLoaderTask(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x200);
-}
+template const char* BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::PageEnd(const BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::Page*);
 
 // @f4 0x140395750  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_CellLoaderTask(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x200);
-}
+template const NiPointer<CellLoaderTask>* BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::PageEndT(const BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::Page*);
 
 // @f4 0x140395760  bscore/bsthashmap.h:216
 template bool BSTHashMap<unsigned int, NiPointer<CellLoaderTask>>::MapBase::QContainsKey(const unsigned int&) const;
@@ -3532,102 +3395,13 @@ Iter BSTScatterTableBase::RemoveAtImpl(Iter aWhere)
 template bool BSTDefaultScatterTable<unsigned int, NiPointer<CellLoaderTask>>::TableBase::RemoveAtImpl(const unsigned int&, NiPointer<CellLoaderTask>&);
 
 // @f4 0x140395ca0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_CellLoaderTask {
-struct Node
-{
-    uint8_t unknown000[0x200];
-    Node* unknown200;
-};
-
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x08];
-    Node* pHead;
-    Node** ppTail;
-    Node* pCurr;
-    Node* pAvail;
-    void* pCurrAddPos;
-    Node* pCurrHeadPos;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* object, Node* node);
-
-void BSTObjectArena_RemoveHeadPage_CellLoaderTask(BSTObjectArena* object, bool abFreeMemory)
-{
-    Node* node = object->pHead;
-    Node* next = node->unknown200;
-    if (node == object->pCurr)
-    {
-        object->ppTail = &object->pHead;
-        object->pCurrAddPos = NULL;
-        object->pCurrHeadPos = NULL;
-        object->pCurr = NULL;
-    }
-    else
-    {
-        object->pCurrHeadPos = next;
-    }
-    if (abFreeMemory)
-    {
-        BSTObjectArenaScrapAlloc_Deallocate(object, node);
-        object->pHead = next;
-    }
-    else
-    {
-        node->unknown200 = object->pAvail;
-        Node* previousHead = object->pHead;
-        object->pHead = next;
-        object->pAvail = previousHead;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_CellLoaderTask
+template void BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::RemoveHeadPage(bool);
 
 // @f4 0x140395d20  bscore/BSTScatterTable.h:1159
 template bool BSTDefaultScatterTable<unsigned int, NiPointer<CellLoaderTask>>::TableBase::RemoveImpl(const unsigned int&);
 
 // @f4 0x140395d70  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_CellLoaderTask {
-extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
-struct BSTObjectArena_Page {
-    char cBuffer[0x200];
-    BSTObjectArena_Page* pNext;
-};
-struct BSTObjectArena {
-    uint64_t pScrapHeap;
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    uint32_t Size;
-};
-void* BSTObjectArena_Reserve_CellLoaderTask(BSTObjectArena* q) {
-    BSTObjectArena_Page* t = q->pCurr;
-    if (!t || q->pCurrAddPos == (char*)t + 0x200) {
-        BSTObjectArena_Page* blk = q->pAvail;
-        if (blk) {
-            q->pAvail = blk->pNext;
-        } else {
-            blk = (BSTObjectArena_Page*)BSTObjectArenaScrapAlloc_Allocate(q, 0x208);
-        }
-        if (blk) {
-            blk->pNext = 0;
-            *q->ppTail = blk;
-            q->ppTail = &blk->pNext;
-        }
-        q->pCurr = blk;
-        q->pCurrAddPos = (char*)blk;
-        if (!q->pCurrHeadPos) {
-            q->pCurrHeadPos = (char*)blk;
-        }
-    }
-    void* presult = q->pCurrAddPos;
-    q->Size++;
-    q->pCurrAddPos += 0x8;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_Reserve_CellLoaderTask
+template void* BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::Reserve();
 
 // @f4 0x140395ec0  bscore/BSTScatterTable.h:370
 template bool BSTDefaultScatterTable<unsigned int, NiPointer<CellLoaderTask>>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, NiPointer<CellLoaderTask>>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, NiPointer<CellLoaderTask>>::TableEntry*);
@@ -3636,59 +3410,7 @@ template bool BSTDefaultScatterTable<unsigned int, NiPointer<CellLoaderTask>>::T
 template bool BSTDefaultScatterTable<unsigned int, NiPointer<CellLoaderTask>>::TableBase::SetAtImpl(const unsigned int&, const NiPointer<CellLoaderTask>&);
 
 // @f4 0x140396250  bscore/BSTObjectArena.h:555
-struct QueueRecord
-{
-    void* payload;
-};
-
-struct QueuePage
-{
-    QueueRecord cBuffer[64];
-    QueuePage* pNext;
-};
-
-struct QueueIterator
-{
-    QueueRecord* record;
-    QueuePage* page;
-
-    QueueIterator(QueueRecord* position, QueuePage* owner)
-        : record(owner ? position : 0), page(owner) {}
-
-    explicit QueueIterator(QueueRecord* finish) : record(finish), page(0) {}
-};
-
-struct PagedQueue
-{
-    QueuePage** pScrapHeap;
-    QueuePage* pHead;
-    QueuePage* ppTail;
-    QueuePage* pCurr;
-    QueuePage* pAvail;
-    QueueRecord* pCurrAddPos;
-    QueueRecord* pCurrHeadPos;
-
-    QueueRecord* EndPosition(QueueRecord* finish) const
-    {
-        if (pCurr && finish >= pCurr->cBuffer + 64 && pCurr->pNext)
-        {
-            finish = pCurr->pNext->cBuffer;
-        }
-        return finish;
-    }
-
-    QueueIterator BSTObjectArena_begin_CellLoaderTask() const;
-};
-
-QueueIterator PagedQueue::BSTObjectArena_begin_CellLoaderTask() const
-{
-    QueueRecord* position = pCurrHeadPos;
-    QueueRecord* finish = pCurrAddPos;
-    const QueueIterator& iterator = position == finish
-        ? QueueIterator(EndPosition(finish))
-        : QueueIterator(position, pHead);
-    return iterator;
-}
+template BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::Iterator BSTObjectArena<NiPointer<CellLoaderTask>, BSTObjectArenaScrapAlloc, 64>::begin() const;
 
 // @f4 0x1429cb170  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader {

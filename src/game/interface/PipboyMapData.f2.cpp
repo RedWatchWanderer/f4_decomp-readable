@@ -1010,7 +1010,7 @@ void PipboyPrimitiveThrottledValue_float_Update(Inner* self)
 
 updateTimer:
     self->position = BSPrecisionTimer_GetTimer();
-    self->duration = (int64_t)(float)(BSPrecisionTimer_fFrequencyMS * delay);
+    self->duration = (int64_t)(BSPrecisionTimer_fFrequencyMS * delay);
 
 markDirty:
     PipboyValue_SetDirtyToCompanion((char*)self - 0x20);

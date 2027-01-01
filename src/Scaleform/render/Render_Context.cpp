@@ -376,7 +376,7 @@ Snapshot* Scaleform_Render_ContextImpl_Snapshot_ctor(Snapshot* apArg1, void* pco
     Object5* sub4 = (Object5*)&apArg1->m90;
     sub4->m0 = (Object8*)&apArg1->m90;
     sub4->m8 = sub4;
-    Object7* result = (Object7*)(pheap->Alloc(0 + 0x38, 0));
+    Object7* result = pheap->Alloc(0 + 0x38, 0);
     Object7* value6;
     if (result != 0)
     {
@@ -525,7 +525,7 @@ void Scaleform_Render_ContextImpl_ContextCaptureNotify_dtor(uint64_t *self)
   if (self[3] == 0) {
     return;
   }
-  Scaleform_Render_ContextImpl_Context_RemoveCaptureNotify((uint64_t)(self[3]), (uint64_t)(self));
+  Scaleform_Render_ContextImpl_Context_RemoveCaptureNotify(self[3], (uint64_t)(self));
 }
 
 // @f4 0x14213e710
@@ -873,7 +873,7 @@ void Scaleform_Render_ContextImpl_Snapshot_dtor(Snapshot* object)
                 }
 
                 node->unk28 = zero;
-                node->unk20 = reinterpret_cast<Element*>(static_cast<uintptr_t>(zero));
+                node->unk20 = reinterpret_cast<Element*>(zero);
                 node->unk30 = zero;
                 (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(node);
             } while (head->unk08 != head);
@@ -3943,7 +3943,6 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SE
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 
 class Lock {
@@ -3968,11 +3967,11 @@ template<class T> struct ListNode {
 template<class T, class B = T> class List {
 public:
     ListNode<B> Root;
-    T* GetFirst() const { return (T*)Root.pNext; }
+    T* GetFirst() const { return Root.pNext; }
     T* GetNext(const T* p) const { return p->pNext; }
     bool IsNull(const T* p) const { return (p == (const T*)&Root); }
     bool IsEmpty() const { return Root.pNext == (const T*)&Root; }
-    T* GetLast() const { return (T*)Root.pPrev; }
+    T* GetLast() const { return Root.pPrev; }
     void Clear() { Root.pNext = Root.pPrev = (T*)&Root; }
     void PushListToFront(List<T, B>& src)
     {
@@ -4032,7 +4031,6 @@ public:
 
 namespace Render {
 namespace ContextImpl {
-
 class Context;
 class Entry;
 class EntryData;
@@ -4040,13 +4038,11 @@ struct SnapshotPage;
 struct EntryPage;
 class Snapshot;
 class RenderNotify;
-
 }}}
 
 extern Scaleform::GlobalHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform { namespace Render { namespace ContextImpl {
-
 class EntryData {
 public:
     virtual ~EntryData();
@@ -4274,7 +4270,6 @@ void Snapshot::Merge(Snapshot* pold)
     DestroyedNodes.PushListToFront(pold->DestroyedNodes);
     Heaps.PushListToFront(pold->Heaps);
 }
-
 }}}
 }   // namespace ns_Scaleform_Render_ContextImpl_Snapshot_Merge
 
@@ -4498,14 +4493,14 @@ void RenderNotify::ReleaseAllContextData()
     Object2* sub = (Object2*)&m8;
     if (sub->m8 != sub)
     {
-        void* value2;
+        void* context;
         ContextLock* value3;
         do
         {
-            value2 = m10->m10;
+            context = m10->m10;
             value3 = m10->m10->m70;
             EnterCriticalSection(&m10->m10->m70->m10);
-            Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(value2);
+            Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(context);
             LeaveCriticalSection(&value3->m10);
         } while (sub->m8 != sub);
     }
@@ -4911,7 +4906,6 @@ namespace ns_Scaleform_Render_ContextImpl_Context_Shutdown {
 #define WIN32_LEAN_AND_MEAN
 
 namespace Scaleform {
-
 // src: PC_PDB_2019 for type names. Field names describe their inferred roles.
 class MemoryHeap;
 class AcquireInterface {
@@ -4999,7 +4993,6 @@ private:
 };
 
 namespace Render {
-
 // src: PC_PDB_2019 ThreadCommand and ThreadCommandQueue names.
 class ThreadCommand {
 public:
@@ -5014,7 +5007,6 @@ public:
 };
 
 namespace ContextImpl {
-
 // src: PC_PDB_2019 type names. The supporting field names are inferred from their roles.
 class Context;
 class Snapshot;
@@ -5164,7 +5156,7 @@ void Context::Shutdown(bool waitFlag) {
             ShutdownRequested = true;
             if (waitFlag) {
                 if (pRenderer != nullptr) {
-                    if (MultiThreadedUse != false)
+                    if (MultiThreadedUse)
                         wait = true;
                     else
                         shutdownRendering_NoLock();
@@ -5200,7 +5192,6 @@ void Context::Shutdown(bool waitFlag) {
         Scaleform_Event_dtor(waitEvent);
     }
 }
-
 } // namespace ContextImpl
 } // namespace Render
 } // namespace Scaleform
@@ -5215,10 +5206,10 @@ extern void Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(uint64
 
 void Scaleform_Render_ContextImpl_Context_ShutdownRendering(int64_t self)
 {
-  int64_t value1 = *(int64_t *)(self + 0x70);
-  EnterCriticalSection((void *)(value1 + 0x10));
+  int64_t captureLock = *(int64_t *)(self + 0x70);
+  EnterCriticalSection((void *)(captureLock + 0x10));
   Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock((uint64_t)(self));
-                     LeaveCriticalSection((void *)(value1 + 0x10));
+                     LeaveCriticalSection((void *)(captureLock + 0x10));
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_ShutdownRendering
 
@@ -5308,7 +5299,7 @@ namespace Scaleform
     class List
     {
     public:
-        T* GetFirst() const { return (T*)Root.pNext; }
+        T* GetFirst() const { return Root.pNext; }
         bool IsNull(const T* p) const { return p == (const T*)&Root; }
 
         ListNode<B> Root;
@@ -5584,7 +5575,7 @@ Entry* Context::createEntryHelper(EntryData* pdata)
     {
         return 0;
     }
-    Entry* result = (Entry*)(Scaleform_Render_ContextImpl_EntryTable_AllocEntry(&m10, pdata));
+    Entry* result = Scaleform_Render_ContextImpl_EntryTable_AllocEntry(&m10, pdata);
     if (!result)
     {
         pdata->Destroy();
@@ -6591,8 +6582,7 @@ void Context::shutdownRendering_NoLock()
                     value9 = (Object5*)cur->m10;
                     if (cur->m10 != 0)
                     {
-                        void* value5 = &cur->m10->m50;
-                        Object5* cur2 = (Object5*)value5;
+                        Object5* cur2 = (Object5*)&cur->m10->m50;
                         __int64 cur3 = 0x48;
                         do
                         {

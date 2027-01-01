@@ -303,21 +303,21 @@ float RotationSpeedQuadraticSmoother(float afLastVal, float afCurrentVal, float&
                 arfZeroOutValStart = afLastVal;
             arfZeroOutTime += fseconds;
 
-            float fT;
+            float ftimePercent;
             if (aBlendOutTimeC > 0.0f)
             {
-                fT = arfZeroOutTime / aBlendOutTimeC;
-                if (fT > 1.0f)
-                    fT = 1.0f;
-                else if (!(fT >= 0.0f))
-                    fT = 0.0f;
+                ftimePercent = arfZeroOutTime / aBlendOutTimeC;
+                if (ftimePercent > 1.0f)
+                    ftimePercent = 1.0f;
+                else if (!(ftimePercent >= 0.0f))
+                    ftimePercent = 0.0f;
             }
             else
             {
-                fT = 0.0f;
+                ftimePercent = 0.0f;
             }
             // Q14: use the game's unit constant so it reloads after the curve call.
-            return (real_3f800000 - hkbBlendCurveUtils::evaluateBlendCurve(0, fT)) * arfZeroOutValStart;
+            return (real_3f800000 - hkbBlendCurveUtils::evaluateBlendCurve(0, ftimePercent)) * arfZeroOutValStart;
         }
         return afCurrentVal;
     }

@@ -201,12 +201,10 @@ extern char* nsUIUtils_pModdedInstanceData;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ExamineMenu_ModdedItemHasKeyword(char* apKeyword)
 {
-    char* value1 = nsUIUtils_pModdedObject;
-    char* pkeyworddata = BGSKeywordForm_GetFormAsKeywordForm(value1);
+    char* pkeyworddata = BGSKeywordForm_GetFormAsKeywordForm(nsUIUtils_pModdedObject);
     if (pkeyworddata != 0) {
-        char* value3 = nsUIUtils_pModdedInstanceData;
-        char* value4 = *reinterpret_cast<char**>((pkeyworddata + 0x8));
-        reinterpret_cast<IKeywordFormBase*>(pkeyworddata + 0x8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(apKeyword), reinterpret_cast<const TBO_InstanceData*>(value3));
+        char* moddedInstanceData = nsUIUtils_pModdedInstanceData;
+        reinterpret_cast<IKeywordFormBase*>(pkeyworddata + 0x8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(apKeyword), reinterpret_cast<const TBO_InstanceData*>(moddedInstanceData));
     }
 }
 }   // namespace ns_ExamineMenu_ModdedItemHasKeyword
@@ -222,8 +220,7 @@ extern char* pPlayer;
 void ExamineMenu_GetInventoryEntryEquipState(const ExamineMenu* self, void* arEntry)
 {
     uint64_t hplayer;
-    char* v1 = pPlayer;
-    TESObjectREFR_GetHandle(v1, &hplayer);
+    TESObjectREFR_GetHandle(pPlayer, &hplayer);
     InventoryUserUIInterfaceEntry_GetEquipState(arEntry, &hplayer, 0);
 }
 }   // namespace ns_ExamineMenu_GetInventoryEntryEquipState
@@ -714,7 +711,7 @@ extern "C" void ExamineMenu_StartModifyMode(ExamineMenu* self)
 {
     TESBoundObject* pobj = reinterpret_cast< ::ExamineMenu*>(self)->GetCurrentObj();
     if (pobj != nullptr) {
-        uint8_t value = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(pobj) + 0x1A);
+        uint8_t value = *(reinterpret_cast<uint8_t*>(pobj) + 0x1A);
         if (value == 0x2B || value == 0x1D) {
             ExamineMenu_SetInspectModeState(self, ::ExamineMenu::IMS_SELECT_NEW_MOD);
         }
@@ -1399,9 +1396,8 @@ void ExamineMenu_GetBuildConfirmQuestion(char* self, char* apBufferA, uint32_t a
     if (value3 != 0) {
         char* result5 = reinterpret_cast<char*>(reinterpret_cast<ExamineMenu*>(self)->QCurrentModChoiceData());
         char* value6 = *reinterpret_cast<char**>((result5 + 0x8));
-        char* value7 = *reinterpret_cast<char**>((value6 + 0x60));
-        char* result8 = TESFullName_GetFullName_TESForm(value7);
-        BSsprintf_char_uint64(apBufferA, aBufferLength, "$$Make %s?", result8);
+        char* fullName = TESFullName_GetFullName_TESForm(*reinterpret_cast<char**>((value6 + 0x60)));
+        BSsprintf_char_uint64(apBufferA, aBufferLength, "$$Make %s?", fullName);
     }
 }
 }   // namespace ns_ExamineMenu_GetBuildConfirmQuestion
@@ -2302,20 +2298,13 @@ uint32_t InventoryUserUIInterfaceEntry_GetFilterFlag(char*);
 uint32_t ExamineMenu_lambda_15cd1ea3_operator_call(lambda_15cd1ea3* self, char* arEntry)
 {
     uint32_t result1 = InventoryUserUIInterfaceEntry_GetFilterFlag(arEntry);
-    char* value2 = reinterpret_cast<char*>(self->ifilterFlag);
-    uint32_t value3 = *reinterpret_cast<uint32_t*>(value2);
+    uint32_t value3 = *reinterpret_cast<uint32_t*>(self->ifilterFlag);
     if (result1 == value3) {
-        char* value4 = reinterpret_cast<char*>(self->icount);
-        char* value5 = reinterpret_cast<char*>(self->iselectedIndex);
-        uint32_t value6 = *reinterpret_cast<uint32_t*>(value4);
-        *reinterpret_cast<uint32_t*>(value5) = value6;
+        *reinterpret_cast<uint32_t*>(self->iselectedIndex) = *reinterpret_cast<uint32_t*>(self->icount);
     }
-    char* value9 = reinterpret_cast<char*>(self->icount);
-    *reinterpret_cast<uint32_t*>(value9) += 1;
-    char* value10 = reinterpret_cast<char*>(self->iselectedIndex);
-    uint32_t value11 = *reinterpret_cast<uint32_t*>(value10);
-    bool value12 = value11 == 0xFFFFFFFF;
-    return value12;
+    *reinterpret_cast<uint32_t*>(self->icount) += 1;
+    uint32_t value11 = *reinterpret_cast<uint32_t*>(self->iselectedIndex);
+    return value11 == 0xFFFFFFFF;
 }
 }   // namespace ns_ExamineMenu_lambda_15cd1ea3_operator_call
 
@@ -2983,7 +2972,6 @@ namespace ns_ExamineMenu_lambda_da73b2bc_operator_call {
 
 namespace Scaleform {
 namespace GFx {
-
 class Value {
 public:
     struct ObjectInterface {
@@ -3000,7 +2988,6 @@ public:
     Value() : pObjectInterface(0), Type(0) {}
     Value(const char* text) : pObjectInterface(0), Type(6), mValue((void*)text) {}
 };
-
 } // namespace GFx
 } // namespace Scaleform
 
@@ -3037,12 +3024,11 @@ int ExamineKeywordFunctor::operator()(BGSKeyword* apObj)
     Scaleform::GFx::Value arg(apObj->GetDisplayName());
     tmpObj.pObjectInterface->SetMember(tmpObj.mValue, "text", arg, (tmpObj.Type & 0x8f) == 0xa);
     if (((uint8_t)(arg.Type >> 6) & 1) != 0)
-        ((Scaleform::GFx::Value::ObjectInterface*)arg.pObjectInterface)->ObjectRelease(&arg, arg.mValue);
+        (arg.pObjectInterface)->ObjectRelease(&arg, arg.mValue);
 
     pArray->pObjectInterface->PushBack(pArray->mValue, tmpObj);
     if (((uint8_t)(tmpObj.Type >> 6) & 1) != 0)
-        ((Scaleform::GFx::Value::ObjectInterface*)tmpObj.pObjectInterface)->ObjectRelease(&tmpObj, tmpObj.mValue);
-
+        (tmpObj.pObjectInterface)->ObjectRelease(&tmpObj, tmpObj.mValue);
     }
     return 1;
 }
@@ -3655,13 +3641,9 @@ uint32_t ExtraDataList_GetModRank(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ExamineMenu_lambda_c3d4bfb4_operator_call(char* self, char* arExtra)
 {
-    uint32_t result1 = ExtraDataList_GetModRank(arExtra);
-    char* value2 = *reinterpret_cast<char**>(self);
-    *reinterpret_cast<uint32_t*>(value2) = result1;
-    char* value3 = *reinterpret_cast<char**>(self);
-    uint32_t value4 = *reinterpret_cast<uint32_t*>(value3);
-    bool value5 = value4 <= 0;
-    return value5;
+    *reinterpret_cast<uint32_t*>(*reinterpret_cast<char**>(self)) = ExtraDataList_GetModRank(arExtra);
+    uint32_t value4 = *reinterpret_cast<uint32_t*>(*reinterpret_cast<char**>(self));
+    return value4 <= 0;
 }
 
 // @f4 0x140b25200  game/interface/menus/ExamineMenu.cpp:2499
@@ -3673,13 +3655,9 @@ uint32_t ExtraDataList_GetModRank(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ExamineMenu_lambda_f301e35d_operator_call(lambda_f301e35d* self, char* arExtra)
 {
-    uint32_t result1 = ExtraDataList_GetModRank(arExtra);
-    char* value2 = reinterpret_cast<char*>(self->uirank);
-    *reinterpret_cast<uint32_t*>(value2) = result1;
-    char* value3 = reinterpret_cast<char*>(self->uirank);
-    uint32_t value4 = *reinterpret_cast<uint32_t*>(value3);
-    bool value5 = value4 <= 0;
-    return value5;
+    *reinterpret_cast<uint32_t*>(self->uirank) = ExtraDataList_GetModRank(arExtra);
+    uint32_t value4 = *reinterpret_cast<uint32_t*>(self->uirank);
+    return value4 <= 0;
 }
 }   // namespace ns_ExamineMenu_lambda_f301e35d_operator_call
 
@@ -3692,13 +3670,9 @@ uint32_t ExtraDataList_GetModRank(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ExamineMenu_lambda_57a96029_operator_call(lambda_57a96029* self, char* arExtra)
 {
-    uint32_t result1 = ExtraDataList_GetModRank(arExtra);
-    char* value2 = reinterpret_cast<char*>(self->uirank);
-    *reinterpret_cast<uint32_t*>(value2) = result1;
-    char* value3 = reinterpret_cast<char*>(self->uirank);
-    uint32_t value4 = *reinterpret_cast<uint32_t*>(value3);
-    bool value5 = value4 <= 0;
-    return value5;
+    *reinterpret_cast<uint32_t*>(self->uirank) = ExtraDataList_GetModRank(arExtra);
+    uint32_t value4 = *reinterpret_cast<uint32_t*>(self->uirank);
+    return value4 <= 0;
 }
 }   // namespace ns_ExamineMenu_lambda_57a96029_operator_call
 
@@ -3709,27 +3683,6 @@ namespace ns_ExamineMenu_lambda_f844683a_operator_call {
 // call operator keeps its address name. For each mod on the examined item that has a loose-mod item (and is not
 // tagged with the default object keyword at 0xb18), gives the player that loose mod unless the item already
 // carries the same mod at the same rank.
-
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
 
 class TESBoundObject;
 class TESObjectMISC;
@@ -3774,8 +3727,8 @@ public:
     ExtraDataList();
     ~ExtraDataList();
 
-    static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void SetModRank(unsigned int auiRank);
 
@@ -4115,13 +4068,9 @@ uint32_t ExtraDataList_GetModRank(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ExamineMenu_lambda_a13df6d2_operator_call(lambda_a13df6d2* self, char* arExtra)
 {
-    uint32_t result1 = ExtraDataList_GetModRank(arExtra);
-    char* value2 = reinterpret_cast<char*>(self->uirank);
-    *reinterpret_cast<uint32_t*>(value2) = result1;
-    char* value3 = reinterpret_cast<char*>(self->uirank);
-    uint32_t value4 = *reinterpret_cast<uint32_t*>(value3);
-    bool value5 = value4 <= 0;
-    return value5;
+    *reinterpret_cast<uint32_t*>(self->uirank) = ExtraDataList_GetModRank(arExtra);
+    uint32_t value4 = *reinterpret_cast<uint32_t*>(self->uirank);
+    return value4 <= 0;
 }
 }   // namespace ns_ExamineMenu_lambda_a13df6d2_operator_call
 
@@ -4450,10 +4399,7 @@ void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(char*, TESBoundObject*, 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t ExamineMenu_lambda_4606700b_operator_call(lambda_4606700b* self, layout::BSTTuple_TESBoundObject* pObject)
 {
-    uint32_t v1 = pObject->Second;
-    ExamineMenu* v2 = self->__this;
-    TESBoundObject* v3 = pObject->First;
-    WorkbenchMenuBase_RemoveItemFromWorkshopContainers(reinterpret_cast<char*>(v2), v3, v1);
+    WorkbenchMenuBase_RemoveItemFromWorkshopContainers(reinterpret_cast<char*>(self->__this), pObject->First, pObject->Second);
     return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_4606700b_operator_call
@@ -6201,7 +6147,7 @@ int ExamineMenu_lambda_b79c7cef_operator_call(lambda_b79c7cef* self, layout::BGS
     __int64 v1022;
     const lambda_2b2a6e42* v1021;
 
-    unsigned int v1023;
+    unsigned int formFlags;
 
     __int64 v1025;
     __int64 v1026;
@@ -6216,45 +6162,45 @@ int ExamineMenu_lambda_b79c7cef_operator_call(lambda_b79c7cef* self, layout::BGS
     v1004 = self;
     v1005 = (unsigned int)(static_cast<int>(arData->uiObjectID));
     v1006 = arData;
-    v1007 = (unsigned int)((int)1);
-    pmod = BGSObjectInstanceExtra_GetModFromID((int)((int)(v1005)));
+    v1007 = (unsigned int)(1);
+    pmod = BGSObjectInstanceExtra_GetModFromID((int)(v1005));
 
         if (pmod != (__int64)0) {
           __int64 v1028;
             v1021 = v1004->arFunctor;
-            if ((unsigned char)v1006->bDisabled == (unsigned char)0) {
+            if (v1006->bDisabled == (unsigned char)0) {
                 v1022 = (__int64)(v1021->abIgnoreCollections);
-                if ((unsigned char)*(unsigned char*)((char*)(v1022)) != (unsigned char)0) {
-                    v1023 = (unsigned int)(static_cast<int>(pmod->iFormFlags));
-                    v1024 = (unsigned int)(v1023 >> (unsigned char)7);
+                if (*(unsigned char*)((char*)(v1022)) != (unsigned char)0) {
+                    formFlags = (unsigned int)(static_cast<int>(pmod->iFormFlags));
+                    v1024 = formFlags >> (unsigned char)7;
                     t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(v1024));
                     if (t5 != (unsigned char)0) {
                         ;
-        v1032 = (unsigned int)(v1007);
-        { eres = (int)((int)(v1032)); goto exit_p2;
+        v1032 = v1007;
+        { eres = (int)(v1032); goto exit_p2;
                     }
                 }
                 }
               {
                 auto t1 = reinterpret_cast<__int64>(v1021->arFunctor);
-                v1025 = (__int64)(t1);
+                v1025 = t1;
               }
-                if (reinterpret_cast<__int64>(pmod) == (__int64)*(__int64*)((char*)(v1025))) {
-                    v1026 = (__int64)(*(__int64*)((char*)(v1025) + 8));
+                if (reinterpret_cast<__int64>(pmod) == *(__int64*)((char*)(v1025))) {
+                    v1026 = *(__int64*)((char*)(v1025) + 8);
                     v1027 = (unsigned int)(v1006->ucRank);
-                    if ((unsigned char)*(unsigned char*)((char*)(v1026)) == (unsigned char)(v1027)) {
-                        v1028 = (__int64)(((*(__int64*)((char*)(v1025) + 16))));
-                        *(unsigned char*)((char*)(v1028)) = (unsigned char)((unsigned char)(v1007));
+                    if (*(unsigned char*)((char*)(v1026)) == (unsigned char)(v1027)) {
+                        v1028 = (*(__int64*)((char*)(v1025) + 16));
+                        *(unsigned char*)((char*)(v1028)) = (unsigned char)(v1007);
                     }
                 }
-                v1029 = (__int64)(*(__int64*)((char*)(v1025) + 16));
-                v1030 = (unsigned int)((unsigned int)0);
-                v1007 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1029)) == (unsigned char)(v1030));
+                v1029 = *(__int64*)((char*)(v1025) + 16);
+                v1030 = (unsigned int)0;
+                v1007 = (unsigned char)(*(unsigned char*)((char*)(v1029)) == (unsigned char)(v1030));
             }
         }
     } while (0);
-    v1032 = (unsigned int)(v1007);
-    eres = (int)((int)(v1032));
+    v1032 = v1007;
+    eres = (int)(v1032);
     exit_p2:
     return eres;
 }
@@ -6584,13 +6530,13 @@ unsigned int BSTArray_Add_BGSComponent(Object* apThis, unsigned __int64 aP0, uns
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = aP0;
-	v1->u8 = (unsigned char)((unsigned char)aP1);
+	v1->u8 = aP1;
 	}
 	}
 	return iindex;
@@ -7083,12 +7029,12 @@ uint32_t Find_lambda_b4b60dbe(const FormCountArray& arArray, TESForm* const* __r
 unsigned int Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsigned int aiStartIndex)
 {
   uint64_t entry;
-  uint64_t *entry64 = (uint64_t *)&entry;
+  uint64_t *entry64 = &entry;
 
   int64_t value2 = (uint64_t)aiStartIndex;
   uint32_t value1 = 4294967295;
   if ((uint32_t)value2 < *(uint32_t *)(arArray + 0x2)) {
-    value2 = (int64_t)value2 << 4u;
+    value2 <<= 4u;
     do {
       if (value1 != 0xffffffffull) {
         break;
@@ -9585,26 +9531,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 
 // @f4 0x140b2bdd0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_97e1174e {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -12592,8 +12519,7 @@ char* BSTTuple_ctor_BSStringT_char_1_ExamineMenu(BSTTuple* self, BSTTuple* arOth
     self->First.pString = nullptr;
     self->First.sLen = 0;
     self->First.sMaxLen = 0;
-    char* value1 = arOtherPair->First.pString;
-    char* value2 = value1 != 0 ? value1 : "";
+    char* value2 = arOtherPair->First.pString != 0 ? arOtherPair->First.pString : "";
     BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<char*>(self), value2, 0);
     ExamineMenu_PropertyModInfo_ctor((reinterpret_cast<char*>(&self->Second)), (reinterpret_cast<char*>(&arOtherPair->Second)));
     return reinterpret_cast<char*>(self);
@@ -12982,8 +12908,7 @@ void BSTTuple_dtor_BSStringT(BSTTuple* self)
     ExamineMenu_PropertyModInfo_dtor((reinterpret_cast<char*>(&self->Second)));
     char* value2 = self->First.pString;
     if (value2 != 0) {
-        int value3 = MemoryManager_Instance_uiinitFence;
-        if (value3 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value2, false);
@@ -13218,12 +13143,12 @@ void BSTArrayBase_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void MiscItemFinder_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x30));
-    if (value1 != 0) {
-        Scaleform_GFx_Movie_Release(value1);
+    char* oldUiMovie = *reinterpret_cast<char**>((self + 0x30));
+    if (oldUiMovie != 0) {
+        Scaleform_GFx_Movie_Release(oldUiMovie);
     }
-    char* value3 = *reinterpret_cast<char**>((self + 0x8));
-    if (value3 != 0) {
+    char* requiredItemsBuffer = *reinterpret_cast<char**>((self + 0x8));
+    if (requiredItemsBuffer != 0) {
         BSScrapArrayAllocator_Deallocate(self);
         *reinterpret_cast<uint32_t*>((self + 0x18)) = 0;
     }
@@ -13246,8 +13171,7 @@ void ExamineMenu_PropertyModInfo_dtor(PropertyModInfo* self)
 {
     char* value1 = self->Value.pString;
     if (value1 != 0) {
-        int value2 = MemoryManager_Instance_uiinitFence;
-        if (value2 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -13255,8 +13179,7 @@ void ExamineMenu_PropertyModInfo_dtor(PropertyModInfo* self)
     }
     char* value5 = self->Label.pString;
     if (value5 != 0) {
-        int value6 = MemoryManager_Instance_uiinitFence;
-        if (value6 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
@@ -13356,11 +13279,6 @@ int ExamineMenu_ComponentBuilderFunctor_operator_call(Handler* self, TESForm* ap
 
 // @f4 0x140b2ff00
 namespace ns_BSTEventSink_scalar_deleting_dtor_ShowingFeaturedItemVaultBoyEvent {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ShowingFeaturedItemVaultBoyEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -13380,10 +13298,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<ShowingFeatured
 {
     object->BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13391,11 +13306,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<ShowingFeatured
 
 // @f4 0x140b2ff50
 namespace ns_BSTValueEventSource_scalar_deleting_dtor_ShowingFeaturedItemVaultBoyEvent {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ShowingFeaturedItemVaultBoyEvent;
 
 template <class T> class BSTValueEventSource;
@@ -13408,10 +13318,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<ShowingFeaturedItemVaultBoyEv
 {
     BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13424,16 +13331,10 @@ struct OwnedObject;
 // The event sink's virtual table.
 extern const void* const Scaleform_GFx_Value_ObjectInterface_ArrVisitor_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct ArrVisitor
 {
     const void* const* vtable; // 0x00
 };
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 void* Scaleform_GFx_Value_ObjectInterface_ArrVisitor_scalar_deleting_dtor(ArrVisitor* sink, uint32_t flags)
 {
@@ -13441,9 +13342,7 @@ void* Scaleform_GFx_Value_ObjectInterface_ArrVisitor_scalar_deleting_dtor(ArrVis
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)sink, 0);
+        MemoryManager::Instance().Deallocate((OwnedObject*)sink, false);
     }
     return sink;
 }
@@ -13459,10 +13358,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* CheckItemSelectListFunc_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -13475,11 +13371,6 @@ void* CheckItemSelectListFunc_scalar_deleting_dtor(void** self, uint32_t flags) 
 
 // @f4 0x140b30050
 namespace ns_ComponentCountVerifyFunc_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ComponentCountVerifyFunc;
 
 void ComponentCountVerifyFunc_dtor(ComponentCountVerifyFunc* object);  // ComponentCountVerifyFunc's destructor
@@ -13490,10 +13381,7 @@ void* ScalarDeletingDestructor(ComponentCountVerifyFunc* object, unsigned int fl
 {
     ComponentCountVerifyFunc_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13522,11 +13410,6 @@ void *ObjectStub::ExamineMenu_scalar_deleting_dtor(unsigned int flag)
 
 // @f4 0x140b300f0
 namespace ns_ExitCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVICallback@ExamineConfirmMenu@@)
 class ExamineConfirmMenu {
 public:
@@ -13548,10 +13431,7 @@ void* ScalarDeletingDestructor(ExitCallback* object, unsigned int flags)
 {
     object->ExitCallback::~ExitCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13559,22 +13439,14 @@ void* ScalarDeletingDestructor(ExitCallback* object, unsigned int flags)
 
 // @f4 0x140b30140
 namespace ns_ExamineMenu_FXExamineMenu_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void ExamineMenu_FXExamineMenu_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ExamineMenu_FXExamineMenu_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     ExamineMenu_FXExamineMenu_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -13582,9 +13454,9 @@ void* ExamineMenu_FXExamineMenu_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140b301a0
 namespace ns_ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
+
 struct BSGFxShaderFXTarget{void* field0;void* pObjectInterface;void* field10;void* mValue;void* DataAux;void* pFunctionsA_pBuffer;void* field30;void* field38;void* pParentDisplayObject;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* ShaderFXObjectsA_pBuffer;void* field98;void* fielda0;void* fielda8;void BSGFxShaderFXTarget_dtor();};struct FXExamineSubMenu:BSGFxShaderFXTarget{BSGFxShaderFXTarget Bracket_mc;FXExamineSubMenu* ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor(unsigned);};
-FXExamineSubMenu* FXExamineSubMenu::ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor(unsigned flags){Bracket_mc.BSGFxShaderFXTarget_dtor();BSGFxShaderFXTarget::BSGFxShaderFXTarget_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+FXExamineSubMenu* FXExamineSubMenu::ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor(unsigned flags){Bracket_mc.BSGFxShaderFXTarget_dtor();BSGFxShaderFXTarget::BSGFxShaderFXTarget_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
 }   // namespace ns_ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor
 
 // @f4 0x140b30210
@@ -13621,25 +13493,7 @@ public:
 }
 }
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern const void* const Scaleform_GFx_Value_ObjectInterface_ArrVisitor_vftable[];
-
-class MemoryManager
-{
-public:
-    static MemoryManager* GetInstance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* object, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
 
 struct FindFormFunc
 {
@@ -13656,7 +13510,7 @@ void* FindFormFunc::Destroy(unsigned int flags)
     visitorVtable = Scaleform_GFx_Value_ObjectInterface_ArrVisitor_vftable;
 
     if ((flags & 1) != 0)
-        MemoryManager::GetInstance()->Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
 
     return this;
 }
@@ -13664,11 +13518,6 @@ void* FindFormFunc::Destroy(unsigned int flags)
 
 // @f4 0x140b302a0
 namespace ns_InspectModeRepeatHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -13687,10 +13536,7 @@ void* ScalarDeletingDestructor(InspectModeRepeatHandler* object, unsigned int fl
 {
     object->InspectModeRepeatHandler::~InspectModeRepeatHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13698,11 +13544,6 @@ void* ScalarDeletingDestructor(InspectModeRepeatHandler* object, unsigned int fl
 
 // @f4 0x140b302f0
 namespace ns_ModConfirmCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVICallback@ExamineConfirmMenu@@)
 class ExamineConfirmMenu {
 public:
@@ -13724,10 +13565,7 @@ void* ScalarDeletingDestructor(ModConfirmCallback* object, unsigned int flags)
 {
     object->ModConfirmCallback::~ModConfirmCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13735,11 +13573,6 @@ void* ScalarDeletingDestructor(ModConfirmCallback* object, unsigned int flags)
 
 // @f4 0x140b30340
 namespace ns_RemoveUsedCountFunc_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class RemoveUsedCountFunc;
 
 void RemoveUsedCountFunc_dtor(RemoveUsedCountFunc* object);  // RemoveUsedCountFunc's destructor
@@ -13750,10 +13583,7 @@ void* ScalarDeletingDestructor(RemoveUsedCountFunc* object, unsigned int flags)
 {
     RemoveUsedCountFunc_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13761,11 +13591,6 @@ void* ScalarDeletingDestructor(RemoveUsedCountFunc* object, unsigned int flags)
 
 // @f4 0x140b303a0
 namespace ns_ScrapItemCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVICallback@ExamineConfirmMenu@@)
 class ExamineConfirmMenu {
 public:
@@ -13787,10 +13612,7 @@ void* ScalarDeletingDestructor(ScrapItemCallback* object, unsigned int flags)
 {
     object->ScrapItemCallback::~ScrapItemCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14116,17 +13938,16 @@ void BSTEventSource_ShowingFeaturedItemVaultBoyEvent::BSTEventSource_ShowingFeat
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ExitCallback_OnAccept(char* self)
 {
-    char* v1 = *reinterpret_cast<char**>((self + 0x8));
-    *reinterpret_cast<uint8_t*>((v1 + 0x2F1)) = 0x1;
+    char* thisMenu = *reinterpret_cast<char**>((self + 0x8));
+    *reinterpret_cast<uint8_t*>((thisMenu + 0x2F1)) = 0x1;
 }
 
 // @f4 0x140b30ef0  game/interface/menus/ExamineMenu.cpp:403
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ModConfirmCallback_OnAccept(char* self)
 {
-    char* v1 = *reinterpret_cast<char**>((self + 0x8));
-    char* v2 = *reinterpret_cast<char**>(v1);
-    (*reinterpret_cast<void (***)(char*, uint32_t)>(v1))[23](v1, 0);
+    char* thisMenu = *reinterpret_cast<char**>((self + 0x8));
+    (*reinterpret_cast<void (***)(char*, uint32_t)>(thisMenu))[23](thisMenu, 0);
 }
 
 // @f4 0x140b30f00  game/interface/menus/ExamineMenu.cpp:373
@@ -14427,10 +14248,10 @@ bool InspectModeRepeatHandler_ShouldHandleEvent(void* apArg1, InputEvent* apEven
             BSFixedString_ctor_char(&UserEvents_QLTrigger_LTriggerStr, "LTrigger");
             atexit_atonexit(atexit_UserEvents_QLTrigger_LTriggerStr);
         }
-        if ((void*)revent->m0 != (void*)UserEvents_QLTrigger_LTriggerStr)
+        if (revent->m0 != UserEvents_QLTrigger_LTriggerStr)
         {
-            BSFixedString* result4 = (BSFixedString*)UserEvents_QRTrigger();
-            if (revent->m0 != (void*)result4->pData)
+            BSFixedString* rTriggerString = UserEvents_QRTrigger();
+            if (revent->m0 != (void*)rTriggerString->pData)
             {
                 return false;
             }
@@ -14790,9 +14611,8 @@ void Scaleform_GFx_Value_ObjectInterface_VisitElements(char*, char*, void*, uint
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void Scaleform_GFx_Value_VisitElements_ExamineMenu(char* self, void* visitor)
 {
-    char* v1 = *reinterpret_cast<char**>((self + 0x10));
-    char* v2 = *reinterpret_cast<char**>(self);
-    Scaleform_GFx_Value_ObjectInterface_VisitElements(v2, v1, visitor, 0, 0xFFFFFFFF);
+    char* objectInterface = *reinterpret_cast<char**>(self);
+    Scaleform_GFx_Value_ObjectInterface_VisitElements(objectInterface, *reinterpret_cast<char**>((self + 0x10)), visitor, 0, 0xFFFFFFFF);
 }
 }   // namespace ns_Scaleform_GFx_Value_VisitElements_ExamineMenu
 
@@ -14803,9 +14623,8 @@ void Scaleform_GFx_Value_ObjectInterface_VisitElements(char*, char*, void*, uint
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void Scaleform_GFx_Value_VisitElements_uint(char* self, void* visitor, uint32_t idx, int count)
 {
-    char* v1 = *reinterpret_cast<char**>((self + 0x10));
-    char* v2 = *reinterpret_cast<char**>(self);
-    Scaleform_GFx_Value_ObjectInterface_VisitElements(v2, v1, visitor, idx, count);
+    char* objectInterface = *reinterpret_cast<char**>(self);
+    Scaleform_GFx_Value_ObjectInterface_VisitElements(objectInterface, *reinterpret_cast<char**>((self + 0x10)), visitor, idx, count);
 }
 }   // namespace ns_Scaleform_GFx_Value_VisitElements_uint
 

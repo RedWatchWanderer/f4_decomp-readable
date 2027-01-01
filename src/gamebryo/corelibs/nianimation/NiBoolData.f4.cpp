@@ -6,17 +6,6 @@
 
 // @f4 0x141c33810  gamebryo/corelibs/nianimation/NiBoolData.cpp:24
 namespace ns_NiBoolData_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 extern volatile long NiRefObject_ms_uiObjects;
 
 // src: RTTI
@@ -33,7 +22,7 @@ public:
     __forceinline virtual ~NiBoolData() {
         if (m_pkKeys) {
             void* block = m_pkKeys - 4;
-            GetMemoryManager()->Deallocate(block, false);
+            MemoryManager::Instance().Deallocate(block, false);
         }
     }
 

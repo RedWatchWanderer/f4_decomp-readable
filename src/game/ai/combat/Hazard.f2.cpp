@@ -169,7 +169,7 @@ void TaskQueueInterface_QueueKillHazard(unsigned __int64, Object*);
 void Hazard_HandleExpiredReference(Object* apThis)
 {
 	unsigned char u142 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->iFormID);
-	if ((unsigned char)u142)
+	if (u142)
 	{
 	if (0.0f <= apThis->fLifetime)
 	{

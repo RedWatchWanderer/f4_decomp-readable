@@ -62,7 +62,7 @@ void hkBlockStreamBase_Stream_reset(layout::hkBlockStreamBase_Stream* self,uint6
     }
     hkBlockStreamBase_Stream_clear();
   }
-  hkBlockStreamBase_Stream_blockAlloc((uint64_t)(self), (uint64_t)(tlAllocator));
+  hkBlockStreamBase_Stream_blockAlloc((uint64_t)(self), tlAllocator);
 }
 
 // @f4 0x14175db30  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:54
@@ -189,7 +189,7 @@ void hkBlockStreamBase_Stream_fixupConsumedBlocks(layout::hkBlockStreamBase_Stre
 {
     __int64 v1004;
     layout::hkBlockStreamBase_Stream* v1005;
-    unsigned int v1006;
+    unsigned int blocksSize;
     __int64 v1007;
     int v1008;
     unsigned int v1009;
@@ -202,46 +202,46 @@ void hkBlockStreamBase_Stream_fixupConsumedBlocks(layout::hkBlockStreamBase_Stre
     __int64 v1017;
     __int64 v1018;
     layout::hkBlockStreamBase_Stream* v1019;
-    v1004 = (__int64)((__int64)(tlAllocator));
+    v1004 = tlAllocator;
     v1005 = self;
     if ((unsigned char)self->m_partiallyFreed.m_bool != (unsigned char)0) {
-        v1006 = (unsigned int)(self->m_blocks.m_size);
+        blocksSize = (unsigned int)(self->m_blocks.m_size);
         v1007 = (__int64)(self->m_blocks.m_data);
-        std::atomic_signal_fence(std::memory_order_seq_cst); v1008 = (unsigned int)((unsigned int)0);
-        v1009 = (unsigned int)((unsigned int)0);
-        v1010 = (unsigned int)((unsigned int)0);
-        v1011 = (__int64)(v1007);
-        if ((int)(v1006) > (int)0) {
-            v1012 = (unsigned int)(v1006);
+        std::atomic_signal_fence(std::memory_order_seq_cst); v1008 = (unsigned int)0;
+        v1009 = (unsigned int)0;
+        v1010 = (unsigned int)0;
+        v1011 = v1007;
+        if ((int)(blocksSize) > 0) {
+            v1012 = blocksSize;
             do {
-                v1013 = (__int64)(*(__int64*)((char*)(v1007)));
+                v1013 = *(__int64*)((char*)(v1007));
                 if (v1013 != (__int64)0) {
                     if (v1010 != (__int64)0) {
-                        *(__int64*)((char*)(v1010) + 8) = (__int64)(v1013);
+                        *(__int64*)((char*)(v1010) + 8) = v1013;
                     }
-                    *(__int64*)((char*)(v1011)) = (__int64)(v1013);
+                    *(__int64*)((char*)(v1011)) = v1013;
                     v1014 = (unsigned int)(*(unsigned short*)((char*)(v1013)));
-                    v1011 = (__int64)(v1011 + (__int64)8);
-                    ((int*)((char*)(v1013) + 4))[0] = (int)(v1008);
-                    v1010 = (__int64)(v1013);
-                    v1009 = (unsigned int)(v1009 + v1014);
-                    v1008 = (unsigned int)(v1008 + (unsigned int)1);
+                    v1011 = v1011 + (__int64)8;
+                    ((int*)((char*)(v1013) + 4))[0] = v1008;
+                    v1010 = v1013;
+                    v1009 = v1009 + v1014;
+                    v1008 = v1008 + (unsigned int)1;
                 }
-                v1007 = (__int64)(v1007 + (__int64)8);
-                v1012 = (__int64)(v1012 - (__int64)1);
+                v1007 = v1007 + (__int64)8;
+                v1012 = v1012 - (__int64)1;
             } while (v1012 != (__int64)0);
             if (v1010 != (__int64)0) {
-                *(__int64*)((char*)(v1010) + 8) = (__int64)(v1012);
+                *(__int64*)((char*)(v1010) + 8) = v1012;
             }
         }
-        v1015 = (__int64)(v1011 - (__int64)v1005->m_blocks.m_data);
+        v1015 = v1011 - (__int64)v1005->m_blocks.m_data;
         v1005->m_numTotalElements = (int)(v1009);
-        v1017 = (__int64)(v1015 >> (unsigned char)3);
+        v1017 = v1015 >> (unsigned char)3;
         v1005->m_blocks.m_size = (int)((unsigned int)(v1017));
         if ((unsigned int)(v1017) == (unsigned int)0) {
-            v1018 = (__int64)(v1004);
+            v1018 = v1004;
             v1019 = v1005;
-            hkBlockStreamBase_Stream_blockAlloc((__int64)(v1019), (__int64)(v1018), (__int64)(v1017), (__int64)(v1007));
+            hkBlockStreamBase_Stream_blockAlloc((__int64)(v1019), v1018, v1017, v1007);
         }
         v1005->m_partiallyFreed.m_bool = 0;
     }
@@ -360,9 +360,9 @@ int64_t hkBlockStreamBase_Stream_popBack(layout::hkBlockStreamBase_Stream* self,
 {
   int64_t value1 = *(int64_t *)
            (reinterpret_cast<int64_t>(self->m_blocks.m_data) - 0x10 + (int64_t)self->m_blocks.m_size * 8);
-  hkThreadLocalBlockStreamAllocator_blockFree((uint64_t)(tlAllocator), (uint64_t)(*(uint64_t *)
+  hkThreadLocalBlockStreamAllocator_blockFree(tlAllocator, *(uint64_t *)
                          (reinterpret_cast<int64_t>(self->m_blocks.m_data) - 8 +
-                         (int64_t)self->m_blocks.m_size * 8)));
+                         (int64_t)self->m_blocks.m_size * 8));
   *(uint64_t *)(value1 + 8) = 0;
   --self->m_blocks.m_size;
   return value1;
@@ -375,7 +375,7 @@ void hkBlockStreamBase_Stream_freeBlockWithIndex(layout::hkBlockStreamBase_Strea
 {
   *(uint64_t *)(reinterpret_cast<int64_t>(self->m_blocks.m_data) + (int64_t)index * 8) = 0;
   self->m_partiallyFreed.m_bool = 1;
-  hkThreadLocalBlockStreamAllocator_blockFree((uint64_t)(tlAllocator), (uint64_t)(blockPpu));
+  hkThreadLocalBlockStreamAllocator_blockFree(tlAllocator, blockPpu);
 }
 
 // @f4 0x14175e0c0  Havok/common/base/container/array/hkArrayUtil.inl:10

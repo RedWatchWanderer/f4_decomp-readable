@@ -1788,7 +1788,7 @@ public:
 // src: PC_PDB_2019 0x1417736b0
 void hknpEventDispatcher::unsubscribeAllSignals(hknpBodyId id)
 {
-    if ((unsigned int)id.value() < (unsigned int)m_bodyToEntryMap.getSize())
+    if (id.value() < (unsigned int)m_bodyToEntryMap.getSize())
     {
         unsigned short entryIdx = m_bodyToEntryMap[(int)id.value()];
         if (entryIdx != 0xffff)

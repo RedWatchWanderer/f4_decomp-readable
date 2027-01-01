@@ -270,13 +270,13 @@ bool BGSAttackData_GetAttackClipData_char(const char* apProjectName,uint8_t *arC
     clipData.f0 = 0;
     clipData.f1 = nullptr;
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(identifier);
-    bool v1 = BSSubBehaviorUtils::CreateID((char const *)(apProjectName), *(SubgraphIdentifier *)(identifier));
+    bool v1 = BSSubBehaviorUtils::CreateID(apProjectName, *(SubgraphIdentifier *)(identifier));
     if ((v1) && (v1 = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->GetClipInformation(*(SubgraphIdentifier const *)(identifier), *(BSFixedString const *)(arClipName), *(AnimationClipDataSingleton::AnimationClipData *)((uint8_t *)&clipData.f0)), v1)) {
         fhitFrameEventTime[0] = 0.0f;
-        v1 = ((AnimationClipDataSingleton::AnimationClipData *)((uint8_t *)&clipData.f0))->GetEventTime(*(BSFixedString const *)((uint8_t *)&FixedStrings_strHitFrame), *(float *)(fhitFrameEventTime));
+        v1 = ((AnimationClipDataSingleton::AnimationClipData *)((uint8_t *)&clipData.f0))->GetEventTime(*(BSFixedString const *)(&FixedStrings_strHitFrame), *fhitFrameEventTime);
         if (v1) {
             *arfHitFrameTime = (fhitFrameEventTime[0] - *(float *)(clipData.f0 + 0xc)) / *(float *)(clipData.f0 + 8);
-            if (*(uint32_t *)(clipData.f1 + 0x10) > (uint32_t)(((uint8_t)~(uint8_t)clipData.f1[8] & 1))) {
+            if (*(uint32_t *)(clipData.f1 + 0x10) > (uint32_t)(((uint8_t)~clipData.f1[8] & 1))) {
                 v2 = (uint32_t *)((*(uint64_t *)(clipData.f1 + 8) & 0xfffffffffffffffe) + (uint64_t)(*(uint32_t *)(clipData.f1 + 0x10) - 1) * 0xc);
             }
             else {
@@ -531,17 +531,6 @@ void BGSAttackDataMap::BGSAttackDataMap_Clear()
 
 // @f4 0x1406a3ef0  shared/ai/BGSAttackData.cpp:290
 namespace ns_BGSAttackDataMap_Load {
-void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                        // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019 (CHUNK_ID values)
 enum CHUNK_ID {
     CHUNK_ATKD = 0x444b5441,
@@ -650,7 +639,7 @@ void BGSAttackDataMap::Load(TESForm* apOwner, TESFile* apFile)
 {
     switch (apFile->GetTESChunk()) {
     case CHUNK_ATKD: {
-        void* pMemory = GetMemoryManager().Allocate(sizeof(BGSAttackData), 0, false);
+        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSAttackData), 0, false);
         BGSAttackData* pData = pMemory ? ((BGSAttackData*)pMemory)->BGSAttackData_ctor() : 0;
         NiPointer<BGSAttackData> spattackData(pData);
         plastAttackData = pData;
@@ -1035,8 +1024,7 @@ bool TESForm_InitItemTT_BGSEquipSlot(uint64_t apData, uint64_t auiID, uint64_t a
         if (apOwner != 0) {
             const uint64_t callResult351 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(auiID) | 0xffffffffu));
             TESForm_AddCompileIndex(auiID, callResult351);
-            const uint32_t value511 = *reinterpret_cast<const uint32_t*>(auiID);
-            const uint64_t callResult531 = TESForm_GetFormByNumericID(value511);
+            const uint64_t callResult531 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(auiID));
             const uint64_t callResult851 = RTDynamicCast(callResult531, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSEquipSlot_RTTI_Type_Descriptor), 0);
             *reinterpret_cast<uint64_t*>(apData) = callResult851;
             bresult = callResult851 != 0;
@@ -1171,10 +1159,6 @@ struct BGSAttackData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSAttackData(BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* apArg1, int apArg2)
@@ -1191,11 +1175,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSAttackData(BSTScatterTableEnt
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1213,12 +1193,8 @@ struct BGSAttackData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 
 void* BGSAttackData_scalar_deleting_dtor(BGSAttackData* apArg1, int apArg2)
@@ -1228,11 +1204,7 @@ void* BGSAttackData_scalar_deleting_dtor(BGSAttackData* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1250,15 +1222,11 @@ struct BGSAttackDataMap
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char BGSAttackDataMap_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BGSAttackDataMap_Clear(BGSAttackDataMap*, int);
 void* BSTScatterTableBase_dtor_BGSAttackData(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSAttackDataMap_scalar_deleting_dtor(BGSAttackDataMap* apArg1, int apArg2)
 {
@@ -1269,11 +1237,7 @@ void* BGSAttackDataMap_scalar_deleting_dtor(BGSAttackDataMap* apArg1, int apArg2
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1481,7 +1445,7 @@ unsigned int ClipGeneratorData::QMirrored() {
 // @f4 0x1406a6550  bsanimation/bslinearinterpolator.h:115
 // src: PDB 1.10.155 name BSTInterpolatorData::QPtr; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint64_t BSTInterpolatorData_NiPoint3_QPtr(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[0]) & 0xfffffffffffffffe;
+    return fields[0] & 0xfffffffffffffffe;
 }
 
 // @f4 0x1406a6560  shared/ai/BGSAttackData.h:76

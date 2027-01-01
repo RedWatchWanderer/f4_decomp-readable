@@ -495,10 +495,10 @@ template void BSTEventSource<TESHitEvent>::UnregisterSink(BSTEventSink<TESHitEve
 // @f4 0x140479da0  bssystem/BSStorage.h:120
 void BSStorageDefs_StreamBuffer_Write(layout::BSStorageDefs_StreamBuffer* self, uint64_t aSize, uint64_t apData)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pHead);
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->Buffer.pPtr);
-    const uint64_t value3 = self->Capacity;
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(value1), static_cast<size_t>(((value2 - value1) + value3)), reinterpret_cast<const void*>(apData), static_cast<size_t>(aSize)));
+    const uint64_t oldHead = reinterpret_cast<uint64_t>(self->pHead);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(self->Buffer.pPtr);
+    const uint64_t capacity = self->Capacity;
+    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(oldHead), ((buffer - oldHead) + capacity), reinterpret_cast<const void*>(apData), aSize));
     self->pHead = reinterpret_cast<unsigned char*>(reinterpret_cast<uint64_t>(self->pHead) + aSize);
 }
 

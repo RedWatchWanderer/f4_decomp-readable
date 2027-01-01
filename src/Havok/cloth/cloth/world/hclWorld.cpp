@@ -1886,7 +1886,7 @@ template int hkArrayBase<hclCollidable const*>::getCapacity() const;
 // @f4 0x141dd19f0  Havok/cloth/cloth/cloth/hclClothData.inl:11
 // src: PDB 1.10.155 name hclClothData::getName; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint64_t hclClothData_getName(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[2]) & 0xfffffffffffffffe;
+    return fields[2] & 0xfffffffffffffffe;
 }
 
 // @f4 0x141dd1a00  Havok/common/base/container/array/hkarray.inl:41

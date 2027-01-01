@@ -19,7 +19,6 @@
 #include "TESForm.h"
 #include "havok_base.h"
 #include "shared/FormFactoryBase.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "hknpCollisionTypes.h"
 #include "NiAVObject.h"
 #include "shared/QueuedFile.h"
@@ -34,29 +33,10 @@
 #include "types/hkLocalFrame.h"
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1402fce40  shared/tesforms/objects/BGSStaticCollection.cpp:264
 namespace ns_BGSStaticCollection_InitItemImpl {
-class MemoryManager {
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-    static MemoryManager& GetSingleton();
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
@@ -160,8 +140,8 @@ class BSTHashMap {
 public:
     BSTHashMap() {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     uint64_t unk00;
     BSTScatterTable_BSTScatterTableBase_dtor_BGSStaticCollection<Key, Value> table;
@@ -1403,16 +1383,9 @@ template ConcreteObjectFormFactory<BGSStaticCollection, 37, 69, 9>::ConcreteObje
 
 // @f4 0x140302000  shared/tesforms/objects/BGSStaticCollection.cpp:97
 namespace ns_BGSStaticCollection_RootFacade_ctor_uint {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 static inline void* HeapAllocate(uint64_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 class Collection_BSFadeNode_ctor {
@@ -1454,128 +1427,7 @@ BGSStaticCollection::RootFacade::RootFacade(uint32_t auiHandleCount)
 }   // namespace ns_BGSStaticCollection_RootFacade_ctor_uint
 
 // @f4 0x1403023b0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor {
-
-// The base of the scrap-heap page allocators: holds the heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaScrapAllocBase {
-    // BSTObjectArenaScrapAllocBase::~BSTObjectArenaScrapAllocBase  // src: PC_PDB_2019 0x141b13890
-    ~BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
-};
-
-// The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-    // BSTObjectArenaScrapAlloc::Deallocate  // src: PC_PDB_2019 0x141b138c0
-    void Deallocate(void* block) const;
-};
-
-
-
-
-// An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
-// src: PC_PDB_2019 (class name)
-template <class T, class Allocator, uint32_t N>
-class BSTObjectArena : public Allocator {
-public:
-    // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
-    struct Page {
-        T items[N];
-        Page* next;
-    };
-
-    typedef T value_type;
-
-    ~BSTObjectArena();
-
-    void ClearFront(bool freePages);
-    void Clear(bool freePages);
-
-    // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
-};
-
-// Removes the front item; frees its page when it was the page's last item.  src: PC_PDB_2019 (method name)
-template <class T, class Allocator, uint32_t N>
-inline void BSTObjectArena<T, Allocator, N>::ClearFront(bool freePages)
-{
-    front->~T();
-    ++front;
-    Page* page = head;
-    Page** link = &page->next;
-    if (front >= reinterpret_cast<T*>(link)) {
-        Page* next = *link;
-        if (page == last) {
-            back = 0;
-            front = 0;
-            tail = &head;
-            last = 0;
-        } else {
-            front = next->items;
-        }
-        if (freePages) {
-            this->Deallocate(page);
-            head = next;
-        } else {
-            *link = this->freePages;
-            this->freePages = head;
-            head = next;
-        }
-    }
-    --size;
-}
-
-// Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 (method name)
-template <class T, class Allocator, uint32_t N>
-inline void BSTObjectArena<T, Allocator, N>::Clear(bool freePages)
-{
-    while (size) {
-        ClearFront(freePages);
-    }
-    while (head) {
-        Page* next = head->next;
-        if (head == last) {
-            back = 0;
-            front = 0;
-            tail = &head;
-            last = 0;
-        } else {
-            front = next->items;
-        }
-        if (freePages) {
-            this->Deallocate(head);
-        } else {
-            head->next = this->freePages;
-            this->freePages = head;
-        }
-        head = next;
-    }
-    last = 0;
-    back = 0;
-    front = 0;
-    tail = &head;
-    if (freePages) {
-        while (this->freePages) {
-            Page* next = this->freePages->next;
-            this->Deallocate(this->freePages);
-            this->freePages = next;
-        }
-    }
-}
-
-// Frees every item and page.  src: PC_PDB_2019 0x1403023b0
-template <>
-BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena()
-{
-    Clear(true);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x1403028a0
 namespace ns_ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_dtor {

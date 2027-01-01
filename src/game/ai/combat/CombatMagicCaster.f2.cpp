@@ -769,13 +769,12 @@ extern float fCombatMagicTacticalDuration_uValue_str;
 
 uint32_t CombatMagicCasterTargetEffect_GetCategory(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const float value41 = *reinterpret_cast<const float*>(value1 + 0x40);
-    const float value91 = fCombatMagicTacticalDuration_uValue_str;
-    if (value41 >= value91) {
+    const uint64_t magicItem = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const float duration = *reinterpret_cast<const float*>(magicItem + 0x40);
+    if (duration >= fCombatMagicTacticalDuration_uValue_str) {
         return CombatInventoryItem::TACTICAL;
     } else {
-        if (value41 != _mm_cvtss_f32(_mm_setzero_ps())) {
+        if (duration != _mm_cvtss_f32(_mm_setzero_ps())) {
             return CombatInventoryItem::SUPPORT;
         } else {
             return CombatInventoryItem::TACTICAL;

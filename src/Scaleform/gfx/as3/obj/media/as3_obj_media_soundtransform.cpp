@@ -3683,10 +3683,10 @@ struct GfxAs3Object
 // src: PDB 1.10.155
 void Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_MakeObject(void* this_, void* result, void* t)
 {
-    GfxAs3Object* v5 = reinterpret_cast<GfxAs3Object*>(Scaleform_GFx_AS3_Traits_Alloc(t));
-    GfxAs3Object* v6 = v5;
-    if (v5 != nullptr) {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(v5, t);
+    GfxAs3Object* memory = reinterpret_cast<GfxAs3Object*>(Scaleform_GFx_AS3_Traits_Alloc(t));
+    GfxAs3Object* v6 = memory;
+    if (memory != nullptr) {
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(memory, t);
         v6->unkFlag = 0;
         v6->pStaticData = (void*)Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_vftable;
         v6->pVTable = reinterpret_cast<void*>(0x408F400000000000ULL);

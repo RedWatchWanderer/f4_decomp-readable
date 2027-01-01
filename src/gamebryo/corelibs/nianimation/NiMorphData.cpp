@@ -12,6 +12,7 @@
 #include "NiObject.h"
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c3f800  gamebryo/corelibs/nianimation/NiMorphData.cpp:189
 void NiObject_LinkObject();
@@ -334,13 +335,8 @@ MorphTarget* NiMorphData_MorphTarget_ctor(MorphTarget* apThis)
 
 // @f4 0x141c3fbe0  gamebryo/corelibs/nianimation/NiMorphData.cpp:34
 namespace ns_NiMorphData_MorphTarget_dtor {
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned MemoryManager_Instance_uiinitFence;
-
 extern "C" long _InterlockedDecrement(volatile long* value);
 
-extern "C" void MemoryManager_UpdateInitState(void* buffer, void* fence);
-extern "C" void MemoryManager_Deallocate(void* buffer, void* block, int flags);
 extern "C" void BSFixedString_dtor(void* name);
 
 struct NiInterpolator {
@@ -360,9 +356,7 @@ struct MorphTarget {
 void NiMorphData_MorphTarget_dtor(MorphTarget* self) // src: PDB 1.10.155 NiMorphData::MorphTarget::~MorphTarget
 {
     void* targetVerts = self->m_aTargetVerts;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, targetVerts, 0);
+    MemoryManager::Instance().Deallocate(targetVerts, false);
 
     NiInterpolator* interpolator = self->m_spLegacyInterpolator;
     if (interpolator != nullptr) {
@@ -391,10 +385,7 @@ void NiMorphData_MorphTarget_ReplaceTargetVerts(void** slot, void* aTargetVerts)
 {
     void* old = *slot;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, false);
+    MemoryManager::Instance().Deallocate(old, false);
 
     *slot = aTargetVerts;
 }
@@ -402,30 +393,12 @@ void NiMorphData_MorphTarget_ReplaceTargetVerts(void** slot, void* aTargetVerts)
 // @f4 0x141c3fcd0  gamebryo/corelibs/nianimation/NiMorphData.cpp:56
 namespace ns_NiMorphData_MorphTarget_LoadBinary {
 // src: the import's mangled name
-class MemoryManager
-{
-public:
-    void* Allocate(uint64_t size, uint32_t alignment, bool aligned);
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 // Three floats, allocated from the game heap.
 struct NiPoint3
 {
     float x, y, z;
-    static void* operator new[](size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 
 // The raw stream under a load stream: its read function and running position.
@@ -601,71 +574,71 @@ __int64 NiMorphData_MorphTarget_vector_deleting_dtor(__int64 a0, int a1)
     int t13;
     unsigned char t18;
     unsigned char t26;
-    v1006 = (unsigned int)((unsigned int)(a1));
-    v1007 = (__int64)((__int64)(a0));
+    v1006 = (unsigned int)(a1);
+    v1007 = a0;
     t1 = (unsigned char)((unsigned char)(a1) & (unsigned char)2);
     if (t1 != (unsigned char)0) {
-        count = *(int*)((char*)((__int64)(a0)) - 8);
+        count = *(int*)((char*)(a0) - 8);
         offset = (__int64)(count);
-        v1010 = (__int64)((__int64)(a0) + (__int64)(-8));
-        offset = (__int64)((__int64)(offset << (unsigned char)5) + (__int64)8);
-        if (--count >= (int)0) {
-            v1014 = (__int64)(v1007 + offset);
+        v1010 = a0 + (__int64)(-8);
+        offset = (offset << (unsigned char)5) + (__int64)8;
+        if (--count >= 0) {
+            v1014 = v1007 + offset;
             do {
-                v1015 = (__int64)(*(__int64*)((char*)(v1014) - 40));
-                v1014 = (__int64)(v1014 - (__int64)32);
-                if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                    v1016 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                    v1017 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                    MemoryManager_UpdateInitState((__int64)(v1017), (__int64)(v1016));
+                v1015 = *(__int64*)((char*)(v1014) - 40);
+                v1014 = v1014 - (__int64)32;
+                if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                    v1016 = (__int64)MemoryManager_Instance_uiinitFence;
+                    v1017 = (__int64)MemoryManager_Instance_cbuffer;
+                    MemoryManager_UpdateInitState(v1017, v1016);
                 }
-                v1031 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                v1032 = (unsigned int)((unsigned int)0);
-                v1033 = (__int64)(v1015);
-                MemoryManager_Deallocate((__int64)(v1031), (__int64)(v1033), (int)((int)(v1032)));
-                v1047 = (__int64)(*(__int64*)((char*)(v1014) + 16));
+                v1031 = (__int64)MemoryManager_Instance_cbuffer;
+                v1032 = (unsigned int)0;
+                v1033 = v1015;
+                MemoryManager_Deallocate(v1031, v1033, (int)(v1032));
+                v1047 = *(__int64*)((char*)(v1014) + 16);
                 if (v1047 != (__int64)0) {
-                    t11 = (__int64)((__int64)&*(int*)((char*)(v1047) + 8));
+                    t11 = (__int64)&*(int*)((char*)(v1047) + 8);
                     t13 = (int)_InterlockedDecrement((long*)(t11));
-                    if (t13 == (int)0) {
-                        v1048 = (__int64)(*(__int64*)((char*)(v1047)));
+                    if (t13 == 0) {
+                        v1048 = *(__int64*)((char*)(v1047));
                         ((NiRefObject*)(v1047))->DeleteThis();
                     }
                 }
-                v1062 = (__int64)(v1014);
-                BSFixedString_dtor((__int64)(v1062));
-            } while (--count >= (int)0);
+                v1062 = v1014;
+                BSFixedString_dtor(v1062);
+            } while (--count >= 0);
         }
         t18 = (unsigned char)((unsigned char)(v1006) & (unsigned char)1);
         if (t18 != (unsigned char)0) {
-            if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                v1078 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                v1079 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                MemoryManager_UpdateInitState((__int64)(v1079), (__int64)(v1078));
+            if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                v1078 = (__int64)MemoryManager_Instance_uiinitFence;
+                v1079 = (__int64)MemoryManager_Instance_cbuffer;
+                MemoryManager_UpdateInitState(v1079, v1078);
             }
-            v1093 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            v1094 = (unsigned int)((unsigned int)0);
-            v1095 = (__int64)(v1010);
-            MemoryManager_Deallocate((__int64)(v1093), (__int64)(v1095), (int)((int)(v1094)));
+            v1093 = (__int64)MemoryManager_Instance_cbuffer;
+            v1094 = (unsigned int)0;
+            v1095 = v1010;
+            MemoryManager_Deallocate(v1093, v1095, (int)(v1094));
         }
-        v1109 = (__int64)(v1010);
-        return (__int64)(v1109);
+        v1109 = v1010;
+        return v1109;
     }
     NiMorphData_MorphTarget_dtor();
     t26 = (unsigned char)((unsigned char)(v1006) & (unsigned char)1);
     if (t26 != (unsigned char)0) {
-        if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-            v1126 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-            v1127 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            MemoryManager_UpdateInitState((__int64)(v1127), (__int64)(v1126));
+        if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+            v1126 = (__int64)MemoryManager_Instance_uiinitFence;
+            v1127 = (__int64)MemoryManager_Instance_cbuffer;
+            MemoryManager_UpdateInitState(v1127, v1126);
         }
-        v1141 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-        v1142 = (unsigned int)((unsigned int)0);
-        v1143 = (__int64)(v1007);
-        MemoryManager_Deallocate((__int64)(v1141), (__int64)(v1143), (int)((int)(v1142)));
+        v1141 = (__int64)MemoryManager_Instance_cbuffer;
+        v1142 = (unsigned int)0;
+        v1143 = v1007;
+        MemoryManager_Deallocate(v1141, v1143, (int)(v1142));
     }
-    v1157 = (__int64)(v1007);
-    return (__int64)(v1157);
+    v1157 = v1007;
+    return v1157;
 }
 }   // namespace ns_NiMorphData_MorphTarget_vector_deleting_dtor
 
@@ -681,13 +654,9 @@ struct NiMorphData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char NiMorphData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiMorphData_MorphTarget_vector_deleting_dtor(void*, int);
 
 void* NiMorphData_scalar_deleting_dtor(NiMorphData* apArg1, int apArg2)
@@ -701,11 +670,7 @@ void* NiMorphData_scalar_deleting_dtor(NiMorphData* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -560,17 +560,6 @@ void BipedAnim::RunBiped3DDetach(BSPointerHandle<TESObjectREFR> ahOwner, NiAVObj
 
 // @f4 0x1401be6d0  shared/misc/BipedAnim.cpp:707
 namespace ns_BipedAnim_InitNaked {
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-}
-
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle;
 
@@ -849,7 +838,7 @@ public:
 		if (_InterlockedDecrement(&uiRefCount) == 0)
 		{
 			this->~BipedAnim();
-			GetMemoryManager().Deallocate(this, false);
+			MemoryManager::Instance().Deallocate(this, false);
 		}
 	}
 
@@ -4346,25 +4335,6 @@ public:
     T* m_pObject;
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 class NiNode;
 class NiLight;
 class NiRTTI;
@@ -4411,7 +4381,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -4453,7 +4423,7 @@ public:
         if (_InterlockedDecrement(&uiRefCount) == 0)
         {
             this->~BipedAnim();
-            MemoryManager::GetSingleton().Deallocate(this, false);
+            MemoryManager::Instance().Deallocate(this, false);
         }
     }
     ~BipedAnim();
@@ -7392,26 +7362,7 @@ int BipedAnim_lambda_91cfe80c_operator_call(Closure* self, NiAVObject*& apBone)
 
 // @f4 0x1401c66a0  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_FindEquippedExtraDataFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned

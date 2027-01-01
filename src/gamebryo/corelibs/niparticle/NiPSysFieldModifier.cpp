@@ -7,6 +7,7 @@
 #include "NiObject.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c802f0  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:47
 namespace ns_NiPSysFieldModifier_CopyMembers {
@@ -46,7 +47,7 @@ void NiPSysFieldModifier::CopyMembers(Arg1* pkDest)
 	pkDest->m_pkFieldObj = u30;
 	pkDest->m_fMagnitude = u38;
 	pkDest->m_fAttenuation = u3c;
-	pkDest->m_bUseMaxDistance = (unsigned char)u40;
+	pkDest->m_bUseMaxDistance = u40;
 	pkDest->m_fMaxDistance = u44;
 	unsigned int u482 = m_fMaxDistanceSqr;
 	pkDest->m_fMaxDistanceSqr = u482;
@@ -94,9 +95,9 @@ void NiPSysFieldModifier_LoadBinary(NiPSysFieldModifier* self, NiStream& kStream
 	NiStream_ReadLinkID(&kStream);
 	StreamRead(&kStream, &self->m_fMagnitude, 4);
 	StreamRead(&kStream, &self->m_fAttenuation, 4);
-	char value;
-	StreamRead(&kStream, &value, 1);
-	self->m_bUseMaxDistance = value != 0;
+	char kBool;
+	StreamRead(&kStream, &kBool, 1);
+	self->m_bUseMaxDistance = kBool != 0;
 	StreamRead(&kStream, &self->m_fMaxDistance, 4);
 	self->m_fMaxDistanceSqr = self->m_fMaxDistance * self->m_fMaxDistance;
 }
@@ -118,10 +119,8 @@ unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 void NiPSysFieldModifier_LinkObject(NiPSysFieldModifier* apThis, unsigned __int64 kStream)
 {
 	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
-	unsigned __int64 v0 = linkObject;
 	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(kStream);
-	unsigned __int64 v1 = objectFromLinkID;
-	apThis->m_pkFieldObj = v1;
+	apThis->m_pkFieldObj = objectFromLinkID;
 }
 }   // namespace ns_NiPSysFieldModifier_LinkObject
 
@@ -345,10 +344,6 @@ NiPSysFieldModifier* NiPSysFieldModifier_ctor(NiPSysFieldModifier* apThis)
 }   // namespace ns_NiPSysFieldModifier_ctor
 
 // @f4 0x141c807a0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -356,11 +351,7 @@ void* NiPSysFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

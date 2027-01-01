@@ -14,6 +14,7 @@
 #include "types/GameScript_Store.h"
 #include "enums/BSStorageDefs.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413580b0  game/script/BGSGameScriptStore.cpp:222
 namespace ns_GameScript_Store_dtor {
@@ -97,13 +98,12 @@ bool Object::GameScript_Store_GetIsEOS()
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t GameScript_Store_GetSize(char* self)
 {
-    uint8_t result2 = reinterpret_cast<GameScript::Store*>(self)->GetIsOpen();
-    if (result2 != 0) {
-        uint8_t result4 = reinterpret_cast<GameScript::Store*>(self)->GetIsGood();
-        if (result4 != 0) {
-            char* value5 = *reinterpret_cast<char**>((self + 0x28));
-            uint32_t value6 = *reinterpret_cast<uint32_t*>((value5 + 0x8));
-            return value6;
+    uint8_t isOpen = reinterpret_cast<GameScript::Store*>(self)->GetIsOpen();
+    if (isOpen != 0) {
+        uint8_t isGood = reinterpret_cast<GameScript::Store*>(self)->GetIsGood();
+        if (isGood != 0) {
+            char* stream = *reinterpret_cast<char**>((self + 0x28));
+            return *reinterpret_cast<uint32_t*>((stream + 0x8));
         }
         return 0;
     }
@@ -340,25 +340,6 @@ BSStorageDefs::ErrorCode GameScript::Store::Read(size_t auiNumBytes, uint8_t *au
 
 // @f4 0x141358650  game/script/BGSGameScriptStore.cpp:46
 namespace ns_GameScript_ConvertObjNameToPath {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    ScrapHeap* GetThreadScrapHeap();
-};
-
 namespace BSResource {
     unsigned int QPathSeparator();
 }
@@ -370,13 +351,13 @@ namespace GameScript {
             const char* sfirstPositionChar = strchr(asObjName, ':');
             if (sfirstPositionChar) {
                 const uint32_t len = static_cast<uint32_t>(strlen(asObjName));
-                char* seditableBuffer = static_cast<char*>(MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(len + 1, 8));
+                char* seditableBuffer = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(len + 1, 8));
                 strcpy_s(seditableBuffer, len + 1, asObjName);
-                for (char* p = seditableBuffer + (sfirstPositionChar - asObjName); p; p = strchr(p, ':')) {
-                    *p = static_cast<char>(BSResource::QPathSeparator());
+                for (char* scurrentDelimiter = seditableBuffer + (sfirstPositionChar - asObjName); scurrentDelimiter; scurrentDelimiter = strchr(scurrentDelimiter, ':')) {
+                    *scurrentDelimiter = static_cast<char>(BSResource::QPathSeparator());
                 }
                 arsObjPath = seditableBuffer;
-                MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(seditableBuffer);
+                MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(seditableBuffer);
             } else {
                 arsObjPath = asObjName;
             }
@@ -520,13 +501,6 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 
 // @f4 0x141358ab0
 namespace ns_BSScript_IStore_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BSStorage_dtor(void* object);
 
@@ -545,9 +519,7 @@ namespace BSScript
 	{
 		this->IStore::~IStore();
 		if (flags & 1) {
-			if (MemoryManager_Instance_uiinitFence != 2)
-				MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-			MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+			MemoryManager::Instance().Deallocate(this, false);
 		}
 		return this;
 	}
@@ -555,22 +527,14 @@ namespace BSScript
 }   // namespace ns_BSScript_IStore_scalar_deleting_dtor
 
 // @f4 0x141358b10
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void GameScript_Store_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* GameScript_Store_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     GameScript_Store_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

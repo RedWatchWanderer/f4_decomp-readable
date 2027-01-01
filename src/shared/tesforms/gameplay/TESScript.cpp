@@ -278,7 +278,6 @@ struct ScopedAllocationContext {
     uint32_t previous;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
@@ -394,12 +393,6 @@ struct ScriptLocals
     void ClearVariableList();  // src: PDB 1.10.155
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];  // allocator state
-extern unsigned MemoryManager_Instance_uiinitFence;         // allocator init fence
-
-void MemoryManager_UpdateInitState(char* initialized, unsigned* pFence);
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
-
 void BSSimpleList_SCRIPT_LOCAL_dtor(BSSimpleList<SCRIPT_LOCAL*>* node);
 
 // Empties the variable list, freeing every stored value and the list nodes.
@@ -419,25 +412,19 @@ void ScriptLocals::ClearVariableList()
                 node->m_item = next->m_item;
                 next->m_pkNext = nullptr;
                 BSSimpleList_SCRIPT_LOCAL_dtor(next);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState((char*)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, next, false);
+                MemoryManager::Instance().Deallocate(next, false);
             }
             else
             {
                 node->m_item = nullptr;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState((char*)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, local, false);
+            MemoryManager::Instance().Deallocate(local, false);
         }
         BSSimpleList<SCRIPT_LOCAL*>* headNode = m_pLocalList;
         if (headNode != nullptr)
         {
             BSSimpleList_SCRIPT_LOCAL_dtor(headNode);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState((char*)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, headNode, false);
+            MemoryManager::Instance().Deallocate(headNode, false);
         }
         m_pLocalList = nullptr;
     }
@@ -446,13 +433,8 @@ void ScriptLocals::ClearVariableList()
 
 // @f4 0x1404e0ce0  shared/tesforms/gameplay/TESScript.cpp:353
 namespace ns_ScriptLocals_CopyActionList {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 static inline void *AllocateSmall() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Instance_cbuffer.Allocate(16, 0, false);
+  return MemoryManager::Instance().Allocate(16, 0, false);
 }
 
 struct ACTION_OBJECT {
@@ -739,19 +721,6 @@ bool ScriptLocals::IsReferenceVariable(uint32_t auiID)
 // @f4 0x1404e1320  shared/tesforms/gameplay/TESScript.cpp:594
 namespace ns_ScriptLocals_LoadGame {
 
-// src: symbol map (MemoryManager::UpdateInitState)
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);
-extern MemoryManager MemoryManager_Instance_cbuffer;     // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;          // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // src: PC_PDB_2019 (ACTION_OBJECT)
 struct ACTION_OBJECT
 {
@@ -848,7 +817,7 @@ void ScriptLocals::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     bool bhasScriptEffectData = false;
     apLoadGameBuffer->LoadDataEndian(&bhasScriptEffectData, 1, 1);
     if (bhasScriptEffectData) {
-        m_pScriptEffectData = (SCRIPT_EFFECT_DATA*)GetMemoryManager().Allocate(sizeof(SCRIPT_EFFECT_DATA), 0, false);
+        m_pScriptEffectData = (SCRIPT_EFFECT_DATA*)MemoryManager::Instance().Allocate(sizeof(SCRIPT_EFFECT_DATA), 0, false);
         apLoadGameBuffer->LoadDataEndian(m_pScriptEffectData, sizeof(SCRIPT_EFFECT_DATA), 1);
     }
     bool bonLoadFlagSet = false;
@@ -920,9 +889,7 @@ void ScriptLocals::Revert(BGSLoadFormBuffer* buffer)
     void* effectData = m_pScriptEffectData;
     if (effectData != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, effectData, 0);
+        MemoryManager::Instance().Deallocate(effectData, false);
     }
     m_pScriptEffectData = nullptr;
 }
@@ -1083,12 +1050,8 @@ void Script::InitializeData()
 // @f4 0x1404e1780  shared/tesforms/gameplay/TESScript.cpp:707
 namespace ns_Script_ClearData {
 // Globals guarded by the engine's global object lock.
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // Engine helpers.
-void MemoryManager_UpdateInitState(BSSpinLock* lock, uint32_t* state);
-void MemoryManager_Deallocate(BSSpinLock* lock, void* value, int flags);
 void Script_ClearVariableList(void* script);
 void Script_ClearAllReferenceObjects(void* script);
 
@@ -1111,16 +1074,10 @@ struct Script {
 void Script::ReleaseReferences()
 {
     void* ref = m_data;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, 0);
+    MemoryManager::Instance().Deallocate(ref, false);
 
     ref = m_text;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, 0);
+    MemoryManager::Instance().Deallocate(ref, false);
 
     Script_ClearVariableList(this);
     return Script_ClearAllReferenceObjects(this);
@@ -1146,14 +1103,14 @@ void Script_Init(uint8_t* self, uint8_t* apCompileData)
     if ((uint8_t)((uint8_t)(((fields::Script *)self)->iFormFlags >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0) {
         ((Script *)self)->InitItemImpl();
     }
-    if ((uint16_t)((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen == (uint16_t)0xffff) {
+    if (((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen == (uint16_t)0xffff) {
         v0 = ((uint64_t)(uint32_t)((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen | 0xffffffffffffffffull);
         do {
             v0 = (v0 + (uint64_t)1);
-        } while (*(uint8_t*)(((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString + v0)) != (uint8_t)0x0);
+        } while (*((uint8_t*)*(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString + v0) != (uint8_t)0x0);
         v1 = v0;
     } else {
-        v1 = (uint64_t)(uint32_t)(uint16_t)((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen;
+        v1 = (uint64_t)(uint32_t)((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen;
     }
     if ((uint32_t)v1 == 0) {
         ((Script *)self)->SetDelete(true);
@@ -1317,19 +1274,6 @@ bool Script::NeedsUpdate(ScriptCompileData* apCompileData)
 
 // @f4 0x1404e1b60  shared/tesforms/gameplay/TESScript.cpp:753
 namespace ns_Script_CopyResultScript {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initState);
-
-// Returns the heap, setting it up on first use.
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // The counters copied as one block.
 struct SCRIPT_HEADER {
     struct Pair {
@@ -1390,7 +1334,7 @@ void Script::Script_CopyResultScript(Script* apScriptToCopy)
         } else {
             void* block = m_text;
             if (block) {
-                GetMemoryManager().Deallocate(block, false);
+                MemoryManager::Instance().Deallocate(block, false);
             }
             m_text = 0;
         }
@@ -1401,13 +1345,6 @@ void Script::Script_CopyResultScript(Script* apScriptToCopy)
 
 // @f4 0x1404e1c60  shared/tesforms/gameplay/TESScript.cpp:966
 namespace ns_Script_SetCompileData {
-void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t a3, uint32_t a4);
-
-extern char MemoryManager_Instance_cbuffer[];
-extern BSSpinLock MemoryManager_Instance_uiinitFence;
-
 struct Script {
     uint64_t unk00, SourceFiles, unk10, unk18, unk20;
     uint32_t m_header_dataSize;
@@ -1420,17 +1357,13 @@ struct Script {
 void Script::SetCompileData(uint32_t auiDataSize, const void* apCompileData)
 {
     auto old = m_data;
-    if (MemoryManager_Instance_uiinitFence.owningThread != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, false);
+    MemoryManager::Instance().Deallocate(old, false);
     m_data = nullptr;
     m_header_dataSize = auiDataSize;
     if (auiDataSize == 0)
         return;
     size_t size = auiDataSize;
-    if (MemoryManager_Instance_uiinitFence.owningThread != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* block = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    void* block = MemoryManager::Instance().Allocate(size, 0, false);
     memset(block, 0, size);
     m_data = block;
     memcpy(block, apCompileData, m_header_dataSize);
@@ -1697,27 +1630,6 @@ namespace ns_Script_SetText {
 // src: PC_PDB_2019 0x1404e2250
 // void Script::SetText(const char* newText): replaces the script's source text with a copy of newText.
 
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 // src: PC_PDB_2019 (Script : TESForm); only the field this function uses.
 class Script
 {
@@ -1733,11 +1645,11 @@ void Script::SetText(const char* newText)
 {
     char* oldText = m_text;
     if (oldText)
-        MemoryManager::GetSingleton().Deallocate(oldText, false);
+        MemoryManager::Instance().Deallocate(oldText, false);
     if (newText) {
         size_t length = strlen(newText);
         size_t size = length + 1;
-        char* copy = (char*)MemoryManager::GetSingleton().Allocate(size, 0, false);
+        char* copy = (char*)MemoryManager::Instance().Allocate(size, 0, false);
         memset(copy, 0, size);
         m_text = copy;
         memcpy(copy, newText, length);
@@ -1851,13 +1763,6 @@ struct Script {
 };
 
 extern __declspec(thread) int etMemContextS;   // per-thread marker at .tls + 0x9c0
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::Allocate  // src: PDB 1.10.155
-extern void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign, bool aClear);
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
 
 // Saves the thread-local marker on construction; the caller restores it when done.
 struct Marker {
@@ -1874,9 +1779,7 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
 {
     Marker marker;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* pHeadMem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (unsigned)sizeof(BSSimpleList<SCRIPT_LOCAL*>), 0, false);
+    void* pHeadMem = MemoryManager::Instance().Allocate((unsigned)sizeof(BSSimpleList<SCRIPT_LOCAL*>), 0, false);
     BSSimpleList<SCRIPT_LOCAL*>* pNewList;
     if (pHeadMem != nullptr) {
         pNewList = (BSSimpleList<SCRIPT_LOCAL*>*)pHeadMem;
@@ -1894,9 +1797,7 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
                 break;
             pList = pList->m_pkNext;
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* pLocalMem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (unsigned)sizeof(SCRIPT_LOCAL), 0, false);
+            void* pLocalMem = MemoryManager::Instance().Allocate((unsigned)sizeof(SCRIPT_LOCAL), 0, false);
             if (pLocalMem != nullptr) {
                 SCRIPT_LOCAL* pLocal = (SCRIPT_LOCAL*)pLocalMem;
                 pLocal->bIsInteger = pVar->data.bIsInteger;
@@ -1908,9 +1809,7 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
                     pLast = pLast->m_pkNext;
 
                 if (pLast->m_item != nullptr) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    void* pNodeMem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (unsigned)sizeof(BSSimpleList<SCRIPT_LOCAL*>), 0, false);
+                    void* pNodeMem = MemoryManager::Instance().Allocate((unsigned)sizeof(BSSimpleList<SCRIPT_LOCAL*>), 0, false);
                     BSSimpleList<SCRIPT_LOCAL*>* pNode;
                     if (pNodeMem != nullptr) {
                         pNode = (BSSimpleList<SCRIPT_LOCAL*>*)pNodeMem;
@@ -2150,22 +2049,11 @@ char Script_FindVariable(LookupList* list, const char* name, uint32_t* outId)
 // @f4 0x1404e3090  shared/tesforms/gameplay/TESScript.cpp:1393
 namespace ns_Script_CopyReferencedObjectList {
 class BSString;
-class MemoryManager;
 void Script_CopyReferencedObjectList(uint8_t *a1, uint8_t *a2,uint8_t *a3);
 class BSString {
 public:
     bool Set(char const *, unsigned __int64);
 };
-class MemoryManager {
-    friend void Script_CopyReferencedObjectList(uint8_t *a1, uint8_t *a2,uint8_t *a3);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToList,uint8_t *apOwner)
 {
@@ -2173,15 +2061,12 @@ void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToLis
     int64_t v2;
     uint8_t *v3;
     uint8_t *self;
-    uint64_t *v4;
+    uint64_t *memory;
     char *v5;
 
     if (pCopyToList != nullptr) {
         for (; (pCopyFromList != nullptr && (*(int64_t *)(pCopyFromList + 8) != 0 || (*(int64_t *)pCopyFromList != 0))); pCopyFromList = *(uint8_t **)(pCopyFromList + 8)) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            self = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
+            self = ((uint8_t *)(MemoryManager::Instance().Allocate(0x20, 0, false)));
             if (self != nullptr) {
                 v1 = *(int64_t **)pCopyFromList;
                 *(uint64_t *)self = 0;
@@ -2200,15 +2085,12 @@ void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToLis
                     v2 = *(int64_t *)(v3 + 8);
                 }
                 if (*(int64_t *)v3 != 0) {
-                    if (MemoryManager_Instance_uiinitFence != 2) {
-                        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-                    }
-                    v4 = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false))));
+                    memory = (uint64_t *)(((uint8_t *)(MemoryManager::Instance().Allocate(0x10, 0, false))));
                     uint64_t *node;
-                    if (v4 != nullptr) {
-                        v4[0] = (uint64_t)(self);
-                        v4[1] = 0;
-                        node = v4;
+                    if (memory != nullptr) {
+                        memory[0] = (uint64_t)(self);
+                        memory[1] = 0;
+                        node = memory;
                     }
                     else {
                         node = nullptr;
@@ -3414,7 +3296,6 @@ extern "C" __declspec(dllimport) void EnterCriticalSection(CRITICAL_SECTION* cs)
 extern "C" __declspec(dllimport) void LeaveCriticalSection(CRITICAL_SECTION* cs);
 extern "C" void BSSimpleList_TESObjectREFR_RemoveAll(BSSimpleList<TESObjectREFR*>* list, void* fn, void* arg);   // RemoveAll
 extern "C" bool Script_IsPendingEnabledReference(TESObjectREFR* ref);                                      // IsPendingEnabledReference
-extern "C" void* MemoryManager_Allocate(void* cbuffer, size_t size, unsigned int flags, bool clear);
 extern "C" void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool clear);
 extern "C" void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* fence);
 
@@ -3468,9 +3349,7 @@ void Script::AddPendingEnabledReference(TESObjectREFR* apRef)
 
         if (!Script_IsPendingEnabledReference(apRef)) {
             if (Script_ReferencesToEnable) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                BSSimpleList<TESObjectREFR*>* fresh = static_cast<BSSimpleList<TESObjectREFR*>*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false));
+                BSSimpleList<TESObjectREFR*>* fresh = static_cast<BSSimpleList<TESObjectREFR*>*>(MemoryManager::Instance().Allocate(0x10, 0, false));
                 if (fresh) {
                     fresh->m_item = Script_ReferencesToEnable;
                     fresh->m_pkNext = 0;
@@ -3600,11 +3479,7 @@ EnterCriticalSection(CriticalSection *);
 extern "C" __declspec(dllimport) void __stdcall
 LeaveCriticalSection(CriticalSection *);
 extern CriticalSection Script_ScriptRefListCrit;
-extern int MemoryManager_Instance_uiinitFence;
 struct GameHeap;
-extern GameHeap MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(GameHeap *, int *);
-extern void MemoryManager_Deallocate(GameHeap *, void *, bool);
 struct BSSimpleList_TESObjectREFR_ptr;
 extern void BSSimpleList_TESObjectREFR_RemoveAll(BSSimpleList_TESObjectREFR_ptr *, void *, void *);
 struct BSSimpleList_TESObjectREFR_ptr {
@@ -3612,9 +3487,7 @@ struct BSSimpleList_TESObjectREFR_ptr {
   BSSimpleList_TESObjectREFR_ptr *m_pkNext;
   ~BSSimpleList_TESObjectREFR_ptr() { BSSimpleList_TESObjectREFR_RemoveAll(this, 0, 0); }
   void operator delete(void *memory) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
   }
 };
 extern BSSimpleList_TESObjectREFR_ptr Script_ReferencesToEnable, Script_ReferencesToDisable, Script_ReferencesToFadeDisable, Script_ReferencesToDelete;
@@ -3747,10 +3620,6 @@ extern "C" __declspec(dllimport) void __stdcall
 LeaveCriticalSection(CriticalSection *);
 extern CriticalSection Script_ScriptRefListCrit;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
-
 struct SceneState;
 struct SceneTable {
   void (*base[6])();
@@ -3789,9 +3658,7 @@ void BSSimpleList_TESObjectREFR_RemoveAll(ReferenceList *, void *, void *);
 static inline void releaseNode(ReferenceList *node) {
   node->m_pkNext = 0;
   BSSimpleList_TESObjectREFR_RemoveAll(node, 0, 0);
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(node, false);
+  MemoryManager::Instance().Deallocate(node, false);
 }
 static inline void popFront(ReferenceList &head) {
   ReferenceList *second = head.m_pkNext;
@@ -4053,18 +3920,12 @@ extern "C"
     bool BSSimpleList_SCRIPT_REFERENCED_OBJECT_IsEmpty(BSSimpleList<SCRIPT_REFERENCED_OBJECT*>* apList);
     void BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(BSSimpleList<SCRIPT_REFERENCED_OBJECT*>* apNode,
                        void* apCallback, void* apParam);
-    void MemoryManager_Deallocate(char* apManager, void* apMemory, bool abUnknown);
-    void MemoryManager_UpdateInitState(char* apManager, unsigned int* apInitState);
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
     extern __declspec(thread) Script* Script_pLastRefSearchScript;
 }
 
 inline void FreeMemory(void* apMemory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apMemory, false);
+    MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
 void Script::ClearAllReferenceObjects()
@@ -4342,26 +4203,7 @@ bool TESScript_lambda_18903b99_helper_func_cdecl(ManagedObject* const& aHandle)
 
 // @f4 0x1404e5980  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_BSContainer_ForEachResult_cdecl_TESForm {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -4500,11 +4342,6 @@ SCRIPT_REFERENCED_OBJECT* SCRIPT_REFERENCED_OBJECT::SCRIPT_REFERENCED_OBJECT_cto
 
 // @f4 0x1404e5bb0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_ACTION_OBJECT_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_ACTION_OBJECT_dtor(ListNode* list)
 {
@@ -4514,9 +4351,7 @@ void BSSimpleList_ACTION_OBJECT_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_ACTION_OBJECT_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -4528,12 +4363,6 @@ void BSSimpleList_ACTION_OBJECT_dtor(ListNode* list)
 namespace ns_BSSimpleList_SCRIPT_LOCAL_dtor {
 // BSSimpleList_SCRIPT_LOCAL_dtor: clears a singly linked list, unlinking and freeing every node after the head
 // to the pool, then empties the head item.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 struct BSSimpleList_SCRIPT_LOCAL_ptr
 {
@@ -4551,10 +4380,7 @@ void BSSimpleList_SCRIPT_LOCAL_ptr::BSSimpleList_SCRIPT_LOCAL_dtor()
         BSSimpleList_SCRIPT_LOCAL_ptr* node = m_pkNext;
         if (node) {
             node->BSSimpleList_SCRIPT_LOCAL_dtor();
-            if (MemoryManager_Instance_uiinitFence.state != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         m_pkNext = following;
     }
@@ -4564,11 +4390,6 @@ void BSSimpleList_SCRIPT_LOCAL_ptr::BSSimpleList_SCRIPT_LOCAL_dtor()
 
 // @f4 0x1404e5cf0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(ListNode* list)
 {
@@ -4578,9 +4399,7 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -4590,11 +4409,6 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(ListNode* list)
 
 // @f4 0x1404e5d90  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_ScriptVariable_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_ScriptVariable_dtor(ListNode* list)
 {
@@ -4604,9 +4418,7 @@ void BSSimpleList_ScriptVariable_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_ScriptVariable_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -4661,21 +4473,12 @@ ConcreteFormFactory<Script, 22>::~ConcreteFormFactory()
 namespace ns_SCRIPT_REFERENCED_OBJECT_dtor {
 struct SCRIPT_REFERENCED_OBJECT { layout::BSStringT_char_DynamicMemoryManagementPol cEditorID; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void SCRIPT_REFERENCED_OBJECT_dtor(SCRIPT_REFERENCED_OBJECT* apArg1)
 {
     void* obj = apArg1->cEditorID.pString;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         apArg1->cEditorID.pString = nullptr;
     }
 }
@@ -4689,19 +4492,12 @@ struct ScriptVariable
     void* cName_pString;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* counter);
-
 void ScriptVariable_dtor(ScriptVariable* object)
 {
     void* allocation = object->cName_pString;
     if (allocation != NULL)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
         object->cName_pString = NULL;
     }
 }
@@ -4722,13 +4518,7 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_operator_assign(uint64_t se
 
 // @f4 0x1404e5f80
 namespace ns_BSSimpleList_ACTION_OBJECT_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSSimpleList_ACTION_OBJECT_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSSimpleList_ACTION_OBJECT_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4736,9 +4526,7 @@ void* BSSimpleList_ACTION_OBJECT_scalar_deleting_dtor(void* object, uint32_t fla
     BSSimpleList_ACTION_OBJECT_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4746,13 +4534,7 @@ void* BSSimpleList_ACTION_OBJECT_scalar_deleting_dtor(void* object, uint32_t fla
 
 // @f4 0x1404e5fe0
 namespace ns_BSSimpleList_SCRIPT_LOCAL_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSSimpleList_SCRIPT_LOCAL_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSSimpleList_SCRIPT_LOCAL_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4760,9 +4542,7 @@ void* BSSimpleList_SCRIPT_LOCAL_scalar_deleting_dtor(void* object, uint32_t flag
     BSSimpleList_SCRIPT_LOCAL_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4770,14 +4550,8 @@ void* BSSimpleList_SCRIPT_LOCAL_scalar_deleting_dtor(void* object, uint32_t flag
 
 // @f4 0x1404e6040
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_scalar_deleting_dtor {
-struct MemoryManager;
 struct ConditionList;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 void BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(ConditionList* object, void (*cleanup)(void*, void*), void* context);
 
 ConditionList* BSSimpleList_SCRIPT_REFERENCED_OBJECT_scalar_deleting_dtor(ConditionList* object, uint32_t deletionFlags)
@@ -4785,9 +4559,7 @@ ConditionList* BSSimpleList_SCRIPT_REFERENCED_OBJECT_scalar_deleting_dtor(Condit
     BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(object, nullptr, nullptr);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4795,10 +4567,6 @@ ConditionList* BSSimpleList_SCRIPT_REFERENCED_OBJECT_scalar_deleting_dtor(Condit
 
 // @f4 0x1404e60a0
 namespace ns_BSSimpleList_ScriptVariable_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 extern void BSSimpleList_ScriptVariable_RemoveAll(void*, int, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
@@ -4813,10 +4581,7 @@ Cls* Cls::BSSimpleList_ScriptVariable_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_ScriptVariable_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -4825,10 +4590,6 @@ Cls* Cls::BSSimpleList_ScriptVariable_scalar_deleting_dtor(int flags)
 // @f4 0x1404e6100
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_Script_22_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -4850,10 +4611,7 @@ ConcreteFormFactory<Script, 22>* ConcreteFormFactory_Script_22_scalar_deleting_d
 {
     object->ConcreteFormFactory<Script, 22>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4863,10 +4621,6 @@ ConcreteFormFactory<Script, 22>* ConcreteFormFactory_Script_22_scalar_deleting_d
 // @f4 0x1404e6170
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_Script_22_66_9_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -4888,10 +4642,7 @@ ConcreteFormFactory<Script, 22>* ConcreteObjectFormFactory_Script_22_66_9_scalar
 {
     object->ConcreteFormFactory<Script, 22>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4930,11 +4681,7 @@ SCRIPT_REFERENCED_OBJECT* SCRIPT_REFERENCED_OBJECT_scalar_deleting_dtor(SCRIPT_R
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4943,14 +4690,10 @@ SCRIPT_REFERENCED_OBJECT* SCRIPT_REFERENCED_OBJECT_scalar_deleting_dtor(SCRIPT_R
 // @f4 0x1404e6280
 namespace ns_Script_scalar_deleting_dtor {
 extern const void* Script_vftable[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
 extern void Script_ClearData(void* script);
 extern void BSSimpleList_ScriptVariable_dtor(void* member);
 extern void BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(void* member);
 extern void TESForm_dtor(void* script);
-extern void MemoryManager_UpdateInitState(void* allocator, unsigned int* state);
-extern void MemoryManager_Deallocate(void* allocator, void* memory, bool aligned);
 
 // src: RTTI Script; reasoned deleting-destructor name.
 void* DestroyScriptAndOptionallyFree(void* script, unsigned int flags)
@@ -4961,9 +4704,7 @@ void* DestroyScriptAndOptionallyFree(void* script, unsigned int flags)
     BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(static_cast<char*>(script) + 0x60);
     TESForm_dtor(script);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, script, false);
+        MemoryManager::Instance().Deallocate(script, false);
     }
     return script;
 }
@@ -4972,12 +4713,6 @@ void* DestroyScriptAndOptionallyFree(void* script, unsigned int flags)
 // @f4 0x1404e6300
 namespace ns_ScriptVariable_scalar_deleting_dtor {
 class HeapManager;
-
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
-void MemoryManager_Deallocate(HeapManager* manager, void* memory, bool alignedBlock);
 
 struct ScriptVariable {
     uint64_t unk00;
@@ -4992,15 +4727,11 @@ ScriptVariable* ScriptVariable::ScriptVariable_scalar_deleting_dtor(uint32_t fla
 {
     void* memory = cName_pString;
     if (memory) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
         cName_pString = 0;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5008,12 +4739,6 @@ ScriptVariable* ScriptVariable::ScriptVariable_scalar_deleting_dtor(uint32_t fla
 
 // @f4 0x1404e63a0  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_ACTION_OBJECT_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_ACTION_OBJECT_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -5030,10 +4755,7 @@ void BSSimpleList_ACTION_OBJECT_AddHead(ValueChainNode* head, void** item, Value
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -5044,12 +4766,6 @@ void BSSimpleList_ACTION_OBJECT_AddHead(ValueChainNode* head, void** item, Value
 
 // @f4 0x1404e6440  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_ACTION_OBJECT_AddTail {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 // BSSimpleList<T*> node: the item and the next node.
 struct BSSimpleList_ACTION_OBJECT_ptr {
     explicit BSSimpleList_ACTION_OBJECT_ptr(void* const& value)
@@ -5084,11 +4800,7 @@ void BSSimpleList_ACTION_OBJECT_ptr::BSSimpleList_ACTION_OBJECT_AddTail(void* co
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_ACTION_OBJECT_ptr), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_ACTION_OBJECT_ptr), 0, false);
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_ACTION_OBJECT_ptr(item) : NULL;
         return;
     }
@@ -5098,12 +4810,6 @@ void BSSimpleList_ACTION_OBJECT_ptr::BSSimpleList_ACTION_OBJECT_AddTail(void* co
 
 // @f4 0x1404e6510  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_SCRIPT_LOCAL_AddTail {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 // BSSimpleList<T*> node: the item and the next node.
 struct BSSimpleList_SCRIPT_LOCAL_ptr {
     explicit BSSimpleList_SCRIPT_LOCAL_ptr(void* const& value)
@@ -5138,11 +4844,7 @@ void BSSimpleList_SCRIPT_LOCAL_ptr::BSSimpleList_SCRIPT_LOCAL_AddTail(void* cons
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_SCRIPT_LOCAL_ptr), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_SCRIPT_LOCAL_ptr), 0, false);
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_SCRIPT_LOCAL_ptr(item) : NULL;
         return;
     }
@@ -5152,12 +4854,6 @@ void BSSimpleList_SCRIPT_LOCAL_ptr::BSSimpleList_SCRIPT_LOCAL_AddTail(void* cons
 
 // @f4 0x1404e65e0  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_AddTail {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 // BSSimpleList<T*> node: the item and the next node.
 struct BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr {
     explicit BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr(void* const& value)
@@ -5192,11 +4888,7 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr::BSSimpleList_SCRIPT_REFERENCED_O
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr), 0, false);
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr(item) : NULL;
         return;
     }
@@ -5206,12 +4898,6 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr::BSSimpleList_SCRIPT_REFERENCED_O
 
 // @f4 0x1404e66b0  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_ScriptVariable_AddTail {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 // BSSimpleList<T*> node: the item and the next node.
 struct BSSimpleList_ScriptVariable_ptr {
     explicit BSSimpleList_ScriptVariable_ptr(void* const& value)
@@ -5246,11 +4932,7 @@ void BSSimpleList_ScriptVariable_ptr::BSSimpleList_ScriptVariable_AddTail(void* 
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_ScriptVariable_ptr), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_ScriptVariable_ptr), 0, false);
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_ScriptVariable_ptr(item) : NULL;
         return;
     }
@@ -5260,14 +4942,9 @@ void BSSimpleList_ScriptVariable_ptr::BSSimpleList_ScriptVariable_AddTail(void* 
 
 // @f4 0x1404e6790  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_Script_22_Create {
-class MemoryManager;
 class Script;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern Script* Script_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -5284,12 +4961,9 @@ public:
 Script* ConcreteFormFactory<Script, static_cast<ENUM_FORM_ID>(22)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x80;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return Script_ctor(storage);
     }
@@ -5925,10 +5599,6 @@ void BSSimpleList_SCRIPT_LOCAL_RemoveAll(BSSimpleList_SCRIPT_LOCAL_ptr* list, No
 
 // @f4 0x1404e6cb0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int32_t* a_state);
-
 struct BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr
 {
     void* m_item;      // 00
@@ -5947,10 +5617,7 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr::BSSimpleList_SCRIPT_REFERENCED_O
             apDeallocateFn(m_pkNext, apArg);
         } else if (BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr* doomed = m_pkNext) {
             doomed->BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(doomed, false);
+            MemoryManager::Instance().Deallocate(doomed, false);
         }
         m_pkNext = pkSave;
     }
@@ -5960,10 +5627,6 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr::BSSimpleList_SCRIPT_REFERENCED_O
 
 // @f4 0x1404e6d80  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_ScriptVariable_RemoveAll {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int32_t* a_state);
-
 struct BSSimpleList_ScriptVariable_ptr
 {
     void* m_item;      // 00
@@ -5982,10 +5645,7 @@ void BSSimpleList_ScriptVariable_ptr::BSSimpleList_ScriptVariable_RemoveAll(void
             apDeallocateFn(m_pkNext, apArg);
         } else if (BSSimpleList_ScriptVariable_ptr* doomed = m_pkNext) {
             doomed->BSSimpleList_ScriptVariable_RemoveAll(0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(doomed, false);
+            MemoryManager::Instance().Deallocate(doomed, false);
         }
         m_pkNext = pkSave;
     }
@@ -5999,17 +5659,6 @@ namespace ns_BSSimpleList_ACTION_OBJECT_RemoveHead {
 // link move into the head, and that node is handed to the given deleter (with its context) or, without one, destroyed
 // (BSSimpleList_ACTION_OBJECT_dtor) and its memory returned to the heap. An empty list just clears the head's item. The list and its
 // nodes are private stand-ins in own words; MemoryManager::Deallocate is bound by name.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 struct BSSimpleList_ACTION_OBJECT_ptr
 {
@@ -6043,7 +5692,7 @@ void SimpleList::BSSimpleList_ACTION_OBJECT_RemoveHead(NodeDeleter apDeallocateF
         else
         {
             BSSimpleList_ACTION_OBJECT_dtor(pkNext);
-            GetMemoryManager().Deallocate(pkNext, false);
+            MemoryManager::Instance().Deallocate(pkNext, false);
         }
     }
     else
@@ -6061,11 +5710,7 @@ struct BSSimpleList_SCRIPT_LOCAL_ptr
     BSSimpleList_SCRIPT_LOCAL_ptr* m_pkNext;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 void BSSimpleList_SCRIPT_LOCAL_dtor(BSSimpleList_SCRIPT_LOCAL_ptr* node);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 typedef void (*ReleaseNode)(BSSimpleList_SCRIPT_LOCAL_ptr* node, void* context);
 
@@ -6082,11 +5727,7 @@ void BSSimpleList_SCRIPT_LOCAL_RemoveHead(BSSimpleList_SCRIPT_LOCAL_ptr* head, R
             return apDeallocateFn(pkNext, apArg);
         }
         BSSimpleList_SCRIPT_LOCAL_dtor(pkNext);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
+        return MemoryManager::Instance().Deallocate(pkNext, false);
     }
     head->m_item = 0;
 }
@@ -6112,11 +5753,6 @@ struct NodePool;
 typedef void (*NodeCallback)(BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr* node, void* context);
 
 void BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr* node, int arg1, int arg2);
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
-
-extern NodePool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
@@ -6134,9 +5770,7 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveHead(ItemList* list, NodeCallba
         else
         {
             BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(pkNext, 0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
+            MemoryManager::Instance().Deallocate(pkNext, false);
         }
     }
     else
@@ -6166,11 +5800,6 @@ struct NodePool;
 typedef void (*NodeCallback)(BSSimpleList_ScriptVariable_ptr* node, void* context);
 
 void BSSimpleList_ScriptVariable_RemoveAll(BSSimpleList_ScriptVariable_ptr* node, int arg1, int arg2);
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
-
-extern NodePool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_ScriptVariable_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
@@ -6188,9 +5817,7 @@ void BSSimpleList_ScriptVariable_RemoveHead(ItemList* list, NodeCallback apDeall
         else
         {
             BSSimpleList_ScriptVariable_RemoveAll(pkNext, 0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
+            MemoryManager::Instance().Deallocate(pkNext, false);
         }
     }
     else

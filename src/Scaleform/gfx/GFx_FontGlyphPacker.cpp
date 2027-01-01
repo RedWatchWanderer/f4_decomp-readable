@@ -704,14 +704,14 @@ FontGlyphPacker* Scaleform_GFx_FontGlyphPacker_ctor(FontGlyphPacker* apArg1, voi
     Scaleform_Render_RectPacker_ctor(&apArg1->Packer_Width);
     Scaleform_Render_Rasterizer_ctor(&apArg1->m128, Scaleform_Memory_pGlobalHeap);
     apArg1->GlyphGeometryHash = 0;
-    FontPackParams* value5 = (&apArg1->pFontPackParams)[0];
+    FontPackParams* fontPackParams = (&apArg1->pFontPackParams)[0];
     apArg1->ThreadedLoading = threadedLoading;
-    if (0 != value5)
+    if (0 != fontPackParams)
     {
-        apArg1->PackTextureConfig_NominalSize = value5->PackTextureConfig_NominalSize;
-        apArg1->PackTextureConfig_PadPixels = value5->PackTextureConfig_PadPixels;
-        apArg1->PackTextureConfig_TextureWidth = value5->PackTextureConfig_TextureWidth;
-        apArg1->PackTextureConfig_TextureHeight = value5->PackTextureConfig_TextureHeight;
+        apArg1->PackTextureConfig_NominalSize = fontPackParams->PackTextureConfig_NominalSize;
+        apArg1->PackTextureConfig_PadPixels = fontPackParams->PackTextureConfig_PadPixels;
+        apArg1->PackTextureConfig_TextureWidth = fontPackParams->PackTextureConfig_TextureWidth;
+        apArg1->PackTextureConfig_TextureHeight = fontPackParams->PackTextureConfig_TextureHeight;
     }
     apArg1->Packer_Width = apArg1->PackTextureConfig_TextureWidth;
     apArg1->Packer_Height = apArg1->PackTextureConfig_TextureHeight;
@@ -2186,7 +2186,7 @@ void Scaleform_ArrayPagedBase_PushBack_RectType(int64_t self,uint32_t *val)
 {
   uint64_t value2 = *(uint64_t *)(self + 8) >> 8;
   if (value2 >= *(uint64_t *)(self + 0x10)) {
-    Scaleform_ArrayPagedBase_allocatePage_RectType((uint64_t)(self), (uint64_t)(value2));
+    Scaleform_ArrayPagedBase_allocatePage_RectType((uint64_t)(self), value2);
   }
   uint32_t *value1 = (uint32_t *)
            (*(int64_t *)(*(int64_t *)(self + 0x20) + value2 * 8) +

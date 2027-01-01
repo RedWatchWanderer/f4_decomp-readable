@@ -73,13 +73,10 @@ struct PlayerControlsMovementData_operator_assign_Struct {
 };
 
 extern "C" PlayerControlsMovementData_operator_assign_Struct* PlayerControlsMovementData_operator_assign(PlayerControlsMovementData_operator_assign_Struct* self, PlayerControlsMovementData_operator_assign_Struct* arData) {
-    __m128 v0 = _mm_load_ps(reinterpret_cast<const float*>(&arData->unk00));
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v0);
-    __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(&arData->unk10));
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk10), v1);
+    _mm_store_ps(reinterpret_cast<float*>(&self->unk00), _mm_load_ps(reinterpret_cast<const float*>(&arData->unk00)));
+    _mm_store_ps(reinterpret_cast<float*>(&self->unk10), _mm_load_ps(reinterpret_cast<const float*>(&arData->unk10)));
     self->fMovementSpeed = arData->fMovementSpeed;
-    __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(&arData->unk30));
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk30), v2);
+    _mm_store_ps(reinterpret_cast<float*>(&self->unk30), _mm_load_ps(reinterpret_cast<const float*>(&arData->unk30)));
     return self;
 }
 
@@ -704,7 +701,7 @@ void QueryDefaultPlayerMovementVector(const void *component, NiPoint3 *arOutEule
   arOutEuler->x = NiPoint3_ZERO;
   arOutEuler->y = NiPoint3_ZERO_y;
   arOutEuler->z = NiPoint3_ZERO_z;
-  reinterpret_cast<IMovementState*>(controller)->DoGetMovementRotation(*reinterpret_cast<NiPoint3*>(arOutEuler));
+  reinterpret_cast<IMovementState*>(controller)->DoGetMovementRotation(*arOutEuler);
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementAngle
 
@@ -719,8 +716,7 @@ void MovementHandlerAgentPlayerControls_GetDesiredAngle(void*, NiPoint3* arOutEu
 {
 	arOutEuler->x = NiPoint3_ZERO;
 	arOutEuler->y = NiPoint3_ZERO_y;
-	float v0 = NiPoint3_ZERO_z;
-	arOutEuler->z = v0;
+	arOutEuler->z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredAngle
 
@@ -771,7 +767,7 @@ template <class T> inline T* QueryMovementInterface(IMovementControllerRegisterI
 // src: PC_PDB_2019 0x140284cb0
 bool MovementHandlerAgentPlayerControls::CheckIdleState()
 {
-    bool result = false;
+    bool bplayingIdle = false;
     if (pRegisterInterface)
     {
         IMovementSelectIdle* pselectIdleInterface = QueryMovementInterface<IMovementSelectIdle>(pRegisterInterface);
@@ -781,8 +777,8 @@ bool MovementHandlerAgentPlayerControls::CheckIdleState()
             {
                 WaitingForAnimation = false;
                 pselectIdleInterface->ResetIdleState();
-                result = pselectIdleInterface->TrySelectIdle();
-                if (!result)
+                bplayingIdle = pselectIdleInterface->TrySelectIdle();
+                if (!bplayingIdle)
                 {
                     NewIdleSelectionDelay = 0.01f;
                     LargeDeltaAnimFailed = true;
@@ -790,11 +786,11 @@ bool MovementHandlerAgentPlayerControls::CheckIdleState()
             }
             else
             {
-                result = pselectIdleInterface->TrySelectIdle();
+                bplayingIdle = pselectIdleInterface->TrySelectIdle();
             }
         }
     }
-    return result;
+    return bplayingIdle;
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_CheckIdleState
 
@@ -1019,12 +1015,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1032,10 +1022,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentPlayerContro
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1052,12 +1039,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1065,10 +1046,7 @@ IBSTCreator<MovementAgent>* AutoRegisterFactory_BSTDerivedCreator_MovementHandle
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1076,13 +1054,7 @@ IBSTCreator<MovementAgent>* AutoRegisterFactory_BSTDerivedCreator_MovementHandle
 
 // @f4 0x140285600
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentPlayerControls {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_MovementAgent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentPlayerControls(PolymorphicObject* object, uint32_t flags)
@@ -1091,12 +1063,7 @@ void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgent
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1114,22 +1081,13 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI (BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent> vtable slot 0,
 // the scalar deleting destructor; the derived destructor is empty, so only the IBSTCreator vtable store remains)
 IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentPlayerControls_ScalarDeletingDestructor(IBSTCreator<MovementAgent>* creator, uint32_t flags)
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1137,13 +1095,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentPlayerControls
 
 // @f4 0x1402856a0
 namespace ns_IMovementInterface_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void IMovementInterface_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* IMovementInterface_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1151,22 +1103,15 @@ void* IMovementInterface_scalar_deleting_dtor(void* object, uint32_t flags)
     IMovementInterface_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 }   // namespace ns_IMovementInterface_scalar_deleting_dtor
 
 // @f4 0x140285700
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void IMovementQueryDesiredDeltas_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* IMovementQueryDesiredDeltas_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1174,22 +1119,14 @@ void* IMovementQueryDesiredDeltas_scalar_deleting_dtor(void* object, uint32_t fl
     IMovementQueryDesiredDeltas_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x140285760
 namespace ns_IMovementSetPlayerControls_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void IMovementInterface_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* IMovementSetPlayerControls_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1197,9 +1134,7 @@ void* IMovementSetPlayerControls_scalar_deleting_dtor(void* object, uint32_t fla
     IMovementInterface_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1207,13 +1142,7 @@ void* IMovementSetPlayerControls_scalar_deleting_dtor(void* object, uint32_t fla
 
 // @f4 0x1402857c0
 namespace ns_IMovementTweenerAgent_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void IPipelineStageInterface_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* IMovementTweenerAgent_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1221,9 +1150,7 @@ void* IMovementTweenerAgent_scalar_deleting_dtor(void* object, uint32_t flags)
     IPipelineStageInterface_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1231,13 +1158,7 @@ void* IMovementTweenerAgent_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140285820
 namespace ns_IPipelineStageInterface_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void IPipelineStageInterface_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* IPipelineStageInterface_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1245,9 +1166,7 @@ void* IPipelineStageInterface_scalar_deleting_dtor(void* object, uint32_t flags)
     IPipelineStageInterface_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1265,24 +1184,17 @@ public:
 };
 
 // The manager that owns the controller, and the state word of its one-time setup.
-extern char MemoryManager_Instance_cbuffer[];
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 // Tears down the agent half of the controller (vtable and owned members).
 void MovementHandlerAgentPlayerControls_dtor(void* self);
 // Takes the manager's setup guard once before it is used.
-void MemoryManager_UpdateInitState(void* manager, int32_t* guardState);
 // Detaches an object from the manager.
-void MemoryManager_Deallocate(void* manager, void* object, bool remove);
 
 MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls_scalar_deleting_dtor(int flags)
 {
     MovementHandlerAgentPlayerControls_dtor(this);
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1291,13 +1203,7 @@ MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::Movement
 // @f4 0x140285940  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentPlayerControls {
 class MovementAgent;
-struct MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 MovementAgent* MovementHandlerAgentPlayerControls_ctor(void* memory);
 
 class PlayerControlsAgentCreator
@@ -1309,10 +1215,8 @@ public:
 MovementAgent* PlayerControlsAgentCreator::BSTDerivedCreator_Create_MovementHandlerAgentPlayerControls() const
 {
     const size_t playerControlsAgentSize = 0x90;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, playerControlsAgentSize, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(playerControlsAgentSize, 0, false);
     return memory ? MovementHandlerAgentPlayerControls_ctor(memory) : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentPlayerControls
@@ -1356,8 +1260,8 @@ struct IMovementState {
 
 void IMovementState_GetCurrentMaxSpeeds(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetCurrentMaxSpeeds();
+    (*(__int64*)((char*)(self)));
+    ((IMovementState*)(self))->DoGetCurrentMaxSpeeds();
 }
 }   // namespace ns_IMovementState_GetCurrentMaxSpeeds
 
@@ -1374,8 +1278,8 @@ struct IMovementState {
 
 void IMovementState_GetEulerAngles(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetEulerAngles();
+    (*(__int64*)((char*)(self)));
+    ((IMovementState*)(self))->DoGetEulerAngles();
 }
 }   // namespace ns_IMovementState_GetEulerAngles
 
@@ -1558,8 +1462,8 @@ struct BSPathingStreamRead {
 
 void BSPathingStream_Trait_bool_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamRead*)(arStream))->DoRead();
 }
 }   // namespace ns_BSPathingStream_Trait_bool_Read
 

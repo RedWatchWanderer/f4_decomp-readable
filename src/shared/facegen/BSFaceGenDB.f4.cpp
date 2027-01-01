@@ -118,15 +118,11 @@ FR2MatrixVTC_float::FR2MatrixVTC_float() : state(0) {
 
 // @f4 0x140670900
 namespace ns_FanFgFileDataS_dtor {
-class MemoryManager;extern MemoryManager MemoryManager_Instance_cbuffer;extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager{protected:
- static void UpdateInitState(char*,unsigned int*);
-public:void Deallocate(void*,bool);static MemoryManager& GetSingleton(){if(MemoryManager_Instance_uiinitFence!=2)UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer;}
-};
+
 struct FanFgResidualS;
 namespace std{
 struct _Container_base0{__declspec(dllimport)void _Orphan_all();};
-template<class T>class allocator{public:void deallocate(T* p,size_t){MemoryManager::GetSingleton().Deallocate(p,false);}};
+template<class T>class allocator{public:void deallocate(T* p,size_t){MemoryManager::Instance().Deallocate(p,false);}};
 template<class T,class A=allocator<T> >class vector:public _Container_base0{
 public:T* _Myfirst;T* _Mylast;T* _Myend;
 protected:void _Tidy(){if(_Myfirst){_Orphan_all();A alloc;alloc.deallocate(_Myfirst,_Myend-_Myfirst);_Myfirst=0;_Mylast=0;_Myend=0;}}

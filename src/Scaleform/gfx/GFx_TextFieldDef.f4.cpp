@@ -1087,7 +1087,6 @@ namespace ns_Scaleform_GFx_TextFieldDef_Read {
 // src: PC_PDB_2019 0x1422f8ed0
 
 namespace Scaleform {
-
 typedef unsigned char  UByte;
 typedef unsigned short UInt16;
 typedef short          SInt16;
@@ -1115,7 +1114,6 @@ class StringLH : public String
 };
 
 namespace Render {
-
 template<class T> class __declspec(align(16)) Rect {
 public:
     T x1, y1, x2, y2;
@@ -1131,11 +1129,9 @@ public:
 };
 
 inline float TwipsToPixels(float x) { return x * 0.05f; }
-
 } // Render
 
 namespace GFx {
-
 enum TagType { Tag_DefineEditText = 37 };
 
 class Resource {
@@ -1363,7 +1359,7 @@ void TextFieldDef::Read(LoadProcess* p, TagType tagType)
     in->ReadRect(&TextRect);
 
     in->LogParse("  TextRect = { l: %f, t: %f, r: %f, b: %f }\n",
-        (float)TextRect.x1, (float)TextRect.y1, (float)TextRect.x2, (float)TextRect.y2);
+        TextRect.x1, TextRect.y1, TextRect.x2, TextRect.y2);
 
     in->Align();
     bool    hasText = in->ReadUInt(1) ? true : false;
@@ -1443,7 +1439,6 @@ void TextFieldDef::Read(LoadProcess* p, TagType tagType)
     in->LogParse("EditTextChar, varname = %s, text = %s\n",
         VariableName.ToCStr(), DefaultText.ToCStr());
 }
-
 }}
 }   // namespace ns_Scaleform_GFx_TextFieldDef_Read
 

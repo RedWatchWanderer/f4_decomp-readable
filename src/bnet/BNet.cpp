@@ -236,7 +236,7 @@ void bnet_Configuration_SetVariable_int(unsigned __int64, unsigned __int64, unsi
 void bnet_BNet_SetConfiguration_int(unsigned __int64 auiArg0, unsigned int auiArg1)
 {
 	unsigned __int64 instance = bnet_Configuration_GetInstance();
-	bnet_Configuration_SetVariable_int(instance, auiArg0, (unsigned int)auiArg1);
+	bnet_Configuration_SetVariable_int(instance, auiArg0, auiArg1);
 }
 }   // namespace ns_bnet_BNet_SetConfiguration_int
 

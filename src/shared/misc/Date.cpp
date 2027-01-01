@@ -78,8 +78,8 @@ struct Date
 
 Date* Date_ctor_2(Date* apThis, Date* aDate)
 {
-	apThis->sDate = (unsigned short)aDate->sDate;
-	apThis->sYear = (unsigned short)aDate->sYear;
+	apThis->sDate = aDate->sDate;
+	apThis->sYear = aDate->sYear;
 	return apThis;
 }
 }   // namespace ns_Date_ctor_2
@@ -243,8 +243,8 @@ struct Date
 
 Date* Date_operator_assign(Date* apThis, Date* aDate)
 {
-	apThis->sDate = (unsigned short)aDate->sDate;
-	apThis->sYear = (unsigned short)aDate->sYear;
+	apThis->sDate = aDate->sDate;
+	apThis->sYear = aDate->sYear;
 	return apThis;
 }
 }   // namespace ns_Date_operator_assign

@@ -100,6 +100,6 @@ extern void hkOstream_write(uint64_t, uint64_t, uint32_t);
 
 uint64_t operator_shl(uint64_t stream,int *text)
 {
-  hkOstream_write((uint64_t)(stream), (uint64_t)(*(uint64_t *)text), (uint32_t)(text[2] - *text));
+  hkOstream_write(stream, *(uint64_t *)text, (uint32_t)(text[2] - *text));
   return stream;
 }

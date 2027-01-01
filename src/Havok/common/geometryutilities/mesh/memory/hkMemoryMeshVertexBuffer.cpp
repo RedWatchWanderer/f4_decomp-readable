@@ -463,9 +463,9 @@ void hkMemoryMeshVertexBuffer_setVertexFormat(int64_t self,uint64_t format)
 {
   hkVertexFormat_operator_assign((uint64_t)(self + 0x10));
   *(uint32_t *)&((fields::hkMemoryMeshVertexBuffer *)self)->m_numVertices = 0;
-  uint32_t calculateElementOffsets = (uint32_t)hkMemoryMeshVertexBuffer_calculateElementOffsets((uint64_t)(format), (uint64_t)(self + 0x114));
+  uint32_t calculateElementOffsets = (uint32_t)hkMemoryMeshVertexBuffer_calculateElementOffsets(format, (uint64_t)(self + 0x114));
   *(uint32_t *)&((fields::hkMemoryMeshVertexBuffer *)self)->m_vertexStride = calculateElementOffsets;
-  int calculateSharingType = (int)hkVertexFormat_calculateSharingType((uint64_t)(format));
+  int calculateSharingType = (int)hkVertexFormat_calculateSharingType(format);
   *(bool *)&((fields::hkMemoryMeshVertexBuffer *)self)->m_isSharable_m_bool = calculateSharingType == 0;
 }
 

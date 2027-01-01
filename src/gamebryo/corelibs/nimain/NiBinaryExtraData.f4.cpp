@@ -3,43 +3,24 @@
 #include <new>
 #include <stddef.h>
 #include "NiObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bcfd80  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:25
 namespace ns_NiBinaryExtraData_CreateClone {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
-extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 extern void* NiBinaryExtraData_vftable[];
 struct Base_NiExtraData_ctor {void** vtable;char fields[0x10];Base_NiExtraData_ctor();};
 extern void* NiMalloc_uint64(size_t);extern int (*imp_memcpy_s)(void*,size_t,const void*,size_t);
-struct NiBinaryExtraData:Base_NiExtraData_ctor {void* m_pcBinaryData;unsigned m_uiSize;NiBinaryExtraData(){m_uiSize=0;vtable=NiBinaryExtraData_vftable;m_pcBinaryData=0;}static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void NiExtraData_CopyMembers(NiBinaryExtraData*,void*);NiBinaryExtraData* NiBinaryExtraData_CreateClone(void*);};
+struct NiBinaryExtraData:Base_NiExtraData_ctor {void* m_pcBinaryData;unsigned m_uiSize;NiBinaryExtraData(){m_uiSize=0;vtable=NiBinaryExtraData_vftable;m_pcBinaryData=0;}static void* operator new(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}void NiExtraData_CopyMembers(NiBinaryExtraData*,void*);NiBinaryExtraData* NiBinaryExtraData_CreateClone(void*);};
 NiBinaryExtraData* NiBinaryExtraData::NiBinaryExtraData_CreateClone(void* kCloning){Context context(0x3c);NiBinaryExtraData* pkObject=new NiBinaryExtraData;NiExtraData_CopyMembers(pkObject,kCloning);if(m_uiSize){pkObject->m_pcBinaryData=NiMalloc_uint64(m_uiSize);imp_memcpy_s(pkObject->m_pcBinaryData,m_uiSize,m_pcBinaryData,m_uiSize);pkObject->m_uiSize=m_uiSize;}else{pkObject->m_uiSize=0;pkObject->m_pcBinaryData=0;}return pkObject;}
 }   // namespace ns_NiBinaryExtraData_CreateClone
 
 // @f4 0x141bd0080  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:50
 namespace ns_NiBinaryExtraData_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -75,7 +56,7 @@ public:
 NiObject* NiBinaryExtraData::CreateObject()
 {
     MemoryContextScope context(0x3C);
-    void* memory = GetMemoryManager().MemoryManager_Allocate(sizeof(NiBinaryExtraData), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(NiBinaryExtraData), 0, false);
     if (memory) {
         return new (memory) NiBinaryExtraData;
     }

@@ -102,10 +102,10 @@ extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(void* a1, 
 // src: reasoned name
 float TESHavokUtilities_GetSceneGraphMass(void* apObject)
 {
-    float value = 0.0f;
-    void* record = &value;
+    float fmass = 0.0f;
+    void* record = &fmass;
     BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(apObject, &record);
-    return value;
+    return fmass;
 }
 
 // @f4 0x14063b8a0  shared/havok/TEShavokUtilities.cpp:111
@@ -2409,8 +2409,8 @@ uint32_t TEShavokUtilities_lambda_499c6ed8_operator_call(lambda_499c6ed8* self, 
     if (apColObj != 0) {
         NiAVObject* value91 = apColObj->m_pkSceneObject;
         if (value91 != 0) {
-            const uint8_t value181 = *reinterpret_cast<const uint8_t*>(&value91->m_uFlags);
-            if ((value181 & 1) == 0) {
+            const uint8_t flags = *reinterpret_cast<const uint8_t*>(&value91->m_uFlags);
+            if ((flags & 1) == 0) {
                 const uint64_t value321 = reinterpret_cast<uint64_t>(self->fmass);
                 const float callResult381 = bhkNPCollisionObject_GetMass(apColObj);
                 const float value431 = *reinterpret_cast<const float*>(value321);

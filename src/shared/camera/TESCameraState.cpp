@@ -98,8 +98,8 @@ void TransitionState::Begin()
     int64_t *spcameraRoot = nullptr;
     bool cameraRoot = TESCamera_GetCameraRoot(*(uint8_t **)(self + 0x18),(uint8_t *)&spcameraRoot);
     if (cameraRoot) {
-        ((NiQuaternion *)((uint8_t *)(self + 0x28)))->FromRotation(*(NiMatrix3 const *)((uint8_t *)(spcameraRoot + 6)));
-        TransitionState::CorrectQuaternion(*(NiQuaternion *)((uint8_t *)(self + 0x28)), *(NiQuaternion const *)((uint8_t *)(self + 0x38)));
+        ((NiQuaternion *)(self + 0x28))->FromRotation(*(NiMatrix3 const *)((uint8_t *)(spcameraRoot + 6)));
+        TransitionState::CorrectQuaternion(*(NiQuaternion *)(self + 0x28), *(NiQuaternion const *)(self + 0x38));
         *(int *)(self + 0x48) = (int)spcameraRoot[0x14];
         *(uint32_t *)(self + 0x4c) = *(uint32_t *)((int64_t)spcameraRoot + 0xa4);
         *(int *)(self + 0x50) = (int)spcameraRoot[0x15];

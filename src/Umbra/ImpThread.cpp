@@ -211,8 +211,8 @@ unsigned char Umbra_ImpThread_waitToFinish(Object* apThis, unsigned int auiArg1)
 	LeaveCriticalSection((void*)apThis->u30);
 	if (u202 != 0xffffffff)
 	{
-	unsigned int r2 = (unsigned int)WaitForSingleObject((void*)apThis->u0, (unsigned int)auiArg1);
-	if ((unsigned int)r2 == 0x102)
+	unsigned int r2 = (unsigned int)WaitForSingleObject((void*)apThis->u0, auiArg1);
+	if (r2 == 0x102)
 	{
 	return 0;
 	}

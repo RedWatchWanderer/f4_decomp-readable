@@ -6,7 +6,7 @@
 
 // @f4 0x141c738c0  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:95
 namespace ns_NiPSysGrowFadeModifier_CreateClone {
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
+
 extern __declspec(thread) unsigned int etMemContextS;
 struct TagScope {unsigned old;TagScope(unsigned tag):old(etMemContextS){etMemContextS=tag;}~TagScope(){etMemContextS=old;}};
 struct NiCloningProcess;
@@ -28,8 +28,7 @@ struct NiPSysGrowFadeModifier: UnknownBase_NiPSysModifier_ctor {virtual void slo
 };
 UnknownBase_NiPSysModifier_ctor* NiPSysGrowFadeModifier::CreateClone(NiCloningProcess* kCloning){
  TagScope scope(0x3e);
- if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
- void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(NiPSysGrowFadeModifier),0,false);
+ void* memory=MemoryManager::Instance().Allocate(sizeof(NiPSysGrowFadeModifier),0,false);
  NiPSysGrowFadeModifier* p=memory?new(memory)NiPSysGrowFadeModifier:0;
  NiPSysModifier_CopyMembers(p,kCloning);
  p->m_fGrowTime=m_fGrowTime;p->m_usGrowGeneration=m_usGrowGeneration;p->m_fFadeTime=m_fFadeTime;p->m_usFadeGeneration=m_usFadeGeneration;p->m_fBaseScale=m_fBaseScale;
@@ -39,27 +38,7 @@ UnknownBase_NiPSysModifier_ctor* NiPSysGrowFadeModifier::CreateClone(NiCloningPr
 
 // @f4 0x141c73c40  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:117
 namespace ns_NiPSysGrowFadeModifier_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -102,7 +81,7 @@ public:
 NiObject* NiPSysGrowFadeModifier::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = GetMemoryManager().MemoryManager_Allocate(sizeof(NiPSysGrowFadeModifier), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysGrowFadeModifier), 0, false);
     if (memory) {
         return new (memory) NiPSysGrowFadeModifier;
     }
@@ -141,11 +120,11 @@ void NiPSysModifier_ctor_BSFixedString(Object*, const BSFixedString&, unsigned i
 Object* NiPSysGrowFadeModifier_ctor_char(Object* apThis, const char* apArg1, float afArg2, unsigned short auiArg3, float afArg4, unsigned short auiArg5, float afArg6)
 {
 	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0xbb8);
-	apThis->m_usGrowGeneration = (unsigned short)((unsigned short)auiArg3);
+	apThis->m_usGrowGeneration = auiArg3;
 	apThis->m_fGrowTime = afArg2;
 	apThis->m_fFadeTime = afArg4;
 	apThis->pVtable = NiPSysGrowFadeModifier_vftable;
 	apThis->m_fBaseScale = afArg6;
-	apThis->m_usFadeGeneration = (unsigned short)((unsigned short)auiArg5);
+	apThis->m_usFadeGeneration = auiArg5;
 	return apThis;
 }

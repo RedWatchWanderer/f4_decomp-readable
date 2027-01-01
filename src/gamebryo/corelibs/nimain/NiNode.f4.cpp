@@ -114,25 +114,6 @@ NiObject* NiNode::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x141b98840  gamebryo/corelibs/nimain/NiNode.cpp:899
 namespace ns_NiNode_CreateObject {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
-extern unsigned int MemoryManager_Instance_uiinitFence;   // its initialisation state (2 = ready)
-
-class MemoryManager
-{
-public:
-    __forceinline static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer;
-    }
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-};
-
 // Files the thread's allocations under one memory context until the scope ends.
 struct ScopedMemoryContext
 {
@@ -149,7 +130,7 @@ struct ScopedMemoryContext
 class NiAVObject : public NiObject
 {
 public:
-    void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 16, true); }
+    void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 16, true); }
 protected:
     NiAVObject();
     char m_kAVObjectData[0x120 - 0x10];

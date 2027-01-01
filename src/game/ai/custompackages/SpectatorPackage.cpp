@@ -229,10 +229,10 @@ void SpectatorThreatInfo_dtor(SpectatorThreatInfo* apArg1)
     }
     if (apArg1->spDebugGeometry != 0)
     {
-        NiAVObject* value2 = apArg1->spDebugGeometry;
+        NiAVObject* oldDebugGeometry = apArg1->spDebugGeometry;
         if (_InterlockedDecrement((long*)&apArg1->spDebugGeometry->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldDebugGeometry->DeleteThis();
         }
     }
 }
@@ -338,8 +338,8 @@ void SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(Actor* aSource)
     if (value9 != 0)
     {
         NiRefObject* sub = (NiRefObject*)&value9->m20;
-        long result7 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result7 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -447,7 +447,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (out.ptr->m_uiRefCount >> 11) != index) {
         handle.value=0;
         out.Set(0);
       }

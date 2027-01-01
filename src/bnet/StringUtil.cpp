@@ -232,7 +232,7 @@ void bnet_impl_StringUtil_SafeCopy_char(uint64_t arg1, uint64_t arg2, uint64_t a
                 *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(arg1);
                 return;
             }
-            static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(arg2), static_cast<size_t>(arg3), reinterpret_cast<const char*>(arg1), static_cast<size_t>((arg4 | 0xffffffffffffffffULL))));
+            static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(arg2), arg3, reinterpret_cast<const char*>(arg1), (arg4 | 0xffffffffffffffffULL)));
             return;
         }
         return;

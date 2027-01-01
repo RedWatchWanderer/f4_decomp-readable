@@ -1299,15 +1299,15 @@ uint64_t BSActorPathingMessageQueue_scalar_deleting_dtor(uint64_t, uint32_t);
 
 uint64_t TESQuestTarget_REF_DATA_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    if (value1 == 0) {
+    const uint64_t oldPathMessageQueue = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    if (oldPathMessageQueue == 0) {
         return TeleportPath_dtor(self);
     }
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1)->fetch_sub(1) - 1);
+    const uint32_t atomicValue2 = reinterpret_cast<std::atomic<uint32_t>*>(oldPathMessageQueue)->fetch_sub(1) - 1;
     if (atomicValue2 != 0) {
         return TeleportPath_dtor(self);
     }
-    BSActorPathingMessageQueue_scalar_deleting_dtor(value1, 1);
+    BSActorPathingMessageQueue_scalar_deleting_dtor(oldPathMessageQueue, 1);
     return TeleportPath_dtor(self);
 }
 }   // namespace ns_TESQuestTarget_REF_DATA_dtor
@@ -1350,11 +1350,8 @@ struct BSActorPathingMessageQueue
 	volatile long uiRefCount;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue*, unsigned int);
 void TeleportPath_dtor(TESQuestTarget_REF_DATA*);
-void MemoryManager_UpdateInitState(void*, void*);
 
 unsigned int BSContainer_ArrayElementDeleter_TESQuestTarget_REF_DATA_operator_call(void*, TESQuestTarget_REF_DATA* apThing)
 {
@@ -1369,11 +1366,7 @@ unsigned int BSContainer_ArrayElementDeleter_TESQuestTarget_REF_DATA_operator_ca
 	}
 	}
 	TeleportPath_dtor(apThing);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate(apThing, false);
+	MemoryManager::Instance().Deallocate(apThing, false);
 	}
 	return BSContainer::Continue;
 }
@@ -1396,12 +1389,8 @@ struct BSActorPathingMessageQueue
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSActorPathingMessageQueue_scalar_deleting_dtor(void*, int);
 void* TeleportPath_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* TESQuestTarget_REF_DATA_scalar_deleting_dtor(REF_DATA* apArg1, int apArg2)
 {
@@ -1416,11 +1405,7 @@ void* TESQuestTarget_REF_DATA_scalar_deleting_dtor(REF_DATA* apArg1, int apArg2)
     TeleportPath_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1575,7 +1560,7 @@ void BSPathingRequest::SetDestination()
 	unsigned char u832 = Goal_Location_uiClientData;
 	unsigned __int64 k582 = BSPathingLocation_operator_assign(&Goal_Location);
 	unsigned __int64 v1 = k582;
-	Goal_Location_uiClientData = (unsigned char)u832;
+	Goal_Location_uiClientData = u832;
 }
 
 // @f4 0x1405fcf50  bspathfinding/BSPathingGoal.h:129
@@ -1602,7 +1587,7 @@ void BSPathingGoal::SetLocation()
 	unsigned char byte = Location_uiClientData;
 	unsigned __int64 k102 = BSPathingLocation_operator_assign(&Location);
 	unsigned __int64 v1 = k102;
-	Location_uiClientData = (unsigned char)byte;
+	Location_uiClientData = byte;
 }
 }   // namespace ns_BSPathingGoal_SetLocation
 

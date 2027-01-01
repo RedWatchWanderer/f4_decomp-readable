@@ -23,6 +23,7 @@
 #include "types/BSOcclusionShape.h"
 #include "types/BSOcclusionPlane.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cc9a10  bsmain/BSOcclusionPlane.cpp:89
 namespace ns_BSOcclusionPlane_CreateClone {
@@ -30,11 +31,6 @@ namespace ns_BSOcclusionPlane_CreateClone {
 // Clone an occlusion plane: allocate and construct a new one, copy the
 // source data into it, then carry over the pointer field and set the flag.
 
-extern char MemoryManager_Instance_cbuffer[];
-extern BSSpinLock MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
-void* MemoryManager_Allocate(void* manager, uint32_t size, uint32_t align, bool aligned);
 void* BSOcclusionPlane_ctor(void* object);
 void BSOcclusionShape_CopyMembers(void* self, void* object, void* arg);
 
@@ -47,10 +43,7 @@ struct BSOcclusionPlane {
 
 void* BSOcclusionPlane_CreateClone(BSOcclusionPlane* self, void* arCloneData)
 {
-    if (MemoryManager_Instance_uiinitFence.owningThread != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x130, 0x10, true);
+    void* storage = MemoryManager::Instance().Allocate(0x130, 0x10, true);
     BSOcclusionPlane* pobj;
     if (storage)
         pobj = static_cast<BSOcclusionPlane*>(BSOcclusionPlane_ctor(storage));
@@ -316,14 +309,10 @@ void BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(BSOcclusionPlane* self, u
     *reinterpret_cast<uint32_t*>(&akPlanes->m_akCullingPlanes[5].m_kNormal.z) = value46;
     const uint32_t value48 = *reinterpret_cast<uint32_t*>(&self->kCachedPlanes.m_akCullingPlanes[5].m_fConstant);
     *reinterpret_cast<uint32_t*>(&akPlanes->m_akCullingPlanes[5].m_fConstant) = value48;
-    const uint32_t value50 = self->kCachedPlanes.m_uiActivePlanes;
-    akPlanes->m_uiActivePlanes = value50;
-    const uint32_t value52 = self->kCachedPlanes.m_uiBasePlaneStates;
-    akPlanes->m_uiBasePlaneStates = value52;
-    const uint32_t value54 = self->kCachedPlanes.m_Pad[0];
-    akPlanes->m_Pad[0] = value54;
-    const uint32_t value56 = self->kCachedPlanes.m_Pad[1];
-    akPlanes->m_Pad[1] = value56;
+    akPlanes->m_uiActivePlanes = self->kCachedPlanes.m_uiActivePlanes;
+    akPlanes->m_uiBasePlaneStates = self->kCachedPlanes.m_uiBasePlaneStates;
+    akPlanes->m_Pad[0] = self->kCachedPlanes.m_Pad[0];
+    akPlanes->m_Pad[1] = self->kCachedPlanes.m_Pad[1];
 }
 
 // @f4 0x141cca4c0  bsmain/BSOcclusionPlane.cpp:252
@@ -515,20 +504,13 @@ bool BSOcclusionPlane_GetIsBox(const BSPortal*)
 // @f4 0x141ccafa0
 extern "C" void* NiRefObject_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 
 extern "C" void* BSOcclusionPlane_scalar_deleting_dtor(void* self, uint8_t flags)
 {
     *(void**)self = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, true);
+        MemoryManager::Instance().Deallocate(self, true);
     }
     return self;
 }

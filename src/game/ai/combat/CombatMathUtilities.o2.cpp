@@ -175,8 +175,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
 NiPoint3 ComputeSupportDiff(const void* arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Point& arShape2, const NiPoint3& arDirection) {
     NiPoint3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1, arDirection);
     NiPoint3 negDir = -arDirection;
-    NiPoint3 supB = arShape2.Support(negDir);
-    return support1 - supB;
+    NiPoint3 support2 = arShape2.Support(negDir);
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point_2
 
@@ -814,11 +814,11 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Box {
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
 NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Box& arShape2, const NiPoint3& arDirection) {
-    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 support1 = arShape1.m_Point;
     NiPoint3 negDir = -arDirection;
     NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Box(arShape2.mShape, NiPoint3(negDir));
     if (arShape2.Translation.Dot(negDir) > 0.0f) support2 += arShape2.Translation;
-    return supA - support2;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Box_2
 
@@ -855,11 +855,11 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
 NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule& arShape2, const NiPoint3& arDirection) {
-    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 support1 = arShape1.m_Point;
     NiPoint3 negDir = -arDirection;
     NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2.mShape, NiPoint3(negDir));
     if (arShape2.Translation.Dot(negDir) > 0.0f) support2 += arShape2.Translation;
-    return supA - support2;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule_2
 
@@ -896,11 +896,11 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
 NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Cone& arShape2, const NiPoint3& arDirection) {
-    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 support1 = arShape1.m_Point;
     NiPoint3 negDir = -arDirection;
     NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Cone(arShape2.mShape, NiPoint3(negDir));
     if (arShape2.Translation.Dot(negDir) > 0.0f) support2 += arShape2.Translation;
-    return supA - support2;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone_2
 
@@ -937,11 +937,11 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
 NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace& arShape2, const NiPoint3& arDirection) {
-    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 support1 = arShape1.m_Point;
     NiPoint3 negDir = -arDirection;
     NiPoint3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.mShape, NiPoint3(negDir));
     if (arShape2.Translation.Dot(negDir) > 0.0f) support2 += arShape2.Translation;
-    return supA - support2;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace_2
 

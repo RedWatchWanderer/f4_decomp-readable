@@ -1154,11 +1154,9 @@ void Scaleform_List_PushListToFront(uint64_t self, uint64_t src)
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(src);
         *reinterpret_cast<uint64_t*>(src + 0x8) = src;
         *reinterpret_cast<uint64_t*>(src) = src;
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        *reinterpret_cast<uint64_t*>(value2 + 0x8) = value5;
+        *reinterpret_cast<uint64_t*>(value2 + 0x8) = *reinterpret_cast<const uint64_t*>(self + 0x8);
         *reinterpret_cast<uint64_t*>(value1) = self;
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        *reinterpret_cast<uint64_t*>(value8) = value2;
+        *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8)) = value2;
         *reinterpret_cast<uint64_t*>(self + 0x8) = value1;
     }
 }

@@ -13,9 +13,9 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
     __int64 ptr2;
     __int64 ptr3;
     __int64 value4;
-    __int64 ptr4;
+    __int64 nodeData;
     __int64 ptr5;
-    __int64 value5;
+    __int64 interiorCell;
     __int64 ptr6;
     __int64 value6;
     __int64 value3 = value + 80;
@@ -39,18 +39,18 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
         }
     } else {
         value4 = *(__int64*)arHelper;
-        ptr4 = *(__int64*)(arHelper + 8);
+        nodeData = *(__int64*)(arHelper + 8);
         ptr5 = BSTObjectArena_Reserve_ParentSpaceNode(value4);
         if (ptr5 != 0) {
             *(__int64*)ptr5 = 0;
-            *(__int64*)(ptr5 + 8) = *(__int64*)ptr4;
-            *(__int64*)(ptr5 + 0x10) = *(__int64*)(ptr4 + 8);
-            value5 = *(__int64*)(ptr4 + 0x10);
+            *(__int64*)(ptr5 + 8) = *(__int64*)nodeData;
+            *(__int64*)(ptr5 + 0x10) = *(__int64*)(nodeData + 8);
+            interiorCell = *(__int64*)(nodeData + 0x10);
             *(__int64*)(ptr5 + 0x38) = 0;
             *(__int64*)(ptr5 + 0x40) = 0;
             *(__int64*)(ptr5 + 0x48) = 0;
             *(__int64*)(ptr5 + 0x50) = 0;
-            *(__int64*)(ptr5 + 0x18) = value5;
+            *(__int64*)(ptr5 + 0x18) = interiorCell;
         } else {
             ptr5 = 0;
         }

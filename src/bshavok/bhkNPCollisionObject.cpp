@@ -19,6 +19,7 @@
 #include "types/bhkNPCollisionObjectUnlinked.h"
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
+#include "MemoryManager.h"
 
 class bhkNPCollisionObjectUnlinked;
 

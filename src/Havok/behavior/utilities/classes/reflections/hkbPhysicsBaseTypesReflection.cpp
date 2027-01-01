@@ -182,11 +182,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbRigidBodySetup_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
 }
 }   // namespace ns_hkbRigidBodySetup_operator_delete
@@ -270,8 +270,8 @@ hkbCharacterControllerSetup* hkbCharacterControllerSetup_scalar_deleting_dtor(hk
     hkStringPtr_dtor(&apArg1->m10);
     if ((apArg2 & 1) != 0)
     {
-        Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, 0x28);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x28);
     }
     return apArg1;
 }

@@ -168,10 +168,10 @@ void hkSignal_printReport(uint64_t *self)
 
   hkErrStream_ctor((uint64_t)(value3),(uint64_t)(value4),(uint64_t)(0x200));
   uint64_t value2 = hkOstream_operator_shl_char_2((uint64_t)(value3),(uint64_t)("<"));
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)("Unnamed"));
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(">("));
-  value2 = hkOstream_operator_shl((uint64_t)(value2),(uint64_t)(self));
-  hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(")"));
+  value2 = hkOstream_operator_shl_char_2(value2,(uint64_t)("Unnamed"));
+  value2 = hkOstream_operator_shl_char_2(value2,(uint64_t)(">("));
+  value2 = hkOstream_operator_shl(value2,(uint64_t)(self));
+  hkOstream_operator_shl_char_2(value2,(uint64_t)(")"));
   hkError_messageReport((uint64_t)(0),(uint64_t)(value4),(uint64_t)(0),(uint64_t)(0));
   hkErrStream_dtor((uint64_t)(value3));
   for (value1 = *self; value1 = value1 & 0xfffffffffffffffc, value1 != 0;
@@ -179,10 +179,10 @@ void hkSignal_printReport(uint64_t *self)
     if ((*(uint8_t *)(value1 + 8) & 3) == 0) {
       hkErrStream_ctor((uint64_t)(value3),(uint64_t)(value4),(uint64_t)(0x200));
       value2 = hkOstream_operator_shl_char_2((uint64_t)(value3),(uint64_t)("\t["));
-      value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)("Unnamed"));
-      value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)("]("));
-      value2 = hkOstream_operator_shl((uint64_t)(value2),(uint64_t)(value1));
-      hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(")"));
+      value2 = hkOstream_operator_shl_char_2(value2,(uint64_t)("Unnamed"));
+      value2 = hkOstream_operator_shl_char_2(value2,(uint64_t)("]("));
+      value2 = hkOstream_operator_shl(value2,value1);
+      hkOstream_operator_shl_char_2(value2,(uint64_t)(")"));
       hkError_messageReport((uint64_t)(0),(uint64_t)(value4),(uint64_t)(0),(uint64_t)(0));
       hkErrStream_dtor((uint64_t)(value3));
     }

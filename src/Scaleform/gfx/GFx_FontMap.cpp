@@ -119,8 +119,8 @@ extern void Scaleform_HashSetBase_add_FontMap(uint64_t, uint64_t, uint64_t, uint
 
 void Scaleform_HashSetBase_Add_FontMap(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  Scaleform_HashSetBase_add_FontMap((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff, (uint64_t)(0x1505));
+  Scaleform_HashSetBase_add_FontMap(self, pmemAddr, (uint64_t)(key), bernsteinHashFunctionCIS);
 }
 
 // @f4 0x1422e40c0  Scaleform/kernel/sf_hash.h:383
@@ -1449,7 +1449,7 @@ extern void Scaleform_String_operator_assign_SF_String(uint64_t, uint64_t);
 
 void Scaleform_StringLH_HashNode_operator_assign_FontMap(int64_t self,uint64_t *src)
 {
-  Scaleform_String_operator_assign_SF_String((uint64_t)(self), (uint64_t)(*src));
+  Scaleform_String_operator_assign_SF_String((uint64_t)(self), *src);
   int64_t value1 = src[1];
   Scaleform_String_operator_assign_SF_String((uint64_t)(self + 8), (uint64_t)(value1));
   *(uint32_t *)(self + 0x10) = *(uint32_t *)(value1 + 8);

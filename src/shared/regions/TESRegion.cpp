@@ -109,16 +109,12 @@ TESRegion::TESRegion()
 namespace ns_TESRegion_dtor {
 // Forward declarations from DECLS.txt
 extern const unsigned char TESRegion_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 // Forward declarations for callees
 void TESForm_dtor(void* pObj);
 void BSSimpleList_TESRegionPointList_dtor(void* pObj);
 void TESRegionDataList_dtor(void* pObj);
 void TESRegionPointList_dtor(void* pObj);
-void MemoryManager_Deallocate(void* cbuffer, void* ptr, int isStack);
-void MemoryManager_UpdateInitState(void* cbuffer, void* pFence);
 
 // BSSimpleList node (offsets from disassembly)
 struct BSSimpleList_TESRegionPointList_ptr {
@@ -142,10 +138,7 @@ void TESRegion_dtor(TESRegion* pThis) {
 
     if (pDataList != nullptr) {
         TESRegionDataList_dtor(pDataList);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pDataList, 0);
+        MemoryManager::Instance().Deallocate(pDataList, false);
     }
 
     BSSimpleList_TESRegionPointList_ptr* pPointLists = pThis->pPointLists;
@@ -159,20 +152,14 @@ void TESRegion_dtor(TESRegion* pThis) {
                     pPointLists->m_item = ((BSSimpleList_TESRegionPointList_ptr*)m_pkNext)->m_item;
                     ((BSSimpleList_TESRegionPointList_ptr*)m_pkNext)->m_pkNext = nullptr;
                     BSSimpleList_TESRegionPointList_dtor(m_pkNext);
-                    if (MemoryManager_Instance_uiinitFence != 2) {
-                        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    }
-                    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, m_pkNext, 0);
+                    MemoryManager::Instance().Deallocate(m_pkNext, false);
                 } else {
                     pPointLists->m_item = nullptr;
                 }
 
                 if (pcurrentPointList != nullptr) {
                     TESRegionPointList_dtor(pcurrentPointList);
-                    if (MemoryManager_Instance_uiinitFence != 2) {
-                        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    }
-                    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pcurrentPointList, 0);
+                    MemoryManager::Instance().Deallocate(pcurrentPointList, false);
                 }
 
                 pPointLists = pThis->pPointLists;
@@ -183,10 +170,7 @@ void TESRegion_dtor(TESRegion* pThis) {
         pPointLists = pThis->pPointLists;
         if (pPointLists != nullptr) {
             BSSimpleList_TESRegionPointList_dtor(pPointLists);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pPointLists, 0);
+            MemoryManager::Instance().Deallocate(pPointLists, false);
         }
     }
 
@@ -359,9 +343,7 @@ bool TESRegion::Load(TESFile* apFile)
             {
                 uint32_t itemp = 0;
                 TESFile_GetChunkData_uint(apFile, &itemp, 4);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                void* mem = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
+                void* mem = MemoryManager::Instance().Allocate(0x38, 0, false);
                 current = mem ? TESRegionPointList_ctor(mem, true) : 0;
                 TESRegionPointList_SetDistanceInsideAtMax(current, itemp);
                 if (current) {
@@ -424,9 +406,7 @@ bool TESRegion::Load(TESFile* apFile)
                             list->item = second->item;
                             second->next = 0;
                             BSSimpleList_TESRegionPointList_dtor(second);
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate(second, false);
+                            MemoryManager::Instance().Deallocate(second, false);
                         } else {
                             list->item = 0;
                         }
@@ -434,16 +414,12 @@ bool TESRegion::Load(TESFile* apFile)
                         prev->next = cur->next;
                         cur->next = 0;
                         BSSimpleList_TESRegionPointList_dtor(cur);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate(cur, false);
+                        MemoryManager::Instance().Deallocate(cur, false);
                     }
                 }
             }
             TESRegionPointList_dtor(data);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(data, false);
+            MemoryManager::Instance().Deallocate(data, false);
         }
         node = pPointLists;
         } else {
@@ -456,17 +432,9 @@ bool TESRegion::Load(TESFile* apFile)
 
 // @f4 0x14028b520  shared/regions/TESRegion.cpp:226
 namespace ns_TESRegion_ClearData {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 inline void MemFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class TESRegionPointList
@@ -1500,11 +1468,6 @@ ConcreteFormFactory<TESRegion, 61>::ConcreteFormFactory(const char* name)
 
 // @f4 0x14028bd60  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_TESRegionPointList_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_TESRegionPointList_dtor(ListNode* list)
 {
@@ -1514,9 +1477,7 @@ void BSSimpleList_TESRegionPointList_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESRegionPointList_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -1565,12 +1526,6 @@ namespace ns_BSSimpleList_TESRegionPointList_scalar_deleting_dtor {
 // destructor). Runs the destructor body, then returns the object to its pool when bit 0 of
 // a_flags asks for it, setting the pool up first if that has not happened yet.
 
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
 class PooledObject
 {
 public:
@@ -1583,10 +1538,7 @@ PooledObject* PooledObject::BSSimpleList_TESRegionPointList_scalar_deleting_dtor
 {
     BSSimpleList_TESRegionPointList_dtor();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1595,10 +1547,6 @@ PooledObject* PooledObject::BSSimpleList_TESRegionPointList_scalar_deleting_dtor
 // @f4 0x14028be90
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESRegion_61_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1620,10 +1568,7 @@ ConcreteFormFactory<TESRegion, 61>* ConcreteFormFactory_TESRegion_61_scalar_dele
 {
     object->ConcreteFormFactory<TESRegion, 61>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1632,13 +1577,7 @@ ConcreteFormFactory<TESRegion, 61>* ConcreteFormFactory_TESRegion_61_scalar_dele
 
 // @f4 0x14028bf00
 namespace ns_TESRegion_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESRegion_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESRegion_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1646,9 +1585,7 @@ void* TESRegion_scalar_deleting_dtor(void* object, uint32_t flags)
     TESRegion_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1669,9 +1606,7 @@ void* TESRegionDataList_scalar_deleting_dtor(void* object, uint32_t flags)
     TESRegionDataList_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1680,12 +1615,6 @@ void* TESRegionDataList_scalar_deleting_dtor(void* object, uint32_t flags)
 namespace ns_TESRegionPointList_scalar_deleting_dtor {
 // TESRegionPointList_scalar_deleting_dtor: deleting destructor. Runs the destructor body, then returns the object to its pool when bit 0 of
 // a_flags asks for it, setting the pool up first if that has not happened yet.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 class TESRegionPointList
 {
@@ -1699,10 +1628,7 @@ TESRegionPointList* TESRegionPointList::TESRegionPointList_scalar_deleting_dtor(
 {
     TESRegionPointList_dtor();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1710,12 +1636,6 @@ TESRegionPointList* TESRegionPointList::TESRegionPointList_scalar_deleting_dtor(
 
 // @f4 0x14028c020  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_TESRegionPointList_AddTail {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 // BSSimpleList<T*> node: the item and the next node.
 struct BSSimpleList_TESRegionPointList_ptr {
     explicit BSSimpleList_TESRegionPointList_ptr(void* const& value)
@@ -1750,11 +1670,7 @@ void BSSimpleList_TESRegionPointList_ptr::BSSimpleList_TESRegionPointList_AddTai
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_TESRegionPointList_ptr), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESRegionPointList_ptr), 0, false);
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESRegionPointList_ptr(item) : NULL;
         return;
     }
@@ -1765,19 +1681,12 @@ void BSSimpleList_TESRegionPointList_ptr::BSSimpleList_TESRegionPointList_AddTai
 // @f4 0x14028c0f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESRegion_61_Create {
 struct Region;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 Region* TESRegion_ctor(void* memory);
 
 Region* ConcreteFormFactory_TESRegion_61_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     return memory ? TESRegion_ctor(memory) : 0;
 }
 }   // namespace ns_ConcreteFormFactory_TESRegion_61_Create
@@ -2046,10 +1955,6 @@ void BSSimpleList_TESRegionPointList_RemoveAll(BSSimpleList_TESRegionPointList_p
 // @f4 0x14028c3f0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_TESRegionPointList_RemoveHead {
 extern "C" void BSSimpleList_TESRegionPointList_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Node {
     Node* next;
@@ -2073,10 +1978,7 @@ extern "C" void BSSimpleList_TESRegionPointList_RemoveHead(BSSimpleList_TESRegio
             return;
         }
         BSSimpleList_TESRegionPointList_dtor(pkNext);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
+        MemoryManager::Instance().Deallocate(pkNext, false);
         return;
     }
     self->m_item = nullptr;

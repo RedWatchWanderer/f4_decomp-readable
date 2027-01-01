@@ -8,7 +8,7 @@ void Json_valueToString_int64(unsigned __int64, unsigned __int64, unsigned __int
 
 unsigned __int64 Json_valueToString_int(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	Json_valueToString_int64(auiArg0, (int)((unsigned int)auiArg1), auiArg2, auiArg3, 0);
+	Json_valueToString_int64(auiArg0, (int)(auiArg1), auiArg2, auiArg3, 0);
 	return auiArg0;
 }
 
@@ -193,7 +193,6 @@ void StyledStreamWriter::write(unsigned __int64 out, unsigned __int64 root)
 	Json_StyledStreamWriter_writeValue(this, root);
 	Json_StyledStreamWriter_writeCommentAfterValueOnSameLine(this, root);
 	unsigned __int64 debris = std_operator_cast_std_char_traits_char_Debris(document_, "\n");
-	unsigned __int64 v0 = debris;
 	document_ = 0;
 }
 }   // namespace ns_Json_StyledStreamWriter_write

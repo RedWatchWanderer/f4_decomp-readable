@@ -752,7 +752,7 @@ namespace hkcdSimdTreeUtils {
     struct CompactAndCount_SSE42 {
         static __forceinline int compact(const hkVector4fComparison& mask, const hkIntVector& vals, hkIntVector& valsOut) {
             int m = mask.getMask();
-            int cnt = (int)_mm_popcnt_u32((unsigned int)m);
+            int cnt = _mm_popcnt_u32((unsigned int)m);
             valsOut.m_quad = _mm_shuffle_epi8(vals.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[m]);
             return cnt;
         }

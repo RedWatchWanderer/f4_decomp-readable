@@ -3070,7 +3070,7 @@ Scaleform::ResourceFormatter::ValueType::ValueType(unsigned __int64 rc, Scalefor
     : IsString(false)
 {
     RC_Provider = (void*)&provider;
-    Resource.unk00 = (uint64_t)rc;
+    Resource.unk00 = rc;
 }
 }   // namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_uint64_ResouceProvider
 
@@ -5572,10 +5572,10 @@ Scaleform_StringDataPtr* Scaleform_BoolFormatter_GetResult(Scaleform_BoolFormatt
 namespace ns_Scaleform_DoubleFormatter_GetResult {
 int64_t * Scaleform_DoubleFormatter_GetResult(int64_t *argument1,int64_t *argument2)
 {
-  int64_t value2 = ((Scaleform::DoubleFormatter *)argument1)->GetSize();
-  int64_t value1 = argument1[5];
-  argument2[1] = value2;
-  *argument2 = value1;
+  int64_t size = ((Scaleform::DoubleFormatter *)argument1)->GetSize();
+  int64_t valueStr = argument1[5];
+  argument2[1] = size;
+  *argument2 = valueStr;
   return argument2;
 }
 }   // namespace ns_Scaleform_DoubleFormatter_GetResult
@@ -5584,10 +5584,10 @@ int64_t * Scaleform_DoubleFormatter_GetResult(int64_t *argument1,int64_t *argume
 namespace ns_Scaleform_LongFormatter_GetResult {
 int64_t * Scaleform_LongFormatter_GetResult(int64_t *argument1,int64_t *argument2)
 {
-  int64_t value2 = ((Scaleform::LongFormatter *)argument1)->GetSize();
-  int64_t value1 = argument1[5];
-  argument2[1] = value2;
-  *argument2 = value1;
+  int64_t size = ((Scaleform::LongFormatter *)argument1)->GetSize();
+  int64_t valueStr = argument1[5];
+  argument2[1] = size;
+  *argument2 = valueStr;
   return argument2;
 }
 }   // namespace ns_Scaleform_LongFormatter_GetResult
@@ -8361,14 +8361,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -8531,7 +8529,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -8581,7 +8578,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();

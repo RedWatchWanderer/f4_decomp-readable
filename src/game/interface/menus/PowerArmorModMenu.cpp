@@ -1588,16 +1588,9 @@ void PowerArmorModMenu::onModSelected()
 
 // @f4 0x140ba3c30  game/interface/menus/PowerArmorModMenu.cpp:360
 namespace ns_PowerArmorModMenu_ShowBuildFailureMessage {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned* apuiInitFence) throw();
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired) throw();
-
 __forceinline void* HeapAllocate(unsigned __int64 aSize) throw()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 0, false);
+    return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
 class ExamineMenu;
@@ -1747,25 +1740,6 @@ void PowerArmorModMenu::ShowBuildFailureMessage()
 
 // @f4 0x140ba3e20  game/interface/menus/PowerArmorModMenu.cpp:445
 namespace ns_PowerArmorModMenu_ShowCurrent3D {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence) throw();
-public:
-    void Deallocate(void* apMem, bool abAligned) throw();
-
-    static MemoryManager& GetSingleton() throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-};
-
-
 template <class CharT, int Size, class AllocPolicy>
 class BSStringT {
 public:
@@ -1773,7 +1747,7 @@ public:
     ~BSStringT() throw() {
         CharT* str = pString;
         if (str) {
-            MemoryManager::GetSingleton().Deallocate(str, false);
+            MemoryManager::Instance().Deallocate(str, false);
         }
     }
     CharT* pString;
@@ -4309,11 +4283,11 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     __int64 threadScrapHeap;
     __declspec(align(16)) int eresult;
     unsigned int uiindex;
-    __int64 v1040;
+    __int64 buffer;
     __int64 v1041;
     __int64 v1042;
     __int64 v1043;
-    __int64 v1044;
+    __int64 size;
     __int64 v1045;
     unsigned int v1046;
     unsigned int v1047;
@@ -4334,85 +4308,85 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     unsigned int v1105;
     __int64 v1106;
     unsigned int v1107;
-    v1007 = (unsigned int)((unsigned int)0);
-    v1008 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_BGSKeyword_BSTScatterTableScrapAllocator);
-    v1009 = (__int64)((__int64)(arFunc));
+    v1007 = (unsigned int)0;
+    v1008 = (__int64)BSTScatterTableKernel_deadbeef_BGSKeyword_BSTScatterTableScrapAllocator;
+    v1009 = arFunc;
     v1010 = self;
-    *(__int64*)((char*)((__int64)&lframe) + 44) = (__int64)(v1007);
-    *(__int64*)((char*)((__int64)&lframe) + 56) = (__int64)(v1008);
+    *(__int64*)((char*)((__int64)&lframe) + 44) = v1007;
+    *(__int64*)((char*)((__int64)&lframe) + 56) = v1008;
     *(int*)((char*)((__int64)&lframe) + 52) = (int)((unsigned int)(v1007));
-    if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-        v1011 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-        v1012 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-        MemoryManager_UpdateInitState((__int64)(v1012), (__int64)(v1011));
+    if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+        v1011 = (__int64)MemoryManager_Instance_uiinitFence;
+        v1012 = (__int64)MemoryManager_Instance_cbuffer;
+        MemoryManager_UpdateInitState(v1012, v1011);
     }
-    v1026 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-    threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(v1026));
-    *(__int64*)((char*)((__int64)&lframe) + 72) = (__int64)(v1007);
-    eresult = (int)((int)1);
+    v1026 = (__int64)MemoryManager_Instance_cbuffer;
+    threadScrapHeap = MemoryManager_GetThreadScrapHeap(v1026);
+    *(__int64*)((char*)((__int64)&lframe) + 72) = v1007;
+    eresult = 1;
     uiindex = ((unsigned int)(v1007));
-    *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(threadScrapHeap);
+    *(__int64*)((char*)((__int64)&lframe) + 64) = threadScrapHeap;
     if (v1010 == (__int64)0) goto L140ba7225;
     LocalL:;
-    v1040 = (__int64)(v1010->pBuffer);
-    v1041 = (__int64)((__int64)&lframe + (__int64)32);
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1009);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1041);
+    buffer = (__int64)(v1010->pBuffer);
+    v1041 = (__int64)&lframe + (__int64)32;
+    *(__int64*)((char*)((__int64)&lframe) + 24) = v1009;
+    *(__int64*)((char*)((__int64)&lframe)) = v1041;
     v1042 = ((__int64)&uiindex);
-    v1043 = (__int64)((__int64)&eresult);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1042);
-    v1043 = (__int64)((__int64)&eresult);
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1043);
-    if (v1040 != (__int64)0) {
-        v1044 = (unsigned int)(static_cast<int>(v1010->uiSize));
-        v1045 = (__int64)(v1044 + v1040);
+    v1043 = (__int64)&eresult;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1042;
+    v1043 = (__int64)&eresult;
+    *(__int64*)((char*)((__int64)&lframe) + 16) = v1043;
+    if (buffer != (__int64)0) {
+        size = (unsigned int)(static_cast<int>(v1010->uiSize));
+        v1045 = size + buffer;
         if (v1045 != (__int64)0) {
-            v1046 = (unsigned int)((unsigned int)(v1007));
-            v1047 = (unsigned int)((unsigned int)(v1007));
+            v1046 = (unsigned int)(v1007);
+            v1047 = (unsigned int)(v1007);
             LCopy:;
             v1048 = (unsigned int)(*(unsigned char*)((char*)(v1045) + 3));
             if ((unsigned char)(v1048) == (unsigned char)0) {
                 v1105 = (unsigned int)(*(int*)((char*)(v1045)));
-                v1106 = (unsigned int)(v1046);
-                v1107 = (unsigned int)(v1105 >> (unsigned char)4);
-                v1051 = (__int64)(v1106 + v1040);
-                v1052 = (unsigned int)(v1107 & (unsigned int)1048575);
+                v1106 = v1046;
+                v1107 = v1105 >> (unsigned char)4;
+                v1051 = v1106 + buffer;
+                v1052 = v1107 & (unsigned int)1048575;
                 goto LType;
             }
             if ((unsigned char)(v1048) != (unsigned char)255) {
                 v1049 = (unsigned int)(*(int*)((char*)(v1045)));
-                v1047 = (unsigned int)(v1047 + (unsigned int)1);
-                v1045 = (__int64)(v1045 + (__int64)4);
-                v1050 = (unsigned int)(v1049 & (unsigned int)16777215);
-                v1046 = (unsigned int)(v1046 + v1050);
+                v1047 = v1047 + (unsigned int)1;
+                v1045 = v1045 + (__int64)4;
+                v1050 = v1049 & (unsigned int)16777215;
+                v1046 = v1046 + v1050;
                 if (v1047 < (unsigned int)2) goto LCopy;
             }
         }
     }
-    v1051 = (__int64)(v1007);
-    v1052 = (unsigned int)((unsigned int)(v1007));
+    v1051 = v1007;
+    v1052 = (unsigned int)(v1007);
     LType:;
-    v1053 = (unsigned int)((unsigned int)(v1007));
+    v1053 = (unsigned int)(v1007);
     L140ba71d0:;
     if (v1053 < v1052) {
-        v1054 = (unsigned int)(v1053);
-        v1055 = (__int64)((__int64)&lframe);
-        v1056 = (__int64)(v1054 << (unsigned char)4);
-        v1057 = (__int64)(v1056 + v1051);
-        v1062 = (int)PowerArmorModMenu_lambda_9189089c_operator_call((__int64)(v1055), (__int64)(v1057));
-        v1053 = (unsigned int)(v1053 + (unsigned int)1);
+        v1054 = v1053;
+        v1055 = (__int64)&lframe;
+        v1056 = v1054 << (unsigned char)4;
+        v1057 = v1056 + v1051;
+        v1062 = PowerArmorModMenu_lambda_9189089c_operator_call(v1055, v1057);
+        v1053 = v1053 + (unsigned int)1;
         if (v1062 == (unsigned int)1) goto L140ba71d0;
     }
-    if (eresult == (int)1) {
-        uiindex = (uiindex + (int)1);
+    if (eresult == 1) {
+        uiindex = (uiindex + 1);
         v1071 = v1010;
         parentItem = BGSMod_Template_Item_GetParentItem((__int64)(v1071));
         v1010 = parentItem;
         if (parentItem != (__int64)0) goto LocalL;
     }
     L140ba7225:;
-    v1088 = (__int64)((__int64)&lframe + (__int64)40);
-    BSTScatterTableBase_dtor_BGSKeyword_BSTScatterTableScrapAllocator((__int64)(v1088));
+    v1088 = (__int64)&lframe + (__int64)40;
+    BSTScatterTableBase_dtor_BGSKeyword_BSTScatterTableScrapAllocator(v1088);
     return;
 }
 }   // namespace ns_BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac
@@ -4531,18 +4505,11 @@ template BSTDefaultScrapScatterTable<BGSKeyword*, unsigned int>::TableBase::~BST
 // @f4 0x140ba7c70  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_PowerArmorModMenu {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void ExtraDataList_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void** BSTSmartPointer_operator_assign_PowerArmorModMenu(void** self, long* apRhs) {
@@ -4592,18 +4559,8 @@ template class TMenuFactory<PowerArmorModMenu, &g_pPowerArmorModMenuNameA>;
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PowerArmorModMenu {
 struct BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_PowerArmorModMenu(BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* self, uint32_t flags) {
@@ -4640,11 +4597,6 @@ void *PowerArmorModMenu::PowerArmorModMenu_scalar_deleting_dtor(unsigned int fla
 
 // @f4 0x140ba7de0
 namespace ns_RepairFailureCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVICallback@ExamineConfirmMenu@@)
 class ExamineConfirmMenu {
 public:
@@ -4666,10 +4618,7 @@ void* ScalarDeletingDestructor(RepairFailureCallback* object, unsigned int flags
 {
     object->RepairFailureCallback::~RepairFailureCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

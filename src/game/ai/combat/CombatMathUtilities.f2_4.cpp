@@ -53,11 +53,11 @@ bool CalculateIntersection(const SweptShape<Sphere>& arSweptSphere1, const Swept
 {
     arfIntersection = -1.0f;
 
-    float fRadius = arSweptSphere1.mShape.fRadius + arSweptSphere2.mShape.fRadius;                   // src: reasoned (sum of radii)
+    float fradiusSum = arSweptSphere1.mShape.fRadius + arSweptSphere2.mShape.fRadius;                   // src: reasoned (sum of radii)
     NiPoint3 vec = arSweptSphere2.mShape.Center - arSweptSphere1.mShape.Center;                // src: reasoned (center delta)
     NiPoint3 relativeTranslation = arSweptSphere2.Translation - arSweptSphere1.Translation;                   // src: reasoned (relative sweep)
 
-    float fC = vec.y * vec.y + vec.x * vec.x + vec.z * vec.z - fRadius * fRadius;  // src: reasoned (quadratic c)
+    float fC = vec.y * vec.y + vec.x * vec.x + vec.z * vec.z - fradiusSum * fradiusSum;  // src: reasoned (quadratic c)
     if (fC < 0.0f) {
         arfIntersection = 0.0f;
     } else {
@@ -126,45 +126,45 @@ void CalculateClosestPoint(const Triangle& arTriangle, const NiPoint3& arPoint, 
     edge1 -= A;
     lengthSq[1] = edge1.Dot(edge1);
 
-    float edgeDot = edge0.Dot(edge1);
-    float proj0 = edge0.Dot(baseVec);
-    float proj1 = edge1.Dot(baseVec);
+    float fedgeDot = edge0.Dot(edge1);
+    float fedge1VecDot = edge0.Dot(baseVec);
+    float fedge2VecDot = edge1.Dot(baseVec);
 
     // Unnormalized barycentric coordinates along the two edges.
-    float fdeterminant = firstLengthSq * lengthSq[1] - edgeDot * edgeDot;
-    float fparam1 = edgeDot * proj1 - lengthSq[1] * proj0;
-    float t = edgeDot * proj0 - firstLengthSq * proj1;
+    float fdeterminant = firstLengthSq * lengthSq[1] - fedgeDot * fedgeDot;
+    float fparam1 = fedgeDot * fedge2VecDot - lengthSq[1] * fedge1VecDot;
+    float fparam2 = fedgeDot * fedge1VecDot - firstLengthSq * fedge2VecDot;
 
-    if (fparam1 + t < fdeterminant)
+    if (fparam1 + fparam2 < fdeterminant)
     {
-        if (fparam1 >= 0.0f && t >= 0.0f)
+        if (fparam1 >= 0.0f && fparam2 >= 0.0f)
         {
             float invDet = 1.0f / fdeterminant;
             fparam1 *= invDet;
-            t *= invDet;
+            fparam2 *= invDet;
         }
         else
         {
-            bool bside = (fparam1 >= 0.0f || t < 0.0f) && (proj0 < 0.0f || t < 0.0f);
-            fparam1 = bside ? ClampUnit(-proj0 / firstLengthSq) : 0.0f;
-            t = bside ? 0.0f : ClampUnit(-proj1 / lengthSq[1]);
+            bool bside = (fparam1 >= 0.0f || fparam2 < 0.0f) && (fedge1VecDot < 0.0f || fparam2 < 0.0f);
+            fparam1 = bside ? ClampUnit(-fedge1VecDot / firstLengthSq) : 0.0f;
+            fparam2 = bside ? 0.0f : ClampUnit(-fedge2VecDot / lengthSq[1]);
         }
     }
     else if (fparam1 < 0.0f)
     {
-        bool opposite = edgeDot + proj0 > lengthSq[1] + proj1;
-        fparam1 = opposite ? ClampUnit((edgeDot + proj0 - lengthSq[1] - proj1) / (firstLengthSq - 2.0f * edgeDot + lengthSq[1])) : 0.0f;
-        t = opposite ? 1.0f - fparam1 : ClampUnit(-proj1 / lengthSq[1]);
+        bool opposite = fedgeDot + fedge1VecDot > lengthSq[1] + fedge2VecDot;
+        fparam1 = opposite ? ClampUnit((fedgeDot + fedge1VecDot - lengthSq[1] - fedge2VecDot) / (firstLengthSq - 2.0f * fedgeDot + lengthSq[1])) : 0.0f;
+        fparam2 = opposite ? 1.0f - fparam1 : ClampUnit(-fedge2VecDot / lengthSq[1]);
     }
     else
     {
         // Preserve the original fallback to the second edge projection.
-        bool opposite = t >= 0.0f || firstLengthSq + proj0 > edgeDot + proj1;
-        fparam1 = ClampUnit(opposite ? (lengthSq[1] + proj1 - edgeDot - proj0) / (firstLengthSq - 2.0f * edgeDot + lengthSq[1]) : -proj1 / lengthSq[1]);
-        t = opposite ? 1.0f - fparam1 : 0.0f;
+        bool opposite = fparam2 >= 0.0f || firstLengthSq + fedge1VecDot > fedgeDot + fedge2VecDot;
+        fparam1 = ClampUnit(opposite ? (lengthSq[1] + fedge2VecDot - fedgeDot - fedge1VecDot) / (firstLengthSq - 2.0f * fedgeDot + lengthSq[1]) : -fedge2VecDot / lengthSq[1]);
+        fparam2 = opposite ? 1.0f - fparam1 : 0.0f;
     }
 
-    NiPoint3 result = A + edge0 * fparam1 + edge1 * t;
+    NiPoint3 result = A + edge0 * fparam1 + edge1 * fparam2;
     arClosestPoint.x = result.x;
     arClosestPoint.y = result.y;
     arClosestPoint.z = result.z;

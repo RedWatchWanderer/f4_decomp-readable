@@ -18,6 +18,7 @@
 #include "Scaleform_GFx_Value.h"
 #include "types/UISaveLoadManager.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "MemoryManager.h"
 
 // @f4 0x1412bc0e0  game/interface/UISaveLoadManager.cpp:142
 namespace ns_UISaveLoadManager_Shutdown {
@@ -339,10 +340,10 @@ unsigned char UISaveLoadManager_IsSaveValid(void*, unsigned __int64 aiSaveIndex)
 	{
 	unsigned char corrupt = BGSSaveLoadFileEntry_IsCorrupt(v2, aiSaveIndex, v0);
 	unsigned __int64 v3 = corrupt;
-	if (!(unsigned char)corrupt)
+	if (!corrupt)
 	{
 	unsigned char needsSync = BGSSaveLoadFileEntry_GetNeedsSync(v2);
-	if (!(unsigned char)needsSync)
+	if (!needsSync)
 	{
 	return 1;
 	}
@@ -765,11 +766,11 @@ void UISaveLoadManager_LoadSavedGame(void* __restrict apArg1, int auiSaveIndex)
             BGSSaveLoadFileEntry* value = (BGSSaveLoadFileEntry*)((t2)[(unsigned int)(((t5) - auiSaveIndex) - 1)]);
             auto t6 = (void**)pSaveLoadManager->m8;
             BGSSaveLoadFileEntry_LoadData((t6)[(unsigned int)((t1 - auiSaveIndex) - 1)], auiSaveIndex, pSaveLoadManager);
-            float value2 = value->fLevelThreshold;
-            float value3 = value->fLevelProgress;
+            float levelThreshold = value->fLevelThreshold;
+            float levelProgress = value->fLevelProgress;
             LoadingMenu_uiLoadGameLevel = BGSSaveLoadFileEntry_GetPlayerLevel(value);
-            LoadingMenu_fLoadGameLevelProgress = value3;
-            LoadingMenu_fLoadGameLevelThreshold = value2;
+            LoadingMenu_fLoadGameLevelProgress = levelProgress;
+            LoadingMenu_fLoadGameLevelThreshold = levelThreshold;
             pSaveLoadManager->m48 = value;
             (pSaveLoadManager->m40) |= 64;
             value4 = value;
@@ -1207,26 +1208,8 @@ bool UISaveLoadManager_lambda_3c50c1a0_helper_func_cdecl(void* entry)
 }
 
 // @f4 0x1412bd940  bscore/BSTScatterTable.h:1505
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
 
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned

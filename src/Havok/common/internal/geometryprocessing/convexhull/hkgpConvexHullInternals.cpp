@@ -188,13 +188,13 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_h
     }
     if ((uint64_t)v1 != (uint64_t)0) {
         t3 = v1->m_free;
-        v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)(uint8_t*)t3));
+        v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)t3));
         t3->m_pool = reinterpret_cast<void*>((uint64_t)v1);
         v1->m_used = (v1->m_used + 1);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x58) = 0xffffffffu;
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x64) = 0xffffffffu;
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) = (uint64_t)0;
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
+        *(uint32_t*)((uint8_t*)t3 + 0x58) = 0xffffffffu;
+        *(uint32_t*)((uint8_t*)t3 + 0x64) = 0xffffffffu;
+        *(uint64_t*)((uint8_t*)t3 + 0x8) = (uint64_t)0;
+        *(uint64_t*)((uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
         t4 = self->m_used;
         if (t4 != (uint64_t)0) {
             t4->m_prev = reinterpret_cast<Triangle*>(t3);

@@ -37,7 +37,7 @@ void hkMatrix4f::set(const hkQsTransformf& qst)
     __m128 sz = _mm_shuffle_ps(qst.m_scale.m_quad, qst.m_scale.m_quad, 0xaa);
 
     __m128 c0 = _mm_mul_ps(sx, rotMatrix.m_col0.m_quad);
-    __m128 v0 = clearW(c0); m_col0.m_quad = v0;
+     m_col0.m_quad = clearW(c0);
     m_col1.m_quad = clearW(_mm_mul_ps(rotMatrix.m_col1.m_quad, sy));
     m_col2.m_quad = clearW(_mm_mul_ps(rotMatrix.m_col2.m_quad, sz));
     __m128 t = qst.m_translation.m_quad;

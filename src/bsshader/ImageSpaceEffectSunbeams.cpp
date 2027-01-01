@@ -14,6 +14,7 @@
 #include "types/ImageSpaceEffectSunbeams.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x142870e60  bsshader/ImageSpaceEffectSunbeams.cpp:19
 namespace ns_ImageSpaceEffectSunbeams_ctor {
@@ -220,10 +221,6 @@ bool ImageSpaceEffectSunbeams_lambda_a3af64d0_helper_func_cdecl(void* apArg)
 
 // @f4 0x142871510
 namespace ns_ImageSpaceEffectSunbeams_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectSunbeams_dtor(void*, int);
 
 void* ImageSpaceEffectSunbeams_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -231,11 +228,7 @@ void* ImageSpaceEffectSunbeams_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectSunbeams_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

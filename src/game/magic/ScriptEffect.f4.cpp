@@ -22,9 +22,9 @@ class MagicItem;
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
-extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 extern void* ScriptEffect_vftable[];struct Base_ActiveEffect_ctor{void** vtable;char fields[0x90];Base_ActiveEffect_ctor(void*,void*,EffectItem*);};
-struct Object:Base_ActiveEffect_ctor{void* item;void* extra;Object(void* a,void*b,EffectItem*c):Base_ActiveEffect_ctor(a,b,c){vtable=ScriptEffect_vftable;item=c->GetScript();extra=0;}static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}};
+struct Object:Base_ActiveEffect_ctor{void* item;void* extra;Object(void* a,void*b,EffectItem*c):Base_ActiveEffect_ctor(a,b,c){vtable=ScriptEffect_vftable;item=c->GetScript();extra=0;}static void* operator new(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}};
 Object* ScriptEffect_Instantiate(Actor* apCaster,MagicItem* apSpell,EffectItem*apEffect){Context context(0x5c);return new Object(apCaster,apSpell,apEffect);}
 }   // namespace ns_ScriptEffect_Instantiate
 
@@ -360,14 +360,9 @@ namespace ns_ScriptedRefEffect_Instantiate {
 class Actor;
 class EffectItem;
 class MagicItem;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
 
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;

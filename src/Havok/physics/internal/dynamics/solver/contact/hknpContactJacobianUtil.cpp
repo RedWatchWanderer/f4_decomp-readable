@@ -97,7 +97,7 @@ uint32_t hknpContactJacobianUtil_getShapeKeyB(int solverType,int64_t jac)
     return *(uint32_t *)(jac + 0x14);
   }
   uint64_t jacModHdr = hknpStreamContactJacobianUtil_getJacModHdr((uint64_t)(jac));
-  layout::hknpStreamContactSolverTypes_JacModMfoldData* jm = hknpStreamContactJacobianUtil_getJacModMfoldData((uint64_t)(jacModHdr));
+  layout::hknpStreamContactSolverTypes_JacModMfoldData* jm = hknpStreamContactJacobianUtil_getJacModMfoldData(jacModHdr);
   return jm->m_shapeKeyB;
 }
 
@@ -224,10 +224,10 @@ extern void hknpMxContactJacobianUtil_disableContacts(uint64_t, uint64_t);
 void hknpContactJacobianUtil_disableContacts(int solverType,uint64_t jac)
 {
   if (solverType == 1) {
-    hknpMxContactJacobianUtil_disableContacts((uint64_t)(jac), (uint64_t)(0));
+    hknpMxContactJacobianUtil_disableContacts(jac, (uint64_t)(0));
     return;
   }
-  hknpStreamContactJacobianUtil_disableContact((uint64_t)(jac));
+  hknpStreamContactJacobianUtil_disableContact(jac);
 }
 
 // @f4 0x1418946b0  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:296

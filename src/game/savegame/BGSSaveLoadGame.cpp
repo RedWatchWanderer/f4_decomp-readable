@@ -105,11 +105,7 @@ bool BGSSaveLoadGame_lambda_4b841932_operator_call(void* context, ManagedObject*
 // @f4 0x140cdbb20  game/savegame/BGSSaveLoadGame.cpp:66
 namespace ns_BGSSaveLoadGame_dtor {
 class HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -200,10 +196,7 @@ void BGSSaveLoadGame::BGSSaveLoadGame_dtor()
     BGSSaveLoadChangesMap* owned = pChangesMap;
     if (owned) {
         owned->BGSSaveLoadChangesMap_dtor();
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, owned, false);
+        MemoryManager::Instance().Deallocate(owned, false);
     }
     SavedGameVersion.BSFixedString_dtor();
     FormDataArray.Destroy();
@@ -222,21 +215,14 @@ void BGSSaveLoadGame::BGSSaveLoadGame_dtor()
 
 // @f4 0x140cdbc60  game/savegame/BGSSaveLoadGame.cpp:71
 namespace ns_BGSSaveLoadGame_Create {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* pSaveLoadGame;
 
 void* BGSSaveLoadGame_ctor(void*);
 void BGSSaveLoadFormInfo_InitSaveGameFormTypes();
-void* MemoryManager_Allocate(void*, uint32_t, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSSaveLoadGame_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 880, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(880, 0, false);
     if (result != 0) {
         pSaveLoadGame = BGSSaveLoadGame_ctor(result);
         BGSSaveLoadFormInfo_InitSaveGameFormTypes();
@@ -249,13 +235,9 @@ void BGSSaveLoadGame_Create()
 
 // @f4 0x140cdbcd0  game/savegame/BGSSaveLoadGame.cpp:77
 namespace ns_BGSSaveLoadGame_Destroy {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 class BGSSaveLoadGame;
 extern BGSSaveLoadGame* pSaveLoadGame;
 
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BGSSaveLoadGame_dtor(void*);
 
 void BGSSaveLoadGame_Destroy()
@@ -263,10 +245,7 @@ void BGSSaveLoadGame_Destroy()
     void* value = pSaveLoadGame;
     if (value != 0) {
         BGSSaveLoadGame_dtor(value);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
     }
     pSaveLoadGame = 0;
 }
@@ -951,9 +930,8 @@ void BGSSaveLoadChangesMap_GetChangeFlags(char*, char*, uint32_t);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* BGSSaveLoadGame_GetChangeFlags(char* arg0, char* arg1, char* apForm)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((apForm + 0x14));
     char* value2 = *reinterpret_cast<char**>((arg0 + 0x350));
-    BGSSaveLoadChangesMap_GetChangeFlags(value2, arg1, value1);
+    BGSSaveLoadChangesMap_GetChangeFlags(value2, arg1, *reinterpret_cast<uint32_t*>((apForm + 0x14)));
     return arg1;
 }
 }   // namespace ns_BGSSaveLoadGame_GetChangeFlags
@@ -1156,11 +1134,10 @@ void BGSSaveLoadChangesMap_RemoveChanges(char*, uint32_t);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadGame_ClearChanges(char* self, uint32_t aiFormID)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x350));
-    BGSSaveLoadChangesMap_RemoveChanges(value1, aiFormID);
-    char* value3 = *reinterpret_cast<char**>((self + 0x358));
-    if (value3 != 0) {
-        BGSSaveLoadChangesMap_RemoveChanges(value3, aiFormID);
+    BGSSaveLoadChangesMap_RemoveChanges(*reinterpret_cast<char**>((self + 0x350)), aiFormID);
+    char* oldChangesMap = *reinterpret_cast<char**>((self + 0x358));
+    if (oldChangesMap != 0) {
+        BGSSaveLoadChangesMap_RemoveChanges(oldChangesMap, aiFormID);
     }
 }
 }   // namespace ns_BGSSaveLoadGame_ClearChanges
@@ -1181,8 +1158,7 @@ void BGSSaveLoadGame_RevertAllChanges(BGSSaveLoadGame* self)
     BGSSaveLoadGlobalData_RevertGlobalData(1);
     BGSSaveLoadGame_RevertCurrentChanges(self, 0, 0);
     BGSSaveLoadGame_PerformQueuedInitPackageLocations(self);
-    const uint64_t value6 = BSTSingletonSDMBase_pinstanceS_Calendar;
-    Calendar_SetRawDaysPassed(value6);
+    Calendar_SetRawDaysPassed(BSTSingletonSDMBase_pinstanceS_Calendar);
     self->iGlobalFlags = (self->iGlobalFlags & 0xfffffffdu);
 }
 
@@ -1655,7 +1631,7 @@ struct BGSSaveLoadGame
 unsigned int BGSSaveLoadGame::GetChangedFormID(unsigned int aiOldFormID)
 {
 	unsigned int hv0;
-	bool r0 = Get(ChangedFormIDMap, (unsigned int)aiOldFormID, hv0);
+	bool r0 = Get(ChangedFormIDMap, aiOldFormID, hv0);
 	if (r0)
 	{
 	return hv0;
@@ -1832,11 +1808,9 @@ char* BGSSaveLoadChangesMap_GetChangeBuffer(char*, uint64_t*, uint32_t);
 bool BGSSaveLoadGame_IsFormUnloaded(char* self, uint32_t aiFormID)
 {
     uint64_t out1;
-    char* value1 = *reinterpret_cast<char**>((self + 0x350));
-    char* result2 = BGSSaveLoadChangesMap_GetChangeBuffer(value1, &out1, aiFormID);
+    char* result2 = BGSSaveLoadChangesMap_GetChangeBuffer(*reinterpret_cast<char**>((self + 0x350)), &out1, aiFormID);
     char* value3 = *reinterpret_cast<char**>(result2);
-    bool value4 = value3 != 0;
-    return value4;
+    return value3 != 0;
 }
 
 // @f4 0x140cde3d0  game/savegame/BGSSaveLoadGame.cpp:1894
@@ -1946,8 +1920,7 @@ void AddUnique_BSPointerHandle_TESObjectREFR(char*, char*);
 void BGSSaveLoadGame_QueueMoveToEditorLocation(char* self, char* arRef)
 {
     uint64_t out1;
-    char* result1 = TESObjectREFR_GetHandle(arRef, &out1);
-    AddUnique_BSPointerHandle_TESObjectREFR((self + 0xC8), result1);
+    AddUnique_BSPointerHandle_TESObjectREFR((self + 0xC8), TESObjectREFR_GetHandle(arRef, &out1));
 }
 }   // namespace ns_BGSSaveLoadGame_QueueMoveToEditorLocation
 
@@ -2099,17 +2072,17 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 
 void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
 {
-    __int64 value2;
+    __int64 crc;
     __int64 ptr;
     __int64 ptr2;
     __int64 ptr3;
-    __int64 value4;
+    __int64 terminator;
     __int64 value5;
     unsigned int value = *(int *)&((fields::Actor *)apActor)->iFormID;
-    BSCRC32_GenerateCRC_2((__int64)&value2, value, 0);
-    __int64 value3 = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTable;
-    if (value3 != 0) {
-        ptr = ((((unsigned int)*(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiSize - 1) & (__int64)(unsigned int)(int)value2) << 4) + value3;
+    BSCRC32_GenerateCRC_2((__int64)&crc, value, 0);
+    __int64 table = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTable;
+    if (table != 0) {
+        ptr = ((((unsigned int)*(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiSize - 1) & (__int64)(unsigned int)(int)crc) << 4) + table;
         if (*(__int64*)(ptr + 8) != 0) {
             ptr2 = 0;
             while (*(int*)ptr != (int)value) {
@@ -2119,10 +2092,10 @@ void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
                 return;
             }
             ptr3 = *(__int64*)(ptr + 8);
-            value4 = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTerminator;
-            if (ptr3 == value4) {
+            terminator = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTerminator;
+            if (ptr3 == terminator) {
                 if (ptr2 != 0) {
-                    *(__int64*)(ptr2 + 8) = value4;
+                    *(__int64*)(ptr2 + 8) = terminator;
                 }
                 *(__int64*)(ptr + 8) = 0;
                 *(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiFree += 1;
@@ -3074,26 +3047,7 @@ void BGSConstructedForms::BGSConstructedForms_ForEach_LoadReconstructedFormFunct
 
 // @f4 0x140ce1200  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_GatherSaveFormsFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -3440,10 +3394,6 @@ namespace ns_BSTScatterTableBase_KillTable_BGSSaveLoadGameUtil {
 
 extern "C" {
     void BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call(void* functor, unsigned int key, unsigned int* handle);
-    void MemoryManager_Deallocate(void* manager, void* block, bool release);
-    void MemoryManager_UpdateInitState(char* cbuffer, unsigned int* fence);
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
 }
 
 typedef struct
@@ -3485,9 +3435,7 @@ void BSTScatterTableBase_KillTable_BGSSaveLoadGameUtil(Table* self, void* aFunct
         if (abFreeMemory)
         {
             Entry* tbl = s->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, tbl, false);
+            MemoryManager::Instance().Deallocate(tbl, false);
             s->count = z;
             s->pTable = (Entry*)z;
         }
@@ -4207,15 +4155,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadUtilities_ScrapBuffer_4096_dtor(ScrapBuffer* self)
 {
-    char* value1 = self->pBuffer;
-    if (value1 != reinterpret_cast<char*>(self)) {
-        uint32_t value2 = MemoryManager_Instance_uiinitFence;
-        if (value2 != 2) {
+    if (self->pBuffer != reinterpret_cast<char*>(self)) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        char* result4 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-        char* value5 = self->pBuffer;
-        ScrapHeap_Deallocate(result4, value5);
+        char* threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+        ScrapHeap_Deallocate(threadScrapHeap, self->pBuffer);
     }
 }
 }   // namespace ns_BGSSaveLoadUtilities_ScrapBuffer_4096_dtor
@@ -4351,10 +4296,8 @@ uint32_t GatherSaveFormsFunctor_operator_call(char* arg0, char* aiFormID, char* 
         char* f8;
     };
     Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arChanges);
-    out1.f0 = value1;
-    char* value2 = *reinterpret_cast<char**>((arChanges + 0x8));
-    out1.f8 = value2;
+    out1.f0 = *reinterpret_cast<uint32_t*>(arChanges);
+    out1.f8 = *reinterpret_cast<char**>((arChanges + 0x8));
     BSTArray_SaveForm_BSScrapArrayAllocator_Add_unsigned_int_BGSFormChanges(arg0, aiFormID, &out1);
     return BSContainer::Continue;
 }
@@ -4434,18 +4377,8 @@ int LoadReconstructedFormFunctor_operator_call(Handler* self, ConstructFormData*
 
 // @f4 0x140ce2a80
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadGame {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadGame(void** self, uint32_t flags) {
@@ -4459,22 +4392,14 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadGame(void** self, uin
 
 // @f4 0x140ce2ad0
 namespace ns_BGSSaveLoadChangesMap_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSSaveLoadChangesMap_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSSaveLoadChangesMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSSaveLoadChangesMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4482,22 +4407,14 @@ void* BGSSaveLoadChangesMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140ce2b30
 namespace ns_BGSSaveLoadGame_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSSaveLoadGame_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSSaveLoadGame_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSSaveLoadGame_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4505,20 +4422,11 @@ void* BGSSaveLoadGame_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140ce2b90
 namespace ns_ExpiredCellMapEntry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* ExpiredCellMapEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5273,11 +5181,11 @@ extern "C" void BSTBTreePolicy_ShiftRight_int64(uint8_t* self, uint32_t edx, uin
     uint32_t r8d2 = eax;
     uint64_t rdx = static_cast<uint64_t>(count) << 4;
     uint64_t r8 = (static_cast<uint64_t>(r8d2) << 4) + reinterpret_cast<uint64_t>(self);
-    memmove_s(reinterpret_cast<void*>(r8 + 0x10), static_cast<size_t>(rdx), reinterpret_cast<const void*>(r8), static_cast<size_t>(rdx));
+    memmove_s(reinterpret_cast<void*>(r8 + 0x10), rdx, reinterpret_cast<const void*>(r8), rdx);
     uint64_t rdx2 = static_cast<uint64_t>(count) * 8;
     uint64_t r8b = reinterpret_cast<uint64_t>(self) + 0x48 + static_cast<uint64_t>(eax) * 8;
     uint64_t rbx = static_cast<uint64_t>(eax) + 0xa;
-    memmove_s(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self) + rbx * 8), static_cast<size_t>(rdx2), reinterpret_cast<const void*>(r8b), static_cast<size_t>(rdx2));
+    memmove_s(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self) + rbx * 8), rdx2, reinterpret_cast<const void*>(r8b), rdx2);
 }
 
 // @f4 0x142a9c360  bsmain/bspointerhandlemanager.h:615

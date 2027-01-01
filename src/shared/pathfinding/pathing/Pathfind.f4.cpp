@@ -65,6 +65,7 @@
 #include "types/PathingCell.h"
 #include "types/MovementMessageBlocked.h"
 #include "enums/BSContainer.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140768510  shared/pathfinding/pathing/Pathfind.cpp:2284
 namespace ns_Pathing_GetSelectedDebugRef {
@@ -3481,16 +3482,6 @@ public:
     T* pObject;
 };
 
-
-template <class T, class Allocator, uint32_t PAGE_SIZE>
-class BSTObjectArena
-{
-public:
-    void Add(const T& aItem) { new (Reserve()) T(aItem); }
-
-private:
-    void* Reserve();
-};
 
 class TESFileArray;
 class TESForm

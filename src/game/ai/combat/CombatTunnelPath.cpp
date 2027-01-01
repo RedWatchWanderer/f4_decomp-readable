@@ -189,7 +189,7 @@ uint64_t * CombatTunnelPathController_ctor(uint64_t *self,uint64_t apActor)
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
   self[2] = 0;
   *self = (uint64_t)CombatTunnelPathController_vftable;
-  Actor_GetActorHandle((uint64_t)(apActor),(uint64_t)(self + 3));
+  Actor_GetActorHandle(apActor,(uint64_t)(self + 3));
   *(uint32_t *)(self + 6) = 0xff7fffff;
   *(uint32_t *)&((fields::CombatTunnelPathController *)self)->TunnelTimer_fTargetTime = 0xff7fffff;
   self[4] = 0;
@@ -1572,13 +1572,7 @@ void CombatPathController_dtor(CombatPathController* owner)
 
 // @f4 0x1409bb630
 namespace ns_AutoRegisterCombatObject_CombatTunnelPathController_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_CombatTunnelPathController_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1587,12 +1581,7 @@ void* AutoRegisterCombatObject_CombatTunnelPathController_scalar_deleting_dtor(P
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1601,13 +1590,7 @@ void* AutoRegisterCombatObject_CombatTunnelPathController_scalar_deleting_dtor(P
 
 // @f4 0x1409bb680
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPathController {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPathController(PolymorphicObject* object, uint32_t flags)
@@ -1616,12 +1599,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPathController(Polymo
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1629,13 +1607,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPathController(Polymo
 }   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPathController
 
 // @f4 0x1409bb6d0
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_CombatTunnelPathController(PolymorphicObject* object, uint32_t flags)
@@ -1644,12 +1616,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_CombatTunnelPathController(Polymo
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1666,12 +1633,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1679,10 +1640,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatTunnelPathController_Scal
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1690,22 +1648,14 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatTunnelPathController_Scal
 
 // @f4 0x1409bb770
 namespace ns_CombatBlackboardKey_AITimer_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBlackboardMemberBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBlackboardKey_AITimer_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1713,22 +1663,14 @@ void* CombatBlackboardKey_AITimer_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1409bb7d0
 namespace ns_CombatBlackboardMember_scalar_deleting_dtor_CombatBlackboardMemberBase_AITimer {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBlackboardMemberBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBlackboardMember_scalar_deleting_dtor_AITimer(void* apArg1, int apArg2)
 {
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1736,11 +1678,6 @@ void* CombatBlackboardMember_scalar_deleting_dtor_AITimer(void* apArg1, int apAr
 
 // @f4 0x1409bb830
 namespace ns_CombatPathController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: CombatPathController::scalar deleting destructor. src: reasoned name. An object that holds a counted reference at +0x10 on top of its base part.
 struct CombatPathController {
     char base[0x10];          // 00 (destroyed by the base destructor)
@@ -1759,10 +1696,7 @@ CombatPathController* CombatPathController_scalar_deleting_dtor(CombatPathContro
     }
     CombatObjectBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1770,22 +1704,14 @@ CombatPathController* CombatPathController_scalar_deleting_dtor(CombatPathContro
 
 // @f4 0x1409bb8a0
 namespace ns_CombatTunnelPathController_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatTunnelPathController_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatTunnelPathController_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatTunnelPathController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1793,27 +1719,7 @@ void* CombatTunnelPathController_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1409bb900  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Create {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -1912,7 +1818,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase>::Create()
 {
-    void* memory = GetMemoryManager().Allocate(0x48, 0, false);  // sizeof(CombatTunnelPathController)
+    void* memory = MemoryManager::Instance().Allocate(0x48, 0, false);  // sizeof(CombatTunnelPathController)
     return memory ? new (memory) CombatTunnelPathController : 0;
 }
 }   // namespace ns_BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Create

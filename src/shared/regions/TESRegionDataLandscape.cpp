@@ -31,29 +31,20 @@ struct TESTexture
 };
 
 extern __declspec(thread) int etMemContextS;
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESRegionDataLandscape_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 TESTexture* TESTexture_ctor(void*);
 void* TESRegionData_ctor(void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_operator_shl(void*, const char*);
 
 void* TESRegionDataLandscape_ctor(TESRegionDataLandscape* apArg1)
 {
     TESRegionData_ctor(apArg1);
     apArg1->m0 = TESRegionDataLandscape_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0 + 0x10, 0, false);
     TESTexture* value6;
-    if (result3 != 0)
+    if (memory != 0)
     {
-        TESTexture* result4 = TESTexture_ctor(result3);
-        value6 = result4;
+        value6 = TESTexture_ctor(memory);
     }
     else
     {
@@ -190,19 +181,12 @@ bool TESRegionDataLandscape::TESRegionDataLandscape_SetCanopyShadowTexture(const
 // @f4 0x14028d0a0  shared/regions/TESRegionDataLandscape.cpp:123
 namespace ns_TESRegionDataLandscape_Copy {
 class TESRegionDataLandscape;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void TESRegionDataLandscape_ctor_2(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void TESRegionDataLandscape_Copy(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 24, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(24, 0, false);
     if (result != 0) {
         TESRegionDataLandscape_ctor_2(result, object);
     }
@@ -321,24 +305,6 @@ bool TESRegionDataLandscape_lambda_ab671488_helper_func_cdecl(void** aHandle)
 // @f4 0x14028d460
 namespace ns_TESRegionDataLandscape_scalar_deleting_dtor {
 // src: the import's mangled name
-class MemoryManager
-{
-public:
-    void Deallocate(void* block, bool aligned);
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 extern void* TESRegionDataLandscape_vftable[]; // ??_7TESRegionDataLandscape@@6B@
 
@@ -369,7 +335,7 @@ TESRegionDataLandscape* TESRegionDataLandscape::TESRegionDataLandscape_scalar_de
         delete pCanopyShadowTexture;
     TESRegionData_dtor();
     if (flags & 1)
-        MemoryManager::GetSingleton().Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     return this;
 }
 }   // namespace ns_TESRegionDataLandscape_scalar_deleting_dtor

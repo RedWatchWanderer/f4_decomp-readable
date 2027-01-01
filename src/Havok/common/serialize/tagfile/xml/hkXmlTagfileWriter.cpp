@@ -58,10 +58,10 @@ extern "C" void hkMapBase_hkDataObject_Handle_int_HandleOps_clearAndDeallocate(S
 void SeenObjects_dtor(SeenObjects* apArg1)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor((uint8_t*)apArg1 + 0x48);
-    int value2 = apArg1->m_classes_m_capacityAndFlags;
+    int classesCapacityAndFlags = apArg1->m_classes_m_capacityAndFlags;
     apArg1->m_classes_m_size = 0;
-    if (value2 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_classes_m_data, (value2 & 0x3fffffff) * 8);
+    if (classesCapacityAndFlags >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_classes_m_data, (classesCapacityAndFlags & 0x3fffffff) * 8);
     apArg1->m_classes_m_data = 0;
     (&apArg1->m_classes_m_capacityAndFlags)[0] = 0x80000000;
 
@@ -78,17 +78,17 @@ void SeenObjects_dtor(SeenObjects* apArg1)
         }
     }
 
-    int value12 = apArg1->m_cachedObjects_m_capacityAndFlags;
+    int cachedObjectsCapacityAndFlags = apArg1->m_cachedObjects_m_capacityAndFlags;
     apArg1->m_cachedObjects_m_size = 0;
-    if (value12 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_cachedObjects_m_data, (value12 & 0x3fffffff) * 8);
+    if (cachedObjectsCapacityAndFlags >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_cachedObjects_m_data, (cachedObjectsCapacityAndFlags & 0x3fffffff) * 8);
     apArg1->m_cachedObjects_m_data = 0;
     (&apArg1->m_cachedObjects_m_capacityAndFlags)[0] = 0x80000000;
 
-    int value14 = apArg1->m_objects_m_capacityAndFlags;
+    int oldObjectsCapacityAndFlags = apArg1->m_objects_m_capacityAndFlags;
     apArg1->m_objects_m_size = 0;
-    if (value14 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_objects_m_data, (value14 & 0x3fffffff) * 16);
+    if (oldObjectsCapacityAndFlags >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_objects_m_data, (oldObjectsCapacityAndFlags & 0x3fffffff) * 16);
     apArg1->m_objects_m_data = 0;
     apArg1->m_objects_m_capacityAndFlags = 0x80000000;
 
@@ -243,11 +243,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkDataClass_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
 }
 }   // namespace ns_hkDataClass_operator_delete
@@ -259,11 +259,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 int64_t hkDataClass_scalar_deleting_dtor(int64_t argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }

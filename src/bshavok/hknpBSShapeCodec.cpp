@@ -62,7 +62,7 @@ void hknpBSShapeCodec_decode(const hknpBSShapeCodec* apArg1, unsigned short aSha
     }
     else
     {
-        Object4* result = (Object4*)(hkRefCountedProperties_accessProperty(apParentShape->m_properties, 0xf601, apArg3, apBody));
+        Object4* result = hkRefCountedProperties_accessProperty(apParentShape->m_properties, 0xf601, apArg3, apBody);
         value2 = result;
     }
     if (apBody != 0)

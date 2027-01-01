@@ -1954,31 +1954,24 @@ uint32_t BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Add_int_floa
 
 // @f4 0x140c3dd50  game/interface/PipboyArray.h:125
 namespace ns_PipboyArray_CreateElement_PipboyArray {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 PipboyArray_ctor(unsigned __int64, unsigned __int64);
 void PipboyArray_AddElement(unsigned __int64, unsigned __int64);
 
 unsigned __int64 PipboyArray_CreateElement_PipboyArray(unsigned __int64 auiArg0)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x80, 0, false);
-	unsigned __int64 v0;
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x80, 0, false);
+	unsigned __int64 result;
 	if (r1)
 	{
 	unsigned __int64 r2 = PipboyArray_ctor(r1, auiArg0);
-	v0 = r2;
+	result = r2;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	PipboyArray_AddElement(auiArg0, v0);
-	return v0;
+	PipboyArray_AddElement(auiArg0, result);
+	return result;
 }
 }   // namespace ns_PipboyArray_CreateElement_PipboyArray
 
@@ -1999,35 +1992,28 @@ struct Result1
 	unsigned char u18;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* PipboyPrimitiveValue_char_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void PipboyValue_ctor(Result1*, unsigned __int64);
 void PipboyObject_AddMember(unsigned __int64, unsigned __int64, Result1*);
 
 Result1* PipboyObject_CreateMember_char(unsigned __int64 auiArg0, unsigned __int64 arName, Arg2* aValue)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
-	Result1* v1;
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* result;
 	if (r1)
 	{
 	unsigned char v0 = aValue->u0;
 	PipboyValue_ctor(r1, auiArg0);
-	r1->u18 = (unsigned char)v0;
+	r1->u18 = v0;
 	r1->pVtable = PipboyPrimitiveValue_char_vftable;
-	v1 = r1;
+	result = r1;
 	}
 	else
 	{
-	v1 = 0;
+	result = 0;
 	}
-	PipboyObject_AddMember(auiArg0, arName, v1);
-	return v1;
+	PipboyObject_AddMember(auiArg0, arName, result);
+	return result;
 }
 }   // namespace ns_PipboyObject_CreateMember_char
 
@@ -2804,7 +2790,6 @@ char* PipboyPrimitiveValue_char_operator_assign(char* self, uint8_t aValue)
 {
     uint8_t value1 = *((self + 0x18));
     if (value1 != aValue) {
-        char* value2 = *reinterpret_cast<char**>(self);
         *((self + 0x18)) = aValue;
         (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
@@ -3216,12 +3201,6 @@ namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_scalar_deleting_d
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent;
 
@@ -3244,11 +3223,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_PerkPointIncrease
     BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3258,20 +3233,13 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_PerkPointIncrease
 namespace ns_PipboyPrimitiveValue_char_scalar_deleting_dtor {
 extern const void* const PipboyPrimitiveValue_char_vftable[];
 void PipboyValue_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI PipboyPrimitiveValueChar; REASONED destroys the object and conditionally releases its storage.
 void* DeletePipboyPrimitiveValueChar(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = PipboyPrimitiveValue_char_vftable;
     PipboyValue_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3279,11 +3247,6 @@ void* DeletePipboyPrimitiveValueChar(void* object, uint32_t flags) {
 
 // @f4 0x140c3ead0
 namespace ns_PipboyPlayerInfoData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class PipboyPlayerInfoData;
 
 void PipboyPlayerInfoData_dtor(PipboyPlayerInfoData* object);  // PipboyPlayerInfoData's destructor
@@ -3294,10 +3257,7 @@ void* ScalarDeletingDestructor(PipboyPlayerInfoData* object, unsigned int flags)
 {
     PipboyPlayerInfoData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3492,8 +3452,7 @@ void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 void PipboyPrimitiveValue_char_SerializeChanges(char* self, char* arSerializer)
 {
     PipboyValue_SerializeChanges(self);
-    char* value2 = *reinterpret_cast<char**>(arSerializer);
-    BSByteBuffer_Write(value2, (self + 0x18), 1);
+    BSByteBuffer_Write(*reinterpret_cast<char**>(arSerializer), (self + 0x18), 1);
 }
 }   // namespace ns_PipboyPrimitiveValue_char_SerializeChanges
 

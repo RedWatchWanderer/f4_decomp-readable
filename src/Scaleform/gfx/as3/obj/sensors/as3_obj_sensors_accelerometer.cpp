@@ -523,7 +523,7 @@ Accelerometer* Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_scalar_delet
 	}
 	}
 	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(apThis);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -550,12 +550,10 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_MakeInstance(
         *reinterpret_cast<uint32_t*>(callResult1 + 0x58) = value4;
         Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_AccelerometerIdCount = (Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_AccelerometerIdCount + 1);
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x40);
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value7 + 0x2d0);
-        Scaleform_GFx_AS3_MovieRoot_AddToAccelerometers(value8, callResult1);
+        Scaleform_GFx_AS3_MovieRoot_AddToAccelerometers(*reinterpret_cast<const uint64_t*>(value7 + 0x2d0), callResult1);
         const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value7 + 0x2d0);
-        const uint32_t value11 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x58);
         const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value10 + 0x10);
-        Scaleform_GFx_MovieImpl_RegisterAccelerometer(value12, value11);
+        Scaleform_GFx_MovieImpl_RegisterAccelerometer(value12, *reinterpret_cast<const uint32_t*>(callResult1 + 0x58));
         *reinterpret_cast<uint64_t*>(arg1) = callResult1;
         return arg1;
     }
@@ -680,9 +678,9 @@ uint64_t Scaleform_GFx_MovieImpl_IsAccelerometerSupported(uint64_t);
 
 void Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet(uint64_t self, uint64_t result)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x80);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x2d0);
+    const uint64_t traits = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t vm = *reinterpret_cast<const uint64_t*>(traits + 0x80);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(vm + 0x2d0);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x10);
     const uint64_t callResult1 = Scaleform_GFx_MovieImpl_IsAccelerometerSupported(value4);
     *reinterpret_cast<uint8_t*>(result) = static_cast<uint8_t>(callResult1);

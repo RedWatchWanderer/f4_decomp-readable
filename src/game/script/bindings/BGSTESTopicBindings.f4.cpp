@@ -6,10 +6,6 @@
 
 // @f4 0x14144e9e0  game/script/bindings/BGSTESTopicBindings.cpp:42
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 struct ScopedMemoryContext
 {
@@ -107,9 +103,7 @@ void GameScript_mem_Topic_Add(void* self);
 void BindTESTopicToScript(IVirtualMachine** apVM)
 {
     ScopedMemoryContext scope(0x17);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     BSScript::NativeFunction0<TESTopic, void>* fn;
     if (memory)
         fn = new (memory) BSScript::NativeFunction0<TESTopic, void>("Add", "Topic", GameScript_mem_Topic_Add);

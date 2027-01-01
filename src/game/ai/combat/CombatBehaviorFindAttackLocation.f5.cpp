@@ -356,13 +356,13 @@ void CombatBehaviorFindAttackLocation::Enter() {
   if (pController->pActiveAimController && pController->pCombatState->GetTargetLastSuspectedLocation(targetLocation) &&
       CombatController_CheckMovement_NiPoint3(pController, targetLocation,
                     pController->pCombatInventory->GetMaxRange())) {
-    NiPointer<CombatAimController> spAim(pController->pActiveAimController->Clone());
-    spAim->Flags |= 2;
-    spAim->ClearAim();
+    NiPointer<CombatAimController> spaimController(pController->pActiveAimController->Clone());
+    spaimController->Flags |= 2;
+    spaimController->ClearAim();
     CombatRange maximumRange(0.0f, pController->pCombatInventory->GetMaxRange());
     CombatRange optimalRange(0.0f, Min(pController->pCombatInventory->GetClampedOptimalMaxRange(),
                                        pController->pCombatInventory->GetMaxRange()));
-    CombatPathingGoalPolicyFindAttackLocation findAttackLocationGoal(spAim, optimalRange, maximumRange);
+    CombatPathingGoalPolicyFindAttackLocation findAttackLocationGoal(spaimController, optimalRange, maximumRange);
     CombatPathDestinationLocation findAttackLocationDestination(targetLocation, sptarget.pObject->GetSpace(),
                                                                 CombatPath_SMALL_RADIUS);
     CombatFlagsT<__int64> parameters;

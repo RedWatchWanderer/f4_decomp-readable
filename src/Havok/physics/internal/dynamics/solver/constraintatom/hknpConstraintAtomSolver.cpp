@@ -28,7 +28,7 @@ extern void hknpConstraintAtomSolverSetup_buildJacobiansSt(uint64_t, uint64_t, u
 void hknpConstraintAtomSolver_setupConstraints(uint64_t self,layout::hknpSimulationThreadContext* tl,uint64_t schemaWriter,uint64_t solverTempsWriter, uint64_t activePairWriter)
 {
   layout::hknpWorld* world = reinterpret_cast<layout::hknpWorld*>(tl->m_world.m_storage);
-  hknpConstraintAtomSolverSetup_buildJacobiansSt((uint64_t)(world), (uint64_t)(&world->m_solverInfo), (uint64_t)(world->m_constraintManager.m_constraintBuffer), (uint32_t)(static_cast<int>(world->m_constraintManager.m_peakConstraintId.m_value) + 1), (uint64_t)(schemaWriter), (uint64_t)(solverTempsWriter), (uint64_t)(activePairWriter));
+  hknpConstraintAtomSolverSetup_buildJacobiansSt((uint64_t)(world), (uint64_t)(&world->m_solverInfo), (uint64_t)(world->m_constraintManager.m_constraintBuffer), (uint32_t)(static_cast<int>(world->m_constraintManager.m_peakConstraintId.m_value) + 1), schemaWriter, solverTempsWriter, activePairWriter);
 }
 
 // @f4 0x1417a0e00  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolver.cpp:794
@@ -279,7 +279,7 @@ extern void hknpConstraintAtomSolver_solveJacobiansImpl(uint64_t, uint64_t, uint
 
 void hknpConstraintAtomSolver_solveJacobians_Impl_solveJacobians(uint64_t threadContext,int64_t solverStepInfo,uint64_t solverStepRef,int64_t jacobianRange, uint64_t solverVelocityA,uint64_t solverVelocityB,int *motionIdxRangeA,int *motionIdxRangeB)
 {
-  hknpConstraintAtomSolver_solveJacobiansImpl((uint64_t)(threadContext), (uint64_t)(*(uint64_t *)(solverStepInfo + 0x28)), (uint64_t)(solverStepRef), (uint64_t)(jacobianRange), (uint64_t)(jacobianRange + 0x30), (uint64_t)((int64_t)*motionIdxRangeA * 0x20 + *(int64_t *)(solverStepInfo + 0x88)), (uint64_t)(solverVelocityA), (uint64_t)((int64_t)*motionIdxRangeB * 0x20 + *(int64_t *)(solverStepInfo + 0x88)), (uint64_t)(solverVelocityB));
+  hknpConstraintAtomSolver_solveJacobiansImpl(threadContext, *(uint64_t *)(solverStepInfo + 0x28), solverStepRef, (uint64_t)(jacobianRange), (uint64_t)(jacobianRange + 0x30), (uint64_t)((int64_t)*motionIdxRangeA * 0x20 + *(int64_t *)(solverStepInfo + 0x88)), solverVelocityA, (uint64_t)((int64_t)*motionIdxRangeB * 0x20 + *(int64_t *)(solverStepInfo + 0x88)), solverVelocityB);
 }
 
 // @f4 0x1417a2eb0  Havok/common/base/math/symmetricmatrix/hksymmetricmatrix3util.inl:144
@@ -774,7 +774,7 @@ uint8_t * hknpConstraintSolver_iterateSolveJacobians_hknpCsAtomJacRange(vfunc_t 
     uint8_t solverId = jacRange_[0x20];
     do {
         if (impl != nullptr) {
-            (*(vfunc_t *)(impl))(tl,stepInfo,solverStep,jacRange_,solverVelA,solverVelB,motionEntryA, motionEntryB);
+            (*impl)(tl,stepInfo,solverStep,jacRange_,solverVelA,solverVelB,motionEntryA, motionEntryB);
         }
         jacRange_ = *(uint8_t * *)&((fields::hknpCsJacRange *)jacRange_)->m_next;
     } while ((jacRange_ != nullptr) && (jacRange_[0x20] == solverId));
@@ -2136,8 +2136,8 @@ void hknpAtomSolverFunctions_solveDeformableAngConstraintNpStub(uint64_t solverI
   uint8_t coreToWorldB [32];
   uint8_t coreToWorldA [32];
 
-  hknpAtomSolverFunctions_getFuturePositions((uint64_t)(solverInfo), (uint64_t)(mA), (uint64_t)(schema + 0x80), (uint64_t)(schema + 0xa0), (uint64_t)(mB), (uint64_t)(schema + 0x90), (uint64_t)(schema + 0xb0), (uint64_t)(coreToWorldA), (uint64_t)(coreToWorldB));
-  hknpAtomSolverFunctions_solveDeformableAngConstraint((uint64_t)(coreToWorldA), (uint64_t)(coreToWorldB), (uint64_t)(schema), (uint64_t)(mA), (uint64_t)(mB), (uint64_t)(temps));
+  hknpAtomSolverFunctions_getFuturePositions(solverInfo, mA, (uint64_t)(schema + 0x80), (uint64_t)(schema + 0xa0), mB, (uint64_t)(schema + 0x90), (uint64_t)(schema + 0xb0), (uint64_t)(coreToWorldA), (uint64_t)(coreToWorldB));
+  hknpAtomSolverFunctions_solveDeformableAngConstraint((uint64_t)(coreToWorldA), (uint64_t)(coreToWorldB), (uint64_t)(schema), mA, mB, temps);
 }
 
 // @f4 0x1417a5d40  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:777
@@ -2353,8 +2353,8 @@ void hknpAtomSolverFunctions_solveDeformableLinConstraintNpStub(uint64_t solverI
   uint8_t coreToWorldB [32];
   uint8_t coreToWorldA [32];
 
-  hknpAtomSolverFunctions_getFuturePositions((uint64_t)(solverInfo), (uint64_t)(mA), (uint64_t)(schema + 0x80), (uint64_t)(schema + 0xa0), (uint64_t)(mB), (uint64_t)(schema + 0x90), (uint64_t)(schema + 0xb0), (uint64_t)(coreToWorldA), (uint64_t)(coreToWorldB));
-  hknpAtomSolverFunctions_solveDeformableLinConstraint((uint64_t)(coreToWorldA), (uint64_t)(coreToWorldB), (uint64_t)(schema), (uint64_t)(mA), (uint64_t)(mB), (uint64_t)(temps));
+  hknpAtomSolverFunctions_getFuturePositions(solverInfo, mA, (uint64_t)(schema + 0x80), (uint64_t)(schema + 0xa0), mB, (uint64_t)(schema + 0x90), (uint64_t)(schema + 0xb0), (uint64_t)(coreToWorldA), (uint64_t)(coreToWorldB));
+  hknpAtomSolverFunctions_solveDeformableLinConstraint((uint64_t)(coreToWorldA), (uint64_t)(coreToWorldB), (uint64_t)(schema), mA, mB, temps);
 }
 
 // @f4 0x1417a64e0  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:327

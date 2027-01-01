@@ -146,9 +146,9 @@ extern "C" float MagicFormulas_GetMagicEffectCost(float afBaseEffectCost, int ai
     if (!(x7 > one)) {
         x7 = one;
     }
-    float x3 = afMagnitude;
-    if (!(x3 > one)) {
-        x3 = one;
+    float fmagnitudeFactor = afMagnitude;
+    if (!(fmagnitudeFactor > one)) {
+        fmagnitudeFactor = one;
     }
     float x0;
     if (!abIsConcentration && aiDuration >= 1) {
@@ -157,7 +157,7 @@ extern "C" float MagicFormulas_GetMagicEffectCost(float afBaseEffectCost, int ai
         x0 = one;
     }
     float x1 = fMagicCostScale_uValue_str;
-    x0 = powf_2(x0 * x3, x1);
+    x0 = powf_2(x0 * fmagnitudeFactor, x1);
     x7 *= afBaseEffectCost;
     x0 *= x7;
     float x6 = one;
@@ -441,9 +441,9 @@ extern uint64_t pPlayer;
 uint32_t MagicFormulas::CalcMaxPlayerRunes()
 {
     const uint32_t value1 = iMaxPlayerRunes_uValue_str;
-    const uint64_t value2 = pPlayer;
+    const uint64_t player = pPlayer;
     uint32_t outputValue1 = value1;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MODIFY_MAX_PLACEABLE_MINES, value2, reinterpret_cast<uintptr_t>(&outputValue1));
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MODIFY_MAX_PLACEABLE_MINES, player, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value5 = outputValue1;
     return value5;
 }

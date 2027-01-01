@@ -181,22 +181,22 @@ void Scaleform_Render_MatrixPoolImpl_MatrixPool_dtor(MatrixPool* apArg1)
     Object2* sub = (Object2*)&apArg1->m60;
     if (sub->m8 != sub)
     {
-        DataPage* value2;
+        DataPage* newLastFreedPage;
         do
         {
-            value2 = apArg1->m68;
+            newLastFreedPage = apArg1->m68;
             apArg1->m68->m0->m8 = apArg1->m68->m8;
-            value2->m8->m0 = value2->m0;
-            (*(__int64*)&value2->m0) = -1;
-            (*(__int64*)&value2->m8) = -1;
-            void* value6 = apArg1->pLastFreedPage;
+            newLastFreedPage->m8->m0 = newLastFreedPage->m0;
+            (*(__int64*)&newLastFreedPage->m0) = -1;
+            (*(__int64*)&newLastFreedPage->m8) = -1;
+            void* oldLastFreedPage = apArg1->pLastFreedPage;
             apArg1->AllocatedSpace += -0xfe0;
             --apArg1->DataPageCount;
-            if (value6 != 0)
+            if (oldLastFreedPage != 0)
             {
-                Scaleform_Memory_pGlobalHeap->Free(value6);
+                Scaleform_Memory_pGlobalHeap->Free(oldLastFreedPage);
             }
-            apArg1->pLastFreedPage = value2;
+            apArg1->pLastFreedPage = newLastFreedPage;
         } while (sub->m8 != sub);
     }
     if (apArg1->pLastFreedPage != 0)
@@ -442,7 +442,7 @@ EntryHandle*EntryHandleTable::AllocEntry(void* header)
         page->pNext = (MatrixPoolListNode*)-1;
 
         page->pPrev = FullPages.pPrev;
-        page->pNext = (MatrixPoolListNode*)&FullPages;
+        page->pNext = &FullPages;
         FullPages.pPrev->pNext = page;
         FullPages.pPrev = page;
     }
@@ -489,7 +489,7 @@ unsigned __int64 Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_M
 
 Arg1* Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix2x4_Cxform(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 m, unsigned __int64 cx, unsigned int formatBits)
 {
-	unsigned __int64 matrix2x = Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix2x4(auiArg0, m, cx, (unsigned int)formatBits);
+	unsigned __int64 matrix2x = Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix2x4(auiArg0, m, cx, formatBits);
 	apArg1->pHandle = matrix2x;
 	return apArg1;
 }
@@ -525,7 +525,7 @@ unsigned __int64 Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_M
 
 Arg1* Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix3x4_Cxform(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 m, unsigned __int64 cx, unsigned int formatBits)
 {
-	unsigned __int64 matrix3x = Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix3x4(auiArg0, m, cx, (unsigned int)formatBits);
+	unsigned __int64 matrix3x = Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix3x4(auiArg0, m, cx, formatBits);
 	apArg1->pHandle = matrix3x;
 	return apArg1;
 }
@@ -875,7 +875,7 @@ void HMatrix::Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix3D(const Scalefor
         Scaleform_Render_MatrixPoolImpl_MatrixPool_reallocMatrixData(page->context->owner, s, flags | 0x10);
     }
     Block* block = *pHandle;
-    Row* row = (Row*)((char*)block + (int)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_4[block->type * 5] << 4));
+    Row* row = (Row*)((char*)block + (Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_4[block->type * 5] << 4));
     row->mat = *m;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix3D
@@ -2330,13 +2330,13 @@ void Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage(uint64_t self, uint
     *reinterpret_cast<uint64_t*>(value4) = value5;
     *reinterpret_cast<uint64_t*>(page) = 0xffffffffffffffffULL;
     *reinterpret_cast<uint64_t*>(page + 0x8) = 0xffffffffffffffffULL;
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x80);
+    const uint64_t oldLastFreedPage = *reinterpret_cast<const uint64_t*>(self + 0x80);
     *reinterpret_cast<uint64_t*>(self + 0x18) = (*reinterpret_cast<const uint64_t*>(self + 0x18) + 0xfffffffffffff020ULL);
     *reinterpret_cast<uint64_t*>(self + 0x20) = (*reinterpret_cast<const uint64_t*>(self + 0x20) - 1);
-    if (value9 != 0) {
+    if (oldLastFreedPage != 0) {
         const uint64_t value12 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
-        reinterpret_cast<MemoryHeap*>(value12)->Free(value9, value4);
+        reinterpret_cast<MemoryHeap*>(value12)->Free(oldLastFreedPage, value4);
         *reinterpret_cast<uint64_t*>(self + 0x80) = page;
         return;
     }
@@ -2633,7 +2633,6 @@ namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_squeezeMemoryRange {
 // from Scaleform/Render/Render_MatrixPool.cpp.
 
 namespace Scaleform {
-
 // The game links its own memmove; declare it unadorned so the call is direct.
 namespace MemoryOps {
 extern "C" void* __cdecl memmove(void* dest, const void* source, size_t count);
@@ -2682,7 +2681,6 @@ public:
 
 namespace Render {
 namespace MatrixPoolImpl {
-
 enum {
     Pool_DataUnitSize  = 16,
     Pool_DataUnitAlign = 16,
@@ -2723,7 +2721,7 @@ public:
 
     bool IsNull(const T* p) const
     {
-        return p == (const T*)(const B*)&Root;
+        return p == (const B*)&Root;
     }
 
 private:
@@ -2969,7 +2967,6 @@ bool MatrixPool::squeezeMemoryRange(DataPage* squeezeStart, DataPage* squeezeEnd
 
     return freedData;
 }
-
 }} // MatrixPoolImpl
 }  // Render
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_squeezeMemoryRange

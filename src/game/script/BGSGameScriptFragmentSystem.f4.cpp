@@ -1984,21 +1984,10 @@ void GameScript::FragmentSystem::SetScenePhaseBeginFragment(unsigned int auiScen
 
 // @f4 0x1412d6160  game/script/BGSGameScriptFragmentSystem.cpp:195
 namespace ns_GameScript_FragmentSystem_SetScenePhaseEndFragment {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 extern void BSTScatterTableBase_Rehash_BeginEndFragments(void *);
 extern void *BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem_2(void *, void *);
-
-inline MemoryManager *GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -2014,7 +2003,7 @@ public:
     if (ptr && !_InterlockedDecrement(&ptr->refs)) {
       T *dead = ptr;
       dead->~T();
-      MemoryManager_Deallocate(GetMemoryManager(), dead, false);
+      MemoryManager::Instance().Deallocate(dead, false);
     }
   }
   BSTSmartPointer &operator=(const BSTSmartPointer &rhs) {
@@ -2025,7 +2014,7 @@ public:
       T *old = ptr;
       if (old && !_InterlockedDecrement(&old->refs)) {
         old->~T();
-        MemoryManager_Deallocate(GetMemoryManager(), old, false);
+        MemoryManager::Instance().Deallocate(old, false);
       }
       ptr = fresh;
     }
@@ -2039,7 +2028,7 @@ public:
       ptr = fresh;
       if (old && !_InterlockedDecrement(&old->refs)) {
         old->~T();
-        MemoryManager_Deallocate(GetMemoryManager(), old, false);
+        MemoryManager::Instance().Deallocate(old, false);
       }
     }
   }
@@ -2143,7 +2132,7 @@ public:
     Fragment(const BSFixedString &object, const BSFixedString &function)
         : uiRefCount(0), sObjectName(object), sFunctionName(function) {}
     static void *operator new(size_t size) throw() {
-      return MemoryManager_Allocate(GetMemoryManager(), size, 0, false);
+      return MemoryManager::Instance().Allocate(size, 0, false);
     }
   };
   class BeginEndFragments {
@@ -2153,7 +2142,7 @@ public:
     BeginEndFragments() : refs(0), begin(0), end(0) {}
     ~BeginEndFragments();
     static void *operator new(size_t size) throw() {
-      return MemoryManager_Allocate(GetMemoryManager(), size, 0, false);
+      return MemoryManager::Instance().Allocate(size, 0, false);
     }
   };
   typedef BSTSmartPointer<BeginEndFragments> PhaseRef;
@@ -4831,27 +4820,11 @@ namespace ns_GameScript_FragmentSystem_GetOrCreateQuestFragments {
 // src: PC_PDB_2019 0x1412d8830
 
 extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" char MemoryManager_Instance_cbuffer[1];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t BSTScatterTableKernel_deadbeef_QuestStageFragments[1];
 
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& auiCRC, uint32_t auiVal, uint32_t auiSeed);
 }
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-public:
-    static __forceinline MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    void Deallocate(void* apMem, bool abAligned);
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
@@ -4937,10 +4910,10 @@ public:
     }
     __forceinline void Destroy() {
         kStages.ClearTable(BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
-        MemoryManager::GetSingleton()->Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     static __forceinline void* operator new(size_t auiSize) {
-        return MemoryManager::GetSingleton()->Allocate(auiSize, 0, false);
+        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
 };
 }
@@ -4972,27 +4945,11 @@ namespace ns_GameScript_FragmentSystem_GetOrCreatePerkFragments {
 // src: PC_PDB_2019 0x1412d8ed0
 
 extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" char MemoryManager_Instance_cbuffer[1];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t BSTScatterTableKernel_deadbeef_Fragment[1];
 
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& auiCRC, uint32_t auiVal, uint32_t auiSeed);
 }
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-public:
-    static __forceinline MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    void Deallocate(void* apMem, bool abAligned);
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
@@ -5078,10 +5035,10 @@ public:
     }
     __forceinline void Destroy() {
         kInner.ClearTable(BSTScatterTableKernel_NoOpFunctor_Fragment, true);
-        MemoryManager::GetSingleton()->Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     static __forceinline void* operator new(size_t auiSize) {
-        return MemoryManager::GetSingleton()->Allocate(auiSize, 0, false);
+        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
 };
 }
@@ -5113,27 +5070,11 @@ namespace ns_GameScript_FragmentSystem_GetOrCreateTerminalFragments {
 // src: PC_PDB_2019 0x1412d9080
 
 extern "C" __declspec(thread) uint32_t etMemContextS;
-extern "C" char MemoryManager_Instance_cbuffer[1];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t BSTScatterTableKernel_deadbeef_Fragment[1];
 
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& auiCRC, uint32_t auiVal, uint32_t auiSeed);
 }
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-public:
-    static __forceinline MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    void Deallocate(void* apMem, bool abAligned);
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
@@ -5219,10 +5160,10 @@ public:
     }
     __forceinline void Destroy() {
         kInner.ClearTable(BSTScatterTableKernel_NoOpFunctor_Fragment, true);
-        MemoryManager::GetSingleton()->Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     static __forceinline void* operator new(size_t auiSize) {
-        return MemoryManager::GetSingleton()->Allocate(auiSize, 0, false);
+        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
 };
 }
@@ -5254,11 +5195,6 @@ namespace ns_BSTSmartPointerIntrusiveRefCount_Release_Fragment {
 // An interned engine string: only its destruction is needed here.
 // src: RTTI (??1BSFixedString@@QEAA@XZ)
 
-// src: shared symbol (?Deallocate@MemoryManager@@QEAAXPEAX_N@Z)
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 // A reference-counted object holding two interned strings above its count.
 // src: reasoned name (the count at +0x00 and the two string members)
 struct Fragment {
@@ -5282,10 +5218,7 @@ void Fragment::Release()
     {
         this->~Fragment();
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_Fragment

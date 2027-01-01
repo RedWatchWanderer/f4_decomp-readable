@@ -507,7 +507,7 @@ void hkaPose::setFlag(int boneIdx, hkaPoseFlag enumToCheck) const {
   m_boneFlags[boneIdx] |= enumToCheck;
 }
 void hkaPose::clearFlag(int boneIdx, hkaPoseFlag enumToCheck) const {
-  m_boneFlags[boneIdx] &= static_cast<hkaPoseFlag>(~enumToCheck);
+  m_boneFlags[boneIdx] &= ~enumToCheck;
 }
 int hkaPose::isFlagOnExplicit(hkaPoseFlag flag, hkaPoseFlag enumToCheck) const {
   return flag & enumToCheck;
@@ -516,7 +516,7 @@ void hkaPose::setFlagExplicit(hkaPoseFlag &flag, hkaPoseFlag enumToCheck) const 
   flag |= enumToCheck;
 }
 void hkaPose::clearFlagExplicit(hkaPoseFlag &flag, hkaPoseFlag enumToCheck) const {
-  flag &= static_cast<hkaPoseFlag>(~enumToCheck);
+  flag &= ~enumToCheck;
 }
 
 const hkQsTransformf &hkaPose::getBoneModelSpace(int boneIdx) const {

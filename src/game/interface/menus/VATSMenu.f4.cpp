@@ -1565,11 +1565,7 @@ public:
   ActorValueOwner values;
 };
 class UIMessageQueue;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern __declspec(thread) unsigned etMemContextS;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern Actor *pPlayer;
 extern const ActorValueInfo &Actor_GetActionCostActorValue(const Actor *);
 struct VATS {
@@ -1601,11 +1597,8 @@ struct MemoryContext {
 // src: PC_PDB_2019 0x140bde050
 void VatsMenuObj::RefreshActionPointMeter() {
   MemoryContext context;
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
   void *storage =
-      MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                    sizeof(HUDActionPointData), 0, false);
+      MemoryManager::Instance().Allocate(sizeof(HUDActionPointData), 0, false);
   HUDActionPointData *phudData = storage ? new (storage) HUDActionPointData : 0;
   HUDActionPointData *message = phudData;
   Actor *player = pPlayer;
@@ -1684,7 +1677,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -2158,31 +2151,6 @@ void ProcessLists::ForHighProcessArray(lambda_ad3e34fb834fad1a6d9eb334b1bca9fe& 
 
 // @f4 0x140be29c0  bsmenu/components/BSGFxObject.h:85
 namespace ns_BSGFxObject_make_unique_ptr_VATSMenuPrivate {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 namespace Scaleform {
 namespace GFx {
 
@@ -2277,8 +2245,8 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 class BSGFxObject : public GFxValue {
 public:
     // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>
@@ -3796,7 +3764,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
                 aspObject = 0;
         }
         else
@@ -4599,22 +4567,6 @@ public:
     T* operator->() const { return pPtr; }
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned alignment, bool alignmentRequired);
-    void Deallocate(void* mem, bool alignmentRequired);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned* state);
-};
-
 class VatsEffectTarget {
 public:
     VatsEffectTarget(NiAVObject* object);
@@ -4624,10 +4576,10 @@ public:
     unsigned IncRef() { return _InterlockedIncrement((long*)&refCount); }
     unsigned DecRef() { return _InterlockedDecrement((long*)&refCount); }
     static void* operator new(size_t size) {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* mem) {
-        MemoryManager::GetSingleton().Deallocate(mem, false);
+        MemoryManager::Instance().Deallocate(mem, false);
     }
     unsigned refCount;
     char pad[0xa8 - 4];

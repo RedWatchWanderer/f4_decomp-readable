@@ -87,7 +87,7 @@ void SendUIMessage_StartLoadingScreenFade(bool abFadeOut, float afFadeDuration,
     memory = MemoryManager_Allocate(&MemoryManager::Instance(), 0x38, 0, 0);
 
     if (memory)
-        data = (FaderData*)(reinterpret_cast<FaderData*>(memory)->Initialize());
+        data = reinterpret_cast<FaderData*>(memory)->Initialize();
     else
         data = reinterpret_cast<FaderData*>(memory);
 

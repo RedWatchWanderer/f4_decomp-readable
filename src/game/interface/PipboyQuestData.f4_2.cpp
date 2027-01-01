@@ -46,19 +46,11 @@ public:
   char elementsAndTracking[0x80-sizeof(PipboyValue)];
 };
 
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 static inline void *AllocateValue(unsigned __int64 size) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+  return MemoryManager::Instance().Allocate(size, 0, false);
 }
 static inline void FreeBlock(void *mem) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(mem, false);
+  MemoryManager::Instance().Deallocate(mem, false);
 }
 
 struct BSString {

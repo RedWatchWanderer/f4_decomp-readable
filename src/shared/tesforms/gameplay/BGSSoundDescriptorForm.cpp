@@ -976,11 +976,6 @@ int32_t BSTSetBase_SetForEachConstShimFunctor_lambda_68d59e00_operator_call(void
 
 // @f4 0x1404bf550
 namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSSoundDescriptorForm (form type 0x84).
 struct BGSSoundDescriptorFormFormFactory {
     const void* vtable;
@@ -997,9 +992,7 @@ BGSSoundDescriptorFormFormFactory* BGSSoundDescriptorFormFormFactory_DeletingDes
     IFormFactory_UnregisterFormFactory(0x84);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -1010,10 +1003,6 @@ namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSSoundDescriptorFo
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSSoundDescriptorForm_132_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfBGSSoundDescriptorForm; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfBGSSoundDescriptorForm(void* object, uint32_t flags) {
@@ -1021,10 +1010,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSSoundDescriptorForm(void* object, uint
     IFormFactory_UnregisterFormFactory(132);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1046,12 +1032,7 @@ void* AlternatesInitializer_scalar_deleting_dtor(PolymorphicObject* object, uint
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1059,11 +1040,6 @@ void* AlternatesInitializer_scalar_deleting_dtor(PolymorphicObject* object, uint
 
 // @f4 0x1404bf680
 namespace ns_BGSSoundDescriptorForm_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // BGSSoundDescriptorForm (src: RTTI)
 struct BGSSoundDescriptorForm {
     const void* const* vtable;
@@ -1089,9 +1065,7 @@ BGSSoundDescriptorForm* BGSSoundDescriptorForm_ScalarDeletingDestructor(BGSSound
     object->vtableBSISoundDescriptor = BSISoundDescriptor_vftable;
     TESForm_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1119,10 +1093,6 @@ void* CreateByName(const BSFixedString& arIdentifier)
 // @f4 0x1404bf740  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_Create {
 class HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool aligned);
 
 extern const void* BGSSoundDescriptorForm_vftable_TESForm[];
 extern const void* BGSSoundDescriptorForm_vftable_BSISoundDescriptor[];
@@ -1158,9 +1128,7 @@ public:
 template <>
 BGSSoundDescriptorForm* ConcreteFormFactory<BGSSoundDescriptorForm, 132>::DoCreate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BGSSoundDescriptorForm* form = static_cast<BGSSoundDescriptorForm*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BGSSoundDescriptorForm), 0, false));
+    BGSSoundDescriptorForm* form = static_cast<BGSSoundDescriptorForm*>(MemoryManager::Instance().Allocate(sizeof(BGSSoundDescriptorForm), 0, false));
     if (form) {
         TESForm_ctor(form);
         form->impl = 0;
@@ -1396,8 +1364,8 @@ struct BGSSoundDescriptor {
 
 bool BGSSoundDescriptor_GetIsLoop(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((BGSSoundDescriptor*)((__int64)(self)))->DoGetIsLoop();
+    (*(__int64*)((char*)(self)));
+    return ((BGSSoundDescriptor*)(self))->DoGetIsLoop();
 }
 }   // namespace ns_BGSSoundDescriptor_GetIsLoop
 
@@ -1418,8 +1386,8 @@ struct BGSSoundDescriptor {
 
 float BGSSoundDescriptor_GetMaxAudibleDistance(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((BGSSoundDescriptor*)((__int64)(self)))->DoGetMaxAudibleDistance();
+    (*(__int64*)((char*)(self)));
+    return ((BGSSoundDescriptor*)(self))->DoGetMaxAudibleDistance();
 }
 }   // namespace ns_BGSSoundDescriptor_GetMaxAudibleDistance
 
@@ -1436,8 +1404,8 @@ struct BSISoundDescriptor {
 
 bool BSISoundDescriptor_GetMultiResolves(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((BSISoundDescriptor*)((__int64)(self)))->DoGetMultiResolves();
+    (*(__int64*)((char*)(self)));
+    return ((BSISoundDescriptor*)(self))->DoGetMultiResolves();
 }
 }   // namespace ns_BSISoundDescriptor_GetMultiResolves
 
@@ -1499,8 +1467,8 @@ struct BGSSoundDescriptor {
 
 const unsigned int BGSSoundDescriptor_GetType(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((BGSSoundDescriptor*)((__int64)(self)))->DoGetType();
+    (*(__int64*)((char*)(self)));
+    return ((BGSSoundDescriptor*)(self))->DoGetType();
 }
 }   // namespace ns_BGSSoundDescriptor_GetType
 
@@ -1523,8 +1491,8 @@ struct BGSSoundDescriptor {
 
 void BGSSoundDescriptor_HasChildForm(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BGSSoundDescriptor*)((__int64)(self)))->DoHasChildForm();
+    (*(__int64*)((char*)(self)));
+    ((BGSSoundDescriptor*)(self))->DoHasChildForm();
 }
 }   // namespace ns_BGSSoundDescriptor_HasChildForm
 

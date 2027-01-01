@@ -8,6 +8,7 @@
 #include "types/NiParticleSystem.h"
 #include "types/BSPSysLODModifier.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428c7c10  bsshader/BSPSysLODModifier.cpp:100
 namespace ns_BSPSysLODModifier_CopyMembers {
@@ -212,13 +213,8 @@ void CreateNS_BSPSysLODModifier_Create(void)
 }
 
 // @f4 0x1428c80b0
-struct MemoryManager;
 class NiPSysModifier;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void NiPSysModifier_dtor(NiPSysModifier* modifier);
 
 NiPSysModifier* BSPSysLODModifier_scalar_deleting_dtor(NiPSysModifier* modifier, uint32_t flags)
@@ -226,9 +222,7 @@ NiPSysModifier* BSPSysLODModifier_scalar_deleting_dtor(NiPSysModifier* modifier,
     NiPSysModifier_dtor(modifier);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, modifier, false);
+        MemoryManager::Instance().Deallocate(modifier, false);
     }
     return modifier;
 }

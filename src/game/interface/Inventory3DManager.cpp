@@ -250,15 +250,15 @@ void BaseLoadedInventoryModel_dtor(BaseLoadedInventoryModel* apThis)
 	p102->DeleteThis();
 	}
 	}
-	TESForm* v2 = apThis->spItemBase;
-	if (v2)
+	TESForm* itemBase = apThis->spItemBase;
+	if (itemBase)
 	{
-	unsigned char created = TESForm_IsCreated(v2);
-	if ((unsigned char)created)
+	unsigned char created = TESForm_IsCreated(itemBase);
+	if (created)
 	{
-	if (v2->cFormType == ALCH_ID)
+	if (itemBase->cFormType == ALCH_ID)
 	{
-	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, v2);
+	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, itemBase);
 	return;
 	}
 	}
@@ -269,17 +269,6 @@ void BaseLoadedInventoryModel_dtor(BaseLoadedInventoryModel* apThis)
 // @f4 0x141289dc0  game/interface/Inventory3DManager.cpp:1468
 namespace ns_LoadedInventoryModel_ctor {
 class NiNode;
-class MemoryManager
-{
-    friend class NiNode;
-protected:
-    static void UpdateInitState(char* manager, uint32_t* fence) throw();
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 class TESBoundObject;
 
@@ -293,9 +282,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0x10, true);
+        return MemoryManager::Instance().Allocate(size, 0x10, true);
     }
 
     char pad08[0x140 - 0x8];
@@ -437,18 +424,10 @@ void LoadedInventoryModel::Update()
 
 // @f4 0x14128a280  game/interface/Inventory3DManager.cpp:227
 namespace ns_Inventory3DManager_dtor {
-class MemoryManager;
 struct Record;
 void ClearEmbeddedList(Record *);
 namespace BSCRC32 { void GenerateCRC(unsigned int &, unsigned __int64, unsigned int); }
 void Inventory3DManager_dtor(uint8_t *self);
-class MemoryManager {
-    friend void Inventory3DManager_dtor(uint8_t *self);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern uint8_t BSInputEventUser_vftable;
 extern uint8_t Inventory3DManager_vftable;
@@ -456,8 +435,6 @@ extern int nsInventory3DManager_Active3DManagers_uiSize;
 extern int nsInventory3DManager_Active3DManagers_uiFree;
 extern uint8_t * nsInventory3DManager_Active3DManagers_pTerminator;
 extern int64_t nsInventory3DManager_Active3DManagers_pTable;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern int64_t * BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern int64_t * BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern int64_t * BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -480,7 +457,7 @@ void Inventory3DManager_dtor(uint8_t *self)
     uint32_t home_8 [2];
 
     *(uint8_t ***)self = (uint8_t **)(&Inventory3DManager_vftable);
-    BSCRC32::GenerateCRC(*(unsigned int *)(home_8), (uint64_t)self, 0);
+    BSCRC32::GenerateCRC(*home_8, (uint64_t)self, 0);
     if (nsInventory3DManager_Active3DManagers_pTable != 0) {
         _Dst = (int64_t *)((uint64_t)(nsInventory3DManager_Active3DManagers_uiSize - 1U & home_8[0]) * 0x10 + nsInventory3DManager_Active3DManagers_pTable);
         if (_Dst[1] != 0) {
@@ -510,33 +487,30 @@ void Inventory3DManager_dtor(uint8_t *self)
     (*(void (**)(int64_t *))(*BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x10))(BSTSingletonSDMBase_pinstanceS_BSMaterialDB);
     (*(void (**)(int64_t *))(*BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x10))(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     (*(void (**)(int64_t *))(*BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x10))(BSTSingletonSDMBase_pinstanceS_BSTextureDB);
-    BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy ((uint8_t *)(self + 0xf8));
-    BGSInventoryItem_dtor((uint8_t *)(self + 200));
-    BSFixedString_dtor((uint8_t *)(self + 0xc0));
-    uint8_t *v3 = *(uint8_t * *)&((fields::Inventory3DManager *)self)->spOriginalExtra_pPtr;
-    if (v3 != nullptr) {
-        if (_InterlockedDecrement((long *)&*v3) == 0) {
-            ClearEmbeddedList((Record *)(v3));
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
+    BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy (self + 0xf8);
+    BGSInventoryItem_dtor(self + 200);
+    BSFixedString_dtor(self + 0xc0);
+    uint8_t *oldOriginalExtra = *(uint8_t * *)&((fields::Inventory3DManager *)self)->spOriginalExtra_pPtr;
+    if (oldOriginalExtra != nullptr) {
+        if (_InterlockedDecrement((long *)&*oldOriginalExtra) == 0) {
+            ClearEmbeddedList((Record *)(oldOriginalExtra));
+            MemoryManager::Instance().Deallocate((void *)(oldOriginalExtra), false);
         }
     }
-    uint64_t *v4 = *(uint64_t * *)&((fields::Inventory3DManager *)self)->spLoadTask_m_pObject;
-    if (v4 != nullptr) {
-        v2 = (int *)(v4 + 6);
+    uint64_t *oldLoadTask = *(uint64_t * *)&((fields::Inventory3DManager *)self)->spLoadTask_m_pObject;
+    if (oldLoadTask != nullptr) {
+        v2 = (int *)(oldLoadTask + 6);
         if (_InterlockedDecrement((long *)&*v2) == 0) {
-            delete (nsInventory3DManager::NewInventoryMenuItemLoadTask *)v4;
+            delete (nsInventory3DManager::NewInventoryMenuItemLoadTask *)oldLoadTask;
         }
     }
     if (*(int64_t *)&((fields::Inventory3DManager *)self)->LoadedModelsA_pBuffer != 0) {
-        BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_DestructItems((uint8_t *)(self + 0x30),0, ((fields::Inventory3DManager *)self)->LoadedModelsA_iSize);
-        BSTArrayHeapAllocator_Deallocate((uint8_t *)(self + 0x30));
+        BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_DestructItems(self + 0x30,0, ((fields::Inventory3DManager *)self)->LoadedModelsA_iSize);
+        BSTArrayHeapAllocator_Deallocate(self + 0x30);
         ((fields::Inventory3DManager *)self)->LoadedModelsA_iSize = 0;
     }
-    BSTArrayBase_dtor((uint8_t *)(self + 0x40));
-    BSTArrayHeapAllocator_dtor((uint8_t *)(self + 0x30));
+    BSTArrayBase_dtor(self + 0x40);
+    BSTArrayHeapAllocator_dtor(self + 0x30);
     *(uint8_t ***)self = (uint8_t **)(&BSInputEventUser_vftable);
 }
 }   // namespace ns_Inventory3DManager_dtor
@@ -567,7 +541,7 @@ void Inventory3DManager_Begin3D(uint8_t* self)
     *(uint32_t *)&((fields::Inventory3DManager *)self)->ModelPosition_z = 0x3f800000;
     ((fields::Inventory3DManager *)self)->ModelPosition_x = t1;
     ((fields::Inventory3DManager *)self)->ModelPosition_y = t0;
-    *(uint8_t*)(self + 0x10) = (uint8_t)(((uint8_t*)(self + 0x10))[0] | (uint8_t)0x10);
+    *(self + 0x10) = (uint8_t)((self + 0x10)[0] | (uint8_t)0x10);
     if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
@@ -580,8 +554,8 @@ void Inventory3DManager_Begin3D(uint8_t* self)
     }
     *(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef = (uint64_t)v0;
     TESForm_SetTemporary(v0);
-    TESObjectREFR_SetOwner((uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)pPlayer + 0xe0));
-    BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2((self + 0xb8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef + 0x100));
+    TESObjectREFR_SetOwner((uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef, (uint8_t*)*(uint64_t*)((uint8_t*)pPlayer + 0xe0));
+    BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2((self + 0xb8), (uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef + 0x100));
     *(uint64_t*)(self + 0x124) = (uint64_t)0;
     *(uint8_t *)&((fields::Inventory3DManager *)self)->bMouseRotation = (uint8_t)0x0;
 }
@@ -1885,27 +1859,9 @@ bool Inventory3DManager_ShouldHandleEvent(Inventory3DManager* manager, InputEven
 namespace ns_Inventory3DManager_HighlightPart_uint {
 
 extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
     extern const BSFixedString BSGeometrySegmentFlagData_SegmentBoneDisabledC;
     extern const BSFixedString BSGeometrySegmentFlagData_SegmentBoneDefaultC;
 }
-
-class MemoryManager {
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned) throw();
-    void Deallocate(void* apMemory, bool abAligned) throw();
-
-    static MemoryManager& GetSingleton() throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence) throw();
-};
 
 class BSGeometrySegmentFlagData {
 public:
@@ -1921,11 +1877,11 @@ public:
     ~VatsEffectTarget() throw();
 
     static void* operator new(size_t aSize) throw() {
-        return MemoryManager::GetSingleton().Allocate(aSize, 0, false);
+        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
 
     static void operator delete(void* apPtr) throw() {
-        MemoryManager::GetSingleton().Deallocate(apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 
     volatile long uiRefCount;                  // 0x00
@@ -2021,21 +1977,6 @@ namespace ns_Inventory3DManager_HighlightPart_NiAVObject {
 
 class VatsEffectTarget;
 
-class MemoryManager
-{
-public:
-    void* Allocate(unsigned __int64 size, unsigned int alignment, bool zero);
-    void Deallocate(void* pMemory, bool flag);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pState);
-
-    friend class VatsEffectTarget;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 class VatsEffectTarget
 {
 public:
@@ -2047,16 +1988,12 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* pMemory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(pMemory, false);
+        MemoryManager::Instance().Deallocate(pMemory, false);
     }
 
 private:
@@ -2746,7 +2683,7 @@ addToTable:
 uint32_t Inventory3DManager_lambda_fd0cb865_operator_call(void* self, layout::NiPointer_NiAVObject* arspObj, char* apParent)
 {
     NiAVObject* v2 = arspObj->m_pObject;
-    reinterpret_cast<NiNode*>(apParent)->DetachChild(reinterpret_cast<NiAVObject*>(v2));
+    reinterpret_cast<NiNode*>(apParent)->DetachChild(v2);
     return 1;
 }
 
@@ -3046,7 +2983,7 @@ __int64 __fastcall Inventory3DManager_lambda_c6c95ac0_operator_call(SceneGraphVi
     if ((void *)((::NiAVObject *)apObject)->IsLight() == nullptr
         && (void *)((::NiAVObject *)apObject)->IsParticleSystem() == nullptr) {
         const NiRTTI* pRTTI =
-            (const NiRTTI *)((::NiAVObject *)apObject)->GetRTTI();
+            ((::NiAVObject *)apObject)->GetRTTI();
         for (; pRTTI != nullptr; pRTTI = pRTTI->m_pkBaseRTTI) {
             if (pRTTI == (const NiRTTI*)NiBillboardNode_ms_RTTI)
                 goto add_entry;
@@ -3080,7 +3017,7 @@ add_entry:
 uint32_t Inventory3DManager_lambda_e25afece_operator_call(void* self, layout::NiPointer_NiAVObject* arspObj, char* apParent)
 {
     NiAVObject* v2 = arspObj->m_pObject;
-    reinterpret_cast<NiNode*>(apParent)->DetachChild(reinterpret_cast<NiAVObject*>(v2));
+    reinterpret_cast<NiNode*>(apParent)->DetachChild(v2);
     return 1;
 }
 
@@ -3365,17 +3302,8 @@ namespace ns_Inventory3DManager_lambda_69226b11_operator_call {
 // Queues the first-person model of a form: folds the FNV-1a hash of the form's model name into the queued file's
 // checksum, then requests "<model>_1.nif" (falling back to the third-person model) and adds the handle to the queue.
 
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* manager, int32_t* state);              // MemoryManager::UpdateInitState
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);  // MemoryManager::Deallocate
-
 inline void MemoryManagerFree(void* memory) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // std::string as laid out by VC++ 2012, released through the game's memory manager.
@@ -5610,27 +5538,27 @@ struct TraversalVisitor;
 
 int Inventory3DManager_lambda_c6c95ac0_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
+// Visit a node, then its children in order, stopping early on a econtrol of 1; a econtrol of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(TraversalNode* node, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (node) {
-        result = Inventory3DManager_lambda_c6c95ac0_operator_call(visitor, node);
-        if (result == 2) {
-            result = 0;
+        econtrol = Inventory3DManager_lambda_c6c95ac0_operator_call(visitor, node);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = node->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x141292800  bsmain/bsnodevisitation.h:431
@@ -5639,27 +5567,27 @@ struct TraversalVisitor;
 
 int Inventory3DManager_lambda_e8e2c18f_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
+// Visit a node, then its children in order, stopping early on a econtrol of 1; a econtrol of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = Inventory3DManager_lambda_e8e2c18f_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = Inventory3DManager_lambda_e8e2c18f_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f
 
@@ -6581,11 +6509,6 @@ namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_1 {
 // src: PC_PDB_2019 0x141293e60
 // BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>,1>::`scalar deleting destructor'
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
 void BSTArray_Clear_BSMaterialDB_1(void* state, bool flag) throw();
 void BSTArrayBase_dtor(void* array) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
@@ -6639,9 +6562,7 @@ struct QueuedCollection : QueuedFile, PostFlushNotify {
 };
 
 static inline void HeapFree(void* block) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // Destroys the queued collection and, when asked, returns its memory to the heap.
@@ -6658,11 +6579,6 @@ namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSTextureDB_1 {
 // src: PC_PDB_2019 0x141293ef0
 // BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>,1>::`scalar deleting destructor'
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
 void BSTArray_Clear_BSTextureDB_1(void* state, bool flag) throw();
 void BSTArrayBase_dtor(void* array) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
@@ -6716,9 +6632,7 @@ struct QueuedCollection : QueuedFile, PostFlushNotify {
 };
 
 static inline void HeapFree(void* block) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // Destroys the queued collection and, when asked, returns its memory to the heap.
@@ -6732,18 +6646,8 @@ QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSTextureDB_1(
 
 // @f4 0x141293f80
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Inventory3DManager {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_Inventory3DManager(void** self, uint32_t flags) {
@@ -6757,9 +6661,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_Inventory3DManager(void** self, 
 
 // @f4 0x141293fd0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_NiNode {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -6786,9 +6687,7 @@ BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* BSTScatterTableEntry_scala
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -6796,10 +6695,6 @@ BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* BSTScatterTableEntry_scala
 
 // @f4 0x141294040
 namespace ns_BSTTuple_BSFixedString_bool_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTTuple_BSFixedString_bool_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -6807,11 +6702,7 @@ void* BSTTuple_BSFixedString_bool_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6827,11 +6718,7 @@ struct EntryDBBase;            // src: PDB 1.10.155
 extern void BSFixedString_dtor(BSFixedString* str);           // BSFixedString::~BSFixedString  src: PDB 1.10.155
 extern void BSResource_EntryQueue_Push_BSShaderData(EntryQueue* queue, Entry* item); // EntryQueue::Push             src: PDB 1.10.155
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry* item);                  // ReleaseEntryAction           src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(void* initialized, unsigned int* initFence); // MemoryManager::UpdateInitState
-extern void MemoryManager_Deallocate(void* buffer, void* block, bool aligned);    // MemoryManager::Deallocate
 
-extern unsigned char MemoryManager_Instance_cbuffer[];   // MemoryManager instance buffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // MemoryManager init fence
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSMaterialDB;  // material entry database singleton
 
 
@@ -6881,9 +6768,7 @@ HandleEntry* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMater
     }
     if (deleteFlag & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this_, false);
+        MemoryManager::Instance().Deallocate(this_, false);
     }
     return this_;
 }
@@ -6906,14 +6791,10 @@ struct Registry {
 };
 
 extern Registry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 
 extern "C" void BSFixedString_dtor(void* apString);
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* apObject);
 extern "C" void BSResource_EntryQueue_Push_NiTexture(void* apBucket, void* apObject);
-extern "C" void MemoryManager_UpdateInitState(uint64_t* apBuffer, int* apFence);
-extern "C" void MemoryManager_Deallocate(uint64_t* apBuffer, void* apObject, bool abFlag);
 
 struct BSQueuedResourceCollection_HandleEntry {
     void* Handle;
@@ -6938,9 +6819,7 @@ void* BSQueuedResourceCollection_HandleEntry::BSQueuedResourceCollection_HandleE
     }
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 
     return this;
@@ -6949,22 +6828,14 @@ void* BSQueuedResourceCollection_HandleEntry::BSQueuedResourceCollection_HandleE
 
 // @f4 0x141294200
 namespace ns_Inventory3DManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void Inventory3DManager_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* Inventory3DManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     Inventory3DManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6972,22 +6843,14 @@ void* Inventory3DManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141294260
 namespace ns_LoadedInventoryModel_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BaseLoadedInventoryModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* LoadedInventoryModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BaseLoadedInventoryModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6995,22 +6858,14 @@ void* LoadedInventoryModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1412942c0
 namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7020,7 +6875,6 @@ void* nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_scal
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
 void* nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7028,11 +6882,7 @@ void* nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_scala
     nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7930,19 +7780,19 @@ namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles {
     struct NewInventoryMenuItemLoadTask { char m_pad[1];
     NewInventoryMenuItemLoadTask* QModelHandles();
 };
-NewInventoryMenuItemLoadTask* NewInventoryMenuItemLoadTask::QModelHandles() { return (NewInventoryMenuItemLoadTask*)(this + 0x88); }
+NewInventoryMenuItemLoadTask* NewInventoryMenuItemLoadTask::QModelHandles() { return this + 0x88; }
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles
 
 // @f4 0x141295860  bsmain/BSQueuedResourceCollection.h:227
 namespace ns_BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB {
 struct Obj { char m_pad[1]; };
-Obj* BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB(Obj* self) { return (Obj*)(self + 0x88); }
+Obj* BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB(Obj* self) { return self + 0x88; }
 }   // namespace ns_BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB
 
 // @f4 0x141295870  bsmain/BSQueuedResourceCollection.h:224
 namespace ns_BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager {
 struct Obj { char m_pad[1]; };
-Obj* BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager(Obj* self) { return (Obj*)(self + 0x88); }
+Obj* BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager(Obj* self) { return self + 0x88; }
 }   // namespace ns_BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager
 
 // @f4 0x141295880  bscore/bsthashmap.h:309

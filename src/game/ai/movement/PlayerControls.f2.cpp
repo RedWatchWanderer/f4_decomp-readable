@@ -2204,7 +2204,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
+          (out.m_pObject->m_uiRefCount >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -2358,16 +2358,16 @@ void ReadyWeaponHandler::HandleEvent(const ButtonEvent* apEvent) {
         if (!bActionTaken && !bInQuickContainer) {
             if (holotape) {
                 BGSNote* pholotape = static_cast<BGSNote*>(sppickRef->pObjectReference);
-                bool playImmediately = PowerArmor::QActorInPowerArmor(*pPlayer);
+                bool bplayDirect = PowerArmor::QActorInPowerArmor(*pPlayer);
                 switch (pholotape->GetType()) {
                 case BGSNote::Program:
                 case BGSNote::Terminal:
-                    playImmediately = false;
+                    bplayDirect = false;
                     break;
                 }
                 pPlayer->StopHolotape(0);
                 pPlayer->pCurrHolotape = pholotape;
-                if (playImmediately)
+                if (bplayDirect)
                     pPlayer->PlayHolotape(0);
                 else
                     BSTSingletonSDMBase_pinstanceS_PipboyManager->PlayPipboyLoadHolotapeAnim(static_cast<BGSNote*>(sppickRef->pObjectReference),false);
@@ -2632,8 +2632,8 @@ void ToggleRunHandler_HandleEvent(ToggleRunHandler* self, layout::ButtonEvent* a
 {
     const float value31 = apEvent->fValue;
     if (_mm_cvtss_f32(_mm_setzero_ps()) == value31) {
-        const float value91 = apEvent->fHeldDownSecs;
-        if (!(_mm_cvtss_f32(_mm_setzero_ps()) > value91)) {
+        const float heldDownSecs = apEvent->fHeldDownSecs;
+        if (!(_mm_cvtss_f32(_mm_setzero_ps()) > heldDownSecs)) {
             PlayerControlsData* value151 = self->rData;
             const uint8_t value191 = value151->bRunning;
             value151->bRunning = static_cast<uint8_t>(value191 == 0);
@@ -2965,9 +2965,9 @@ void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 	{
 	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_BEGIN_LOOPING_ACTIVATE, ActionInput::AP_TRY);
 	bProcessingLoopingActivate = 1;
-	Type* v0 = pPlayer;
+	Type* player = pPlayer;
 	BSPointerHandle_TESObjectREFR* activatePickRef = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &kLocal10);
-	v0->hLoopingActivateRef = activatePickRef->iBits;
+	player->hLoopingActivateRef = activatePickRef->iBits;
 	apArg1->eHandled = InputEvent::HR_HANDLED_STOP;
 	if (!spInputLayer)
 	{

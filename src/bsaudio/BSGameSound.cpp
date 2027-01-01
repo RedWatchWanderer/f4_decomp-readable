@@ -243,13 +243,13 @@ int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int val
     __int64 bSTArrayHeapAllocator;
     __int64 value9;
     unsigned int uiprevCue = value3;
-    unsigned int value6 = *(int*)(obj + 0x10);
+    unsigned int size = *(int*)(obj + 0x10);
     unsigned int value7 = value;
     unsigned int result = value4;
-    if (value6 != 0) {
+    if (size != 0) {
         bSTArrayHeapAllocator = FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(obj, (__int64)&value);
         if ((unsigned int)bSTArrayHeapAllocator == -1) {
-            value9 = value6 - 1;
+            value9 = size - 1;
         } else {
             if ((unsigned int)bSTArrayHeapAllocator == 0) goto done;
             value9 = (unsigned int)bSTArrayHeapAllocator - 1;
@@ -717,17 +717,14 @@ public:
 void BSGameSound_Pause(BSGameSound* self, uint64_t abFromCategory)
 {
     if (static_cast<uint8_t>(abFromCategory) != 0) {
-        const uint32_t value1 = self->uiStateFlags;
-        if ((static_cast<uint8_t>((value1 >> 7)) & 1) == 0) {
+        if ((static_cast<uint8_t>((self->uiStateFlags >> 7)) & 1) == 0) {
             return;
         }
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<DispatchInterface_1e*>(self)->PauseImpl();
         return;
     }
     self->uiStateFlags = (self->uiStateFlags | 0x80000);
-    const uint32_t value2 = self->uiStateFlags;
-    if ((static_cast<uint8_t>((value2 >> 7)) & 1) == 0) {
+    if ((static_cast<uint8_t>((self->uiStateFlags >> 7)) & 1) == 0) {
         return;
     }
     reinterpret_cast<DispatchInterface_1e*>(self)->PauseImpl();
@@ -774,8 +771,8 @@ void BSGameSound_UnPause(BSGameSound* self, uint64_t abFromCategory)
     if (static_cast<uint8_t>(abFromCategory) == 0) {
         self->uiStateFlags = (self->uiStateFlags & 0xfff7ffffu);
     }
-    const uint32_t value231 = self->uiStateFlags;
-    if ((static_cast<uint8_t>((value231 >> 9)) & 1) != 0) {
+    const uint32_t stateFlags = self->uiStateFlags;
+    if ((static_cast<uint8_t>((stateFlags >> 9)) & 1) != 0) {
         if (static_cast<uint8_t>(abFromCategory) == 0) {
             const uint64_t value501 = reinterpret_cast<uint64_t>(self->pCategory);
             if (value501 == 0) {
@@ -790,7 +787,7 @@ void BSGameSound_UnPause(BSGameSound* self, uint64_t abFromCategory)
                 }
             }
         } else {
-            if ((static_cast<uint8_t>((value231 >> 0x13)) & 1) == 0) {
+            if ((static_cast<uint8_t>((stateFlags >> 0x13)) & 1) == 0) {
                 const uint64_t value501 = reinterpret_cast<uint64_t>(self->pCategory);
                 if (value501 == 0) {
                     const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
@@ -1591,22 +1588,14 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSGameSound(RefObject* other)
 }
 
 // @f4 0x141aefc60
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSGameSound_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSGameSound_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSGameSound_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1631,8 +1620,8 @@ struct BSISoundOutputModel {
 
 bool BSISoundOutputModel_GetAttenuatesWithDistance(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((BSISoundOutputModel*)((__int64)(self)))->DoGetAttenuatesWithDistance();
+    (*(__int64*)((char*)(self)));
+    return ((BSISoundOutputModel*)(self))->DoGetAttenuatesWithDistance();
 }
 }   // namespace ns_BSISoundOutputModel_GetAttenuatesWithDistance
 
@@ -1658,8 +1647,8 @@ struct BSISoundOutputModel {
 
 void BSISoundOutputModel_GetEffectChain(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetEffectChain();
+    (*(__int64*)((char*)(self)));
+    ((BSISoundOutputModel*)(self))->DoGetEffectChain();
 }
 }   // namespace ns_BSISoundOutputModel_GetEffectChain
 
@@ -1709,8 +1698,8 @@ struct BSISoundOutputModel {
 
 unsigned short BSISoundOutputModel_GetStaticAttenuation(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((BSISoundOutputModel*)((__int64)(self)))->DoGetStaticAttenuation();
+    (*(__int64*)((char*)(self)));
+    return ((BSISoundOutputModel*)(self))->DoGetStaticAttenuation();
 }
 }   // namespace ns_BSISoundOutputModel_GetStaticAttenuation
 
@@ -1724,8 +1713,8 @@ struct BSISoundOutputModel {
 
 bool BSISoundOutputModel_GetUsesHRTF(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((BSISoundOutputModel*)((__int64)(self)))->DoGetUsesHRTF();
+    (*(__int64*)((char*)(self)));
+    return ((BSISoundOutputModel*)(self))->DoGetUsesHRTF();
 }
 }   // namespace ns_BSISoundOutputModel_GetUsesHRTF
 

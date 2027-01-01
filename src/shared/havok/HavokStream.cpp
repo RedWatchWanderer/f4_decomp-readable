@@ -277,8 +277,8 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
 
 void HavokSystem_HavokStackFunc(uint64_t apThread, uint32_t auiThreadNum)
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
-    const uint64_t callResult1 = bhkMultithreadedSystem_QMaxNumHavokJobThreads(value1);
+    const uint64_t multithreadedSystem = BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
+    const uint64_t callResult1 = bhkMultithreadedSystem_QMaxNumHavokJobThreads(multithreadedSystem);
     if (!(auiThreadNum >= static_cast<uint32_t>(callResult1))) {
         BSHavok_SetHavokStackSize(apThread, 0x32000, static_cast<uint32_t>(static_cast<uint64_t>(auiThreadNum) + 0x1));
         return;
@@ -389,9 +389,7 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath
     inStream.vptr = vtable;
     if (tableA != 0) {
         BSTScatterTableBase_dtor_NiObjectNET(tableA + 8);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, tableA, 0);
+        MemoryManager::Instance().Deallocate(tableA, false);
     }
     rootA = inStream.spNodeReferences;
     inStream.pObjectRefMap = 0;
@@ -416,17 +414,17 @@ extern unsigned char hkBaseObject_vftable[];
 uint64_t HavokFileStreambufReader_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HavokFileStreambufReader_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (value2 == 0) {
+    const uint64_t file = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (file == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     }
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-    if (value3 == 0) {
+    const uint8_t owned = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    if (owned == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     }
-    delete reinterpret_cast<BSFile*>(value2);
+    delete reinterpret_cast<BSFile*>(file);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
 }
@@ -446,9 +444,9 @@ public:
 
 uint64_t HavokFileStreambufReader_read(HavokFileStreambufReader* self, uint64_t apBuf, uint64_t aiBytes)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pFile);
-    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    const uint64_t file = reinterpret_cast<uint64_t>(self->pFile);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(file)->DoRead(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
+    *reinterpret_cast<uint64_t*>(file + 0x8) = (*reinterpret_cast<const uint64_t*>(file + 0x8) + callResult1);
     return callResult1;
 }
 }   // namespace ns_HavokFileStreambufReader_read
@@ -521,7 +519,7 @@ struct HavokFileStreambufReader {
 uint8_t* HavokFileStreambufReader_isOk(const HavokFileStreambufReader* object, uint8_t* output)
 {
     if (object->pFile != 0) {
-        *output = (uint8_t)((const uint8_t*)object->pFile)[0x4c];
+        *output = ((const uint8_t*)object->pFile)[0x4c];
     } else {
         *output = 0;
     }
@@ -575,10 +573,7 @@ struct HavokFileStreambufWriter
 	unsigned char bOwned;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* HavokFileStreambufWriter_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSFile_ctor_char(unsigned __int64, unsigned __int64, unsigned int, unsigned int, unsigned char);
 
 HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter* apThis, unsigned __int64 apName)
@@ -586,11 +581,7 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter
 	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->bOwned = 1;
 	apThis->pVtable = HavokFileStreambufWriter_vftable;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x1b0, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x1b0, 0, false);
 	if (r1)
 	{
 	unsigned __int64 r2 = BSFile_ctor_char(r1, apName, NiFile::WRITE_ONLY, 0x2800, 0);
@@ -615,13 +606,13 @@ extern unsigned char hkBaseObject_vftable[];
 
 uint64_t HavokFileStreambufWriter_dtor(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    const uint8_t owned = *reinterpret_cast<const uint8_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HavokFileStreambufWriter_vftable);
-    if (value1 != 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        if (value3 != 0) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            delete reinterpret_cast<BSFile*>(value3);
+    if (owned != 0) {
+        const uint64_t file = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        if (file != 0) {
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(file);
+            delete reinterpret_cast<BSFile*>(file);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
             return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         }
@@ -650,9 +641,9 @@ public:
 
 uint64_t HavokFileStreambufWriter_write(HavokFileStreambufWriter* self, uint64_t apBuf, uint64_t aiBytes)
 {
-    layout::BSFile* value1 = self->pFile;
-    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
-    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
+    layout::BSFile* file = self->pFile;
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(file)->DoWrite(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
+    file->m_uiAbsoluteCurrentPos = (file->m_uiAbsoluteCurrentPos + callResult1);
     return callResult1;
 }
 }   // namespace ns_HavokFileStreambufWriter_write
@@ -748,7 +739,7 @@ struct HavokFileStreambufWriter {
 uint8_t* HavokFileStreambufWriter_isOk(const HavokFileStreambufWriter* object, uint8_t* output)
 {
     if (object->pFile != 0) {
-        *output = (uint8_t)((const uint8_t*)object->pFile)[0x4c];
+        *output = ((const uint8_t*)object->pFile)[0x4c];
     } else {
         *output = 0;
     }
@@ -971,10 +962,8 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkDeallocate_char(uint64_t ptr)
 {
-    const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
-    const uint64_t a = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(a + 0x58);
-    hkMemoryRouter_easyFree(value3, ptr);
+    const uint64_t a = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(hkMemoryRouter_s_memoryRouter)));
+    hkMemoryRouter_easyFree(*reinterpret_cast<const uint64_t*>(a + 0x58), ptr);
 }
 }   // namespace ns_hkDeallocate_char
 
@@ -1566,13 +1555,13 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_scalar_deleting_dtor(HavokFil
 	}
 	}
 	apThis->pVtable = hkBaseObject_vftable;
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	unsigned short v1 = apThis->ua;
 	unsigned int v2 = 0x20;
-	if ((unsigned short)v1 != 0xffff)
+	if (v1 != 0xffff)
 	{
-	v2 = (unsigned short)v1;
+	v2 = v1;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r1->p58->blockFree(apThis, v2);
@@ -2257,7 +2246,7 @@ void hkMapBase_getWithDefault_uint64(unsigned __int64, unsigned __int64, unsigne
 
 void hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(unsigned __int64 auiArg0, unsigned int key, unsigned int def)
 {
-	hkMapBase_getWithDefault_uint64(auiArg0, (int)((unsigned int)key), (int)((unsigned int)def));
+	hkMapBase_getWithDefault_uint64(auiArg0, (int)(key), (int)(def));
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault
 
@@ -2531,8 +2520,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 uint64_t HavokStreambufFactory_openWriter(uint64_t self, uint64_t apName)
 {
-    const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
-    const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
+    const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(hkMemoryRouter_s_memoryRouter)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
     const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value3)->blockAlloc(0x20);
     if (callResult2 != 0) {
@@ -2720,7 +2708,7 @@ void hkMapBase_remove_uint64_hkMapOperations(unsigned __int64, unsigned __int64,
 
 unsigned __int64 hkPointerMap_int_int_hkContainerHeapAllocator_remove(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned int key)
 {
-	hkMapBase_remove_uint64_hkMapOperations(auiArg0, auiArg1, (int)((unsigned int)key));
+	hkMapBase_remove_uint64_hkMapOperations(auiArg0, auiArg1, (int)(key));
 	return auiArg1;
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_remove
@@ -2834,7 +2822,7 @@ void hkMapBase_insert_uint64(void*, void*, unsigned __int64, unsigned int);
 void HavokError_setEnabled(HavokError* apThis, int id, unsigned char enabled)
 {
 	Local20 kLocal20;
-	if ((unsigned char)enabled)
+	if (enabled)
 	{
 	hkMapBase_remove_uint64_hkMapOperations(&apThis->k20, &kLocal20, (int)((unsigned int)id));
 	return;

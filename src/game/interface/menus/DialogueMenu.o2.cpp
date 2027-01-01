@@ -775,11 +775,6 @@ BSTValueEventSource_ShowingDialogueSpeechChallengeAnim::~BSTValueEventSource_Sho
 
 // @f4 0x14126c640
 namespace ns_BSTEventSink_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ShowingDialogueSpeechChallengeAnim;
 
 template <class TEvent> class BSTEventSink;
@@ -799,10 +794,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<ShowingDialogue
 {
     object->BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -810,22 +802,14 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<ShowingDialogue
 
 // @f4 0x14126c690
 namespace ns_BSTValueEventSource_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSource_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim(void* apArg1, int apArg2)
 {
     BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

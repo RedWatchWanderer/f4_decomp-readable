@@ -129,9 +129,9 @@ void NiGeometryData_ctor_ushort(NiTriBasedGeomData*, unsigned __int64, unsigned 
 
 NiTriBasedGeomData* NiTriBasedGeomData_ctor_ushort(NiTriBasedGeomData* apThis, unsigned __int64 usVertices, unsigned __int64 pkVertex, unsigned __int64 pkNormal, unsigned __int64 pkColor, unsigned __int64 pkTexture, unsigned short usNumTextureSets, unsigned int eNBTMethod, unsigned short usTriangles)
 {
-	NiGeometryData_ctor_ushort(apThis, usVertices, pkVertex, pkNormal, pkColor, pkTexture, (unsigned short)((unsigned short)usNumTextureSets), (unsigned int)eNBTMethod);
+	NiGeometryData_ctor_ushort(apThis, usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod);
 	apThis->pVtable = NiTriBasedGeomData_vftable;
-	apThis->m_usTriangles = (unsigned short)((unsigned short)usTriangles);
+	apThis->m_usTriangles = usTriangles;
 	return apThis;
 }
 }   // namespace ns_NiTriBasedGeomData_ctor_ushort
@@ -158,13 +158,6 @@ NiTriBasedGeomData* NiTriBasedGeomData_ctor(NiTriBasedGeomData* apThis)
 
 // @f4 0x141bdb1b0
 namespace ns_NiTriBasedGeomData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiGeometryData_dtor(void* object);
 
@@ -181,9 +174,7 @@ void* NiTriBasedGeomData::NiTriBasedGeomData_scalar_deleting_dtor(unsigned int f
 {
 	this->NiTriBasedGeomData::~NiTriBasedGeomData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

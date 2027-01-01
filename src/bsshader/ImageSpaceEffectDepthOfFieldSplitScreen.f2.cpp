@@ -53,10 +53,10 @@ extern bool bDoDepthOfField_uValue_str;
 
 bool ImageSpaceEffectDepthOfFieldSplitScreen_IsActive(ImageSpaceEffectDepthOfFieldSplitScreen* renderer)
 {
-    bool active = BSShaderManager_St_uiCameraInWaterState == 1 || BSShaderManager_St_uiCameraInWaterState == 2;
+    bool bcameraPartiallyUnderwater = BSShaderManager_St_uiCameraInWaterState == 1 || BSShaderManager_St_uiCameraInWaterState == 2;
     bool baboveWaterDOFEnabled = ImageSpaceManager_pInstance->strength > 0.0f;
     bool bunderWaterDOFEnabled = ImageSpaceManager_pInstance->secondary ? ImageSpaceManager_pInstance->secondary->strength > 0.0f : false;
-    if (active) {
+    if (bcameraPartiallyUnderwater) {
         if (baboveWaterDOFEnabled) {
             renderer->pEffectOn.SetAt(0, true);
             renderer->pEffectOn.SetAt(1, true);
@@ -83,5 +83,5 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_IsActive(ImageSpaceEffectDepthOfFie
         renderer->pEffectOn.SetAt(5, true);
         renderer->pEffectOn.SetAt(6, true);
     }
-    return (baboveWaterDOFEnabled || bunderWaterDOFEnabled) && bDoDepthOfField_uValue_str && active;
+    return (baboveWaterDOFEnabled || bunderWaterDOFEnabled) && bDoDepthOfField_uValue_str && bcameraPartiallyUnderwater;
 }

@@ -1,6 +1,6 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 
-class MemoryManager;
 namespace Umbra {
 class GateStateVector;
 class Tome;
@@ -18,16 +18,7 @@ public:
     int getGateCount() const;
 };
 }
-class MemoryManager {
-    friend void ::BSPrecomputedVisibility_DoorStateData_Update_Umbra_Tome(uint8_t *a1);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern char BSPrecomputedVisibility_DoorStateData_bDoorStateChanged;
 extern uint32_t BSPrecomputedVisibility_DoorStateData_uiDoorCount;
 extern uint8_t * BSPrecomputedVisibility_DoorStateData_pDoors;
@@ -57,14 +48,8 @@ void BSPrecomputedVisibility_DoorStateData_Update_Umbra_Tome(uint8_t *apUmbraObj
         v2 = 0;
         if (BSPrecomputedVisibility_DoorStateData_pDoors == (uint8_t *)0x0) {
             uidoorsize = Umbra_Tome_getGateStateSize(apUmbraObject);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            v5 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(uidoorsize, 0x20, true)));
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            v6 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(8, 0, false)));
+            v5 = ((uint8_t *)(MemoryManager::Instance().Allocate(uidoorsize, 0x20, true)));
+            v6 = ((uint8_t *)(MemoryManager::Instance().Allocate(8, 0, false)));
             if (v6 != (uint8_t *)0x0) {
                 BSPrecomputedVisibility_DoorStateData_pDoors = (uint8_t *)Umbra_GateStateVector_ctor(v6,v5,uidoorsize,0);
             }

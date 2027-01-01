@@ -193,7 +193,7 @@ unsigned char SettingCollectionMap_Setting_Get(Object* apThis, unsigned __int64 
 	if (u1282)
 	{
 	unsigned char setting = BSTBTreePolicy_Search_Setting(u1282, arID, &kLocal8);
-	return (unsigned char)setting;
+	return setting;
 	}
 	return 0;
 }

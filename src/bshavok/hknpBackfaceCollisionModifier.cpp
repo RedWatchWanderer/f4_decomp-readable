@@ -294,8 +294,8 @@ void hknpBackfaceCollisionModifier_manifoldProcessCallback(uint8_t *self,uint8_t
     __m128 v6;
 
     if (((*(int64_t *)(cdBodyA + 0x20) == 0) || (*(char *)(*(int64_t *)(cdBodyA + 0x20) + 0x10) == '\0')) && (*(int64_t *)(cdBodyB + 0x20) == 0 || (*(char *)(*(int64_t *)(cdBodyB + 0x20) + 0x10) == '\0'))) {
-        v3 = hknpBackfaceCollisionModifier_CheckBackface(cdBodyA,(uint8_t *)(manifold + 0x10),true);
-        if ((v3 == 0) && (v3 = hknpBackfaceCollisionModifier_CheckBackface(cdBodyB,(uint8_t *)(manifold + 0x10),false), v3 == 0)) {
+        v3 = hknpBackfaceCollisionModifier_CheckBackface(cdBodyA,manifold + 0x10,true);
+        if ((v3 == 0) && (v3 = hknpBackfaceCollisionModifier_CheckBackface(cdBodyB,manifold + 0x10,false), v3 == 0)) {
             *(uint32_t *)(*(int64_t *)&((fields::hknpManifold *)manifold)->m_collisionCache + 0x24) &= 0xfffffdff;
         }
         else {

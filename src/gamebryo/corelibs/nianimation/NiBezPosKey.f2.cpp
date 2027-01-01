@@ -46,7 +46,7 @@ extern float NiPosKey_ms_fSampleDelta;
 
 // src: reasoned from the angular rate of the tangent sampled across cubic position keys.
 float MaxBezierTangentRate(const BezierPositionKey* pkKeys, unsigned uiNumKeys) {
-    float maximum = 0.0f;
+    float fMaxCurvature = 0.0f;
     for (unsigned segment = 0; segment < uiNumKeys - 1; ++segment) {
         const BezierPositionKey& key = pkKeys[segment];
         for (int uiJ = 0; uiJ <= NiPosKey_ms_iSampleSize; ++uiJ) {
@@ -55,11 +55,11 @@ float MaxBezierTangentRate(const BezierPositionKey* pkKeys, unsigned uiNumKeys) 
             BezierPositionKey::firstDerivative(fTime, key, pkKeys[segment + 1], velocity);
             BezierPositionKey::secondDerivative(fTime, key, pkKeys[segment + 1], acceleration);
             float rate = sqrtf(velocity.cross(acceleration).lengthSquared()) / velocity.lengthSquared();
-            if (rate > maximum)
-                maximum = rate;
+            if (rate > fMaxCurvature)
+                fMaxCurvature = rate;
         }
     }
-    return maximum;
+    return fMaxCurvature;
 }
 }   // namespace ns_NiBezPosKey_ComputeMaxCurvature
 

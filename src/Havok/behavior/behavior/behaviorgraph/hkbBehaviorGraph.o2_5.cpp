@@ -265,18 +265,18 @@ void hkbBehaviorGraph::deleteOnDeactivate()
     void* value7 = m_activeNodes;
     if (m_activeNodes != 0)
     {
-        hkArray_hkbNodeInfo_ptr* value2 = m_activeNodes;
-        int value3 = m_activeNodes->m_capacityAndFlags;
+        hkArray_hkbNodeInfo_ptr* activeNodes = m_activeNodes;
+        int capacityAndFlags = m_activeNodes->m_capacityAndFlags;
         m_activeNodes->m_size = 0;
-        if (value3 >= 0)
+        if (capacityAndFlags >= 0)
         {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value2->m_data, (value3 & 0x3fffffff) * 8);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(activeNodes->m_data, (capacityAndFlags & 0x3fffffff) * 8);
         }
-        value2->m_data = 0;
-        value2->m_capacityAndFlags = 0x80000000;
-        Object4* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result3->m58->blockFree(value2, 0x10);
-        value7 = value2;
+        activeNodes->m_data = 0;
+        activeNodes->m_capacityAndFlags = 0x80000000;
+        Object4* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(activeNodes, 0x10);
+        value7 = activeNodes;
     }
     m_activeNodes = 0;
 }
@@ -700,7 +700,7 @@ void hkbBehaviorGraph_addRootNodeReference(int64_t self,int64_t *context,uint64_
   uint8_t buffer58 [80];
 
   context[2] = self;
-  hkbSyncVariableSetup_setCharacterSetup((uint64_t)(buffer58), (uint64_t)(*(uint64_t *)(*context + 0x78)));
+  hkbSyncVariableSetup_setCharacterSetup((uint64_t)(buffer58), *(uint64_t *)(*context + 0x78));
   int64_t value1 = context[1];
   if (value1 == 0) {
     value1 = *(int64_t *)(*context + 0x80);
@@ -708,7 +708,7 @@ void hkbBehaviorGraph_addRootNodeReference(int64_t self,int64_t *context,uint64_
   hkbSyncVariableSetup_setRootBehavior((uint64_t)(buffer58), (uint64_t)(value1));
   hkbSyncVariableSetup_setCurrentBehavior((uint64_t)(buffer58), (uint64_t)(context[2]));
   context[7] = (int64_t)buffer58;
-  hkbBehaviorGraph_addNodeReference((uint64_t)(self), (uint64_t)(context), (uint64_t)(nodeTemplate), (uint64_t)(0));
+  hkbBehaviorGraph_addNodeReference((uint64_t)(self), (uint64_t)(context), nodeTemplate, (uint64_t)(0));
   context[7] = 0;
   context[2] = 0;
 }
@@ -724,7 +724,7 @@ void hkbBehaviorGraph_removeRootNodeReference(int64_t self,int64_t *context,uint
   uint8_t buffer58 [80];
 
   context[2] = self;
-  hkbSyncVariableSetup_setCharacterSetup((uint64_t)(buffer58), (uint64_t)(*(uint64_t *)(*context + 0x78)));
+  hkbSyncVariableSetup_setCharacterSetup((uint64_t)(buffer58), *(uint64_t *)(*context + 0x78));
   int64_t value1 = context[1];
   if (value1 == 0) {
     value1 = *(int64_t *)(*context + 0x80);
@@ -732,7 +732,7 @@ void hkbBehaviorGraph_removeRootNodeReference(int64_t self,int64_t *context,uint
   hkbSyncVariableSetup_setRootBehavior((uint64_t)(buffer58), (uint64_t)(value1));
   hkbSyncVariableSetup_setCurrentBehavior((uint64_t)(buffer58), (uint64_t)(context[2]));
   context[7] = (int64_t)buffer58;
-  hkbBehaviorGraph_removeNodeReference((uint64_t)(self), (uint64_t)(context), (uint64_t)(nodeClone));
+  hkbBehaviorGraph_removeNodeReference((uint64_t)(self), (uint64_t)(context), nodeClone);
   context[7] = 0;
   context[2] = 0;
 }

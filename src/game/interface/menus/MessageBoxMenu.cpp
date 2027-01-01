@@ -989,11 +989,7 @@ int32_t SortedInsert_MessageBoxData(SortedPointerArray* arArray, ArrayEntry* con
 
 // @f4 0x1412af140  bsmenu/components/BSGFxObject.h:73
 namespace ns_BSGFxObject_make_unique_ptr_MessageBoxMenu {
-extern "C" void MemoryManager_UpdateInitState(void* owner, void* lock);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a3, bool a4);
 extern "C" void* MessageBoxMenu_FXMessageBoxMenu_ctor(void* object, void* arg2);
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // A reference-counted object.  src: reasoned name
 struct BSGFxShaderFXTarget
@@ -1032,10 +1028,7 @@ struct std_unique_ptr_BSGFxShaderFXTarget
 // src: reasoned name — creates the object and stores it in the pointer.
 void BSGFxObject_make_unique_ptr_MessageBoxMenu(std_unique_ptr_BSGFxShaderFXTarget* self, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    BSGFxShaderFXTarget* object = (BSGFxShaderFXTarget*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x210, 0, false);
+    BSGFxShaderFXTarget* object = (BSGFxShaderFXTarget*)MemoryManager::Instance().Allocate(0x210, 0, false);
     if (object)
         object = (BSGFxShaderFXTarget*)MessageBoxMenu_FXMessageBoxMenu_ctor(object, arParam1);
     else
@@ -1197,12 +1190,8 @@ void MessageBoxMenu_FXMessageBoxMenu_dtor(FXMessageBoxMenu* apThis)
 // @f4 0x1412af4c0
 namespace ns_MessageBoxData_dtor {
 extern const unsigned char IUIMessageData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 extern void BSTArray_dtor_CreationClubMenu(void* array);                                      // BSTArray<BSStringT>::~BSTArray  // src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(void* buffer, unsigned int* fence);                // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void* buffer, void* ptr, bool zero);               // MemoryManager::Deallocate  // src: PDB 1.10.155
 extern void UIMessage_dtor(void* thisPtr);                                    // UIMessage::~UIMessage  // src: PDB 1.10.155
 
 struct IMessageBoxCallback {
@@ -1243,19 +1232,13 @@ void MessageBoxData_dtor(MessageBoxData* thisPtr)
 
     char* bodyString = thisPtr->strBodyText.pString;
     if (bodyString != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, bodyString, false);
+        MemoryManager::Instance().Deallocate(bodyString, false);
         thisPtr->strBodyText.pString = nullptr;
     }
 
     char* headerString = thisPtr->strHeaderText.pString;
     if (headerString != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, headerString, false);
+        MemoryManager::Instance().Deallocate(headerString, false);
         thisPtr->strHeaderText.pString = nullptr;
     }
 
@@ -1367,10 +1350,6 @@ template void InstantiateVtable<MessageBoxMenu>();
 
 // @f4 0x1412af6a0
 namespace ns_MessageBoxMenu_FXMessageBoxMenu_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct BSGFxShaderFXTarget
 {
 	char data[0xb0];
@@ -1392,9 +1371,7 @@ FXMessageBoxMenu* MessageBoxMenu_FXMessageBoxMenu_scalar_deleting_dtor(FXMessage
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -1402,22 +1379,14 @@ FXMessageBoxMenu* MessageBoxMenu_FXMessageBoxMenu_scalar_deleting_dtor(FXMessage
 
 // @f4 0x1412af710
 namespace ns_MessageBoxData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void MessageBoxData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* MessageBoxData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     MessageBoxData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

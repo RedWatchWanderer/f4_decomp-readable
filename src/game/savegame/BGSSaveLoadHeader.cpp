@@ -17,6 +17,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ce8ca0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadHeader_lambda_3917b636_operator_call {
@@ -222,7 +223,6 @@ void BGSSaveLoadHeader_LoadHeaderData(BGSSaveLoadFile* apFile, BGSSaveLoadFileEn
 // @f4 0x140ce94c0  game/savegame/BGSSaveLoadHeader.cpp:332
 namespace ns_BGSSaveLoadHeader_LoadScreenshot {
 struct HeapManager;
-struct ScrapHeap;
 struct BGSSaveLoadFile;
 struct RendererTextures;
 
@@ -293,9 +293,7 @@ void BGSSaveLoadHeader_LoadScreenshot(NiPointer_NiTexture* out, BGSSaveLoadFile*
     }
     psrctex->pRendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, aiWidth, aiHeight, pixels, false, false, aeUsage, BSGraphics::FORMAT_R8G8B8A8_UNORM, false);
     *out = psrctex;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), pixels);
+    ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pixels);
 }
 }   // namespace ns_BGSSaveLoadHeader_LoadScreenshot
 
@@ -406,11 +404,6 @@ bool BGSSaveLoadHeader_lambda_bd60cc0f_helper_func_cdecl(ManagedObject* const& a
 
 // @f4 0x140ce9980  game/savegame/BGSSaveLoadFile.h:102
 namespace ns_BGSSaveLoadFileEntry_SetLocation {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct BGSSaveLoadFileEntry
 {
     uint64_t pFileName;
@@ -422,10 +415,7 @@ struct BGSSaveLoadFileEntry
 extern "C" void BGSSaveLoadFileEntry_SetLocation(BGSSaveLoadFileEntry* self, void* apString)
 {
     void* old = self->pLocation;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
+    MemoryManager::Instance().Deallocate(old, false);
     self->pLocation = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetLocation
@@ -441,12 +431,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void BGSSaveLoadFileEntry_SetPlayTime(BGSSaveLoadFileEntry* self, char* apString)
 {
     uint32_t value1 = MemoryManager_Instance_uiinitFence;
-    char* value2 = self->pPlayTime;
+    char* oldPlayTime = self->pPlayTime;
     if (value1 != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    self->pPlayTime = reinterpret_cast<char*>(apString);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPlayTime, 0);
+    self->pPlayTime = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayTime
 
@@ -461,12 +451,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void BGSSaveLoadFileEntry_SetPlayerName(BGSSaveLoadFileEntry* self, char* apString)
 {
     uint32_t value1 = MemoryManager_Instance_uiinitFence;
-    char* value2 = self->pPlayerName;
+    char* oldPlayerName = self->pPlayerName;
     if (value1 != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    self->pPlayerName = reinterpret_cast<char*>(apString);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPlayerName, 0);
+    self->pPlayerName = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayerName
 
@@ -481,12 +471,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void BGSSaveLoadFileEntry_SetRaceName(BGSSaveLoadFileEntry* self, char* apString)
 {
     uint32_t value1 = MemoryManager_Instance_uiinitFence;
-    char* value2 = self->pRaceName;
+    char* oldRaceName = self->pRaceName;
     if (value1 != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    self->pRaceName = reinterpret_cast<char*>(apString);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldRaceName, 0);
+    self->pRaceName = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetRaceName
 

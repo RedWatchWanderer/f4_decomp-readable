@@ -177,8 +177,8 @@ extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 bool hasRootLevelContainer(int64_t top)
 {
-  uint64_t name = hkClass_getName((uint64_t)(*(uint64_t *)(top + 8)));
-  int strCmp = (int)hkString_strCmp((uint64_t)(name), (uint64_t)("hkRootLevelContainer"));
+  uint64_t name = hkClass_getName(*(uint64_t *)(top + 8));
+  int strCmp = (int)hkString_strCmp(name, (uint64_t)("hkRootLevelContainer"));
   return strCmp == 0;
 }
 
@@ -379,8 +379,8 @@ NamedVariant* hkRootLevelContainer_NamedVariant_scalar_deleting_dtor(NamedVarian
     hkStringPtr_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Object2* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result3->m58->blockFree(apArg1, 0x18);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x18);
     }
     return apArg1;
 }

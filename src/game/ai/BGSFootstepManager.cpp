@@ -84,8 +84,8 @@ extern unsigned char ValidFootstepTags_at_8[];
 
 uint32_t BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl(uint64_t apForm)
 {
-    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
-    if ((static_cast<uint8_t>((value41 >> 5)) & 1) == 0) {
+    const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
+    if ((static_cast<uint8_t>((formFlags >> 5)) & 1) == 0) {
         const uint64_t callResult261 = BSFixedString_QLength(apForm + 0x20);
         if (static_cast<uint32_t>(callResult261) != 0) {
             BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), apForm + 0x20, apForm + 0x20);
@@ -322,10 +322,6 @@ void BSTEventSource_BGSFootstepEvent_dtor(BSTEventSource_BGSFootstepEvent* objec
 }   // namespace ns_BSTEventSource_BGSFootstepEvent_dtor
 
 // @f4 0x140e8fdb0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class BGSFootstepManager;
 
@@ -337,10 +333,7 @@ void* ScalarDeletingDestructor(BGSFootstepManager* object, unsigned int flags)
 {
     BGSFootstepManager_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

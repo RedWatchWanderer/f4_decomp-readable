@@ -31,6 +31,7 @@
 #include "shared/BSTTuple.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x140842090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AimModel_lambda_3917b636_operator_call {
@@ -438,10 +439,10 @@ struct Blend
 // Interpolates between the two end values by the amount.
 float Blend::AimModel_GetFireConeRadius()
 {
-    float to = 0.0f;
+    float fmaxRadius = 0.0f;
     float fminRadius = 0.0f;
-    AimModel_GetFireConeRadiusExtents(&to, &fminRadius);
-    return (to - fminRadius) * fFireConeSize + fminRadius;
+    AimModel_GetFireConeRadiusExtents(&fmaxRadius, &fminRadius);
+    return (fmaxRadius - fminRadius) * fFireConeSize + fminRadius;
 }
 
 // @f4 0x140843130  game/ai/AIProcess.h:1380
@@ -1029,13 +1030,7 @@ template BSScrapArray<BSTTuple<float,float> >::~BSScrapArray();
 template BSTArray<BSTTuple<float,float>, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140843b20
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* AimModel_Component_vftable[];
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct AimModelComponent
 {
@@ -1049,9 +1044,7 @@ AimModelComponent* AimModelComponent::AimModel_Component_scalar_deleting_dtor(ui
     vtable = AimModel_Component_vftable;
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

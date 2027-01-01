@@ -14,6 +14,7 @@
 #include "layout/BSFixedString.h"
 #include "layout/BSFixedStringCS.h"
 #include "layout/BSFixedStringWCS.h"
+#include "MemoryManager.h"
 
 // @f4 0x141b41a60  bssystem/BSFixedString.cpp:888
 // Does nothing (an empty override or callback).
@@ -180,9 +181,9 @@ void BSStringPool_KillSDM(void)
       while (value3 != nullptr) {
         value2 = (uint64_t *)*value3;
         if (MemoryManager_Instance_uiinitFence != 2) {
-          MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+          MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
         }
-        MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value3),(uint64_t)(0));
+        MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value3),(uint64_t)(0));
         value3 = value2;
       }
       *destination4 = 0;
@@ -519,8 +520,8 @@ uint64_t BSFixedString_QString(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     if (value1 != 0) {
-        const uint32_t value81 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
-        if ((static_cast<uint8_t>((value81 >> 14)) & 1) != 0) {
+        const uint32_t flags = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
+        if ((static_cast<uint8_t>((flags >> 14)) & 1) != 0) {
             const uint64_t value181 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
             return BSStringPool_Entry_GetStringC(value181);
         } else {
@@ -854,7 +855,7 @@ struct BSFixedStringW { Entry* entry; BSFixedStringW& operator=(const Rhs& rhs);
 BSFixedStringW& BSFixedStringW::operator=(const Rhs& rhs)
 {
     Entry* e = rhs.entry;
-    const wchar_t* s = e ? (((unsigned char)((uint32_t)e->flags >> 14) & 1)
+    const wchar_t* s = e ? (((unsigned char)(e->flags >> 14) & 1)
         ? BSStringPool_Entry_GetStringW(e->field10)
         : (const wchar_t*)((uint8_t*)e + 0x18)) : 0;
     Entry* old = this->entry;
@@ -1989,12 +1990,12 @@ extern "C" Entry* BSStringPool_Entry_Allocate(unsigned int auiStringLength, unsi
 // BSStringPool::Entry::CreateNoLink  // src: PDB 1.10.155
 void BSStringPool_Entry_CreateNoLink(Entry** apResult, const void* apString, unsigned int auiStringLength, unsigned int auiLenInBytesWithNull)
 {
-    Entry* entry = BSStringPool_Entry_Allocate(auiStringLength, auiLenInBytesWithNull);
+    Entry* pentry = BSStringPool_Entry_Allocate(auiStringLength, auiLenInBytesWithNull);
     if (auiStringLength != 0) {
-        memcpy_s(&entry[1], auiLenInBytesWithNull, apString, auiLenInBytesWithNull);
-        *apResult = entry;
+        memcpy_s(&pentry[1], auiLenInBytesWithNull, apString, auiLenInBytesWithNull);
+        *apResult = pentry;
     } else {
-        *apResult = entry;
+        *apResult = pentry;
     }
 }
 }   // namespace ns_BSStringPool_Entry_CreateNoLink
@@ -2009,11 +2010,6 @@ struct Entry
     unsigned __int64 uiLengthOrPtr;  // 0x10
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];  // MemoryManager cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;         // MemoryManager initFence
-
-extern "C" void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);       // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern "C" void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool zero);  // MemoryManager::Deallocate  // src: PDB 1.10.155
 extern "C" unsigned int BSStringPool_Entry_GetLength(Entry* entry);    // BSStringPool::Entry::GetLength  // src: PDB 1.10.155
 
 // BSStringPool::Entry::Free  // src: PDB 1.10.155
@@ -2027,9 +2023,7 @@ void BSStringPool_Entry_Free(Entry* apEntry)
             BSStringPool_Entry_GetLength((Entry*)apEntry->uiLengthOrPtr);
         (void)apEntry->uiFlags;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
+    MemoryManager::Instance().Deallocate(apEntry, false);
 }
 }   // namespace ns_BSStringPool_Entry_Free
 
@@ -2979,10 +2973,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSStringPool_IterationCallback_scalar_deleting_dtor(void** self, uint32_t flags) {

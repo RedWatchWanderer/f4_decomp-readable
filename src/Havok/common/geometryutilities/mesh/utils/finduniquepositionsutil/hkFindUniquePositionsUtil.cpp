@@ -183,7 +183,7 @@ void hkFindUniquePositionsUtil_addPositions(uint64_t self,int64_t pos,int numPos
 {
   int64_t value1 = (int64_t)numPos * 0x10 + pos;
   for (; pos != value1; pos += 0x10) {
-    hkFindUniquePositionsUtil_addPosition((uint64_t)(self), (uint64_t)(pos));
+    hkFindUniquePositionsUtil_addPosition(self, (uint64_t)(pos));
   }
 }
 

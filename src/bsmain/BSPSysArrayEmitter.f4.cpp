@@ -249,9 +249,9 @@ public:
 void BSPSysArrayEmitter::ProcessClone(NiCloningProcess& arCloneData) {
     NiPSysVolumeEmitter::ProcessClone(arCloneData);
 
-    NiObject* pCloneObj = 0;
-    if (arCloneData.m_kCloneMap.GetAt(this, pCloneObj)) {
-        BSPSysArrayEmitter* pClone = static_cast<BSPSysArrayEmitter*>(pCloneObj);
+    NiObject* pobj = 0;
+    if (arCloneData.m_kCloneMap.GetAt(this, pobj)) {
+        BSPSysArrayEmitter* pClone = static_cast<BSPSysArrayEmitter*>(pobj);
         unsigned int inumBones = 0;
         for (unsigned int uiIndex = pClone->aObjects.GetSize(); uiIndex > 0; --uiIndex) {
             NiAVObject* pObj = pClone->aObjects.GetAt(uiIndex - 1);

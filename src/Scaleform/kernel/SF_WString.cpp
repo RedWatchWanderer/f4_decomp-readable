@@ -63,13 +63,13 @@ extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 layout::WStringBuffer* Scaleform_WStringBuffer_operator_assign_SF_WString(layout::WStringBuffer* argument1,layout::WStringBuffer* argument2)
 {
   int64_t value3 = argument2->Length;
-  uint64_t value1 = reinterpret_cast<uint64_t>(argument2->pText);
+  uint64_t text = reinterpret_cast<uint64_t>(argument2->pText);
   if (value3 == -1) {
-    value3 = Scaleform_SFwcslen((uint64_t)(value1));
+    value3 = Scaleform_SFwcslen(text);
   }
   char resize = (char)Scaleform_WStringBuffer_Resize((uint64_t)(argument1), (uint64_t)(value3));
   if ((resize != '\0') && (value3 != 0)) {
-    memcpy((void *)(argument1->pText), (const void *)(value1), (size_t)(value3 * 2 + 2));
+    memcpy((void *)(argument1->pText), (const void *)(text), (size_t)(value3 * 2 + 2));
   }
   return argument1;
 }
@@ -84,7 +84,7 @@ layout::WStringBuffer* Scaleform_WStringBuffer_operator_assign_String(layout::WS
   int64_t length = Scaleform_String_GetLength((uint64_t)(argument2));
   char resize = (char)Scaleform_WStringBuffer_Resize((uint64_t)(argument1), (uint64_t)(length));
   if ((resize != '\0') && (length != 0)) {
-    Scaleform_UTF8Util_DecodeString((uint64_t)(argument1->pText), (uint64_t)((int64_t)(*argument2 & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff));
+    Scaleform_UTF8Util_DecodeString((uint64_t)(argument1->pText), (uint64_t)((int64_t)(*argument2 & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff);
   }
   return argument1;
 }
@@ -171,21 +171,21 @@ extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 bool Scaleform::WStringBuffer::Resize(unsigned __int64 size)
 {
     uint8_t *self = (uint8_t *)this;
-    int64_t v1;
-    int64_t v2;
+    int64_t oldText;
+    int64_t memory;
 
     if ((size > *(uint64_t *)(self + 8)) && (size >= *(uint64_t *)(self + 0x18))) {
-        v2 = (int64_t)((::Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Alloc(size * 2 + 2, nullptr);
-        if (v2 != 0) {
+        memory = (int64_t)((::Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Alloc(size * 2 + 2, nullptr);
+        if (memory != 0) {
             if (*(int64_t *)self != 0) {
-                memcpy((void *)(v2),(const void *)(*(int64_t *)self),*(int64_t *)(self + 8) * 2 + 2);
+                memcpy((void *)(memory),(const void *)(*(int64_t *)self),*(int64_t *)(self + 8) * 2 + 2);
             }
-            *(uint16_t *)(v2 + size * 2) = 0;
-            v1 = *(int64_t *)self;
-            if ((v1 != *(int64_t *)(self + 0x10)) && (v1 != 0)) {
-                ((::Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)v1);
+            *(uint16_t *)(memory + size * 2) = 0;
+            oldText = *(int64_t *)self;
+            if ((oldText != *(int64_t *)(self + 0x10)) && (oldText != 0)) {
+                ((::Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)oldText);
             }
-            *(int64_t *)self = v2;
+            *(int64_t *)self = memory;
             *(uint64_t *)(self + 8) = size;
             return true;
         }
@@ -213,7 +213,7 @@ void Scaleform_WStringBuffer_SetString_char(layout::WStringBuffer* self,int64_t 
     } while (*(char *)(putf8str + utf8Sz) != '\0');
   }
   uint64_t length = Scaleform_UTF8Util_GetLength((uint64_t)(putf8str), (uint64_t)(utf8Sz));
-  char resize = (char)Scaleform_WStringBuffer_Resize((uint64_t)(self), (uint64_t)(length));
+  char resize = (char)Scaleform_WStringBuffer_Resize((uint64_t)(self), length);
   if ((resize != '\0') && (utf8Sz != 0)) {
     Scaleform_UTF8Util_DecodeString((uint64_t)(self->pText), (uint64_t)(putf8str), (uint64_t)(utf8Sz));
   }
@@ -226,7 +226,7 @@ extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 void Scaleform_WStringBuffer_SetString_wchar_t(layout::WStringBuffer* self,uint64_t pstr,int64_t length)
 {
   if (length == -1) {
-    length = Scaleform_SFwcslen((uint64_t)(pstr));
+    length = Scaleform_SFwcslen(pstr);
   }
   char resize = (char)Scaleform_WStringBuffer_Resize((uint64_t)(self), (uint64_t)(length));
   if ((resize != '\0') && (length != 0)) {

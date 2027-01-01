@@ -2857,11 +2857,6 @@ void BGSProcedureTreeSimultaneous::Process(BGSProcessContext& arContext) const
 
 // @f4 0x1407072d0  shared/ai/BGSProcedureTree.cpp:1169
 namespace ns_BGSProcedureTreeSimultaneous_SetFlagOverrides {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 class BGSPackageFlagOverrides;
 struct BGSProcedureTreeSimultaneous
 {
@@ -2873,10 +2868,7 @@ extern "C" void BGSProcedureTreeSimultaneous_SetFlagOverrides(BGSProcedureTreeSi
 {
     void* oldPtr = self->pFlagOverrides;
     if (oldPtr != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldPtr, false);
+        MemoryManager::Instance().Deallocate(oldPtr, false);
     }
     self->pFlagOverrides = apOverrides;
 }
@@ -2884,17 +2876,6 @@ extern "C" void BGSProcedureTreeSimultaneous_SetFlagOverrides(BGSProcedureTreeSi
 
 // @f4 0x140707350  shared/ai/BGSProcedureTree.cpp:1215
 namespace ns_BGSProcedureTreeSimultaneous_Load {
-void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                        // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 extern __declspec(thread) uint32_t etMemContextS;  // memory context (form type) of this thread
 
 // Saves the thread's form type and sets a new one.  src: reasoned name
@@ -2965,11 +2946,11 @@ void BGSProcedureTreeSimultaneous::Load(TESFile* apFile)
     BGSProcedureTreeBranch::Load(apFile);
     const CHUNK_ID echunkID = apFile->GetTESChunk();
     if (echunkID == CHUNK_PFO2) {
-        void* pMemory = GetMemoryManager().Allocate(sizeof(BGSPackageFlagOverrides), 0, false);
+        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSPackageFlagOverrides), 0, false);
         pFlagOverrides = pMemory ? new (pMemory) BGSPackageFlagOverrides : 0;
         pFlagOverrides->Load(apFile);
     } else if (echunkID == CHUNK_PFOR) {
-        void* pMemory = GetMemoryManager().Allocate(sizeof(BGSPackageFlagOverrides), 0, false);
+        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSPackageFlagOverrides), 0, false);
         pFlagOverrides = pMemory ? new (pMemory) BGSPackageFlagOverrides : 0;
         pFlagOverrides->Load_DEPRECATED(apFile);
     }
@@ -3730,22 +3711,22 @@ void BGSProcedureTreeRandomExecState_SaveGame(BGSProcedureTreeRandomExecState* a
     }
     (*(int*)((uint8_t*)apSaveGameBuffer->Buffer_pBuffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value6;
     apSaveGameBuffer->iBufferPosition = value5;
-    int value9;
+    int permutationSize;
     if (&apThis->m18 != 0)
     {
-        value9 = apThis->iPermutationA_iSize;
+        permutationSize = apThis->iPermutationA_iSize;
     }
     else
     {
-        value9 = 0;
+        permutationSize = 0;
     }
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, value9);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, permutationSize);
     unsigned __int64 value19 = (unsigned __int64)apThis;
-    int value20 = value9;
+    int value20 = permutationSize;
     __int64 value21 = 0;
-    if (value9 != 0)
+    if (permutationSize != 0)
     {
-        unsigned __int64 cur = (unsigned int)value9;
+        unsigned __int64 cur = (unsigned int)permutationSize;
         __int64 cur2 = 0;
         int value17;
         int value18;
@@ -4830,10 +4811,6 @@ void BGSTypedItem_dtor(BGSTypedItem* object) {
 extern const void* const BGSProcedureTreeConditionalItem_vftable[];
 void TESCondition_dtor(void* subobject);
 extern const void* const IProcedureTreeItem_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BGSTypedItemOfBGSProcedureTreeProcedure; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBGSTypedItemOfBGSProcedureTreeProcedure(void* object, uint32_t flags) {
@@ -4841,10 +4818,7 @@ void* DeleteBGSTypedItemOfBGSProcedureTreeProcedure(void* object, uint32_t flags
     TESCondition_dtor(static_cast<unsigned char*>(object) + 8);
     *static_cast<const void* const**>(object) = IProcedureTreeItem_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4867,14 +4841,10 @@ struct IProcedure
     virtual ~IProcedure();
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IProcedureTreeItem_vftable[];
 extern unsigned char BGSProcedureTreeConditionalItem_vftable[];
 extern unsigned char BGSProcedureTreeProcedure_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESCondition_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSProcedureTreeProcedure_scalar_deleting_dtor(BGSProcedureTreeProcedure* apArg1, int apArg2)
 {
@@ -4888,11 +4858,7 @@ void* BGSProcedureTreeProcedure_scalar_deleting_dtor(BGSProcedureTreeProcedure* 
     apArg1->m0 = IProcedureTreeItem_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -106,26 +106,6 @@ void SaveBinary(BSLookIKNote* object, NiStream& arStream)
 namespace ns_BSLookIKNote_CreateClone {
 
 // src: PC_PDB_2019 0x141b0efd0
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// src: reasoned name for the allocator stored in the initialization buffer
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 
 // src: PC_PDB_2019 0x141b94ee0
 class NiObject
@@ -167,7 +147,7 @@ public:
 
     void* operator new(size_t size)
     {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     BSLookIKNote() : BSAnimNote(kLookIK), fGain(0.0f), eState(kInactive) {}
@@ -248,7 +228,7 @@ BSLookIKNote* BSLookIKNote_ctor(BSLookIKNote* apThis, float afTime, float afGain
 	apThis->pVtable = BSLookIKNote_vftable;
 	apThis->fGain = afGain;
 	apThis->eType = BSAnimNote::BS_ANT_LOOKIK;
-	apThis->eState = (unsigned int)aeState;
+	apThis->eState = aeState;
 	return apThis;
 }
 }   // namespace ns_BSLookIKNote_ctor_LOOKIK_STATE
@@ -450,10 +430,6 @@ void NiStreamSaveBinary_BSLookIKNote_LOOKIK_STATE(NiStream* kStream, void* conte
 }   // namespace ns_NiStreamSaveBinary_BSLookIKNote_LOOKIK_STATE
 
 // @f4 0x141c49220
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSAnimNote_dtor(void*, int);
 
 void* BSLookIKNote_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -461,11 +437,7 @@ void* BSLookIKNote_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAnimNote_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -24,6 +24,7 @@
 #include "types/BSTriShape.h"
 #include "NiPoint3.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x14288ae20  bsshader/BSCubeMapCamera.cpp:53
 namespace ns_BSCubeMapCamera_dtor {
@@ -436,10 +437,6 @@ void BSTArray_BSCullingGroup_BSScrapArrayAllocator_dtor(void* apArg1)
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_dtor
 
 // @f4 0x14288b8b0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSCubeMapCamera_dtor(void*, int);
 
 void* BSCubeMapCamera_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -447,11 +444,7 @@ void* BSCubeMapCamera_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSCubeMapCamera_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -497,7 +490,7 @@ void BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear(BSTArray_BSCullingGroup
                 ((BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>*)(elem + 0xd8))->~BSTObjectArena();
                 ((BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>*)(elem + 0x98))->~BSTObjectArena();
                 ((BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>*)(elem + 0x60))->~BSTObjectArena();
-                elem = (BSCullingGroup*)(elem + 0x170);
+                elem += 0x170;
             } while (--count);
         }
         if (abFreeMemory)

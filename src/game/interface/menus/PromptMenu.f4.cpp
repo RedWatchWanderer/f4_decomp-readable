@@ -25,6 +25,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/IUIMessageData.h"
 #include "types/SaveLoadMessageStringEvent.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ba8b40  game/interface/menus/PromptMenu.cpp:63
 namespace ns_PromptMenu_ctor {
@@ -950,24 +951,6 @@ void PromptMenu::PromptMenu_UpdateVisibility()
 
 // @f4 0x140ba9540  game/interface/menus/PromptMenu.cpp:47
 namespace ns_nsPromptMenu_ShowMenu {
-extern char MemoryManager_Instance_cbuffer[];        // memory manager storage
-extern uint32_t MemoryManager_Instance_uiinitFence;      // memory manager init fence
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t auiBytes, uint32_t auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
 namespace InterfaceStrings {
 const BSFixedString& QPromptMenu();
 }
@@ -1017,7 +1000,7 @@ public:
     PromptMenuData(IPromptMenuRequest* apRequest) : spRequest(apRequest) {}
     virtual ~PromptMenuData();
 
-    static void* operator new(size_t auiBytes) { return MemoryManager::GetSingleton().Allocate(auiBytes, 0, false); }
+    static void* operator new(size_t auiBytes) { return MemoryManager::Instance().Allocate(auiBytes, 0, false); }
     static void operator delete(void* apMemory);
 
     BSTSmartPointer<IPromptMenuRequest> spRequest;  // 0x18

@@ -293,7 +293,7 @@ void BSGFxShaderFXTarget_EnableColorMultipliers(BSGFxShaderFXTarget*, void*, flo
 void BSGFxShaderFXTarget::CreateAndSetFiltersToHUD(unsigned int aeColorType, float aBrightness)
 {
 	Localm28 clipColor;
-	eHUDColorType = (unsigned int)aeColorType;
+	eHUDColorType = aeColorType;
 	BSGFxShaderFXTarget_GetColorMultipliersFromType(this, &clipColor);
 	BSGFxShaderFXTarget_EnableColorMultipliers(this, &clipColor, aBrightness);
 }
@@ -675,7 +675,7 @@ extern const unsigned int BSGFxShaderFXTarget_GameColors_HUDAltWarningColor_b;
 Result* BSGFxShaderFXTarget_GetColorMultipliersFromType(BSGFxShaderFXTarget* self, Result* out)
 {
     out->x = 0; out->y = 0; out->z = 0;
-    switch ((int)self->eHUDColorType) {
+    switch (self->eHUDColorType) {
     case 0: out->x = out->x; break;
     case 1: out->x=NiColor_WHITE; out->y=NiColor_WHITE_g; out->z=NiColor_WHITE_b; break;
     case 2: out->xy=BSGFxShaderFXTarget_GameColors.xy; out->z=BSGFxShaderFXTarget_GameColors_GameplayHUDColor_b; break;
@@ -1188,12 +1188,6 @@ void BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_dtor(RegisteredObject* sel
 
 // @f4 0x1420f38e0
 namespace ns_BSTEventSink_ApplyColorUpdateEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct ApplyColorUpdateEvent;
 
 // src: RTTI (BSTEventSink<ApplyColorUpdateEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -1211,9 +1205,7 @@ void* BSTEventSink<ApplyColorUpdateEvent>::BSTEventSink_ApplyColorUpdateEvent_sc
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1223,15 +1215,6 @@ void* BSTEventSink<ApplyColorUpdateEvent>::BSTEventSink_ApplyColorUpdateEvent_sc
 namespace ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_scalar_deleting_dtor {
 // Deleting destructor of the global apply-color-update event source: tears down the source's sink lists, clears the
 // singleton pointer and frees the object when asked to.  src: RTTI (vtable names)
-
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state);
-	void MemoryManager_Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 extern void* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;  // the singleton instance
 
@@ -1282,9 +1265,7 @@ public:
 
 	static void operator delete(void* a_memory)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(a_memory, false);
+		MemoryManager::Instance().Deallocate(a_memory, false);
 	}
 
 	EventSourceData source;  // 10
@@ -1296,10 +1277,6 @@ template BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>::EventSource();
 
 // @f4 0x1420f39a0
 namespace ns_BSGFxShaderFXTarget_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSGFxShaderFXTarget_dtor(void*, int);
 
 void* BSGFxShaderFXTarget_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1307,11 +1284,7 @@ void* BSGFxShaderFXTarget_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGFxShaderFXTarget_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

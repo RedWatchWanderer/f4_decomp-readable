@@ -1206,19 +1206,19 @@ public:
 // src: PC_PDB_2019 0x141d8b6f0
 int hknpBSCustomCollisionFilter::filterBodyPairs(const hknpWorld& world, hknpBodyIdPair* pairs, int numPairs) const
 {
-    hknpBodyIdPair* pOut = pairs;
-    hknpBodyIdPair* pIn = pairs;
-    for (int i = 0; i < numPairs; ++i, ++pIn)
+    hknpBodyIdPair* dst = pairs;
+    hknpBodyIdPair* src = pairs;
+    for (int i = 0; i < numPairs; ++i, ++src)
     {
-        const hknpBody& bodyA = world.getBody(pIn->m_bodyA);
-        const hknpBody& bodyB = world.getBody(pIn->m_bodyB);
+        const hknpBody& bodyA = world.getBody(src->m_bodyA);
+        const hknpBody& bodyB = world.getBody(src->m_bodyB);
         if (IsCollisionEnabled(bodyA.m_collisionFilterInfo, bodyB.m_collisionFilterInfo))
         {
-            *pOut = *pIn;
-            ++pOut;
+            *dst = *src;
+            ++dst;
         }
     }
-    return (int)(pOut - pairs);
+    return (int)(dst - pairs);
 }
 }   // namespace ns_hknpBSCustomCollisionFilter_filterBodyPairs
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

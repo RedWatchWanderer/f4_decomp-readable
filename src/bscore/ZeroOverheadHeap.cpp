@@ -50,7 +50,7 @@ inline void InitSpinLock(BSSpinLock& aLock)
     aLock.owningThread = 0;
     aLock.lockCount = 0;
     // Q14: the dead read of the whole lock (8 bytes at +0x38) is part of the inlined construction
-    (void)*(BSSpinLock*)&aLock;
+    (void)*&aLock;
 }
 
 // src: PC_PDB_2019 0x141b1aa10
@@ -254,8 +254,7 @@ void ZeroOverheadHeap_GetMemoryStats(uint64_t self, MemoryStats* apStats)
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x20);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x18);
     apStats->uiUsedSize = static_cast<uint64_t>((value4 - value5));
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    apStats->uiCommittedSize = static_cast<uint64_t>(value7);
+    apStats->uiCommittedSize = static_cast<uint64_t>(*reinterpret_cast<const uint32_t*>(self + 0x8));
     const uint32_t value9 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     apStats->uiOverhead = 0x38;
     apStats->uiReservedSize = static_cast<uint64_t>(value9);
@@ -402,10 +401,6 @@ ConstructedObject* IMemoryHeap_ctor(ConstructedObject* object)
 }
 
 // @f4 0x141b1ae60
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class IMemoryHeap;
 
@@ -417,10 +412,7 @@ void* ScalarDeletingDestructor(IMemoryHeap* object, unsigned int flags)
 {
     IMemoryHeap_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -436,11 +428,7 @@ struct UnitTestZeroOverheadHeap
     void* pHeap; // +0x18
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ZeroOverheadHeap_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* IMemoryHeap_dtor(void*);
 extern "C" __declspec(dllimport) void* __stdcall VirtualFree(void*, int, int);
 
@@ -454,11 +442,7 @@ void* UnitTestZeroOverheadHeap_scalar_deleting_dtor(UnitTestZeroOverheadHeap* ap
     IMemoryHeap_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -472,12 +456,6 @@ namespace ns_ZeroOverheadHeap_scalar_deleting_dtor {
 
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* a_address, unsigned long long a_size,
                                                            unsigned long a_freeType);
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 class ZeroOverheadHeap
 {
@@ -499,10 +477,7 @@ ZeroOverheadHeap* ZeroOverheadHeap::ZeroOverheadHeap_scalar_deleting_dtor(unsign
     }
     IMemoryHeap_dtor();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

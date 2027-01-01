@@ -48,10 +48,7 @@
 
 // @f4 0x141bcdab0  gamebryo/corelibs/nimain/NiSkinInstance.cpp:100
 namespace ns_NiSkinInstance_CreateClone {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 unsigned char NiSkinInstance_NeedClone();
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 NiSkinInstance_ctor(unsigned __int64);
 void NiSkinInstance_CopyMembers(unsigned __int64, unsigned __int64, unsigned __int64);
 void NiSkinInstance_PostCopy(unsigned __int64, unsigned __int64, unsigned __int64);
@@ -59,15 +56,11 @@ void NiSkinInstance_PostCopy(unsigned __int64, unsigned __int64, unsigned __int6
 unsigned __int64 NiSkinInstance_CreateClone(unsigned __int64 auiArg0, unsigned __int64 kCloning)
 {
 	unsigned char needClone = NiSkinInstance_NeedClone();
-	if (!(unsigned char)needClone)
+	if (!needClone)
 	{
 	return auiArg0;
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x98, 0x10, true);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x98, 0x10, true);
 	unsigned __int64 v0;
 	if (r2)
 	{
@@ -195,7 +188,7 @@ void NiSkinInstance_LinkObject(uint8_t* self, uint8_t* kStream)
         v3 = (uint64_t)uiBoneCount;
         do {
             objectFromLinkID4 = NiStream_GetObjectFromLinkID(kStream);
-            *(uint64_t*)(((uint8_t*)(uint8_t*)(v2 + (uint64_t)8) + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones) - 0x8) = (uint64_t)objectFromLinkID4;
+            *(uint64_t*)(((uint8_t*)(v2 + (uint64_t)8) + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones) - 0x8) = (uint64_t)objectFromLinkID4;
             v2 = (v2 + (uint64_t)8);
             v3 = (v3 - (uint64_t)1);
         } while (v3 != (uint64_t)0);
@@ -208,19 +201,19 @@ void NiSkinInstance_LinkObject(uint8_t* self, uint8_t* kStream)
         v6 = uint;
     }
     uint64_t t10 = *(uint64_t *)&((fields::NiSkinInstance *)self)->m_spSkinData_m_pObject;
-    uint32_t t11 = *(uint32_t*)((uint8_t*)(uint8_t*)t10 + 0x58);
+    uint32_t t11 = *(uint32_t*)((uint8_t*)t10 + 0x58);
     uint8_t* uint2 = NiMalloc_uint64(((uint64_t)t11 * (uint64_t)8));
     *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBoneWorldTransforms = (uint64_t)uint2;
     if (t11 != 0) {
         v7 = 0;
         v8 = (uint64_t)t11;
         do {
-            if (*(uint64_t*)(((uint8_t*)(uint8_t*)v7 + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones)) != (uint64_t)0) {
-                v9 = (*(uint64_t*)(((uint8_t*)(uint8_t*)v7 + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones)) + (uint64_t)0x70);
+            if (*(uint64_t*)(((uint8_t*)v7 + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones)) != (uint64_t)0) {
+                v9 = (*(uint64_t*)(((uint8_t*)v7 + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones)) + (uint64_t)0x70);
             } else {
                 v9 = (uint64_t)0;
             }
-            *(uint64_t*)(((uint8_t*)(uint8_t*)(v7 + (uint64_t)8) + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBoneWorldTransforms) - 0x8) = v9;
+            *(uint64_t*)(((uint8_t*)(v7 + (uint64_t)8) + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBoneWorldTransforms) - 0x8) = v9;
             v7 = (v7 + (uint64_t)8);
             v8 = (v8 - (uint64_t)1);
         } while (v8 != (uint64_t)0);
@@ -1643,38 +1636,17 @@ NiSkinInstance::NiSkinInstance()
 
 // @f4 0x141bcede0  gamebryo/corelibs/nimain/NiSkinInstance.h:45
 namespace ns_NiSkinInstance_operator_new {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* NiSkinInstance_operator_new(size_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 }   // namespace ns_NiSkinInstance_operator_new
 
 // @f4 0x141bcee30  gamebryo/corelibs/nimain/NiSkinInstance.h:45
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void NiSkinInstance_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 
 // @f4 0x141bcee70  gamebryo/corelibs/nimain/nismartpointer.h:143
@@ -1898,10 +1870,6 @@ int32_t Finder::operator()(LocalNiAVObject* apObject)
 
 // @f4 0x141bcf130
 namespace ns_NiSkinInstance_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiSkinInstance_dtor(void*, int);
 
 void* NiSkinInstance_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1909,11 +1877,7 @@ void* NiSkinInstance_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiSkinInstance_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

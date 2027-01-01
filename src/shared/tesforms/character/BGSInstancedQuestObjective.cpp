@@ -89,10 +89,10 @@ void BGSInstancedQuestObjective_GetDisplayText(uint64_t self, uint64_t arReturnT
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult1 = BGSLocalizedString_QString(value1);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(arReturnText, callResult1, 0);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t objective = *reinterpret_cast<const uint64_t*>(self);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4 + 0x8);
-    BGSQuestInstanceText_ParseString(arReturnText, value6, value5);
+    const uint64_t ownerQuest = *reinterpret_cast<const uint64_t*>(objective + 0x8);
+    BGSQuestInstanceText_ParseString(arReturnText, ownerQuest, value5);
 }
 
 // @f4 0x140568540  shared/tesforms/character/BGSInstancedQuestObjective.cpp:62

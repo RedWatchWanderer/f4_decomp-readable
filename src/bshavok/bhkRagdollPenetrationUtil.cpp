@@ -34,7 +34,6 @@
 #include "BSTArray_inst.h"
 #include "shared/BSPrecisionTimer.h"
 #include "NiAVObject.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/hkCachedHashMap.h"
 #include "BSScrapArray.h"
 #include "fields/bhkPhysicsSystem.h"
@@ -48,6 +47,8 @@
 #include "layout/hknpBody.h"
 #include "layout/hknpCollisionFlags.h"
 #include "BSTArray.inl"
+#include "BSTObjectArena.h"
+#include "MemoryManager.h"
 
 // @f4 0x141db5330  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -1018,10 +1019,10 @@ void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
       uint64_t arg2 = (uint64_t)(*(int64_t *)(spSystemInstance_m_pntr2 + 0x20) + (int64_t)value6 * 4);
       uint64_t arg1 = *(uint64_t *)(*(int64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18);
       pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(arg1, arg2);
-      if ((0 != pcolObj) && (value3 = bhkNPCollisionObject_GetBody((uint64_t)(pcolObj)), (static_cast<uint32_t>(value3->m_flags.m_storage) & 0x100) != 0)) {
-        value4 = (uint32_t *)bhkNPCollisionObject_GetBodyId((uint64_t)(pcolObj), (uint64_t)(buffer8));
-        accessWorld = bhkNPCollisionObject_AccessWorld((uint64_t)(pcolObj));
-        hknpWorld_disableBodyFlags((uint64_t)(accessWorld), (uint64_t)(*value4), (uint64_t)(0x100), (uint64_t)(0));
+      if ((0 != pcolObj) && (value3 = bhkNPCollisionObject_GetBody(pcolObj), (static_cast<uint32_t>(value3->m_flags.m_storage) & 0x100) != 0)) {
+        value4 = (uint32_t *)bhkNPCollisionObject_GetBodyId(pcolObj, (uint64_t)(buffer8));
+        accessWorld = bhkNPCollisionObject_AccessWorld(pcolObj);
+        hknpWorld_disableBodyFlags(accessWorld, (uint64_t)(*value4), (uint64_t)(0x100), (uint64_t)(0));
       }
       ++value6;
     } while (value6 < *(int *)(spSystemInstance_m_pntr2 + 0x28));
@@ -1062,8 +1063,8 @@ void bhkPhysicsSystem_ForEachBody_lambda_f184a036(bhkPhysicsSystem* self, Result
     if (!container)
         return;
 
-    int proceed = 1;
-    for (int i = 0; i < container->m_bodyIds_m_size && proceed == 1; ++i)
+    int eresult = 1;
+    for (int i = 0; i < container->m_bodyIds_m_size && eresult == 1; ++i)
     {
         uint32_t* element = &container->m_bodyIds_m_data[i];
         void* lookup = self->spSystemInstance->m_world;
@@ -1072,7 +1073,7 @@ void bhkPhysicsSystem_ForEachBody_lambda_f184a036(bhkPhysicsSystem* self, Result
         {
             *arFunctor->bnonDynamicBody = bhkNPCollisionObject_IsBodyStaticOrKeyframed(pcolObj);
             bool value = *arFunctor->bnonDynamicBody;
-            proceed = value == 0;
+            eresult = value == 0;
         }
     }
 }
@@ -1120,11 +1121,11 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
 {
     hknpRagdoll* pragdoll = spSystemInstance;
     if (pragdoll != 0) {
-        int result = 1;
+        int eresult = 1;
         int i = 0;
         if (pragdoll->m_bodyIds.getSize() > 0) {
             do {
-                if (result != 1)
+                if (eresult != 1)
                     break;
                 bhkNPCollisionObject* pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(
                     spSystemInstance->m_world,
@@ -1137,7 +1138,7 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
                         ? pragdoll->m_boneToBodyMap.indexOf(bodyIdx)
                         : -1;
                     if (iboneIdx != -1 || aIncludeBodiesNotInSkeleton)
-                        result = bhkRagdollPenetrationUtil_lambda_058319d3_operator_call(&arFunctor, iboneIdx, pcolObj);
+                        eresult = bhkRagdollPenetrationUtil_lambda_058319d3_operator_call(&arFunctor, iboneIdx, pcolObj);
                 }
                 ++i;
             } while (i < pragdoll->m_bodyIds.getSize());
@@ -1190,11 +1191,11 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
 {
     hknpRagdoll* pragdoll = spSystemInstance;
     if (pragdoll != 0) {
-        int result = 1;
+        int eresult = 1;
         int i = 0;
         if (pragdoll->m_bodyIds.getSize() > 0) {
             do {
-                if (result != 1)
+                if (eresult != 1)
                     break;
                 bhkNPCollisionObject* pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(
                     spSystemInstance->m_world,
@@ -1207,7 +1208,7 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
                         ? pragdoll->m_boneToBodyMap.indexOf(bodyIdx)
                         : -1;
                     if (iboneIdx != -1 || aIncludeBodiesNotInSkeleton)
-                        result = bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(&arFunctor, iboneIdx, pcolObj);
+                        eresult = bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(&arFunctor, iboneIdx, pcolObj);
                 }
                 ++i;
             } while (i < pragdoll->m_bodyIds.getSize());
@@ -1243,26 +1244,26 @@ int bhkRagdollPenetrationUtil_lambda_831599da_operator_call(Context* context, No
 int BSVisit_TraverseScenegraphNPCollision_lambda_831599da(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkRagdollPenetrationUtil_lambda_831599da_operator_call(visitor, pcolObj);
+            econtrol = bhkRagdollPenetrationUtil_lambda_831599da_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_831599da(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_831599da(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x141db7600  Havok/common/base/container/array/hkArrayUtil.inl:66
@@ -1329,123 +1330,24 @@ void* BSTArray_ctor_bhkRagdollPenetrationUtil(void* array)
 }
 
 // @f4 0x141db7670  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_bhkRagdollPenetrationUtil {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_bhkRagdollPenetrationUtil(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_ctor_bhkRagdollPenetrationUtil
+namespace ns_BSTObjectArena_ctor_bhkRagdollPenetrationUtil { struct ConstrainedSystem; }   // bhkRagdollPenetrationUtil::ConstrainedSystem
+template BSTObjectArena<ns_BSTObjectArena_ctor_bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x141db76b0  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ctor
+class bhkRagdollSystem;
+template BSTObjectArena<bhkRagdollSystem*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x141db7900  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_bhkRagdollPenetrationUtil { struct ConstrainedSystem; }   // bhkRagdollPenetrationUtil::ConstrainedSystem
 template BSTArray<ns_BSTArray_dtor_bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141db7940  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_dtor_bhkRagdollPenetrationUtil {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_dtor_bhkRagdollPenetrationUtil(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_dtor_bhkRagdollPenetrationUtil
+namespace ns_BSTObjectArena_dtor_bhkRagdollPenetrationUtil { struct ConstrainedSystem; }   // bhkRagdollPenetrationUtil::ConstrainedSystem
+template BSTObjectArena<ns_BSTObjectArena_dtor_bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x141db7a60  bscore/BSTObjectArena.h:149
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
 inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
 {
     if (page == arena->current) {
@@ -1459,34 +1361,8 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
     BSTObjectArenaScrapAlloc_Deallocate(arena, page);
     arena->head = next;
 }
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
+class bhkRagdollSystem;
+template BSTObjectArena<bhkRagdollSystem*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x141db7ba0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_BonePenetration {
@@ -1672,20 +1548,9 @@ void hkaNpRagdollPenetrationDetector_BonePenetration_operator_delete(void* p)
 
 // @f4 0x141db7d60  bshavok/bhkRagdollPenetrationUtil.h:56
 namespace ns_bhkRagdollPenetrationUtil_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void bhkRagdollPenetrationUtil_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_operator_delete
 
@@ -1755,7 +1620,8 @@ void hknpRagdollPenetrationHitCollector_operator_delete(void* p)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct bhkRagdollSystem {
+class bhkRagdollSystem {
+public:
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
@@ -1812,7 +1678,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 unsigned __int64 hkaNpRagdollPenetrationDetector_BonePenetration_scalar_deleting_dtor(unsigned __int64 auiArg0, unsigned int auiArg1)
 {
 	hkaNpRagdollPenetrationDetector_BonePenetration_dtor();
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	if (auiArg0)
 	{
@@ -1826,10 +1692,6 @@ unsigned __int64 hkaNpRagdollPenetrationDetector_BonePenetration_scalar_deleting
 
 // @f4 0x141db7fe0
 namespace ns_bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(void*, int);
 
 void* bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1837,11 +1699,7 @@ void* bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor(void* apA
     bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1860,12 +1718,8 @@ struct bhkRagdollPenetrationUtil
     int ActiveSystems_iSize; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char hkaNpRagdollRaycastInterface_vftable[];
 extern unsigned char bhkRagdollPenetrationUtil_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -1885,11 +1739,7 @@ void* bhkRagdollPenetrationUtil_scalar_deleting_dtor(bhkRagdollPenetrationUtil* 
     apArg1->m0 = hkaNpRagdollRaycastInterface_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -1903,12 +1753,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkaNpRagdollRaycastInterface_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkaNpRagdollRaycastInterface_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -1922,12 +1772,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpRagdollPenetrationHitCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0xa0);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0xa0);
   }
   return argument1;
 }
@@ -1938,48 +1788,15 @@ namespace ns_BSTArray_Add_bhkRagdollPenetrationUtil { struct ConstrainedSystem; 
 template unsigned int BSTArray<ns_BSTArray_Add_bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTArrayHeapAllocator>::Add(ns_BSTArray_Add_bhkRagdollPenetrationUtil::ConstrainedSystem* const&);
 
 // @f4 0x141db81d0  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil {
-struct BSTObjectArena { char pad00[0x38]; unsigned int Size; };   // the members used here
-
-extern uint64_t BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(void);
-
-int BSTObjectArena_Add_bhkRagdollPenetrationUtil(BSTObjectArena* self,uint64_t *arElem)
-{
-  uint64_t *value1 = (uint64_t *)BSTObjectArena_Reserve_bhkRagdollPenetrationUtil();
-  if (value1 != nullptr) {
-    *value1 = *arElem;
-  }
-  return static_cast<int>(self->Size) - 1;
-}
-}   // namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil
+namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil { struct ConstrainedSystem; }   // bhkRagdollPenetrationUtil::ConstrainedSystem
+template unsigned int BSTObjectArena<ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTObjectArenaScrapAlloc, 32>::Add(ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil::ConstrainedSystem* const&);
 
 // @f4 0x141db8200  bscore/BSTObjectArena.h:185
-extern uint64_t BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(void);
-
-int BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrationUtil(int64_t self,uint64_t *amValue)
-{
-  uint64_t *value1 = (uint64_t *)BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve();
-  if (value1 != nullptr) {
-    *value1 = *amValue;
-  }
-  return *(int *)(self + 0x38) - 1;
-}
+template unsigned int BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Add(NiAVObject*&&);
 
 // @f4 0x141db8230  bscore/BSTObjectArena.h:185
-namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add {
-struct BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32 { char pad00[0x38]; unsigned int Size; };   // the members used here
-
-extern uint64_t BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve(void);
-
-int BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add(BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32* self,uint64_t *amValue)
-{
-  uint64_t *value1 = (uint64_t *)BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve();
-  if (value1 != nullptr) {
-    *value1 = *amValue;
-  }
-  return static_cast<int>(self->Size) - 1;
-}
-}   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add
+class bhkRagdollSystem;
+template unsigned int BSTObjectArena<bhkRagdollSystem*, BSTObjectArenaScrapAlloc, 32>::Add(bhkRagdollSystem*&&);
 
 // @f4 0x141db8260  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
@@ -2000,70 +1817,12 @@ uint32_t BSTArray_AddUninitialized_bhkRagdollPenetrationUtil(BhkNPCollisionObjec
 }
 
 // @f4 0x141db82a0  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_Begin_bhkRagdollPenetrationUtil {
-// Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
-// there is one; otherwise the current position with its owner.
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
-            where = pCurr->next->data;
-        return where;
-    }
-
-    Position BSTObjectArena_Begin_bhkRagdollPenetrationUtil() const;
-
-    unsigned char unknown000[8];
-    void* pHead;
-    unsigned char unknown010[8];
-    Page* pCurr;
-    unsigned char unknown020[8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position BSTObjectArena::BSTObjectArena_Begin_bhkRagdollPenetrationUtil() const
-{
-    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_Begin_bhkRagdollPenetrationUtil
+namespace ns_BSTObjectArena_Begin_bhkRagdollPenetrationUtil { struct ConstrainedSystem; }   // bhkRagdollPenetrationUtil::ConstrainedSystem
+template BSTObjectArena<ns_BSTObjectArena_Begin_bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<ns_BSTObjectArena_Begin_bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x141db8310  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin {
-// Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
-// there is one; otherwise the current position with its owner.
-
-class BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
-            where = pCurr->next->data;
-        return where;
-    }
-
-    Position BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin() const;
-
-    unsigned char unknown000[8];
-    void* pHead;
-    unsigned char unknown010[8];
-    Page* pCurr;
-    unsigned char unknown020[8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin() const
-{
-    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin
+class bhkRagdollSystem;
+template BSTObjectArena<bhkRagdollSystem*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<bhkRagdollSystem*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x141db8380  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_bhkRagdollPenetrationUtil { struct ConstrainedSystem; }   // bhkRagdollPenetrationUtil::ConstrainedSystem
@@ -2385,314 +2144,20 @@ void BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectA
 }   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ClearFront
 
 // @f4 0x141db88c0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_bhkRagdollPenetrationUtil {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct ConstrainedSystem
-{
-    uint8_t unknown000[0x100];
-    ConstrainedSystem* unknown100;
-};
-
-
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x08];
-    ConstrainedSystem* pHead;
-    ConstrainedSystem** ppTail;
-    ConstrainedSystem* pCurr;
-    ConstrainedSystem* pAvail;
-    ConstrainedSystem* pCurrAddPos;
-    ConstrainedSystem* pCurrHeadPos;
-};
-
-void BSTObjectArena_RemoveHeadPage_bhkRagdollPenetrationUtil(BSTObjectArena* arena, bool abFreeMemory)
-{
-    ConstrainedSystem** headLink = &arena->pHead;
-    ConstrainedSystem* head = *headLink;
-    ConstrainedSystem* next = head->unknown100;
-    if (head == arena->pCurr)
-    {
-        arena->ppTail = headLink;
-        arena->pCurrAddPos = NULL;
-        arena->pCurrHeadPos = NULL;
-        arena->pCurr = NULL;
-    }
-    else
-    {
-        arena->pCurrHeadPos = next;
-    }
-    if (abFreeMemory)
-    {
-        static_cast<const BSTObjectArenaScrapAlloc*>(static_cast<const void*>(arena))->Deallocate(head);
-        *headLink = next;
-    }
-    else
-    {
-        head->unknown100 = arena->pAvail;
-        ConstrainedSystem* previousHead = *headLink;
-        *headLink = next;
-        arena->pAvail = previousHead;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_bhkRagdollPenetrationUtil
+namespace ns_BSTObjectArena_RemoveHeadPage_bhkRagdollPenetrationUtil { struct ConstrainedSystem; }   // bhkRagdollPenetrationUtil::ConstrainedSystem
+template void BSTObjectArena<ns_BSTObjectArena_RemoveHeadPage_bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x141db8940  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_bhkRagdollSystem {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct ConstrainedSystem
-{
-    uint8_t unknown000[0x100];
-    ConstrainedSystem* unknown100;
-};
-
-
-struct BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32
-{
-    uint8_t unknown000[0x08];
-    ConstrainedSystem* pHead;
-    ConstrainedSystem** ppTail;
-    ConstrainedSystem* pCurr;
-    ConstrainedSystem* pAvail;
-    ConstrainedSystem* pCurrAddPos;
-    ConstrainedSystem* pCurrHeadPos;
-};
-
-void BSTObjectArena_RemoveHeadPage_bhkRagdollSystem(BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32* arena, bool abFreeMemory)
-{
-    ConstrainedSystem** headLink = &arena->pHead;
-    ConstrainedSystem* head = *headLink;
-    ConstrainedSystem* next = head->unknown100;
-    if (head == arena->pCurr)
-    {
-        arena->ppTail = headLink;
-        arena->pCurrAddPos = NULL;
-        arena->pCurrHeadPos = NULL;
-        arena->pCurr = NULL;
-    }
-    else
-    {
-        arena->pCurrHeadPos = next;
-    }
-    if (abFreeMemory)
-    {
-        static_cast<const BSTObjectArenaScrapAlloc*>(static_cast<const void*>(arena))->Deallocate(head);
-        *headLink = next;
-    }
-    else
-    {
-        head->unknown100 = arena->pAvail;
-        ConstrainedSystem* previousHead = *headLink;
-        *headLink = next;
-        arena->pAvail = previousHead;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_bhkRagdollSystem
+class bhkRagdollSystem;
+template void BSTObjectArena<bhkRagdollSystem*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x141db89c0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_bhkRagdollPenetrationUtil {
-struct BSTObjectArena;
-struct Object2;
-struct BSTObjectArena_Page;
-struct Object4;
-struct Object5;
-struct Object6;
-struct Object7;
-
-struct BSTObjectArena
-{
-    uint8_t pad0[0x10];
-    Object6* ppTail; // +0x10
-    Object2* pCurr; // +0x18
-    BSTObjectArena_Page* pAvail; // +0x20
-    Object7* pCurrAddPos; // +0x28
-    void* pCurrHeadPos; // +0x30
-    int Size; // +0x38
-};
-
-struct Object2
-{
-    uint8_t pad0[0x100];
-    void* pNext; // +0x100
-};
-
-struct BSTObjectArena_Page
-{
-    uint8_t pad0[0x100];
-    void* pNext; // +0x100
-};
-
-struct Object4
-{
-    uint8_t pad0[0x100];
-    unsigned char m100; // +0x100
-};
-
-struct Object5
-{
-    void* m0; // +0x0
-};
-
-struct Object6
-{
-    void* m0; // +0x0
-};
-
-struct Object7
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArena*, int, void*);
-
-void* BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(BSTObjectArena* apArg1)
-{
-    void* value;
-    void* result;
-    Object5* sub;
-    void* value6;
-    if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
-    {
-        Object4* value3;
-        void* value4;
-        if (apArg1->pAvail != 0)
-        {
-            value = apArg1->pAvail;
-            apArg1->pAvail = (BSTObjectArena_Page*)apArg1->pAvail->pNext;
-            value3 = (Object4*)value;
-            value4 = apArg1->pAvail->pNext;
-        }
-        else
-        {
-            result = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x108, apArg1->pAvail);
-            value3 = (Object4*)result;
-            value4 = result;
-        }
-        if (value3 != 0)
-        {
-            sub = (Object5*)&value3->m100;
-            sub->m0 = 0;
-            value6 = apArg1->ppTail;
-            apArg1->ppTail->m0 = value3;
-            apArg1->ppTail = (Object6*)sub;
-        }
-        apArg1->pCurr = (Object2*)value3;
-        apArg1->pCurrAddPos = (Object7*)value3;
-        if (apArg1->pCurrHeadPos == 0)
-        {
-            apArg1->pCurrHeadPos = value3;
-        }
-    }
-    Object7* value8 = apArg1->pCurrAddPos;
-    ++apArg1->Size;
-    apArg1->pCurrAddPos = (Object7*)&value8->m8;
-    return value8;
-}
-}   // namespace ns_BSTObjectArena_Reserve_bhkRagdollPenetrationUtil
+namespace ns_BSTObjectArena_Reserve_bhkRagdollPenetrationUtil { struct ConstrainedSystem; }   // bhkRagdollPenetrationUtil::ConstrainedSystem
+template void* BSTObjectArena<ns_BSTObjectArena_Reserve_bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x141db8a50  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve {
-struct BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32;
-struct Object2;
-struct BSTObjectArena_Page;
-struct Object4;
-struct Object5;
-struct Object6;
-struct Object7;
-
-struct BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32
-{
-    uint8_t pad0[0x10];
-    Object6* ppTail; // +0x10
-    Object2* pCurr; // +0x18
-    BSTObjectArena_Page* pAvail; // +0x20
-    Object7* pCurrAddPos; // +0x28
-    void* pCurrHeadPos; // +0x30
-    int Size; // +0x38
-};
-
-struct Object2
-{
-    uint8_t pad0[0x100];
-    void* pNext; // +0x100
-};
-
-struct BSTObjectArena_Page
-{
-    uint8_t pad0[0x100];
-    void* pNext; // +0x100
-};
-
-struct Object4
-{
-    uint8_t pad0[0x100];
-    unsigned char m100; // +0x100
-};
-
-struct Object5
-{
-    void* m0; // +0x0
-};
-
-struct Object6
-{
-    void* m0; // +0x0
-};
-
-struct Object7
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32*, int, void*);
-
-void* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve(BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32* apArg1)
-{
-    void* value;
-    void* result;
-    Object5* sub;
-    void* value6;
-    if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
-    {
-        Object4* value3;
-        void* value4;
-        if (apArg1->pAvail != 0)
-        {
-            value = apArg1->pAvail;
-            apArg1->pAvail = (BSTObjectArena_Page*)apArg1->pAvail->pNext;
-            value3 = (Object4*)value;
-            value4 = apArg1->pAvail->pNext;
-        }
-        else
-        {
-            result = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x108, apArg1->pAvail);
-            value3 = (Object4*)result;
-            value4 = result;
-        }
-        if (value3 != 0)
-        {
-            sub = (Object5*)&value3->m100;
-            sub->m0 = 0;
-            value6 = apArg1->ppTail;
-            apArg1->ppTail->m0 = value3;
-            apArg1->ppTail = (Object6*)sub;
-        }
-        apArg1->pCurr = (Object2*)value3;
-        apArg1->pCurrAddPos = (Object7*)value3;
-        if (apArg1->pCurrHeadPos == 0)
-        {
-            apArg1->pCurrHeadPos = value3;
-        }
-    }
-    Object7* value8 = apArg1->pCurrAddPos;
-    ++apArg1->Size;
-    apArg1->pCurrAddPos = (Object7*)&value8->m8;
-    return value8;
-}
-}   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve
+class bhkRagdollSystem;
+template void* BSTObjectArena<bhkRagdollSystem*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x141db8ae0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_bhkRagdollPenetrationUtil { struct ConstrainedSystem; }   // bhkRagdollPenetrationUtil::ConstrainedSystem
@@ -2778,66 +2243,12 @@ void hknpRagdollPenetrationHitCollector::addHit(const hknpCollisionResult& hit)
 }   // namespace ns_hknpRagdollPenetrationHitCollector_addHit
 
 // @f4 0x141db8cb0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_bhkRagdollPenetrationUtil {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_begin_bhkRagdollPenetrationUtil(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_begin_bhkRagdollPenetrationUtil
+namespace ns_BSTObjectArena_begin_bhkRagdollPenetrationUtil { struct ConstrainedSystem; }   // bhkRagdollPenetrationUtil::ConstrainedSystem
+template BSTObjectArena<ns_BSTObjectArena_begin_bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<ns_BSTObjectArena_begin_bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x141db8d20  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_begin
+class bhkRagdollSystem;
+template BSTObjectArena<bhkRagdollSystem*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<bhkRagdollSystem*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x141db8d90  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_clear {

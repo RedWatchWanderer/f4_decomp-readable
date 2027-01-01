@@ -1159,7 +1159,7 @@ void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
         hasFaceBones = db->ExistsIn(BSResource::ID(pathText));
     }
 
-    if (hasFaceBones != false)
+    if (hasFaceBones)
     {
         if (!faceBonesFile[0])
             TESNPC::GetChargenModelName(faceBonesFile, 260, pmodelName, false);
@@ -1676,10 +1676,6 @@ ConcreteFormFactory<TESObjectARMA, 105>::~ConcreteFormFactory()
 // @f4 0x140330290
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESObjectARMA_105_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1701,10 +1697,7 @@ ConcreteFormFactory<TESObjectARMA, 105>* ConcreteFormFactory_TESObjectARMA_105_s
 {
     object->ConcreteFormFactory<TESObjectARMA, 105>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1714,10 +1707,6 @@ ConcreteFormFactory<TESObjectARMA, 105>* ConcreteFormFactory_TESObjectARMA_105_s
 // @f4 0x140330300
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1739,10 +1728,7 @@ ConcreteFormFactory<TESObjectARMA, 105>* ConcreteObjectFormFactory_TESObjectARMA
 {
     object->ConcreteFormFactory<TESObjectARMA, 105>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1751,13 +1737,7 @@ ConcreteFormFactory<TESObjectARMA, 105>* ConcreteObjectFormFactory_TESObjectARMA
 
 // @f4 0x140330370
 namespace ns_TESObjectARMA_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESObjectARMA_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESObjectARMA_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1765,9 +1745,7 @@ void* TESObjectARMA_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectARMA_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1791,14 +1769,9 @@ template void BSTArray<TESRace*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140330540  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectARMA_105_Create {
-class MemoryManager;
 class TESObjectARMA;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESObjectARMA* TESObjectARMA_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1815,12 +1788,9 @@ public:
 TESObjectARMA* ConcreteFormFactory<TESObjectARMA, static_cast<ENUM_FORM_ID>(105)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x228;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESObjectARMA_ctor(storage);
     }

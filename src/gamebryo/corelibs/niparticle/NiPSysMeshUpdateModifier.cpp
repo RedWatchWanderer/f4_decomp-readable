@@ -15,12 +15,12 @@
 #include "types/NiNode.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c65330  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:110
 namespace ns_NiPSysMeshUpdateModifier_CreateClone {
 struct NiAVObject;
 struct NiCloningProcess;
-struct MemoryManager;
 
 extern const void* const NiTObjectArray_NiPointer_NiAVObject_vftable[];
 
@@ -53,11 +53,7 @@ struct NiPSysMeshUpdateModifier
 };
 
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void NiPSysModifier_ctor(NiPSysMeshUpdateModifier* modifier);
 void NiPSysMeshUpdateModifier_CopyMembers(const NiPSysMeshUpdateModifier* source, NiPSysMeshUpdateModifier* clone,
                    NiCloningProcess& process);
@@ -89,10 +85,8 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_CreateClone(NiPSysMeshUpdateM
     AllocationContext context;
     context.Enter(0x3e);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     NiPSysMeshUpdateModifier* allocation = static_cast<NiPSysMeshUpdateModifier*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysMeshUpdateModifier), 0, false));
+        MemoryManager::Instance().Allocate(sizeof(NiPSysMeshUpdateModifier), 0, false));
     NiPSysMeshUpdateModifier* clone = allocation ? InitializeMeshModifier(allocation) : 0;
     NiPSysMeshUpdateModifier_CopyMembers(source, clone, kCloning);
 
@@ -257,10 +251,10 @@ void NiPSysModifier_SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& str
 void SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& kStream)
 {
     NiPSysModifier_SaveBinary(modifier, kStream);
-    unsigned int count = modifier->m_kMeshes_m_usSize;
+    unsigned int uiSize = modifier->m_kMeshes_m_usSize;
     NiBinaryStream* output = kStream.m_pkOstr;
-    output->Write(&count, sizeof(count));
-    for (unsigned int ui = 0; ui < count; ++ui) {
+    output->Write(&uiSize, sizeof(uiSize));
+    for (unsigned int ui = 0; ui < uiSize; ++ui) {
         kStream.SaveLinkID(modifier->m_kMeshes_m_pBase[ui]);
     }
 }
@@ -570,7 +564,6 @@ void CreateNS_NiPSysMeshUpdateModifier_Create(void)
 // @f4 0x141c65e40
 namespace ns_NiPSysMeshUpdateModifier_scalar_deleting_dtor {
 struct NiAVObject;
-struct MemoryManager;
 
 struct NiTObjectArray_NiPointer_NiAVObject
 {
@@ -598,13 +591,9 @@ struct NiPSysMeshUpdateModifier : ParticleModifier
 };
 
 extern const void* const NiTArray_vftable_NiAVObject_NiTNewInterface[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(NiAVObject** objects);
 void NiPSysModifier_dtor(ParticleModifier* modifier);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_scalar_deleting_dtor(NiPSysMeshUpdateModifier* modifier, uint32_t deletionFlags)
 {
@@ -613,11 +602,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_scalar_deleting_dtor(NiPSysMe
     NiPSysModifier_dtor(modifier);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, modifier, false);
+        MemoryManager::Instance().Deallocate(modifier, false);
     }
     return modifier;
 }
@@ -659,12 +644,12 @@ void* NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(O
 void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
 {
     void* tmp;
-    if ((unsigned int)apArg2 < (unsigned int)m_kPools_m_usSize)
+    if (apArg2 < (unsigned int)m_kPools_m_usSize)
     {
-        Object2* value8 = (Object2*)(((void**)m_kPools_m_pBase)[(unsigned int)apArg2]);
-        if ((((void**)m_kPools_m_pBase)[(unsigned int)apArg2]) != 0)
+        Object2* value8 = (Object2*)(((void**)m_kPools_m_pBase)[apArg2]);
+        if ((((void**)m_kPools_m_pBase)[apArg2]) != 0)
         {
-            Object2* pkPool = (Object2*)(((void**)m_kPools_m_pBase)[(unsigned int)apArg2]);
+            Object2* pkPool = (Object2*)(((void**)m_kPools_m_pBase)[apArg2]);
             int value7 = 0;
             if (0 < pkPool->m_usMaxSize)
             {
@@ -688,7 +673,7 @@ void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
                         }
                     }
                     ++uiLoop;
-                } while (((unsigned int)(uiLoop)) < (unsigned int)pkPool->m_usMaxSize);
+                } while (uiLoop < (unsigned int)pkPool->m_usMaxSize);
                 value7 = uiLoop;
             }
             value8 = pkPool;

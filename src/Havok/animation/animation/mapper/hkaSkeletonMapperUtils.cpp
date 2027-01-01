@@ -667,31 +667,31 @@ void invalidBoneMapWarning(int argument1,UserMapping* argument2)
   if (argument1 == 1) {
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("Couldn\'t find bones for mapping ("));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2->m_boneIn));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(" - "));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2->m_boneOut));
-    hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(")"));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(argument2->m_boneIn));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(" - "));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(argument2->m_boneOut));
+    hkOstream_operator_shl_char_2(value1, (uint64_t)(")"));
     value1 = 0x8f;
   }
   else if (argument1 == 2) {
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("Couldn\'t find partitions corresponding to the bones for mapping ("));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2->m_boneIn));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(" - "));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2->m_boneOut));
-    hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(")"));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(argument2->m_boneIn));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(" - "));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(argument2->m_boneOut));
+    hkOstream_operator_shl_char_2(value1, (uint64_t)(")"));
     value1 = 0x93;
   }
   else {
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("The bone mapping ("));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2->m_boneIn));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(" - "));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2->m_boneOut));
-    hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(") is incorrect as the partitions to which they belong conflicts with the partition map"));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(argument2->m_boneIn));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(" - "));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(argument2->m_boneOut));
+    hkOstream_operator_shl_char_2(value1, (uint64_t)(") is incorrect as the partitions to which they belong conflicts with the partition map"));
     value1 = 0x97;
   }
-  hkError_messageWarning((uint64_t)(0xabba1c64), (uint64_t)(buffer208), (uint64_t)("Mapper\\hkaSkeletonMapperUtils.cpp"), (uint64_t)(value1));
+  hkError_messageWarning((uint64_t)(0xabba1c64), (uint64_t)(buffer208), (uint64_t)("Mapper\\hkaSkeletonMapperUtils.cpp"), value1);
   hkErrStream_dtor((uint64_t)(buffer228));
 }
 }   // namespace ns_invalidBoneMapWarning

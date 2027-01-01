@@ -6,7 +6,6 @@
 // @f4 0x1423edb90  Scaleform/kernel/sf_range.h:882
 namespace ns_Scaleform_RangeDataArray_ClearRange_Text_EditorKit {
 namespace Scaleform {
-
 struct ArrayDefaultPolicy {};
 
 
@@ -23,7 +22,7 @@ public:
     {
         delta = (delta > (__int64)Length) ? (__int64)Length : delta;
         Index += delta;
-        Length = (unsigned __int64)(Length - delta);
+        Length -= delta;
         return Index;
     }
     __int64 MoveRange(__int64 delta) { Index += delta; return Index; }
@@ -291,7 +290,6 @@ void RangeDataArray<void*, ArrayLH<RangeData<void*>, 2, ArrayDefaultPolicy> >::C
     if (!it.IsFinished() && it->Contains(startPos + (__int64)length - 1))
         it->MoveIndex(startPos + (__int64)length - it->Index);
 }
-
 } // namespace Scaleform
 }   // namespace ns_Scaleform_RangeDataArray_ClearRange_Text_EditorKit
 

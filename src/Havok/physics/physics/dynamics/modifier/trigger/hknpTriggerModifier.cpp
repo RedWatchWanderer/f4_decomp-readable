@@ -702,7 +702,7 @@ void hknpTriggerModifier_postContactJacobianSetup(uint64_t self,int64_t tl,uint6
   int index = 0;
   if (0 < *manifold) {
     do {
-      value1 = (uint32_t *)hknpContactJacobianUtil_accessPointEffectiveMass((uint32_t)(*(uint32_t *)(tl + 0x40)), (uint64_t)(jac), (uint32_t)(index));
+      value1 = (uint32_t *)hknpContactJacobianUtil_accessPointEffectiveMass(*(uint32_t *)(tl + 0x40), jac, (uint32_t)(index));
       ++index;
       *value1 = 0x3f800000;
     } while (index < *manifold);

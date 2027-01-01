@@ -410,7 +410,7 @@ void hknpPhysicsSystemData_disableCollisionsBetweenConstraintBodies(int64_t self
     do {
       updateConstraintBodiesCollisionFilters((uint64_t)((int64_t)*(int *)(*(int64_t *)&((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_data + 8 + index2) * 0x60 +
                     *(int64_t *)&((fields::hknpPhysicsSystemData *)self)->m_bodyCinfos_m_data + 0x14), (uint64_t)(*(int64_t *)&((fields::hknpPhysicsSystemData *)self)->m_bodyCinfos_m_data + 0x14 +
-                    (int64_t)*(int *)(*(int64_t *)&((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_data + 0xc + index2) * 0x60), (uint32_t)(groupFilterSystemGroup), (uint64_t)(buffer8));
+                    (int64_t)*(int *)(*(int64_t *)&((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_data + 0xc + index2) * 0x60), groupFilterSystemGroup, (uint64_t)(buffer8));
       ++index;
       index2 += 0x18;
     } while (index < ((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_size);

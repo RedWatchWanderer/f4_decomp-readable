@@ -294,7 +294,7 @@ public:
 template <class T>
 struct BSTAtomicValue {
     explicit BSTAtomicValue(T initial) : value(initial) {}
-    T operator++() { return static_cast<T>(_InterlockedIncrement(&value)); }
+    T operator++() { return _InterlockedIncrement(&value); }
 
     T value;
 };
@@ -756,12 +756,12 @@ void BSD3DResourceCreator::AddDeferredTextureCopy(Texture* apTexture, unsigned i
     Object3* __restrict pDeferredTextureCopyInfo = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics((t1));
     BSGraphics_Renderer_IncRef_Texture(BSGraphics_gRenderer, apTexture);
     pDeferredTextureCopyInfo->m0 = apTexture;
-    pDeferredTextureCopyInfo->m20 = (uint32_t)aDegradeLevel;
+    pDeferredTextureCopyInfo->m20 = aDegradeLevel;
     (&pDeferredTextureCopyInfo->m18)[0] = apSubResourceData;
     pDeferredTextureCopyInfo->m8 = 0;
     pDeferredTextureCopyInfo->m10 = 0;
     (&result2->m18)[0] = pDeferredTextureCopyInfo;
-    int64_t exchangeResult = _InterlockedExchangeAdd64(&CurrentEventFlagIndex, (int)1);
+    int64_t exchangeResult = _InterlockedExchangeAdd64(&CurrentEventFlagIndex, 1);
     void** eventArray = pEventFlagsA;
     void** eventSlot = &eventArray[0xfff & (1 + exchangeResult)];
     ResetEvent(*eventSlot);
@@ -910,9 +910,9 @@ struct Buffer
 void BSD3DResourceCreator::AddUAVToCreate(Buffer* apBuffer)
 {
     imp_WaitForSingleObject(RequestAvailable, -1);
-    BSD3DResourceCreator_Request* result2 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&m48300);
-    result2->RequestId = 6;
-    result2->m18 = apBuffer;
+    BSD3DResourceCreator_Request* request = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&m48300);
+    request->RequestId = 6;
+    request->m18 = apBuffer;
     uint64_t ticket = (uint64_t)_InterlockedExchangeAdd64(&CurrentEventFlagIndex, 1);
     uint64_t nextIndex = ticket + 1;
     nextIndex &= 0xfff;
@@ -920,8 +920,8 @@ void BSD3DResourceCreator::AddUAVToCreate(Buffer* apBuffer)
     imp_ResetEvent(*eventSlot);
     apBuffer->pRequestEventToWait = eventSlot;
     _InterlockedIncrement(&apBuffer->PendingRequests);
-    result2->pEventToSignal = eventSlot;
-    BSTLocklessQueue_PtrMultiProdCons_Add_Request(&m38100, result2);
+    request->pEventToSignal = eventSlot;
+    BSTLocklessQueue_PtrMultiProdCons_Add_Request(&m38100, request);
     imp_SetEvent(RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToCreate_Buffer
@@ -1207,7 +1207,7 @@ void* BSTLocklessQueue_PtrMultiProdCons_Next_Request(char* pool);
 void BSD3DResourceCreator_AddStructuredBufferToRelease(char* self, void* apBuffer)
 {
     if (GetCurrentThreadId() != ((fields::BSD3DResourceCreator *)self)->m_ThreadID) {
-        WaitForSingleObject(*(void* *)&((fields::BSD3DResourceCreator *)self)->RequestAvailable_hSemaphore, 0xffffffff);
+        WaitForSingleObject(*&((fields::BSD3DResourceCreator *)self)->RequestAvailable_hSemaphore, 0xffffffff);
 
         uint32_t* message = (uint32_t*)BSTLocklessQueue_PtrMultiProdCons_Next_Request(self + 0x48300);
         message[0] = 0xb;
@@ -1216,7 +1216,7 @@ void BSD3DResourceCreator_AddStructuredBufferToRelease(char* self, void* apBuffe
 
         BSTLocklessQueue_PtrMultiProdCons_Add_Request(self + 0x38100, message);
 
-        SetEvent(*(void* *)&((fields::BSD3DResourceCreator *)self)->RequestAdded_hEvent);
+        SetEvent(*&((fields::BSD3DResourceCreator *)self)->RequestAdded_hEvent);
         return;
     }
 
@@ -1981,8 +1981,7 @@ uint64_t BSTLocklessQueue_PtrMultiProdCons_Add_Request(uint64_t);
 void BSD3DResourceCreator_AddRequestToQueue(uint64_t self)
 {
     BSTLocklessQueue_PtrMultiProdCons_Add_Request((self + 0x38100));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x99150);
-    SetEvent(reinterpret_cast<void*>(value2));
+    SetEvent(reinterpret_cast<void*>(*reinterpret_cast<const uint64_t*>(self + 0x99150)));
 }
 }   // namespace ns_BSD3DResourceCreator_AddRequestToQueue
 
@@ -4031,9 +4030,9 @@ struct DeferredRequestQueue {
 void target(const BSD3DResourceCreator_ResourceToEscalatePriority* apResourceToEscalate, DeferredRequestQueue* apDeferredRequestQueue) {
     BSD3DResourceCreator_Request* prequest = apDeferredRequestQueue->pdeferredRequestHead;
     BSD3DResourceCreator_Request* pdeferredRequestHead = prequest;
-    BSD3DResourceCreator_Request* prev = nullptr;
+    BSD3DResourceCreator_Request* ppreviousRequest = nullptr;
     BSD3DResourceCreator_Request* pnewDeferredRequestHead = nullptr;
-    BSD3DResourceCreator_Request* escTail = nullptr;
+    BSD3DResourceCreator_Request* pnewDeferredRequestTail = nullptr;
     while (prequest) {
         switch (apResourceToEscalate->ResourceId) {
         case 0:
@@ -4053,35 +4052,35 @@ void target(const BSD3DResourceCreator_ResourceToEscalatePriority* apResourceToE
             if (prequest == pdeferredRequestHead) {
                 pdeferredRequestHead = prequest->pNext;
             }
-            if (prev) {
-                prev->pNext = prequest->pNext;
+            if (ppreviousRequest) {
+                ppreviousRequest->pNext = prequest->pNext;
             }
-            if (escTail) {
-                escTail->pNext = prequest;
+            if (pnewDeferredRequestTail) {
+                pnewDeferredRequestTail->pNext = prequest;
             } else {
                 pnewDeferredRequestHead = prequest;
             }
-            escTail = prequest;
+            pnewDeferredRequestTail = prequest;
             prequest = prequest->pNext;
             continue;
         }
     next_node:
-        prev = prequest;
+        ppreviousRequest = prequest;
         prequest = prequest->pNext;
     }
     if (pnewDeferredRequestHead) {
-        escTail->pNext = pdeferredRequestHead;
+        pnewDeferredRequestTail->pNext = pdeferredRequestHead;
         apDeferredRequestQueue->pdeferredRequestHead = pnewDeferredRequestHead;
-        if (prev) {
-            while (prev->pNext) {
-                prev = prev->pNext;
+        if (ppreviousRequest) {
+            while (ppreviousRequest->pNext) {
+                ppreviousRequest = ppreviousRequest->pNext;
             }
-            apDeferredRequestQueue->ppdeferredRequestTail = &prev->pNext;
+            apDeferredRequestQueue->ppdeferredRequestTail = &ppreviousRequest->pNext;
         } else {
-            while (escTail->pNext) {
-                escTail = escTail->pNext;
+            while (pnewDeferredRequestTail->pNext) {
+                pnewDeferredRequestTail = pnewDeferredRequestTail->pNext;
             }
-            apDeferredRequestQueue->ppdeferredRequestTail = &escTail->pNext;
+            apDeferredRequestQueue->ppdeferredRequestTail = &pnewDeferredRequestTail->pNext;
         }
     }
 }
@@ -8706,14 +8705,14 @@ void* BSTIntrusiveRBTree_RightLeft_QOtherSide_FreeAccess(void* apNode, void* a2)
 namespace ns_TAccess_AddrAccessNode_QParent {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt18ByFFFFFFFFFFFFFFFE(const uint64_t* apBlock) {
-    return static_cast<uint64_t>(apBlock[3]) & 0xfffffffffffffffe;
+    return apBlock[3] & 0xfffffffffffffffe;
 }
 }   // namespace ns_TAccess_AddrAccessNode_QParent
 
 // @f4 0x141d4f3a0  bsgraphics/win32/BSD3DResourceCreator.cpp:143
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt38ByFFFFFFFFFFFFFFFE(const uint64_t* apBlock) {
-    return static_cast<uint64_t>(apBlock[7]) & 0xfffffffffffffffe;
+    return apBlock[7] & 0xfffffffffffffffe;
 }
 
 // @f4 0x141d4f3b0  bsgraphics/win32/BSD3DResourceCreator.cpp:89
@@ -8722,7 +8721,7 @@ struct RBTNode { char pad00[0x18]; unsigned __int64 uiParentAndBlack; };   // th
 
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt18ByFFFFFFFFFFFFFFFE(const RBTNode* fields) {
-    return static_cast<uint64_t>(fields->uiParentAndBlack) & 0xfffffffffffffffe;
+    return fields->uiParentAndBlack & 0xfffffffffffffffe;
 }
 }   // namespace ns_RBTNode_QParent
 

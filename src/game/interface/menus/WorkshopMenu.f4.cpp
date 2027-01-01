@@ -2018,19 +2018,11 @@ void WorkshopMenu::ShowWorkshopMenu()
 // @f4 0x140befd70  game/interface/menus/WorkshopMenu.cpp:894
 namespace ns_WorkshopMenu_HideWorkshopMenu {
 class IPromptMenuRequest;
-class MemoryManager;
 class UIMessageQueue;
 enum UI_MESSAGE_TYPE {};
 class WorkshopMenu;
 namespace nsPromptMenu { void ShowMenu(IPromptMenuRequest *); }
 namespace InterfaceStrings { BSFixedString const & QWorkshopMenu(); }
-class MemoryManager {
-    friend class WorkshopMenu;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 class UIMessageQueue {
 public:
     void AddMessage(BSFixedString const &, UI_MESSAGE_TYPE);
@@ -2040,8 +2032,6 @@ public:
     static void HideWorkshopMenu(bool aAllowReentry);
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2061,10 +2051,7 @@ void WorkshopMenu::HideWorkshopMenu(bool aAllowReentry)
 
     MemoryContextScope ctx0(0x42);
     if (aAllowReentry) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
+        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x28, 0, false)));
         v2 = nullptr;
         nsPromptMenu::ShowMenu((IPromptMenuRequest *)((this_00 != nullptr ? (uint8_t *)nsWorkshopMenu_WorkshopMenuPromptRequest_ctor(this_00) : v2)));
     }
@@ -3897,8 +3884,8 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
         obj.SetMember("requiresWorker", brequiresWorker);
         const float fPowerRequired = QActorValue(*spref, &ActorValue::pPowerRequired);
         obj.SetMember("powerRequired", static_cast<unsigned int>(fPowerRequired));
-        const bool bPowerRequired = PowerUtils::ItemCanBePowered(*spref);
-        obj.SetMember("bpowerRequired", bPowerRequired);
+        const bool bpowerRequired = PowerUtils::ItemCanBePowered(*spref);
+        obj.SetMember("bpowerRequired", bpowerRequired);
         const float fPowerGenerated = QActorValue(*spref, &ActorValue::pPowerGenerated);
         obj.SetMember("powerGenerated", static_cast<unsigned int>(fPowerGenerated));
         const float fFood = QActorValue(*spref, &ActorValue::pFood);
@@ -3917,13 +3904,13 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
             obj.SetMember("happyCount", static_cast<unsigned int>(fHappiness));
         }
 
-        if (bAssigned || brequiresWorker || bPowerRequired
+        if (bAssigned || brequiresWorker || bpowerRequired
             || fPowerGenerated + fPowerRequired + fFood + fWater + fSafety + fHappiness > 0.0f)
         {
             MenuObj.SetMember("showIconCard", obj);
-            const bool bPowerWarning = !Workshop::QNewItemMode() && bPowerRequired && !Workshop::IsPowered(*spref);
+            const bool bPowerWarning = !Workshop::QNewItemMode() && bpowerRequired && !Workshop::IsPowered(*spref);
             const bool bWorkerWarning = !btempItem && !Workshop::QNewItemMode() && !HasAssignedWorker(*spref);
-            if (bPowerRequired)
+            if (bpowerRequired)
             {
                 pWorkshopMenuBase->RequiresIcon1->SetToHUDColor(bPowerWarning);
                 if (brequiresWorker)

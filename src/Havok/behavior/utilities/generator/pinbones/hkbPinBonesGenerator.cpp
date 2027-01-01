@@ -209,11 +209,11 @@ extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 uint8_t hkbPinBonesGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
   if (*(int64_t *)&((fields::hkbPinBonesGenerator *)self)->m_referenceFrameGenerator_m_pntr == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must specify a reference frame generator."));
+    hkStringPtr_operator_assign_char(errorString, (uint64_t)("You must specify a reference frame generator."));
     return 0;
   }
   if (*(int64_t *)&((fields::hkbPinBonesGenerator *)self)->m_pinnedGenerator_m_pntr == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must specify a pinnedGenerator."));
+    hkStringPtr_operator_assign_char(errorString, (uint64_t)("You must specify a pinnedGenerator."));
     return 0;
   }
   return 1;
@@ -227,12 +227,12 @@ extern void hkbPinBonesGenerator_ctor(uint64_t, uint64_t);
 
 void hkbPinBonesGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xa8);
   if (value1 == 0) {
     return;
   }
-  hkbPinBonesGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
+  hkbPinBonesGenerator_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbPinBonesGenerator_cloneNode
 
@@ -312,36 +312,36 @@ void hkbPinBonesGenerator::updateSync(const hkbContext& context)
     if (this->m_syncInfo == 0)
     {
         Object4* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* result2 = result->m58->blockAlloc(0xa8);
-        void* value5 = result2;
-        if (result2 != 0)
+        void* memory = result->m58->blockAlloc(0xa8);
+        void* value5 = memory;
+        if (memory != 0)
         {
-            void* result3 = hkbGeneratorSyncInfo_ctor(result2);
+            void* result3 = hkbGeneratorSyncInfo_ctor(memory);
             value5 = result3;
         }
         this->m_syncInfo = (hkbGeneratorSyncInfo*)value5;
     }
-    hkbGeneratorSyncInfo* value6 = this->m_syncInfo;
-    Object6* result4 = (Object6*)(hkbBehaviorGraph_getNodeClone(value, this->m_pinnedGenerator_m_pntr));
-    hkString_memCpy(value6, result4->m78, 0xa8);
-    value6->m_isMirrored = 0;
+    hkbGeneratorSyncInfo* syncInfo = this->m_syncInfo;
+    Object6* nodeClone = hkbBehaviorGraph_getNodeClone(value, this->m_pinnedGenerator_m_pntr);
+    hkString_memCpy(syncInfo, nodeClone->m78, 0xa8);
+    syncInfo->m_isMirrored = 0;
 }
 }   // namespace ns_hkbPinBonesGenerator_updateSync
 
 // @f4 0x141f52a30  Havok/behavior/utilities/generator/pinbones/hkbPinBonesGenerator.cpp:192
 void hkbPinBonesGenerator_computePartitionInfo(int64_t self,int64_t *activeChildren)
 {
-  int64_t value1 = *(int64_t *)(*activeChildren + 8);
-  *(uint32_t *)(self + 0x50) = *(uint32_t *)(value1 + 0x50);
-  *(uint32_t *)(self + 0x54) = *(uint32_t *)(value1 + 0x54);
-  *(uint32_t *)(self + 0x58) = *(uint32_t *)(value1 + 0x58);
-  *(uint32_t *)(self + 0x5c) = *(uint32_t *)(value1 + 0x5c);
-  *(uint32_t *)(self + 0x60) = *(uint32_t *)(value1 + 0x60);
-  *(uint32_t *)(self + 100) = *(uint32_t *)(value1 + 100);
-  *(uint32_t *)(self + 0x68) = *(uint32_t *)(value1 + 0x68);
-  *(uint32_t *)(self + 0x6c) = *(uint32_t *)(value1 + 0x6c);
-  *(uint32_t *)(self + 0x70) = *(uint32_t *)(value1 + 0x70);
-  *(uint32_t *)(self + 0x74) = *(uint32_t *)(value1 + 0x74);
+  int64_t nodeClone = *(int64_t *)(*activeChildren + 8);
+  *(uint32_t *)(self + 0x50) = *(uint32_t *)(nodeClone + 0x50);
+  *(uint32_t *)(self + 0x54) = *(uint32_t *)(nodeClone + 0x54);
+  *(uint32_t *)(self + 0x58) = *(uint32_t *)(nodeClone + 0x58);
+  *(uint32_t *)(self + 0x5c) = *(uint32_t *)(nodeClone + 0x5c);
+  *(uint32_t *)(self + 0x60) = *(uint32_t *)(nodeClone + 0x60);
+  *(uint32_t *)(self + 100) = *(uint32_t *)(nodeClone + 100);
+  *(uint32_t *)(self + 0x68) = *(uint32_t *)(nodeClone + 0x68);
+  *(uint32_t *)(self + 0x6c) = *(uint32_t *)(nodeClone + 0x6c);
+  *(uint32_t *)(self + 0x70) = *(uint32_t *)(nodeClone + 0x70);
+  *(uint32_t *)(self + 0x74) = *(uint32_t *)(nodeClone + 0x74);
 }
 
 // @f4 0x141f52a80  Havok/behavior/utilities/generator/pinbones/hkbPinBonesGenerator.cpp:48

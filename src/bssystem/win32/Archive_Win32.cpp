@@ -54,9 +54,9 @@ unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* apB
 
     BSHash directoryHash(hashPath, 2);
     uint64_t uidirectoryIndex;
-    bool hasDirectory = false;
+    bool bdirectoryFound = false;
     if (Archive_FindDirectory(archive, directoryHash, uidirectoryIndex, 0))
-        hasDirectory = true;
+        bdirectoryFound = true;
 
     do {
         if ((findData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && findData.cFileName[0] != '.')
@@ -66,7 +66,7 @@ unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* apB
             strcat_s(ppath, 260, "\\");
             inumInvalidated += Archive_InvalidateOlderFilesByPath(archive, apBasePath, ppath, apArchiveTime);
         }
-        else if (hasDirectory && CompareFileTime(&findData.ftLastWriteTime, apArchiveTime) > 0)
+        else if (bdirectoryFound && CompareFileTime(&findData.ftLastWriteTime, apArchiveTime) > 0)
         {
             BSHash filenameHash(findData.cFileName, 0);
             if (Archive_InvalidateFile_uint64(archive, uidirectoryIndex, filenameHash, 0))
@@ -2337,9 +2337,9 @@ void _tr_flush_block(deflate_state *s, charf *buf, ulg stored_len, int last)
         if (s->strm->data_type == Z_UNKNOWN)
             s->strm->data_type = detect_data_type(s);
 
-        build_tree(s, (tree_desc *)(&(s->l_desc)));
+        build_tree(s, &(s->l_desc));
 
-        build_tree(s, (tree_desc *)(&(s->d_desc)));
+        build_tree(s, &(s->d_desc));
 
         max_blindex = build_bl_tree(s);
 
@@ -4709,7 +4709,7 @@ int build_bl_tree(deflate_state *s)
     scan_tree_2(s, s->dyn_ltree, s->l_desc.max_code);
     scan_tree_2(s, s->dyn_dtree, s->d_desc.max_code);
 
-    build_tree_2(s, (tree_desc *)(&(s->bl_desc)));
+    build_tree_2(s, &(s->bl_desc));
 
     for (max_blindex = BL_CODES-1; max_blindex >= 3; max_blindex--) {
         if (s->bl_tree[bl_order[max_blindex]].Len != 0) break;

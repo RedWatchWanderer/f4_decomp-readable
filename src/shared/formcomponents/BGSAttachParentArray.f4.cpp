@@ -451,17 +451,11 @@ public:
     void* Allocate(size_t auiSize, uint32_t auiAlign, bool abAlign);
 };
 
-extern "C" char MemoryManager_Instance_cbuffer[1];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
 struct BGSTypedKeywordValue_2 {
     uint16_t KeywordIndex;
     __forceinline BGSTypedKeywordValue_2() : KeywordIndex(0xFFFF) {}
     void* operator new[](size_t auiSize) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
+        return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
 };
 

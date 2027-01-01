@@ -570,7 +570,7 @@ extern void Scaleform_GFx_Stream_ctor_File(uint64_t, uint64_t, uint64_t, uint64_
 
 int64_t Scaleform_GFx_SWFProcessInfo_ctor(int64_t self,uint64_t pheap)
 {
-  Scaleform_GFx_Stream_ctor_File((uint64_t)(self), (uint64_t)(0), (uint64_t)(pheap), (uint64_t)(0), (uint64_t)(0));
+  Scaleform_GFx_Stream_ctor_File((uint64_t)(self), (uint64_t)(0), pheap, (uint64_t)(0), (uint64_t)(0));
   Scaleform_GFx_MovieHeaderData_ctor((uint64_t)(self + 0x280));
   *(uint16_t *)(self + 0x300) = 0;
   return self;
@@ -1702,14 +1702,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -1998,7 +1996,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 namespace Scaleform
@@ -2052,7 +2049,7 @@ template <>
 void HashSetType::Assign(void* pmemAddr, const SelfType& src)
 {
     Clear();
-    if (src.IsEmpty() == false)
+    if (!src.IsEmpty())
     {
         SetCapacity(pmemAddr, src.GetSize());
 
@@ -2211,17 +2208,17 @@ uint8_t * Scaleform_GFx_LoaderImpl_CreateMovie_LoadState(uint8_t *pls,uint8_t *p
     if (pmd != nullptr) {
         ((Scaleform::GFx::LoadStates *)(pls))->SetRelativePathForDataDef((Scaleform::GFx::MovieDataDef *)(pmd));
     }
-    uint8_t *v3 = nullptr;
+    uint8_t *result = nullptr;
     uint8_t *pbp = nullptr;
     uint8_t *createMovieDefImpl = Scaleform_GFx_LoaderImpl_CreateMovieDefImpl(pls,pmd,loadConstants,&pbp,false,(uint8_t *)0x0, memoryArena);
     w_v1.v = pbp;
     if (createMovieDefImpl != nullptr) {
-        v3 = ((uint8_t *)(Scaleform::GFx::LoaderImpl::BindMovieAndWait((Scaleform::GFx::MovieDefImpl *)(createMovieDefImpl), (Scaleform::GFx::MovieBindProcess *)(pbp), (Scaleform::GFx::LoadStates *)(pls), loadConstants, (Scaleform::GFx::LoaderImpl::LoadStackItem *)((uint8_t *)0x0))));
+        result = ((uint8_t *)(Scaleform::GFx::LoaderImpl::BindMovieAndWait((Scaleform::GFx::MovieDefImpl *)(createMovieDefImpl), (Scaleform::GFx::MovieBindProcess *)(pbp), (Scaleform::GFx::LoadStates *)(pls), loadConstants, (Scaleform::GFx::LoaderImpl::LoadStackItem *)((uint8_t *)0x0))));
     }
     if (w_v1.v != nullptr) {
         ((Scaleform::RefCountVImpl *)(w_v1.v))->Release();
     }
-    return v3;
+    return result;
 }
 }   // namespace ns_Scaleform_GFx_LoaderImpl_CreateMovie_LoadState_MovieDataDef
 
@@ -3889,9 +3886,9 @@ void Scaleform_GFx_Translator_TranslateInfo_SetResult_char(int64_t self,int64_t 
         ++resultUTF8Len;
       } while (*(char *)(presultTextUTF8 + resultUTF8Len) != '\0');
     }
-    length = (int)Scaleform_UTF8Util_GetLength((uint64_t)(presultTextUTF8), (uint64_t)(0xffffffffffffffff));
-    Scaleform_WStringBuffer_Resize((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)((int64_t)(length + 1)));
-    Scaleform_UTF8Util_DecodeString((uint64_t)(**(uint64_t **)(self + 8)), (uint64_t)(presultTextUTF8), (uint64_t)(resultUTF8Len));
+    length = (int)Scaleform_UTF8Util_GetLength((uint64_t)(presultTextUTF8), 0xffffffffffffffff);
+    Scaleform_WStringBuffer_Resize(*(uint64_t *)(self + 8), (uint64_t)((int64_t)(length + 1)));
+    Scaleform_UTF8Util_DecodeString(**(uint64_t **)(self + 8), (uint64_t)(presultTextUTF8), (uint64_t)(resultUTF8Len));
     *(uint8_t *)(self + 0x18) |= 1;
   }
 }
@@ -3907,8 +3904,8 @@ void Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t(int64_t self,int64
     if (resultLen == -1) {
       resultLen = Scaleform_SFwcslen((uint64_t)(presultText));
     }
-    Scaleform_WStringBuffer_Resize((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)(resultLen + 1));
-    Scaleform_SFwcsncpy((uint64_t)(**(uint64_t **)(self + 8)), (uint64_t)(resultLen + 1), (uint64_t)(presultText), (uint64_t)(resultLen));
+    Scaleform_WStringBuffer_Resize(*(uint64_t *)(self + 8), (uint64_t)(resultLen + 1));
+    Scaleform_SFwcsncpy(**(uint64_t **)(self + 8), (uint64_t)(resultLen + 1), (uint64_t)(presultText), (uint64_t)(resultLen));
     *(uint8_t *)(self + 0x18) |= 1;
   }
 }

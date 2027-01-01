@@ -36,7 +36,6 @@
 #include "shared/StringHandle.h"
 #include "hknpCollisionTypes.h"
 #include "Setting.h"
-#include "shared/BSTObjectArenaHeapAlloc.h"
 #include "havok_base.h"
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
@@ -55,58 +54,15 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "shared/SubgraphIdentifier.h"
+#include "BSTObjectArena.h"
 
 template <class T0, int V1> class BSTSmallArray;
 class BGSMaterialType;
 class BSMagicShaderParticles;
 
 // @f4 0x1400d8a70  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin {
-struct BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Page
-{
-    char cBuffer[0x100];
-    char* pNext;                 // 0x100
-};
-
-struct Iterator
-{
-    char* current;              // 0x00
-    void* owner;                // 0x08
-
-    Iterator(char* current, void* owner) : current(current), owner(owner) {}
-    Iterator(const Iterator& other) : current(other.current), owner(other.owner) {}
-};
-
-struct BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32
-{
-    char pad00[0x8];
-    void* pHead;                // 0x08
-    char pad10[0x8];
-    BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Page* pCurr;     // 0x18
-    char pad20[0x8];
-    char* pCurrAddPos;                // 0x28
-    char* pCurrHeadPos;                 // 0x30
-
-    Iterator BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin();
-};
-
-static inline char* Advance(BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Page* chunk, char* position)
-{
-    if (chunk && position >= (char*)&chunk->pNext)
-    {
-        char* next = chunk->pNext;
-        if (next)
-            position = next;
-    }
-    return position;
-}
-
-// Returns the list's starting iterator.
-Iterator BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32::BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin()
-{
-    return pCurrHeadPos == pCurrAddPos ? Iterator(Advance(pCurr, pCurrAddPos), 0) : Iterator(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin
+template BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x1400d8b70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_Clear {
@@ -816,18 +772,10 @@ struct BGSLoadGameSubBuffer
     void DeleteBuffer();
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
-void MemoryManager_Deallocate(unsigned char* manager, void* link, void* context);
-
 void BGSLoadGameSubBuffer::DeleteBuffer()
 {
     void* link = Buffer;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, link, NULL);
+    MemoryManager::Instance().Deallocate(link, false);
     Buffer = NULL;
 }
 }   // namespace ns_BGSLoadGameSubBuffer_DeleteBuffer
@@ -835,19 +783,11 @@ void BGSLoadGameSubBuffer::DeleteBuffer()
 // @f4 0x1400d9500  game/savegame/buffers/BGSSaveLoadBuffer.h:44
 namespace ns_BGSSaveLoadBuffer_DeleteBuffer {
 class BGSSaveLoadBuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSSaveLoadBuffer_DeleteBuffer(BGSSaveLoadBuffer* apArg1)
 {
     void* lValue = *(void**)apArg1;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
+    MemoryManager::Instance().Deallocate(lValue, false);
     *(void**)apArg1 = 0;
 }
 }   // namespace ns_BGSSaveLoadBuffer_DeleteBuffer
@@ -983,8 +923,8 @@ struct IAnimationGraphManagerHolder {
 
 void IAnimationGraphManagerHolder_GetAnimationGraphManager(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IAnimationGraphManagerHolder*)((__int64)(self)))->GetAnimationGraphManagerImpl();
+    (*(__int64*)((char*)(self)));
+    ((IAnimationGraphManagerHolder*)(self))->GetAnimationGraphManagerImpl();
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphManager
 
@@ -1695,24 +1635,13 @@ class BGSActionData;
 template void BSTDefaultScatterTable<BSFixedString, BGSActionData*>::TableKernel::NoOpFunctor(const BSFixedString&, BGSActionData* const&);
 
 // @f4 0x1400daba0  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+template const char* BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400dabb0  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT {
-struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0xe00); }
-}   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT
+template const SubGraphData* BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400dabc0  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEndT {
-void* BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
-}   // namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEndT
+template const SubgraphHandle* BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400dabd0  bsresource/bsresourceentryqueue.h:266
 namespace ns_BSResource_EntryBucketQueue_Push_LipSynchAnim {
@@ -2275,7 +2204,7 @@ public:
 
 Iter NodeArray::BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_RemoveAt(const VoltIter& aWhere)
 {
-    uint32_t index = (uint32_t)(((__int64)aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
+    uint32_t index = (uint32_t)((aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
     if (size == 1) {
         if (data) size = 0;
     } else {
@@ -2751,11 +2680,6 @@ struct NodePool;
 typedef void (*NodeCallback)(BSSimpleList_ExtraFollowerSwimBreadcrumb_ptr* node, void* context);
 
 void BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(BSSimpleList_ExtraFollowerSwimBreadcrumb_ptr* node, int arg1, int arg2);
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
-
-extern NodePool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
@@ -2773,9 +2697,7 @@ void BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveHead(ItemList* list, NodeCal
         else
         {
             BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(pkNext, 0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
+            MemoryManager::Instance().Deallocate(pkNext, false);
         }
     }
     else
@@ -2791,17 +2713,6 @@ namespace ns_BSSimpleList_SayOnceTopicInfos_RemoveHead {
 // link move into the head, and that node is handed to the given deleter (with its context) or, without one, destroyed
 // (BSSimpleList_SayOnceTopicInfos_dtor) and its memory returned to the heap. An empty list just clears the head's item. The list and its
 // nodes are private stand-ins in own words; MemoryManager::Deallocate is bound by name.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 struct BSSimpleList_SayOnceTopicInfos_ptr
 {
@@ -2835,7 +2746,7 @@ void SimpleList::BSSimpleList_SayOnceTopicInfos_RemoveHead(NodeDeleter apDealloc
         else
         {
             BSSimpleList_SayOnceTopicInfos_dtor(pkNext);
-            GetMemoryManager().Deallocate(pkNext, false);
+            MemoryManager::Instance().Deallocate(pkNext, false);
         }
     }
     else
@@ -2846,60 +2757,7 @@ void SimpleList::BSSimpleList_SayOnceTopicInfos_RemoveHead(NodeDeleter apDealloc
 }   // namespace ns_BSSimpleList_SayOnceTopicInfos_RemoveHead
 
 // @f4 0x1400dc4d0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_SubgraphIdentifier_BSTObjectArenaHeapAlloc {
-
-// A stand-in for BSTTuple<BSTTuple<BSFixedString,bool>,SubgraphIdentifier> (24 bytes, read from the page size).  src: reasoned
-struct BSTTupleBSTTupleBSFixedStringBoolSubgraphIdentifierItem {
-    uint8_t bytes[0x18];
-};
-
-// An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
-// src: modding community (Buffout 4 PDB)
-template <class T, class Allocator, uint32_t N>
-class BSTObjectArena : public Allocator {
-public:
-    // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
-    struct Page {
-        T cBuffer[N];
-        Page* pNext;
-    };
-
-    void RemoveHeadPage(bool freePage);
-
-    // src: reasoned (the field offsets are read from the code)
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    uint32_t Size;
-};
-
-// Removes the first page; frees it, or keeps it for reuse.  src: modding community (Buffout 4 PDB)
-template <>
-void BSTObjectArena<BSTTupleBSTTupleBSFixedStringBoolSubgraphIdentifierItem, BSTObjectArenaHeapAlloc, 32>::RemoveHeadPage(bool abFreeMemory)
-{
-    Page* page = pHead;
-    Page* pnext = page->pNext;
-    if (page == pCurr) {
-        ppTail = &pHead;
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = pnext->cBuffer;
-    }
-    if (abFreeMemory) {
-        Deallocate(page);
-        pHead = pnext;
-    } else {
-        page->pNext = pAvail;
-        pAvail = pHead;
-        pHead = pnext;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_SubgraphIdentifier_BSTObjectArenaHeapAlloc
+template void BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x1400dc640  game/savegame/buffers/BGSSaveGameBuffer.h:98
 namespace ns_BGSSaveGameBuffer_SaveData_NiColorA {
@@ -3828,79 +3686,10 @@ template void hkArrayBase<hknpBodyId>::_clearAndDeallocate(hkMemoryAllocator&);
 template void hkArrayBase<hknpBodyId>::_pushBack(hkMemoryAllocator&, const hknpBodyId&);
 
 // @f4 0x1400de070  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_begin {
-struct BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page
-{
-    uint8_t cBuffer[0xe00];
-    BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page* pNext;
-};
-
-struct Cursor
-{
-    const uint8_t* position;
-    const BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page* block;
-
-    explicit Cursor(const uint8_t* end) : position(end), block(0) {}
-    Cursor(const uint8_t* start, const BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page* storage) : position(storage ? start : 0), block(storage) {}
-};
-
-struct BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32
-{
-    void* pScrapHeap;
-    BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page* pHead;
-    BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page* ppTail;
-    BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page* pCurr;
-    size_t pAvail;
-    uint8_t* pCurrAddPos;
-    uint8_t* pCurrHeadPos;
-
-    Cursor BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_begin() const;
-};
-
-
-inline const uint8_t* EndPosition(const BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page* lastBlock, const uint8_t* position)
-{
-    if (lastBlock && position >= lastBlock->cBuffer + sizeof(lastBlock->cBuffer) && lastBlock->pNext)
-        position = lastBlock->pNext->cBuffer;
-    return position;
-}
-
-Cursor BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32::BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_begin() const
-{
-    return pCurrHeadPos == pCurrAddPos ? Cursor(EndPosition(pCurr, pCurrAddPos)) : Cursor(pCurrHeadPos, pHead);
-}
-}   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_begin
+template BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x1400de0e0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_begin
+template BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x1400de170  Havok/common/base/container/array/hkarray.h:343
 template void hkArray<hknpBodyId, hkContainerHeapAllocator>::clearAndDeallocate();
@@ -4184,10 +3973,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExtraDataObjects()
 
 // @f4 0x1429a62f0  shared/extradata/ExtraDataObjects.cpp:6477
 namespace ns_init_BreakableFXManager_LoadedBreakableFXMap {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* heap, int32_t* state);
-
 // Registers the table's teardown routine.  src: traced callee
 extern "C" void atexit_atonexit(void* routine);
 extern "C" char atexit_BreakableFXManager_LoadedBreakableFXMap[];
@@ -4228,11 +4013,8 @@ void init_BreakableFXManager_LoadedBreakableFXMap()
     BreakableFXManager_LoadedBreakableFXMap_uiFree = count;
     BreakableFXManager_LoadedBreakableFXMap_uiLastFree = count;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     Bucket* buckets = static_cast<Bucket*>(
-        reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(count * sizeof(Bucket), 0, false));
+        MemoryManager::Instance().Allocate(count * sizeof(Bucket), 0, false));
     BreakableFXManager_LoadedBreakableFXMap_pTable = buckets;
 
     if (buckets != NULL) {

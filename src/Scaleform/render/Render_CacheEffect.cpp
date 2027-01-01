@@ -2698,18 +2698,18 @@ void Scaleform_Render_FilterEffect_GetRange(FilterEffect* self, layout::Render_B
 {
     const uint8_t value1 = self->Contributing;
     if (value1 != 0) {
-        const uint32_t value2 = self->Length;
+        const uint32_t nextPattern = self->Length;
         result->pFirst = &self->StartEntry;
-        result->Length = value2;
+        result->Length = nextPattern;
         result->pLast = &self->EndEntry;
         return;
     }
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->EndEntry.pNextPattern);
-    const uint32_t value3 = self->Length;
+    const uint64_t nextPattern = reinterpret_cast<uint64_t>(self->EndEntry.pNextPattern);
+    const uint32_t length = self->Length;
     layout::Render_BundleEntry* value4 = self->StartEntry.pNextPattern;
     result->pFirst = value4;
-    result->pLast = reinterpret_cast<layout::Render_BundleEntry*>(value2);
-    result->Length = value3;
+    result->pLast = reinterpret_cast<layout::Render_BundleEntry*>(nextPattern);
+    result->Length = length;
 }
 }   // namespace ns_Scaleform_Render_FilterEffect_GetRange
 

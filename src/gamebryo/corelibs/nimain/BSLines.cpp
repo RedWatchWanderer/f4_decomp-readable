@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "types/BSLines.h"
+#include "MemoryManager.h"
 
 // @f4 0x1429765f0  gamebryo/corelibs/nimain/BSLines.cpp:52
 namespace ns_BSLines_CopyMembers {
@@ -74,17 +75,17 @@ extern uint64_t IRendererResourceManager_pInstance;
 void BSLines_CopyMembers(BSLines* self, BSLines* pkDest)
 {
     BSGeometry_CopyMembers();
-    const uint64_t value211 = reinterpret_cast<uint64_t>(pkDest->pRendererData);
-    if (value211 != 0) {
+    const uint64_t oldRendererData = reinterpret_cast<uint64_t>(pkDest->pRendererData);
+    if (oldRendererData != 0) {
         const uint64_t value331 = IRendererResourceManager_pInstance;
         const uint64_t value401 = *reinterpret_cast<const uint64_t*>(value331);
-        reinterpret_cast<IRendererResourceManager*>(value331)->DecRefLines(value211);
+        reinterpret_cast<IRendererResourceManager*>(value331)->DecRefLines(oldRendererData);
     }
-    const uint64_t value491 = reinterpret_cast<uint64_t>(self->pRendererData);
-    if (value491 != 0) {
+    const uint64_t rendererData = reinterpret_cast<uint64_t>(self->pRendererData);
+    if (rendererData != 0) {
         const uint64_t value611 = IRendererResourceManager_pInstance;
         const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value611);
-        reinterpret_cast<DispatchInterface1429765f0_47*>(value611)->IncRefLines(value491);
+        reinterpret_cast<DispatchInterface1429765f0_47*>(value611)->IncRefLines(rendererData);
     }
     const uint64_t value771 = reinterpret_cast<uint64_t>(self->pRendererData);
     BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pkDest), value771);
@@ -233,11 +234,7 @@ struct IRendererResourceManager
 };
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSLines_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, BSLines*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSGeometry_dtor(BSLines*);
 void* BSGeometry_SetRendererData(BSLines*, int);
 
@@ -253,11 +250,7 @@ BSLines* BSLines_scalar_deleting_dtor(BSLines* apArg1, int apArg2)
     BSGeometry_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

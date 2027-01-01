@@ -8,8 +8,6 @@
 
 // @f4 0x141b40120  gamebryo/corelibs/nisystem/win32/NiSystemDesc.cpp:24
 namespace ns_NiSystemDesc_InitSystemDesc {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern void* NiSystemDesc_ms_pkSystemDesc;
 
 struct TimingInfo
@@ -17,15 +15,10 @@ struct TimingInfo
     uint32_t processorCount;
     float frequency;
 };
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
 
 void NiSystemDesc_InitSystemDesc()
 {
-    if ((*&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    TimingInfo* info = (TimingInfo*)MemoryManager_Allocate(reinterpret_cast<uint64_t*>(MemoryManager_Instance_cbuffer), 8, 0, 0);
+    TimingInfo* info = (TimingInfo*)MemoryManager::Instance().Allocate(8, 0, false);
     if (info)
     {
         SYSTEM_INFO sysInfo;
@@ -46,21 +39,13 @@ void NiSystemDesc_InitSystemDesc()
 }   // namespace ns_NiSystemDesc_InitSystemDesc
 
 // @f4 0x141b401b0  gamebryo/corelibs/nisystem/win32/NiSystemDesc.cpp:30
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 class NiSystemDesc;
 extern NiSystemDesc* NiSystemDesc_ms_pkSystemDesc;
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void NiSystemDesc_ShutdownSystemDesc()
 {
     void* value = NiSystemDesc_ms_pkSystemDesc;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+    MemoryManager::Instance().Deallocate(value, false);
 }
 
 // @f4 0x141b40200  gamebryo/corelibs/nisystem/win32/NiSystemDesc.cpp:35

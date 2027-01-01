@@ -11,16 +11,11 @@
 // @f4 0x1424aca20  bspathfinding/BSNavmesh.cpp:97
 extern __declspec(thread) unsigned etMemContextS;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 extern void BSNavmeshGrid_Clear(BSNavmeshGrid *self);
 extern void BSTScatterTableKernel_NoOpFunctor_ushort_BSTScatterTableHeapAllocator(unsigned short const &arg0, unsigned short const &arg1);
 extern void BSTScatterTableKernel_NoOpFunctor_uint_BSTSetKeyValuePolicy(unsigned int const &arg0, unsigned int const &arg1);
 extern void BSNavmesh_ClearPrecuts(class BSNavmesh *self);
 extern void BSTScatterTableBase_dtor_ushort_BSNavmeshObstacleData(void *table);
-extern void MemoryManager_UpdateInitState(MemoryManager *instance, unsigned *fence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *mem, bool aligned);
 extern void BSTArrayBase_dtor(BSTArrayBase *self);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *self);
 extern void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void *table);
@@ -109,9 +104,7 @@ struct ObstacleMap {
     void *pad00;
     ScatterBase<ObstacleEntry> table;
     static void operator delete(void *mem) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, mem, false);
+        MemoryManager::Instance().Deallocate(mem, false);
     }
 };
 

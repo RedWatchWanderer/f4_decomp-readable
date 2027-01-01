@@ -7,6 +7,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "types/ApplyColorUpdateEvent.h"
+#include "MemoryManager.h"
 
 // @f4 0x140a4e550  game/interface/hud/HUDMeterBase.cpp:79
 namespace ns_HUDMeterBase_SetLabel {
@@ -51,31 +52,6 @@ void HUDMeterBase::SetLabel(const char* apLabel,bool aUpperCase) {
 
 // @f4 0x140a4e9b0  bsmenu/components/BSGFxObject.h:116
 namespace ns_BSGFxObject_AcquireOptionalMember_BSGFxShaderFXTarget {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 namespace Scaleform {
 namespace GFx {
 
@@ -170,8 +146,8 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 class BSGFxObject : public GFxValue {
 public:
     // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>

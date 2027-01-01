@@ -2397,13 +2397,9 @@ struct ArrayFunctor
     void* allocator;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable;
 
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 void BSScrapArrayAllocator_Deallocate(NiAVObject*);
 char* BSstristr_TESDataHandler(char*, const char*);
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, void*, int);
@@ -2431,9 +2427,7 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
                 char* p = elem->pString;
                 if (p != 0)
                 {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, 0);
+                    MemoryManager::Instance().Deallocate(p, false);
                     elem->pString = zero;
                 }
                 ++elem;
@@ -2446,13 +2440,13 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
 
     uint64_t subLen = strlen(apSubString);
 
-    char* match = BSstristr_TESDataHandler(plastString, apSubString);
-    if (match != 0)
+    char* pstring = BSstristr_TESDataHandler(plastString, apSubString);
+    if (pstring != 0)
     {
         uint32_t offset = static_cast<uint32_t>(subLen);
         do
         {
-            *match = 0;
+            *pstring = 0;
             if (abAllowEmptyFields || *plastString != 0)
             {
                 int zero = 0;
@@ -2486,17 +2480,15 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
                     char* data = value.pString;
                     if (data != 0)
                     {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, 0);
+                        MemoryManager::Instance().Deallocate(data, false);
                         value.pString = 0;
                     }
                 }
             }
 
-            plastString = match + offset;
-            match = BSstristr_TESDataHandler(plastString, apSubString);
-        } while (match != 0);
+            plastString = pstring + offset;
+            pstring = BSstristr_TESDataHandler(plastString, apSubString);
+        } while (pstring != 0);
     }
 
     if (abAllowEmptyFields || *plastString != 0)
@@ -2530,9 +2522,7 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
             char* data = value.pString;
             if (data != 0)
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, 0);
+                MemoryManager::Instance().Deallocate(data, false);
                 value.pString = 0;
             }
         }

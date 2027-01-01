@@ -114,8 +114,6 @@ extern TES *tes;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern long SaveLoadInitFormsLock;
 extern __declspec(thread) unsigned BGSSaveLoadGame_iThreadSpecificFlags;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern "C" __declspec(dllimport) void __stdcall
 Sleep(unsigned long milliseconds);
 extern class TESForm *BGSLoadFormData_GetForm(BGSLoadFormData *self);
@@ -134,9 +132,6 @@ extern void BGSSaveLoadGame_UnloadForm(BGSSaveLoadGame *self, class TESForm *apF
                           bool abUnloadWhileLoadingSaveGame);
 extern void TESObjectCELL_RemoveReference(TESObjectCELL *self, class TESObjectREFR *apRef);
 extern void DeferredDeleter_Add_BSPointerHandle(const ReferenceHandle &ahRef);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem,
-                          bool abAlignmentRequired);
 extern void BGSSaveLoadGame_PerformQueuedMoveToEditorLocations(BGSSaveLoadGame *self);
 extern void BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton(unsigned int const &arg0, unsigned int const &arg1);
 struct FormDataArrayType : BSTArrayHeapAllocator, BSTArrayBase {
@@ -265,9 +260,7 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels) {
           form->iFormFlags &= ~0x200000u;
         }
       }
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-      MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), ploadFormData,
+      MemoryManager::Instance().Deallocate(ploadFormData,
                     false);
     }
     BGSSaveLoadGame_PerformQueuedMoveToEditorLocations(this);

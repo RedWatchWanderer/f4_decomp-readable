@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BaseFormComponent.h"
 #include "types/TBO_InstanceData.h"
+#include "MemoryManager.h"
 
 // @f4 0x14015ac40  shared/formcomponents/TESHealthForm.cpp:41
 struct Object
@@ -155,13 +156,7 @@ bool TESHealthForm_lambda_3eceb5c6_helper_func_cdecl(void* const& item)
 }
 
 // @f4 0x14015ae50
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BaseFormComponent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESHealthForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -170,12 +165,7 @@ void* TESHealthForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

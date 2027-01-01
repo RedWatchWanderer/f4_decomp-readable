@@ -524,7 +524,7 @@ bool bhkPhysicsSystem_RemoveFromWorld(uint8_t* self)
 {
     uint64_t pworld;
     if (*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr != (uint64_t)0) {
-            pworld = (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18) != (uint64_t)0) ? ((const Acc6d0_uint64_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18)))->Get() : (uint64_t)0;
+            pworld = (*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18) != (uint64_t)0) ? ((const Acc6d0_uint64_t*)(*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18)))->Get() : (uint64_t)0;
         if (pworld != (uint64_t)0) {
             bhkWorld_RemovePhysicsSystem((uint8_t*)pworld, (uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr);
             return true;
@@ -716,7 +716,7 @@ int bhkPhysicsSystem::GetNumMotionCinfo() { return spSystemData ? *(int*)(spSyst
 
 void* bhkPhysicsSystem_AccessSystemData(void* self, void* a2)
 {
-    return *(void* *)&((fields::bhkPhysicsSystem *)self)->spSystemData_m_pntr;
+    return *&((fields::bhkPhysicsSystem *)self)->spSystemData_m_pntr;
 }
 
 // @f4 0x141d84f00  bshavok/bhkPhysicsSystem.cpp:208
@@ -812,11 +812,6 @@ void bhkRagdollSystem_IsEqual(void)
 
 // @f4 0x141d85020  bshavok/bhkPhysicsSystem.cpp:679
 namespace ns_bhkRagdollSystem_CreateObject {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Stand-in for the base class of bhkRagdollSystem; its constructor is NiObject_ctor.
 class RagdollSystemBase_NiObject_ctor
 {
@@ -847,9 +842,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     bool flag;      // 0x20
@@ -1762,10 +1755,6 @@ void* hknpShapeScalingUtil_ShapePair_scalar_deleting_dtor(void* p, uint32_t flag
 
 // @f4 0x141d88330
 namespace ns_bhkPhysicsSystem_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkPhysicsSystem_dtor(void*, int);
 
 void* bhkPhysicsSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1773,11 +1762,7 @@ void* bhkPhysicsSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkPhysicsSystem_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1785,10 +1770,6 @@ void* bhkPhysicsSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141d88390
 namespace ns_bhkRagdollSystem_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkPhysicsSystem_dtor(void*, int);
 
 void* bhkRagdollSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1796,11 +1777,7 @@ void* bhkRagdollSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkPhysicsSystem_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

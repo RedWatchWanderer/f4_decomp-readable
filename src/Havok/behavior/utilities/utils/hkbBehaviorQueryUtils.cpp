@@ -70,7 +70,7 @@ int hkbBehaviorQueryUtils_getLoadedBundles(const hkbAnimationBindingSet* apArg1,
     loadedBundlesOut->m_size = 0;
     if (apArg1 != 0)
     {
-        if (((int)(loadedBundlesOut->m_capacityAndFlags & 0x3fffffff)) < apArg1->m_assetBundles_m_size)
+        if ((loadedBundlesOut->m_capacityAndFlags & 0x3fffffff) < apArg1->m_assetBundles_m_size)
         {
             hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, loadedBundlesOut, apArg1->m_assetBundles_m_size, 8);
         }
@@ -871,8 +871,8 @@ extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isVal
 
 uint64_t hkStringMap_bool_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
 {
-  uint64_t findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
+  uint64_t findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(argument1, argument3);
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(argument1, argument2, findKey);
   return argument2;
 }
 

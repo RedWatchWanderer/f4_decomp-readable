@@ -38,8 +38,8 @@ __forceinline void SetupRequestImpl(CombatPathRequestLanding* initial, CombatPat
 {
     void* adapter = initial->spRequest;
     float heading = initial->fHeading;
-    *(uint8_t*)((uint8_t*)adapter + 0x83) &= 0xF7;
-    *(uint8_t*)((uint8_t*)adapter + 0x83) |= 4;
+    *((uint8_t*)adapter + 0x83) &= 0xF7;
+    *((uint8_t*)adapter + 0x83) |= 4;
     *(uint32_t*)((uint8_t*)adapter + 0x54) = 0;
     *(float*)((uint8_t*)adapter + 0x48) = heading;
 

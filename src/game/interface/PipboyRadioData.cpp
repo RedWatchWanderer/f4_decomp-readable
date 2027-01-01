@@ -463,26 +463,7 @@ void BSTSetBase_ForEach_lambda_321bd5c9(const TargetSet* apSet, const AddStation
 
 // @f4 0x140c4c140  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_321bd5c9 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -582,27 +563,16 @@ void PipboyRadioData_AddStation(char*, float, void*, void*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_321bd5c9_operator_call(char* self, char* akKey, void* arg2, void* arg3)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    float value2 = *reinterpret_cast<float*>(akKey);
-    char* value3 = *reinterpret_cast<char**>(value1);
-    PipboyRadioData_AddStation(value3, value2, arg2, arg3);
+    char* value3 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
+    PipboyRadioData_AddStation(value3, *reinterpret_cast<float*>(akKey), arg2, arg3);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_321bd5c9_operator_call
 
 // @f4 0x140c4c560
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_float_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
@@ -632,12 +602,7 @@ extern "C" uint8_t BSTEventSink_RadioManager_PipboyFrequencyDetectionEvent_vftab
 extern "C" uint8_t PipboyDataGroup_vftable[];
 extern "C" void (*imp_DeleteCriticalSection)(void*);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 void BSTEventSource_PipboyValueChangedEvent_dtor(void* section);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 PipboyRadioData* PipboyRadioData_scalar_deleting_dtor(PipboyRadioData* object, unsigned int deleteFlags)
 {
@@ -648,9 +613,7 @@ PipboyRadioData* PipboyRadioData_scalar_deleting_dtor(PipboyRadioData* object, u
     BSTEventSource_PipboyValueChangedEvent_dtor(&object->unk08);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
+        MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
     }
     return object;
 }

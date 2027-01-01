@@ -1,6 +1,6 @@
 #include "NiPoint2.h"
 #include "BSSimpleList.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 void *operator new[](unsigned __int64 aSize);
 class TESRegionPoint {
 public:
@@ -19,7 +19,6 @@ extern bool TESFile_GetChunkData_uint(TESFile *self, void *apData, unsigned int 
 extern TESRegionPoint *TESRegionPoint_ctor_NiPoint2(void *self, const NiPoint2 *aPoint);
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
 extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired);
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -51,9 +50,7 @@ bool TESRegionPointList::LoadPoints(TESFile *apFile) {
   apFile->GetChunkData(pPoints, uiSize);
   iCount = 0;
   for (unsigned int i = 0; i < uiPoints; ++i) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void *mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 8, 0, false);
+    void *mem = MemoryManager::Instance().Allocate(8, 0, false);
     TESRegionPoint *pPt;
     if (mem)
       pPt = TESRegionPoint_ctor_NiPoint2(mem, &pPoints[i]);
@@ -81,8 +78,6 @@ bool TESRegionPointList::LoadPoints(TESFile *apFile) {
     ++iCount;
     m_item = pPt;
   }
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pPoints, false);
+  MemoryManager::Instance().Deallocate(pPoints, false);
   return true;
 }

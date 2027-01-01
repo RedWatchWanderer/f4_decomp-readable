@@ -810,12 +810,12 @@ extern "C" void* memmove(void*, const void*, __int64);
 void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(ArrayBase* self, __int64 index, __int64 num)
 {
     __int64 v1004;
-    __int64 v1005;
+    __int64 oldSize;
     __int64 v1006;
     ArrayBase* v1007;
     __int64 v1008;
     __int64 v1009;
-    __int64 v1010;
+    __int64 globalHeap;
     __int64 v1011;
     __int64 v1001;
     __int64 v1026;
@@ -828,40 +828,40 @@ void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(ArrayBase* self, __int64 i
     __int64 t3;
     __int64 t10;
     __int64 t11;
-    v1004 = (__int64)((__int64)(num));
-    v1005 = (__int64)(static_cast<__int64>(self->Data.Size));
-    v1006 = (__int64)((__int64)(index));
+    v1004 = num;
+    oldSize = static_cast<__int64>(self->Data.Size);
+    v1006 = index;
     v1007 = self;
-    if (v1005 == v1004) {
-        v1008 = (unsigned int)((unsigned int)0);
-        if (v1005 != (__int64)0) {
-            t3 = (__int64)((__int64)self->Data.Policy.Capacity & (__int64)(-2));
+    if (oldSize == v1004) {
+        v1008 = (unsigned int)0;
+        if (oldSize != (__int64)0) {
+            t3 = (__int64)self->Data.Policy.Capacity & (__int64)(-2);
             if ((unsigned __int64)(t3) > (unsigned __int64)0) {
                 v1009 = (__int64)(self->Data.Data);
                 if (v1009 != (__int64)0) {
-                    v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
-                    v1011 = (__int64)(*(__int64*)((char*)(v1010)));
-                    v1001 = (__int64)((MemoryHeap*)(v1010))->Free((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
-                    v1007->Data.Data = reinterpret_cast<layout::Render_BundleEntry**>((__int64)(v1008));
+                    globalHeap = *(__int64*)Scaleform_Memory_pGlobalHeap;
+                    v1011 = *(__int64*)((char*)(globalHeap));
+                    v1001 = ((MemoryHeap*)(globalHeap))->Free(v1009, oldSize, v1006);
+                    v1007->Data.Data = reinterpret_cast<layout::Render_BundleEntry**>(v1008);
                 }
-                v1007->Data.Policy.Capacity = (__int64)(v1008);
+                v1007->Data.Policy.Capacity = v1008;
             }
         }
         do {
-            v1007->Data.Size = (__int64)(v1008);
-            v1004 = (__int64)((__int64)0);
+            v1007->Data.Size = v1008;
+            v1004 = (__int64)0;
         } while (v1004 != (__int64)0);
         return;
     }
     v1026 = (__int64)(self->Data.Data);
-    v1027 = (__int64)(v1005 - (__int64)(index));
-    v1028 = (__int64)((__int64)(index) + v1004);
-    t10 = (__int64)(v1028 << (int)3);
-    v1029 = (__int64)(v1026 + t10);
-    v1030 = (__int64)(v1027 - v1004);
-    t11 = (__int64)(v1006 << (int)3);
-    v1031 = (__int64)(v1026 + t11);
-    v1032 = (__int64)(v1030 << (unsigned char)3);
+    v1027 = oldSize - index;
+    v1028 = index + v1004;
+    t10 = v1028 << 3;
+    v1029 = v1026 + t10;
+    v1030 = v1027 - v1004;
+    t11 = v1006 << 3;
+    v1031 = v1026 + t11;
+    v1032 = v1030 << (unsigned char)3;
     memmove((void*)v1031, (void*)v1029, v1032);
     v1007->Data.Size -= v1004;
     return;
@@ -1098,12 +1098,12 @@ uint8_t Scaleform_Render_BundleEntry_UpdateBundleEntry(layout::Render_BundleEntr
     layout::Render_Bundle* value391 = self->pBundle.pObject;
     if (value391 != 0) {
         value391->RefCount = (value391->RefCount + 1);
-        layout::Render_Bundle* value561 = self->pBundle.pObject;
-        const uint8_t value601 = value561->NeedUpdate;
+        layout::Render_Bundle* oldBundle = self->pBundle.pObject;
+        const uint8_t value601 = oldBundle->NeedUpdate;
         if (value601 != 0) {
-            Scaleform_Render_Bundle_UpdateChain(value561, self);
+            Scaleform_Render_Bundle_UpdateChain(oldBundle, self);
         }
-        Scaleform_RefCountNTSImpl_Release(reinterpret_cast<uint64_t>(value561));
+        Scaleform_RefCountNTSImpl_Release(reinterpret_cast<uint64_t>(oldBundle));
     }
     return 1;
 }

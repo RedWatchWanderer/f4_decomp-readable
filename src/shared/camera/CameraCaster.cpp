@@ -126,18 +126,11 @@ struct CameraCollisionRig
     void Init();
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 CameraCollisionRigImpl_ctor(unsigned __int64);
 
 void CameraCollisionRig::Init()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x220, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x220, 0, false);
 	if (r1)
 	{
 	unsigned __int64 r2 = CameraCollisionRigImpl_ctor(r1);
@@ -2303,7 +2296,6 @@ struct Arg4
 
 class Type5_0
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -2316,10 +2308,10 @@ public:
 unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2, Arg3* apArg3, Arg4* apArg4, unsigned char auiArg5)
 {
 	Localm78 kLocalm78;
-	Type5_0* v0 = apThis->m_filter;
-	if (v0)
+	Type5_0* filter = apThis->m_filter;
+	if (filter)
 	{
-	kLocalm78.u38 = (unsigned short)apThis->m_filterData_m_materialId;
+	kLocalm78.u38 = apThis->m_filterData_m_materialId;
 	kLocalm78.u3c = apThis->m_filterData_m_collisionFilterInfo;
 	kLocalm78.u40 = apThis->m_filterData_m_userData;
 	kLocalm78.u48 = apArg1->m_body;
@@ -2327,7 +2319,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* a
 	kLocalm78.u58 = apArg1->m_parentShape;
 	kLocalm78.u60 = apArg1->m_shapeKeyPath_m_key;
 	kLocalm78.u68 = apThis->m_shape;
-	kLocalm78.u0 = (unsigned short)apArg3->m_materialId;
+	kLocalm78.u0 = apArg3->m_materialId;
 	kLocalm78.u4 = apArg3->m_collisionFilterInfo;
 	kLocalm78.u8 = apArg3->m_userData;
 	kLocalm78.u10 = apArg4->m_body;
@@ -2335,10 +2327,10 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* a
 	kLocalm78.u20 = apArg4->m_parentShape;
 	kLocalm78.u28 = apArg4->m_shapeKeyPath_m_key;
 	kLocalm78.u30 = auiArg2;
-	unsigned char r0 = v0->isCollisionEnabled(4, !(unsigned char)auiArg5, &kLocalm78.u38, &kLocalm78);
-	if (!(unsigned char)r0)
+	unsigned char r0 = filter->isCollisionEnabled(4, !auiArg5, &kLocalm78.u38, &kLocalm78);
+	if (!r0)
 	{
-	return (unsigned char)r0;
+	return r0;
 	}
 	}
 	return 1;
@@ -5764,18 +5756,6 @@ void bhkCollisionQueryRequest_dtor(HalfCountedHolder38* holder)
 
 // @f4 0x14082bd70
 namespace ns_CameraCollisionRigImpl_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// Returns the memory manager, initialising it on first use.
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct BSTextureSlot;
 void bhkCollisionQuery_CancelQuery(BSTextureSlot* slot);
 
@@ -5801,7 +5781,7 @@ struct CameraCollisionRigImpl {
 CameraCollisionRigImpl* CameraCollisionRigImpl_scalar_deleting_dtor(CameraCollisionRigImpl* set, uint32_t flags) {
     set->Clear();
     if (flags & 1) {
-        GetMemoryManager()->Deallocate(set, false);
+        MemoryManager::Instance().Deallocate(set, false);
     }
     return set;
 }
@@ -5838,11 +5818,11 @@ NiPoint2 CameraCollisionRigImpl::CameraCollisionRigImpl_CalculateAdjustment() {
   if (eSampleState == CameraCollisionRigImpl_SAMPLE_STATE::SAMPLES_READY) {
     NiPoint2 adjustment = NiPoint2_ZERO;
     float ftotalSampleWeight = 0.0f;
-    for (unsigned row = 0; row < 4; ++row) {
+    for (unsigned uirow = 0; uirow < 4; ++uirow) {
       for (unsigned column = 0; column < 5; ++column) {
-        if (!(SampleHitFractions[row][column] < 1.0f)) {
+        if (!(SampleHitFractions[uirow][column] < 1.0f)) {
           adjustment.x += CameraCollisionRigImpl_fStartColOffsetRad + CameraCollisionRigImpl_fColSpreadRad * column;
-          adjustment.y += CameraCollisionRigImpl_fStartRowOffsetRad + CameraCollisionRigImpl_fRowSpreadRad * row;
+          adjustment.y += CameraCollisionRigImpl_fStartRowOffsetRad + CameraCollisionRigImpl_fRowSpreadRad * uirow;
           ftotalSampleWeight += 1.0f;
         }
       }

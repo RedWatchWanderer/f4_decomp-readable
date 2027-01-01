@@ -19,6 +19,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "MemoryManager.h"
 
 // @f4 0x1410bfd60  game/ai/combat/CombatBehaviorController.cpp:166
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -132,28 +133,6 @@ void CombatBehaviorController::AddThreads(const BSTArray<CombatBehaviorThread*, 
 
 // @f4 0x1410c00d0  game/ai/combat/CombatBehaviorController.cpp:232
 namespace ns_CombatBehaviorController_GetResource {
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bAligned);
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -317,8 +296,8 @@ class CombatBehaviorResource : public NiRefObject
 public:
     CombatBehaviorResource(CombatBehaviorController* apController, const BSFixedString& arResourceID);
 
-    static void* operator new(size_t uiSize) { return MemoryManager::GetSingleton().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
+    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
+    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
     CombatBehaviorController* pController;
     BSFixedString ResourceID;
@@ -366,23 +345,7 @@ public:
 };
 class BSFixedStringCS : public BSFixedString {};
 extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer *, BSFixedStringCS &);
-class MemoryManager {
-protected:
-  static void UpdateInitState(char *, unsigned *);
-
-public:
-  ScrapHeap *GetThreadScrapHeap();
-  void *Allocate(size_t, unsigned, bool);
-  static MemoryManager *Get();
-};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern char BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
-inline MemoryManager *MemoryManager::Get() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 class CombatBehaviorThread {
 public:
   CombatBehaviorThread(CombatBehaviorController *, CombatBehaviorThread *);
@@ -510,7 +473,7 @@ struct ThreadMap {
     kernel.freeCount = 0;
     kernel.freeIndex = 0;
     kernel.sentinel = reinterpret_cast<Table::Entry *>(&BSTScatterTableKernel_deadbeef_CombatBehaviorThread);
-    kernel.allocator = MemoryManager::Get()->GetThreadScrapHeap();
+    kernel.allocator = MemoryManager::Instance().GetThreadScrapHeap();
     kernel.entries = 0;
   }
   ~ThreadMap() { BSTScatterTableBase_dtor_CombatBehaviorThread(&kernel); }
@@ -561,7 +524,7 @@ void CombatBehaviorController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   ThreadMap threadMap;
   if (bhasDefaultThread) {
     void *memory =
-        MemoryManager::Get()->Allocate(sizeof(CombatBehaviorThread), 0, false);
+        MemoryManager::Instance().Allocate(sizeof(CombatBehaviorThread), 0, false);
     pDefaultThread = memory ? new (memory) CombatBehaviorThread(this, 0) : 0;
     CombatBehaviorThread::Load(apLoadGameBuffer, pDefaultThread);
     BuildThreadMap(&threadMap, pDefaultThread);
@@ -584,7 +547,7 @@ void CombatBehaviorController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, resourceID);
     CombatBehaviorResource *resource;
     if (!ResourceMap.kernel.GetAt(resourceID, resource)) {
-      void *memory = MemoryManager::Get()->Allocate(
+      void *memory = MemoryManager::Instance().Allocate(
           sizeof(CombatBehaviorResource), 0, false);
       resource =
           memory ? new (memory) CombatBehaviorResource(this, resourceID) : 0;

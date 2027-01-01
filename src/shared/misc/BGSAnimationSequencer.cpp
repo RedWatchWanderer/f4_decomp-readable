@@ -448,16 +448,9 @@ struct HashTable
     BSTScatterTableEntry_BSFixedString_BGSActionData_ptr* buckets;
 };
 
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 __forceinline void FreeBuckets(BSTScatterTableEntry_BSFixedString_BGSActionData_ptr* buckets)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buckets, false);
+    MemoryManager::Instance().Deallocate(buckets, false);
 }
 
 void BSTScatterTableBase_KillTable_ClearFunctor(HashTable* table, void* aFunctor, bool abFreeMemory)

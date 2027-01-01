@@ -20,20 +20,10 @@
 
 // @f4 0x1428343c0  bsshader/DebrisInstanceNode.cpp:37
 namespace ns_NVFlex_DebrisInstanceNode_CreateClone {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 // Allocates aligned memory from the game heap, setting the heap up first if needed.
 inline void* GameHeapAllocateAligned(size_t size, uint32_t alignment)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, alignment, true);
+    return MemoryManager::Instance().Allocate(size, alignment, true);
 }
 
 class DebrisInstanceNode;
@@ -329,8 +319,7 @@ void* NVFlex_DebrisInstanceNode_ctor(DebrisInstanceNode* apArg1)
     apArg1->m1d0 = 0;
     apArg1->m1d8 = 0;
     apArg1->m148 = 0;
-    void* result2 = BSFixedString_ctor_char(&tmp, "FLEX");
-    NiObjectNET_SetName_2(apArg1, result2);
+    NiObjectNET_SetName_2(apArg1, BSFixedString_ctor_char(&tmp, "FLEX"));
     BSFixedString_dtor(&tmp);
     return apArg1;
 }
@@ -376,8 +365,8 @@ DebrisInstanceNode* NVFlex_DebrisInstanceNode_ctor_uint64(DebrisInstanceNode* se
   self->m_data.emissive.g = 0.0f;
   self->m_data.emissive.b = 0.0f;
   self->m_data.emissive.a = 0.0f;
-  uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)((uint64_t)"FLEX"));
-  NiObjectNET_SetName_2((uint64_t)(self),(uint64_t)(value1));
+  uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)"FLEX");
+  NiObjectNET_SetName_2((uint64_t)(self),value1);
   BSFixedString_dtor((uint64_t)(auStackX_8));
   NVFlex_DebrisInstanceNode_CacheProperties((uint64_t)(self));
   NVFlex_DebrisInstanceNode_CachePreviousWorldTransform((uint64_t)(self));
@@ -574,13 +563,9 @@ namespace NVFlex
     };
 }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* NVFlex_DebrisInstanceNode_vftable[];
 
 void BSNiNode_dtor(SceneNode* node);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 NVFlex::DebrisInstanceNode* NVFlex_DebrisInstanceNode_scalar_deleting_dtor(NVFlex::DebrisInstanceNode* node, uint32_t flags)
 {
@@ -591,9 +576,7 @@ NVFlex::DebrisInstanceNode* NVFlex_DebrisInstanceNode_scalar_deleting_dtor(NVFle
 
     BSNiNode_dtor(node);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, true);
+        MemoryManager::Instance().Deallocate(node, true);
     }
     return node;
 }

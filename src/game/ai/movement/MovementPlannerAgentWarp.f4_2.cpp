@@ -22,12 +22,7 @@
 
 // @f4 0x140f3cb00  game/ai/movement/MovementPlannerAgentWarp.cpp:80
 namespace ns_MovementPlannerAgentWarp_ctor {
-class MemoryManager {
-public:void* Allocate(size_t,unsigned int,bool);static MemoryManager* GetSingleton();
-protected:static void UpdateInitState(char*,unsigned int*);
-};
-extern char MemoryManager_Instance_cbuffer[];extern unsigned int MemoryManager_Instance_uiinitFence;
-inline MemoryManager* MemoryManager::GetSingleton(){if(MemoryManager_Instance_uiinitFence!=2)UpdateInitState(MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);}
+
 class BSIntrusiveRefCounted {public:unsigned int uiRefCount;BSIntrusiveRefCounted():uiRefCount(0){}};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {
@@ -47,7 +42,7 @@ enum PATHING_MESSAGE_TYPE {UnknownPathingMessage=0};
 class BSActorPathingMessage {public:PATHING_MESSAGE_TYPE msgType;BSTSmartPointer<BSPathingRequest> spRequest;BSTSmartPointer<BSPathingSolution> spSolution;};
 class BSActorPathingMessageQueue:public BSIntrusiveRefCounted {
 public:BSTSmallArray<BSActorPathingMessage,1> MessagesA;InitializedSpinLock MessagesALock;
-    static void* operator new(size_t size)throw(){return MemoryManager::GetSingleton()->Allocate(size,0,false);}
+    static void* operator new(size_t size)throw(){return MemoryManager::Instance().Allocate(size,0,false);}
 };
 class IMovementState;
 class MovementAgent:public BSIntrusiveRefCounted {public:virtual ~MovementAgent();const IMovementState* pMovementState;};
@@ -69,15 +64,6 @@ MovementPlannerAgentWarp::MovementPlannerAgentWarp():fWarpTimer(0),pActor(0),spB
 
 // @f4 0x140f3de60  game/ai/movement/MovementPlannerAgentWarp.cpp:399
 namespace ns_MovementPlannerAgentWarp_BuildBackwardRequest {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*) throw();
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool) throw();
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
-static inline MemoryManager* Memory() throw() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-}
 struct FindTriangleForLocationFilter {
     virtual ~FindTriangleForLocationFilter() throw() {}
     virtual bool Check() = 0;
@@ -159,7 +145,7 @@ public:
     int iFirstLoadedVirtualNodeIndex, iLastLoadedVirtualNodeIndex;
     void IncRefCount() { _InterlockedIncrement(&refs); }
     ~BSPathingSolution() throw();
-    static void operator delete(void* p) throw() { MemoryManager_Deallocate(Memory(),p,false); }
+    static void operator delete(void* p) throw() { MemoryManager::Instance().Deallocate(p,false); }
     void DecRefCount() { if (!_InterlockedDecrement(&refs)) delete this; }
     __forceinline const BSVirtualPathingNode* LastLoaded() const {
         if (iLastLoadedVirtualNodeIndex >= 0) {
@@ -180,7 +166,7 @@ extern unsigned BSTArray_Add_AVOID_NODE_TYPE(AvoidArray*, const NiPoint3&, float
 class AvoidArray : public BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator> {
 public:
     long refs;
-    static void* operator new(size_t bytes) throw() { return MemoryManager_Allocate(Memory(),bytes,0,false); }
+    static void* operator new(size_t bytes) throw() { return MemoryManager::Instance().Allocate(bytes,0,false); }
     __forceinline AvoidArray() throw() {
         BSTArrayHeapAllocator_ctor(this);
         BSTArrayBase_ctor(this);
@@ -227,7 +213,7 @@ public:
 extern void BSPathingRequest_SetActorLockData(BSPathingRequest*, void const*) throw();
 class PathingRequest : public BSPathingRequest {
 public:
-    static void* operator new(size_t bytes) throw() { return MemoryManager_Allocate(Memory(),bytes,0,false); }
+    static void* operator new(size_t bytes) throw() { return MemoryManager::Instance().Allocate(bytes,0,false); }
     PathingRequest() throw();
 };
 class MovementAvoidancePriority {

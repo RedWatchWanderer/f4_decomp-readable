@@ -1022,9 +1022,9 @@ void MagicCaster_CastWornEnchantment(MagicCaster* self, char* apSpell, char* apS
     uint32_t uitargetCount;
     if (apSpell != 0) {
         self->pCurrentSpell = reinterpret_cast<MagicItem*>(apSpell);
-        reinterpret_cast<MagicCaster*>(self)->SetCastingTimerForCharge();
+        self->SetCastingTimerForCharge();
         self->eState = 0;
-        reinterpret_cast<MagicCaster*>(self)->SetCurrentSpellImpl(reinterpret_cast<MagicItem*>(apSpell));
+        self->SetCurrentSpellImpl(reinterpret_cast<MagicItem*>(apSpell));
         uitargetCount = 0x0;
         MagicCaster_FindTargets_uint(self, 0.0f, &uitargetCount, apSource, abLoadCast, 0x0);
     }
@@ -1186,7 +1186,6 @@ void MagicCaster_InterruptCast(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x28));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
         (*reinterpret_cast<void (***)(char*)>(self))[9](self);
         char* value4 = *reinterpret_cast<char**>((self + 0x8));
         BSSoundHandle_Stop((value4 + 0x8));
@@ -1194,7 +1193,6 @@ void MagicCaster_InterruptCast(char* self)
         BSSoundHandle_Stop((value6 + 0x10));
         char* value8 = *reinterpret_cast<char**>((self + 0x8));
         BSSoundHandle_Stop((value8 + 0x20));
-        char* value10 = *reinterpret_cast<char**>(self);
         *reinterpret_cast<uint32_t*>((self + 0x30)) = 9;
         (*reinterpret_cast<void (***)(char*, uint32_t, uint32_t, uint32_t)>(self))[10](self, 0, 0, 0);
         MagicCaster_FinishCast(self);
@@ -4206,11 +4204,11 @@ void EffectSetting_ForEachCastingSound_StopSoundFunctor(uint64_t functor)
 {
     uint32_t eid = 0;
     for (;;) {
-        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(functor);
-        const uint64_t value191 = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
-        BSSoundHandle_Stop(value191 + (static_cast<uint64_t>(eid) * 8), value191);
+        const uint64_t caster = *reinterpret_cast<const uint64_t*>(functor);
+        const uint64_t soundsHandleBuffer = *reinterpret_cast<const uint64_t*>(caster + 0x8);
+        BSSoundHandle_Stop(soundsHandleBuffer + (static_cast<uint64_t>(eid) * 8), soundsHandleBuffer);
         eid = (eid + 1);
-        if (static_cast<int32_t>(eid) <= static_cast<int32_t>(4)) {
+        if (static_cast<int32_t>(eid) <= 4) {
             continue;
         } else {
             return;
@@ -4426,11 +4424,6 @@ BSContainer::ForEachResult StopSoundFunctor::operator()(MagicSystem::SoundID aeI
 
 // @f4 0x140c69960
 namespace ns_ActorTargetCheck_scalar_deleting_dtor_MagicCaster {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVGetActorsFilter@ProcessLists@@)
 class ProcessLists {
 public:
@@ -4452,10 +4445,7 @@ void* ScalarDeletingDestructor(ActorTargetCheck* object, unsigned int flags)
 {
     object->ActorTargetCheck::~ActorTargetCheck();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4463,11 +4453,6 @@ void* ScalarDeletingDestructor(ActorTargetCheck* object, unsigned int flags)
 
 // @f4 0x140c699b0
 namespace ns_ProcessLists_GetActorsFilter_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVGetActorsFilter@ProcessLists@@)
 class ProcessLists {
 public:
@@ -4483,10 +4468,7 @@ void* ScalarDeletingDestructor(ProcessLists::GetActorsFilter* object, unsigned i
 {
     object->ProcessLists::GetActorsFilter::~GetActorsFilter();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4494,11 +4476,6 @@ void* ScalarDeletingDestructor(ProcessLists::GetActorsFilter* object, unsigned i
 
 // @f4 0x140c69a00
 namespace ns_MagicCaster_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MagicCaster;
 
 void MagicCaster_dtor(MagicCaster* object);  // MagicCaster's destructor
@@ -4509,10 +4486,7 @@ void* ScalarDeletingDestructor(MagicCaster* object, unsigned int flags)
 {
     MagicCaster_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4520,22 +4494,14 @@ void* ScalarDeletingDestructor(MagicCaster* object, unsigned int flags)
 
 // @f4 0x140c69a60
 namespace ns_MagicCaster_PostCreationCallback_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void MagicTarget_IPostCreationModification_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* MagicCaster_PostCreationCallback_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     MagicTarget_IPostCreationModification_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

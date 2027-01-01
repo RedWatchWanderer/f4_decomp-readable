@@ -179,8 +179,7 @@ void AppResourceCaching_Resume()
 {
     uint64_t pcache;
     BSResource_GetCacheDrive(&pcache);
-    uint64_t value2 = pcache;
-    BSResource_CacheDrive_Resume(value2);
+    BSResource_CacheDrive_Resume(pcache);
 }
 }   // namespace ns_AppResourceCaching_Resume
 
@@ -194,8 +193,7 @@ void AppResourceCaching_Exit()
 {
     uint64_t pcache;
     BSResource_GetCacheDrive(&pcache);
-    uint64_t value2 = pcache;
-    BSResource_CacheDrive_Exit(value2);
+    BSResource_CacheDrive_Exit(pcache);
 }
 }   // namespace ns_AppResourceCaching_Exit
 
@@ -382,11 +380,6 @@ bool BSTScatterTableKernel<ResourceTraits>::GetAt<BSResource::ID>(
 
 // @f4 0x140d0d0d0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_AppResourceCaching_HPol {
-extern "C" void MemoryManager_UpdateInitState(void *pool, int *state);
-extern "C" void MemoryManager_Deallocate(void *pool, void *block, unsigned int mode);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
-
 struct BSTScatterTableEntry_unsigned_int_unsigned_int
 {
     unsigned int Key;
@@ -425,9 +418,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_AppResourceCaching_HPol(
 
         if (abFreeMemory) {
             void *block = this->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
+            MemoryManager::Instance().Deallocate(block, false);
             this->uiSize = 0;
             this->pTable = 0;
         }
@@ -443,11 +434,6 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_AppResourceCaching_HPol(
 
 // @f4 0x140d0d190  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSResource_ID {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
 // A 0x18-byte entry holding a pointer cleared during reset.  src: reasoned name
 struct BSTScatterTableEntry {
     uint64_t unk00;  // +0x00
@@ -485,10 +471,7 @@ void BSTScatterTableBase_KillTable_BSResource_ID(BSTScatterTableBase* container,
 
         if (abFreeMemory) {
             BSTScatterTableEntry* buffer = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+            MemoryManager::Instance().Deallocate(buffer, false);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -504,18 +487,8 @@ void BSTScatterTableBase_KillTable_BSResource_ID(BSTScatterTableBase* container,
 
 // @f4 0x140d0d250  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_ID_AppResourceCaching {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BSTScatterTableBase_KillTable_ID_AppResourceCaching(layout::BSTScatterTableBase_ID_unsigned_int* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
@@ -958,18 +931,11 @@ struct BSTScatterTableBase   // the members used here
 };
 
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSTScatterTableKernel_NoOpFunctor_AppResourceCaching_HPol(void* key, void* val);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BSTScatterTableBase_dtor_AppResourceCaching_HPol(BSTScatterTableBase* self) {
@@ -1001,10 +967,6 @@ void BSTScatterTableBase_dtor_AppResourceCaching_HPol(BSTScatterTableBase* self)
 namespace ns_BSTScatterTableBase_dtor_ID_AppResourceCaching {
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_ID_AppResourceCaching(void* entry, void* val);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void BSTScatterTableBase_dtor_ID_AppResourceCaching(layout::BSTScatterTableBase_ID_unsigned_int* self)
@@ -1021,10 +983,7 @@ void BSTScatterTableBase_dtor_ID_AppResourceCaching(layout::BSTScatterTableBase_
             entries += 24;
         }
         void* buf = self->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
+        MemoryManager::Instance().Deallocate(buf, false);
         self->uiSize = 0;
         self->uiFree = 0;
         self->pTable = nullptr;
@@ -1053,12 +1012,7 @@ struct HashTable
     HashEntry* buckets;  // 20
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSTScatterTableKernel_NoOpFunctor_BSResource_ID(HashEntry* entry, HashEntry* value);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // Releases every node of the table and frees its bucket array.
 void BSTScatterTableBase_dtor_BSResource_ID(HashTable* table)
@@ -1078,9 +1032,7 @@ void BSTScatterTableBase_dtor_BSResource_ID(HashTable* table)
             ++entry;
         }
         void* block = table->buckets;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         table->count = 0;
         table->limit = 0;
         table->buckets = 0;
@@ -1302,11 +1254,6 @@ template void InstantiateVtable<0>();
 
 // @f4 0x140d0e720
 namespace ns_BSTEventSink_BSResource_ArchiveRegisteredEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSResource {
     struct ArchiveRegisteredEvent;
 }
@@ -1326,10 +1273,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSResource::ArchiveRegisteredEvent>*
 {
     object->BSTEventSink<BSResource::ArchiveRegisteredEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1337,12 +1281,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BSResource::ArchiveRegisteredEvent>*
 
 // @f4 0x140d0e770
 namespace ns_BSTEventSink_TESDataHandlerPostBuildFileListEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct TESDataHandlerPostBuildFileListEvent;
 
 // src: RTTI (BSTEventSink<TESDataHandlerPostBuildFileListEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -1360,9 +1298,7 @@ void* BSTEventSink<TESDataHandlerPostBuildFileListEvent>::BSTEventSink_TESDataHa
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1372,18 +1308,8 @@ void* BSTEventSink<TESDataHandlerPostBuildFileListEvent>::BSTEventSink_TESDataHa
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSResource_ID_BSTScatterTableDefaultKVStorage {
 struct BSTScatterTableEntry_BSResource_ID_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BSResource_ID_unsigned_int* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSResource_ID_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_BSResource_ID_unsigned_int* self, uint32_t flags) {
@@ -1399,18 +1325,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSResource_ID_BSTScatterTableDef
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSResource_ID_BSTSetKeyValuePolicy {
 struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSResource_ID_BSTSetKeyValuePolicy(BSTScatterTableEntry* self, uint32_t flags) {
@@ -1424,10 +1340,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSResource_ID_BSTSetKeyValuePoli
 
 // @f4 0x140d0e860
 namespace ns_BSTTuple_BSFixedString_BSResource_LooseFileLocation_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTTuple_BSFixedString_BSResource_LooseFileLocation_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1435,11 +1347,7 @@ void* BSTTuple_BSFixedString_BSResource_LooseFileLocation_scalar_deleting_dtor(v
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1449,20 +1357,13 @@ void* BSTTuple_BSFixedString_BSResource_LooseFileLocation_scalar_deleting_dtor(v
 namespace ns_AppResourceCaching_CacheESMOp_scalar_deleting_dtor {
 extern const void* const AppResourceCaching_CacheESMOp_vftable[];
 void BSResource_CacheDrive_Op_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI AppResourceCachingCacheESMOp; REASONED destroys the object and conditionally releases its storage.
 void* DeleteAppResourceCachingCacheESMOp(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = AppResourceCaching_CacheESMOp_vftable;
     BSResource_CacheDrive_Op_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1470,22 +1371,14 @@ void* DeleteAppResourceCachingCacheESMOp(void* object, uint32_t flags) {
 
 // @f4 0x140d0e920
 namespace ns_AppResourceCaching_Manager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void AppResourceCaching_Manager_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* AppResourceCaching_Manager_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     AppResourceCaching_Manager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1493,22 +1386,14 @@ void* AppResourceCaching_Manager_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140d0e980
 namespace ns_BSResource_CacheDrive_Op_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSResource_CacheDrive_Op_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSResource_CacheDrive_Op_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSResource_CacheDrive_Op_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1516,43 +1401,23 @@ void* BSResource_CacheDrive_Op_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140d0ee80  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSResource_ID_BSTScatterTableDefaultKVStorage {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_BSResource_ID_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSResource_ID_BSTScatterTableDefaultKVStorage
 
 // @f4 0x140d0eed0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSResource_ID_BSTSetKeyValuePolicy {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_BSResource_ID_BSTSetKeyValuePolicy(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSResource_ID_BSTSetKeyValuePolicy
 
@@ -1609,39 +1474,17 @@ void SmallArr::ClearElements(bool freeMem) {
 
 // @f4 0x140d0f090  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_uint {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_uint(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_uint
 
 // @f4 0x140d0f0d0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_BSTSetKeyValuePolicy {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_BSTSetKeyValuePolicy(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_BSTSetKeyValuePolicy
 
@@ -1722,7 +1565,6 @@ void Manager::Enable(bool abEnableState)
 	}
 	BSResource_UnregisterNameFoundEventSink();
 	unsigned __int64 r4 = BSResource_UnregisterArchiveRegisteredEventSink(&k8);
-	unsigned __int64 v1 = r4;
 	BSTEventSource_TESDataHandlerPostBuildFileListEvent_UnregisterSink(BSTSingletonExplicit_pInstanceS_TESDataHandlerPostBuildFileListSource, &k10);
 	return;
 	}
@@ -1731,10 +1573,6 @@ void Manager::Enable(bool abEnableState)
 
 // @f4 0x140d0f210  game/misc/AppResourceCaching.cpp:330
 namespace ns_AppResourceCaching_Manager_FlushTask {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* manager, void* state);
-
 struct SmallEntry {
     uint32_t key;
     uint32_t value;
@@ -1786,10 +1624,7 @@ template <class Entry> struct HashTable {
                 ++entry;
             }
             void* memory = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+            MemoryManager::Instance().Deallocate(memory, false);
             entries = 0;
         }
         capacity = 0;
@@ -1983,13 +1818,10 @@ BSTScatterTableEntry_BSResource_ID_unsigned_int* BSTScatterTableKernel_GetAt_BST
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool BSTScatterTableBase_GetAtImpl_AppResourceCaching(BSTScatterTableBase* self, ID* aKey, char* aValue)
 {
-    uint32_t value1 = aKey->uiFile;
-    BSTScatterTableEntry_BSResource_ID_unsigned_int* value2 = self->pTable;
-    BSTScatterTableEntry_BSResource_ID_unsigned_int* result3 = BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching_2(reinterpret_cast<char*>(self), value2, value1, aKey);
+    BSTScatterTableEntry_BSResource_ID_unsigned_int* result3 = BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching_2(reinterpret_cast<char*>(self), self->pTable, aKey->uiFile, aKey);
     bool value4 = result3 != 0;
     if (value4 != 0) {
-        uint32_t value5 = result3->Value;
-        *reinterpret_cast<uint32_t*>(aValue) = value5;
+        *reinterpret_cast<uint32_t*>(aValue) = result3->Value;
     }
     return value4;
 }
@@ -2080,9 +1912,9 @@ BSTScatterTableEntry_unsigned_int_unsigned_int* BSTScatterTableKernel_GetNewEntr
 {
     BSTScatterTableEntry_unsigned_int_unsigned_int* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_unsigned_int* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -2114,9 +1946,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -2147,9 +1979,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -3054,13 +2886,6 @@ namespace ns_BSTScatterTableBase_Rehash_AppResourceCaching_HPol {
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-
 struct BSTScatterTableEntry_unsigned_int_unsigned_int
 {
     unsigned int Key;
@@ -3087,9 +2912,7 @@ void BSTScatterTableBase_Rehash_AppResourceCaching_HPol(Table_BSTScatterTableBas
     BSTScatterTableEntry_unsigned_int_unsigned_int* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_unsigned_int_unsigned_int* entries = (BSTScatterTableEntry_unsigned_int_unsigned_int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_unsigned_int), 0, false);
+    BSTScatterTableEntry_unsigned_int_unsigned_int* entries = (BSTScatterTableEntry_unsigned_int_unsigned_int*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_unsigned_int), 0, false);
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -3116,9 +2939,7 @@ void BSTScatterTableBase_Rehash_AppResourceCaching_HPol(Table_BSTScatterTableBas
             }
             ++pentry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_AppResourceCaching_HPol
@@ -3128,13 +2949,6 @@ namespace ns_BSTScatterTableBase_Rehash_ID_AppResourceCaching {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 
 struct BSTScatterTableEntry_BSResource_ID_unsigned_int
 {
@@ -3163,9 +2977,7 @@ void BSTScatterTableBase_Rehash_ID_AppResourceCaching(Table_BSTScatterTableBase_
     BSTScatterTableEntry_BSResource_ID_unsigned_int* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_BSResource_ID_unsigned_int* entries = (BSTScatterTableEntry_BSResource_ID_unsigned_int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_BSResource_ID_unsigned_int), 0, false);
+    BSTScatterTableEntry_BSResource_ID_unsigned_int* entries = (BSTScatterTableEntry_BSResource_ID_unsigned_int*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_BSResource_ID_unsigned_int), 0, false);
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -3192,9 +3004,7 @@ void BSTScatterTableBase_Rehash_ID_AppResourceCaching(Table_BSTScatterTableBase_
             }
             ++pentry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ID_AppResourceCaching
@@ -3205,12 +3015,6 @@ namespace ns_BSTScatterTableBase_Rehash_BSResource_ID {
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC(unsigned int* hash, const void* data, unsigned int size, unsigned int seed);
 
 struct BSTScatterTableEntry
@@ -3239,9 +3043,7 @@ void BSTScatterTableBase_Rehash_BSResource_ID(Table_BSTScatterTableBase_Rehash_B
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -3270,9 +3072,7 @@ void BSTScatterTableBase_Rehash_BSResource_ID(Table_BSTScatterTableBase_Rehash_B
             }
             ++pentry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSResource_ID
@@ -3464,10 +3264,10 @@ void BSTScatterTableBase_SetAtImpl_AppResourceCaching_2(BSTScatterTableBase* sel
   uint8_t auStackX_8 [8];
 
   uint32_t value1 = *aKey;
-  char noOpPreviousValueFunctor = (char)(BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor((uint64_t)(self),(uint64_t)(self->pTable),(uint32_t)(value1),(uint64_t)(aKey),(uint64_t)(aValue),(uint64_t)(auStackX_8)));
+  char noOpPreviousValueFunctor = (char)(BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor((uint64_t)(self),(uint64_t)(self->pTable),value1,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
   while (noOpPreviousValueFunctor == '\0') {
     BSTScatterTableBase_Rehash_AppResourceCaching_HPol((uint64_t)(self));
-    noOpPreviousValueFunctor = (char)(BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor((uint64_t)(self),(uint64_t)(self->pTable),(uint32_t)(value1),(uint64_t)(aKey),(uint64_t)(aValue),(uint64_t)(auStackX_8)));
+    noOpPreviousValueFunctor = (char)(BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor((uint64_t)(self),(uint64_t)(self->pTable),value1,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
   }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_AppResourceCaching_2
@@ -3482,11 +3282,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSResource_ID_AppResour
 {
   uint8_t auStackX_8 [8];
 
-  uint32_t value1 = aKey->uiFile;
-  char appResourceCaching = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),(uint32_t)(value1),(uint64_t)(aKey),(uint64_t)(aValue),(uint64_t)(auStackX_8)));
+  uint32_t file = aKey->uiFile;
+  char appResourceCaching = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),file,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
   while (appResourceCaching == '\0') {
     BSTScatterTableBase_Rehash_ID_AppResourceCaching((uint64_t)(self));
-    appResourceCaching = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),(uint32_t)(value1),(uint64_t)(aKey),(uint64_t)(aValue),(uint64_t)(auStackX_8)));
+    appResourceCaching = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),file,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
   }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSResource_ID_AppResourceCaching_2
@@ -3553,12 +3353,12 @@ unsigned char BSResource_QPathSeparator(int);
 inline void Help_1(__int64 v1007, unsigned int v1009)
 {
     ;
-    *(unsigned char*)((char*)(v1007)) = (unsigned char)((unsigned char)(v1009));
+    *(unsigned char*)((char*)(v1007)) = (unsigned char)(v1009);
 }
 
 static inline void Help_2(unsigned char& v1015, unsigned int v1009)
 {
-    v1015 = (unsigned char)((unsigned char (*)(int))((__int64)((*(__int64*)imp_toupper))))((int)((int)(v1009)));
+    v1015 = ((unsigned char (*)(int))((*(__int64*)imp_toupper)))((int)(v1009));
 }
 
 static __forceinline void Help_3(unsigned int& v1009, __int64& v1005)
@@ -3578,9 +3378,9 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
     unsigned char pathSeparator;
     __int64 v1039;
     unsigned int v1010;
-    v1006 = (__int64)((__int64)(apDest));
-    ps = (__int64)((__int64)(apSource));
-    pd = (__int64)((__int64)(apDest));
+    v1006 = apDest;
+    ps = apSource;
+    pd = apDest;
 
     bcontinue = ((unsigned char)1);
     unsigned int c;
@@ -3590,28 +3390,28 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
             __int64& v1005_in1 = ps;
             v1009_in1 = (unsigned int)(*(signed char*)((char*)(v1005_in1)));
         }
-        ps = (__int64)(ps + (__int64)1);
+        ps = ps + (__int64)1;
         if (c != (unsigned int)0) {
             if (c != (unsigned int)47) {
                 if (c != (unsigned int)92) {
-                    v1010 = (unsigned int)(c + (int)(-97));
+                    v1010 = c + -97;
                     if (v1010 > (unsigned int)25) goto LocalL;
                     Help_2(v1015, c);
-                    *(unsigned char*)((char*)(pd)) = (unsigned char)(v1015);
+                    *(unsigned char*)((char*)(pd)) = v1015;
                     goto LCopy;
                 }
             }
-            pathSeparator = (unsigned char)BSResource_QPathSeparator((int)((int)(c)));
-            *(unsigned char*)((char*)(pd)) = (unsigned char)(pathSeparator);
+            pathSeparator = BSResource_QPathSeparator((int)(c));
+            *(unsigned char*)((char*)(pd)) = pathSeparator;
             goto LCopy;
         }
         bcontinue = ((unsigned char)0);
         LocalL:Help_1(pd, c);
         LCopy:;
-        pd = (__int64)(pd + (__int64)1);
+        pd = pd + (__int64)1;
     } while (bcontinue != (unsigned char)0);
-    v1039 = (__int64)(v1006);
-    return (__int64)(v1039);
+    v1039 = v1006;
+    return v1039;
 }
 
 // @f4 0x142a9e0b0  bsresource/bsresourcestreamer.h:162

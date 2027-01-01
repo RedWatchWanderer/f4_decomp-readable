@@ -1589,7 +1589,7 @@ void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Thre
 // @f4 0x14203d4b0  Scaleform/kernel/sf_allocator.h:338
 void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_ConstructArray(uint64_t *p,int64_t count)
 {
-  for (; count != 0; count = count - 1) {
+  for (; count != 0; --count) {
     if (p != nullptr) {
       *p = 0;
       p[1] = 0;

@@ -51,9 +51,9 @@ extern void hkDataObjectUtil_toObjectWithRegistry(uint64_t, uint64_t, uint64_t, 
 void hkDataObjectUtil_toObject(uint64_t src,uint32_t destroyOnCopy)
 {
   int64_t *value1 = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-  uint64_t value2 = (uint64_t)((hkBuiltinTypeRegistry *)hkSingleton_hkBuiltinTypeRegistry_s_instance)->getTypeInfoRegistry();
-  uint64_t value3 = (uint64_t)((hkBuiltinTypeRegistry *)value1)->getClassNameRegistry();
-  hkDataObjectUtil_toObjectWithRegistry((uint64_t)(src), (uint64_t)(value3), (uint64_t)(value2), (uint64_t)(destroyOnCopy));
+  uint64_t typeInfoRegistry = (uint64_t)((hkBuiltinTypeRegistry *)hkSingleton_hkBuiltinTypeRegistry_s_instance)->getTypeInfoRegistry();
+  uint64_t classNameRegistry = (uint64_t)((hkBuiltinTypeRegistry *)value1)->getClassNameRegistry();
+  hkDataObjectUtil_toObjectWithRegistry(src, classNameRegistry, typeInfoRegistry, (uint64_t)(destroyOnCopy));
 }
 }   // namespace ns_hkDataObjectUtil_toObject
 
@@ -1219,7 +1219,7 @@ void hkPackfileData::addChunk(void* p, int n, HK_MEMORY_CLASS c) {
 namespace ns_hkDataObject_Value_asArray {
 int64_t * hkDataObject_Value_asArray(hkDataObject_Value* argument1,int64_t *argument2)
 {
-  int64_t value1 = (uint64_t)((hkDataObjectImpl *)argument1->m_impl)->asArray((const _hkDataObject_MemberHandle *)argument1->m_handle);
+  int64_t value1 = (uint64_t)(argument1->m_impl)->asArray(argument1->m_handle);
   *argument2 = value1;
   if (value1 != 0) {
     ++*(short *)(value1 + 8);
@@ -2884,9 +2884,9 @@ uint64_t Copier_isReferencedObject(uint64_t self,uint64_t klass)
   uint8_t buffer18 [8];
   uint8_t buffer20 [8];
 
-  char *value1 = (char *)hkClass_hasVtable((uint64_t)(klass), (uint64_t)(buffer18));
+  char *value1 = (char *)hkClass_hasVtable(klass, (uint64_t)(buffer18));
   if (*value1 != '\0') {
-    value1 = (char *)hkClass_isSuperClass((uint64_t)(hkReferencedObjectClass_2), (uint64_t)(buffer20), (uint64_t)(klass));
+    value1 = (char *)hkClass_isSuperClass((uint64_t)(hkReferencedObjectClass_2), (uint64_t)(buffer20), klass);
     if (*value1 != '\0') {
       return 1;
     }
@@ -2908,8 +2908,8 @@ void Copier_postFinishObjects(int64_t self)
   if (value3 < value3 + (int64_t)((fields::Copier *)self)->m_postFinishObjects_m_size * 2) {
     do {
       value1 = *value3;
-      attribute = (uint64_t *)hkClass_getAttribute((uint64_t)(value3[1]), (uint64_t)("hk.PostFinish"));
-      ((Callback1V)(*(uint64_t *)*attribute))((uint64_t)(value1));
+      attribute = (uint64_t *)hkClass_getAttribute(value3[1], (uint64_t)("hk.PostFinish"));
+      ((Callback1V)(*(uint64_t *)*attribute))(value1);
       value3 += 2;
     } while (value3 < (uint64_t *)
                       ((int64_t)((fields::Copier *)self)->m_postFinishObjects_m_size * 0x10 + *(int64_t *)&((fields::Copier *)self)->m_postFinishObjects_m_data));

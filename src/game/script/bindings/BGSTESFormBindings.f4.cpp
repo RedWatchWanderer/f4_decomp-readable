@@ -28,6 +28,7 @@
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSBaseAlias.h"
 #include "types/BGSMessage.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1413edf80  game/script/bindings/BGSTESFormBindings.cpp:92
 namespace ns_GameScript_mem_Form_HasKeyword {
@@ -45,64 +46,6 @@ struct RefrOrInventoryObj
 } // namespace GameScript
 
 
-// src: PC_PDB_2019 (BSTObjectArena<const BGSKeyword*,BSTObjectArenaScrapAlloc,32>)
-template <class T, class Allocator, int N> class BSTObjectArena : public Allocator
-{
-public:
-    struct Page
-    {
-        T kItems[N];
-        Page* pNext;
-    };
-
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena();
-
-    void push_back(const T& arItem)
-    {
-        T* pEntry = AllocateEntry();
-        if (pEntry)
-            *pEntry = arItem;
-    }
-
-    T* AllocateEntry()
-    {
-        T* pEntry;
-        if (pCurrAddPos == pAvail)
-        {
-            Page* pPage = static_cast<Page*>(this->Allocate(sizeof(Page)));
-            if (pPage)
-            {
-                pPage->pNext = 0;
-                *ppTail = pPage;
-                ppTail = &pPage->pNext;
-            }
-            else
-            {
-                pPage = 0;
-            }
-            pCurr = pPage;
-            if (!pCurrHeadPos)
-                pCurrHeadPos = pPage;
-            pEntry = pPage->kItems;
-        }
-        else
-        {
-            pEntry = pCurrAddPos;
-        }
-        ++Size;
-        pCurrAddPos = pEntry + 1;
-        return pEntry;
-    }
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    T* pAvail;
-    T* pCurrAddPos;
-    Page* pCurrHeadPos;
-    unsigned int Size;
-};
 
 namespace BSScript
 {
@@ -213,7 +156,7 @@ bool mem_Form_HasKeyword(BSScript::IVirtualMachine* apVM, unsigned int auiStackI
     if (arg1)
     {
         BSTObjectArena<const BGSKeyword*, BSTObjectArenaScrapAlloc, 32> keywords;
-        keywords.push_back(arg1);
+        keywords.Add(arg1);
         bResult = HasKeywordsImpl(apSelf, keywords);
     }
     else
@@ -230,27 +173,6 @@ namespace ns_GameScript_mem_Form_HasKeywordInFormList {
 
 
 
-// src: PC_PDB_2019 (BSTObjectArena<const BGSKeyword*,BSTObjectArenaScrapAlloc,32>)
-template <class T, class Allocator, int N> class BSTObjectArena : public Allocator
-{
-public:
-    struct Page
-    {
-        T kItems[N];
-        Page* pNext;
-    };
-
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena();
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    T* pAvail;
-    T* pCurrAddPos;
-    Page* pCurrHeadPos;
-    unsigned int Size;
-};
 
 namespace BSScript
 {
@@ -371,7 +293,7 @@ bool mem_Form_HasKeywordInFormList(BSScript::IVirtualMachine* apVM, unsigned int
         CollectKeywordsFunctor kCollector;
         kCollector.keywords = &keywords;
         BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(arg1, kCollector);
-        bResult = keywords.Size > 0 && GameScript_HasKeywordsImpl_TESForm(*apSelf, keywords);
+        bResult = keywords.QSize() > 0 && GameScript_HasKeywordsImpl_TESForm(*apSelf, keywords);
     }
     else
     {

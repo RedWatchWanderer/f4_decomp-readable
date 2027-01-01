@@ -31,6 +31,7 @@
 #include "types/BGSBehaviorRootData.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BGSBehaviorGraphModel.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1407ff8f0  shared/animation/AnimationSystemUtils.cpp:224
 namespace ns_AnimationSystemUtils_WillEventChangeState {
@@ -294,64 +295,6 @@ struct WeightedClipData {
 
 
 
-// A paged arena: pages of N items linked through the pointer after the last item.
-template <class T, class Alloc, uint32_t N>
-class BSTObjectArena : public Alloc {
-public:
-    struct Page {
-        T cBuffer[N];
-        Page* pNext;
-    };
-
-    class iterator {
-    public:
-        iterator(T* apItem, Page* apPage) : pItem(apItem), pPage(apPage) {}
-
-        T& operator*() const { return *pItem; }
-        bool operator!=(const iterator& arOther) const { return pItem != arOther.pItem; }
-        iterator& operator++()
-        {
-            ++pItem;
-            if (pItem >= pPage->cBuffer + N) {
-                pPage = pPage->pNext;
-                if (pPage) {
-                    pItem = pPage->cBuffer;
-                }
-            }
-            return *this;
-        }
-
-        T* pItem;
-        Page* pPage;
-    };
-
-    BSTObjectArena()
-        : pHead(nullptr), ppTail(&pHead), pCurr(nullptr), pAvail(nullptr), pCurrAddPos(nullptr),
-          pCurrHeadPos(nullptr), Size(0) {}
-    ~BSTObjectArena();
-
-    iterator begin()
-    {
-        return (pCurrHeadPos == pCurrAddPos) ? end() : iterator(pHead ? pCurrHeadPos : nullptr, pHead);
-    }
-
-    iterator end()
-    {
-        T* pos = pCurrAddPos;
-        if (pCurr && pos >= pCurr->cBuffer + N && pCurr->pNext) {
-            pos = pCurr->pNext->cBuffer;
-        }
-        return iterator(pos, nullptr);
-    }
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    uint32_t Size;
-};
 
 template <class T, class Alloc>
 class BSTArray {
@@ -1137,56 +1080,6 @@ namespace ns_AnimationSystemUtils_GetDynamicAnimationFilenameForSubgraphOnly {
 // src: PC_PDB_2019 0x1408037f0
 
 
-
-template <class T, class Allocator, unsigned int N>
-class BSTObjectArena : public Allocator {
-public:
-    struct Page {
-        T Entries[N];  // guessed name
-        Page* pNext;  // guessed name
-    };
-
-    struct Iterator {
-        Iterator(const T* apEntry, const Page* apPage) : pEntry(apEntry), pPage(apPage) {}
-        const T& operator*() const { return *pEntry; }
-        bool operator!=(const Iterator& arOther) const { return pEntry != arOther.pEntry; }
-        Iterator& operator++()
-        {
-            ++pEntry;
-            if (pEntry >= pPage->Entries + N) {
-                pPage = pPage->pNext;
-                if (pPage)
-                    pEntry = pPage->Entries;
-            }
-            return *this;
-        }
-        const T* pEntry;  // guessed name
-        const Page* pPage;  // guessed name
-    };
-
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena();
-
-    Iterator end() const
-    {
-        const T* pEntry = reinterpret_cast<const T*>(pCurrAddPos);
-        if (pCurr && pEntry >= pCurr->Entries + N && pCurr->pNext)
-            pEntry = pCurr->pNext->Entries;
-        return Iterator(pEntry, 0);
-    }
-    Iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? reinterpret_cast<const T*>(pCurrHeadPos) : 0, pHead);
-    }
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
-};
 
 class FixedLengthMemoryManagementPol {
 public:

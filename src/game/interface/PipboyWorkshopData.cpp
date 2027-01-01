@@ -684,11 +684,6 @@ template BSTScatterTableEntry<BSFixedStringCS, unsigned int (__cdecl*)(TESObject
 
 // @f4 0x140c4a580
 namespace ns_PipboyWorkshopData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class PipboyWorkshopData;
 
 void PipboyWorkshopData_dtor(PipboyWorkshopData* object);  // PipboyWorkshopData's destructor
@@ -699,10 +694,7 @@ void* ScalarDeletingDestructor(PipboyWorkshopData* object, unsigned int flags)
 {
     PipboyWorkshopData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

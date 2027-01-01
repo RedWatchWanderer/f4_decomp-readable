@@ -693,7 +693,7 @@ int hkVariableTweakingHelper_getBoolVariableIndex(int64_t *self,int64_t name)
   if ((name != 0) && (value2 = 0, 0 < (int)self[1])) {
     value3 = 0;
     do {
-      strCmp = (int)hkString_strCmp((uint64_t)(name), (uint64_t)(*(uint64_t *)(value3 + *self) & 0xfffffffffffffffe));
+      strCmp = (int)hkString_strCmp((uint64_t)(name), *(uint64_t *)(value3 + *self) & 0xfffffffffffffffe);
       if (strCmp == 0) {
         return value2;
       }
@@ -716,8 +716,8 @@ int hkVariableTweakingHelper_getIntVariableIndex(int64_t self,int64_t name)
   if ((name != 0) && (value2 = 0, 0 < ((fields::hkVariableTweakingHelper *)self)->m_intVariableInfo_m_size)) {
     value3 = 0;
     do {
-      strCmp = (int)hkString_strCmp((uint64_t)(name), (uint64_t)(*(uint64_t *)(value3 + *(int64_t *)&((fields::hkVariableTweakingHelper *)self)->m_intVariableInfo_m_data) &
-                                    0xfffffffffffffffe));
+      strCmp = (int)hkString_strCmp((uint64_t)(name), *(uint64_t *)(value3 + *(int64_t *)&((fields::hkVariableTweakingHelper *)self)->m_intVariableInfo_m_data) &
+                                    0xfffffffffffffffe);
       if (strCmp == 0) {
         return value2;
       }
@@ -740,8 +740,8 @@ int hkVariableTweakingHelper_getRealVariableIndex(int64_t self,int64_t name)
   if ((name != 0) && (value2 = 0, 0 < ((fields::hkVariableTweakingHelper *)self)->m_realVariableInfo_m_size)) {
     value3 = 0;
     do {
-      strCmp = (int)hkString_strCmp((uint64_t)(name), (uint64_t)(*(uint64_t *)(value3 + *(int64_t *)&((fields::hkVariableTweakingHelper *)self)->m_realVariableInfo_m_data) &
-                                    0xfffffffffffffffe));
+      strCmp = (int)hkString_strCmp((uint64_t)(name), *(uint64_t *)(value3 + *(int64_t *)&((fields::hkVariableTweakingHelper *)self)->m_realVariableInfo_m_data) &
+                                    0xfffffffffffffffe);
       if (strCmp == 0) {
         return value2;
       }
@@ -764,8 +764,8 @@ int hkVariableTweakingHelper_getVector4VariableIndex(int64_t self,int64_t name)
   if ((name != 0) && (value2 = 0, 0 < ((fields::hkVariableTweakingHelper *)self)->m_vector4VariableInfo_m_size)) {
     value3 = 0;
     do {
-      strCmp = (int)hkString_strCmp((uint64_t)(name), (uint64_t)(*(uint64_t *)(value3 + *(int64_t *)&((fields::hkVariableTweakingHelper *)self)->m_vector4VariableInfo_m_data) &
-                                    0xfffffffffffffffe));
+      strCmp = (int)hkString_strCmp((uint64_t)(name), *(uint64_t *)(value3 + *(int64_t *)&((fields::hkVariableTweakingHelper *)self)->m_vector4VariableInfo_m_data) &
+                                    0xfffffffffffffffe);
       if (strCmp == 0) {
         return value2;
       }
@@ -789,15 +789,15 @@ void hkVariableTweakingHelper_setTweakOn(int64_t *self,uint64_t variableName,uin
     *(uint8_t *)(*self + 9 + (int64_t)value1 * 0x10) = tweakOn;
     return;
   }
-  value1 = (int)hkVariableTweakingHelper_getRealVariableIndex((uint64_t)(self), (uint64_t)(variableName));
+  value1 = (int)hkVariableTweakingHelper_getRealVariableIndex((uint64_t)(self), variableName);
   if (value1 != -1) {
     *(uint8_t *)(self[4] + 0xc + (int64_t)value1 * 0x10) = tweakOn;
   }
-  value1 = (int)hkVariableTweakingHelper_getIntVariableIndex((uint64_t)(self), (uint64_t)(variableName));
+  value1 = (int)hkVariableTweakingHelper_getIntVariableIndex((uint64_t)(self), variableName);
   if (value1 != -1) {
     *(uint8_t *)(self[2] + 0xc + (int64_t)value1 * 0x10) = tweakOn;
   }
-  value1 = (int)hkVariableTweakingHelper_getVector4VariableIndex((uint64_t)(self), (uint64_t)(variableName));
+  value1 = (int)hkVariableTweakingHelper_getVector4VariableIndex((uint64_t)(self), variableName);
   if (value1 != -1) {
     *(uint8_t *)((int64_t)value1 * 0x20 + 0x18 + self[6]) = tweakOn;
   }

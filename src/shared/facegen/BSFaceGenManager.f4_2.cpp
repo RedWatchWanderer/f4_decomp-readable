@@ -11,10 +11,6 @@
 #include "types/NiCamera.h"
 
 // @f4 0x140678580  shared/facegen/BSFaceGenManager.cpp:277
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
 extern unsigned BSFaceGenUtils_QCustomizationBufferSize();
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -128,7 +124,5 @@ BSFaceGenManager::BSFaceGenManager()
     _InterlockedIncrement(&OwnCustomizationData.uiRefCount);
     MemoryContext context(77);
     size_t size = BSFaceGenUtils_QCustomizationBufferSize();
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    pCustomizationBuffer = MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 16, true);
+    pCustomizationBuffer = MemoryManager::Instance().Allocate(size, 16, true);
 }

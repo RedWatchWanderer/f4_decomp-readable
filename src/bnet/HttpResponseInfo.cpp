@@ -129,7 +129,7 @@ Object* bnet_HttpResponseInfo_ctor_FixedString(Object* apArg1, int apArg2, int a
 
 // @f4 0x14260e800
 struct Obj { char m_pad[1]; };
-Obj* bnet_HttpResponseInfo_GetAdditionalInformation(Obj* self) { return (Obj*)(self + 0x228); }
+Obj* bnet_HttpResponseInfo_GetAdditionalInformation(Obj* self) { return self + 0x228; }
 
 // @f4 0x14261d5b0
 struct UnkObject {

@@ -3101,10 +3101,10 @@ uint64_t Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(uint64_t, uint6
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(uint64_t self, uint64_t pheapAddr, uint64_t newSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(newSize >= value1)) {
+    const uint64_t oldSize = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(newSize >= oldSize)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(((newSize << 6) + value2), (value1 - newSize));
+        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(((newSize << 6) + value2), (oldSize - newSize));
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         if (!(newSize >= (value4 >> 1))) {
             Scaleform_ArrayDataBase_Reserve_StyledText(self, pheapAddr, newSize);

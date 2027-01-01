@@ -3,41 +3,22 @@
 #include "NiObject.h"
 #include <stddef.h>
 #include <intrin.h>
+#include "MemoryManager.h"
 
 // @f4 0x141ba71e0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:377
 namespace ns_NiSwitchNode_CreateClone {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
-extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 struct NiTPrimitiveArray_unsigned_int{char fields[0x12];unsigned short m_usSize;void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(unsigned short);};
-struct NiSwitchNode{char fields[0x140];unsigned short m_uFlags;unsigned m_iIndex;char rest[8];NiTPrimitiveArray_unsigned_int children;char tail[0xc];NiSwitchNode();static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,16,true);}void NiNode_CopyMembers(NiSwitchNode*,void*);NiSwitchNode* NiSwitchNode_CreateClone(void*);};
+struct NiSwitchNode{char fields[0x140];unsigned short m_uFlags;unsigned m_iIndex;char rest[8];NiTPrimitiveArray_unsigned_int children;char tail[0xc];NiSwitchNode();static void* operator new(size_t n){return MemoryManager::Instance().Allocate(n,16,true);}void NiNode_CopyMembers(NiSwitchNode*,void*);NiSwitchNode* NiSwitchNode_CreateClone(void*);};
 NiSwitchNode* NiSwitchNode::NiSwitchNode_CreateClone(void* kCloning){Context context(0x3b);NiSwitchNode* pkObject=new NiSwitchNode;pkObject->children.NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(children.m_usSize);NiNode_CopyMembers(pkObject,kCloning);pkObject->m_uFlags=m_uFlags;pkObject->m_iIndex=m_iIndex;return pkObject;}
 }   // namespace ns_NiSwitchNode_CreateClone
 
 // @f4 0x141ba74e0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:395
 namespace ns_NiSwitchNode_CreateObject {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -63,7 +44,7 @@ public:
 NiObject* NiSwitchNode::CreateObject()
 {
     MemoryContextScope context(59);
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0x170, 0x10, true);  // sizeof(NiSwitchNode)
+    void* memory = MemoryManager::Instance().Allocate(0x170, 0x10, true);  // sizeof(NiSwitchNode)
     if (memory) {
         return static_cast<NiSwitchNode*>(memory)->NiSwitchNode_ctor();
     }

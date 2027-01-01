@@ -17,7 +17,6 @@ namespace ns_DirectX_D3DX_BC6H_Decode {
 // src: DirectXTex (MIT, Microsoft) BC6HBC7.cpp, 2012 release: D3DX_BC6H::Decode
 
 namespace DirectX {
-
 typedef uint16_t HALF;
 
 namespace PackedVector {
@@ -66,7 +65,7 @@ private:
     } else {
       out = (uint16_t)input;
     }
-    *((uint16_t*)&h) = out;
+    *(&h) = out;
     return h;
   }
 };
@@ -187,7 +186,6 @@ inline int D3DX_BC6H::FinishUnquantize(int comp, bool bSigned)
 
 void D3DX_BC6H::Decode(bool bSigned, HDRColorA* pOut) const
 {
-
     size_t uStartBit = 0;
     uint8_t uMode = GetBits(uStartBit, 2);
     if(uMode != 0x00 && uMode != 0x01)
@@ -307,7 +305,6 @@ void D3DX_BC6H::Decode(bool bSigned, HDRColorA* pOut) const
         FillWithErrorColors( pOut );
     }
 }
-
 }
 }   // namespace ns_DirectX_D3DX_BC6H_Decode
 
@@ -1687,17 +1684,17 @@ float DirectX_D3DX_BC7_PerturbOne(const DirectX::D3DX_BC7* encoder, const Direct
     newEndPts = oldEndPts;
     DirectX_LDREndPntPair tmp_endPts(newEndPts);
     float fMinErr = fOldErr;
-    uint8_t* const resultChannel = do_b ? &newEndPts.B[ch] : &newEndPts.A[ch];
-    uint8_t* const trialChannel = do_b ? &tmp_endPts.B[ch] : &tmp_endPts.A[ch];
+    uint8_t* const pnew_c = do_b ? &newEndPts.B[ch] : &newEndPts.A[ch];
+    uint8_t* const ptmp_c = do_b ? &tmp_endPts.B[ch] : &tmp_endPts.A[ch];
 
     for (int step = 1 << (prec - 1); step; step >>= 1) {
         bool bImproved = false;
         int beststep = 0;
         for (int sign = -1; sign <= 1; sign += 2) {
-            const int tmp = int(*resultChannel) + sign * step;
+            const int tmp = int(*pnew_c) + sign * step;
             if (tmp < 0 || tmp >= (1 << prec))
                 continue;
-            *trialChannel = static_cast<uint8_t>(tmp);
+            *ptmp_c = static_cast<uint8_t>(tmp);
             const float fTotalErr = DirectX_D3DX_BC7_MapColors(encoder, pEP, aColors, np,
                                                uIndexMode, tmp_endPts, fMinErr);
             if (!(fTotalErr >= fMinErr)) {
@@ -1707,7 +1704,7 @@ float DirectX_D3DX_BC7_PerturbOne(const DirectX::D3DX_BC7* encoder, const Direct
             }
         }
         if (bImproved)
-            *resultChannel = static_cast<uint8_t>(int(*resultChannel) + beststep);
+            *pnew_c = static_cast<uint8_t>(int(*pnew_c) + beststep);
     }
     return fMinErr;
 }

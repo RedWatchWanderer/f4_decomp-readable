@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "BaseFormComponent.h"
 #include "TESForm.h"
+#include "MemoryManager.h"
 
 // @f4 0x1401471d0  shared/formcomponents/BGSSkinForm.cpp:25
 extern void* BGSSkinForm_vftable[];
@@ -35,7 +36,7 @@ void BGSSkinForm_ClearDataComponent()
 }
 
 // @f4 0x140147210  shared/formcomponents/BGSSkinForm.cpp:73
-class BGSSkinForm:public BaseFormComponent{public:void* pFormSkin;void CopyComponent(BaseFormComponent*);};void BGSSkinForm::CopyComponent(BaseFormComponent* value){BGSSkinForm* other=dynamic_cast<BGSSkinForm*>(value);if(other)pFormSkin=other->pFormSkin;}
+class BGSSkinForm:public BaseFormComponent{public:void* pFormSkin;void CopyComponent(BaseFormComponent*);};void BGSSkinForm::CopyComponent(BaseFormComponent* value){BGSSkinForm* pcopy=dynamic_cast<BGSSkinForm*>(value);if(pcopy)pFormSkin=pcopy->pFormSkin;}
 
 // @f4 0x140147260  shared/formcomponents/BGSSkinForm.cpp:123
 namespace ns_BGSSkinForm_InitComponent {
@@ -50,8 +51,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 void BGSSkinForm_InitComponent(uint64_t self, uint64_t apOwner)
 {
     uint32_t itempint;
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value101 != 0) {
+    const uint64_t oldFormSkin = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (oldFormSkin != 0) {
         const uint32_t value231 = *reinterpret_cast<const uint32_t*>(self + 0x8);
         itempint = value231;
         const uint64_t callResult361 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
@@ -108,11 +109,6 @@ extern "C" void* BGSSkinForm_GetFormSkinEditorID(TESForm* apForm)
 // @f4 0x1401473c0
 #pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 namespace ns_BGSSkinForm_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BaseFormComponent_DESTRUCTOR_DECLARED
 #define BaseFormComponent_DESTRUCTOR_DECLARED
 class BaseFormComponent {
@@ -125,10 +121,7 @@ BaseFormComponent* BGSSkinForm_scalar_deleting_dtor(BaseFormComponent* object, u
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -2,27 +2,11 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include <new>
-
-extern char MemoryManager_Instance_cbuffer[];       // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence; // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* buffer, unsigned* fence);
-};
+#include "MemoryManager.h"
 
 inline void* operator new(size_t size)
 {
-    return MemoryManager::GetSingleton().Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 template<class T>

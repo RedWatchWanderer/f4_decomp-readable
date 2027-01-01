@@ -1770,16 +1770,11 @@ extern "C" void hknpCharacterRigidBody_setPosition(hknpCharacterRigidBody* self,
     uint8_t* elem = base + (idx + idx * 8) * 0x10;
     hknpThreadSafetyCheck_releaseReadAccess(reinterpret_cast<uint8_t*>(sub) + 0x690);
     uint8_t transform[0x40];
-    __m128 v0 = _mm_load_ps(reinterpret_cast<const float*>(elem));
-    _mm_store_ps(reinterpret_cast<float*>(transform), v0);
-    __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(elem + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(transform + 0x10), v1);
-    __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(elem + 0x20));
-    _mm_store_ps(reinterpret_cast<float*>(transform + 0x20), v2);
-    __m128 v3 = _mm_load_ps(reinterpret_cast<const float*>(elem + 0x30));
-    _mm_store_ps(reinterpret_cast<float*>(transform + 0x30), v3);
-    __m128 v4 = _mm_load_ps(reinterpret_cast<const float*>(position));
-    _mm_store_ps(reinterpret_cast<float*>(transform + 0x30), v4);
+    _mm_store_ps(reinterpret_cast<float*>(transform), _mm_load_ps(reinterpret_cast<const float*>(elem)));
+    _mm_store_ps(reinterpret_cast<float*>(transform + 0x10), _mm_load_ps(reinterpret_cast<const float*>(elem + 0x10)));
+    _mm_store_ps(reinterpret_cast<float*>(transform + 0x20), _mm_load_ps(reinterpret_cast<const float*>(elem + 0x20)));
+    _mm_store_ps(reinterpret_cast<float*>(transform + 0x30), _mm_load_ps(reinterpret_cast<const float*>(elem + 0x30)));
+    _mm_store_ps(reinterpret_cast<float*>(transform + 0x30), _mm_load_ps(reinterpret_cast<const float*>(position)));
     hknpWorld_setBodyTransform(self->m_world, static_cast<uint32_t>(self->m_bodyId), transform, hknpActivationBehavior::ACTIVATE);
 }
 }   // namespace ns_hknpCharacterRigidBody_setPosition
@@ -1841,8 +1836,8 @@ struct vc0 {
 
 void hknpCharacterRigidBody_onCollisionDetectedForwarder(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->onCollisionDetected();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->onCollisionDetected();
 }
 
 // @f4 0x141a728c0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:633
@@ -3553,9 +3548,9 @@ void hknpThreadSafetyCheck_releaseReadAccess(void*);
 void* hknpCharacterRigidBody_isActive(hknpCharacterRigidBody* apArg1, hkBool* apArg2)
 {
     hknpWorld* value = apArg1->m_world;
-    __int64 value2 = (__int64)apArg1->m_bodyId;
+    __int64 bodyId = (__int64)apArg1->m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess(apArg1->m_world->m_threadSafetyCheck, apArg2);
-    Object3* value3 = (Object3*)((uint8_t*)value->m_bodyManager_m_bodies_m_data + (value2 * 144));
+    Object3* value3 = (Object3*)((uint8_t*)value->m_bodyManager_m_bodies_m_data + (bodyId * 144));
     hknpThreadSafetyCheck_releaseReadAccess(value->m_threadSafetyCheck);
     if ((value3->m40 & 8) == 0)
     {

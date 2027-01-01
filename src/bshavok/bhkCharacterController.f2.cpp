@@ -617,7 +617,7 @@ void bhkCharacterController::HandleBumpedObject(const hknpCharacterObjectInterac
 
 	ScatterTable& expirationTable = BumpedBodyIdExpirationTable;
 	float foundVal = 0.0f;
-	if (GetAtInner(expirationTable, (unsigned int)body->m_id.m_value, foundVal) && foundVal == 3.402823466e38f)
+	if (GetAtInner(expirationTable, body->m_id.m_value, foundVal) && foundVal == 3.402823466e38f)
 		arOutput.m_objectImpulse.m_quad = _mm_setzero_ps();
 
 	{
@@ -626,7 +626,7 @@ void bhkCharacterController::HandleBumpedObject(const hknpCharacterObjectInterac
 		};
 		NoOpPreviousValueFunctor functor;
 		float expirationValue = 3.402823466e38f;
-		unsigned int storedKey = (unsigned int)body->m_id.m_value;
+		unsigned int storedKey = body->m_id.m_value;
 		unsigned int insertHash;
 		BSCRC32::GenerateCRC(insertHash, storedKey, 0);
 		unsigned int hashCopy = insertHash;

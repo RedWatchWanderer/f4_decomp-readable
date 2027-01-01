@@ -151,20 +151,13 @@ void BSOcclusionShape_SetAdjustedViewPlanes(void* aViewPlanes, void* aViewPos)
 // @f4 0x141cbfb10
 extern "C" void* NiRefObject_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 
 extern "C" void* BSOcclusionShape_scalar_deleting_dtor(void* self, uint8_t flags)
 {
     *(void**)self = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, true);
+        MemoryManager::Instance().Deallocate(self, true);
     }
     return self;
 }

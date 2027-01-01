@@ -34,6 +34,7 @@
 #include "enums/BSContainer.h"
 #include "types/hkRefCountedProperties.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x14005b720  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
 namespace ns_hkMath_clamp_int_int_int_CellHfCollision {
@@ -447,21 +448,21 @@ uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
     if (value61 != 0) {
-        const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
-        if (value151 != 0) {
+        const uint64_t oldCollisionObject = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
+        if (oldCollisionObject != 0) {
             *reinterpret_cast<uint64_t*>(value61 + 0x100) = 0;
-            const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value151 + 0x8)->fetch_sub(1) - 1);
+            const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldCollisionObject + 0x8)->fetch_sub(1) - 1);
             if (atomicValue381 == 0) {
-                const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value151);
-                reinterpret_cast<NiRefObject*>(value151)->DeleteThis();
+                const uint64_t value441 = *reinterpret_cast<const uint64_t*>(oldCollisionObject);
+                reinterpret_cast<NiRefObject*>(oldCollisionObject)->DeleteThis();
             }
         }
-        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
-        if (value501 != 0) {
-            const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value501 + 0x10);
+        const uint64_t collisionObject = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
+        if (collisionObject != 0) {
+            const uint64_t value621 = *reinterpret_cast<const uint64_t*>(collisionObject + 0x10);
             if (value621 != value61) {
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501);
-                reinterpret_cast<NiCollisionObject*>(value501)->SetSceneGraphObject(value61);
+                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(collisionObject);
+                reinterpret_cast<NiCollisionObject*>(collisionObject)->SetSceneGraphObject(value61);
             }
         }
     }
@@ -2770,11 +2771,6 @@ RefCell42a* NiPointer_NiCollisionObject_operator_assign(RefCell42a* self, RefCou
 // @f4 0x14005ee40
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
 namespace ns_NiPointer_bhkNPCollisionObject_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
 class NiRefObject {
@@ -2792,10 +2788,7 @@ NiRefObject** NiPointer_bhkNPCollisionObject_scalar_deleting_dtor(NiRefObject** 
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2827,13 +2820,9 @@ extern "C" {
 extern const uint8_t CellHfCollision_vftable;
 extern const uint8_t NiRefObject_vftable;
 extern long NiRefObject_ms_uiObjects;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void CellHfCollision_Kill(void* object);
 void BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor(void* member);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
-void MemoryManager_Deallocate(void* heap, void* object, uint32_t flags);
 }
 
 // src: CellHfCollision and NiRefObject vtables identify the deleting destructor.
@@ -2846,9 +2835,7 @@ void* DestroyCellHfCollision(void* object, uint32_t flags)
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2902,10 +2889,6 @@ hkArr* target(hkArr* self, uint32_t flags) {
 namespace ns_NiRefObject_scalar_deleting_dtor {
 extern char NiRefObject_vftable;
 extern long NiRefObject_ms_uiObjects;
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
 class NiRefObject {
@@ -2920,10 +2903,7 @@ NiRefObject* NiRefObject::NiRefObject_scalar_deleting_dtor(int flags)
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

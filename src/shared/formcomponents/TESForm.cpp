@@ -1902,20 +1902,20 @@ extern Entry formEnumString_0_pFormString[];
 
 uint32_t TESForm_GetFormTypeFromString(const char* apFormTypeString)
 {
-    uint32_t result = 0;
+    uint32_t eresult = 0;
     if (apFormTypeString != 0)
     {
         uint32_t i = 0;
         Entry* entry = formEnumString_0_pFormString;
-        while (i < 0x9f && result == 0)
+        while (i < 0x9f && eresult == 0)
         {
             if (_stricmp(apFormTypeString, entry->name) == 0)
-                result = i;
+                eresult = i;
             ++i;
             ++entry;
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESForm_GetFormTypeFromString
 
@@ -3314,8 +3314,8 @@ void TESForm_CopyAllComponents(uint64_t self,uint64_t apCopy)
 
   FormComponentCollection_ctor((uint64_t)(components));
   FormComponentCollection_ctor((uint64_t)(copyComponents));
-  FormComponentCollection_InitFormComponentArray((uint64_t)(components),(uint64_t)(self));
-  FormComponentCollection_InitFormComponentArray((uint64_t)(copyComponents),(uint64_t)(apCopy));
+  FormComponentCollection_InitFormComponentArray((uint64_t)(components),self);
+  FormComponentCollection_InitFormComponentArray((uint64_t)(copyComponents),apCopy);
   FormComponentCollection_CopyAllComponents((uint64_t)(components),(uint64_t)(copyComponents));
   FormComponentCollection_dtor((uint64_t)(copyComponents));
   FormComponentCollection_dtor((uint64_t)(components));
@@ -3748,14 +3748,14 @@ void TESForm::FreeFormBuffer()
     uint8_t *self = (uint8_t *)this;
     struct { uint32_t v; } w_v1;
 
-    uint8_t *v2 = TESForm_pFormBuffer;
+    uint8_t *oldFormBuffer = TESForm_pFormBuffer;
     bool v4 = MemoryManager_Instance_uiinitFence != 2;
     w_v1.v = etMemContextS;
     etMemContextS = 0x62;
     if (v4) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v2), false);
+    ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldFormBuffer), false);
     etMemContextS = w_v1.v;
     TESForm_pFormBuffer = nullptr;
 }
@@ -4154,18 +4154,18 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BGSTypedFormValuePair_Clear(int64_t *arpPairs)
 
 {
-  int64_t *value1 = (int64_t *)*arpPairs;
-  if (value1 != nullptr) {
-    if (*value1 != 0) {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
-      *(uint32_t *)(value1 + 2) = 0;
+  int64_t *pairs = (int64_t *)*arpPairs;
+  if (pairs != nullptr) {
+    if (*pairs != 0) {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(pairs));
+      *(uint32_t *)(pairs + 2) = 0;
     }
-    BSTArrayBase_dtor((uint64_t)(value1 + 2));
-    BSTArrayHeapAllocator_dtor((uint64_t)(value1));
+    BSTArrayBase_dtor((uint64_t)(pairs + 2));
+    BSTArrayHeapAllocator_dtor((uint64_t)(pairs));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(pairs),(uint64_t)(0));
     *arpPairs = 0;
     return;
   }
@@ -5246,9 +5246,9 @@ struct LoadTask { void* vtable; char pad[0x58]; };
 LoadTask* BSVMLoadTask_ctor(LoadTask* self, void* apBuffer, unsigned int auiBufferSize, void* akObjHandle, void* apDestFile, char abReference)
 {
     IOTask_ctor(self, abReference != 0, true);
-    *(void* *)&((fields::BSVMLoadTask *)self)->pBuffer = apBuffer;
+    *&((fields::BSVMLoadTask *)self)->pBuffer = apBuffer;
     self->vtable = BSVMLoadTask_vftable;
-    *(void* *)&((fields::BSVMLoadTask *)self)->pDestFile = apDestFile;
+    *&((fields::BSVMLoadTask *)self)->pDestFile = apDestFile;
     *(void* *)&((fields::BSVMLoadTask *)self)->uiBufferSize = (void*)(uint64_t)auiBufferSize;
     *(void* *)&((fields::BSVMLoadTask *)self)->kObjHandle = akObjHandle;
     return self;
@@ -6388,9 +6388,9 @@ void TESFileContainer_RemoveLast(uint64_t self)
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((value2 - 1)) * 8));
+    const uint32_t numElements = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
+    const uint64_t elements = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(elements + (static_cast<uint64_t>((numElements - 1)) * 8));
     const uint64_t callResult1 = TESFileArray_Remove(value1, value4);
     *reinterpret_cast<uint64_t*>(self) = callResult1;
 }

@@ -568,7 +568,7 @@ void ThirdPersonState::SearchForClosestCollisionPoint(NiPoint3& arCasterOrigin, 
         const float highHeading = arTargetAngles.z + 3.7f;
         const float lowPitch = arTargetAngles.x - 0.2f;
         const float highPitch = arTargetAngles.x + 0.2f;
-        const float fCastDist = fCameraDist + 8.0f;
+        const float searchLength = fCameraDist + 8.0f;
         dirs[0] = NearestHitDir;
         for (uint32_t i = 1; i < 3; ++i) {
             const float heading = BSRandom::Float(lowHeading, highHeading);
@@ -577,7 +577,7 @@ void ThirdPersonState::SearchForClosestCollisionPoint(NiPoint3& arCasterOrigin, 
             dirs[i] = NiPoint3(sinf(heading) * fCosPitch, cosf(heading) * fCosPitch, sinf(pitch));
         }
         for (uint32_t i = 0; i < 3; ++i) {
-            NiPoint3 castPos = arCasterOrigin + dirs[i] * fCastDist;
+            NiPoint3 castPos = arCasterOrigin + dirs[i] * searchLength;
             if (CameraCaster::CastRay(apWorld, arCasterOrigin, castPos))
                 hits[numHits++] = castPos;
         }

@@ -21,7 +21,7 @@ void png_set_sig_bytes(void* aThis, int aByteCount)
         uint8_t value = (uint8_t)aByteCount;
         if (aByteCount < 0)
             value = 0;
-        *(uint8_t*)((uint8_t*)aThis + 0x275) = value;
+        *((uint8_t*)aThis + 0x275) = value;
     }
 }
 
@@ -219,7 +219,7 @@ int png_muldiv_warn(uint64_t a1,int a2,int a3,int a4)
         if (a3 == 0) {
             return 0;
         }
-        v1 = (double)floor(((double)a2 * (double)a3) / (double)a4 + 0.5) ;
+        v1 = floor(((double)a2 * (double)a3) / (double)a4 + 0.5) ;
         if ((v1 <= 2147483647.0) && (-2147483648.0 <= v1)) {
             return (int)v1;
         }
@@ -489,9 +489,8 @@ void png_destroy_info_struct(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>(arg2);
             if (value311 != 0) {
                 png_info_destroy(arg1, value311, arg3, arg4);
-                const uint64_t value471 = *reinterpret_cast<const uint64_t*>(arg1 + 0x430);
                 const uint64_t value541 = *reinterpret_cast<const uint64_t*>(arg1 + 0x440);
-                png_destroy_struct_2(value311, value541, value471);
+                png_destroy_struct_2(value311, value541, *reinterpret_cast<const uint64_t*>(arg1 + 0x430));
                 *reinterpret_cast<uint64_t*>(arg2) = 0;
             }
         }

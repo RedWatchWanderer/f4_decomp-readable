@@ -5,11 +5,8 @@
 #include "BSFixedString.h"
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 extern __declspec(thread) int32_t etMemContextS; // allocation context of the current thread
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 MemoryManager* MemoryManager_Instance();
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -18,9 +15,7 @@ inline void operator delete(void*, void*) {}
 
 inline void* AllocA(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 inline void* AllocH(size_t size) { return AllocateDefaultAlignedBytes(size); }
 inline void* AllocM(size_t size)

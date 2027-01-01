@@ -38,16 +38,16 @@ uint64_t * Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic(uint64_t *self,in
   }
   self[3] = value1;
   if (mem1 != 0) {
-    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(self), (uint64_t)(mem1), (uint64_t)(size1));
+    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(self), (uint64_t)(mem1), size1);
   }
   if (mem2 != 0) {
-    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(self), (uint64_t)(mem2), (uint64_t)(size2));
+    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(self), (uint64_t)(mem2), size2);
   }
   if (mem3 != 0) {
-    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(self), (uint64_t)(mem3), (uint64_t)(size3));
+    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(self), (uint64_t)(mem3), size3);
   }
   if (mem4 != 0) {
-    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(self), (uint64_t)(mem4), (uint64_t)(size4));
+    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(self), (uint64_t)(mem4), size4);
   }
   return self;
 }

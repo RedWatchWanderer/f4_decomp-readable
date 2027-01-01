@@ -71,7 +71,6 @@ void bhkTelekinesisListener_SubscribeForContacts(__int64 apColObj)
 {
     __int64 value4;
     unsigned int value5;
-    __int64 value6;
     __int64 value7;
     __int64 accessWorld = bhkNPCollisionObject_AccessWorld();
     __int64 value3 = accessWorld;
@@ -86,11 +85,10 @@ void bhkTelekinesisListener_SubscribeForContacts(__int64 apColObj)
         }
         hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(hknpWorld_getEventSignal_hknpBodyId(value3, hknpEventType::CONTACT_IMPULSE, (unsigned int)*(int*)bhkNPCollisionObject_GetBodyId(apColObj, (__int64)&value7)), (__int64)bhkTelekinesisListener_onContactImpulseEvent_address, (__int64)"bhkTelekinesisListener");
         if (value4 != 0) {
-            value6 = value4;
             if (value5 == 0) {
-                hknpBSWorld_unmarkForRead(value6);
+                hknpBSWorld_unmarkForRead(value4);
             } else {
-                hknpBSWorld_unmarkForWrite(value6);
+                hknpBSWorld_unmarkForWrite(value4);
             }
         }
     }

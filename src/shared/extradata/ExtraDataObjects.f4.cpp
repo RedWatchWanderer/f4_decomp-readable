@@ -101,10 +101,6 @@ ExtraAnimGraphManager::~ExtraAnimGraphManager() { spAnimGraphMgr.Reset(); }
 
 // @f4 0x1400b8170  shared/extradata/ExtraDataObjects.cpp:873
 namespace ns_ExtraTeleport_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 void DoorTeleportData_dtor(DoorTeleportData* a_data);
 
 class BSExtraData
@@ -129,20 +125,13 @@ ExtraTeleport::~ExtraTeleport()
     DoorTeleportData* data = pTeleportData;
     if (data) {
         DoorTeleportData_dtor(data);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
 }
 }   // namespace ns_ExtraTeleport_dtor
 
 // @f4 0x1400b8270  shared/extradata/ExtraDataObjects.cpp:901
 namespace ns_ExtraMapMarker_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 void MapMarkerData_dtor(DoorTeleportData* a_data);
 
 class BSExtraData
@@ -167,20 +156,13 @@ ExtraMapMarker::~ExtraMapMarker()
     DoorTeleportData* data = teleportData;
     if (data) {
         MapMarkerData_dtor(data);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
 }
 }   // namespace ns_ExtraMapMarker_dtor
 
 // @f4 0x1400b8f70  shared/extradata/ExtraDataObjects.cpp:1410
 namespace ns_ExtraRagDollData_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 void RagDollData_dtor(DoorTeleportData* a_data);
 
 class BSExtraData
@@ -205,10 +187,7 @@ ExtraRagDollData::~ExtraRagDollData()
     DoorTeleportData* data = teleportData;
     if (data) {
         RagDollData_dtor(data);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
 }
 }   // namespace ns_ExtraRagDollData_dtor
@@ -451,12 +430,7 @@ void ExtraReservedMarkers::SetMarkerReserved(unsigned int auiMarkerIndex, Actor*
 // @f4 0x1400b9930  shared/extradata/ExtraDataObjects.cpp:1648
 namespace ns_ExtraRunOncePacks_AddRunOncePack {
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int etMemContextS;
-
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool zeroed);
 
 class TESPackage;
 struct RunOncePackage {
@@ -496,9 +470,7 @@ struct AllocationTagScope {
 
 static void* AllocateNode()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 16, 0, false);
+    return MemoryManager::Instance().Allocate(16, 0, false);
 }
 
 void ExtraRunOncePacks::AddRunOncePack(TESPackage* apPack, bool acDay)
@@ -1225,10 +1197,7 @@ void ExtraReflectorRefs::AddReference(TESObjectREFR* apRef)
 
 // @f4 0x1400bcae0  shared/extradata/ExtraDataObjects.cpp:2911
 namespace ns_ExtraSavedAnimation_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-inline void Free(void* p) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); MemoryManager_Instance_cbuffer.Deallocate(p, false); }
+inline void Free(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 struct BGSLoadGameSubBuffer { void* p; ~BGSLoadGameSubBuffer() { Free(p); p = 0; } };
 // src: RTTI
 struct BSExtraData { virtual ~BSExtraData() {} BSExtraData* next; unsigned short flags; unsigned char type; };
@@ -1240,10 +1209,7 @@ ExtraSavedAnimation::~ExtraSavedAnimation() {}
 
 // @f4 0x1400bcbe0  shared/extradata/ExtraDataObjects.cpp:2926
 namespace ns_ExtraSavedHavokData_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-inline void Free(void* p) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); MemoryManager_Instance_cbuffer.Deallocate(p, false); }
+inline void Free(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 struct BGSLoadGameSubBuffer { void* p; ~BGSLoadGameSubBuffer() { Free(p); p = 0; } };
 // src: RTTI
 struct BSExtraData { virtual ~BSExtraData() {} BSExtraData* next; unsigned short flags; unsigned char type; };
@@ -1671,25 +1637,6 @@ void ExtraGuardedRefData::RemoveGuard(Actor* apActor)
 
 // @f4 0x1400be7d0  shared/extradata/ExtraDataObjects.cpp:3355
 namespace ns_ExtraSayTopicInfoOnceADay_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 struct SayOnceTopicInfos;
 
 void BSSimpleList_SayOnceTopicInfos_dtor(BSSimpleList<SayOnceTopicInfos*>* pList);
@@ -1699,7 +1646,7 @@ inline void DeleteNode(BSSimpleList<SayOnceTopicInfos*>* pNode)
     if (pNode)
     {
         BSSimpleList_SayOnceTopicInfos_dtor(pNode);
-        MemoryManager::GetSingleton().Deallocate(pNode, false);
+        MemoryManager::Instance().Deallocate(pNode, false);
     }
 }
 
@@ -1745,7 +1692,7 @@ ExtraSayTopicInfoOnceADay::~ExtraSayTopicInfoOnceADay()
     {
         SayOnceTopicInfos* pinfo = pList->m_item;
         RemoveHead(pList);
-        MemoryManager::GetSingleton().Deallocate(pinfo, false);
+        MemoryManager::Instance().Deallocate(pinfo, false);
     }
 
     DeleteNode(pListofSaidOnceTopicInfos);
@@ -2933,10 +2880,6 @@ void ExtraPromotedRef::ExtraPromotedRef_RemoveOwner(TESForm* apOwner)
 
 // @f4 0x1400c07f0  shared/extradata/ExtraDataObjects.cpp:4016
 namespace ns_ExtraAnimationSequencer_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 void BGSAnimationSequencer_dtor(DoorTeleportData* a_data);
 
 class BSExtraData
@@ -2961,10 +2904,7 @@ ExtraAnimationSequencer::~ExtraAnimationSequencer()
     DoorTeleportData* data = teleportData;
     if (data) {
         BGSAnimationSequencer_dtor(data);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
 }
 }   // namespace ns_ExtraAnimationSequencer_dtor
@@ -2983,16 +2923,9 @@ public:
     static void* GlobalAllocate(size_t auiSize);
 };
 
-// The engine heap and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
+    return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -3126,10 +3059,6 @@ void ExtraTextDisplayData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x1400c3b10  shared/extradata/ExtraDataObjects.cpp:4881
 namespace ns_ExtraDecalGroup_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 void BGSDecalGroup_dtor(DoorTeleportData* a_data);
 
 class BSExtraData
@@ -3154,10 +3083,7 @@ ExtraDecalGroup::~ExtraDecalGroup()
     DoorTeleportData* data = teleportData;
     if (data) {
         BGSDecalGroup_dtor(data);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
 }
 }   // namespace ns_ExtraDecalGroup_dtor
@@ -4300,27 +4226,6 @@ void ExtraRadioRepeater::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x1400c6df0  shared/extradata/ExtraDataObjects.cpp:6165
 namespace ns_ExtraObjectBreakable_InitializeBreakableData {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
@@ -4544,7 +4449,7 @@ public:
     ExtraObjectBreakable();
     virtual ~ExtraObjectBreakable();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
+    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* apMemory);
 
     static void InitializeBreakableData(TESObjectREFR& arRef);

@@ -540,9 +540,8 @@ void Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_PageMH(Object* apThis, u
 	info->Node = 0;
 	info->UsableSize = 0;
 	unsigned __int64 k182 = Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(&apThis->k18);
-	unsigned __int64 v0 = k182;
 	info->Page = page;
-	info->UsableSize = v0;
+	info->UsableSize = k182;
 }
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_PageMH
 

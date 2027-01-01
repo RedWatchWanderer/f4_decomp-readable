@@ -266,9 +266,9 @@ void NiParticleSystem_SaveBinary(Writer* self, Serializer* serializer)
 {
     NiParticles_SaveBinary(self);
 
-    uint8_t flag = self->m_bWorldSpace;
+    uint8_t bWorldSpace = self->m_bWorldSpace;
     Stream* stream = serializer->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->vtable->DoWrite(stream, &flag, 1);
+    stream->m_uiAbsoluteCurrentPos += stream->vtable->DoWrite(stream, &bWorldSpace, 1);
 
     uint32_t value = self->m_kModifierList_m_kAllocator;
     stream = serializer->m_pkOstr;
@@ -1774,10 +1774,6 @@ RefCell42a* NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2(RefCell4
 
 // @f4 0x141c58450
 namespace ns_NiParticleSystem_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 struct ParticleSystemBase_NiParticles_dtor {
     ~ParticleSystemBase_NiParticles_dtor() throw();
     char reserved[0x170];
@@ -1791,10 +1787,7 @@ struct ParticleState_NiTPointerListBase_RemoveAll_NiPSysModifier {
 // src: RTTI
 struct NiParticleSystem : ParticleSystemBase_NiParticles_dtor {
     static void operator delete(void* memory) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(memory, true);
+        MemoryManager::Instance().Deallocate(memory, true);
     }
 
     void* NiParticleSystem_scalar_deleting_dtor(unsigned int flags);

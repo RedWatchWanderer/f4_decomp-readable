@@ -38,8 +38,8 @@ struct vc0 {
 
 void hkbInternal_hks_Debugger_OnRuntimeProfileStats(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->OnRuntimeProfileStatsCallBack();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->OnRuntimeProfileStatsCallBack();
 }
 
 // @f4 0x141a130b0  Havok/script/vm/debugger/Debugger.cpp:229
@@ -1174,12 +1174,12 @@ void hkbInternal_hks_netTransport_testBufferOverFlow(netTransport* self,uint64_t
   uint64_t allocate;
 
   if (self->m_recvBufferSize < reqSize) {
-    allocate = hkbInternal_hks_Debugger_Allocate((uint64_t)(self->m_parent), (uint64_t)(0), (uint64_t)(0), (uint64_t)(reqSize));
+    allocate = hkbInternal_hks_Debugger_Allocate((uint64_t)(self->m_parent), (uint64_t)(0), (uint64_t)(0), reqSize);
     if (self->m_recvBuffer != 0) {
-      if (copyContents != '\0') {
-        memcpy((void *)(allocate), (const void *)(self->m_recvBuffer), (size_t)(self->m_recvBufferSize));
+      if (copyContents) {
+        memcpy((void *)(allocate), (const void *)(self->m_recvBuffer), self->m_recvBufferSize);
       }
-      hkbInternal_hks_Debugger_Allocate((uint64_t)(self->m_parent), (uint64_t)(self->m_recvBuffer), (uint64_t)(self->m_recvBufferSize), (uint64_t)(0));
+      hkbInternal_hks_Debugger_Allocate((uint64_t)(self->m_parent), (uint64_t)(self->m_recvBuffer), self->m_recvBufferSize, (uint64_t)(0));
     }
     self->m_recvBuffer = reinterpret_cast<char*>(allocate);
     self->m_recvBufferSize = reqSize;
@@ -1407,8 +1407,8 @@ int hkbInternal_hks_netTransportTCPIP_CheckForNewClient(netTransportTCPIP* apArg
     int result2 = hkbInternal_hks_netTransportTCPIP_isInvalidSocket(result);
     if (result2 != 0)
     {
-        int result3 = hkbInternal_hks_netTransportTCPIP_getNetworkErrorCode(apArg1);
-        if (result3 != 0x2733)
+        int networkErrorCode = hkbInternal_hks_netTransportTCPIP_getNetworkErrorCode(apArg1);
+        if (networkErrorCode != 0x2733)
         {
             int result4 = hkbInternal_hks_netTransportTCPIP_isInvalidSocket(apArg1->m_sock);
             if (result4 != 0)
@@ -1876,9 +1876,9 @@ void hkbInternal_LuaPlus_ReportBadArgument(layout::hkbInternal_lua_State* L,uint
     tolstring = 0;
   }
   else {
-    tolstring = hkbInternal_hks_obj_tolstring((uint64_t)(L), (uint64_t)(value2), (uint64_t)(0));
+    tolstring = hkbInternal_hks_obj_tolstring((uint64_t)(L), value2, (uint64_t)(0));
   }
-  hkbInternal_LuaPlus_ReportStackTrace((uint64_t)(L), (uint64_t)(tolstring));
+  hkbInternal_LuaPlus_ReportStackTrace((uint64_t)(L), tolstring);
   L->m_apistack.top = reinterpret_cast<layout::hkbInternal_HksObject*>(reinterpret_cast<int64_t>(L->m_apistack.top) - 0x10);
 }
 
@@ -3596,7 +3596,7 @@ extern uint64_t hkbInternal_allocateFile(uint64_t, uint64_t);
 
 void hkbInternal_hksf_wrapFileHandle(uint64_t file,uint64_t allocator,uint64_t allocatorUD)
 {
-  uint64_t *value1 = (uint64_t *)hkbInternal_allocateFile((uint64_t)(allocator), (uint64_t)(allocatorUD));
+  uint64_t *value1 = (uint64_t *)hkbInternal_allocateFile(allocator, allocatorUD);
   *value1 = file;
 }
 

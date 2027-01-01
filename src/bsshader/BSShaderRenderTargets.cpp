@@ -229,13 +229,13 @@ void BSShaderRenderTargets_Create() {
             ++k;
         BSShaderRenderTargets_saoZMipCount = k > 5 ? 5 : k;
         for (unsigned i = 0; i < BSShaderRenderTargets_saoZMipCount; ++i) {
-            unsigned h = height >> i;
+            unsigned currHeight = height >> i;
             unsigned currWidth = width >> i;
-            if (!h || !currWidth) {
+            if (!currHeight || !currWidth) {
                 BSShaderRenderTargets_saoZMipCount = i;
                 break;
             }
-            BSGraphics_RenderTargetProperties t(currWidth, h, 41, 0, 1, 0, 0, -1, 0, false);
+            BSGraphics_RenderTargetProperties t(currWidth, currHeight, 41, 0, 1, 0, 0, -1, 0, false);
             t.iMipLevel = (int)i;
             t.uiTextureTarget = 40;
             t.Create(41 + i);

@@ -1432,12 +1432,12 @@ void Grid::BSNavmeshGrid_GetGridRowAndColumn(const NiPoint3* aLoc, int* apRetRow
 {
     float nx = (aLoc->x - GridBoundsMin_x) / cellW;
     float ny = (aLoc->y - GridBoundsMin_y) / cellH;
-    int x = (int)(float)floor(nx);
+    int x = (int)floor(nx);
     int cx = count - 1;
     if (x <= count - 1)
         cx = x < 0 ? 0 : x;
     *apRetCol = cx;
-    int y = (int)(float)floor(ny);
+    int y = (int)floor(ny);
     int last = count - 1;
     if (y > last)
         *apRetRow = last;

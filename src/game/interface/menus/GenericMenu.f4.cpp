@@ -19,6 +19,7 @@
 #include "types/HUDModeType.h"
 #include "types/IUIMessageData.h"
 #include "enums/UserEvents.h"
+#include "MemoryManager.h"
 
 // @f4 0x140b33280  game/interface/menus/GenericMenu.cpp:64
 #pragma push_macro("SF_INLINE")
@@ -327,35 +328,13 @@ public:
     uint32_t saved;
 };
 
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // The compiler of console scripts.  src: PC_PDB_2019 (class name)
 class ScriptCompiler {
 public:
     // src: PC_PDB_2019 (bound name)
     ScriptCompiler();
     // The game's heap.  src: reasoned
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void*) {}
     uint8_t pad00;
 };

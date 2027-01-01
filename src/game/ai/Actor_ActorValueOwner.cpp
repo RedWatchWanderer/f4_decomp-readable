@@ -995,9 +995,8 @@ void ActorValueStorage_ClearBaseValues(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_ClearCachedActorValues(Actor* self, uint8_t abResetBaseValues)
 {
-    AIProcess* value1 = self->pCurrentProcess;
-    if (value1 != 0) {
-        AIProcess_ClearCachedActorValues(value1);
+    if (self->pCurrentProcess != 0) {
+        AIProcess_ClearCachedActorValues(self->pCurrentProcess);
     }
     if (abResetBaseValues != 0) {
         ActorValueStorage_ClearBaseValues((reinterpret_cast<char*>(&self->AVStorage)));
@@ -1323,11 +1322,9 @@ void Actor_APModifiedCallback(unsigned __int64 apActor, unsigned __int64 arInfo,
 {
 	Actor_CheckActorValueDamaged_float();
 	unsigned __int64 notifyOfActorValueChanged = Actor_NotifyOfActorValueChanged(apActor, arInfo);
-	unsigned __int64 v0 = notifyOfActorValueChanged;
 	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(apActor);
-	if ((unsigned char)actorInPowerArmor)
+	if (actorInPowerArmor)
 	{
-	unsigned __int64 v1 = actorInPowerArmor;
 	PowerArmor_HandleActionPointsModified(apActor, afOriginalValue, afDelta);
 	}
 }
@@ -1460,10 +1457,8 @@ extern char* pPlayer;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_ExperienceModifiedCallback(char* apActor, char* arInfo, float afOriginalValue, float afDelta, Actor*)
 {
-    char* value1 = TESObjectREFR_pPlayerRefr;
-    if (apActor == value1) {
-        char* value2 = pPlayer;
-        PlayerCharacter_OnExperienceModified(value2, afOriginalValue, afDelta);
+    if (apActor == TESObjectREFR_pPlayerRefr) {
+        PlayerCharacter_OnExperienceModified(pPlayer, afOriginalValue, afDelta);
     }
     Actor_NotifyOfActorValueChanged(apActor, arInfo);
 }
@@ -1497,9 +1492,9 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
         int64_t index = 4;
         do {
             uint8_t *self = *v9;
-            MagicItem *v4;
+            MagicItem *activeEffectList;
             uint64_t v2;
-            if (((self != nullptr) && (v4 = *(MagicItem **)(self + 0x28), v4 != nullptr)) && (v2 = (*(uint64_t (**)(MagicItem *))(*(int64_t *)v4 + 0x348))(v4), (int)v2 == 2)) {
+            if (((self != nullptr) && (activeEffectList = *(MagicItem **)(self + 0x28), activeEffectList != nullptr)) && (v2 = (*(uint64_t (**)(MagicItem *))(*(int64_t *)activeEffectList + 0x348))(activeEffectList), (int)v2 == 2)) {
                 uint8_t *instance = BSTSingletonImplicit_ActorValue_QInstance();
                 if (MagicItem_HasActorValueEffect(*(uint8_t **)(self + 0x28), *(uint8_t **)(instance + 0x270))) {
                     MagicCaster_InterruptCast(self, false);
@@ -1515,17 +1510,17 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
     }
     else {
         if (!(afDelta >= 0.0f)) {
-            MagicItem *v4 = (MagicItem *)reinterpret_cast<MagicTarget*>(apActor + 0x110)->GetActiveEffectList();
-            if (v4 != nullptr) {
-                ++v4->busy;
-                uint8_t **it = v4->begin();
-                uint8_t **end = v4->end();
+            MagicItem *activeEffectList = (MagicItem *)reinterpret_cast<MagicTarget*>(apActor + 0x110)->GetActiveEffectList();
+            if (activeEffectList != nullptr) {
+                ++activeEffectList->busy;
+                uint8_t **it = activeEffectList->begin();
+                uint8_t **end = activeEffectList->end();
                 if (it != end) {
                     do {
-                        if ((uint8_t *)*it != nullptr) {
-                            layout::EffectSetting* effectSetting = ActiveEffect_QEffectSetting((uint8_t *)*it);
+                        if (*it != nullptr) {
+                            layout::EffectSetting* effectSetting = ActiveEffect_QEffectSetting(*it);
                             if (effectSetting->data.eArchetype == 0x20) {
-                                uint8_t *this_00 = (uint8_t *)*it;
+                                uint8_t *this_00 = *it;
                                 uint8_t *instance = BSTSingletonImplicit_ActorValue_QInstance();
                                 if (*(int64_t *)(this_00 + 0x98) == *(int64_t *)(instance + 0x270)) {
                                     AccumulatingValueModifierEffect_BeginHold(this_00);
@@ -1535,7 +1530,7 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
                         ++it;
                     } while (it != end);
                 }
-                --v4->busy;
+                --activeEffectList->busy;
             }
         }
     }
@@ -2143,11 +2138,11 @@ void Actor_SetCachedActorValueDirty(Actor* self, layout::ActorValueInfo* arInfo)
 {
     AIProcess* value131 = self->pCurrentProcess;
     if (value131 != 0) {
-        CachedValues* value281 = value131->pCachedValues;
-        if (value281 != 0) {
+        CachedValues* cachedValues = value131->pCachedValues;
+        if (cachedValues != 0) {
             const uint32_t value371 = arInfo->uFlags;
             if ((static_cast<uint8_t>((value371 >> 4)) & 1) != 0) {
-                CachedValues_SetActorValueDirty(reinterpret_cast<uint64_t>(value281));
+                CachedValues_SetActorValueDirty(reinterpret_cast<uint64_t>(cachedValues));
             }
             const uint32_t value551 = arInfo->uFlags;
             if ((static_cast<uint8_t>((value551 >> 5)) & 1) != 0) {
@@ -2550,8 +2545,7 @@ uint32_t Actor_ActorValueOwner_lambda_c2498440_operator_call(char* self, char* a
 {
     char* value1 = *reinterpret_cast<char**>(aspGraph);
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
-        float value3 = *reinterpret_cast<float*>(value2);
+        float value3 = *reinterpret_cast<float*>(*reinterpret_cast<char**>(self));
         BShkbAnimationGraph_SetVariableImpl_float(value1, FixedStrings_strReloadSpeedMult, value3);
     }
     return 1;
@@ -3434,11 +3428,11 @@ uint32_t Actor_ActorValueOwner_lambda_2af2606a_operator_call(lambda_2af2606a* se
     Actor* value311 = self->__this;
     AIProcess* value341 = value311->pCurrentProcess;
     if (value341 != 0) {
-        CachedValues* value461 = value341->pCachedValues;
-        if (value461 != 0) {
+        CachedValues* cachedValues = value341->pCachedValues;
+        if (cachedValues != 0) {
             const uint32_t value551 = arInfo->uFlags;
             if ((static_cast<uint8_t>((value551 >> 4)) & 1) != 0) {
-                CachedValues_SetActorValueDirty(value461, arInfo);
+                CachedValues_SetActorValueDirty(cachedValues, arInfo);
             }
             const uint32_t value761 = arInfo->uFlags;
             if ((static_cast<uint8_t>((value761 >> 5)) & 1) != 0) {

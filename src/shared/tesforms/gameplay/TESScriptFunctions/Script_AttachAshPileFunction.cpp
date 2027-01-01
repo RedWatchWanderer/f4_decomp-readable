@@ -53,9 +53,7 @@ struct NiMatrix3 {
   float m_pEntry[3][4];
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence, BSUntypedPointerHandle_21_5_hNull;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
 class ExtraDataList;
 extern void ExtraDataList_dtor(ExtraDataList *);
 struct ObjectRefHandle {
@@ -72,9 +70,7 @@ public:
   void release() {
     if (!_InterlockedDecrement(&uiRefCount)) {
       ExtraDataList_dtor(this);
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(this, false);
+      MemoryManager::Instance().Deallocate(this, false);
     }
   }
 };

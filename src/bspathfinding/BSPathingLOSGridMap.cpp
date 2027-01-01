@@ -666,7 +666,7 @@ uint64_t BSPathingLOSGrid_Setup_BSNavmeshInfo(BSPathingLOSGrid* self, uint64_t a
         self->pNavMeshInfo = nullptr;
         const uint64_t value651 = outputValue1;
         if (value651 != 0) {
-            const uint32_t atomicValue751 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1);
+            const uint32_t atomicValue751 = reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1;
             if (atomicValue751 == 0) {
                 const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value651);
                 const uint64_t callResult891 = reinterpret_cast<BSNavmesh*>(value651)->Invoke(1);
@@ -681,7 +681,7 @@ uint64_t BSPathingLOSGrid_Setup_BSNavmeshInfo(BSPathingLOSGrid* self, uint64_t a
         const uint64_t callResult601 = BSPathingLOSGrid_Setup_BSTSmartPointer(self, reinterpret_cast<uintptr_t>(&outputValue1));
         const uint64_t value651 = outputValue1;
         if (value651 != 0) {
-            const uint32_t atomicValue751 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1);
+            const uint32_t atomicValue751 = reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1;
             if (atomicValue751 == 0) {
                 const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value651);
                 const uint64_t callResult891 = reinterpret_cast<BSNavmesh*>(value651)->Invoke(1);
@@ -1106,11 +1106,6 @@ void BSPathingLOSGridCell_Write(const BSPathingLOSGridCell* source, BSPathingStr
 
 // @f4 0x14251d1a0  bspathfinding/BSPathingLOSGridMap.cpp:513
 namespace ns_BSPathingLOSGridMap_lambda_21c00a25_operator_call {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
 public:
@@ -1139,9 +1134,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     LocalBSTArray<uint32_t> LOSGridCells;     // 0x08
@@ -1837,20 +1830,10 @@ void BSPathingLOSGridCell::BSPathingLOSGridCell_dtor()
 
 // @f4 0x14251e200
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingLOSGrid {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Holder that forgets its target pointer (0x10) when destroyed.
@@ -1876,10 +1859,6 @@ BSTScatterTableEntry_unsigned_int_BSPathingLOSGrid_ptr* BSTScatterTableEntry_uns
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingLOSGrid
 
 // @f4 0x14251e250
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingLOSGrid_dtor(void*, int);
 
 void* BSPathingLOSGrid_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1887,11 +1866,7 @@ void* BSPathingLOSGrid_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLOSGrid_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1913,10 +1888,6 @@ extern BSPathingLOSGridCellVtable BSPathingLOSGridCell_vftable;
 // the BSTArray template lands they are reached by their addresses.
 extern void BSTArrayBase_dtor(BSTArrayBase* self);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* self);
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* self, unsigned int* state);
 
 // The cell's array of grid cell pointers, released by handing its block back and dropping the
 // count, then tearing down the count and the heap block themselves.
@@ -1957,10 +1928,7 @@ void* BSPathingLOSGridCell::Destroy(unsigned int flags)
     SeenTriangleList.~BSPathingLOSGridCellPtrArray();
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 
     return this;
@@ -1969,10 +1937,6 @@ void* BSPathingLOSGridCell::Destroy(unsigned int flags)
 
 // @f4 0x14251e340
 namespace ns_BSPathingLOSGridMap_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Member10
 {
 	char data[0x30];
@@ -1999,9 +1963,7 @@ BSPathingLOSGridMap* BSPathingLOSGridMap_scalar_deleting_dtor(BSPathingLOSGridMa
 	BSTScatterTableBase_dtor_BSPathingLOSGrid(&apThis->k10);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -2096,8 +2058,8 @@ struct vc0 {
 
 void BSPathingStream_Trait_char_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((vc0*)((__int64)(arStream)))->DoRead();
+    (*(__int64*)((char*)(arStream)));
+    ((vc0*)(arStream))->DoRead();
 }
 
 // @f4 0x14251ed40  bspathfinding/bspathingstreamhelper.h:239

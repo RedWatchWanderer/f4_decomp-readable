@@ -10,6 +10,7 @@
 #include "types/BGSMenuIcon.h"
 #include "types/TESFullName.h"
 #include "types/MESSAGEBOX_BUTTON.h"
+#include "MemoryManager.h"
 
 // @f4 0x1404b59f0  shared/tesforms/gameplay/BGSMessage.cpp:440
 namespace ns_BGSMessage_GetConvertedDescription {
@@ -41,27 +42,17 @@ public:
         void* pPtr;
     };
 
-    static MemoryManager* GetSingleton();
     void Deallocate(void* memory, bool aligned);
 
 protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
 };
 
-extern char MemoryManager_Instance_cbuffer; // src: PC_PDB_2019 cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence; // src: PC_PDB_2019 uiinitFence
-
-inline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-}
-
 // src: PC_PDB_2019 0x140575430
 class DynamicMemoryManagementPol {
 public:
     static void Deallocate(void* memory) {
-        MemoryManager::GetSingleton()->Deallocate(memory, false);
+        ::MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 

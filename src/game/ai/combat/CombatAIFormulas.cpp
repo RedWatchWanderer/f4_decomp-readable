@@ -87,8 +87,7 @@ TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_CalcDefensiveMult(Actor* apActor)
 {
     TESCombatStyle* pcombatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = pcombatStyle->GeneralData.fDefensiveMult;
-    return v2;
+    return pcombatStyle->GeneralData.fDefensiveMult;
 }
 }   // namespace ns_CombatAIFormulas_CalcDefensiveMult
 

@@ -8,6 +8,7 @@
 #include "shared/RefCount.h"
 #include "fields/ActionInput.h"
 #include "types/BGSAction.h"
+#include "MemoryManager.h"
 
 // @f4 0x14016a880  shared/misc/BGSActionData.cpp:35
 namespace ns_ActionInput_dtor {
@@ -326,13 +327,8 @@ bool BGSActionData_lambda_fb49100f_helper_func_cdecl(void** aHandle)
 }   // namespace ns_BGSActionData_lambda_fb49100f_helper_func_cdecl
 
 // @f4 0x14016acd0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void ActionInput_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* ActionInput_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -340,9 +336,7 @@ void* ActionInput_scalar_deleting_dtor(void* object, uint32_t flags)
     ActionInput_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

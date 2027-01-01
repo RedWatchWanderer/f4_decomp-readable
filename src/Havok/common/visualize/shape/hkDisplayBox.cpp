@@ -94,7 +94,7 @@ public:
 
 hkDisplayBox::hkDisplayBox()
 {
-    m_memSizeAndRefCount = (uint32_t)0xffff0001;
+    m_memSizeAndRefCount = 0xffff0001;
     m_geometry = 0;
     m_type = HK_DISPLAY_BOX;
     ((void**)this)[0] = hkDisplayGeometry_vftable;

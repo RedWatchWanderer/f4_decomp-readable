@@ -85,13 +85,11 @@ void PipboySubMenu_InvalidateData(char* self)
 {
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x44;
-    char* value2 = *reinterpret_cast<char**>((self + 0x10));
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((value2 + 0x8));
-    char* value4 = *reinterpret_cast<char**>((value2 + 0x10));
-    char* value5 = *reinterpret_cast<char**>(value2);
-    uint32_t value6 = value3 & 0x8f;
-    bool value7 = value6 == 0xA;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(value5, value4, 0, "InvalidateData", 0, 0, value7);
+    char* menuObj = *reinterpret_cast<char**>((self + 0x10));
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((menuObj + 0x8));
+    char* value4 = *reinterpret_cast<char**>((menuObj + 0x10));
+    bool value7 = (value3 & 0x8f) == 0xA;
+    Scaleform_GFx_Value_ObjectInterface_Invoke(*reinterpret_cast<char**>(menuObj), value4, 0, "InvalidateData", 0, 0, value7);
     etMemContextS = value1;
 }
 }   // namespace ns_PipboySubMenu_InvalidateData
@@ -226,11 +224,6 @@ bool PipboySubMenu_lambda_cbac42bb_helper_func_cdecl(ManagedObject* const& objec
 
 // @f4 0x140ba02c0
 namespace ns_PipboySubMenu_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct PipboyValueChangedEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -254,10 +247,7 @@ void* ScalarDeletingDestructor(PipboySubMenu* object, unsigned int flags)
 {
     object->PipboySubMenu::~PipboySubMenu();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

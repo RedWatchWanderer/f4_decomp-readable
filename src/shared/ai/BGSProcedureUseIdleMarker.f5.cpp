@@ -9,6 +9,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "types/BGSAIOperationsMeter.h"
+#include "MemoryManager.h"
 
 // @f4 0x14070a300  shared/ai/BGSProcedureUseIdleMarker.cpp:283
 namespace ns_BGSProcedureUseIdleMarkerExecState_StartMoving {
@@ -276,11 +277,7 @@ protected:
   void StartMoving(BGSProcessContext &arContext);
 };
 
-class MemoryManager;
 extern bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BGSAIOperationsMeter *self);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment, bool abAlignmentRequired);
 extern class TESWorldSpace *TESObjectREFR_GetWorldSpace(TESObjectREFR const *self);
 extern void Actor_BuildRequest_TESObjectCELL(Actor *self, void *aspRequest,
                           class NiPoint3 const &aGoalLocation,
@@ -292,8 +289,6 @@ extern void Actor_BuildRequest_TESObjectCELL(Actor *self, void *aspRequest,
 extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor *self, void *aspPathingRequest);
 extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 extern __declspec(thread) unsigned etMemContextS;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 struct MemoryContext {
   unsigned previous;
   MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
@@ -315,11 +310,8 @@ void BGSProcedureUseIdleMarkerExecState::StartMoving(
                                     HandleManager>::GetSmartPointer(hTarget,
                                                                     sptarget);
     if (sptarget.m_pObject) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
       void *storage =
-          MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                        sizeof(PathingRequest), 0, false);
+          MemoryManager::Instance().Allocate(sizeof(PathingRequest), 0, false);
       spPathRequest = new (storage) PathingRequest;
       typedef BSTSmartPointer<BSPathingRequest,
                               BSTSmartPointerIntrusiveRefCount>

@@ -190,10 +190,10 @@ uint64_t hkgpConvexHull_ctor(uint8_t* self)
     *(uint64_t*)(self) = (uint64_t)hkgpConvexHull_vftable;
     uint32_t t0 = hkMemoryRouter_s_memoryRouter;
     uint64_t r1 = TlsGetValue(t0);
-    uint64_t t2 = *(uint64_t*)((uint8_t*)(uint8_t*)r1 + 0x58);
-    uint64_t t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
+    uint64_t t2 = *(uint64_t*)((uint8_t*)r1 + 0x58);
+    uint64_t t3 = *(uint64_t*)((uint8_t*)t2);
     uint64_t r4 = (uint64_t)((hkMemoryAllocator *)t2)->blockAlloc(0x1f0);
-    uint8_t* t5 = *(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x8);
+    uint8_t* t5 = *(uint8_t**)((uint8_t*)t3 + 0x8);
     if (r4 != (uint64_t)0) {
         r6 = hkgpConvexHullImpl_ctor((uint8_t*)r4);
         v0 = r6;
@@ -219,14 +219,14 @@ extern void hkgpConvexHullImpl_dtor(uint64_t);
 
 void hkgpConvexHull_dtor(uint64_t *self)
 {
-  int64_t value2;
+  int64_t memoryRouter;
 
   int64_t value1 = self[2];
   *self = reinterpret_cast<uint64_t>(hkgpConvexHull_vftable);
   if (value1 != 0) {
     hkgpConvexHullImpl_dtor((uint64_t)(value1));
-    value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)value1, 0x1f0);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)value1, 0x1f0);
   }
   hkgpConvexHull_deleteUserObject((uint64_t)(self));
   *self = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
@@ -319,12 +319,11 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 Object3* hkgpConvexHull::clone() const
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result2 = result->m58->blockAlloc(0x28);
+    void* memory = result->m58->blockAlloc(0x28);
     Object3* value5;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        Object3* result3 = hkgpConvexHull_ctor(result2);
-        value5 = result3;
+        value5 = hkgpConvexHull_ctor(memory);
     }
     else
     {
@@ -335,8 +334,8 @@ Object3* hkgpConvexHull::clone() const
     {
         void* value6 = value5->m_data;
         hkgpConvexHullImpl_dtor(value5->m_data);
-        Object* result5 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result5->m58->blockFree(value6, 0x1f0);
+        Object* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(value6, 0x1f0);
         value10 = value6;
     }
     value5->m_data = 0;
@@ -346,8 +345,7 @@ Object3* hkgpConvexHull::clone() const
     value5->m_userData = this->m_userData;
     if (this->m_userObject != 0)
     {
-        void* result8 = this->m_userObject->clone();
-        value5->m_userObject = result8;
+        value5->m_userObject = this->m_userObject->clone();
         return value5;
     }
     value5->m_userObject = 0;
@@ -379,7 +377,7 @@ void hkgpConvexHull_build_hkVector4f(int64_t self,uint64_t points,uint64_t numPo
   value1[1] = config[1];
   value1[2] = config[2];
   value1[3] = config[3];
-  hkgpConvexHullImpl_build((uint64_t)(*(uint64_t *)&((fields::hkgpConvexHull *)self)->m_data), (uint64_t)(points), (uint64_t)(numPoints), (uint64_t)(0), (uint64_t)(0));
+  hkgpConvexHullImpl_build(*(uint64_t *)&((fields::hkgpConvexHull *)self)->m_data, points, numPoints, (uint64_t)(0), (uint64_t)(0));
 }
 
 // @f4 0x141811b90  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:132
@@ -1285,8 +1283,7 @@ int hkgpConvexHull::getPlaneIndex(Object3* triangle) const
     {
         hkgpConvexHullImpl* value = m_data;
         hkErrStream_ctor(tmp2, tmp, 0x200);
-        void* result2 = hkOstream_operator_shl_char_2(tmp2, "No index available (");
-        void* result3 = hkOstream_operator_shl_uint(result2, value->m_uid);
+        void* result3 = hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(tmp2, "No index available ("), value->m_uid);
         hkOstream_operator_shl_char_2(result3, ") hkgpConvexHull::buildIndices need to be called before this operation.");
         int result5 = hkError_messageError(0x79f9d886, tmp, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x166);
         if (result5 != 0)
@@ -3050,7 +3047,7 @@ extern "C" int32_t hkgpConvexHull_getIndex(hkgpConvexHull* hull, const hkgpConve
 void addUniqueEdge_0(hkgpConvexHull* hull, const hkgpConvexHull_Triangle* triangle, hkArray_unsigned_int_hkContainerTempAllocator* edgesOut)
 {
     const hkgpConvexHull_TriangleData* tri = (const hkgpConvexHull_TriangleData*)triangle;
-    int32_t planeA = hkgpConvexHull_getPlaneIndex(hull, (const hkgpConvexHull_Triangle*)((uint64_t)tri->pad28 & 0xfffffffffffffffcULL));
+    int32_t planeA = hkgpConvexHull_getPlaneIndex(hull, (const hkgpConvexHull_Triangle*)(tri->pad28 & 0xfffffffffffffffcULL));
     int32_t planeB = hkgpConvexHull_getPlaneIndex(hull, triangle);
     if (planeB == planeA)
         return;
@@ -7276,8 +7273,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkgpConvexHullImpl_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x1f0);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x1f0);
 }
 }   // namespace ns_hkgpConvexHullImpl_operator_new
 
@@ -7604,8 +7601,8 @@ void* hkgpAbstractMesh_scalar_deleting_dtor_hkgpConvexHullImpl(hkgpAbstractMesh*
         {
             value5 = apArg1->ma;
         }
-        Object2* result5 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result5->m58->blockFree(apArg1, value5);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value5);
     }
     return apArg1;
 }
@@ -8215,9 +8212,9 @@ class hkSphere { public: __m128 m_pos; };
 // src: PC_PDB_2019 0x141826140
 template <>
 hkResult hkArrayBase<hkSphere>::_reserve(hkMemoryAllocator& alloc, int n) {
-    const int cap = getCapacity();
-    if (cap < n) {
-        int cc = (n < 2 * cap) ? 2 * cap : n;
+    const int capacity = getCapacity();
+    if (capacity < n) {
+        int cc = (n < 2 * capacity) ? 2 * capacity : n;
         return hkArrayUtil::_reserve(alloc, this, cc, sizeof(hkSphere));
     }
     return hkResult(0);
@@ -8398,21 +8395,21 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_h
     }
     if ((uint64_t)v1 != (uint64_t)0) {
         t3 = v1->m_free;
-        v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)(uint8_t*)t3));
+        v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)t3));
         t3->m_pool = reinterpret_cast<void*>((uint64_t)v1);
         v1->m_used = (v1->m_used + 1);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x10) = reinterpret_cast<uint64_t>(value->m_vertices[0]);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x18) = reinterpret_cast<uint64_t>(value->m_vertices[1]);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x20) = reinterpret_cast<uint64_t>(value->m_vertices[2]);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x28) = value->m_links[0];
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) = value->m_links[1];
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x38) = value->m_links[2];
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x40) = *(uint64_t*)(&value->m_plane);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x48) = *(uint64_t*)(reinterpret_cast<uint8_t*>(value) + 0x48);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x50) = value->m_plane.m_d;
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x58) = *(uint64_t*)(reinterpret_cast<uint8_t*>(value) + 0x58);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x60) = value->m_pid;
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x64) = value->m_index;
+        *(uint64_t*)((uint8_t*)t3 + 0x10) = reinterpret_cast<uint64_t>(value->m_vertices[0]);
+        *(uint64_t*)((uint8_t*)t3 + 0x18) = reinterpret_cast<uint64_t>(value->m_vertices[1]);
+        *(uint64_t*)((uint8_t*)t3 + 0x20) = reinterpret_cast<uint64_t>(value->m_vertices[2]);
+        *(uint64_t*)((uint8_t*)t3 + 0x28) = value->m_links[0];
+        *(uint64_t*)((uint8_t*)t3 + 0x30) = value->m_links[1];
+        *(uint64_t*)((uint8_t*)t3 + 0x38) = value->m_links[2];
+        *(uint64_t*)((uint8_t*)t3 + 0x40) = *(uint64_t*)(&value->m_plane);
+        *(uint64_t*)((uint8_t*)t3 + 0x48) = *(uint64_t*)(reinterpret_cast<uint8_t*>(value) + 0x48);
+        *(uint64_t*)((uint8_t*)t3 + 0x50) = value->m_plane.m_d;
+        *(uint64_t*)((uint8_t*)t3 + 0x58) = *(uint64_t*)(reinterpret_cast<uint8_t*>(value) + 0x58);
+        *(uint32_t*)((uint8_t*)t3 + 0x60) = value->m_pid;
+        *(uint32_t*)((uint8_t*)t3 + 0x64) = value->m_index;
         t3->m_data[8] = 0;
         t3->m_data[9] = 0;
         t3->m_data[10] = 0;
@@ -8421,7 +8418,7 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_h
         t3->m_data[13] = 0;
         t3->m_data[14] = 0;
         t3->m_data[15] = 0;
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
+        *(uint64_t*)((uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
         t4 = self->m_used;
         if (t4 != (uint64_t)0) {
             t4->m_prev = reinterpret_cast<Triangle*>(t3);
@@ -8484,16 +8481,16 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConvex
     }
     if ((uint64_t)v1 != (uint64_t)0) {
         t3 = v1->m_free;
-        v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)(uint8_t*)t3));
+        v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)t3));
         t3->m_pool = reinterpret_cast<void*>((uint64_t)v1);
         v1->m_used = (v1->m_used + 1);
-        _mm_storeu_ps((float*)((uint8_t*)(uint8_t*)t3 + 0x10), *(__m128*)(&value->m_source));
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x20) = value->m_x[0];
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x24) = value->m_x[1];
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x28) = value->m_x[2];
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x2c) = *reinterpret_cast<uint32_t*>(&value->m_scratch);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x30) = value->m_refs;
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x34) = value->m_index;
+        _mm_storeu_ps((float*)((uint8_t*)t3 + 0x10), *(__m128*)(&value->m_source));
+        *(uint32_t*)((uint8_t*)t3 + 0x20) = value->m_x[0];
+        *(uint32_t*)((uint8_t*)t3 + 0x24) = value->m_x[1];
+        *(uint32_t*)((uint8_t*)t3 + 0x28) = value->m_x[2];
+        *(uint32_t*)((uint8_t*)t3 + 0x2c) = *reinterpret_cast<uint32_t*>(&value->m_scratch);
+        *(uint32_t*)((uint8_t*)t3 + 0x30) = value->m_refs;
+        *(uint32_t*)((uint8_t*)t3 + 0x34) = value->m_index;
         t3->m_data[8] = 0;
         t3->m_data[9] = 0;
         t3->m_data[10] = 0;
@@ -8502,7 +8499,7 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConvex
         t3->m_data[13] = 0;
         t3->m_data[14] = 0;
         t3->m_data[15] = 0;
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
+        *(uint64_t*)((uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
         t4 = self->m_used;
         if (t4 != (uint64_t)0) {
             t4->m_prev = reinterpret_cast<Vertex*>(t3);
@@ -10830,8 +10827,7 @@ void hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hk
             }
             else
             {
-                void* value3 = this->m_allocator;
-                value6 = (Object4*)value3;
+                value6 = (Object4*)this->m_allocator;
                 this->m_allocator = (Object2*)this->m_allocator->m1010;
             }
             if (value6->m1010 != 0)
@@ -10913,9 +10909,9 @@ void hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hk
                 value6 = (Object4*)value;
                 this->m_allocator->ma08->ma10 = this->m_allocator->ma10;
             } else {
-                void* value3 = this->m_allocator;
+                void* oldAllocator = this->m_allocator;
                 this->m_allocator = (Object2*)this->m_allocator->ma10;
-                value6 = (Object4*)value3;
+                value6 = (Object4*)oldAllocator;
             }
             if (0 != value6->ma10)
             {

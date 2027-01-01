@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "types/TESObjectCELL.h"
 #include "types/ParentSpaceNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x140af8790  game/interface/MapMarker.cpp:55
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -338,26 +339,9 @@ ObjectHandle MapMarker::GetTrackingRef(ObjectHandle ahTarget, const TeleportPath
 namespace ns_MapMarker_CreatePlayerMarker {
 // src: PC_PDB_2019 0x140af9200
 
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-
-    static MemoryManager& GetSingleton();
-
-protected:
-    static void UpdateInitState(char* apInitState, uint32_t* apState);
-    friend void* AllocateMemory(size_t auiSize, uint32_t auiAlignment);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 inline void* AllocateMemory(size_t auiSize, uint32_t auiAlignment)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(auiSize, auiAlignment, true);
+    return MemoryManager::Instance().Allocate(auiSize, auiAlignment, true);
 }
 
 struct BSHandleRefObject

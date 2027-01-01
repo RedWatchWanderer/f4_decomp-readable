@@ -2,10 +2,7 @@
 #include "MemoryManager.h"
 #include <memory>
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern char std_Func_impl_vftable_lambda_cc5f5a55;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 struct Closure
 {
@@ -29,9 +26,7 @@ struct Callback
 
 inline void* operator new(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Stores a heap copy of a three-pointer closure in a callback wrapper.

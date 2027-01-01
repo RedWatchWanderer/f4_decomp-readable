@@ -347,18 +347,6 @@ public:
 
 bool LoadDecalData(DecalData& data, TESFile* file);
 
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);   // creates the singleton
-
-extern MemoryManager MemoryManager_Instance_cbuffer;                             // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                  // its initialization state (2 = ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // A resource ID (directory, file and extension hashes).  src: modding community (BSResource::ID)
 struct ID
 {
@@ -468,7 +456,7 @@ bool BGSTextureSet::Load(TESFile* apFile)
         }
         case CHUNK_DODT:
             if (!pDecalData) {
-                void* memory = GetMemoryManager().Allocate(sizeof(DecalData), 0, false);
+                void* memory = MemoryManager::Instance().Allocate(sizeof(DecalData), 0, false);
                 pDecalData = memory ? static_cast<DecalData*>(memory)->DecalData_ctor() : 0;
             }
             LoadDecalData(*pDecalData, apFile);
@@ -537,7 +525,7 @@ void BGSTextureSet_UnClone3D(BGSTextureSet* form, Reference* apRequester)
 // @f4 0x1404c35b0  shared/tesforms/gameplay/BGSTextureSet.cpp:294
 uint64_t BGSTextureSet_GetTESTexture(uint64_t self, uint64_t aeType)
 {
-    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeType)) >= static_cast<int32_t>(8))) {
+    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeType)) >= 8)) {
         return (((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeType)))) + 8) << 4) + self);
     }
     return static_cast<uint64_t>(0);
@@ -1208,10 +1196,6 @@ void BSShaderTextureSet_dtor(BSShaderTextureSet* self)
 // @f4 0x1404c4550
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSTextureSet_9_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1233,10 +1217,7 @@ ConcreteFormFactory<BGSTextureSet, 9>* ConcreteFormFactory_BGSTextureSet_9_scala
 {
     object->ConcreteFormFactory<BGSTextureSet, 9>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1246,10 +1227,6 @@ ConcreteFormFactory<BGSTextureSet, 9>* ConcreteFormFactory_BGSTextureSet_9_scala
 // @f4 0x1404c45c0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSTextureSet_9_35_4_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1271,10 +1248,7 @@ ConcreteFormFactory<BGSTextureSet, 9>* ConcreteObjectFormFactory_BGSTextureSet_9
 {
     object->ConcreteFormFactory<BGSTextureSet, 9>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1283,13 +1257,7 @@ ConcreteFormFactory<BGSTextureSet, 9>* ConcreteObjectFormFactory_BGSTextureSet_9
 
 // @f4 0x1404c4630
 namespace ns_BGSTextureSet_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSTextureSet_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSTextureSet_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1297,9 +1265,7 @@ void* BGSTextureSet_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSTextureSet_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1314,13 +1280,9 @@ struct BSShaderTextureSet {
 };
 
 void BSFixedString_dtor(void* string);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-void MemoryManager_Deallocate(void* pool, void* block, int alignment);
 
 extern void* NiRefObject_vftable[];
 extern long NiRefObject_ms_uiObjects;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 // Scalar deleting destructor of the texture set: releases the ten texture path strings, then the base object.
 BSShaderTextureSet* BSShaderTextureSet_scalar_deleting_dtor(BSShaderTextureSet* object, uint32_t flags)
@@ -1333,10 +1295,7 @@ BSShaderTextureSet* BSShaderTextureSet_scalar_deleting_dtor(BSShaderTextureSet* 
     object->vtable = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1346,10 +1305,6 @@ BSShaderTextureSet* BSShaderTextureSet_scalar_deleting_dtor(BSShaderTextureSet* 
 namespace ns_BSTextureSet_scalar_deleting_dtor {
 extern char NiRefObject_vftable;
 extern long NiRefObject_ms_uiObjects;
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
 class BSTextureSet {
@@ -1364,10 +1319,7 @@ BSTextureSet* BSTextureSet::BSTextureSet_scalar_deleting_dtor(int flags)
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1375,13 +1327,7 @@ BSTextureSet* BSTextureSet::BSTextureSet_scalar_deleting_dtor(int flags)
 
 // @f4 0x1404c4780
 namespace ns_DecalData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void DecalData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* DecalData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1389,34 +1335,21 @@ void* DecalData_scalar_deleting_dtor(void* object, uint32_t flags)
     DecalData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 }   // namespace ns_DecalData_scalar_deleting_dtor
 
 // @f4 0x1404c47e0  shared/formcomponents/TESForm.h:210
-struct MemoryManager;
 struct AllocatedObject;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 AllocatedObject* BGSTextureSet_ctor(void* memory);
 
 AllocatedObject* ConcreteFormFactory_BGSTextureSet_9_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
     const size_t objectSize = 0x350;
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(objectSize, 0, false);
     return memory ? BGSTextureSet_ctor(memory) : 0;
 }
 

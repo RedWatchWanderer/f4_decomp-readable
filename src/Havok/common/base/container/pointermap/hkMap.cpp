@@ -232,19 +232,19 @@ uint64_t hkMapBase_findKey_uint64(hkMapBase* self,uint64_t key)
   uint64_t value2;
   uint32_t value3;
 
-  uint32_t value1 = self->m_hashMod;
-  if (0 < (int)value1) {
-    value3 = (int)(key >> 4) * -0x61c8864f & value1;
+  uint32_t hashMod = self->m_hashMod;
+  if (0 < (int)hashMod) {
+    value3 = (int)(key >> 4) * -0x61c8864f & hashMod;
     value2 = *(uint64_t *)(reinterpret_cast<int64_t>(self->m_elem) + (uint64_t)value3 * 0x10);
     while (value2 != 0xffffffffffffffff) {
       if (value2 == key) {
         return (uint64_t)value3;
       }
-      value3 = value3 + 1 & value1;
+      value3 = value3 + 1 & hashMod;
       value2 = *(uint64_t *)(reinterpret_cast<int64_t>(self->m_elem) + (uint64_t)value3 * 0x10);
     }
   }
-  return (int64_t)(int)(value1 + 1);
+  return (int64_t)(int)(hashMod + 1);
 }
 }   // namespace ns_hkMapBase_findKey_uint64
 
@@ -869,7 +869,7 @@ extern void hkMapBase_tryInsert_uint64(uint64_t, uint64_t, uint64_t, uint64_t, u
 
 void hkMap_tryInsert_uint64(uint64_t self,uint64_t key,uint64_t val,uint64_t res)
 {
-  hkMapBase_tryInsert_uint64((uint64_t)(self), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(key), (uint64_t)(val), (uint64_t)(res));
+  hkMapBase_tryInsert_uint64(self, (uint64_t)(hkContainerHeapAllocator_s_alloc), key, val, res);
 }
 }   // namespace ns_hkMap_tryInsert_uint64
 

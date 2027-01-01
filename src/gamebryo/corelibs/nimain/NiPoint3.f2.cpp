@@ -54,7 +54,7 @@ float NiPoint3::GetUnclampedZAngleFromVector() const
     float v2 = *(float *)self;
     float v1 = *(float *)(self + 4);
     if (v1 != 0.0f) {
-        v2 = (float)atanf(v2 / v1);
+        v2 = atanf(v2 / v1);
         if (!(0.0f <= v1)) {
             return v2 + 3.1415927f;
         }

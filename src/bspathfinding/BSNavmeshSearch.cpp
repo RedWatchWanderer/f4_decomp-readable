@@ -14,6 +14,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x14251a590  bspathfinding/BSNavmeshSearch.cpp:58
 namespace ns_BSNavmeshSearch_ctor {
@@ -36,8 +37,7 @@ BSNavmeshSearch* BSNavmeshSearch_ctor(BSNavmeshSearch* apThis)
 	AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor();
 	apThis->pVtable = BSNavmeshSearch_vftable;
 	apThis->pFilters = 0;
-	float v0 = fPreferredTriangleMultiplierSC_uValue_str;
-	apThis->fPreferredTriangleMultiplier = v0;
+	apThis->fPreferredTriangleMultiplier = fPreferredTriangleMultiplierSC_uValue_str;
 	return apThis;
 }
 }   // namespace ns_BSNavmeshSearch_ctor
@@ -162,12 +162,12 @@ uint32_t BSNavmeshSearch_lambda_e835a7fe_operator_call(Object* apArg1, void* apA
 {
     StackObj20 tmp;
     BSScrapArray_BSFastNavmeshTriHandle* value = apArg1->arRetTriangles;
-    void* value2 = apNode->NodeData_pNavMesh;
+    void* navMesh = apNode->NodeData_pNavMesh;
     unsigned short value3 = apNode->NodeData_usTriangle;
-    uint32_t value4 = value->uiAllocSize;
+    uint32_t allocSize = value->uiAllocSize;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = value;
-    uint32_t result = BSTArrayBase_AddUninitialized((uint8_t*)value + 0x18, &tmp, value4, 0x10);
+    uint32_t result = BSTArrayBase_AddUninitialized((uint8_t*)value + 0x18, &tmp, allocSize, 0x10);
     if (result != 0xFFFFFFFF)
     {
         uint64_t offset = ((uint64_t)result) << 4;
@@ -175,7 +175,7 @@ uint32_t BSNavmeshSearch_lambda_e835a7fe_operator_call(Object* apArg1, void* apA
         if (dst != 0)
         {
             Object4* sub = (Object4*)dst;
-            sub->m0 = value2;
+            sub->m0 = navMesh;
             sub->m8 = value3;
         }
     }
@@ -392,13 +392,6 @@ Unknown_Result Unknown_Policy::BSTBTreePolicy_IterateNode_AStarNode(const BSTBTr
 
 // @f4 0x14251b130
 namespace ns_BSNavmeshSearch_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(void* object);
 
@@ -415,9 +408,7 @@ void* BSNavmeshSearch::BSNavmeshSearch_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSNavmeshSearch::~BSNavmeshSearch();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

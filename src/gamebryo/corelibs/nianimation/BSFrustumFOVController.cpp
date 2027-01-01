@@ -319,11 +319,6 @@ void BSFrustumFOVController_dtor(BSFrustumFOVController* apThis)
 
 // @f4 0x141c4ab40
 namespace ns_BSFrustumFOVController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiInterpController;
 
 void NiTimeController_dtor(NiInterpController* object);  // NiInterpController's destructor
@@ -361,10 +356,7 @@ void* ScalarDeletingDestructor(BSFrustumFOVController* object, unsigned int flag
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

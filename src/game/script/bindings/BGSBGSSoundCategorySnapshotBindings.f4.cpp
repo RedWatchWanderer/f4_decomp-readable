@@ -5,27 +5,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <functional>
+#include "MemoryManager.h"
 
 // @f4 0x1412c8320  game/script/bindings/BGSBGSSoundCategorySnapshotBindings.cpp:54
-class MemoryManager
-{
-public:
-    void* Allocate(size_t aSize, uint32_t aAlignment, bool aAligned);
-    static MemoryManager& GetSingleton();
-
-protected:
-    static void UpdateInitState(char* apManager, uint32_t* apFence);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 // current memory context of this thread
 extern __declspec(thread) uint32_t etMemContextS;
@@ -132,7 +114,7 @@ namespace BSScript
         public:
             static void* operator new(size_t aSize)
             {
-                return MemoryManager::GetSingleton().Allocate(aSize, 0, false);
+                return MemoryManager::Instance().Allocate(aSize, 0, false);
             }
             static void operator delete(void* apMemory);
 

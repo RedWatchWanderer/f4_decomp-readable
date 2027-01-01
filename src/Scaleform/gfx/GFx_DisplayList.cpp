@@ -16,7 +16,7 @@ extern void Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer(uint64_t, uint6
 
 void Scaleform_Alg_LowerBound_DepthToIndexContainer(int64_t arr,uint64_t val,uint64_t less)
 {
-  Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
+  Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer((uint64_t)(arr), (uint64_t)(0), *(uint64_t *)(arr + 8), val, less);
 }
 
 // @f4 0x142204ce0  Scaleform/kernel/sf_alg.h:564
@@ -24,7 +24,7 @@ extern void Scaleform_Alg_LowerBoundSliced_DisplayEntry(uint64_t, uint64_t, uint
 
 void Scaleform_Alg_LowerBound_DisplayEntry(layout::ArrayLH_DisplayEntry* arr,uint64_t val,uint64_t less)
 {
-  Scaleform_Alg_LowerBoundSliced_DisplayEntry((uint64_t)(arr), (uint64_t)(0), (uint64_t)(arr->Data.Size), (uint64_t)(val), (uint64_t)(less));
+  Scaleform_Alg_LowerBoundSliced_DisplayEntry((uint64_t)(arr), (uint64_t)(0), arr->Data.Size, val, less);
 }
 
 // @f4 0x142204d00  Scaleform/kernel/sf_alg.h:515
@@ -180,13 +180,13 @@ void Scaleform_Alg_Swap_Scaleform_GFx_DisplayList_DisplayEntry(Scaleform_GFx_Dis
     DisplayObjectBase* value9 = b->pCharacter;
     if (a->pCharacter != 0)
     {
-        int value3 = a->TreeIndex;
-        int value4 = a->MaskTreeIndex;
-        void* value5 = b->pCharacter;
+        int treeIndex = a->TreeIndex;
+        int maskTreeIndex = a->MaskTreeIndex;
+        void* character = b->pCharacter;
         Scaleform_RefCountNTSImpl_Release(a->pCharacter);
-        value7 = value3;
-        value8 = value4;
-        value9 = (DisplayObjectBase*)value5;
+        value7 = treeIndex;
+        value8 = maskTreeIndex;
+        value9 = (DisplayObjectBase*)character;
     }
     a->pCharacter = (Object2*)value9;
     if (value9 != 0)
@@ -728,7 +728,6 @@ namespace Scaleform
 {
 namespace GFx
 {
-
 struct Object;
 struct Object2;
 struct DisplayList;
@@ -937,7 +936,7 @@ void DisplayList::Clear(Object* owner)
             value4->pCharacter->OnEventUnload();
             Scaleform_GFx_DisplayList_RemoveFromRenderTree(this, owner, 0);
             value4->pCharacter->m38 = 0;
-            if ((unsigned __int64)this->DisplayObjectArray_Data_Size == 1)
+            if (this->DisplayObjectArray_Data_Size == 1)
             {
                 Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayList(this, this, 0);
             }
@@ -1128,7 +1127,7 @@ uint64_t Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(layout::Di
       }
       ++index;
       value2 += 2;
-    } while (index < (uint64_t)self->DisplayObjectArray.Data.Size);
+    } while (index < self->DisplayObjectArray.Data.Size);
   }
   return 0xffffffffffffffff;
 }
@@ -2753,15 +2752,13 @@ void* Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(DisplayList*, void*, 
 bool DisplayList::RemoveDisplayObject(void* owner, void* ch)
 {
     void* value;
-    void* value2;
     __int64 cur = 0;
     Object2* cur2;
     void* result;
     if (DisplayObjectArray_Data_Size != 0)
     {
         value = DisplayObjectArray_Data_Size;
-        value2 = DisplayObjectArray_Data_Data;
-        cur2 = (Object2*)value2;
+        cur2 = (Object2*)DisplayObjectArray_Data_Data;
         do
         {
             if (cur2->m0 == ch)
@@ -2790,7 +2787,7 @@ extern void Scaleform_GFx_DisplayList_RemoveFromRenderTree(void);
 void Scaleform_GFx_DisplayList_RemoveEntryAtIndex(layout::DisplayList* self,uint64_t owner,uint64_t index)
 {
   Scaleform_GFx_DisplayList_RemoveFromRenderTree();
-  Scaleform_ArrayBase_RemoveAt_DisplayList((uint64_t)(self), (uint64_t)(index));
+  Scaleform_ArrayBase_RemoveAt_DisplayList((uint64_t)(self), index);
   self->ModId = static_cast<short>(self->ModId) + 1;
   self->pCachedChar = nullptr;
   if ((self->Flags & 2) != 0) {

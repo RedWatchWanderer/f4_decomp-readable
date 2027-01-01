@@ -66,12 +66,6 @@ bool BGSDebris_lambda_4b841932_operator_call(void* context, ManagedObject* const
 
 // @f4 0x1402eac40  shared/tesforms/objects/BGSDebris.cpp:214
 namespace ns_BGSDebrisData_SetFileName {
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState( void* mem, int32_t* initFlag );
-void MemoryManager_Deallocate( void* mem, void* ptr, uint32_t align );
-void* MemoryManager_Allocate( void* mem, size_t size, uint32_t align, bool zeroed );
-
 struct BGSDebrisData  // src: reasoned
 {
 	uint64_t unk00[9];
@@ -85,21 +79,13 @@ void BGSDebrisData::BGSDebrisData_SetFileName( const char* apFileName )
 	char* prev = pFileName;
 	if ( prev )
 	{
-		if ( MemoryManager_Instance_uiinitFence != 2 )
-		{
-			MemoryManager_UpdateInitState( MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence );
-		}
-		MemoryManager_Deallocate( MemoryManager_Instance_cbuffer, prev, 0 );
+		MemoryManager::Instance().Deallocate(prev, false );
 	}
 	pFileName = nullptr;
 	if ( apFileName )
 	{
 		size_t iFilenameLen = strlen( apFileName ) + 1;
-		if ( MemoryManager_Instance_uiinitFence != 2 )
-		{
-			MemoryManager_UpdateInitState( MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence );
-		}
-		char* copy = static_cast<char*>( MemoryManager_Allocate( MemoryManager_Instance_cbuffer, iFilenameLen, 0, false ) );
+		char* copy = static_cast<char*>( MemoryManager::Instance().Allocate(iFilenameLen, 0, false ) );
 		pFileName = copy;
 		strcpy_s( copy, iFilenameLen, apFileName );
 	}
@@ -238,17 +224,17 @@ void BGSDebris_TestHavokLayer_char(void* apFilename)
 // @f4 0x1402eb270  shared/tesforms/objects/BGSDebris.cpp:338
 
 class NiAVObject;
-void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(void* object, bool** found); // visits the object, setting *found on a hit
+void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(void* object, bool** bretVal); // visits the object, setting *bretVal on a hit
 
 // Whether the visit finds anything in the object (false without an object).
 bool BGSDebris::TestHavokLayer(NiAVObject* apObj)
 {
-    bool found = false;
+    bool bretVal = false;
     if (!apObj)
         return false;
-    bool* pointer = &found;
+    bool* pointer = &bretVal;
     BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(apObj, &pointer);
-    return found;
+    return bretVal;
 }
 
 
@@ -259,11 +245,6 @@ struct BGSDebris;
 
 void BGSDebrisData_dtor(ListEntry*);
 void BSSimpleList_BGSDebrisData_RemoveAll(ListEntry*, int, int);
-void MemoryManager_Deallocate(uint64_t*, void*, int);
-void MemoryManager_UpdateInitState(uint64_t*, int*);
-
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct ListEntry {
     ListEntry* next;
@@ -299,13 +280,9 @@ void BGSDebris_ClearData(BGSDebris* owner)
         if (entry != nullptr)
         {
             void* block = entry->unk48;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
+            MemoryManager::Instance().Deallocate(block, false);
             BGSDebrisData_dtor(entry);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, 0);
+            MemoryManager::Instance().Deallocate(entry, false);
         }
 
         ListEntry* tail = owner->DataList_m_pkNext;
@@ -315,9 +292,7 @@ void BGSDebris_ClearData(BGSDebris* owner)
             owner->DataList_m_item = tail->next;
             tail->m_pkNext = nullptr;
             BSSimpleList_BGSDebrisData_RemoveAll(tail, 0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, tail, 0);
+            MemoryManager::Instance().Deallocate(tail, false);
         }
         else
         {
@@ -713,20 +688,12 @@ void BGSDebris::QueueModelsImpl(
 
 // @f4 0x1402eb710  shared/tesforms/objects/BGSDebris.cpp:176
 namespace ns_BGSDebris_AddDebrisData_char {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class BGSDebrisData
 {
 public:
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     void BGSDebrisData_SetFileName(const char* name) throw();
@@ -895,23 +862,23 @@ void BGSDebris_RemoveDebrisData(__int64 self, __int64 apDebrisData)
     __int64 v1049;
     unsigned int v1050;
     __int64 v1051;
-    v1002 = (__int64)((__int64)(apDebrisData));
-    v1004 = (__int64)((__int64)(self) + (__int64)40);
-    v1005 = (unsigned int)((unsigned int)0);
-    v1006 = (unsigned int)((unsigned int)0);
-    BSSimpleList_BGSDebrisData_Remove((__int64)(v1004), &apDebrisData, (int)((int)(v1006)), (int)((int)(v1005)));
+    v1002 = apDebrisData;
+    v1004 = self + (__int64)40;
+    v1005 = (unsigned int)0;
+    v1006 = (unsigned int)0;
+    BSSimpleList_BGSDebrisData_Remove(v1004, &apDebrisData, (int)(v1006), (int)(v1005));
     if (v1002 != (__int64)0) {
-        v1020 = (__int64)(v1002);
-        BGSDebrisData_dtor((__int64)(v1020));
-        if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-            v1034 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-            v1035 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            MemoryManager_UpdateInitState((__int64)(v1035), (__int64)(v1034));
+        v1020 = v1002;
+        BGSDebrisData_dtor(v1020);
+        if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+            v1034 = (__int64)MemoryManager_Instance_uiinitFence;
+            v1035 = (__int64)MemoryManager_Instance_cbuffer;
+            MemoryManager_UpdateInitState(v1035, v1034);
         }
-        v1049 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-        v1050 = (unsigned int)((unsigned int)0);
-        v1051 = (__int64)(v1002);
-        MemoryManager_Deallocate((__int64)(v1049), (__int64)(v1051), (int)((int)(v1050)));
+        v1049 = (__int64)MemoryManager_Instance_cbuffer;
+        v1050 = (unsigned int)0;
+        v1051 = v1002;
+        MemoryManager_Deallocate(v1049, v1051, (int)(v1050));
         return;
     }
     return;
@@ -1156,9 +1123,7 @@ void BSSimpleList_BGSDebrisData_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_BGSDebrisData_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -1241,10 +1206,6 @@ void BGSDebrisData::BGSDebrisData_dtor()
 
 // @f4 0x1402ec100
 namespace ns_BSSimpleList_BGSDebrisData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 extern void BSSimpleList_BGSDebrisData_RemoveAll(void*, int, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
@@ -1259,10 +1220,7 @@ Cls* Cls::BSSimpleList_BGSDebrisData_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_BGSDebrisData_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1271,10 +1229,6 @@ Cls* Cls::BSSimpleList_BGSDebrisData_scalar_deleting_dtor(int flags)
 // @f4 0x1402ec160
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSDebris_91_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1296,10 +1250,7 @@ ConcreteFormFactory<BGSDebris, 91>* ConcreteFormFactory_BGSDebris_91_scalar_dele
 {
     object->ConcreteFormFactory<BGSDebris, 91>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1309,10 +1260,6 @@ ConcreteFormFactory<BGSDebris, 91>* ConcreteFormFactory_BGSDebris_91_scalar_dele
 // @f4 0x1402ec1d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSDebris_91_36_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1334,10 +1281,7 @@ ConcreteFormFactory<BGSDebris, 91>* ConcreteObjectFormFactory_BGSDebris_91_36_6_
 {
     object->ConcreteFormFactory<BGSDebris, 91>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1346,11 +1290,6 @@ ConcreteFormFactory<BGSDebris, 91>* ConcreteObjectFormFactory_BGSDebris_91_36_6_
 
 // @f4 0x1402ec240
 namespace ns_BGSDebris_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // BGSDebris (src: RTTI)
 struct BGSDebris {
     const void* const* vtable;
@@ -1379,9 +1318,7 @@ BGSDebris* BGSDebris_ScalarDeletingDestructor(BGSDebris* object, uint32_t flags)
     object->vtableBGSPreloadable = BaseFormComponent_vftable;
     TESForm_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1389,13 +1326,7 @@ BGSDebris* BGSDebris_ScalarDeletingDestructor(BGSDebris* object, uint32_t flags)
 
 // @f4 0x1402ec2d0
 namespace ns_BGSDebrisData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSDebrisData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSDebrisData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1403,9 +1334,7 @@ void* BGSDebrisData_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSDebrisData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1413,13 +1342,7 @@ void* BGSDebrisData_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1402ec330
 namespace ns_BGSPreloadable_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BaseFormComponent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSPreloadable_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1428,12 +1351,7 @@ void* BGSPreloadable_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1442,12 +1360,6 @@ void* BGSPreloadable_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
 // @f4 0x1402ec380  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_BGSDebrisData_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_BGSDebrisData_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -1464,10 +1376,7 @@ void BSSimpleList_BGSDebrisData_AddHead(ValueChainNode* head, void** item, Value
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -1602,11 +1511,6 @@ void BGSPreloadable_InitializeDataComponent()
 
 // @f4 0x1402ec5a0  bscore/BSSimpleList.inl:478
 namespace ns_BSSimpleList_BGSDebrisData_Insert {
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool alignAligned);
-
 typedef int32_t (*CmpFn)(void* a, void* b);
 typedef BSSimpleList<void*>* (*AllocFn)(void* item, void* userData);
 
@@ -1620,10 +1524,7 @@ struct ListNode : BSSimpleList<void*> {
         m_pkNext = 0;
     }
     __forceinline static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 
@@ -1635,18 +1536,18 @@ extern "C" void BSSimpleList_BGSDebrisData_Insert(BSSimpleList<void*>* self, voi
     }
     void* val = apNewItem;
     bool bdone = false;
-    BSSimpleList<void*>* prev = 0;
+    BSSimpleList<void*>* pkPrev = 0;
     BSSimpleList<void*>* pkCur = self;
     while (pkCur && !bdone) {
         if (!pkCur->m_item) {
             pkCur->m_item = val;
             bdone = true;
         } else if (apCompareFn(val, pkCur->m_item) <= 0) {
-            if (!prev) {
+            if (!pkPrev) {
                 BSSimpleList_BGSDebrisData_AddHead(self, &apNewItem, apAllocateFn, apArg);
             } else {
                 BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
-                prev->m_pkNext = n;
+                pkPrev->m_pkNext = n;
                 n->m_pkNext = pkCur;
             }
             bdone = true;
@@ -1655,7 +1556,7 @@ extern "C" void BSSimpleList_BGSDebrisData_Insert(BSSimpleList<void*>* self, voi
             pkCur->m_pkNext = n;
             bdone = true;
         }
-        prev = pkCur;
+        pkPrev = pkCur;
         pkCur = pkCur->m_pkNext;
     }
 }
@@ -1736,18 +1637,8 @@ void BSSimpleList_BGSDebrisData_Remove(BSSimpleList_BGSDebrisData_ptr* list, voi
 namespace ns_BSSimpleList_BGSDebrisData_RemoveAll {
 struct BSSimpleList_BGSDebrisData_ptr { BGSDebrisData* m_item; BSSimpleList_BGSDebrisData_ptr* m_pkNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BSSimpleList_BGSDebrisData_RemoveAll(BSSimpleList_BGSDebrisData_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -1793,11 +1684,6 @@ struct NodePool;
 typedef void (*NodeCallback)(BSSimpleList_BGSDebrisData_ptr* node, void* context);
 
 void BSSimpleList_BGSDebrisData_RemoveAll(BSSimpleList_BGSDebrisData_ptr* node, int arg1, int arg2);
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
-
-extern NodePool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_BGSDebrisData_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
@@ -1815,9 +1701,7 @@ void BSSimpleList_BGSDebrisData_RemoveHead(ItemList* list, NodeCallback apDeallo
         else
         {
             BSSimpleList_BGSDebrisData_RemoveAll(pkNext, 0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
+            MemoryManager::Instance().Deallocate(pkNext, false);
         }
     }
     else

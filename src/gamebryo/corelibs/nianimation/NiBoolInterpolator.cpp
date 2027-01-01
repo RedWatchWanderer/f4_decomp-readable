@@ -74,23 +74,22 @@ void NiBoolInterpolator_LoadBinary(layout::NiBoolInterpolator* self, NiStream* k
     NiKeyBasedInterpolator_LoadBinary();
     kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x18, 1);
     const uint64_t callResult591 = NiStream_ResolveLinkID(kStream);
-    NiBoolData* value641 = self->m_spBoolData.m_pObject;
-    if (reinterpret_cast<uint64_t>(value641) == callResult591) {
+    NiBoolData* oldBoolData = self->m_spBoolData.m_pObject;
+    if (reinterpret_cast<uint64_t>(oldBoolData) == callResult591) {
         return;
     } else {
         if (callResult591 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult591)->value);
         }
         self->m_spBoolData.m_pObject = reinterpret_cast<NiBoolData*>(callResult591);
-        if (value641 == 0) {
+        if (oldBoolData == 0) {
             return;
         } else {
-            const uint32_t atomicValue911 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value641)->value));
+            const uint32_t atomicValue911 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBoolData)->value));
             if (atomicValue911 != 0) {
                 return;
             } else {
-                const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value641);
-                reinterpret_cast<DispatchInterface_64*>(value641)->DeleteThis();
+                reinterpret_cast<DispatchInterface_64*>(oldBoolData)->DeleteThis();
                 return;
             }
         }
@@ -381,7 +380,7 @@ void NiBoolInterpolator_SetPoseValue(layout::NiBoolInterpolator* self, uint8_t b
         return;
     }
     self->m_spBoolData.m_pObject = nullptr;
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value1->m_uiRefCount)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(&value1->m_uiRefCount)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         self->m_bBoolValue = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
         return;

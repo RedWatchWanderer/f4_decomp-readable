@@ -119,12 +119,11 @@ int bnet_ElementNode_GetString(void*, const char*, void*);
 Object2* Object::bnet_HttpResponse_GetErrorMessage(Object2* apData)
 {
     Object2* result = apData;
-    void* value1 = this->m28;
-    if (value1)
+    if (this->m28)
     {
         auto t1 = (uint8_t*)this;
         void* __restrict value2 = t1 + 0x30;
-        result->m8 = value1;
+        result->m8 = this->m28;
         result->m0 = value2;
         return result;
     }
@@ -156,9 +155,8 @@ Object2* Object::bnet_HttpResponse_GetErrorMessage(Object2* apData)
 
     if (this->m0 > 2)
     {
-        void* value10 = this->m1e30;
         void* value11 = this->m1e38;
-        (&result->m0)[0] = value10;
+        (&result->m0)[0] = this->m1e30;
         result->m8 = value11;
         return result;
     }

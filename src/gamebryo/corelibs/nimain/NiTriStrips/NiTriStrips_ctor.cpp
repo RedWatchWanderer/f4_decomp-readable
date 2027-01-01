@@ -1,26 +1,21 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "shared/NiColorA.h"
+#include "MemoryManager.h"
 
 // src: PC_PDB_2019 0x141bd7a60
 // NiTriStrips constructor: allocates the strip data for the given vertices and
 // strips, passes it to the triangle-based geometry base and takes the
 // NiTriStrips vftable.
 
-extern uint32_t MemoryManager_Instance_uiinitFence;    // MemoryManager init fence
-extern uint8_t MemoryManager_Instance_cbuffer[];   // MemoryManager buffer
 extern char NiTriStrips_vftable;        // NiTriStrips vftable
 
-void* MemoryManager_Allocate(void* pMemoryManager, size_t uiSize, int aiAlign, bool abZero);
-void MemoryManager_UpdateInitState(char* pBuffer, uint32_t* puiFence);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void* pSelf, void* pkData);
 
 // The engine's allocation entry point; the manager initialises on first use.
 inline void* operator new(size_t uiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((char*)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, uiSize, 0, false);
+    return MemoryManager::Instance().Allocate(uiSize, 0, false);
 }
 
 

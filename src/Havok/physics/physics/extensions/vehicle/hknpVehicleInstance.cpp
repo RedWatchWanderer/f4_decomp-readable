@@ -1579,7 +1579,7 @@ typedef void (*Callback5V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void hknpVehicleInstance_updateDriverInput(int64_t self,uint64_t deltaTime,int64_t filteredDriverInputInfo)
 {
   *(uint8_t *)(filteredDriverInputInfo + 0xd) = *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_tryingToReverse_m_bool;
-  ((Callback5V)(*(uint64_t *)(**(int64_t * *)&((fields::hknpVehicleInstance *)self)->m_driverInput + 0x20)))((uint64_t)(*(int64_t * *)&((fields::hknpVehicleInstance *)self)->m_driverInput), (uint64_t)(deltaTime), (uint64_t)(self), (uint64_t)(*(uint64_t *)&((fields::hknpVehicleInstance *)self)->m_deviceStatus), (uint64_t)(filteredDriverInputInfo))
+  ((Callback5V)(*(uint64_t *)(**(int64_t * *)&((fields::hknpVehicleInstance *)self)->m_driverInput + 0x20)))((uint64_t)(*(int64_t * *)&((fields::hknpVehicleInstance *)self)->m_driverInput), deltaTime, (uint64_t)(self), *(uint64_t *)&((fields::hknpVehicleInstance *)self)->m_deviceStatus, (uint64_t)(filteredDriverInputInfo))
   ;
   *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_tryingToReverse_m_bool = *(uint8_t *)(filteredDriverInputInfo + 0xd);
 }

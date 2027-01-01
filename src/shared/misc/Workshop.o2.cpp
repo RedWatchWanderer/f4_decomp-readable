@@ -23,7 +23,6 @@
 #include "BSTArray_inst.h"
 #include <emmintrin.h>
 #include <string.h>
-#include "shared/ArenaPage.h"
 #include "shared/ArrayCount.h"
 #include "shared/BSFixedString_dtor_.h"
 #include "shared/Container.h"
@@ -32,7 +31,6 @@
 #include "shared/HashMapEntry.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/Member10_Object.h"
-#include "shared/ObjectArena.h"
 #include "shared/PointerBlockPool.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/RefStub.h"
@@ -46,7 +44,6 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hkSignal.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "NiAVObject.h"
 #include "shared/HandleManager.h"
 #include "shared/BSPointerHandleManagerInterface.h"
@@ -83,6 +80,7 @@
 #include "shared/BSTTuple.h"
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140235c90  bscore/BSTScatterTable.h:851
 namespace PowerUtils { struct GridConnection; }
@@ -488,60 +486,16 @@ void* Workshop_ItemScrappedEvent_ctor(void* object)
 }
 
 // @f4 0x140236060  bscore/BSTObjectArena.h:526
-namespace ns_BSTObjectArena_Iterator_ctor_TESObjectREFR_Page {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct BSTObjectArena_Iterator {
-    void* pCurrPos;
-    void* pCurrPage;
-};
-
-// Initializes the record from the two arguments and returns it.
-BSTObjectArena_Iterator* BSTObjectArena_Iterator_ctor_TESObjectREFR_Page(BSTObjectArena_Iterator* self, void* apCurrPos, void* apCurrPage)
-{
-    self->pCurrPos = apCurrPos;
-    self->pCurrPage = apCurrPage;
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_TESObjectREFR_Page
+template BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(TESObjectREFR**, BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140236070  bscore/BSTObjectArena.h:474
-
-extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_TESObjectREFR_32(TargetStruct* self, TargetStruct* aRhs)
-{
-    self->unk00 = aRhs->unk00;
-    self->unk08 = aRhs->unk08;
-
-    return self;
-}
+template BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(const BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>::Iterator&);
 
 // @f4 0x140236090  bscore/BSTObjectArena.h:526
-namespace ns_BSTObjectArena_Iterator_ctor_bhkNPCollisionObject_Page {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct BSTObjectArena_Iterator {
-    void* pCurrPos;
-    void* pCurrPage;
-};
-
-// Initializes the record from the two arguments and returns it.
-BSTObjectArena_Iterator* BSTObjectArena_Iterator_ctor_bhkNPCollisionObject_Page(BSTObjectArena_Iterator* self, void* apCurrPos, void* apCurrPage)
-{
-    self->pCurrPos = apCurrPos;
-    self->pCurrPage = apCurrPage;
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_bhkNPCollisionObject_Page
+template BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(bhkNPCollisionObject**, BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1402360a0  bscore/BSTObjectArena.h:474
-namespace ns_BSTObjectArena_Iterator_ctor_bhkNPCollisionObject_32 {
-
-extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_bhkNPCollisionObject_32(TargetStruct* self, TargetStruct* aRhs)
-{
-    self->unk00 = aRhs->unk00;
-    self->unk08 = aRhs->unk08;
-
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_bhkNPCollisionObject_32
+template BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(const BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>::Iterator&);
 
 // @f4 0x1402360c0  bscore/BSTObjectArena.h:526
 namespace ns_BSTObjectArena_Iterator_ctor_PowerUtils_GridSaveLoadData_Page {
@@ -573,33 +527,10 @@ extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_PowerUtils_GridSaveLoadDat
 }   // namespace ns_BSTObjectArena_Iterator_ctor_PowerUtils_GridSaveLoadData_32
 
 // @f4 0x1402360f0  bscore/BSTObjectArena.h:526
-namespace ns_BSTObjectArena_Iterator_ctor_hknpBodyId_Page {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Iterator {
-    void* pCurrPos;
-    void* pCurrPage;
-};
-
-// Initializes the record from the two arguments and returns it.
-BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Iterator* BSTObjectArena_Iterator_ctor_hknpBodyId_Page(BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Iterator* self, void* apCurrPos, void* apCurrPage)
-{
-    self->pCurrPos = apCurrPos;
-    self->pCurrPage = apCurrPage;
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_hknpBodyId_Page
+template BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(hknpBodyId*, BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140236100  bscore/BSTObjectArena.h:474
-namespace ns_BSTObjectArena_Iterator_ctor_hknpBodyId_32 {
-
-extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_hknpBodyId_32(TargetStruct* self, TargetStruct* aRhs)
-{
-    self->unk00 = aRhs->unk00;
-    self->unk08 = aRhs->unk08;
-
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_hknpBodyId_32
+template BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(const BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator&);
 
 // @f4 0x140236120  bscore/BSTScatterTable.h:906
 namespace PowerUtils { struct GridConnection; }
@@ -959,9 +890,9 @@ RequestScrapCallback* Workshop_RequestScrapCallback_ctor(RequestScrapCallback* a
 	apThis->pThisMenu = 0;
 	apThis->pVtable = Workshop_RequestScrapCallback_vftable;
 	TESObjectREFR_GetHandle(arScrapRef, &apThis->k10);
-	unsigned int v0 = arContext->LookPos_x;
+	unsigned int lookPosX = arContext->LookPos_x;
 	apThis->pRewardsA = apRewardsA;
-	apThis->Context_LookPos_x = v0;
+	apThis->Context_LookPos_x = lookPosX;
 	apThis->Context_LookPos_y = arContext->LookPos_y;
 	apThis->Context_LookPos_z = arContext->LookPos_z;
 	apThis->Context_LookDir_x = arContext->LookDir_x;
@@ -3899,100 +3830,10 @@ void BSTEventSource_Workshop_WorkshopModeEvent::BSTEventSource_Workshop_Workshop
 }   // namespace ns_BSTEventSource_Workshop_WorkshopModeEvent_dtor
 
 // @f4 0x1402394e0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_dtor_Workshop {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_dtor_Workshop(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_dtor_Workshop
+template BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140239600  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_dtor {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140239720  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_PowerUtils {
@@ -4061,73 +3902,7 @@ BSTObjectArena::~BSTObjectArena() {
 }   // namespace ns_BSTObjectArena_dtor_PowerUtils
 
 // @f4 0x140239840  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_dtor {
-typedef uint32_t ArenaSlot;
-
-// One block of the arena: 32 slots, then the link to the next block.
-struct BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page
-{
-    ArenaSlot cBuffer[32];
-    BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* pNext;
-};
-
-struct BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32
-{
-    void* pScrapHeap;
-    BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* pHead;        // 08: oldest block
-    BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page** ppTail;   // 10
-    BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* pCurr;     // 18: block being filled
-    BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* pAvail;   // 20
-    ArenaSlot* pCurrAddPos;        // 28
-    ArenaSlot* pCurrHeadPos;         // 30
-    uint32_t Size;         // 38
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32* arena, BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* page);
-void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32* arena);
-
-inline void ReleaseHead(BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32* arena, BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* page, BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* next)
-{
-    if (page == arena->pCurr) {
-        arena->pCurrAddPos = 0;
-        arena->pCurrHeadPos = 0;
-        arena->ppTail = &arena->pHead;
-        arena->pCurr = 0;
-    } else {
-        arena->pCurrHeadPos = next->cBuffer;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->pHead = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_dtor(BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32* arena)
-{
-    while (arena->Size) {
-        BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* page = arena->pHead;
-        ++arena->pCurrHeadPos;
-        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
-            BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* next = page->pNext;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->Size;
-    }
-    while (arena->pHead) {
-        BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* next = arena->pHead->pNext;
-        ReleaseHead(arena, arena->pHead, next);
-    }
-    arena->pCurr = 0;
-    arena->pCurrAddPos = 0;
-    arena->pCurrHeadPos = 0;
-    arena->ppTail = &arena->pHead;
-    while (arena->pAvail) {
-        BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* next = arena->pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140239990  bscore/BSTScatterTable.h:1024
 namespace PowerUtils { struct GridConnection; }
@@ -4157,17 +3932,9 @@ struct CallableSlot
     }
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 inline void FreeSlots(CallableSlot* slots)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, slots, false);
+    MemoryManager::Instance().Deallocate(slots, false);
 }
 
 struct BSTScatterTableBase
@@ -5067,10 +4834,6 @@ void Workshop_MainStatusHandler_dtor(void** apThis)
 // @f4 0x14023a760
 namespace ns_Workshop_MatchingConnectPoint_dtor {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct MatchingConnectPoint {
     uint8_t unk00[8];
@@ -5095,10 +4858,7 @@ static inline void Release(BSConnectPoint_Parent* ref)
     }
     BSFixedString_dtor(&ref->unk10);
     BSFixedString_dtor(&ref->unk08);
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, false);
+    MemoryManager::Instance().Deallocate(ref, false);
 }
 
 extern "C" void Workshop_MatchingConnectPoint_dtor(MatchingConnectPoint* self)
@@ -5148,10 +4908,7 @@ struct Parent
 	BSFixedString Name;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void Workshop_PlacementItemData_Clear();
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTArray_Clear_BSConnectPoint(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
@@ -5166,11 +4923,7 @@ void Workshop_PlacementItemData_dtor(PlacementItemData* apThis)
 	{
 	p502->Name.~BSFixedString();
 	p502->ParentName.~BSFixedString();
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate(p502, false);
+	MemoryManager::Instance().Deallocate(p502, false);
 	}
 	}
 	BSTArray_Clear_BSConnectPoint(&apThis->SnapPointsA, 1);
@@ -5308,10 +5061,6 @@ void RequestStoreCallback::Workshop_RequestStoreCallback_dtor()
 // @f4 0x14023ab60
 namespace ns_SnappedReferencePointStatus_dtor {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Parent {
     volatile long uiRefCount;
@@ -5332,10 +5081,7 @@ extern "C" void SnappedReferencePointStatus_dtor(SnappedReferencePointStatus* se
         if (_InterlockedDecrement(&obj->uiRefCount) == 0) {
             BSFixedString_dtor(reinterpret_cast<uint8_t*>(obj) + 0x10);
             BSFixedString_dtor(reinterpret_cast<uint8_t*>(obj) + 0x8);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
+            MemoryManager::Instance().Deallocate(obj, false);
         }
     }
 }
@@ -5478,12 +5224,8 @@ struct BSConnectPoint_Parent
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char Workshop_hknpClosestConnectPointCollector_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* Workshop_MatchingConnectPoint_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(Object2*);
 void* BSTArrayHeapAllocator_dtor(Object2*);
@@ -5508,11 +5250,7 @@ hknpClosestConnectPointCollector::~hknpClosestConnectPointCollector()
         {
             BSFixedString_dtor(&value3->Name);
             BSFixedString_dtor(&value3->m8);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
+            MemoryManager::Instance().Deallocate(value3, false);
         }
         value8 = value3;
     }
@@ -6034,12 +5772,6 @@ void Workshop_hknpWorkshopIntersectCollector_operator_delete(void* p)
 
 // @f4 0x14023b410  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_Workshop {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct NamedData
 {
     long uiRefCount;
@@ -6049,9 +5781,7 @@ struct NamedData
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 
@@ -6084,18 +5814,11 @@ BSTSmartPointer_BSConnectPoint_Parent* BSTSmartPointer_BSConnectPoint_Parent::BS
 // @f4 0x14023b490  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_Workshop_2 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSFixedString_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void** BSTSmartPointer_operator_assign_Workshop_2(layout::BSTSmartPointer_Parent* self, long* apRhs) {
@@ -6264,40 +5987,23 @@ BSFile* BSFile_operator_shl_float(BSFile* object, void* arVal)
 
 // @f4 0x14023c300  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_Workshop_DeletedItemInfo_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 int BSContainer_ArrayElementDeleter_Workshop_DeletedItemInfo_operator_call(void* apArg1, void* apThing)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
+    MemoryManager::Instance().Deallocate(apThing, false);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_Workshop_DeletedItemInfo_operator_call
 
 // @f4 0x14023c350  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_PowerUtils_PowerGrid_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PowerUtils_PowerGrid_dtor(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 int BSContainer_ArrayElementDeleter_PowerUtils_PowerGrid_operator_call(void* apArg1, void* apThing)
 {
     if (apThing != 0)
     {
         PowerUtils_PowerGrid_dtor(apThing, apThing);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
+        MemoryManager::Instance().Deallocate(apThing, false);
     }
     return BSContainer::Continue;
 }
@@ -6305,22 +6011,14 @@ int BSContainer_ArrayElementDeleter_PowerUtils_PowerGrid_operator_call(void* apA
 
 // @f4 0x14023c3a0  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_Workshop_WorkshopMenuNode_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void Workshop_WorkshopMenuNode_dtor(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 int BSContainer_ArrayElementDeleter_Workshop_WorkshopMenuNode_operator_call(void* apArg1, void* apThing)
 {
     if (apThing != 0)
     {
         Workshop_WorkshopMenuNode_dtor(apThing, apThing);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
+        MemoryManager::Instance().Deallocate(apThing, false);
     }
     return BSContainer::Continue;
 }
@@ -6328,11 +6026,6 @@ int BSContainer_ArrayElementDeleter_Workshop_WorkshopMenuNode_operator_call(void
 
 // @f4 0x14023c520  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_BSTSet {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct Node
 {
     char pad00[8];
@@ -6346,9 +6039,7 @@ int BSContainer_HashMapDeleter_operator_call_BSTSet(void* owner, void* unused, N
     if (apItem)
     {
         BSTScatterTableBase_dtor_PowerUtils_GridConnection(apItem->value);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
+        MemoryManager::Instance().Deallocate(apItem, false);
     }
     return BSContainer::Continue;
 }
@@ -6741,8 +6432,8 @@ void Workshop_FindWorkshopEditItem_operator_call(void* apThis, BSPointerHandle_T
     if (value3 != 0)
     {
         NiRefObject* sub = (NiRefObject*)&value3->m20;
-        long result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result6 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -7219,11 +6910,6 @@ int Workshop_RunBedChecksLinkedRefChildVisitor_operator_call(void *unused, void 
 
 // @f4 0x14023d4b0
 namespace ns_BSPointerHandleSmartPointer_scalar_deleting_dtor_TESObjectREFR {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
 struct TESObjectREFR {
@@ -7249,10 +6935,7 @@ extern "C" BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_scalar_delet
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -7260,13 +6943,8 @@ extern "C" BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_scalar_delet
 
 // @f4 0x14023d530
 namespace ns_BSTArray_scalar_deleting_dtor_BSTTuple3 {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_BSTTuple3_TESObjectREFR_float_unsigned_int {
@@ -7285,9 +6963,7 @@ void* BSTArray_scalar_deleting_dtor_BSTTuple3(BSTArray_BSTTuple3_TESObjectREFR_f
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7295,13 +6971,8 @@ void* BSTArray_scalar_deleting_dtor_BSTTuple3(BSTArray_BSTTuple3_TESObjectREFR_f
 
 // @f4 0x14023d5b0
 namespace ns_BSTArray_scalar_deleting_dtor_TESBoundObject {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_BSTTuple_TESBoundObject_unsigned_int {
@@ -7320,9 +6991,7 @@ void* BSTArray_scalar_deleting_dtor_TESBoundObject(BSTArray_BSTTuple_TESBoundObj
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7330,13 +6999,7 @@ void* BSTArray_scalar_deleting_dtor_TESBoundObject(BSTArray_BSTTuple_TESBoundObj
 
 // @f4 0x14023d630
 namespace ns_BSTEventSink_Bleedout_Event_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTEventSink_Bleedout_Event_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_Bleedout_Event_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -7345,12 +7008,7 @@ void* BSTEventSink_Bleedout_Event_scalar_deleting_dtor(PolymorphicObject* object
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -7359,13 +7017,7 @@ void* BSTEventSink_Bleedout_Event_scalar_deleting_dtor(PolymorphicObject* object
 
 // @f4 0x14023d680
 namespace ns_BSTEventSink_LocationLinked_Event_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTEventSink_LocationLinked_Event_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_LocationLinked_Event_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -7374,12 +7026,7 @@ void* BSTEventSink_LocationLinked_Event_scalar_deleting_dtor(PolymorphicObject* 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -7388,13 +7035,7 @@ void* BSTEventSink_LocationLinked_Event_scalar_deleting_dtor(PolymorphicObject* 
 
 // @f4 0x14023d6d0
 namespace ns_BSTEventSink_TESHarvestEvent_ItemHarvested_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTEventSink_TESHarvestEvent_ItemHarvested_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_TESHarvestEvent_ItemHarvested_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -7403,12 +7044,7 @@ void* BSTEventSink_TESHarvestEvent_ItemHarvested_scalar_deleting_dtor(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -7417,11 +7053,6 @@ void* BSTEventSink_TESHarvestEvent_ItemHarvested_scalar_deleting_dtor(Polymorphi
 
 // @f4 0x14023d720
 namespace ns_BSTEventSink_TESDestructionStageChangedEvent_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct TESDestructionStageChangedEvent;
 template<class Event>
 struct BSTEventSink
@@ -7439,11 +7070,7 @@ BSTEventSink<TESDestructionStageChangedEvent>::BSTEventSink_TESDestructionStageC
     this->BSTEventSink::~BSTEventSink();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7452,19 +7079,9 @@ BSTEventSink<TESDestructionStageChangedEvent>::BSTEventSink_TESDestructionStageC
 // @f4 0x14023d770
 namespace ns_BSTEventSink_TESOpenCloseEvent_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, int32_t alignment);
-
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Receiver interface for an event type.
@@ -7489,26 +7106,6 @@ BSTEventSink<TESOpenCloseEvent>* BSTEventSink_TESOpenCloseEvent_scalar_deleting_
 
 // @f4 0x14023d7c0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTSet {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BSTSet<PowerUtils::GridConnection,BSTScatterTableDefaultHashPolicy>*>: one slot of the hash table.
 struct BSTScatterTableEntry {
     uint32_t Key;
@@ -7524,7 +7121,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7532,26 +7129,6 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
 // @f4 0x14023d810
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTTuple3 {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<TESObjectREFR*, BSTArray<BSTTuple3<TESObjectREFR*,float,uint>,BSTArrayHeapAllocator>*>: one slot of the hash table.
 struct BSTScatterTableEntry {
     void* Key;
@@ -7567,7 +7144,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7581,20 +7158,12 @@ struct Object
     uint64_t pNext;
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(unsigned char* table, int* value);
-void MemoryManager_Deallocate(unsigned char* table, Object* object, int index);
-
 Object* BSTScatterTableEntry_scalar_deleting_dtor_PowerUtils_GridConnection(Object* object, uint8_t flags)
 {
     object->pNext = 0;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7602,10 +7171,6 @@ Object* BSTScatterTableEntry_scalar_deleting_dtor_PowerUtils_GridConnection(Obje
 
 // @f4 0x14023d8b0
 namespace ns_BSTSet_scalar_deleting_dtor_PowerUtils {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableBase_dtor_PowerUtils_GridConnection(void*, int);
 
 void* BSTSet_scalar_deleting_dtor_PowerUtils(void* apArg1, int apArg2)
@@ -7613,11 +7178,7 @@ void* BSTSet_scalar_deleting_dtor_PowerUtils(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_PowerUtils_GridConnection((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7643,10 +7204,6 @@ struct Parent
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 BSTSmartPointer_BSConnectPoint_Parent* BSTSmartPointer_scalar_deleting_dtor_BSConnectPoint(BSTSmartPointer_BSConnectPoint_Parent* apArg1, int apArg2)
@@ -7659,21 +7216,13 @@ BSTSmartPointer_BSConnectPoint_Parent* BSTSmartPointer_scalar_deleting_dtor_BSCo
         {
             BSFixedString_dtor(&value->Name);
             BSFixedString_dtor(&value->m8);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            MemoryManager::Instance().Deallocate(value, false);
         }
         value6 = value;
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7681,13 +7230,7 @@ BSTSmartPointer_BSConnectPoint_Parent* BSTSmartPointer_scalar_deleting_dtor_BSCo
 
 // @f4 0x14023d9c0
 namespace ns_std_Func_base_scalar_deleting_dtor_GridAdjacencyMapNode {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_GridAdjacencyMapNode;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_GridAdjacencyMapNode(PolymorphicObject* object, uint32_t flags)
@@ -7696,12 +7239,7 @@ void* std_Func_base_scalar_deleting_dtor_GridAdjacencyMapNode(PolymorphicObject*
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -7711,10 +7249,6 @@ void* std_Func_base_scalar_deleting_dtor_GridAdjacencyMapNode(PolymorphicObject*
 // @f4 0x14023da10
 namespace ns_std_Func_base_scalar_deleting_dtor_GridConnection {
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 
 // std::_Func_base<BSContainer::ForEachResult, const PowerUtils::GridConnection&> vtable.  src: RTTI
 extern const void* std_Func_base_vftable_GridConnection[];
@@ -7731,9 +7265,7 @@ GridConnectionFuncBase* GridConnectionFuncBase::std_Func_base_scalar_deleting_dt
 {
     vtable = std_Func_base_vftable_GridConnection;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7741,13 +7273,7 @@ GridConnectionFuncBase* GridConnectionFuncBase::std_Func_base_scalar_deleting_dt
 
 // @f4 0x14023da60
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_054c0f92 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_GridAdjacencyMapNode;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_054c0f92(PolymorphicObject* object, uint32_t flags)
@@ -7756,12 +7282,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_054c0f92(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -7770,13 +7291,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_054c0f92(PolymorphicObject* obje
 
 // @f4 0x14023dab0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_0fbe6c20 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_GridConnection;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_0fbe6c20(PolymorphicObject* object, uint32_t flags)
@@ -7785,12 +7300,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_0fbe6c20(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -7799,13 +7309,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_0fbe6c20(PolymorphicObject* obje
 
 // @f4 0x14023db00
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_1e2e2f32 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_GridAdjacencyMapNode;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_1e2e2f32(PolymorphicObject* object, uint32_t flags)
@@ -7814,12 +7318,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_1e2e2f32(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -7828,13 +7327,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_1e2e2f32(PolymorphicObject* obje
 
 // @f4 0x14023db50
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_8ecb0e8b {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_GridAdjacencyMapNode;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_8ecb0e8b(PolymorphicObject* object, uint32_t flags)
@@ -7843,12 +7336,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_8ecb0e8b(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -7857,13 +7345,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_8ecb0e8b(PolymorphicObject* obje
 
 // @f4 0x14023dba0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_929d9fe2 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_GridConnection;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_929d9fe2(PolymorphicObject* object, uint32_t flags)
@@ -7872,12 +7354,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_929d9fe2(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -7886,13 +7363,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_929d9fe2(PolymorphicObject* obje
 
 // @f4 0x14023dbf0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_9656ec23 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_GridConnection;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_9656ec23(PolymorphicObject* object, uint32_t flags)
@@ -7901,12 +7372,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_9656ec23(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -7915,14 +7381,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_9656ec23(PolymorphicObject* obje
 
 // @f4 0x14023dc40
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_99b9e662 {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const uint8_t std_Func_base_vftable_GridConnection[];
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct GridConnectionCallable
 {
@@ -7934,9 +7393,7 @@ GridConnectionCallable* std_Func_impl_scalar_deleting_dtor_lambda_99b9e662(GridC
     callable->dispatch = std_Func_base_vftable_GridConnection;
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, callable, false);
+        MemoryManager::Instance().Deallocate(callable, false);
     }
     return callable;
 }
@@ -7944,13 +7401,7 @@ GridConnectionCallable* std_Func_impl_scalar_deleting_dtor_lambda_99b9e662(GridC
 
 // @f4 0x14023dc90
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_a3113fde {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_GridAdjacencyMapNode;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_a3113fde(PolymorphicObject* object, uint32_t flags)
@@ -7959,12 +7410,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_a3113fde(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -7973,20 +7419,10 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_a3113fde(PolymorphicObject* obje
 
 // @f4 0x14023dce0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_ad2bacf6 {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 namespace BSContainer
@@ -8023,13 +7459,7 @@ AdjacencyNodeCallback* AdjacencyNodeCallback::std_Func_impl_scalar_deleting_dtor
 
 // @f4 0x14023dd30
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_c29ad068 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_GridAdjacencyMapNode;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_c29ad068(PolymorphicObject* object, uint32_t flags)
@@ -8038,12 +7468,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_c29ad068(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -8052,13 +7477,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_c29ad068(PolymorphicObject* obje
 
 // @f4 0x14023dd80
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_e0e04721 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_GridAdjacencyMapNode;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_e0e04721(PolymorphicObject* object, uint32_t flags)
@@ -8067,12 +7486,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_e0e04721(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -8081,13 +7495,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_e0e04721(PolymorphicObject* obje
 
 // @f4 0x14023ddd0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_f84b8c60 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_GridAdjacencyMapNode;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_f84b8c60(PolymorphicObject* object, uint32_t flags)
@@ -8096,12 +7504,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_f84b8c60(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -8217,13 +7620,7 @@ hkBaseObject* Workshop_GroundIntersectCollector_scalar_deleting_dtor(hkBaseObjec
 
 // @f4 0x14023dee0
 namespace ns_ExamineConfirmMenu_ICallback_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char ExamineConfirmMenu_ICallback_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ExamineConfirmMenu_ICallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -8232,12 +7629,7 @@ void* ExamineConfirmMenu_ICallback_scalar_deleting_dtor(PolymorphicObject* objec
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -8246,13 +7638,7 @@ void* ExamineConfirmMenu_ICallback_scalar_deleting_dtor(PolymorphicObject* objec
 
 // @f4 0x14023df30
 namespace ns_IMessageBoxCallback_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IMessageBoxCallback_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IMessageBoxCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -8261,12 +7647,7 @@ void* IMessageBoxCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -8280,11 +7661,7 @@ namespace ns_Workshop_MainStatusHandler_scalar_deleting_dtor {
 extern "C" {
     extern char Workshop_MainStatusHandler_vftable[];
     extern char BSTEventSink_MainStatus_StageEvent_vftable[];
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     void MainStatus_UnregisterForStageEvents(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
 }
 
 struct Workshop_MainStatusHandler_scalar_deleting_dtor {
@@ -8299,22 +7676,14 @@ Workshop_MainStatusHandler_scalar_deleting_dtor::Workshop_MainStatusHandler_scal
     MainStatus_UnregisterForStageEvents(this);
     vptr = BSTEventSink_MainStatus_StageEvent_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 }   // namespace ns_Workshop_MainStatusHandler_scalar_deleting_dtor
 
 // @f4 0x14023dff0
 namespace ns_PowerUtils_PowerGrid_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void PowerUtils_PowerGrid_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* PowerUtils_PowerGrid_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -8322,9 +7691,7 @@ void* PowerUtils_PowerGrid_scalar_deleting_dtor(void* object, uint32_t flags)
     PowerUtils_PowerGrid_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8332,13 +7699,7 @@ void* PowerUtils_PowerGrid_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x14023e050
 namespace ns_Workshop_RequestRepairCallback_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IMessageBoxCallback_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* Workshop_RequestRepairCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -8347,12 +7708,7 @@ void* Workshop_RequestRepairCallback_scalar_deleting_dtor(PolymorphicObject* obj
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -8361,13 +7717,7 @@ void* Workshop_RequestRepairCallback_scalar_deleting_dtor(PolymorphicObject* obj
 
 // @f4 0x14023e0a0
 namespace ns_Workshop_RequestScrapCallback_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char ExamineConfirmMenu_ICallback_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* Workshop_RequestScrapCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -8376,12 +7726,7 @@ void* Workshop_RequestScrapCallback_scalar_deleting_dtor(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -8415,11 +7760,7 @@ struct NiRefObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IMessageBoxCallback_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* Workshop_RequestStoreCallback_scalar_deleting_dtor(RequestStoreCallback* apArg1, int apArg2)
 {
@@ -8435,11 +7776,7 @@ void* Workshop_RequestStoreCallback_scalar_deleting_dtor(RequestStoreCallback* a
     apArg1->m0 = IMessageBoxCallback_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -8447,13 +7784,7 @@ void* Workshop_RequestStoreCallback_scalar_deleting_dtor(RequestStoreCallback* a
 
 // @f4 0x14023e170
 namespace ns_Workshop_WorkshopMenuNode_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void Workshop_WorkshopMenuNode_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* Workshop_WorkshopMenuNode_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -8461,9 +7792,7 @@ void* Workshop_WorkshopMenuNode_scalar_deleting_dtor(void* object, uint32_t flag
     Workshop_WorkshopMenuNode_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8471,11 +7800,6 @@ void* Workshop_WorkshopMenuNode_scalar_deleting_dtor(void* object, uint32_t flag
 
 // @f4 0x14023e1d0
 namespace ns_Workshop_WorkshopReferenceEventSink_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct TESDestructionStageChangedEvent;
 namespace TESHarvestEvent { struct ItemHarvested; }
 namespace LocationLinked { struct Event; }
@@ -8516,11 +7840,7 @@ WorkshopReferenceEventSink* WorkshopReferenceEventSink::Workshop_WorkshopReferen
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -8534,12 +7854,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpAnyHitCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x90);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x90);
   }
   return argument1;
 }
@@ -9094,32 +8414,10 @@ unsigned int BSTArray<
 }   // namespace ns_BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager
 
 // @f4 0x14023ef90  bscore/BSTObjectArena.h:185
-namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Workshop {
-void** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Workshop(PointerBlockPool* pool, void* const* amValue)
-{
-    void** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(pool);
-    if (slot)
-        *slot = *amValue;
-    return pool->count - 1;
-}
-}   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Workshop
+template unsigned int BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>::Add(TESObjectREFR*&&);
 
 // @f4 0x14023efc0  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Workshop_2 {
-void** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Workshop_2(PointerBlockPool* pool, void* const* arElem)
-{
-    void** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(pool);
-    if (slot)
-        *slot = *arElem;
-    return pool->count - 1;
-}
-}   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Workshop_2
+template unsigned int BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>::Add(TESObjectREFR* const&);
 
 // @f4 0x14023eff0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_PowerUtils {
@@ -9147,38 +8445,10 @@ uint32_t BSTObjectArena_Add_PowerUtils(BSTObjectArena* self, GridSaveLoadData* a
 }   // namespace ns_BSTObjectArena_Add_PowerUtils
 
 // @f4 0x14023f030  bscore/BSTObjectArena.h:185
-namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop {
-void* BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Reserve(void*, void*);
-
-int BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop(layout::BSTObjectArena_hknpBodyId* apArg1, void* amValue)
-{
-    void* result = BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Reserve(apArg1, amValue);
-    if (result != 0)
-    {
-        *(int*)result = *(int*)amValue;
-    }
-    int value = apArg1->Size;
-    value--;
-    return value;
-}
-}   // namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop
+template unsigned int BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Add(hknpBodyId&&);
 
 // @f4 0x14023f060  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop_2 {
-void* BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Reserve(void*, void*);
-
-int BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop_2(layout::BSTObjectArena_hknpBodyId* apArg1, layout::hknpBodyId* arElem)
-{
-    void* result = BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Reserve(apArg1, arElem);
-    if (result != 0)
-    {
-        *(int*)result = arElem->m_value;
-    }
-    int value = apArg1->Size;
-    value--;
-    return value;
-}
-}   // namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop_2
+template unsigned int BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Add(const hknpBodyId&);
 
 // @f4 0x14023f090  shared/misc/Workshop.cpp:2273
 namespace ns_PowerUtils_PowerGrid_AddEdge_uint {
@@ -9412,81 +8682,17 @@ template BSTScatterTableEntry<TESObjectREFR*, BSTArray<BSTTuple3<TESObjectREFR*,
 
 // @f4 0x14023fbb0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PowerUtils_GridConnection {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-
 void* BSTScatterTableHeapAllocator_Allocate_PowerUtils_GridConnection(void*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(auiCount) * 16, 0, false);
+    return MemoryManager::Instance().Allocate(static_cast<uint64_t>(auiCount) * 16, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PowerUtils_GridConnection
 
 // @f4 0x14023fe40  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Begin_Workshop {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Begin_Workshop(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Begin_Workshop
+template BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x14023feb0  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Begin
+template BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x14023ff20  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_PowerUtils {
@@ -9518,31 +8724,7 @@ uint64_t* BuildChunkIteratorAtBoundary180(const uintptr_t* fields, uint64_t* res
 }   // namespace ns_BSTObjectArena_Begin_PowerUtils
 
 // @f4 0x14023ff90  bscore/BSTObjectArena.h:554
-// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x80) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x80);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
+template BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x140240100  shared/misc/Workshop.cpp:2433
 namespace ns_PowerUtils_PowerGrid_CachePoweredItems {
@@ -9943,10 +9125,6 @@ void BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_
 
 // @f4 0x140240a60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSConnectPoint {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 class BSFixedString {
 public:
     ~BSFixedString() throw();
@@ -9977,9 +9155,7 @@ void BSTArray_Clear_BSConnectPoint(EntryArray* self, bool abFreeMemory)
             {
                 entry->second.~BSFixedString();
                 entry->first.~BSFixedString();
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+                MemoryManager::Instance().Deallocate(entry, false);
             }
         }
         if (abFreeMemory)
@@ -10035,144 +9211,10 @@ void BSTHashMapBase::BSTHashMapBase_Clear_uint(bool abFreeMemory)
 }   // namespace ns_BSTHashMapBase_Clear_uint
 
 // @f4 0x140240bc0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Clear_Workshop {
-struct BSTObjectArena_Page {
-    void* cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    void** pCurrAddPos;
-    void** pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_Page* block);
-
-inline void DiscardBlock(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_Page* block, BSTObjectArena_Page* next, bool release)
-{
-    if (block == list->pCurr) {
-        list->pCurrAddPos = 0;
-        list->pCurrHeadPos = 0;
-        list->ppTail = &list->pHead;
-        list->pCurr = 0;
-    } else {
-        list->pCurrHeadPos = reinterpret_cast<void**>(next);
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(list, block);
-    } else {
-        block->pNext = list->pAvail;
-        list->pAvail = list->pHead;
-    }
-    list->pHead = next;
-}
-
-// Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Clear_Workshop(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* list, bool abFreeMemory)
-{
-    if (list->Size != 0) {
-        do {
-            BSTObjectArena_Page* block = list->pHead;
-            list->pCurrHeadPos += 1;
-            if (list->pCurrHeadPos >= block->cBuffer + 32)
-                DiscardBlock(list, block, block->pNext, abFreeMemory);
-            --list->Size;
-        } while (list->Size != 0);
-    }
-    if (list->pHead != 0) {
-        do {
-            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
-        } while (list->pHead != 0);
-    }
-    list->pCurr = 0;
-    list->pCurrAddPos = 0;
-    list->pCurrHeadPos = 0;
-    list->ppTail = &list->pHead;
-    if (abFreeMemory) {
-        while (list->pAvail != 0) {
-            BSTObjectArena_Page* pnext = list->pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Clear_Workshop
+template void BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x140240d10  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Clear {
-struct BSTObjectArena_Page {
-    void* cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena {
-    uint64_t pScrapHeap;
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    void** pCurrAddPos;
-    void** pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* list, BSTObjectArena_Page* block);
-
-inline void DiscardBlock(BSTObjectArena* list, BSTObjectArena_Page* block, BSTObjectArena_Page* next, bool release)
-{
-    if (block == list->pCurr) {
-        list->pCurrAddPos = 0;
-        list->pCurrHeadPos = 0;
-        list->ppTail = &list->pHead;
-        list->pCurr = 0;
-    } else {
-        list->pCurrHeadPos = reinterpret_cast<void**>(next);
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(list, block);
-    } else {
-        block->pNext = list->pAvail;
-        list->pAvail = list->pHead;
-    }
-    list->pHead = next;
-}
-
-// Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena* list, bool abFreeMemory)
-{
-    if (list->Size != 0) {
-        do {
-            BSTObjectArena_Page* block = list->pHead;
-            list->pCurrHeadPos += 1;
-            if (list->pCurrHeadPos >= block->cBuffer + 32)
-                DiscardBlock(list, block, block->pNext, abFreeMemory);
-            --list->Size;
-        } while (list->Size != 0);
-    }
-    if (list->pHead != 0) {
-        do {
-            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
-        } while (list->pHead != 0);
-    }
-    list->pCurr = 0;
-    list->pCurrAddPos = 0;
-    list->pCurrHeadPos = 0;
-    list->ppTail = &list->pHead;
-    if (abFreeMemory) {
-        while (list->pAvail != 0) {
-            BSTObjectArena_Page* pnext = list->pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x140240e60  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_PowerUtils {
@@ -10262,78 +9304,7 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
 }   // namespace ns_BSTObjectArena_Clear_PowerUtils
 
 // @f4 0x140240fb0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Clear {
-typedef uint32_t ArenaSlot;
-
-// One block of the arena: 32 slots, then the link to the next block.
-struct BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page
-{
-    ArenaSlot cBuffer[32];
-    BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* pNext;
-};
-
-struct BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32
-{
-    void* pScrapHeap;
-    BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* pHead;        // 08: oldest block
-    BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page** ppTail;   // 10
-    BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* pCurr;     // 18: block being filled
-    BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* pAvail;   // 20
-    ArenaSlot* pCurrAddPos;        // 28
-    ArenaSlot* pCurrHeadPos;         // 30
-    uint32_t Size;         // 38
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32* arena, BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* page);
-
-inline void ReleaseHead(BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32* arena, BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* page, BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* next, bool release)
-{
-    if (page == arena->pCurr) {
-        arena->pCurrAddPos = 0;
-        arena->pCurrHeadPos = 0;
-        arena->ppTail = &arena->pHead;
-        arena->pCurr = 0;
-    } else {
-        arena->pCurrHeadPos = next->cBuffer;
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    } else {
-        page->pNext = arena->pAvail;
-        arena->pAvail = arena->pHead;
-    }
-    arena->pHead = next;
-}
-
-// Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32* arena, bool abFreeMemory)
-{
-    while (arena->Size) {
-        BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* page = arena->pHead;
-        ++arena->pCurrHeadPos;
-        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
-            BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* next = page->pNext;
-            ReleaseHead(arena, page, next, abFreeMemory);
-        }
-        --arena->Size;
-    }
-    while (arena->pHead) {
-        BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* next = arena->pHead->pNext;
-        ReleaseHead(arena, arena->pHead, next, abFreeMemory);
-    }
-    arena->pCurr = 0;
-    arena->pCurrAddPos = 0;
-    arena->pCurrHeadPos = 0;
-    arena->ppTail = &arena->pHead;
-    if (abFreeMemory) {
-    while (arena->pAvail) {
-        BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* pnext = arena->pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = pnext;
-    }
-    }
-}
-}   // namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x140241100  bscore/bstscrapset.h:74
 namespace ns_BSTScrapSet_unsigned_int_Clear {
@@ -11077,12 +10048,8 @@ uint32_t BGSTypedKeywordValueArray_9_FindKeyword(BGSTypedKeywordValueArray_9* li
 
 // @f4 0x140242040  shared/misc/Workshop.cpp:3114
 namespace ns_PowerUtils_PowerGrid_FindRadiatorToPowerItem {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern char std_Func_impl_vftable_lambda_1e2e2f32[];
 
-void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
-void* MemoryManager_Allocate(void* heap, int size, int align, int flags);
 void* BSTScatterTableBase_ForEachImpl_BSTSet(void* map, void* ppFunc);
 
 namespace std {
@@ -11125,10 +10092,7 @@ void* PowerUtils_PowerGrid_FindRadiatorToPowerItem(void* self, void* arRefr)
     capture.self = self;
     capture.presult = &presult;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    FuncImpl* impl = (FuncImpl*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    FuncImpl* impl = (FuncImpl*)MemoryManager::Instance().Allocate(0x28, 0, false);
     if ((&impl)[0] == nullptr)
     {
         std::_Xbad_alloc();
@@ -11156,13 +10120,13 @@ uint64_t BSTScatterTableBase_ForEachImpl_lambda_0befc65d(uint64_t, uint64_t);
 
 void PowerUtils_GridAdjacencyMapNode_ForEachGridConnection(layout::PowerUtils_GridAdjacencyMapNode* self, uint64_t arVisitor)
 {
-    layout::BSTSet_GridConnection* value1 = self->pConnectionSet;
-    if (value1 == 0) {
+    layout::BSTSet_GridConnection* connectionSet = self->pConnectionSet;
+    if (connectionSet == 0) {
         return;
     }
     uint64_t outputValue1 = arVisitor;
     uint64_t outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
-    BSTScatterTableBase_ForEachImpl_lambda_0befc65d((reinterpret_cast<uint64_t>(value1) + 8), reinterpret_cast<uintptr_t>(&outputValue2));
+    BSTScatterTableBase_ForEachImpl_lambda_0befc65d((reinterpret_cast<uint64_t>(connectionSet) + 8), reinterpret_cast<uintptr_t>(&outputValue2));
 }
 }   // namespace ns_PowerUtils_GridAdjacencyMapNode_ForEachGridConnection
 
@@ -11400,12 +10364,8 @@ bool BSTScatterTableBase_GetAtImpl_PowerUtils_GridConnection(BSTScatterTableBase
 
 // @f4 0x140243690  shared/misc/Workshop.cpp:3173
 namespace ns_PowerUtils_PowerGrid_GetConditionalCapacity {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern char std_Func_impl_vftable_lambda_054c0f92[];
 
-void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
-void* MemoryManager_Allocate(void* heap, int size, int align, int flags);
 void* BSTScatterTableBase_ForEachImpl_BSTSet(void* map, void* ppFunc);
 
 namespace std {
@@ -11446,10 +10406,7 @@ float PowerUtils_PowerGrid_GetConditionalCapacity(void* self, const void* arGene
     capture.arGenerator = arGenerator;
     capture.capacity = &capacity;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    FuncImpl* impl = (FuncImpl*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    FuncImpl* impl = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
     if ((&impl)[0] == nullptr)
     {
         std::_Xbad_alloc();
@@ -11728,9 +10685,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_PowerUtils_GridConnectio
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;

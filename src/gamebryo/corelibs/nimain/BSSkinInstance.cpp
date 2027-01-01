@@ -1631,12 +1631,12 @@ void BSTArray_SetSize_BSSkin(unsigned __int64, unsigned int);
 void Instance::SetNumBones(unsigned int auiBones)
 {
 	BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(&k10);
-	unsigned __int64 setSize = BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&k28, (unsigned int)auiBones);
+	unsigned __int64 setSize = BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&k28, auiBones);
 	unsigned __int64 u402 = spBoneData;
 	if (u402)
 	{
 	unsigned __int64 v1 = setSize;
-	BSTArray_SetSize_BSSkin(u402 + 0x10, (unsigned int)auiBones);
+	BSTArray_SetSize_BSSkin(u402 + 0x10, auiBones);
 	}
 }
 }   // namespace ns_BSSkin_Instance_SetNumBones
@@ -2565,23 +2565,23 @@ int BSSkinInstance_lambda_19fcde81_operator_call(TraversalVisitor* visitor, Trav
 int BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSSkinInstance_lambda_19fcde81_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSSkinInstance_lambda_19fcde81_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81
 
@@ -2692,7 +2692,7 @@ BoneData* BSSkin_BoneData_ctor(BoneData* apThis, unsigned int auiSize)
 	apThis->pVtable = BSSkin_BoneData_vftable;
 	BSTAlignedHeapArrayAllocatorBase_ctor(&apThis->k10);
 	BSTArrayBase_ctor(&apThis->k20);
-	BSTArray_InitialSetup_BSSkin(&apThis->k10, (unsigned int)auiSize, (unsigned int)auiSize);
+	BSTArray_InitialSetup_BSSkin(&apThis->k10, auiSize, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSSkin_BoneData_ctor_uint

@@ -20,6 +20,7 @@
 #include "types/BSNavmesh.h"
 #include "layout/VelocityObstacle_ObstaclePolygon.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x142563220  bspathfinding/VelocityObstacle.cpp:48
 namespace ns_VelocityObstacle_MovingSphere_Write {
@@ -63,20 +64,13 @@ public:
 
 void VelocityObstacle_MovingSphere_Write(MovingSphere* self, uint64_t arStream)
 {
-    const float value1 = self->Center.x;
-    reinterpret_cast<DispatchInterface142563220_1a*>(arStream)->DoWrite(value1);
-    const float value5 = self->Center.y;
-    reinterpret_cast<DispatchInterface142563220_28*>(arStream)->DoWrite(value5);
-    const float value8 = self->Center.z;
-    reinterpret_cast<DispatchInterface142563220_36*>(arStream)->DoWrite(value8);
-    const float value11 = self->fRadius;
-    reinterpret_cast<DispatchInterface142563220_44*>(arStream)->DoWrite(value11);
-    const float value14 = self->Velocity.x;
-    reinterpret_cast<DispatchInterface142563220_52*>(arStream)->DoWrite(value14);
-    const float value17 = self->Velocity.y;
-    reinterpret_cast<DispatchInterface142563220_60*>(arStream)->DoWrite(value17);
-    const float value20 = self->Velocity.z;
-    reinterpret_cast<DispatchInterface142563220_78*>(arStream)->DoWrite(value20);
+    reinterpret_cast<DispatchInterface142563220_1a*>(arStream)->DoWrite(self->Center.x);
+    reinterpret_cast<DispatchInterface142563220_28*>(arStream)->DoWrite(self->Center.y);
+    reinterpret_cast<DispatchInterface142563220_36*>(arStream)->DoWrite(self->Center.z);
+    reinterpret_cast<DispatchInterface142563220_44*>(arStream)->DoWrite(self->fRadius);
+    reinterpret_cast<DispatchInterface142563220_52*>(arStream)->DoWrite(self->Velocity.x);
+    reinterpret_cast<DispatchInterface142563220_60*>(arStream)->DoWrite(self->Velocity.y);
+    reinterpret_cast<DispatchInterface142563220_78*>(arStream)->DoWrite(self->Velocity.z);
 }
 }   // namespace ns_VelocityObstacle_MovingSphere_Write
 
@@ -401,10 +395,9 @@ void ObstacleMovingSphere::CreateDebugGeometry(unsigned __int64 arConstructor, u
 	kLocalm18.f0 = SphereData_Velocity_x + SphereData_Center_x;
 	float f182 = SphereData_Velocity_z;
 	kLocalm18.f4 = v0;
-	float v2 = f182 + SphereData_Center_z;
-	float v3 = SphereData_fRadius;
-	kLocalm18.f8 = v2;
-	BSGeometryConstructor_AddCircle(arConstructor, v3, &kLocalm18, arColor, NiMatrix3_IDENTITY);
+	float radius = SphereData_fRadius;
+	kLocalm18.f8 = f182 + SphereData_Center_z;
+	BSGeometryConstructor_AddCircle(arConstructor, radius, &kLocalm18, arColor, NiMatrix3_IDENTITY);
 }
 }   // namespace ns_VelocityObstacle_ObstacleMovingSphere_CreateDebugGeometry
 
@@ -749,9 +742,9 @@ void VelocityObstacle_Utilities_RaySphereIntersection(const NiPoint3& arRayStart
 	Localm18 kLocalm18;
 	float v0 = arRayEnd->y - arRayStart.y;
 	kLocalm18.f0 = arRayEnd->x - arRayStart.x;
-	float v1 = arRayEnd->z;
+	float rayEndZ = arRayEnd->z;
 	kLocalm18.f4 = v0;
-	float v2 = v1 - arRayStart.z;
+	float v2 = rayEndZ - arRayStart.z;
 	kLocalm18.f8 = v2;
 	BSNavmeshMath_RaySphereIntersection(v2, &kLocalm18, arSphereCenter, afSphereRadius, arfRetTOI, arfRetTOE);
 }
@@ -934,7 +927,6 @@ void* BSPathingStreamRead_ReadEnum_VelocityObstacle_ObstaclePolygon_VO_TYPE(Sour
 // @f4 0x142565f80  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSScrapArray_BSFastNavmeshVertHandle_ctor {
 class BSScrapArrayBSFastNavmeshVertHandle;  // BSScrapArray<BSFastNavmeshVertHandle>
-class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -963,8 +955,6 @@ BSScrapArrayBSFastNavmeshVertHandlePtrScrapArray* BSScrapArrayBSFastNavmeshVertH
 
 // @f4 0x142565ff0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSFastNavmeshVertHandle_ctor {
-class ScrapHeap;
-
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
 // BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
@@ -993,7 +983,6 @@ BSFastNavmeshVertHandleScrapArray* BSFastNavmeshVertHandleScrapArray::BSScrapArr
 // @f4 0x142566060  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_ctor {
 class BSScrapArrayBSFastNavmeshVertHandle;  // BSScrapArray<BSFastNavmeshVertHandle>
-class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -1022,8 +1011,6 @@ BSScrapArrayBSFastNavmeshVertHandlePtrScrapBSTArray* BSScrapArrayBSFastNavmeshVe
 
 // @f4 0x1425660d0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_ctor {
-class ScrapHeap;
-
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
 // BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
@@ -1383,19 +1370,11 @@ void BSTSmallArray_NiPoint3_10::BSTSmallArray_NiPoint3_10_dtor()
 
 // @f4 0x142566550  bscore/BSScrapArray.h:93
 namespace ns_BSScrapArray_BSFastNavmeshVertHandle_operator_new {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" void* ScrapHeap_Allocate(void* heap, void* data, uint32_t size);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 extern "C" void* BSScrapArray_BSFastNavmeshVertHandle_operator_new(void* auiBytes)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* pscrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* pscrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     void* pmem = ScrapHeap_Allocate(pscrapHeap, (uint8_t*)auiBytes + 8, 8);
     if (pmem != nullptr) {
         *(void**)pmem = pscrapHeap;
@@ -1438,16 +1417,10 @@ namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllo
 // The event sink's virtual table.
 extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct TriggerEnterEventSink
 {
     const void* const* vtable; // 0x00
 };
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, TriggerEnterEventSink* object, int mode);
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_672(TriggerEnterEventSink* sink, uint32_t flags)
 {
@@ -1455,9 +1428,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_6
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, sink, 0);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -1465,10 +1436,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_6
 
 // @f4 0x142566bb0
 namespace ns_VelocityObstacle_Utilities_BuildOpenEdgeListsVisitor_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathing_EdgeFoundVisitor_dtor(void*, int);
 
 void* VelocityObstacle_Utilities_BuildOpenEdgeListsVisitor_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1476,11 +1443,7 @@ void* VelocityObstacle_Utilities_BuildOpenEdgeListsVisitor_scalar_deleting_dtor(
     BSPathing_EdgeFoundVisitor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1520,13 +1483,13 @@ unsigned int BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add(Object* 
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem2_8* v1 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = aValue->pNavMesh;
-	v1->u8 = (unsigned short)aValue->usVertex;
+	v1->u8 = aValue->usVertex;
 	}
 	}
 	return iindex;
@@ -1842,13 +1805,13 @@ __int64 BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Insert(BSTArray_B
         __int64 second;
     } locals;
     __int64 ptr;
-    unsigned int value2 = obj->uiAllocSize;
-    __int64 value3 = reinterpret_cast<__int64>(obj->pBuffer);
+    unsigned int allocSize = obj->uiAllocSize;
+    __int64 buffer = reinterpret_cast<__int64>(obj->pBuffer);
     locals.second = reinterpret_cast<__int64>(obj);
     __int64 value4 = (__int64)&locals;
     __int64 value5 = reinterpret_cast<__int64>(obj) + 24;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    __int64 result = BSTArrayBase_InsertUninitialized(value5, value4, value3, value2, (unsigned int)aiIndex, 16);
+    __int64 result = BSTArrayBase_InsertUninitialized(value5, value4, buffer, allocSize, (unsigned int)aiIndex, 16);
     if ((unsigned char)result != 0) {
         ptr = ((__int64)(unsigned int)aiIndex << 4) + reinterpret_cast<__int64>(obj->pBuffer);
         if (ptr != 0) {

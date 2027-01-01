@@ -83,7 +83,7 @@ void hkThreadMemory::blockFree(void * p, int nbytes)
         return;
     }
 
-    (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 8) + 0x10)))(*(int64_t **)(self + 8));
+    (**(vfunc_t **)(**(int64_t **)(self + 8) + 0x10))(*(int64_t **)(self + 8));
 }
 }   // namespace ns_hkThreadMemory_blockFree
 
@@ -120,8 +120,8 @@ struct vc0 {
 
 void hkThreadMemory_bufFree(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->blockFree();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->blockFree();
 }
 
 // @f4 0x141e21050  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:21

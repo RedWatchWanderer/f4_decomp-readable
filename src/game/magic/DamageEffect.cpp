@@ -239,17 +239,12 @@ extern char DamageEffect_vftable[];
 char* DamageEffect_ctor(char* self, char* apCaster, char* apSpell, char* apEffect)
 {
     char* result1 = BSTSingletonImplicit_ActorValue_QInstance();
-    char* value2 = *reinterpret_cast<char**>((result1 + 0xD8));
-    ValueModifierEffect_ctor_ActorValueInfo(self, apCaster, apSpell, apEffect, value2);
+    ValueModifierEffect_ctor_ActorValueInfo(self, apCaster, apSpell, apEffect, *reinterpret_cast<char**>((result1 + 0xD8)));
     *reinterpret_cast<char**>(self) = DamageEffect_vftable;
     return self;
 }
 
 // @f4 0x140c59be0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class DamageEffect;
 
@@ -261,10 +256,7 @@ void* ScalarDeletingDestructor(DamageEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -290,79 +290,79 @@ __int64 BSInstanceGroup_Add(BSInstanceGroup* self, layout::BSGeometry* apGeom)
     __int64 t17;
     int t19;
     __int64 v_w_rsp;
-    v1004 = (__int64)((__int64)(self) + (__int64)352);
+    v1004 = (__int64)(self) + (__int64)352;
     v1005 = apGeom;
     v1006 = self;
     v1007 = (unsigned int)(*(int*)((char*)(v1004) + 8));
-    v1008 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    v1009 = (__int64)((__int64)&lframe);
-    v1010 = (__int64)(v1004 + (__int64)16);
-    v1011 = (unsigned int)((int)8);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1008);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1004);
-    addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1010), (__int64)(v1009), (int)((int)(v1007)), (int)((int)(v1011)));
+    v1008 = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    v1009 = (__int64)&lframe;
+    v1010 = v1004 + (__int64)16;
+    v1011 = (unsigned int)(8);
+    *(__int64*)((char*)((__int64)&lframe)) = v1008;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1004;
+    addUninitialized = BSTArrayBase_AddUninitialized(v1010, v1009, (int)(v1007), (int)(v1011));
     if (addUninitialized != (unsigned int)(-1)) {
-        v1025 = (unsigned int)(addUninitialized);
-        v1026 = (__int64)(*(__int64*)((char*)(v1004)));
-        t6 = (__int64)(v1025 << (int)3);
-        v1027 = (__int64)(v1026 + t6);
+        v1025 = addUninitialized;
+        v1026 = *(__int64*)((char*)(v1004));
+        t6 = v1025 << 3;
+        v1027 = v1026 + t6;
         if (v1027 != (__int64)0) {
             *(__int64*)((char*)(v1027)) = (__int64)(v1005);
         }
     }
-    v1028 = (__int64)((__int64)34359738368);
+    v1028 = 34359738368;
     v1005->m_uFlags.Flags |= v1028;
     if ((__int64)v1006->spProperties[1].m_pObject == (__int64)0) {
-        v1029 = (float)((float)(*(float*)NiPoint3_UNIT_ALL));
-        v1030 = (float)((float)(*(float*)NiPoint3_UNIT_ALL_y));
-        v1031 = (unsigned int)((unsigned int)0);
-        v1032 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256);
-        *(__int64*)((char*)((__int64)&lframe) + 28) = (__int64)(v1031);
+        v1029 = *(float*)NiPoint3_UNIT_ALL;
+        v1030 = *(float*)NiPoint3_UNIT_ALL_y;
+        v1031 = (unsigned int)0;
+        v1032 = (__int64)BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+        *(__int64*)((char*)((__int64)&lframe) + 28) = v1031;
         *(int*)((char*)((__int64)&lframe) + 36) = (int)((unsigned int)(v1031));
-        *(float*)((char*)((__int64)&lframe) + 120) = (float)(v1029);
-        v1033 = (float)((float)(*(float*)NiPoint3_UNIT_ALL_z));
-        *(float*)((char*)((__int64)&lframe) + 124) = (float)(v1030);
-        *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1032);
-        v1034 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_NiObject_bool_256);
-        *(__int64*)((char*)((__int64)&lframe) + 56) = (__int64)(v1031);
-        *(float*)((char*)((__int64)&lframe) + 128) = (float)(v1033);
-        *(__int64*)((char*)((__int64)&lframe) + 88) = (__int64)(v1034);
-        v1035 = (unsigned int)((int)(*(int*)NiObjectNET_ms_eCopyType));
-        *(__int64*)((char*)((__int64)&lframe) + 76) = (__int64)(v1031);
+        *(float*)((char*)((__int64)&lframe) + 120) = v1029;
+        v1033 = *(float*)NiPoint3_UNIT_ALL_z;
+        *(float*)((char*)((__int64)&lframe) + 124) = v1030;
+        *(__int64*)((char*)((__int64)&lframe) + 40) = v1032;
+        v1034 = (__int64)BSTScatterTableKernel_deadbeef_NiObject_bool_256;
+        *(__int64*)((char*)((__int64)&lframe) + 56) = v1031;
+        *(float*)((char*)((__int64)&lframe) + 128) = v1033;
+        *(__int64*)((char*)((__int64)&lframe) + 88) = v1034;
+        v1035 = (unsigned int)(*(int*)NiObjectNET_ms_eCopyType);
+        *(__int64*)((char*)((__int64)&lframe) + 76) = v1031;
         *(int*)((char*)((__int64)&lframe) + 112) = (int)(v1035);
-        v1036 = (unsigned int)((unsigned char)(*(unsigned char*)NiObjectNET_ms_cAppendCharacter));
+        v1036 = (unsigned int)(*NiObjectNET_ms_cAppendCharacter);
         *(int*)((char*)((__int64)&lframe) + 84) = (int)((unsigned int)(v1031));
-        *(__int64*)((char*)((__int64)&lframe) + 104) = (__int64)(v1031);
+        *(__int64*)((char*)((__int64)&lframe) + 104) = v1031;
         v1037 = v1005->spProperties[1].m_pObject;
-        v1038 = (__int64)((__int64)&lframe + (__int64)16);
-        *(unsigned char*)((char*)((__int64)&lframe) + 116) = (unsigned char)((unsigned char)(v1036));
+        v1038 = (__int64)&lframe + (__int64)16;
+        *(unsigned char*)((char*)((__int64)&lframe) + 116) = (unsigned char)(v1036);
         niCloningProcess = NiObject_Clone_NiCloningProcess((void*)v1037, (void*)v1038);
         v1052 = v1006->spProperties[1].m_pObject;
         if (reinterpret_cast<__int64>(v1052) != reinterpret_cast<__int64>(niCloningProcess)) {
             if (niCloningProcess != (__int64)0) {
-                t13 = (__int64)((__int64)&niCloningProcess->m_uiRefCount);
+                t13 = (__int64)&niCloningProcess->m_uiRefCount;
                 t15 = (int)_InterlockedIncrement((long*)(t13));
             }
             v1006->spProperties[1].m_pObject = reinterpret_cast<NiProperty*>((__int64)(niCloningProcess));
             if (v1052 != (__int64)0) {
-                t17 = (__int64)((__int64)&v1052->m_uiRefCount);
+                t17 = (__int64)&v1052->m_uiRefCount;
                 t19 = (int)_InterlockedDecrement((long*)(t17));
-                if (t19 == (int)0) {
-                    v1053 = (__int64)(*(__int64*)((char*)(v1052)));
+                if (t19 == 0) {
+                    v1053 = *(__int64*)((char*)(v1052));
                     ((vc0*)(v1052))->DeleteThis();
                 }
             }
         }
-        v1067 = (__int64)((__int64)&lframe + (__int64)72);
-        BSTScatterTableBase_dtor_NiObject_bool_256((__int64)(v1067));
-        v1081 = (__int64)((__int64)&lframe + (__int64)24);
-        v1028 = (__int64)BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256((__int64)(v1081));
+        v1067 = (__int64)&lframe + (__int64)72;
+        BSTScatterTableBase_dtor_NiObject_bool_256(v1067);
+        v1081 = (__int64)&lframe + (__int64)24;
+        v1028 = BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(v1081);
     }
-    v1094 = (__int64)((__int64)&v_l8);
-    v1095 = (__int64)(*(__int64*)((char*)(v1094) + 24));
-    v1096 = (__int64)(*(__int64*)((char*)(v1094) + 32));
-    v_w_rsp = (__int64)(v1094);
-    return (__int64)(v1028);
+    v1094 = (__int64)&v_l8;
+    v1095 = *(__int64*)((char*)(v1094) + 24);
+    v1096 = *(__int64*)((char*)(v1094) + 32);
+    v_w_rsp = v1094;
+    return v1028;
 }
 }   // namespace ns_BSInstanceGroup_Add
 
@@ -468,10 +468,6 @@ void BSInstanceGroup::RemoveAll()
 // @f4 0x1428a1dc0  bsshader/BSInstanceGroup.cpp:278
 namespace ns_BSInstanceGroup_GetRenderPasses {
 class BSShaderAccumulator;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
@@ -492,9 +488,7 @@ struct BSInstanceGroupPass {
     memset(kInstanceDataArray, 0, sizeof(kInstanceDataArray));
   }
   static void *operator new(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 struct BSGeometry {
@@ -826,10 +820,6 @@ BSInstanceGroup::~BSInstanceGroup()
 }   // namespace ns_BSInstanceGroup_dtor
 
 // @f4 0x1428a23a0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSInstanceGroup_dtor(void*, int);
 
 void* BSInstanceGroup_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -837,11 +827,7 @@ void* BSInstanceGroup_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSInstanceGroup_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

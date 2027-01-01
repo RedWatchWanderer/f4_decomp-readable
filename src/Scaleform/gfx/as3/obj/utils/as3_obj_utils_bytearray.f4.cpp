@@ -5947,7 +5947,7 @@ namespace Abc { class TraitInfo; }
 class SlotInfo
 {
 public:
-    SInt32 GetValueInd() const { return static_cast<SInt32>(ValueInd); }
+    SInt32 GetValueInd() const { return ValueInd; }
 
 private:
     SInt32 ReadOnly : 2;
@@ -7010,7 +7010,7 @@ namespace Abc { class TraitInfo; }
 class SlotInfo
 {
 public:
-    SInt32 GetValueInd() const { return static_cast<SInt32>(ValueInd); }
+    SInt32 GetValueInd() const { return ValueInd; }
 
 private:
     SInt32 ReadOnly : 2;
@@ -8054,7 +8054,7 @@ namespace Abc { class TraitInfo; }
 class SlotInfo
 {
 public:
-    SInt32 GetValueInd() const { return static_cast<SInt32>(ValueInd); }
+    SInt32 GetValueInd() const { return ValueInd; }
 
 private:
     SInt32 ReadOnly : 2;

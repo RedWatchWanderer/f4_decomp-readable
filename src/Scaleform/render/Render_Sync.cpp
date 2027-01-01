@@ -1010,8 +1010,7 @@ uint64_t Scaleform_Render_FenceFrame_dtor(uint64_t);
 void Scaleform_ListAllocBase_Free(uint64_t self, uint64_t element)
 {
     Scaleform_Render_FenceFrame_dtor(element);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    *reinterpret_cast<uint64_t*>(element) = value2;
+    *reinterpret_cast<uint64_t*>(element) = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(self + 0x18) = element;
 }
 
@@ -1381,12 +1380,10 @@ uint64_t Scaleform_ConstructorMov_DestructArray_Fence(uint64_t, uint64_t);
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(ArrayDataBase* self, uint64_t pheapAddr, uint64_t newSize)
 {
-    const uint64_t value1 = self->Size;
-    if (!(newSize >= value1)) {
+    if (!(newSize >= self->Size)) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(self->Data);
-        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Fence(value2 + (newSize * 8), (value1 - newSize));
-        const uint64_t value4 = self->Policy.Capacity;
-        if (!(newSize >= (value4 >> 1))) {
+        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Fence(value2 + (newSize * 8), (self->Size - newSize));
+        if (!(newSize >= (self->Policy.Capacity >> 1))) {
             Scaleform_ArrayDataBase_Reserve_Fence(self, pheapAddr, newSize);
             self->Size = newSize;
             return;
@@ -1394,8 +1391,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(ArrayDataBase* self, uint64
         self->Size = newSize;
         return;
     }
-    const uint64_t value2 = self->Policy.Capacity;
-    if (!(newSize <= value2)) {
+    if (!(newSize <= self->Policy.Capacity)) {
         const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_Fence(self, pheapAddr, ((newSize >> 2) + newSize));
         self->Size = newSize;
         return;
@@ -1584,13 +1580,13 @@ void* Scaleform_ListAllocBase_allocate_FenceFrame(Scaleform_ListAllocBase* apArg
     }
     if (apArg1->NumElementsInPage < 0x7f)
     {
-        void* value2 = (uint8_t*)apArg1->LastPage + (((unsigned __int64)(unsigned int)apArg1->NumElementsInPage) << 6);
+        void* value2 = (uint8_t*)apArg1->LastPage + (((unsigned __int64)apArg1->NumElementsInPage) << 6);
         ++apArg1->NumElementsInPage;
         return value2;
     }
     void* value4 = apArg1->pHeapOrPtr;
     int tmp = 2;
-    Object4* result = (Object4*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x1fc8, &tmp));
+    Object4* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x1fc8, &tmp);
     result->m1fc0 = 0;
     if (apArg1->LastPage != 0)
     {

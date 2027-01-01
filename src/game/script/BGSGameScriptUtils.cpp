@@ -30,7 +30,7 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "types/ScrapHeap.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "types/BGSNumericIDIndex.h"
 #include "types/BGSStoryEvent.h"
 #include "types/BGSStoryEventManager.h"
@@ -1093,11 +1093,11 @@ int GameScript_SortBySaveIDFunctor_operator_call(GameScript_SortBySaveIDFunctor*
     void* hoist0 = apObj2->pPtr;
     void* uisaveID2 = apArg1->SaveLoadInterface->GetSaveHandleForObject(hoist0);
     int iretVal = 0;
-    if ((unsigned __int64)(void*)uisaveID1 < (unsigned __int64)(void*)uisaveID2)
+    if ((unsigned __int64)uisaveID1 < (unsigned __int64)uisaveID2)
     {
         iretVal = -1;
     }
-    else if ((unsigned __int64)(void*)uisaveID1 > (unsigned __int64)(void*)uisaveID2)
+    else if ((unsigned __int64)uisaveID1 > (unsigned __int64)uisaveID2)
     {
         iretVal = 1;
     }
@@ -1901,10 +1901,6 @@ void BSScript_Object_dtor(Object* object);
 
 // The pool script objects live in.
 struct ObjectPool;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
-void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
 struct BSTSmartPointer_BSScript_Object
@@ -1915,9 +1911,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 
@@ -2188,9 +2182,6 @@ struct IVirtualMachine {
     virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 TypeDesc* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeDesc* result, ObjectTypeInfo** object, int flag);
 Info* BSScript_TypeInfo_GetObjectTypeInfo(TypeDesc* type);
 void* BSFixedString_QString(void* key);
@@ -2200,8 +2191,6 @@ void BSScript_Variable_Cleanup(BSScript_Variable* variable);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, ObjectTypeInfo** object);
 int BSScript_Object_DecRef(ObjectTypeInfo* object);
 void BSScript_Object_dtor(ObjectTypeInfo* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Drops one reference and frees the object when it was the last.
 inline void ReleaseObject(ObjectTypeInfo* object)
@@ -2209,9 +2198,7 @@ inline void ReleaseObject(ObjectTypeInfo* object)
     if (object != 0) {
         if (BSScript_Object_DecRef(object) == 0) {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 }
@@ -2910,11 +2897,6 @@ namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ct
 // src: RTTI vtable std::_Func_impl<_Callable_obj<StoryEventArguments<FormStoryEventArgConverter, EmptyStoryEventArgConverter, ...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_FormStoryEventArgConverter_EmptyStoryEventArgConverter[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -2922,10 +2904,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -2980,24 +2959,15 @@ char* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Keyw
     };
     Local20 out1;
     uint64_t out2;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(aFunc);
-    out1.f0 = value1;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((aFunc + 0x4));
-    out1.f4 = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((aFunc + 0x8));
-    out1.f8 = value3;
-    uint32_t value4 = *reinterpret_cast<uint32_t*>((aFunc + 0xC));
-    out1.fC = value4;
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((aFunc + 0x10));
-    out1.f10 = value5;
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((aFunc + 0x14));
-    out1.f14 = value6;
-    char* value7 = *reinterpret_cast<char**>((aFunc + 0x18));
-    out1.f18 = value7;
-    char* value8 = *reinterpret_cast<char**>((aFunc + 0x20));
-    out1.f20 = value8;
-    uint32_t value9 = *reinterpret_cast<uint32_t*>((aFunc + 0x28));
-    out1.f28 = value9;
+    out1.f0 = *reinterpret_cast<uint32_t*>(aFunc);
+    out1.f4 = *reinterpret_cast<uint32_t*>((aFunc + 0x4));
+    out1.f8 = *reinterpret_cast<uint32_t*>((aFunc + 0x8));
+    out1.fC = *reinterpret_cast<uint32_t*>((aFunc + 0xC));
+    out1.f10 = *reinterpret_cast<uint32_t*>((aFunc + 0x10));
+    out1.f14 = *reinterpret_cast<uint32_t*>((aFunc + 0x14));
+    out1.f18 = *reinterpret_cast<char**>((aFunc + 0x18));
+    out1.f20 = *reinterpret_cast<char**>((aFunc + 0x20));
+    out1.f28 = *reinterpret_cast<uint32_t*>((aFunc + 0x28));
     std_Func_class_Do_alloc_KeywordStoryEventArgConverter(self, &out1, &out2);
     return self;
 }
@@ -3030,11 +3000,6 @@ namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ct
 // src: RTTI vtable std::_Func_impl<_Callable_obj<StoryEventArguments<LocationStoryEventArgConverter, EmptyStoryEventArgConverter, ...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_LocationStoryEventArgConverter_EmptyStoryEventArgConverter[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -3042,10 +3007,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -3813,11 +3775,6 @@ namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ct
 // src: RTTI vtable std::_Func_impl<_Callable_obj<StoryEventArguments<RefStoryEventArgConverter, EmptyStoryEventArgConverter, ...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_11[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -3825,10 +3782,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -4085,11 +4039,6 @@ namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ct
 // src: RTTI vtable std::_Func_impl<_Callable_obj<StoryEventArguments<UIntStoryEventArgConverter, EmptyStoryEventArgConverter, ...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_UIntStoryEventArgConverter_EmptyStoryEventArgConverter[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -4097,10 +4046,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -4140,11 +4086,6 @@ namespace ns_BSCore_CreateThreadScrapFunction_FormStoryEventArgConverter_EmptySt
 // src: RTTI vtable std::_Func_impl<_Callable_obj<StoryEventArguments<FormStoryEventArgConverter, EmptyStoryEventArgConverter, ...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_FormStoryEventArgConverter_EmptyStoryEventArgConverter[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -4152,10 +4093,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -4210,24 +4148,15 @@ char* BSCore_CreateThreadScrapFunction_KeywordStoryEventArgConverter(char* arg0,
     };
     Local20 out1;
     uint64_t out2;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arFunctor);
-    out1.f0 = value1;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arFunctor + 0x4));
-    out1.f4 = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arFunctor + 0x8));
-    out1.f8 = value3;
-    uint32_t value4 = *reinterpret_cast<uint32_t*>((arFunctor + 0xC));
-    out1.fC = value4;
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arFunctor + 0x10));
-    out1.f10 = value5;
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((arFunctor + 0x14));
-    out1.f14 = value6;
-    char* value7 = *reinterpret_cast<char**>((arFunctor + 0x18));
-    out1.f18 = value7;
-    char* value8 = *reinterpret_cast<char**>((arFunctor + 0x20));
-    out1.f20 = value8;
-    uint32_t value9 = *reinterpret_cast<uint32_t*>((arFunctor + 0x28));
-    out1.f28 = value9;
+    out1.f0 = *reinterpret_cast<uint32_t*>(arFunctor);
+    out1.f4 = *reinterpret_cast<uint32_t*>((arFunctor + 0x4));
+    out1.f8 = *reinterpret_cast<uint32_t*>((arFunctor + 0x8));
+    out1.fC = *reinterpret_cast<uint32_t*>((arFunctor + 0xC));
+    out1.f10 = *reinterpret_cast<uint32_t*>((arFunctor + 0x10));
+    out1.f14 = *reinterpret_cast<uint32_t*>((arFunctor + 0x14));
+    out1.f18 = *reinterpret_cast<char**>((arFunctor + 0x18));
+    out1.f20 = *reinterpret_cast<char**>((arFunctor + 0x20));
+    out1.f28 = *reinterpret_cast<uint32_t*>((arFunctor + 0x28));
     std_Func_class_Do_alloc_KeywordStoryEventArgConverter(arg0, &out1, &out2);
     return arg0;
 }
@@ -4238,11 +4167,7 @@ namespace ns_BSCore_CreateThreadScrapFunction_LocationStoryEventArgConverter_Emp
 // BSCore::CreateThreadScrapFunction<StoryEventArguments>  // src: PDB 1.10.155
 
 extern const unsigned char std_Func_impl_vftable_LocationStoryEventArgConverter_EmptyStoryEventArgConverter[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
-extern void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);
-extern void* MemoryManager_GetThreadScrapHeap(void* buffer);
 extern void* ScrapHeap_Allocate(void* heap, unsigned __int64 size, unsigned alignment);
 
 // Guard whose zeroed state must be published before the init check.
@@ -4288,10 +4213,7 @@ std_function_bool_BSScrapArray_BSScript_Variable* BSCore_CreateThreadScrapFuncti
     void* rVM = arFunctor->rVM;
     unsigned int uiArgCount = arFunctor->uiArgCount;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* heap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    void* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapFunctionImpl* impl = (ScrapFunctionImpl*)ScrapHeap_Allocate(heap, 0x38, 8);
     if (impl != nullptr)
     {
@@ -4316,11 +4238,6 @@ namespace ns_BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGame
 // src: RTTI vtable std::_Func_impl<_Callable_obj<StoryEventArguments<LocationStoryEventArgConverter, FormStoryEventArgConverter, EmptyStoryEventArgConverter, ...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_16[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -4328,10 +4245,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -4456,11 +4370,6 @@ namespace ns_BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGame
 // src: RTTI vtable std::_Func_impl<_Callable_obj<StoryEventArguments<LocationStoryEventArgConverter, RefStoryEventArgConverter, EmptyStoryEventArgConverter, ...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_5[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -4468,10 +4377,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -4512,11 +4418,6 @@ namespace ns_BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGame
 // src: RTTI vtable std::_Func_impl<_Callable_obj<StoryEventArguments<RefStoryEventArgConverter, EmptyStoryEventArgConverter, ...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_8[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -4524,10 +4425,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -4946,11 +4844,6 @@ namespace ns_BSCore_CreateThreadScrapFunction_RefStoryEventArgConverter_BoolStor
 // src: RTTI vtable std::_Func_impl<_Callable_obj<StoryEventArguments<RefStoryEventArgConverter, BoolStoryEventArgConverter, EmptyStoryEventArgConverter, ...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_RefStoryEventArgConverter_BoolStoryEventArgConverter[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -4958,10 +4851,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -5002,11 +4892,6 @@ namespace ns_BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGame
 // src: RTTI vtable std::_Func_impl<_Callable_obj<StoryEventArguments<RefStoryEventArgConverter, EmptyStoryEventArgConverter, ...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_11[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -5014,10 +4899,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -5057,11 +4939,6 @@ namespace ns_BSCore_CreateThreadScrapFunction_RefStoryEventArgConverter_FormStor
 // src: RTTI vtable std::_Func_impl<_Callable_obj<StoryEventArguments<RefStoryEventArgConverter, FormStoryEventArgConverter, EmptyStoryEventArgConverter, ...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_RefStoryEventArgConverter_FormStoryEventArgConverter[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -5069,10 +4946,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -5190,11 +5064,6 @@ namespace ns_BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGame
 // src: RTTI vtable std::_Func_impl<_Callable_obj<StoryEventArguments<RefStoryEventArgConverter, LocationStoryEventArgConverter, EmptyStoryEventArgConverter, ...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_19[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -5202,10 +5071,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -5287,11 +5153,6 @@ namespace ns_BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGame
 // src: RTTI vtable std::_Func_impl<_Callable_obj<StoryEventArguments<RefStoryEventArgConverter, UIntStoryEventArgConverter, EmptyStoryEventArgConverter, ...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_12[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -5299,10 +5160,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -5343,11 +5201,6 @@ namespace ns_BSCore_CreateThreadScrapFunction_UIntStoryEventArgConverter_EmptySt
 // src: RTTI vtable std::_Func_impl<_Callable_obj<StoryEventArguments<UIntStoryEventArgConverter, EmptyStoryEventArgConverter, ...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_UIntStoryEventArgConverter_EmptyStoryEventArgConverter[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -5355,10 +5208,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -6641,7 +6491,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -6698,7 +6548,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -6795,7 +6645,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -6978,7 +6828,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -7035,7 +6885,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -7223,7 +7073,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -9666,12 +9516,6 @@ uint32_t Condition::GameScript_SaveSuspendedScriptArrayFunctor_operator_call(voi
 
 // @f4 0x14136b110
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_336031de {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_336031de {
     const void* const* vtable;
@@ -9690,10 +9534,7 @@ CachedErrorMessageImpl_336031de* CachedErrorMessageImpl_336031de::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -9701,12 +9542,6 @@ CachedErrorMessageImpl_336031de* CachedErrorMessageImpl_336031de::ScalarDeleting
 
 // @f4 0x14136b180
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_3f05b228 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_3f05b228 {
     const void* const* vtable;
@@ -9725,10 +9560,7 @@ CachedErrorMessageImpl_3f05b228* CachedErrorMessageImpl_3f05b228::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -9736,12 +9568,6 @@ CachedErrorMessageImpl_3f05b228* CachedErrorMessageImpl_3f05b228::ScalarDeleting
 
 // @f4 0x14136b1f0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_4ae70dc3 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_4ae70dc3 {
     const void* const* vtable;
@@ -9760,10 +9586,7 @@ CachedErrorMessageImpl_4ae70dc3* CachedErrorMessageImpl_4ae70dc3::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -9771,12 +9594,6 @@ CachedErrorMessageImpl_4ae70dc3* CachedErrorMessageImpl_4ae70dc3::ScalarDeleting
 
 // @f4 0x14136b260
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_7294799d {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_7294799d {
     const void* const* vtable;
@@ -9795,10 +9612,7 @@ CachedErrorMessageImpl_7294799d* CachedErrorMessageImpl_7294799d::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -9806,12 +9620,6 @@ CachedErrorMessageImpl_7294799d* CachedErrorMessageImpl_7294799d::ScalarDeleting
 
 // @f4 0x14136b2d0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_b3124df4 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_b3124df4 {
     const void* const* vtable;
@@ -9830,10 +9638,7 @@ CachedErrorMessageImpl_b3124df4* CachedErrorMessageImpl_b3124df4::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -9841,12 +9646,6 @@ CachedErrorMessageImpl_b3124df4* CachedErrorMessageImpl_b3124df4::ScalarDeleting
 
 // @f4 0x14136b340
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_d523c09a {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_d523c09a {
     const void* const* vtable;
@@ -9865,10 +9664,7 @@ CachedErrorMessageImpl_d523c09a* CachedErrorMessageImpl_d523c09a::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -9876,12 +9672,6 @@ CachedErrorMessageImpl_d523c09a* CachedErrorMessageImpl_d523c09a::ScalarDeleting
 
 // @f4 0x14136b3b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_d889a3e5 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_d889a3e5 {
     const void* const* vtable;
@@ -9900,10 +9690,7 @@ CachedErrorMessageImpl_d889a3e5* CachedErrorMessageImpl_d889a3e5::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -9912,18 +9699,11 @@ CachedErrorMessageImpl_d889a3e5* CachedErrorMessageImpl_d889a3e5::ScalarDeleting
 // @f4 0x14136b420
 namespace ns_std_Func_impl_scalar_deleting_dtor_FormStoryEventArgConverter_EmptyStoryEventArgConverter {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_FormStoryEventArgConverter_EmptyStoryEventArgConverter(void** self, uint32_t flags) {
@@ -9937,20 +9717,10 @@ void* std_Func_impl_scalar_deleting_dtor_FormStoryEventArgConverter_EmptyStoryEv
 
 // @f4 0x14136b470
 namespace ns_std_Func_impl_scalar_deleting_dtor_KeywordStoryEventArgConverter {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 namespace BSScript
@@ -9981,18 +9751,11 @@ StoryEventArgumentsCallback* StoryEventArgumentsCallback::std_Func_impl_scalar_d
 // @f4 0x14136b4c0
 namespace ns_std_Func_impl_scalar_deleting_dtor_LocationStoryEventArgConverter_EmptyStoryEventArgConverter {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_LocationStoryEventArgConverter_EmptyStoryEventArgConverter(void** self, uint32_t flags) {
@@ -10007,18 +9770,11 @@ void* std_Func_impl_scalar_deleting_dtor_LocationStoryEventArgConverter_EmptySto
 // @f4 0x14136b510
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils(void** self, uint32_t flags) {
@@ -10033,18 +9789,11 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
 // @f4 0x14136b560
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2(void** self, uint32_t flags) {
@@ -10059,18 +9808,11 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
 // @f4 0x14136b5b0
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3(void** self, uint32_t flags) {
@@ -10085,18 +9827,11 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
 // @f4 0x14136b600
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4(void** self, uint32_t flags) {
@@ -10111,18 +9846,11 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
 // @f4 0x14136b650
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5(void** self, uint32_t flags) {
@@ -10136,13 +9864,7 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
 
 // @f4 0x14136b6a0
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6 {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const std_Func_base_vftable_BSScrapArray[];
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct ScriptArrayCallable
 {
@@ -10155,9 +9877,7 @@ ScriptArrayCallable* ScriptArrayCallable::std_Func_impl_scalar_deleting_dtor_Cal
     dispatch = std_Func_base_vftable_BSScrapArray;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -10166,18 +9886,11 @@ ScriptArrayCallable* ScriptArrayCallable::std_Func_impl_scalar_deleting_dtor_Cal
 // @f4 0x14136b6f0
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7(void** self, uint32_t flags) {
@@ -10192,18 +9905,11 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
 // @f4 0x14136b740
 namespace ns_std_Func_impl_scalar_deleting_dtor_LocationStoryEventArgConverter_BoolStoryEventArgConverter {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_LocationStoryEventArgConverter_BoolStoryEventArgConverter(void** self, uint32_t flags) {
@@ -10218,18 +9924,11 @@ void* std_Func_impl_scalar_deleting_dtor_LocationStoryEventArgConverter_BoolStor
 // @f4 0x14136b790
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8(void** self, uint32_t flags) {
@@ -10244,18 +9943,11 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
 // @f4 0x14136b7e0
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9(void** self, uint32_t flags) {
@@ -10270,18 +9962,11 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
 // @f4 0x14136b830
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10(void** self, uint32_t flags) {
@@ -10296,18 +9981,11 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
 // @f4 0x14136b880
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_11 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_11(void** self, uint32_t flags) {
@@ -10321,20 +9999,10 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
 
 // @f4 0x14136b8d0
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_12 {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 namespace BSScript
@@ -10365,10 +10033,6 @@ ScriptArgumentsCallback* ScriptArgumentsCallback::std_Func_impl_scalar_deleting_
 // @f4 0x14136b920
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_13 {
 extern char std_Func_base_vftable_BSScrapArray;                 // ??_7?$_Func_base@_NAEAV?$BSScrapArray@VVariable@BSScript@@@@...@@std@@6B@
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -10382,10 +10046,7 @@ Cls* Cls::std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventA
 {
     vtbl = &std_Func_base_vftable_BSScrapArray;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -10394,18 +10055,11 @@ Cls* Cls::std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventA
 // @f4 0x14136b970
 namespace ns_std_Func_impl_scalar_deleting_dtor_RefStoryEventArgConverter_BoolStoryEventArgConverter {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_RefStoryEventArgConverter_BoolStoryEventArgConverter(void** self, uint32_t flags) {
@@ -10419,20 +10073,10 @@ void* std_Func_impl_scalar_deleting_dtor_RefStoryEventArgConverter_BoolStoryEven
 
 // @f4 0x14136b9c0
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_14 {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 namespace BSScript
@@ -10472,21 +10116,12 @@ class BSScrapArray;
 
 typedef std::_Func_base<bool, BSScrapArray<BSScript::Variable>&> StoryEventCallable;
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 StoryEventCallable* std_Func_impl_scalar_deleting_dtor_RefStoryEventArgConverter_FormStoryEventArgConverter(StoryEventCallable* callable, uint32_t destructionFlags)
 {
     callable->StoryEventCallable::~StoryEventCallable();
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, callable, false);
+        MemoryManager::Instance().Deallocate(callable, false);
     }
     return callable;
 }
@@ -10495,18 +10130,11 @@ StoryEventCallable* std_Func_impl_scalar_deleting_dtor_RefStoryEventArgConverter
 // @f4 0x14136ba60
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_15 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_15(void** self, uint32_t flags) {
@@ -10523,14 +10151,6 @@ namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEve
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
 extern const void* const std_Func_base_vftable_BSScrapArray[];
 
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Free a block: heap, block, aligned.
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
 struct EventSink {
     const void* const* vftable;
@@ -10544,11 +10164,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript
     vftable = std_Func_base_vftable_BSScrapArray;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -10557,18 +10173,11 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript
 // @f4 0x14136bb00
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_17 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_17(void** self, uint32_t flags) {
@@ -10582,18 +10191,11 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
 
 // @f4 0x14136bb50
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSScrapArray[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_18(void** self, uint32_t flags) {
@@ -10609,14 +10211,6 @@ namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEve
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
 extern const void* const std_Func_base_vftable_BSScrapArray[];
 
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Free a block: heap, block, aligned.
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
 struct EventSink {
     const void* const* vftable;
@@ -10630,11 +10224,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript
     vftable = std_Func_base_vftable_BSScrapArray;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -10642,13 +10232,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript
 
 // @f4 0x14136bbf0
 namespace ns_std_Func_impl_scalar_deleting_dtor_UIntStoryEventArgConverter_EmptyStoryEventArgConverter {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const std_Func_base_vftable_BSScrapArray[];
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct ScriptCallback
 {
@@ -10661,9 +10245,7 @@ ScriptCallback* ScriptCallback::std_Func_impl_scalar_deleting_dtor_UIntStoryEven
     dispatch = std_Func_base_vftable_BSScrapArray;
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -10707,9 +10289,9 @@ unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGa
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
+	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem2_0* v1 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
 	if (v1)
 	{
 	v1->u0 = aValue->uiStackID;
@@ -11246,16 +10828,12 @@ int BSString::VSPrintF(char* fmt, va_list args) {
 
 // @f4 0x14136c8b0  VC/functional:239
 namespace ns_std_Func_impl_Copy_FormStoryEventArgConverter_EmptyStoryEventArgConverter {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_FormStoryEventArgConverter_EmptyStoryEventArgConverter[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -11282,7 +10860,7 @@ struct FuncImpl
 void* std_Func_impl_Copy_FormStoryEventArgConverter_EmptyStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -11290,16 +10868,12 @@ void* std_Func_impl_Copy_FormStoryEventArgConverter_EmptyStoryEventArgConverter(
 
 // @f4 0x14136c940  VC/functional:239
 namespace ns_std_Func_impl_Copy_KeywordStoryEventArgConverter {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_KeywordStoryEventArgConverter[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -11329,7 +10903,7 @@ struct FuncImpl
 void* std_Func_impl_Copy_KeywordStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -11337,16 +10911,12 @@ void* std_Func_impl_Copy_KeywordStoryEventArgConverter(FuncImpl* apThis, void* _
 
 // @f4 0x14136c9f0  VC/functional:239
 namespace ns_std_Func_impl_Copy_LocationStoryEventArgConverter_EmptyStoryEventArgConverter {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_LocationStoryEventArgConverter_EmptyStoryEventArgConverter[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -11373,7 +10943,7 @@ struct FuncImpl
 void* std_Func_impl_Copy_LocationStoryEventArgConverter_EmptyStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -11381,16 +10951,12 @@ void* std_Func_impl_Copy_LocationStoryEventArgConverter_EmptyStoryEventArgConver
 
 // @f4 0x14136ca80  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_16[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -11409,7 +10975,7 @@ struct FuncImpl
 void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -11417,16 +10983,12 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136cb10  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_15[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -11445,7 +11007,7 @@ struct FuncImpl
 void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -11453,16 +11015,12 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136cbb0  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_4[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -11489,7 +11047,7 @@ struct FuncImpl
 void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -11497,16 +11055,12 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136cc50  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_5[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -11534,7 +11088,7 @@ struct FuncImpl
 void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -11542,16 +11096,12 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136cce0  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_8[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -11579,7 +11129,7 @@ struct FuncImpl
 void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -11587,16 +11137,12 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136cd70  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_17[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -11625,7 +11171,7 @@ struct FuncImpl
 void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -11633,16 +11179,12 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136ce10  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_13[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -11661,7 +11203,7 @@ struct FuncImpl
 void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -11669,16 +11211,12 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136ceb0  VC/functional:239
 namespace ns_std_Func_impl_Copy_LocationStoryEventArgConverter_BoolStoryEventArgConverter {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_LocationStoryEventArgConverter_BoolStoryEventArgConverter[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -11697,7 +11235,7 @@ struct FuncImpl
 void* std_Func_impl_Copy_LocationStoryEventArgConverter_BoolStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -11705,16 +11243,12 @@ void* std_Func_impl_Copy_LocationStoryEventArgConverter_BoolStoryEventArgConvert
 
 // @f4 0x14136cf50  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_9[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -11741,7 +11275,7 @@ struct FuncImpl
 void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -11749,16 +11283,12 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136cff0  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_18[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -11777,7 +11307,7 @@ struct FuncImpl
 void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -11785,11 +11315,6 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136d730  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_19 {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -11797,10 +11322,7 @@ struct StoryEventScrapAllocator {
     StoryEventScrapAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -11854,11 +11376,6 @@ namespace ns_std_Func_impl_Delete_this_FormStoryEventArgConverter_EmptyStoryEven
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct EmptyStoryEventArgConverter
@@ -11869,9 +11386,7 @@ struct EmptyStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -11904,11 +11419,6 @@ namespace ns_std_Func_impl_Delete_this_KeywordStoryEventArgConverter {
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct RefStoryEventArgConverter
@@ -11919,9 +11429,7 @@ struct RefStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -11950,12 +11458,6 @@ void KeywordStoryEventArgumentsFuncImpl::_Delete_this(bool _Deallocate)
 
 // @f4 0x14136d910  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_LocationStoryEventArgConverter_EmptyStoryEventArgConverter {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_GetThreadScrapHeap(void* heap);
 void ScrapHeap_Deallocate(void* block, void* object);
 
 struct FunctionImpl {
@@ -11974,12 +11476,7 @@ void std_Func_impl_Delete_this_GameScript(FunctionImpl* object, bool _Deallocate
 
     if (_Deallocate)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), object);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), object);
     }
 }
 }   // namespace ns_std_Func_impl_Delete_this_LocationStoryEventArgConverter_EmptyStoryEventArgConverter
@@ -11990,11 +11487,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct EmptyStoryEventArgConverter
@@ -12005,9 +11497,7 @@ struct EmptyStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -12040,11 +11530,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct UIntStoryEventArgConverter
@@ -12055,9 +11540,7 @@ struct UIntStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -12090,11 +11573,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct RefStoryEventArgConverter
@@ -12105,9 +11583,7 @@ struct RefStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -12140,11 +11616,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct EmptyStoryEventArgConverter
@@ -12155,9 +11626,7 @@ struct EmptyStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -12190,11 +11659,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct EmptyStoryEventArgConverter
@@ -12205,9 +11669,7 @@ struct EmptyStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -12240,11 +11702,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct FormStoryEventArgConverter
@@ -12255,9 +11712,7 @@ struct FormStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -12290,11 +11745,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct FormStoryEventArgConverter
@@ -12305,9 +11755,7 @@ struct FormStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -12340,11 +11788,6 @@ namespace ns_std_Func_impl_Delete_this_LocationStoryEventArgConverter_BoolStoryE
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct LocationStoryEventArgConverter
@@ -12355,9 +11798,7 @@ struct LocationStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -12390,11 +11831,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct LocationStoryEventArgConverter
@@ -12405,9 +11841,7 @@ struct LocationStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -12440,11 +11874,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct LocationStoryEventArgConverter
@@ -12455,9 +11884,7 @@ struct LocationStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -12490,11 +11917,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct LocationStoryEventArgConverter
@@ -12505,9 +11927,7 @@ struct LocationStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -12540,11 +11960,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct LocationStoryEventArgConverter
@@ -12555,9 +11970,7 @@ struct LocationStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -12590,11 +12003,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct LocationStoryEventArgConverter
@@ -12605,9 +12013,7 @@ struct LocationStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -12640,11 +12046,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct UIntStoryEventArgConverter
@@ -12655,9 +12056,7 @@ struct UIntStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -12690,11 +12089,6 @@ namespace ns_std_Func_impl_Delete_this_RefStoryEventArgConverter_BoolStoryEventA
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct EmptyStoryEventArgConverter
@@ -12705,9 +12099,7 @@ struct EmptyStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -12740,11 +12132,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct EmptyStoryEventArgConverter
@@ -12755,9 +12142,7 @@ struct EmptyStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -12790,11 +12175,6 @@ namespace ns_std_Func_impl_Delete_this_RefStoryEventArgConverter_FormStoryEventA
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct EmptyStoryEventArgConverter
@@ -12805,9 +12185,7 @@ struct EmptyStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -12840,11 +12218,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct LocationStoryEventArgConverter
@@ -12855,9 +12228,7 @@ struct LocationStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -12890,11 +12261,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct LocationStoryEventArgConverter
@@ -12905,9 +12271,7 @@ struct LocationStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -12940,11 +12304,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct EmptyStoryEventArgConverter
@@ -12955,9 +12314,7 @@ struct EmptyStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -12990,11 +12347,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct FormStoryEventArgConverter
@@ -13005,9 +12357,7 @@ struct FormStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int uiVarIndex;   // set by the default constructor; copies leave it unset
 };
@@ -13040,11 +12390,6 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_GameScript_StoryEventArgumen
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct EmptyStoryEventArgConverter
@@ -13055,9 +12400,7 @@ struct EmptyStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -13090,11 +12433,6 @@ namespace ns_std_Func_impl_Delete_this_UIntStoryEventArgConverter_EmptyStoryEven
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct EmptyStoryEventArgConverter
@@ -13105,9 +12443,7 @@ struct EmptyStoryEventArgConverter
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -14231,16 +13567,12 @@ void* std_Func_impl_Get_UIntStoryEventArgConverter_EmptyStoryEventArgConverter(U
 
 // @f4 0x14136e890  VC/functional:239
 namespace ns_std_Func_impl_Move_FormStoryEventArgConverter_EmptyStoryEventArgConverter {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_FormStoryEventArgConverter_EmptyStoryEventArgConverter[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -14267,7 +13599,7 @@ struct FuncImpl
 void* std_Func_impl_Move_FormStoryEventArgConverter_EmptyStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -14276,10 +13608,6 @@ void* std_Func_impl_Move_FormStoryEventArgConverter_EmptyStoryEventArgConverter(
 // @f4 0x14136e920  VC/functional:239
 namespace ns_std_Func_impl_Move_KeywordStoryEventArgConverter {
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
-void* MemoryManager_GetThreadScrapHeap(HeapManager* manager);
 void* ScrapHeap_Allocate(void* heap, uint32_t size, uint32_t alignment);
 
 // std::_Func_impl<_Callable_obj<StoryEventArguments<Keyword, Location, Ref, Ref, UInt, UInt>>,
@@ -14294,9 +13622,7 @@ struct ScrapAllocator {
 
     void* Allocate(uint32_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
 };
 
@@ -14348,16 +13674,12 @@ StoryEventFuncImpl* StoryEventFuncImpl::std_Func_impl_Move_KeywordStoryEventArgC
 
 // @f4 0x14136e9d0  VC/functional:239
 namespace ns_std_Func_impl_Move_LocationStoryEventArgConverter_EmptyStoryEventArgConverter {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_LocationStoryEventArgConverter_EmptyStoryEventArgConverter[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -14384,7 +13706,7 @@ struct FuncImpl
 void* std_Func_impl_Move_LocationStoryEventArgConverter_EmptyStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -14392,16 +13714,12 @@ void* std_Func_impl_Move_LocationStoryEventArgConverter_EmptyStoryEventArgConver
 
 // @f4 0x14136ea60  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_16[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -14429,7 +13747,7 @@ struct FuncImpl
 void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -14437,16 +13755,12 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136eaf0  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_15[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -14465,7 +13779,7 @@ struct FuncImpl
 void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -14473,16 +13787,12 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136eb90  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_4[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -14509,7 +13819,7 @@ struct FuncImpl
 void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -14517,16 +13827,12 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136ec30  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_5[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -14554,7 +13860,7 @@ struct FuncImpl
 void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -14562,16 +13868,12 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136ecc0  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_8[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -14599,7 +13901,7 @@ struct FuncImpl
 void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -14607,16 +13909,12 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136ed50  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_17[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -14645,7 +13943,7 @@ struct FuncImpl
 void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -14653,16 +13951,12 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136edf0  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_13[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -14681,7 +13975,7 @@ struct FuncImpl
 void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -14689,16 +13983,12 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136ee90  VC/functional:239
 namespace ns_std_Func_impl_Move_LocationStoryEventArgConverter_BoolStoryEventArgConverter {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_LocationStoryEventArgConverter_BoolStoryEventArgConverter[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -14717,7 +14007,7 @@ struct FuncImpl
 void* std_Func_impl_Move_LocationStoryEventArgConverter_BoolStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -14725,16 +14015,12 @@ void* std_Func_impl_Move_LocationStoryEventArgConverter_BoolStoryEventArgConvert
 
 // @f4 0x14136ef30  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_9[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -14761,7 +14047,7 @@ struct FuncImpl
 void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }
@@ -14769,16 +14055,12 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136efd0  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_18[];
 inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -14797,7 +14079,7 @@ struct FuncImpl
 void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
+		_Where = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(FuncImpl), 8);
 	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }

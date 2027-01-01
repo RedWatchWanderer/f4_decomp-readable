@@ -1666,7 +1666,7 @@ struct Object
 
 Object* ImageSpaceTexture_operator_assign(Object* apThis, Arg1* aTex)
 {
-	apThis->bForceAniso = (unsigned char)aTex->bForceAniso;
+	apThis->bForceAniso = aTex->bForceAniso;
 	apThis->iRenderTarget = aTex->iRenderTarget;
 	apThis->iDepthBuffer = aTex->iDepthBuffer;
 	apThis->iStencilBuffer = aTex->iStencilBuffer;

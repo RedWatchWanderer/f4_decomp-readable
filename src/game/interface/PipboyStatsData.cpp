@@ -309,8 +309,7 @@ void PipboyStatsData_UpdateEntry(char*, char*);
 uint32_t PipboyStatsData_ProcessEvent_ActorValueEvents(char* self, char* rEvent)
 {
     PipboyDataGroup_LockDataGroup((self - 0x98));
-    char* value2 = *reinterpret_cast<char**>(rEvent);
-    PipboyStatsData_UpdateEntry((self - 0x98), value2);
+    PipboyStatsData_UpdateEntry((self - 0x98), *reinterpret_cast<char**>(rEvent));
     PipboyDataGroup_UnlockDataGroup((self - 0x98));
     return Continue;
 }
@@ -707,12 +706,12 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
     unsigned char v1011;
     unsigned int v1012;
     __int64 v1015;
-    __int64 v1029;
+    __int64 player;
     __int64 v1030;
     __int64 inventoryObjectCount;
     __int64 v1044;
     __int64 v1045;
-    __int64 v1058;
+    __int64 sinksBuffer;
     unsigned int v1059;
     layout::PipboyPrimitiveValue_unsigned_int* pipboyInventoryData;
     __int64 v1073;
@@ -720,67 +719,67 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
     __int64 v1088;
     unsigned int v1104;
     unsigned int v1106;
-    v1004 = (__int64)((__int64)(*(__int64*)pPlayer));
-    v1005 = (__int64)((__int64)(self));
+    v1004 = *(__int64*)pPlayer;
+    v1005 = self;
     if ((__int64)arEvent->pEquipper == v1004) {
         v1006 = arEvent->pItem;
         if (v1006 != (__int64)0) {
-            v1007 = (__int64)((__int64)(*(__int64*)StimpakObject_pForm));
+            v1007 = *(__int64*)StimpakObject_pForm;
             if (v1007 != (__int64)0) {
                 v1008 = (unsigned int)(*(int*)((char*)(v1007) + 20));
                 if ((int)v1006->iFormID == (int)(v1008)) {
                     isStimpak = ((unsigned char)1);
-                    v1010 = (unsigned int)((unsigned int)0);
+                    v1010 = (unsigned int)0;
                     goto LocalL;
                 }
             }
-            v1010 = (__int64)((__int64)(*(__int64*)RadAwayObject_pForm));
+            v1010 = *(__int64*)RadAwayObject_pForm;
             isStimpak = ((unsigned char)0);
             LocalL:;
             std::atomic_signal_fence(std::memory_order_seq_cst); if (v1010 != (__int64)0) {
                 v1010 = (unsigned int)(*(int*)((char*)(v1010) + 20));
                 if ((int)v1006->iFormID == (int)((unsigned int)(v1010))) {
-                    v1011 = (unsigned char)((unsigned char)1);
+                    v1011 = (unsigned char)1;
                     goto LCopy;
                 }
             }
-            v1011 = (unsigned char)((unsigned char)0);
+            v1011 = (unsigned char)0;
             LCopy:;
             if (isStimpak == (unsigned char)0) {
                 if (v1011 == (unsigned char)0) {
-                    v1012 = (unsigned int)((unsigned int)0);
-                    return (int)((int)(v1012));
+                    v1012 = (unsigned int)0;
+                    return (int)(v1012);
                 }
             }
-            v1015 = (__int64)((__int64)(self) + (__int64)(-184));
-            PipboyDataGroup_LockDataGroup((__int64)(v1015));
-            v1029 = (__int64)((__int64)(*(__int64*)pPlayer));
+            v1015 = self + (__int64)(-184);
+            PipboyDataGroup_LockDataGroup(v1015);
+            player = *(__int64*)pPlayer;
             if (isStimpak != (unsigned char)0) {
-                v1030 = (__int64)((__int64)(*(__int64*)StimpakObject_pForm));
-                inventoryObjectCount = (__int64)TESObjectREFR_GetInventoryObjectCount((__int64)(v1029), (__int64)(v1030));
-                v1044 = (__int64)((__int64)PipboyStatsData_StimpakCountKeySC);
+                v1030 = *(__int64*)StimpakObject_pForm;
+                inventoryObjectCount = TESObjectREFR_GetInventoryObjectCount(player, v1030);
+                v1044 = (__int64)PipboyStatsData_StimpakCountKeySC;
             } else {
-                v1045 = (__int64)((__int64)(*(__int64*)RadAwayObject_pForm));
-                inventoryObjectCount = (__int64)TESObjectREFR_GetInventoryObjectCount((__int64)(v1029), (__int64)(v1045));
-                v1044 = (__int64)((__int64)PipboyStatsData_RadawayCountKeySC);
+                v1045 = *(__int64*)RadAwayObject_pForm;
+                inventoryObjectCount = TESObjectREFR_GetInventoryObjectCount(player, v1045);
+                v1044 = (__int64)PipboyStatsData_RadawayCountKeySC;
             }
-            v1058 = (__int64)(*(__int64*)((char*)(v1005) + 16));
-            v1059 = (unsigned int)((unsigned int)(inventoryObjectCount) + (unsigned int)(-1));
-            pipboyInventoryData = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData((__int64)(v1058), (__int64)(v1044));
+            sinksBuffer = *(__int64*)((char*)(v1005) + 16);
+            v1059 = (unsigned int)(inventoryObjectCount) + (unsigned int)(-1);
+            pipboyInventoryData = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(sinksBuffer, v1044);
             if ((int)pipboyInventoryData->Value != (int)(v1059)) {
-                v1073 = (__int64)(*(__int64*)((char*)(pipboyInventoryData)));
+                v1073 = *(__int64*)((char*)(pipboyInventoryData));
                 v1074 = pipboyInventoryData;
                 pipboyInventoryData->Value = (int)(v1059);
                 ((vc0*)(v1074))->OnValueChanged();
             }
-            v1088 = (__int64)(v1005 + (__int64)(-184));
-            PipboyDataGroup_UnlockDataGroup((__int64)(v1088));
-            v1104 = (unsigned int)((unsigned int)0);
-            return (int)((int)(v1104));
+            v1088 = v1005 + (__int64)(-184);
+            PipboyDataGroup_UnlockDataGroup(v1088);
+            v1104 = (unsigned int)0;
+            return (int)(v1104);
         }
     }
-    v1106 = (unsigned int)((unsigned int)0);
-    return (int)((int)(v1106));
+    v1106 = (unsigned int)0;
+    return (int)(v1106);
 }
 }   // namespace ns_PipboyStatsData_ProcessEvent_ActorItemEquipped
 
@@ -970,15 +969,12 @@ void PipboyStatsData_AddEffect(char*, char*, uint32_t);
 uint32_t PipboyStatsData_PopulateActiveEffectsFunctor_operator_call(PopulateActiveEffectsFunctor* arg0, layout::BSTSmartPointer_ActiveEffect* arspEffect)
 {
     uint32_t result1 = nsPipboyStatsData_GetEffectIconID(arspEffect);
-    ActiveEffect* value2 = arspEffect->pPtr;
-    if (value2 != 0) {
-        layout::EffectSetting* result3 = ActiveEffect_QEffectSetting(value2);
-        uint32_t value4 = result3->data.iFlags;
-        uint32_t value5 = value4 >> 0xf;
+    if (arspEffect->pPtr != 0) {
+        layout::EffectSetting* result3 = ActiveEffect_QEffectSetting(arspEffect->pPtr);
+        uint32_t value5 = result3->data.iFlags >> 0xf;
         if ((value5 & 1) == 0) {
             if (result1 != 0x3B) {
-                PipboyStatsData* value6 = arg0->rStatsData;
-                PipboyStatsData_AddEffect(reinterpret_cast<char*>(value6), reinterpret_cast<char*>(arspEffect), value5);
+                PipboyStatsData_AddEffect(reinterpret_cast<char*>(arg0->rStatsData), reinterpret_cast<char*>(arspEffect), value5);
             }
         }
     }
@@ -1079,12 +1075,9 @@ struct PipboyStatsData {
 
 struct LocalPlayer;
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern LocalPlayer* pPlayer;
 extern uint8_t PipboyStatsData_ActiveEffectsKeySC;
 
-void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 void* PipboyArray_ctor(void* storage, void* owner);
 void PipboyObject_AddMember(void* owner, void* key, void* object);
 void BSTArray_ForEach_PipboyStatsData(PipboyChild* child, PipboyStatsData** owner);
@@ -1092,9 +1085,7 @@ void BSTArray_ForEach_PipboyStatsData(PipboyChild* child, PipboyStatsData** owne
 void PipboyStatsData::PopulateActiveEffects()
 {
     void* owner = rPlayerStatsObject;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x80, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(0x80, 0, false);
     void* object;
     if (storage)
         object = PipboyArray_ctor(storage, owner);
@@ -1790,14 +1781,12 @@ EffectSetting* ActiveEffect_QEffectSetting(unsigned __int64);
 
 unsigned char nsPipboyStatsData_ShouldStoreEffectData_PipboyInventoryData(Object* arspEffect, unsigned int aeEffectID)
 {
-	unsigned __int64 v0 = arspEffect->pPtr;
-	if (v0)
+	if (arspEffect->pPtr)
 	{
-	EffectSetting* effectSetting = ActiveEffect_QEffectSetting(v0);
-	EffectSetting* v1 = effectSetting;
+	EffectSetting* effectSetting = ActiveEffect_QEffectSetting(arspEffect->pPtr);
 	if (!((unsigned char)(effectSetting->data_iFlags >> 0xf) & 1))
 	{
-	if ((unsigned int)aeEffectID != 0x3b)
+	if (aeEffectID != 0x3b)
 	{
 	return 1;
 	}
@@ -1830,7 +1819,7 @@ unsigned char nsPipboyStatsData_ShouldStoreEffectData(Object* arspEffect)
 {
 	unsigned int effectIconID = nsPipboyStatsData_GetEffectIconID();
 	unsigned __int64 v0 = arspEffect->pPtr;
-	unsigned int v1 = (unsigned int)effectIconID;
+	unsigned int v1 = effectIconID;
 	if (v0)
 	{
 	EffectSetting* effectSetting = ActiveEffect_QEffectSetting(v0);
@@ -2877,10 +2866,6 @@ template void InstantiateVtable<PipboyStatsData>();
 }   // namespace ns_PipboyStatsData_vector_deleting_dtor_6
 
 // @f4 0x140c43300
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class PipboyStatsData;
 
@@ -2892,10 +2877,7 @@ void* ScalarDeletingDestructor(PipboyStatsData* object, unsigned int flags)
 {
     PipboyStatsData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2906,22 +2888,12 @@ template BSTScatterTableEntry<MagicItem*, PipboyObject*, BSTScatterTableDefaultK
 
 // @f4 0x140c433b0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_ActiveEffect {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_ActiveEffect(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ActiveEffect
 
@@ -3032,9 +3004,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -3121,30 +3093,16 @@ template void BSTDefaultScatterTable<MagicItem*, PipboyObject*>::TableBase::Reha
 // @f4 0x140c43b30  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_ActiveEffect {
 // src: modding community
-struct MemoryManager;
 // src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 // src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 // src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 // src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -3175,9 +3133,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_ActiveEffect() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
+        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
     capacity = uinewsize;
@@ -3205,7 +3161,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_ActiveEffect() {
             }
             ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ActiveEffect

@@ -29,6 +29,7 @@
 #include "types/CountdownTimer.h"
 #include "types/HUDTutorialTextEvent.h"
 #include "types/HUDNotificationDisplayEvent.h"
+#include "MemoryManager.h"
 
 // @f4 0x140a65800  game/interface/hud/HUDNotificationsModel.cpp:499
 namespace ns_HUDNotificationsModel_ProcessEvent_HUDNotificationEvent {
@@ -1753,26 +1754,6 @@ namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140a6e6a0
 // Game/Interface/HUD/HUDNotificationsModel.cpp
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class BSFixedStringCS
 {
 public:
@@ -1888,7 +1869,7 @@ void* BSTValueEventSource_HUDObjectiveDisplayEvent_scalar_deleting_dtor(BSTValue
 {
     p->BSTValueEventSource<HUDObjectiveDisplayEvent>::~BSTValueEventSource();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_scalar_deleting_dtor
@@ -1897,26 +1878,6 @@ void* BSTValueEventSource_HUDObjectiveDisplayEvent_scalar_deleting_dtor(BSTValue
 namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140a6e750
 // Game/Interface/HUD/HUDNotificationsModel.cpp
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 template <class Event>
 class BSTEventSink
@@ -2023,7 +1984,7 @@ void* BSTValueEventSource_HUDQuestVaultBoySwfName_scalar_deleting_dtor(BSTValueE
 {
     p->BSTValueEventSource<HUDQuestVaultBoySwfName>::~BSTValueEventSource();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_scalar_deleting_dtor
@@ -2032,26 +1993,6 @@ void* BSTValueEventSource_HUDQuestVaultBoySwfName_scalar_deleting_dtor(BSTValueE
 namespace ns_BSTValueEventSource_HUDTutorialTextEvent_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140a6e800
 // Game/Interface/HUD/HUDNotificationsModel.cpp
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 template <class Event>
 class BSTEventSink
@@ -2158,7 +2099,7 @@ void* BSTValueEventSource_HUDTutorialTextEvent_scalar_deleting_dtor(BSTValueEven
 {
     p->BSTValueEventSource<HUDTutorialTextEvent>::~BSTValueEventSource();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_BSTValueEventSource_HUDTutorialTextEvent_scalar_deleting_dtor

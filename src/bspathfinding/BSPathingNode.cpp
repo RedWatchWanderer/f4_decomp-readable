@@ -12,6 +12,7 @@
 #include "types/MovementMessage.h"
 #include "BSPathingLocation.h"
 #include "types/BSPathingDoor.h"
+#include "MemoryManager.h"
 
 // @f4 0x1424cac60  bspathfinding/BSPathingNode.cpp:33
 namespace ns_BSPathingNode_ctor {
@@ -87,13 +88,11 @@ struct BSPathingNode {
 extern "C" BSPathingNode* BSPathingNode_ctor_BSPathingLocation_NiPoint3(BSPathingNode* self, void* arLocation, const NiPoint3& arTangent)
 {
     BSPathingLocation_ctor_2(self);
-    uint32_t v0 = arTangent.x;
+    uint32_t tangentX = arTangent.x;
     self->spActionAtNode = nullptr;
-    self->Tangent_x = v0;
-    uint32_t v1 = arTangent.y;
-    self->Tangent_y = v1;
-    uint32_t v2 = arTangent.z;
-    self->Tangent_z = v2;
+    self->Tangent_x = tangentX;
+    self->Tangent_y = arTangent.y;
+    self->Tangent_z = arTangent.z;
     self->Location_uiClientData = 0;
     return self;
 }
@@ -124,21 +123,13 @@ struct NiPoint3 {
 };
 
 void BSPathingLocation_ctor_2(BSPathingLocation* self, const BSPathingLocation* other);
-void MemoryManager_UpdateInitState(void* lock, int* state);
-void* MemoryManager_Allocate(void* lock, uint32_t size, uint32_t flags, uint32_t extra);
 BSPathingDoor* MovementMessageActivateDoor_ctor(BSPathingDoor* self, const RefCountedPtr* source);
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 BSPathingNode* BSPathingNode_ctor_BSPathingDoor(BSPathingNode* self, const BSPathingLocation& arLocation, const RefCountedPtr* aspDoor, const NiPoint3& arTangent)
 {
     BSPathingLocation_ctor_2(reinterpret_cast<BSPathingLocation*>(self), &arLocation);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* owner = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    void* owner = MemoryManager::Instance().Allocate(0x20, 0, false);
     BSPathingDoor* created = owner ? MovementMessageActivateDoor_ctor(reinterpret_cast<BSPathingDoor*>(owner), aspDoor) : 0;
 
     self->spActionAtNode.object = created;
@@ -323,12 +314,6 @@ void SavedVector::BSPathingNode_Write(BSPathingStreamWrite* stream) {
 
 // @f4 0x1424caf70  bspathfinding/BSPathingNode.cpp:122
 namespace ns_BSPathingNode_Copy {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
-
 struct MovementMessage
 {
     virtual ~MovementMessage();
@@ -361,9 +346,7 @@ public:
 
     static void* operator new(size_t aSize) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 0, false);
+        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
 
     BSPathingLocation Location;
@@ -471,10 +454,6 @@ struct MovementMessage
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_ctor(void*, void*);
 void* BSPathingLocation_dtor(void*);
 void* BSPathingLocation_SetLocation(void*, void*);
@@ -486,20 +465,16 @@ void BSPathingNode::SetTeleportDoor(BSTSmartPointer_BSPathingDoor* aspDoor)
     BSPathingLocation_ctor(markerLoc, aspDoor);
     if (aspDoor->pPtr != 0)
     {
-        unsigned char result2 = aspDoor->pPtr->GetThisSideDoorLoc(markerLoc);
-        if (result2 != 0)
+        unsigned char thisSideDoorLoc = aspDoor->pPtr->GetThisSideDoorLoc(markerLoc);
+        if (thisSideDoorLoc != 0)
         {
             BSPathingLocation_SetLocation(this, markerLoc);
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
+        void* memory = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
+        Object4* value7 = (Object4*)memory;
+        if (memory != 0)
         {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
-        Object4* value7 = (Object4*)result5;
-        if (result5 != 0)
-        {
-            Object4* result6 = (Object4*)(MovementMessageActivateDoor_ctor(result5, aspDoor));
+            Object4* result6 = MovementMessageActivateDoor_ctor(memory, aspDoor);
             value7 = result6;
         }
         if (value7 != (void*)spActionAtNode)

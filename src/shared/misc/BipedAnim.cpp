@@ -340,7 +340,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
     uint64_t t3 = *(uint64_t*)(arAssignFrom + 0x30);
     if (t2 != t3) {
         if (t3 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t3 + 0x8));
             v1 = t3;
         } else {
             v1 = (uint64_t)0;
@@ -354,14 +354,14 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
     uint64_t t6 = *(uint64_t*)(self + 0x40);
     if (t5 != t6) {
         if (t5 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t5 + 0x10));
+            _InterlockedIncrement((long*)((uint8_t*)t5 + 0x10));
             v2 = t5;
         } else {
             v2 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x40) = v2;
         if (t6 != (uint64_t)0) {
-            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t6 + 0x10));
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)t6 + 0x10));
             if (interlockedDecrement2 == 0) {
                 delete (WeaponAnimationGraphManagerHolder *)t6;
             }
@@ -371,7 +371,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
     uint64_t t9 = *(uint64_t*)(arAssignFrom + 0x48);
     if (t8 != t9) {
         if (t9 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t9 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t9 + 0x8));
             v3 = t9;
         } else {
             v3 = (uint64_t)0;
@@ -381,7 +381,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
             ((NiRefObject *)t8)->DecRefCount();
         }
     }
-    *(uint8_t*)(self + 0x50) = (uint8_t)*(uint8_t*)(arAssignFrom + 0x50);
+    *(self + 0x50) = *(arAssignFrom + 0x50);
     uint64_t t11 = *(uint64_t*)(arAssignFrom + 0x38);
     *(uint64_t*)(arAssignFrom + 0x38) = *(uint64_t*)(self + 0x38);
     *(uint64_t*)(self + 0x38) = t11;
@@ -827,21 +827,21 @@ void BipedAnim::Revert()
 // src: PC_PDB_2019 0x1401bfe50
 bool BipedAnim::FadeNodeOrParentCulled(NiAVObject* apObj)
 {
-    bool bCulled = false;
+    bool bretVal = false;
     if (apObj)
     {
         NiNode* pparent = apObj->m_pkParent;
         bool bfadeNode = false;
-        while (pparent && !bCulled && !bfadeNode)
+        while (pparent && !bretVal && !bfadeNode)
         {
-            bCulled = (pparent->m_uFlags & 1) != 0;
-            if (!bCulled && pparent->IsFadeNode())
+            bretVal = (pparent->m_uFlags & 1) != 0;
+            if (!bretVal && pparent->IsFadeNode())
             {
                 pparent = pparent->m_pkParent;
                 bfadeNode = true;
                 if (pparent)
                 {
-                    bCulled = (pparent->m_uFlags & 1) != 0;
+                    bretVal = (pparent->m_uFlags & 1) != 0;
                 }
             }
             else
@@ -850,7 +850,7 @@ bool BipedAnim::FadeNodeOrParentCulled(NiAVObject* apObj)
             }
         }
     }
-    return bCulled;
+    return bretVal;
 }
 
 // @f4 0x1401c08e0  shared/misc/BipedAnim.cpp:3204
@@ -1164,7 +1164,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut.reset(static_cast<T *>(rEntry.pObject));
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != iIndex) {
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut.reset(0);
     }
@@ -1210,7 +1210,6 @@ void BipedAnim::LoadFaceBonesModel(BIPED_OBJECT aBipedObject, NiPointer<NiNode>&
             }
         }
     }
-
 }
 }   // namespace ns_BipedAnim_LoadFaceBonesModel
 
@@ -2079,10 +2078,10 @@ void BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(void* apThis, bool** ap
 
 bool BipedAnim::FindSkinnedNode(NiAVObject* apAVObject)
 {
-	bool bResult = false;
-	bool* pResult = &bResult;
+	bool bretVal = false;
+	bool* pResult = &bretVal;
 	BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(apAVObject, &pResult);
-	return bResult;
+	return bretVal;
 }
 
 
@@ -2511,8 +2510,7 @@ uint32_t BipedAnim_lambda_08be9c43_operator_call(uint64_t self, uint64_t apGeom)
     if (pskinInstance == 0) {
         return 0;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    TESNPC_ScaleSkinBones_BSSkin(pskinInstance, value2, 0, 0);
+    TESNPC_ScaleSkinBones_BSSkin(pskinInstance, *reinterpret_cast<const uint64_t*>(self + 0x8), 0, 0);
     return 0;
 }
 
@@ -2719,7 +2717,6 @@ struct Type4_0;
 
 class NiObject
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -2761,7 +2758,7 @@ unsigned int BipedAnim_lambda_8a2b0c07_operator_call(Object* apThis, NiObject* a
 	unsigned __int64 v0 = r0;
 	if (v0)
 	{
-	unsigned __int64 r1 = BipedAnim_AttachSkinnedObject(apThis->__this, v0, 0, apThis->aeBipedObject->u0, (unsigned char)apThis->abFirstPerson->u0);
+	unsigned __int64 r1 = BipedAnim_AttachSkinnedObject(apThis->__this, v0, 0, apThis->aeBipedObject->u0, apThis->abFirstPerson->u0);
 	apThis->pskinObj->u0 = r1;
 	}
 	}
@@ -3651,26 +3648,7 @@ void BipedAnim::ForEachBipedObject<BuildObjectArrayFunctor>(const BuildObjectArr
 
 // @f4 0x1401c63b0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_61e0ec46 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -4271,23 +4249,23 @@ int BipedAnim_lambda_b5488091_operator_call(TraversalVisitor* visitor, Traversal
 int BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(TraversalNode* node, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (node) {
-        result = BipedAnim_lambda_b5488091_operator_call(visitor, node);
-        if (result == 2) {
-            result = 0;
+        econtrol = BipedAnim_lambda_b5488091_operator_call(visitor, node);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = node->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x1401c6ac0  bsmain/bsnodevisitation.h:431
@@ -4356,23 +4334,23 @@ int BipedAnim_lambda_bb9b499b_operator_call(TraversalVisitor* visitor, Traversal
 int BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BipedAnim_lambda_bb9b499b_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BipedAnim_lambda_bb9b499b_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b
 
@@ -5392,8 +5370,6 @@ extern "C" void Unculler_operator_call(List* self, Node* apParent)
 
 // @f4 0x1401c7e90
 namespace ns_BSModelDB_HandleListHead_HandleList_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 struct HandleBucket
@@ -5418,8 +5394,6 @@ struct HandleList
 
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);
 void BSResource_EntryQueue_Push_NiNode(HandleBucket* bucket, void* entry);
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned* fence);
-void MemoryManager_Deallocate(void* cbuffer, void* object, bool freeMemory);
 
 // BSModelDB::HandleListHead::HandleList::`scalar deleting destructor'  // src: PC_PDB_2019 0x1401c7e90
 void* BSModelDB_HandleListHead_HandleList_scalar_deleting_dtor(HandleList* object, unsigned int flags)
@@ -5440,9 +5414,7 @@ void* BSModelDB_HandleListHead_HandleList_scalar_deleting_dtor(HandleList* objec
     }
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5453,18 +5425,11 @@ namespace ns_OwnedController_scalar_deleting_dtor {
 struct OwnedController { char pad00[0x18]; layout::NiPointer_NiAVObject spAttachRootOverride; };   // the members used here
 
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void ReferenceEffectController_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* OwnedController_scalar_deleting_dtor(OwnedController* self, uint32_t flags) {
@@ -5486,8 +5451,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
 void ReferenceEffectController_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* ReferenceEffectController_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -5495,9 +5458,7 @@ void* ReferenceEffectController_scalar_deleting_dtor(void* object, uint32_t flag
     ReferenceEffectController_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5705,17 +5666,9 @@ void BSConnectPoint::Parents::Add(const Parents& arAddParents)
 
 // @f4 0x1401c8340  bsmain/BSModelDB.h:299
 namespace ns_BSModelDB_HandleListHead_HandleList_AddTo {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 inline void* Allocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct Item;
@@ -6017,11 +5970,6 @@ struct ArrayHeader {
     int field_04;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
 // Releases every reference held in a counted array of objects and frees the array block.
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(NiRefObject** items)
 {
@@ -6037,9 +5985,7 @@ void NiTNewInterface_NiPointer_NiAVObject_Deallocate(NiRefObject** items)
                     object->DeleteThis();
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, header, false);
+        MemoryManager::Instance().Deallocate(header, false);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiAVObject_Deallocate

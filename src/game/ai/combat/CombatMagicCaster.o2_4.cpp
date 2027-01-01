@@ -20,22 +20,15 @@ struct CombatMagicEffectData;
 
 // @f4 0x14107c750  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterArmor {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterArmor_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterArmor(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -52,22 +45,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107c800  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterBoundItem_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterBoundItem(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -84,22 +70,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107c8b0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterChameleon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterChameleon_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterChameleon(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -116,22 +95,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107c960  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterCloak {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterCloak_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterCloak(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -148,22 +120,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107ca10  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterDisarm {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterDisarm_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterDisarm(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -180,22 +145,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107cac0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterInvisibility_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterInvisibility(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -212,22 +170,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107cb70  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterLight {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterLight_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterLight(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -243,19 +194,12 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 }   // namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterLight
 
 // @f4 0x14107cc20  game/ai/combat/CombatInventoryItem.h:443
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void CombatMagicCasterOffensive_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterOffensive(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterOffensive_ctor(result, object);
     }
@@ -263,22 +207,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagi
 
 // @f4 0x14107cc80  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterParalyze {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterParalyze_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterParalyze(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -295,19 +232,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107cd30  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterReanimate {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterReanimate_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterReanimate(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterReanimate_ctor(result, object);
     }
@@ -316,19 +245,11 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagi
 
 // @f4 0x14107cd90  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterRestore {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterRestore_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterRestore(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterRestore_ctor(result, object);
     }
@@ -337,22 +258,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagi
 
 // @f4 0x14107cdf0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterScript {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterScript_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterScript(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -369,22 +283,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107cea0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterStagger {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterStagger_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterStagger(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -401,22 +308,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107cf50  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterSummon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterSummon_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterSummon(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -433,22 +333,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107d000  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterTargetEffect_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -465,19 +358,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107d0b0  game/ai/combat/CombatInventoryItem.h:443
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterWard_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterWard(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 40, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(40, 0, false);
     if (result != 0) {
         CombatMagicCasterWard_ctor(result, object);
     }
@@ -485,22 +370,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagi
 
 // @f4 0x14107d110  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterArmor {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterArmor_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterArmor(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -517,22 +395,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d1c0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterBoundItem_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterBoundItem(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -549,22 +420,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d270  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterChameleon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterChameleon_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterChameleon(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -581,22 +445,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d320  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterCloak {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterCloak_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterCloak(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -613,22 +470,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d3d0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterDisarm {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterDisarm_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterDisarm(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -645,22 +495,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d480  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterInvisibility_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterInvisibility(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -677,22 +520,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d530  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterLight {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterLight_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterLight(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -709,19 +545,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d5e0  game/ai/combat/CombatInventoryItem.h:443
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterOffensive_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterOffensive(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterOffensive_ctor(result, object);
     }
@@ -729,22 +557,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagi
 
 // @f4 0x14107d640  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterParalyze {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterParalyze_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterParalyze(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -762,19 +583,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 // @f4 0x14107d6f0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterReanimate {
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterReanimate_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterReanimate(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterReanimate_ctor(result, object);
     }
@@ -784,19 +597,11 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagi
 // @f4 0x14107d750  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterRestore {
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterRestore_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterRestore(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterRestore_ctor(result, object);
     }
@@ -805,22 +610,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagi
 
 // @f4 0x14107d7b0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterScript {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterScript_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterScript(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -837,22 +635,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d860  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterStagger {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterStagger_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterStagger(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -869,22 +660,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d910  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterSummon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterSummon_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterSummon(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -901,22 +685,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d9c0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterTargetEffect_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -933,19 +710,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107da70  game/ai/combat/CombatInventoryItem.h:443
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterWard_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterWard(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 40, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(40, 0, false);
     if (result != 0) {
         CombatMagicCasterWard_ctor(result, object);
     }
@@ -953,22 +722,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagi
 
 // @f4 0x14107dad0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterArmor {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterArmor_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterArmor(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -985,22 +747,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 
 // @f4 0x14107db80  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterBoundItem_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterBoundItem(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1017,22 +772,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 
 // @f4 0x14107dc30  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterChameleon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterChameleon_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterChameleon(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1049,22 +797,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 
 // @f4 0x14107dce0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterCloak {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterCloak_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterCloak(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1081,22 +822,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 
 // @f4 0x14107dd90  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterDisarm {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterDisarm_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterDisarm(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1117,16 +851,12 @@ namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Com
 // CombatMagicCasterInvisibility>; constructs a CombatMagicCasterInvisibility bound to this item.
 // src: RTTI
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 
 extern char NiRefObject_vftable;  // NiRefObject vtable
 extern char CombatMagicCaster_vftable;  // CombatMagicCaster vtable
 extern char CombatMagicCasterInvisibility_vftable;  // CombatMagicCasterInvisibility vtable
 
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* pool, unsigned int size, unsigned int c, unsigned int d);
 extern "C" long _InterlockedIncrement(long* p);
 
 struct CombatInventoryItemStaff {
@@ -1174,10 +904,7 @@ struct CombatMagicCasterInvisibility : NiRefObject {
 };
 
 CombatMagicCasterInvisibility* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterInvisibility(CombatInventoryItemStaff* item) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CombatMagicCasterInvisibility), 0, 0);
+    void* mem = MemoryManager::Instance().Allocate(sizeof(CombatMagicCasterInvisibility), 0, false);
     if (mem) {
         CombatMagicCasterInvisibility* obj = (CombatMagicCasterInvisibility*)mem;
         obj->NiRefObject::NiRefObject();
@@ -1195,22 +922,15 @@ CombatMagicCasterInvisibility* CombatInventoryItemMagicT_CreateCaster_CombatInve
 
 // @f4 0x14107def0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterLight {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterLight_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterLight(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1228,19 +948,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 // @f4 0x14107dfa0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterOffensive {
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterOffensive_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterOffensive(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterOffensive_ctor(result, object);
     }
@@ -1294,11 +1006,6 @@ public:
 };
 
 extern volatile long NiRefObject_ms_uiObjects;  // live refcounted-object counter
-extern unsigned char MemoryManager_Instance_cbuffer;  // shared memory heap
-extern unsigned int MemoryManager_Instance_uiinitFence;   // heap init state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* heap, unsigned int* state);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int align, unsigned int flags);
 
 // src: RTTI (??_7NiRefObject@@6B@)
 class NiRefObject {
@@ -1330,10 +1037,8 @@ public:
 // src: RTTI (owner ?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterParalyze@@)
 CombatMagicCasterParalyze* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterParalyze(CombatInventoryItemStaff* item)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     CombatMagicCasterParalyze* mem =
-        (CombatMagicCasterParalyze*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+        (CombatMagicCasterParalyze*)MemoryManager::Instance().Allocate(0x20, 0, false);
     if (mem)
     {
         mem->CombatMagicCasterParalyze::CombatMagicCasterParalyze(item);
@@ -1345,19 +1050,11 @@ CombatMagicCasterParalyze* CombatInventoryItemMagicT_CreateCaster_CombatInventor
 
 // @f4 0x14107e0b0  game/ai/combat/CombatInventoryItem.h:443
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterReanimate_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterReanimate(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterReanimate_ctor(result, object);
     }
@@ -1366,19 +1063,11 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagic
 // @f4 0x14107e110  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterRestore {
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterRestore_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterRestore(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterRestore_ctor(result, object);
     }
@@ -1387,22 +1076,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagic
 
 // @f4 0x14107e170  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterScript {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterScript_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterScript(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1419,22 +1101,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 
 // @f4 0x14107e220  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterStagger {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterStagger_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterStagger(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1451,22 +1126,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 
 // @f4 0x14107e2d0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterSummon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterSummon_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterSummon(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1483,22 +1151,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 
 // @f4 0x14107e380  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterTargetEffect_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1516,19 +1177,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 // @f4 0x14107e430  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterWard {
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterWard_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterWard(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 40, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(40, 0, false);
     if (result != 0) {
         CombatMagicCasterWard_ctor(result, object);
     }
@@ -4828,8 +4481,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterArmor_GetClassType_local_static_guard |= 1;
             CombatMagicCasterArmor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterArmor");
         }
-        uint32_t value2 = CombatMagicCasterArmor_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterArmor = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterArmor_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterArmor = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterArmor;
 }
@@ -4859,8 +4512,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterBoundItem_GetClassType_local_static_guard |= 1;
             CombatMagicCasterBoundItem_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterBoundItem");
         }
-        uint32_t value2 = CombatMagicCasterBoundItem_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterBoundItem = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterBoundItem_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterBoundItem = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
 }
@@ -4890,8 +4543,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterChameleon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterChameleon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterChameleon");
         }
-        uint32_t value2 = CombatMagicCasterChameleon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterChameleon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterChameleon;
 }
@@ -4921,8 +4574,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterCloak_GetClassType_local_static_guard |= 1;
             CombatMagicCasterCloak_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterCloak");
         }
-        uint32_t value2 = CombatMagicCasterCloak_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterCloak_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterCloak;
 }
@@ -4951,8 +4604,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterDisarm_GetClassType_local_static_guard |= 1;
             CombatMagicCasterDisarm_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterDisarm");
         }
-        uint32_t value2 = CombatMagicCasterDisarm_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterDisarm_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterDisarm;
 }
@@ -4981,8 +4634,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterInvisibility_GetClassType_local_static_guard |= 1;
             CombatMagicCasterInvisibility_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterInvisibility");
         }
-        uint32_t value2 = CombatMagicCasterInvisibility_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterInvisibility = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterInvisibility_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterInvisibility = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterInvisibility;
 }
@@ -5013,8 +4666,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterLight_GetClassType_local_static_guard |= 1;
             CombatMagicCasterLight_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterLight");
         }
-        uint32_t value2 = CombatMagicCasterLight_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterLight_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterLight;
 }
@@ -5108,8 +4761,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterParalyze_GetClassType_local_static_guard |= 1;
             CombatMagicCasterParalyze_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterParalyze");
         }
-        uint32_t value2 = CombatMagicCasterParalyze_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterParalyze_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterParalyze;
 }
@@ -5140,8 +4793,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterReanimate_GetClassType_local_static_guard |= 1;
             CombatMagicCasterReanimate_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterReanimate");
         }
-        uint32_t value2 = CombatMagicCasterReanimate_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterReanimate_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterReanimate;
 }
@@ -5172,8 +4825,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterRestore_GetClassType_local_static_guard |= 1;
             CombatMagicCasterRestore_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterRestore");
         }
-        uint32_t value2 = CombatMagicCasterRestore_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterRestore = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterRestore_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterRestore = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterRestore;
 }
@@ -5204,8 +4857,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterScript_GetClassType_local_static_guard |= 1;
             CombatMagicCasterScript_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterScript");
         }
-        uint32_t value2 = CombatMagicCasterScript_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterScript_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterScript;
 }
@@ -5236,8 +4889,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterStagger_GetClassType_local_static_guard |= 1;
             CombatMagicCasterStagger_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterStagger");
         }
-        uint32_t value2 = CombatMagicCasterStagger_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterStagger = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterStagger_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterStagger = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterStagger;
 }
@@ -5267,8 +4920,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterSummon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterSummon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterSummon");
         }
-        uint32_t value2 = CombatMagicCasterSummon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterSummon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterSummon;
 }
@@ -5298,8 +4951,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterTargetEffect_GetClassType_local_static_guard |= 1;
             CombatMagicCasterTargetEffect_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterTargetEffect");
         }
-        uint32_t value2 = CombatMagicCasterTargetEffect_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterTargetEffect = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterTargetEffect_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterTargetEffect = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
 }
@@ -5330,8 +4983,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterWard_GetClassType_local_static_guard |= 1;
             CombatMagicCasterWard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterWard");
         }
-        uint32_t value2 = CombatMagicCasterWard_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterWard = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t combatMagicCasterWardClassType = CombatMagicCasterWard_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterWard = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ combatMagicCasterWardClassType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterWard;
 }
@@ -5362,8 +5015,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterArmor_GetClassType_local_static_guard |= 1;
             CombatMagicCasterArmor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterArmor");
         }
-        uint32_t value2 = CombatMagicCasterArmor_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterArmor = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterArmor_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterArmor = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterArmor;
 }
@@ -5394,8 +5047,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterBoundItem_GetClassType_local_static_guard |= 1;
             CombatMagicCasterBoundItem_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterBoundItem");
         }
-        uint32_t value2 = CombatMagicCasterBoundItem_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterBoundItem = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterBoundItem_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterBoundItem = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
 }
@@ -5426,8 +5079,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterChameleon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterChameleon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterChameleon");
         }
-        uint32_t value2 = CombatMagicCasterChameleon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterChameleon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterChameleon;
 }
@@ -5458,8 +5111,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterCloak_GetClassType_local_static_guard |= 1;
             CombatMagicCasterCloak_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterCloak");
         }
-        uint32_t value2 = CombatMagicCasterCloak_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterCloak_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterCloak;
 }
@@ -5490,8 +5143,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterDisarm_GetClassType_local_static_guard |= 1;
             CombatMagicCasterDisarm_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterDisarm");
         }
-        uint32_t value2 = CombatMagicCasterDisarm_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterDisarm_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterDisarm;
 }
@@ -5521,8 +5174,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterInvisibility_GetClassType_local_static_guard |= 1;
             CombatMagicCasterInvisibility_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterInvisibility");
         }
-        uint32_t value2 = CombatMagicCasterInvisibility_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterInvisibility = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterInvisibility_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterInvisibility = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
 }
@@ -5552,8 +5205,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterLight_GetClassType_local_static_guard |= 1;
             CombatMagicCasterLight_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterLight");
         }
-        uint32_t value2 = CombatMagicCasterLight_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterLight_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterLight;
 }
@@ -5584,8 +5237,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterOffensive_GetClassType_local_static_guard |= 1;
             CombatMagicCasterOffensive_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterOffensive");
         }
-        uint32_t value2 = CombatMagicCasterOffensive_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterOffensive = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterOffensive_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterOffensive = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterOffensive;
 }
@@ -5616,8 +5269,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterParalyze_GetClassType_local_static_guard |= 1;
             CombatMagicCasterParalyze_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterParalyze");
         }
-        uint32_t value2 = CombatMagicCasterParalyze_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterParalyze_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterParalyze;
 }
@@ -5648,8 +5301,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterReanimate_GetClassType_local_static_guard |= 1;
             CombatMagicCasterReanimate_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterReanimate");
         }
-        uint32_t value2 = CombatMagicCasterReanimate_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterReanimate_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterReanimate;
 }
@@ -5680,8 +5333,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterRestore_GetClassType_local_static_guard |= 1;
             CombatMagicCasterRestore_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterRestore");
         }
-        uint32_t value2 = CombatMagicCasterRestore_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterRestore = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterRestore_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterRestore = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterRestore;
 }
@@ -5712,8 +5365,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterScript_GetClassType_local_static_guard |= 1;
             CombatMagicCasterScript_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterScript");
         }
-        uint32_t value2 = CombatMagicCasterScript_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterScript_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterScript;
 }
@@ -5744,8 +5397,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterStagger_GetClassType_local_static_guard |= 1;
             CombatMagicCasterStagger_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterStagger");
         }
-        uint32_t value2 = CombatMagicCasterStagger_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterStagger = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterStagger_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterStagger = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterStagger;
 }
@@ -5775,8 +5428,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterSummon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterSummon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterSummon");
         }
-        uint32_t value2 = CombatMagicCasterSummon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterSummon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterSummon;
 }
@@ -5853,8 +5506,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterWard_GetClassType_local_static_guard |= 1;
             CombatMagicCasterWard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterWard");
         }
-        uint32_t value2 = CombatMagicCasterWard_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterWard = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t combatMagicCasterWardClassType = CombatMagicCasterWard_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterWard = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ combatMagicCasterWardClassType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterWard;
 }
@@ -5966,8 +5619,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterChameleon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterChameleon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterChameleon");
         }
-        uint32_t value2 = CombatMagicCasterChameleon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterChameleon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterChameleon;
 }
@@ -5998,8 +5651,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterCloak_GetClassType_local_static_guard |= 1;
             CombatMagicCasterCloak_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterCloak");
         }
-        uint32_t value2 = CombatMagicCasterCloak_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterCloak_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterCloak;
 }
@@ -6030,8 +5683,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterDisarm_GetClassType_local_static_guard |= 1;
             CombatMagicCasterDisarm_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterDisarm");
         }
-        uint32_t value2 = CombatMagicCasterDisarm_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterDisarm_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterDisarm;
 }
@@ -6104,8 +5757,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterLight_GetClassType_local_static_guard |= 1;
             CombatMagicCasterLight_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterLight");
         }
-        uint32_t value2 = CombatMagicCasterLight_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterLight_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterLight;
 }
@@ -6136,8 +5789,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterOffensive_GetClassType_local_static_guard |= 1;
             CombatMagicCasterOffensive_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterOffensive");
         }
-        uint32_t value2 = CombatMagicCasterOffensive_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterOffensive = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterOffensive_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterOffensive = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterOffensive;
 }
@@ -6168,8 +5821,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterParalyze_GetClassType_local_static_guard |= 1;
             CombatMagicCasterParalyze_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterParalyze");
         }
-        uint32_t value2 = CombatMagicCasterParalyze_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterParalyze_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterParalyze;
 }
@@ -6200,8 +5853,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterReanimate_GetClassType_local_static_guard |= 1;
             CombatMagicCasterReanimate_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterReanimate");
         }
-        uint32_t value2 = CombatMagicCasterReanimate_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterReanimate_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterReanimate;
 }
@@ -6279,8 +5932,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterScript_GetClassType_local_static_guard |= 1;
             CombatMagicCasterScript_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterScript");
         }
-        uint32_t value2 = CombatMagicCasterScript_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterScript_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterScript;
 }
@@ -6357,8 +6010,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterSummon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterSummon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterSummon");
         }
-        uint32_t value2 = CombatMagicCasterSummon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterSummon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterSummon;
 }
@@ -6482,8 +6135,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterArmor_GetClassType_local_static_guard |= 1;
             CombatMagicCasterArmor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterArmor");
         }
-        uint32_t value2 = CombatMagicCasterArmor_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterArmor = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterArmor_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterArmor = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterArmor;
 }
@@ -6513,8 +6166,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterBoundItem_GetClassType_local_static_guard |= 1;
             CombatMagicCasterBoundItem_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterBoundItem");
         }
-        uint32_t value2 = CombatMagicCasterBoundItem_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterBoundItem = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterBoundItem_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterBoundItem = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
 }
@@ -6544,8 +6197,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterChameleon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterChameleon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterChameleon");
         }
-        uint32_t value2 = CombatMagicCasterChameleon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterChameleon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterChameleon;
 }
@@ -6575,8 +6228,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterCloak_GetClassType_local_static_guard |= 1;
             CombatMagicCasterCloak_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterCloak");
         }
-        uint32_t value2 = CombatMagicCasterCloak_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterCloak_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterCloak;
 }
@@ -6606,8 +6259,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterDisarm_GetClassType_local_static_guard |= 1;
             CombatMagicCasterDisarm_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterDisarm");
         }
-        uint32_t value2 = CombatMagicCasterDisarm_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterDisarm_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterDisarm;
 }
@@ -6636,8 +6289,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterInvisibility_GetClassType_local_static_guard |= 1;
             CombatMagicCasterInvisibility_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterInvisibility");
         }
-        uint32_t value2 = CombatMagicCasterInvisibility_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterInvisibility = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterInvisibility_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterInvisibility = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
 }
@@ -6666,8 +6319,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterLight_GetClassType_local_static_guard |= 1;
             CombatMagicCasterLight_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterLight");
         }
-        uint32_t value2 = CombatMagicCasterLight_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterLight_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterLight;
 }
@@ -6697,8 +6350,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterOffensive_GetClassType_local_static_guard |= 1;
             CombatMagicCasterOffensive_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterOffensive");
         }
-        uint32_t value2 = CombatMagicCasterOffensive_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterOffensive = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterOffensive_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterOffensive = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterOffensive;
 }
@@ -6728,8 +6381,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterParalyze_GetClassType_local_static_guard |= 1;
             CombatMagicCasterParalyze_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterParalyze");
         }
-        uint32_t value2 = CombatMagicCasterParalyze_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterParalyze_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterParalyze;
 }
@@ -6759,8 +6412,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterReanimate_GetClassType_local_static_guard |= 1;
             CombatMagicCasterReanimate_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterReanimate");
         }
-        uint32_t value2 = CombatMagicCasterReanimate_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterReanimate_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterReanimate;
 }
@@ -6790,8 +6443,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterRestore_GetClassType_local_static_guard |= 1;
             CombatMagicCasterRestore_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterRestore");
         }
-        uint32_t value2 = CombatMagicCasterRestore_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterRestore = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterRestore_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterRestore = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterRestore;
 }
@@ -6821,8 +6474,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterScript_GetClassType_local_static_guard |= 1;
             CombatMagicCasterScript_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterScript");
         }
-        uint32_t value2 = CombatMagicCasterScript_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterScript_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterScript;
 }
@@ -6852,8 +6505,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterStagger_GetClassType_local_static_guard |= 1;
             CombatMagicCasterStagger_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterStagger");
         }
-        uint32_t value2 = CombatMagicCasterStagger_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterStagger = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterStagger_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterStagger = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterStagger;
 }
@@ -6882,8 +6535,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterSummon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterSummon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterSummon");
         }
-        uint32_t value2 = CombatMagicCasterSummon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterSummon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterSummon;
 }
@@ -6912,8 +6565,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterTargetEffect_GetClassType_local_static_guard |= 1;
             CombatMagicCasterTargetEffect_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterTargetEffect");
         }
-        uint32_t value2 = CombatMagicCasterTargetEffect_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterTargetEffect_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect;
 }
@@ -6943,8 +6596,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterWard_GetClassType_local_static_guard |= 1;
             CombatMagicCasterWard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterWard");
         }
-        uint32_t value2 = CombatMagicCasterWard_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterWard = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t combatMagicCasterWardClassType = CombatMagicCasterWard_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterWard = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ combatMagicCasterWardClassType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterWard;
 }

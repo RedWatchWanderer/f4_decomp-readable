@@ -127,15 +127,15 @@ bool NiFile_CreateDirectoryRecursive(const char* pcFullPath)
     unsigned int uiStart=0;
     if(acFullPathCopy[1]==':')uiStart=2;
     while(uiStart<0x104 && (acFullPathCopy[uiStart]=='\\' || acFullPathCopy[uiStart]=='/'))++uiStart;
-    for(unsigned int i=uiStart;i<0x104;++i)
+    for(unsigned int ui=uiStart;ui<0x104;++ui)
     {
-        char cCurChar=acFullPathCopy[i];
+        char cCurChar=acFullPathCopy[ui];
         if(cCurChar=='/' || cCurChar=='\\')
         {
-            acFullPathCopy[i]=0;
+            acFullPathCopy[ui]=0;
             if(!NiFile_ms_pfnDirExistsFunc(acFullPathCopy))
                 if(!NiFile_ms_pfnCreateDirFunc(acFullPathCopy))return false;
-            acFullPathCopy[i]=cCurChar;
+            acFullPathCopy[ui]=cCurChar;
         }
     }
     if(NiFile_ms_pfnDirExistsFunc(acFullPathCopy) || NiFile_ms_pfnCreateDirFunc(acFullPathCopy))return true;
@@ -240,18 +240,11 @@ extern "C" void NiFile_GetBufferInfo(NiFile* self, BufferInfo* aInfo)
 
 // @f4 0x141b40850  gamebryo/corelibs/nisystem/NiFile.cpp:42
 namespace ns_NiFile_DefaultFileCreateFunc {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
 extern "C" void* NiFile_ctor_char(void* mem, void* src, uint32_t a, uint64_t b);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 extern "C" void* NiFile_DefaultFileCreateFunc(void* pcName, uint32_t eMode, uint32_t uiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x50, 0, false);
     if (mem != nullptr) {
         return NiFile_ctor_char(mem, pcName, eMode, uiSize);
     }

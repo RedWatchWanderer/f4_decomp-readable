@@ -141,7 +141,7 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
     unsigned int v1004;
 
     unsigned char v1006;
-    __int64 v1008;
+    __int64 target;
     __int64 v1014;
     __int64 v1023;
     __int64 v1024;
@@ -159,90 +159,90 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
     __int64 referenceFor3D;
 
     __int64 v1086;
-    __int64 v1100;
+    __int64 initFence;
     __int64 v1101;
     unsigned int v1115;
     __int64 v1116;
     unsigned int v1117;
     unsigned int v1118;
     __int64 allocate;
-    __int64 v1133;
+    __int64 oldDoorsToReenable;
     __int64 v1132;
     __int64 v1134;
     __int64 v1135;
     unsigned char t1;
-    v1004 = (unsigned int)(*(unsigned char*)((char*)((__int64)(self)) + 16));
+    v1004 = (unsigned int)(*(unsigned char*)((char*)(self) + 16));
 
     v1006 = (unsigned char)((unsigned char)(v1004) >> (unsigned char)3);
     t1 = (v1006 & (unsigned char)1);
     if ((v1006 & t1) != (unsigned char)0) {
-        if ((unsigned char)*(unsigned char*)((char*)((__int64)(self)) + 72) != (unsigned char)0) {
-            *(unsigned char*)((char*)((__int64)(self)) + 72) = (unsigned char)((unsigned char)0);
+        if (*(unsigned char*)((char*)(self) + 72) != (unsigned char)0) {
+            *(unsigned char*)((char*)(self) + 72) = (unsigned char)0;
             return;
         }
-        v1008 = (__int64)((*(__int64*)((char*)((__int64)(self)) + 56)));
-        if (v1008 != (__int64)0) {
-            (*(__int64*)((char*)(v1008)));
-            v1014 = (__int64)((NiObject*)(v1008))->IsNode();
-            v1023 = (__int64)(v1014);
+        target = (*(__int64*)((char*)(self) + 56));
+        if (target != (__int64)0) {
+            (*(__int64*)((char*)(target)));
+            v1014 = ((NiObject*)(target))->IsNode();
+            v1023 = v1014;
             if (v1014 == (__int64)0) goto LocalL;
-            if ((unsigned short)*(unsigned short*)((char*)(v1014) + 306) <= (unsigned short)0) goto LocalL;
+            if (*(unsigned short*)((char*)(v1014) + 306) <= (unsigned short)0) goto LocalL;
             auto t2 = *(__int64*)((char*)(v1014) + 296);
-            v1024 = (__int64)(t2);
-            v1025 = (__int64)(*(__int64*)((char*)(v1024)));
+            v1024 = t2;
+            v1025 = *(__int64*)((char*)(v1024));
             goto LCopy;
         }
-        v1023 = (unsigned int)((int)0);
+        v1023 = (unsigned int)(0);
         LocalL:;
-        v1025 = (unsigned int)((unsigned int)0);
+        v1025 = (unsigned int)0;
         LCopy:;
-        niControllerManager = (__int64)NiControllerManager_GetNiControllerManager((__int64)(v1025));
+        niControllerManager = NiControllerManager_GetNiControllerManager(v1025);
 
         if (niControllerManager != (__int64)0) {
-            v1040 = (__int64)((__int64)(&FixedStrings_strOpenString));
+            v1040 = (__int64)(&FixedStrings_strOpenString);
 
-            sequenceByName = (__int64)NiControllerManager_GetSequenceByName((__int64)(niControllerManager), (__int64)(v1040));
+            sequenceByName = NiControllerManager_GetSequenceByName(niControllerManager, v1040);
             if (sequenceByName != (__int64)0) {
-                if ((int)*(int*)((char*)(sequenceByName) + 104) != (int)1) {
-                    v1055 = (__int64)((__int64)FixedStrings_strCloseString);
+                if (*(int*)((char*)(sequenceByName) + 104) != 1) {
+                    v1055 = (__int64)FixedStrings_strCloseString;
 
-                    sequenceByName2 = (__int64)NiControllerManager_GetSequenceByName((__int64)(niControllerManager), (__int64)(v1055));
+                    sequenceByName2 = NiControllerManager_GetSequenceByName(niControllerManager, v1055);
                     if (sequenceByName2 != (__int64)0) {
-                        if ((int)*(int*)((signed char*)(sequenceByName2) + 104) != (int)1) {
-                            v1070 = (unsigned int)((int)65527);
-                            v1071 = (__int64)(v1023);
+                        if (*(int*)((signed char*)(sequenceByName2) + 104) != 1) {
+                            v1070 = (unsigned int)(65527);
+                            v1071 = v1023;
                             *(unsigned short*)((char*)(self) + 16) &= (unsigned short)(v1070);
-                            referenceFor3D = (__int64)TESObjectREFR_FindReferenceFor3D((__int64)(v1071));
+                            referenceFor3D = TESObjectREFR_FindReferenceFor3D(v1071);
 
                             if (referenceFor3D != (__int64)0) {
-                                v1086 = (__int64)((__int64)BSDoorHavokController_ListCritSection);
-                                ((void (*)(__int64))((__int64)(*(__int64*)imp_EnterCriticalSection)))((__int64)(v1086));
-                                if ((__int64)(*(__int64*)DoorsToReenable) != (__int64)0) {
-                                    if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                                        v1100 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
+                                v1086 = (__int64)BSDoorHavokController_ListCritSection;
+                                ((void (*)(__int64))(*(__int64*)imp_EnterCriticalSection))(v1086);
+                                if (*(__int64*)DoorsToReenable != (__int64)0) {
+                                    if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                                        initFence = (__int64)MemoryManager_Instance_uiinitFence;
                                         v1101 = ((__int64)MemoryManager_Instance_cbuffer);
-                                        MemoryManager_UpdateInitState((__int64)(v1101), (__int64)(v1100));
+                                        MemoryManager_UpdateInitState(v1101, initFence);
                                     }
                                     v1115 = (int)((unsigned int)0);
-                                    v1116 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                                    v1117 = (unsigned int)((unsigned int)0);
-                                    v1118 = (unsigned int)(v1115 + (unsigned int)16);
-                                    allocate = (__int64)MemoryManager_Allocate((__int64)(v1116), (int)((int)(v1118)), (int)((int)(v1117)), (int)((int)(v1115)));
-                                    v1132 = (__int64)(allocate);
+                                    v1116 = (__int64)MemoryManager_Instance_cbuffer;
+                                    v1117 = (unsigned int)0;
+                                    v1118 = v1115 + (unsigned int)16;
+                                    allocate = MemoryManager_Allocate(v1116, (int)(v1118), (int)(v1117), (int)(v1115));
+                                    v1132 = allocate;
                                     if (allocate != (__int64)0) {
-                                        v1133 = (__int64)((__int64)(*(__int64*)DoorsToReenable));
-                                        *(__int64*)((char*)(allocate) + 8) = (__int64)((__int64)0);
-                                        *(__int64*)((char*)(allocate)) = (__int64)(v1133);
+                                        oldDoorsToReenable = *(__int64*)DoorsToReenable;
+                                        *(__int64*)((char*)(allocate) + 8) = (__int64)0;
+                                        *(__int64*)((char*)(allocate)) = oldDoorsToReenable;
                                     } else {
-                                        v1132 = (unsigned int)((unsigned int)0);
+                                        v1132 = (unsigned int)0;
                                     }
-                                    v1134 = (__int64)((__int64)(*(__int64*)DoorsToReenable_m_pkNext));
-                                    *(__int64*)((char*)(v1132) + 8) = (__int64)(v1134);
-                                    *(__int64*)DoorsToReenable_m_pkNext = (__int64)(v1132);
+                                    v1134 = *(__int64*)DoorsToReenable_m_pkNext;
+                                    *(__int64*)((char*)(v1132) + 8) = v1134;
+                                    *(__int64*)DoorsToReenable_m_pkNext = v1132;
                                 }
-                                *(__int64*)DoorsToReenable = (__int64)(referenceFor3D);
-                                v1135 = (__int64)((__int64)BSDoorHavokController_ListCritSection);
-                                ((void (*)(__int64))((__int64)(*(__int64*)imp_LeaveCriticalSection)))((__int64)(v1135));
+                                *(__int64*)DoorsToReenable = referenceFor3D;
+                                v1135 = (__int64)BSDoorHavokController_ListCritSection;
+                                ((void (*)(__int64))(*(__int64*)imp_LeaveCriticalSection))(v1135);
                             }
                         }
                     }
@@ -256,9 +256,6 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
 
 // @f4 0x140e90d70  game/ai/BSDoorHavokController.cpp:130
 namespace ns_BSDoorHavokController_ReenableDoors {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 void BSSimpleList_TESObjectREFR_dtor(BSSimpleList<class TESObjectREFR*>* node) throw();
 
 class TESObjectREFR
@@ -423,9 +420,7 @@ void BSDoorHavokController::ReenableDoors()
             DoorsToReenable.m_item = node->m_item;
             node->m_pkNext = 0;
             BSSimpleList_TESObjectREFR_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(node, false);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         else
         {
@@ -555,13 +550,6 @@ bool BSDoorHavokController_lambda_bda9dc37_helper_func_cdecl(void* aHandle)
 
 // @f4 0x140e911c0
 namespace ns_BSDoorHavokController_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiTimeController_dtor(void* object);
 
@@ -578,9 +566,7 @@ void* BSDoorHavokController::BSDoorHavokController_scalar_deleting_dtor(unsigned
 {
 	this->BSDoorHavokController::~BSDoorHavokController();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

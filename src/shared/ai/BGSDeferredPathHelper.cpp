@@ -23,6 +23,7 @@
 #include "enums/BSResource.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "MemoryManager.h"
 
 // @f4 0x14000c490  bsmain/BSModelDB.h:365
 namespace ns_BGSDeferredPathHelper_lambda_3763db3e_ctor {
@@ -117,12 +118,7 @@ bool BGSDeferredPathHelper_lambda_4b841932_operator_call(void* context, ManagedO
 
 // @f4 0x14000c7b0  shared/ai/BGSDeferredPathHelper.cpp:54
 namespace ns_BGSDeferredPathHelper_CheckAndSetDeferredPath {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 struct OwnedObject;
-void MemoryManager_UpdateInitState(void*,int*);
-void MemoryManager_Deallocate(void*,void*,bool);
 void BSPathingSolution_dtor(void* request);
 
 struct BSPathingRequest {
@@ -190,9 +186,7 @@ bool BGSDeferredPathHelper::CheckAndSetDeferredPath(void* arActor)
         if (req != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(&req->uiRefCount)) == 0)
         {
             BSPathingSolution_dtor(req);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState((void*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, (void*)(req), 0);
+            MemoryManager::Instance().Deallocate((void*)(req), false);
         }
 
         ReleaseRef(pathMessage.spRequest);
@@ -206,11 +200,6 @@ bool BGSDeferredPathHelper::CheckAndSetDeferredPath(void* arActor)
 namespace ns_BGSDeferredPathHelper_CheckAndReturnDeferredPath {
 struct Res;
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void*,int*);
-void MemoryManager_Deallocate(void*,void*,bool);
 void BSPathingSolution_dtor(void* request);
 
 class BSPathingRequest {
@@ -276,9 +265,7 @@ bool BGSDeferredPathHelper::CheckAndReturnDeferredPath(void* aspSolution)
             if (_InterlockedDecrement(reinterpret_cast<long*>(&request->uiRefCount)) == 0)
             {
                 BSPathingSolution_dtor(request);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState((void*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, (void*)(request), 0);
+                MemoryManager::Instance().Deallocate((void*)(request), false);
             }
         }
 
@@ -952,11 +939,7 @@ extern "C" void BSTSmallArray_BSActorPathingMessage_1_dtor(BSTSmallArray_BSActor
 
 // @f4 0x14000d540  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_BSPathingSolution_BSTSmartPointerIntrusiveRefCount_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern void* MemoryManager_Instance_cbuffer;
 void BSPathingSolution_dtor(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 
 struct BSTSmartPointer_BSPathingSolution { long* pPtr; };
 
@@ -966,9 +949,7 @@ void BSTSmartPointer_BSPathingSolution_BSTSmartPointerIntrusiveRefCount_dtor(BST
     if (!rc) return;
     if (_InterlockedDecrement(rc) == 0) {
         BSPathingSolution_dtor(rc);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rc, 0);
+        MemoryManager::Instance().Deallocate(rc, false);
     }
 }
 }   // namespace ns_BSTSmartPointer_BSPathingSolution_BSTSmartPointerIntrusiveRefCount_dtor
@@ -1043,11 +1024,6 @@ namespace ns_BSActorPathingMessage_dtor {
 extern "C" long _InterlockedDecrement(volatile long* value);
 
 void BSPathingSolution_dtor(void* object);
-void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
-
-extern char MemoryManager_Instance_cbuffer[];
-extern BSSpinLock MemoryManager_Instance_uiinitFence;
 
 struct BSPathingSolution {
     volatile long uiRefCount;
@@ -1073,9 +1049,7 @@ void BSActorPathingMessage_dtor(BSActorPathingMessage* holder)
     BSPathingSolution* counted = holder->spSolution;
     if (counted && !_InterlockedDecrement(&counted->uiRefCount)) {
         BSPathingSolution_dtor(counted);
-        if (MemoryManager_Instance_uiinitFence.owningThread != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, counted, false);
+        MemoryManager::Instance().Deallocate(counted, false);
     }
 
     BSPathingRequest* object = holder->spRequest;
@@ -1268,11 +1242,7 @@ BSTSmartPointer_BSPathingRequest* BSTSmartPointer_operator_assign_BSPathingReque
 
 // @f4 0x14000d7d0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper {
-extern int MemoryManager_Instance_uiinitFence;
-extern void* MemoryManager_Instance_cbuffer;
 void BSPathingSolution_dtor(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 
 struct Ref { long uiRefCount; };
 struct BSTSmartPointer_BSPathingSolution { Ref* pPtr; };
@@ -1287,9 +1257,7 @@ BSTSmartPointer_BSPathingSolution* BSTSmartPointer_operator_assign_BSPathingSolu
         if (old) {
             if (_InterlockedDecrement(&old->uiRefCount) == 0) {
                 BSPathingSolution_dtor(old);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, 0);
+                MemoryManager::Instance().Deallocate(old, false);
             }
         }
     }
@@ -1299,13 +1267,7 @@ BSTSmartPointer_BSPathingSolution* BSTSmartPointer_operator_assign_BSPathingSolu
 
 // @f4 0x14000d9d0
 namespace ns_BSActorPathingMessage_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSActorPathingMessage_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSActorPathingMessage_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1313,9 +1275,7 @@ void* BSActorPathingMessage_scalar_deleting_dtor(void* object, uint32_t flags)
     BSActorPathingMessage_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1325,26 +1285,6 @@ void* BSActorPathingMessage_scalar_deleting_dtor(void* object, uint32_t flags)
 namespace ns_BSActorPathingMessageQueue_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x14000da30
 // Shared/AI/BGSDeferredPathHelper.cpp
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
 void BSTArrayBase_dtor(BSTArrayBase* pBase);
@@ -1428,20 +1368,14 @@ void* BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue
 {
     p->BSActorPathingMessageQueue::~BSActorPathingMessageQueue();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_BSActorPathingMessageQueue_scalar_deleting_dtor
 
 // @f4 0x14000dad0
 namespace ns_BSPathingSolution_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSPathingSolution_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSPathingSolution_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1449,9 +1383,7 @@ void* BSPathingSolution_scalar_deleting_dtor(void* object, uint32_t flags)
     BSPathingSolution_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1459,10 +1391,6 @@ void* BSPathingSolution_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x14000db30
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSModelDB {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
 void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSModelDB(void* apArg1, int apArg2)
@@ -1470,11 +1398,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSModelDB(void* apArg1
     BSFixedString_dtor((char*)apArg1 + 0x10);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1988,18 +1912,13 @@ char* BSPathManager_QInstance()
 }   // namespace ns_BSPathManager_QInstance
 
 // @f4 0x14000ea20  bssystem/BSTSmartPointer.h:428
-extern int MemoryManager_Instance_uiinitFence;
-extern void* MemoryManager_Instance_cbuffer;
 void BSPathingSolution_dtor(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 void BSTSmartPointerIntrusiveRefCount_BSPathingSolution_Release(long* rc)
 {
     if (!rc) return;
     if (_InterlockedDecrement(rc) == 0) {
         BSPathingSolution_dtor(rc);
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rc, 0);
+        MemoryManager::Instance().Deallocate(rc, false);
     }
 }
 

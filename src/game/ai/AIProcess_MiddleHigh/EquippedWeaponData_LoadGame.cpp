@@ -2,22 +2,15 @@
 #include "types/BGSLoadFormData.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/EquippedItem.h"
+#include "MemoryManager.h"
 
 class Actor;
 class BGSLoadFormBuffer;
 class EquippedWeaponData;
-class MemoryManager;
 class TESForm;
 class EquippedWeaponData {
 public:
     virtual void LoadGame(::BGSLoadFormBuffer * apLoadGameBuffer, ::EquippedItem const & arEquippedItem);
-};
-class MemoryManager {
-    friend class ::EquippedWeaponData;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
 };
 class TESForm {
 public:
@@ -26,8 +19,6 @@ public:
 
 extern uint8_t TESForm_RTTI_Type_Descriptor;
 extern uint8_t TESAmmo_RTTI_Type_Descriptor;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 uint64_t AimModel_ctor(uint8_t *, uint8_t *, uint8_t *);
 
@@ -61,10 +52,7 @@ void EquippedWeaponData::LoadGame(::BGSLoadFormBuffer * apLoadGameBuffer, ::Equi
             v4 = *(int64_t *)(*(int64_t *)a2 + 0x220);
         }
         if (v4 != 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            this_00 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0xa0, 0, false)));
+            this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0xa0, 0, false)));
             if (this_00 != (uint8_t *)0x0) {
                 v3 = ((uint8_t *)(((::BGSLoadFormData *)((uint8_t *)(a1 + 0x28)))->GetActor()));
                 v2 = AimModel_ctor(this_00,v3,(uint8_t *)(v4 + 0x20));

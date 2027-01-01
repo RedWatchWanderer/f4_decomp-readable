@@ -1104,7 +1104,7 @@ void _executeLocalRangePN<hclSimdVectorAccessor, hclFloatVectorAccessor, NoOffse
         referenceBuffer.m_positions.m_bufferStart + (hkUlong)referenceBuffer.m_positions.m_stride * (hkUlong)refVertex);
     hkVector4f meshNormal;
     meshNormal.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(
-        referenceBuffer.m_normals.m_bufferStart + (int)(referenceBuffer.m_normals.m_stride * refVertex)));
+        referenceBuffer.m_normals.m_bufferStart + (referenceBuffer.m_normals.m_stride * refVertex)));
     hkSimdFloat32 maxDistance;
     maxDistance.load<1>(&localConstraint.m_maximumDistance);
     hkSimdFloat32 minNormalDistance;
@@ -2053,9 +2053,9 @@ void _executeLocalRangePN<hclFloatVectorAccessor, hclFloatVectorAccessor, NoOffs
 
     const int refVertex = localConstraint.m_referenceVertex;
     const hkFloat32* meshPosition = reinterpret_cast<const hkFloat32*>(
-        referenceBuffer.m_positions.m_bufferStart + (int)(referenceBuffer.m_positions.m_stride * refVertex));
+        referenceBuffer.m_positions.m_bufferStart + (referenceBuffer.m_positions.m_stride * refVertex));
     const hkFloat32* meshNormal = reinterpret_cast<const hkFloat32*>(
-        referenceBuffer.m_normals.m_bufferStart + (int)(referenceBuffer.m_normals.m_stride * refVertex));
+        referenceBuffer.m_normals.m_bufferStart + (referenceBuffer.m_normals.m_stride * refVertex));
 
     hkVector4f n;
     n.m_quad = _mm_loadu_ps(meshPosition);

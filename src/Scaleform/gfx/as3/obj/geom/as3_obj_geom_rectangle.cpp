@@ -2236,7 +2236,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix3D(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -2245,7 +2245,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -2254,7 +2254,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Point(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -2263,7 +2263,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Vector3D(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -2582,8 +2582,8 @@ layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(layout
 
 uint64_t Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom(uint64_t arg1, layout::AS3_StringManager* arg2)
 {
-    layout::ASStringManager* value1 = arg2->pStringManager;
-    layout::ASStringNode* callResult1 = Scaleform_GFx_ASStringManager_CreateConstStringNode(value1, reinterpret_cast<uintptr_t>("eulerAngles"), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xb), 0);
+    layout::ASStringManager* stringManager = arg2->pStringManager;
+    layout::ASStringNode* callResult1 = Scaleform_GFx_ASStringManager_CreateConstStringNode(stringManager, reinterpret_cast<uintptr_t>("eulerAngles"), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xb), 0);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uint64_t>(callResult1);
     callResult1->RefCount = (callResult1->RefCount + 1);
     return arg1;
@@ -4772,15 +4772,13 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_v
 uint64_t Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_ctor(uint64_t self)
 {
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits();
-    const double value2 = 0.4799655442984406;
     *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
     *reinterpret_cast<uint32_t*>(self + 0x40) = 0x437a0000;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_vftable);
     *reinterpret_cast<uint32_t*>(self + 0x44) = 0x437a0000;
     *reinterpret_cast<uint64_t*>(self + 0x50) = 0x404b800000000000ULL;
-    const double callResult2 = tan_2(value2);
-    const double value9 = 250.0;
-    *reinterpret_cast<double*>(self + 0x48) = (value9 / callResult2);
+    const double callResult2 = tan_2(0.4799655442984406);
+    *reinterpret_cast<double*>(self + 0x48) = (250.0 / callResult2);
     return self;
 }
 
@@ -5145,9 +5143,9 @@ void* Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor(void* __restrict apArg1)
     }
     release_ref(*(Object4**)&((void**)apArg1)[12], value);
 
-    ((Object3*)*(void**)&((void**)apArg1)[10])->m40 = 0x3ff0000000000000ui64;
-    ((Object3*)*(void**)&((void**)apArg1)[11])->m48 = 0x3ff0000000000000ui64;
-    ((Object3*)*(void**)&((void**)apArg1)[12])->m50 = 0x3ff0000000000000ui64;
+    ((Object3*)*&((void**)apArg1)[10])->m40 = 0x3ff0000000000000ui64;
+    ((Object3*)*&((void**)apArg1)[11])->m48 = 0x3ff0000000000000ui64;
+    ((Object3*)*&((void**)apArg1)[12])->m50 = 0x3ff0000000000000ui64;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor
@@ -7200,12 +7198,12 @@ uint64_t Scaleform_operator_add_String_GFx(uint64_t arg1, uint64_t l, layout::AS
 {
     uint64_t outputValue1;
     layout::ASStringNode* value101 = r->pNode;
-    const uint32_t value191 = value101->Size;
+    const uint32_t nodeSize = value101->Size;
     const uint64_t value231 = reinterpret_cast<uint64_t>(value101->pData);
-    const uint64_t callResult311 = Scaleform_String_ctor_uint64(reinterpret_cast<uintptr_t>(&outputValue1), value231, value191);
+    const uint64_t callResult311 = Scaleform_String_ctor_uint64(reinterpret_cast<uintptr_t>(&outputValue1), value231, nodeSize);
     Scaleform_String_operator_add_SF_String(l, arg1, callResult311);
     const uint64_t value501 = outputValue1;
-    const uint32_t atomicValue591 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value501 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue591 = reinterpret_cast<std::atomic<uint32_t>*>((value501 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
     if (atomicValue591 == 0) {
         const uint64_t value651 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value651);
@@ -9295,15 +9293,13 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_MakeInst
     if (callResult1 != 0) {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, arg2);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x58) = 0;
-        const double value4 = 0.4799655442984406;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_vftable);
         *reinterpret_cast<uint32_t*>(callResult1 + 0x40) = 0x437a0000;
         *reinterpret_cast<uint64_t*>(callResult1 + 0x50) = 0x404b800000000000ULL;
         *reinterpret_cast<uint32_t*>(callResult1 + 0x44) = 0x437a0000;
-        const double callResult3 = tan_2(value4);
-        const double value10 = 250.0;
+        const double callResult3 = tan_2(0.4799655442984406);
         *reinterpret_cast<uint64_t*>(arg1) = callResult1;
-        *reinterpret_cast<double*>(callResult1 + 0x48) = (value10 / callResult3);
+        *reinterpret_cast<double*>(callResult1 + 0x48) = (250.0 / callResult3);
         return arg1;
     }
     *reinterpret_cast<uint64_t*>(arg1) = 0;
@@ -13027,9 +13023,8 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_normalize(layout::fl_geom_Vect
     const double value3 = self->z;
     const double callResult1 = sqrt_2((((value2 * value2) + (value1 * value1)) + (value3 * value3)), (value1 * value1), (value3 * value3));
     *reinterpret_cast<double*>(result) = callResult1;
-    const double value6 = self->x;
     const double value7 = self->y;
-    self->x = (value6 / callResult1);
+    self->x = (self->x / callResult1);
     const double value9 = *reinterpret_cast<const double*>(result);
     const double value10 = self->z;
     self->y = (value7 / value9);

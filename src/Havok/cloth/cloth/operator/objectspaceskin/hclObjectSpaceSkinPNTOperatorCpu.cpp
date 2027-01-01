@@ -244,7 +244,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatCo
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent
@@ -345,7 +345,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent
@@ -446,7 +446,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTOperato
@@ -547,10 +547,9 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
-
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTOperato_2
 
 // @f4 0x141e92270  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
@@ -649,10 +648,9 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockDa
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
-
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent
 
 // @f4 0x141e92430  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
@@ -751,10 +749,9 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockDa
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
-
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent
 
 // @f4 0x141e925f0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
@@ -853,10 +850,9 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu(Work
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
-
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu
 
 // @f4 0x141e927b0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
@@ -955,10 +951,9 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu_2(Wo
 
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
-    if ((int32_t)flags >= 0)
+    if (flags >= 0)
         hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
-
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu_2
 
 // @f4 0x141e92970  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366

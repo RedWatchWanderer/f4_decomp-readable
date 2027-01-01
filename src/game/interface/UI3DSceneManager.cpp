@@ -396,30 +396,30 @@ void UI3DSceneManager_RestoreCamera(uint8_t* self)
     uint64_t t12;
     uint64_t t0 = *(uint64_t *)&((fields::UI3DSceneManager *)self)->spUICamera_m_pObject;
     if (t0 != (uint64_t)0) {
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x60) = *(uint32_t *)&((fields::UI3DSceneManager *)self)->kLastCameraTranslate_x;
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x64) = *(uint32_t *)&((fields::UI3DSceneManager *)self)->kLastCameraTranslate_y;
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x68) = *(uint32_t *)&((fields::UI3DSceneManager *)self)->kLastCameraTranslate_z;
+        *(uint32_t*)((uint8_t*)t0 + 0x60) = *(uint32_t *)&((fields::UI3DSceneManager *)self)->kLastCameraTranslate_x;
+        *(uint32_t*)((uint8_t*)t0 + 0x64) = *(uint32_t *)&((fields::UI3DSceneManager *)self)->kLastCameraTranslate_y;
+        *(uint32_t*)((uint8_t*)t0 + 0x68) = *(uint32_t *)&((fields::UI3DSceneManager *)self)->kLastCameraTranslate_z;
         t1 = *(float*)(self + 0xdc);
         t2 = *(float*)(self + 0xd8);
         t3 = *(float*)(self + 0xd4);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x30) = *(uint32_t*)(self + 0xd0);
-        *(float*)((uint8_t*)(uint8_t*)t0 + 0x34) = t3;
-        *(float*)((uint8_t*)(uint8_t*)t0 + 0x38) = t2;
-        *(float*)((uint8_t*)(uint8_t*)t0 + 0x3c) = t1;
+        *(uint32_t*)((uint8_t*)t0 + 0x30) = *(uint32_t*)(self + 0xd0);
+        *(float*)((uint8_t*)t0 + 0x34) = t3;
+        *(float*)((uint8_t*)t0 + 0x38) = t2;
+        *(float*)((uint8_t*)t0 + 0x3c) = t1;
         t4 = *(float*)(self + 0xe4);
         t5 = *(float*)(self + 0xe8);
         t6 = *(float*)(self + 0xec);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x40) = *(uint32_t*)(self + 0xe0);
-        *(float*)((uint8_t*)(uint8_t*)t0 + 0x44) = t4;
-        *(float*)((uint8_t*)(uint8_t*)t0 + 0x48) = t5;
-        *(float*)((uint8_t*)(uint8_t*)t0 + 0x4c) = t6;
+        *(uint32_t*)((uint8_t*)t0 + 0x40) = *(uint32_t*)(self + 0xe0);
+        *(float*)((uint8_t*)t0 + 0x44) = t4;
+        *(float*)((uint8_t*)t0 + 0x48) = t5;
+        *(float*)((uint8_t*)t0 + 0x4c) = t6;
         t7 = *(float*)(self + 0xf4);
         t8 = *(float*)(self + 0xf8);
         t9 = *(float*)(self + 0xfc);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x50) = *(uint32_t*)(self + 0xf0);
-        *(float*)((uint8_t*)(uint8_t*)t0 + 0x54) = t7;
-        *(float*)((uint8_t*)(uint8_t*)t0 + 0x58) = t8;
-        *(float*)((uint8_t*)(uint8_t*)t0 + 0x5c) = t9;
+        *(uint32_t*)((uint8_t*)t0 + 0x50) = *(uint32_t*)(self + 0xf0);
+        *(float*)((uint8_t*)t0 + 0x54) = t7;
+        *(float*)((uint8_t*)t0 + 0x58) = t8;
+        *(float*)((uint8_t*)t0 + 0x5c) = t9;
         NiCamera_SetViewFrustum((uint8_t*)t0, (self + 0x100));
         *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
         *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)0;
@@ -486,8 +486,7 @@ void UI3DSceneManager::SetCameraPosition(const NiPoint3& akPos)
 	{
 	p182->m_kLocal_m_Translate_x = akPos.x;
 	p182->m_kLocal_m_Translate_y = akPos.y;
-	unsigned int v1 = akPos.z;
-	p182->m_kLocal_m_Translate_z = v1;
+	p182->m_kLocal_m_Translate_z = akPos.z;
 	data.pCamera = 0;
 	data.u10 = 0;
 	data.FadeNodeDepth = 0;
@@ -1244,11 +1243,7 @@ void MenuLight::AttachLightsToNode(NiNode* apNode)
 // @f4 0x1412b76a0  game/interface/UI3DSceneManager.cpp:731
 // src: PC_PDB_2019 0x1412b76a0 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
 void MenuLight_DeleteChildren(uint8_t*);
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 void MenuLight_DeleteChildren(uint8_t* self)
 {
@@ -1259,14 +1254,11 @@ void MenuLight_DeleteChildren(uint8_t* self)
     }
     uint64_t t0 = *(uint64_t *)&((fields::MenuLight *)self)->pNext;
     if (t0 != (uint64_t)0) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x20);
+        t1 = *(uint64_t*)((uint8_t*)t0 + 0x20);
         if (t1 != (uint64_t)0) {
             ((NiRefObject *)t1)->DecRefCount();
         }
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t0, false);
+        MemoryManager::Instance().Deallocate((uint8_t*)t0, false);
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
@@ -1388,18 +1380,8 @@ template BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator>::~BSTArray();
 namespace ns_NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor {
 struct NiPointer_ImageSpaceModifierInstance { ImageSpaceModifierInstance* m_pObject; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor(NiPointer_ImageSpaceModifierInstance* self, uint32_t flags) {
@@ -1416,9 +1398,6 @@ void* NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor(NiPointer_ImageS
 
 // @f4 0x1412b7b80
 namespace ns_MenuLight_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -1443,9 +1422,7 @@ MenuLight* MenuLight_scalar_deleting_dtor(MenuLight* apThis, unsigned int auiFla
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

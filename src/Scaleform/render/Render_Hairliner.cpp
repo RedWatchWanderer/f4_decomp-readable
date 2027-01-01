@@ -1739,8 +1739,7 @@ struct Hairliner
 void Hairliner::SetToleranceParam(ToleranceParams* param)
 {
 	Epsilon = param->Epsilon;
-	unsigned int v0 = param->IntersectionEpsilon;
-	IntersectionEpsilon = v0;
+	IntersectionEpsilon = param->IntersectionEpsilon;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_SetToleranceParam
 
@@ -4251,12 +4250,12 @@ void Scaleform_Render_Hairliner_emitEdge_HorizontalEdgeType(unsigned __int64 aui
 	unsigned int u102 = he->rv;
 	if (u102 != 0xffffffff)
 	{
-	if (u102 != (unsigned int)vertex)
+	if (u102 != vertex)
 	{
 	Scaleform_Render_Hairliner_emitEdge(auiArg0, u102);
 	}
 	}
-	he->rv = (unsigned int)vertex;
+	he->rv = vertex;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_emitEdge_HorizontalEdgeType
 
@@ -4277,12 +4276,12 @@ void Scaleform_Render_Hairliner_emitEdge_MonoChainType(unsigned __int64 auiArg0,
 	unsigned int u182 = mc->prevVertex;
 	if (u182 != 0xffffffff)
 	{
-	if (u182 != (unsigned int)vertex)
+	if (u182 != vertex)
 	{
 	Scaleform_Render_Hairliner_emitEdge(auiArg0, u182);
 	}
 	}
-	mc->prevVertex = (unsigned int)vertex;
+	mc->prevVertex = vertex;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_emitEdge_MonoChainType
 

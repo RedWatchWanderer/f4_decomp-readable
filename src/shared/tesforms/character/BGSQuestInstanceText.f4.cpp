@@ -414,23 +414,13 @@ unsigned int BGSQuestInstanceText::GetFullNameFormIDForAlias(const BGSBaseAlias*
 // @f4 0x140576330  shared/tesforms/character/BGSQuestInstanceText.cpp:63
 namespace ns_QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias {
 class BGSQuestInstanceText;
-class MemoryManager;
 class TESQuest;
 uint32_t QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias(uint8_t *self,uint8_t *a1);
 class BGSQuestInstanceText {
 public:
     void AddAlias(BGSBaseAlias const *, TESQuest const *);
 };
-class MemoryManager {
-    friend uint32_t QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias(uint8_t *self,uint8_t *a1);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 uint64_t BGSQuestInstanceText_ctor(uint8_t *, uint32_t);
 
@@ -450,10 +440,7 @@ uint32_t QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias(uint8_t *self,u
     if ((apAlias != nullptr) && (bit_8(*(uint32_t *)(apAlias + 0x1c)))) {
         MemoryContextScope ctx0(0x6c);
         if (*(int64_t *)(self + 0x10) == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x40, 0, false)));
+            this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x40, 0, false)));
             v2 = 0;
             *(uint64_t *)(self + 0x10) = (this_00 != nullptr ? BGSQuestInstanceText_ctor(this_00,*(uint32_t *)(self + 8)) : v2);
         }
@@ -466,23 +453,13 @@ uint32_t QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias(uint8_t *self,u
 // @f4 0x140576400  shared/tesforms/character/BGSQuestInstanceText.cpp:80
 namespace ns_QuestInstanceDataCollectFunc_operator_call_TESGlobal {
 class BGSQuestInstanceText;
-class MemoryManager;
 class TESGlobal;
 uint32_t QuestInstanceDataCollectFunc_operator_call_TESGlobal(uint8_t *self,uint8_t *a1);
 class BGSQuestInstanceText {
 public:
     void AddGlobal(TESGlobal const *);
 };
-class MemoryManager {
-    friend uint32_t QuestInstanceDataCollectFunc_operator_call_TESGlobal(uint8_t *self,uint8_t *a1);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 uint64_t BGSQuestInstanceText_ctor(uint8_t *, uint32_t);
 
@@ -500,10 +477,7 @@ uint32_t QuestInstanceDataCollectFunc_operator_call_TESGlobal(uint8_t *self,uint
     if (apGlobal != nullptr) {
         MemoryContextScope ctx0(0x6c);
         if (*(int64_t *)(self + 0x10) == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x40, 0, false)));
+            this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x40, 0, false)));
             v2 = 0;
             *(uint64_t *)(self + 0x10) = (this_00 != nullptr ? BGSQuestInstanceText_ctor(this_00,*(uint32_t *)(self + 8)) : v2);
         }

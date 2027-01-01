@@ -327,7 +327,7 @@ void hkbGeneratorPartitionInfo_setNumLodBones(int64_t self,uint64_t skeleton,sho
   if (countOnes != ((fields::hkbGeneratorPartitionInfo *)self)->m_numBones) {
     ((fields::hkbGeneratorPartitionInfo *)self)->m_numBones = countOnes;
     hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones((uint64_t)(self), (uint32_t)(value2));
-    hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones((uint64_t)(self), (uint64_t)(skeleton), (uint32_t)(value2));
+    hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones((uint64_t)(self), skeleton, (uint32_t)(value2));
   }
 }
 

@@ -717,11 +717,7 @@ struct NiInterpolator
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiExtraDataController_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* NiTimeController_dtor(void*);
 
@@ -740,20 +736,16 @@ void* NiExtraDataController_scalar_deleting_dtor(NiExtraDataController* apArg1, 
     BSFixedString_dtor(&apArg1->m50);
     if (apArg1->m_spInterpolator != 0)
     {
-        NiInterpolator* value4 = apArg1->m_spInterpolator;
+        NiInterpolator* oldInterpolator = apArg1->m_spInterpolator;
         if (_InterlockedDecrement((long*)&apArg1->m_spInterpolator->m_uiRefCount) == 0)
         {
-            value4->DeleteThis();
+            oldInterpolator->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

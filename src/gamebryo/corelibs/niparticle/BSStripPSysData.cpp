@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "fields/BSStripPSysData.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c7d160  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:152
 namespace ns_BSStripPSysData_CopyMembers {
@@ -611,8 +612,7 @@ struct StripData
 
 unsigned __int64 BSStripPSysData::GetPointVelocity(unsigned short ausParticle, unsigned short ausPoint)
 {
-
-	return pStripList->a0[(unsigned __int64)((unsigned short)ausParticle) * 5] + (((unsigned __int64)((unsigned short)ausPoint) * 0xb8) + 0x90);
+	return pStripList->a0[(unsigned __int64)(ausParticle) * 5] + (((unsigned __int64)(ausPoint) * 0xb8) + 0x90);
 }
 }   // namespace ns_BSStripPSysData_GetPointVelocity
 
@@ -621,7 +621,7 @@ extern "C" void* NiColorA_WHITE;
 
 extern "C" void* BSStripPSysData_GetPointColor(void* self, uint16_t ausParticle, uint16_t ausPoint)
 {
-    if (*(void* *)&((fields::BSStripPSysData *)self)->pColors != nullptr) {
+    if (*&((fields::BSStripPSysData *)self)->pColors != nullptr) {
         uint64_t idx = (uint64_t)ausParticle + (uint64_t)ausParticle * 4;
         uint8_t* base = *(uint8_t* *)&((fields::BSStripPSysData *)self)->pStripList;
         uint8_t* entry = *(uint8_t**)(base + idx * 8);
@@ -694,8 +694,7 @@ struct StripData
 
 unsigned __int64 BSStripPSysData::GetPointVerts(unsigned short ausParticle, unsigned short ausPoint)
 {
-
-	return pStripList->a0[(unsigned __int64)((unsigned short)ausParticle) * 5] + (((unsigned __int64)((unsigned short)ausPoint) * 0xb8) + 0xc);
+	return pStripList->a0[(unsigned __int64)(ausParticle) * 5] + (((unsigned __int64)(ausPoint) * 0xb8) + 0xc);
 }
 }   // namespace ns_BSStripPSysData_GetPointVerts
 
@@ -757,10 +756,6 @@ void CreateNS_BSStripPSysData_Create(void)
 }
 
 // @f4 0x141c7e8e0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSStripPSysData_dtor(void*, int);
 
 void* BSStripPSysData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -768,11 +763,7 @@ void* BSStripPSysData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSStripPSysData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -224,17 +224,17 @@ void Scaleform_GFx_Value_ObjectInterface_SetMember(__int64, __int64, const char*
 void VertibirdMenu_Call(__int64 self, __int64 params)
 {
     struct { __int64 q[3]; } lframe;
-    __int64 v1005, v1006, v1038;
+    __int64 player, v1006, v1038;
     unsigned int v1007;
     unsigned char mount, v1026, v1041, t13;
 
     if (*(int*)(params + 48) == 0) {
         MountPtr spmount;
-        v1005 = (__int64)pPlayer;
+        player = (__int64)pPlayer;
         v1006 = (__int64)&spmount;
         v1007 = 0;
         spmount.m_p = (__int64)v1007;
-        mount = Actor_GetMount(v1005, v1006);
+        mount = Actor_GetMount(player, v1006);
         if (mount != 0) {
             v1026 = AIProcess_ForceMountToLand(spmount.m_p);
             *(unsigned char*)((char*)&lframe + 16) = (unsigned char)(v1026 == 0);

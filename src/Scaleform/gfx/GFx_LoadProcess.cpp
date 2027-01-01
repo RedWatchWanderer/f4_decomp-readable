@@ -600,7 +600,7 @@ SubImageResource::SubImageResource(Scaleform_GFx_ImageResource* pbase, Object6* 
     RefCountVImpl* value4;
     if (result != 0)
     {
-        RefCountVImpl* result2 = (RefCountVImpl*)(Scaleform_Render_SubImage_ctor(result, pbase->pImage, rect));
+        RefCountVImpl* result2 = Scaleform_Render_SubImage_ctor(result, pbase->pImage, rect);
         value4 = result2;
     }
     else
@@ -4105,7 +4105,7 @@ void Scaleform_GFx_LoadProcess_OnAbandon(int64_t self,char started)
   int64_t value1;
 
   if (started != '\0') {
-    Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease((uint64_t)(*(uint64_t *)(self + 0x38)));
+    Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease(*(uint64_t *)(self + 0x38));
   }
   if (((*(int64_t *)(self + 0x30) != 0) && (started == '\0')) &&
      (value1 = *(int64_t *)(*(int64_t *)(self + 0x30) + 0x38), value1 != 0)) {
@@ -4432,8 +4432,8 @@ extern void Scaleform_String_Clear(uint64_t);
 void Scaleform_GFx_LoadStates_SetRelativePathForDataDef(int64_t self,layout::MovieDataDef* pdef)
 {
   self += 0x68;
-  Scaleform_String_operator_assign_char((uint64_t)(self), (uint64_t)((*(uint64_t *)(reinterpret_cast<int64_t>(pdef->pData.pObject) + 0x48) & 0xfffffffffffffffc)
-                        + 0xc));
+  Scaleform_String_operator_assign_char((uint64_t)(self), (*(uint64_t *)(reinterpret_cast<int64_t>(pdef->pData.pObject) + 0x48) & 0xfffffffffffffffc)
+                        + 0xc);
   char extractFilePath = (char)Scaleform_GFx_URLBuilder_ExtractFilePath((uint64_t)(self));
   if (extractFilePath == '\0') {
     Scaleform_String_Clear((uint64_t)(self));

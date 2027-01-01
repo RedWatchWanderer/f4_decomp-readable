@@ -251,12 +251,12 @@ extern void hkbJigglerModifier_ctor(uint64_t, uint64_t);
 
 void hkbJigglerModifier_cloneNode(uint64_t self)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x98);
   if (value1 == 0) {
     return;
   }
-  hkbJigglerModifier_ctor((uint64_t)(value1), (uint64_t)(self));
+  hkbJigglerModifier_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbJigglerModifier_cloneNode
 

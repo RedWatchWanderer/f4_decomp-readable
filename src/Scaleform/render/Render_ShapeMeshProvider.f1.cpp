@@ -1803,10 +1803,10 @@ int Scaleform_Render_ShapeDataInterface_CountPathEdges(int64_t *self,uint64_t po
 
   uint64_t frame10 = security_cookie ^ (uint64_t)buffer48;
   int index = 0;
-  int value1 = (int32_t)(((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)buffer28));
-  while (value1 != 0) {
+  int edge = ((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)buffer28);
+  while (edge != 0) {
     ++index;
-    value1 = (int32_t)(((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)buffer28));
+    edge = ((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)buffer28);
   }
   return index;
 }

@@ -9,13 +9,8 @@
 // @f4 0x142518550  bspathfinding/MovementManager.cpp:51
 namespace ns_MovementManager_ctor {
 struct EngineHeap;
-extern EngineHeap MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(EngineHeap*,unsigned*);
-extern void* MemoryManager_Allocate(EngineHeap*,size_t,unsigned,bool);
 inline void* movementStorage(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,size,0,false);
+    return MemoryManager::Instance().Allocate(size,0,false);
 }
 
 struct MovementArbitrator {
@@ -104,7 +99,6 @@ struct BSPathingSolution
 
 class IMovementPlayIdleResult
 {
-
 public:
 	virtual ~IMovementPlayIdleResult();
 	virtual void OnPlayIdleResult();
@@ -114,7 +108,6 @@ public:
 
 class MovementMessageBlocked
 {
-
 public:
 	virtual ~MovementMessageBlocked();
 	volatile long uiRefCount;
@@ -122,7 +115,6 @@ public:
 
 class MovementArbitrationMaxWeightParameters
 {
-
 public:
 	virtual ~MovementArbitrationMaxWeightParameters();
 	volatile long uiRefCount;
@@ -130,7 +122,6 @@ public:
 
 class MovementArbitrationMaxWeightPoint
 {
-
 public:
 	virtual ~MovementArbitrationMaxWeightPoint();
 	volatile long uiRefCount;
@@ -138,7 +129,6 @@ public:
 
 class MovementArbitrationAverageFloat
 {
-
 public:
 	virtual ~MovementArbitrationAverageFloat();
 	volatile long uiRefCount;
@@ -146,17 +136,13 @@ public:
 
 class MovementArbitrationVectorAdd
 {
-
 public:
 	virtual ~MovementArbitrationVectorAdd();
 	volatile long uiRefCount;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS;
 void BSPathingSolution_dtor(BSPathingSolution*);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void MovementManager_dtor(MovementManager* apThis)
 {
@@ -166,18 +152,14 @@ void MovementManager_dtor(MovementManager* apThis)
 	if (!_InterlockedDecrement(&p302->uiRefCount))
 	{
 	BSPathingSolution_dtor(p302);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate(p302, false);
+	MemoryManager::Instance().Deallocate(p302, false);
 	}
 	}
 	IMovementPlayIdleResult* p282 = apThis->spNullPlayIdleResult;
 	if (p282)
 	{
 	unsigned int r3 = p282->SelectIdleResultDecRef();
-	if (!(unsigned int)r3)
+	if (!r3)
 	{
 	delete p282;
 	}
@@ -249,18 +231,11 @@ TargetObject* BSTSmartPointer_ctor_NullMovementSelectIdleResult(TargetObject* se
 // @f4 0x142518c70
 namespace ns_MovementArbitrationAverage_float_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MovementArbitrationScheme_float_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* MovementArbitrationAverage_float_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -275,18 +250,11 @@ void* MovementArbitrationAverage_float_scalar_deleting_dtor(void** self, uint32_
 // @f4 0x142518cc0
 namespace ns_MovementArbitrationMaxWeight_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MovementArbitrationScheme_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* MovementArbitrationMaxWeight_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -300,13 +268,6 @@ void* MovementArbitrationMaxWeight_scalar_deleting_dtor(void** self, uint32_t fl
 
 // @f4 0x142518d10
 namespace ns_MovementArbitrationMaxWeight_NiPoint3_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class NiPoint3;
 
 // src: RTTI (MovementArbitrationScheme<NiPoint3>, vtable slot 0 is its scalar deleting destructor)
@@ -324,9 +285,7 @@ void* MovementArbitrationScheme<NiPoint3>::MovementArbitrationMaxWeight_NiPoint3
 {
 	this->MovementArbitrationScheme::~MovementArbitrationScheme();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -336,14 +295,6 @@ void* MovementArbitrationScheme<NiPoint3>::MovementArbitrationMaxWeight_NiPoint3
 namespace ns_MovementArbitrationScheme_float_scalar_deleting_dtor {
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
 extern const void* const MovementArbitrationScheme_float_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Free a block: heap, block, aligned.
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
 struct EventSink {
@@ -358,11 +309,7 @@ EventSink* EventSink::MovementArbitrationScheme_float_scalar_deleting_dtor(uint3
     vftable = MovementArbitrationScheme_float_vftable;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -371,18 +318,11 @@ EventSink* EventSink::MovementArbitrationScheme_float_scalar_deleting_dtor(uint3
 // @f4 0x142518db0
 namespace ns_MovementArbitrationScheme_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MovementArbitrationScheme_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* MovementArbitrationScheme_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -396,13 +336,6 @@ void* MovementArbitrationScheme_scalar_deleting_dtor(void** self, uint32_t flags
 
 // @f4 0x142518e00
 namespace ns_MovementArbitrationScheme_NiPoint3_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class NiPoint3;
 
 // src: RTTI (MovementArbitrationScheme<NiPoint3>, vtable slot 0 is its scalar deleting destructor)
@@ -420,9 +353,7 @@ void* MovementArbitrationScheme<NiPoint3>::MovementArbitrationScheme_NiPoint3_sc
 {
 	this->MovementArbitrationScheme::~MovementArbitrationScheme();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -430,18 +361,11 @@ void* MovementArbitrationScheme<NiPoint3>::MovementArbitrationScheme_NiPoint3_sc
 
 // @f4 0x142518e50
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MovementArbitrationScheme_float_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* MovementArbitrationAverageFloat_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -458,22 +382,14 @@ struct MovementArbitrationMaxWeightParameters {
     void** vtable;
 };
 
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-void MemoryManager_Deallocate(void* pool, void* block, int alignment);
-
 extern void* MovementArbitrationScheme_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 // Scalar deleting destructor: resets the vtable to the base scheme and releases the object on request.
 MovementArbitrationMaxWeightParameters* MovementArbitrationMaxWeightParameters_scalar_deleting_dtor(MovementArbitrationMaxWeightParameters* object, uint32_t flags)
 {
     object->vtable = MovementArbitrationScheme_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -481,13 +397,6 @@ MovementArbitrationMaxWeightParameters* MovementArbitrationMaxWeightParameters_s
 
 // @f4 0x142518ef0
 namespace ns_MovementArbitrationMaxWeightPoint_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class NiPoint3;
 
 // src: RTTI (MovementArbitrationScheme<NiPoint3>, vtable slot 0 is its scalar deleting destructor)
@@ -505,9 +414,7 @@ void* MovementArbitrationScheme<NiPoint3>::MovementArbitrationMaxWeightPoint_sca
 {
 	this->MovementArbitrationScheme::~MovementArbitrationScheme();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -515,10 +422,6 @@ void* MovementArbitrationScheme<NiPoint3>::MovementArbitrationMaxWeightPoint_sca
 
 // @f4 0x142518f40
 namespace ns_NullMovementSelectIdleResult_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void IMovementPlayIdleResult_dtor(void*, int);
 
 void* NullMovementSelectIdleResult_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -526,11 +429,7 @@ void* NullMovementSelectIdleResult_scalar_deleting_dtor(void* apArg1, int apArg2
     IMovementPlayIdleResult_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

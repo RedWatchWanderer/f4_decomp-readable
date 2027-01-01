@@ -82,15 +82,15 @@ uint64_t Umbra_Transformer_ctor(uint64_t a0)
     uint32_t v1 = 0x15;
     uint64_t v0 = (a0 + (uint64_t)0x88);
     do {
-        *(uint64_t*)((uint8_t*)(uint8_t*)v0 - 0x8) = (uint64_t)0;
-        *(uint64_t*)((uint8_t*)(uint8_t*)v0) = (uint64_t)0;
+        *(uint64_t*)((uint8_t*)v0 - 0x8) = (uint64_t)0;
+        *(uint64_t*)((uint8_t*)v0) = (uint64_t)0;
         v0 = (v0 + (uint64_t)0x10);
         v1 = (v1 - 1);
     } while ((int32_t)v1 >= 0);
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x4a0) = (uint64_t)0;
-    ((uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x4a8))[0] = 0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x570) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x578) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)a0 + 0x4a0) = (uint64_t)0;
+    ((uint32_t*)((uint8_t*)a0 + 0x4a8))[0] = 0;
+    *(uint64_t*)((uint8_t*)a0 + 0x570) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)a0 + 0x578) = (uint64_t)0;
     return a0;
 }
 
@@ -364,8 +364,8 @@ public:
         minimum = _mm_min_ps(minimum, volume.sum(product));
     }
     }
-    return static_cast<bool>(_mm_movemask_ps(_mm_or_ps(_mm_cmplt_ps(minimum, _mm_setzero_ps()), outside)) ==
-                              0);
+    return _mm_movemask_ps(_mm_or_ps(_mm_cmplt_ps(minimum, _mm_setzero_ps()), outside)) ==
+                              0;
 }
     bool Umbra_Transformer_frustumTestBounds(__m128 lowArg, __m128 highArg, ActivePlaneSet *selection) const;
     CullingVolume cullingVolume;
@@ -730,19 +730,19 @@ uint64_t * Umbra_Transformer_getNearPlaneQuad(uint64_t argument1,uint64_t *argum
   argument2[3] = 0;
   argument2[4] = 0;
   argument2[5] = 0;
-  uint32_t *frustumCorner = (uint32_t *)Umbra_Transformer_getFrustumCorner((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(0));
+  uint32_t *frustumCorner = (uint32_t *)Umbra_Transformer_getFrustumCorner(argument1,(uint64_t)(value2),(uint64_t)(0));
   *(uint32_t *)argument2 = *frustumCorner;
   *(uint32_t *)((int64_t)argument2 + 4) = frustumCorner[1];
   *(uint32_t *)(argument2 + 1) = frustumCorner[2];
-  frustumCorner = (uint32_t *)Umbra_Transformer_getFrustumCorner((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(1));
+  frustumCorner = (uint32_t *)Umbra_Transformer_getFrustumCorner(argument1,(uint64_t)(value2),(uint64_t)(1));
   *(uint32_t *)((int64_t)argument2 + 0xc) = *frustumCorner;
   *(uint32_t *)(argument2 + 2) = frustumCorner[1];
   *(uint32_t *)((int64_t)argument2 + 0x14) = frustumCorner[2];
-  frustumCorner = (uint32_t *)Umbra_Transformer_getFrustumCorner((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(3));
+  frustumCorner = (uint32_t *)Umbra_Transformer_getFrustumCorner(argument1,(uint64_t)(value2),(uint64_t)(3));
   *(uint32_t *)(argument2 + 3) = *frustumCorner;
   *(uint32_t *)((int64_t)argument2 + 0x1c) = frustumCorner[1];
   *(uint32_t *)(argument2 + 4) = frustumCorner[2];
-  frustumCorner = (uint32_t *)Umbra_Transformer_getFrustumCorner((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(2));
+  frustumCorner = (uint32_t *)Umbra_Transformer_getFrustumCorner(argument1,(uint64_t)(value2),(uint64_t)(2));
   *(uint32_t *)((int64_t)argument2 + 0x24) = *frustumCorner;
   *(uint32_t *)(argument2 + 5) = frustumCorner[1];
   *(uint32_t *)((int64_t)argument2 + 0x2c) = frustumCorner[2];

@@ -206,8 +206,6 @@ extern bool nsMainMenu_bInitialLoad;
 extern bool MainMenu_bShowIntroBink;
 extern const char* sMainMenuMusic_uValue_str;
 extern unsigned short uMainMenuMusicAttnmB_uValue_str;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
 extern unsigned StartMenuBase_DLC_DataVersion;
@@ -231,8 +229,6 @@ void MainMenu_ShowEngagementPrompt(MainMenu*);
 void MainMenu_ShowMenu(MainMenu*);
 void BSStringUtilities_Split(const char*, const char*, VideoList&, bool);
 BSSystemUtility* BSSystemUtility_QInstance();
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
 void BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 unsigned BSRandom_UnsignedInt_uint(unsigned);
@@ -413,9 +409,7 @@ MainMenu::MainMenu(const UIMessage&)
         }
         MainMenu_bShowIntroBink = false;
         if (videoPath) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, videoPath, false);
+            MemoryManager::Instance().Deallocate(videoPath, false);
         }
     }
 

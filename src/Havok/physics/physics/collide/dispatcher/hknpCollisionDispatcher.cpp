@@ -355,7 +355,7 @@ typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpCollisionDispatcher_createCollisionCache(int64_t self,int typeA,int typeB,uint64_t world,uint64_t bodyA, uint64_t bodyB,uint64_t cacheWriter)
 {
-                     ((Callback4V)(*(uint64_t *)(self + 8 + ((int64_t)typeA * 5 + (int64_t)typeB) * 8)))((uint64_t)(world), (uint64_t)(bodyA), (uint64_t)(bodyB), (uint64_t)(cacheWriter));
+                     ((Callback4V)(*(uint64_t *)(self + 8 + ((int64_t)typeA * 5 + (int64_t)typeB) * 8)))(world, bodyA, bodyB, cacheWriter);
 }
 
 // @f4 0x14176a670  Havok/common/base/container/array/hkarray.h:347

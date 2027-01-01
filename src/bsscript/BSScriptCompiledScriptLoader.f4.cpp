@@ -879,33 +879,11 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
 
 // @f4 0x142723bb0  bsscript/BSScriptCompiledScriptLoader.cpp:1339
 namespace ns_BSScript_CompiledScriptLoader_ReadFunctionData {
-// MemoryManager::GetSingleton's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 // The vtables of BSScript::Internal::CachedErrorMessageImpl<lambda> for the two messages of this function.  src: RTTI
 // The closure types' names hash the original source path, so the vtables are stored by address.
 extern const void* BSScript_Internal_CachedErrorMessageImpl_lambda_2581fa4f_vftable[];
 extern const void* BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_vftable[];
 
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
 
 template <class T>
 class BSTSmartPointer
@@ -1024,7 +1002,7 @@ public:
 
     static void* operator new(size_t stSize)
     {
-        ScrapHeap* pHeap = MemoryManager::GetSingleton().GetThreadScrapHeap();
+        ScrapHeap* pHeap = MemoryManager::Instance().GetThreadScrapHeap();
         ScrapHeap** ppBlock = static_cast<ScrapHeap**>(pHeap->Allocate(stSize + sizeof(ScrapHeap*), 8));
         if (ppBlock)
         {

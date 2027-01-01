@@ -11,6 +11,7 @@
 #include "types/BSTriShape.h"
 #include "types/BSMergeInstancedTriShape.h"
 #include "types/BSFadeNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cd7c60  bsmain/BSMergeInstancedTriShape.cpp:65
 namespace ns_BSMergeInstancedTriShape_CopyMembers {
@@ -23,27 +24,24 @@ extern unsigned char BSGraphics_gRenderer[];
 void BSMergeInstancedTriShape_CopyMembers(BSMergeInstancedTriShape* self, uint64_t pkDest)
 {
     BSTriShape_CopyMembers();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
-    if (value2 == 0) {
+    const uint64_t shapeDataBuffer = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
+    if (shapeDataBuffer == 0) {
         const uint64_t value3 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
         if (value3 == 0) {
             return;
         }
         const uint64_t callResult2 = BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value3);
-        const uint64_t value5 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
-        *reinterpret_cast<uint64_t*>(pkDest + 0x178) = value5;
+        *reinterpret_cast<uint64_t*>(pkDest + 0x178) = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
         return;
     }
-    const uint64_t callResult2 = BSGraphics_Renderer_IncRef_StructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value2);
-    const uint64_t value4 = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
-    *reinterpret_cast<uint64_t*>(pkDest + 0x170) = value4;
+    const uint64_t callResult2 = BSGraphics_Renderer_IncRef_StructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), shapeDataBuffer);
+    *reinterpret_cast<uint64_t*>(pkDest + 0x170) = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
     const uint64_t value6 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
     if (value6 == 0) {
         return;
     }
     BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value6);
-    const uint64_t value8 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
-    *reinterpret_cast<uint64_t*>(pkDest + 0x178) = value8;
+    *reinterpret_cast<uint64_t*>(pkDest + 0x178) = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
 }
 }   // namespace ns_BSMergeInstancedTriShape_CopyMembers
 
@@ -360,7 +358,7 @@ unsigned __int64 BSGraphics_Renderer_CreateByteBuffer(void*, unsigned int, unsig
 
 void BSMergeInstancedTriShape::SetupShapeIdLookupTable(unsigned __int64 apLookupTableData, unsigned int aDataSize)
 {
-	unsigned __int64 createByteBuffer = BSGraphics_Renderer_CreateByteBuffer(BSGraphics_gRenderer, (unsigned int)aDataSize, apLookupTableData);
+	unsigned __int64 createByteBuffer = BSGraphics_Renderer_CreateByteBuffer(BSGraphics_gRenderer, aDataSize, apLookupTableData);
 	unsigned __int64 v0 = createByteBuffer;
 	pLookupTableBuffer = v0;
 }
@@ -434,10 +432,6 @@ bool BSMergeInstancedTriShape::GetRenderable(unsigned int auiLODMode, unsigned i
 }   // namespace ns_BSMergeInstancedTriShape_GetRenderable
 
 // @f4 0x141cd8370
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSMergeInstancedTriShape_dtor(void*, int);
 
 void* BSMergeInstancedTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -445,11 +439,7 @@ void* BSMergeInstancedTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSMergeInstancedTriShape_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

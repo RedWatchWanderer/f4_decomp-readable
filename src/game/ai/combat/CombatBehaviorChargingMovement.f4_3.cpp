@@ -11,6 +11,7 @@
 #include "types/BSNavmeshVertex.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140874260  game/ai/combat/CombatTunnelPath.inl:34
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -301,68 +302,6 @@ public:
 
 
 // src: PC_PDB_2019 (BSTObjectArena<T, Allocator, N>; layout, iterator, begin and end as the verified 0x141408290)
-template <class T, class Allocator, int N>
-class BSTObjectArena : public Allocator
-{
-public:
-    struct Page
-    {
-        T kItems[N];
-        Page* pNext;
-    };
-
-    struct Iterator
-    {
-
-        Iterator(const Iterator& aRhs) : pCurrPos(aRhs.pCurrPos), pCurrPage(aRhs.pCurrPage) {}
-
-        bool operator!=(const Iterator& aRhs) const { return pCurrPos != aRhs.pCurrPos; }
-        T& operator*() const { return *pCurrPos; }
-        T* operator->() const { return pCurrPos; }
-        Iterator& operator++()
-        {
-            ++pCurrPos;
-            if (pCurrPos >= pCurrPage->kItems + N)
-            {
-                pCurrPage = pCurrPage->pNext;
-                if (pCurrPage)
-                    pCurrPos = pCurrPage->kItems;
-            }
-            return *this;
-        }
-
-    private:
-        friend class BSTObjectArena;
-        Iterator(T* apCurrPos, Page* apCurrPage) : pCurrPos(apCurrPos), pCurrPage(apCurrPage) {}
-
-        T* pCurrPos;
-        Page* pCurrPage;
-    };
-
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena();
-
-    Iterator begin() const
-    {
-        return (pCurrHeadPos == pCurrAddPos) ? end() : Iterator(pHead ? reinterpret_cast<T*>(pCurrHeadPos) : 0, pHead);
-    }
-
-    Iterator end() const
-    {
-        char* pPos = pCurrAddPos;
-        if (pCurr && pPos >= reinterpret_cast<char*>(pCurr->kItems + N) && pCurr->pNext)
-            pPos = reinterpret_cast<char*>(pCurr->pNext->kItems);
-        return Iterator(reinterpret_cast<T*>(pPos), 0);
-    }
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
-};
 
 typedef BSTObjectArena<BSTSmartPointer<BSNavmesh>, BSTObjectArenaScrapAlloc, 32> NavmeshArena;
 

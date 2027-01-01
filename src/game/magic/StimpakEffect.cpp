@@ -417,11 +417,6 @@ StimpakEffect* StimpakEffect_ctor(StimpakEffect* apThis, Actor* apCaster, MagicI
 
 // @f4 0x140c84c60
 namespace ns_StimpakEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class StimpakEffect;
 
 void ActiveEffect_dtor(StimpakEffect* object);  // StimpakEffect's destructor
@@ -432,10 +427,7 @@ void* ScalarDeletingDestructor(StimpakEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -541,8 +533,8 @@ void BGSLoadGameBuffer_LoadDataEndian(char*, char*, uint32_t, uint32_t);
 void StimpakEffect_LoadGame(char* self, char* apLoadGameBuffer)
 {
     DualValueModifierEffect_LoadGame();
-    uint8_t result3 = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
-    if (result3 >= 0x1D) {
+    uint8_t version = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
+    if (version >= 0x1D) {
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (self + 0xB8), 1, 1);
     }
 }

@@ -1128,7 +1128,7 @@ unsigned int hkDataObjectDict::isSet(_hkDataObject_MemberHandle const* handle)
         return 1;
 
     uint64_t index = 0;
-    int64_t count = static_cast<int32_t>((obj->field20));
+    int64_t count = (obj->field20);
     if (count > 0)
     {
         void* key = memberHandle->field00;
@@ -1786,7 +1786,7 @@ void hkSerializeMultiMap_removeKey_hkDataObjectDict_2(hkSerializeMultiMap* self,
 {
     Dummy* found = self->m_indexMap.findKey(key);
     int index = (int)found;
-    int valueIndex = (int)self->m_indexMap.m_data[index].value;
+    int valueIndex = self->m_indexMap.m_data[index].value;
     self->m_indexMap.remove(found);
     if (valueIndex == -1)
         return;
@@ -3128,12 +3128,12 @@ extern "C" __declspec(dllimport) Object5* __stdcall TlsGetValue(int);
 void hkDataClassDict::selfDestruct()
 {
     int value2 = m_memberInfo_m_capacityAndFlags;
-    hkMemoryAllocator* value3 = m_world->m_allocator;
+    hkMemoryAllocator* allocator = m_world->m_allocator;
     int value4 = 0;
     m_memberInfo_m_size = value4;
     if (value2 >= 0)
     {
-        value3->bufFree(m_memberInfo_m_data, (value2 & 0x3fffffff) * 0x20);
+        allocator->bufFree(m_memberInfo_m_data, (value2 & 0x3fffffff) * 0x20);
     }
     m_memberInfo_m_data = 0;
     m_memberInfo_m_capacityAndFlags = 0x80000000;
@@ -3149,12 +3149,12 @@ void hkDataClassDict::selfDestruct()
             sub->m10 = 0;
             if (value9 >= 0)
             {
-                value3->bufFree(sub->m8, (value9 & 0x3fffffff) * 0x10);
+                allocator->bufFree(sub->m8, (value9 & 0x3fffffff) * 0x10);
             }
             sub->m8 = 0;
             sub->m14 = 0x80000000;
-            Object5* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            result3->m58->blockFree(sub, 0x18);
+            Object5* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            memoryRouter->m58->blockFree(sub, 0x18);
             cur += 8;
             ++index;
         } while (index < m_enums_m_size);
@@ -3163,7 +3163,7 @@ void hkDataClassDict::selfDestruct()
     m_enums_m_size = 0;
     if (value14 >= 0)
     {
-        value3->bufFree(m_enums_m_data, (value14 & 0x3fffffff) * 8);
+        allocator->bufFree(m_enums_m_data, (value14 & 0x3fffffff) * 8);
     }
     m_enums_m_data = 0;
     m_enums_m_capacityAndFlags = 0x80000000;
@@ -3593,8 +3593,6 @@ void VariableIntArrayImplementation::setAll(const uint16_t* in, int size) {
 
 // @f4 0x1417d6ed0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1550
 namespace ns_VariableIntArrayImplementation_setAll_hkDataObjectDict {
-
-
 struct hkResult hkArrayUtil_reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elemSize);
 void hkString_memCpy(void* dst, const void* src, int size);
 
@@ -3611,7 +3609,7 @@ struct hkArrayBase
         m_size = 0;
         if (flags >= 0)
         {
-            ((hkMemoryAllocator *)&allocator)->bufFree((void *)m_data, (flags & 0x3fffffff) * 8);
+            (&allocator)->bufFree((void *)m_data, (flags & 0x3fffffff) * 8);
         }
     }
 };
@@ -4814,8 +4812,8 @@ public:
 
 void VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, uint64_t val)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x18);
-    if (value1 == 0) {
+    const uint32_t arrayType = *reinterpret_cast<const uint32_t*>(self + 0x18);
+    if (arrayType == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x20);
         *reinterpret_cast<uint32_t*>(value2 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) * 4)) = static_cast<uint32_t>(val);
         *reinterpret_cast<uint8_t*>(self + 0x40) = 1;

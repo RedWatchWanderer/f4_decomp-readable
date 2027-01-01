@@ -11,6 +11,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiCloningProcess.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c68230  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:310
 namespace ns_NiPSysAirFieldModifier_CreateClone {
@@ -30,14 +31,9 @@ struct NiPSysAirFieldModifier
 	char pad6C[0x1C];
 };
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 NiPSysAirFieldModifier* NiPSysAirFieldModifier_ctor(void* memory);
 void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
 void NiPSysAirFieldModifier_SetDirection(NiPSysAirFieldModifier* self, const NiPoint3* direction);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysAirFieldModifier_CreateClone
 {
@@ -49,9 +45,7 @@ struct ContextSave_NiPSysAirFieldModifier_CreateClone
 NiObject* NiPSysAirFieldModifier_CreateClone(NiPSysAirFieldModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysAirFieldModifier_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysAirFieldModifier), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysAirFieldModifier), 0, false);
 	NiPSysAirFieldModifier* pkObject;
 	if (memory)
 		pkObject = NiPSysAirFieldModifier_ctor(memory);
@@ -130,13 +124,13 @@ void NiPSysAirFieldModifier_LoadBinary(NiPSysAirFieldModifier* self, NiStream& k
 	NiPSysAirFieldModifier_SetDirection(self, &self->m_kDirection);
 	StreamRead(&kStream, &self->m_fAirFriction, 4);
 	StreamRead(&kStream, &self->m_fInheritVelocity, 4);
-	char value;
-	StreamRead(&kStream, &value, 1);
-	self->m_bInheritRotation = value != 0;
-	StreamRead(&kStream, &value, 1);
-	self->m_bComponentOnly = value != 0;
-	StreamRead(&kStream, &value, 1);
-	self->m_bEnableSpread = value != 0;
+	char kBool;
+	StreamRead(&kStream, &kBool, 1);
+	self->m_bInheritRotation = kBool != 0;
+	StreamRead(&kStream, &kBool, 1);
+	self->m_bComponentOnly = kBool != 0;
+	StreamRead(&kStream, &kBool, 1);
+	self->m_bEnableSpread = kBool != 0;
 	StreamRead(&kStream, &self->m_fSpread, 4);
 }
 }   // namespace ns_NiPSysAirFieldModifier_LoadBinary
@@ -167,27 +161,27 @@ void NiPSysAirFieldModifier_SaveBinary(int64_t self,int64_t kStream)
   uint8_t kBool [8];
   NiPSysFieldModifier_SaveBinary();
   NiPoint3_SaveBinary((uint64_t)(self + 0x60),(uint64_t)(kStream));
-  int64_t *value1 = *(int64_t **)(kStream + 0x3a0);
-  int64_t value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x78), (uint64_t)(4));
-  value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x3a0);
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x7c), (uint64_t)(4));
-  value1[1] += value2;
+  int64_t *ostr = *(int64_t **)(kStream + 0x3a0);
+  int64_t value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(self + 0x78), (uint64_t)(4));
+  ostr[1] += value2;
+  ostr = *(int64_t **)(kStream + 0x3a0);
+  value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(self + 0x7c), (uint64_t)(4));
+  ostr[1] += value2;
   kBool[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bInheritRotation;
-  value1 = *(int64_t **)(kStream + 0x3a0);
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
-  value1[1] += value2;
+  ostr = *(int64_t **)(kStream + 0x3a0);
+  value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
+  ostr[1] += value2;
   kBool[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bComponentOnly;
-  value1 = *(int64_t **)(kStream + 0x3a0);
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
-  value1[1] += value2;
+  ostr = *(int64_t **)(kStream + 0x3a0);
+  value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
+  ostr[1] += value2;
   kBool[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bEnableSpread;
-  value1 = *(int64_t **)(kStream + 0x3a0);
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
-  value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x3a0);
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x84), (uint64_t)(4));
-  value1[1] += value2;
+  ostr = *(int64_t **)(kStream + 0x3a0);
+  value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
+  ostr[1] += value2;
+  ostr = *(int64_t **)(kStream + 0x3a0);
+  value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(self + 0x84), (uint64_t)(4));
+  ostr[1] += value2;
 }
 }   // namespace ns_NiPSysAirFieldModifier_SaveBinary
 
@@ -323,7 +317,6 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 
 void NiPSysModifier_dtor(void* obj);
 void MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* initFence);
-void MemoryManager_Deallocate(unsigned char* cbuffer, void* ptr, bool deallocate);
 
 // NiPSysAirFieldModifier::`scalar deleting destructor'  // src: PDB 1.10.155
 void* NiPSysAirFieldModifier_scalar_deleting_dtor(void* obj, int flags)
@@ -331,11 +324,7 @@ void* NiPSysAirFieldModifier_scalar_deleting_dtor(void* obj, int flags)
     NiPSysModifier_dtor(obj);
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, false);
+        MemoryManager::Instance().Deallocate(obj, false);
     }
     return obj;
 }

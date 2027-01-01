@@ -11,6 +11,7 @@
 #include "enums/INITIAL_DATA_TYPE.h"
 #include "enums/QUEUED_SUB_BUFFER_TYPE.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ceb4a0  game/savegame/BGSSaveLoadInitialData.cpp:504
 namespace ns_BGSSaveLoadInitialData_LoadInitialData {
@@ -175,12 +176,6 @@ public:
   void SetDetachTime(unsigned aiTime, bool abForce);
 };
 
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer,
-                          unsigned *apuiInitFence) throw();
-extern void MemoryManager_Deallocate(char *apManager, void *apMem,
-                          bool abAlignmentRequired) throw();
 class ExtraDataList;
 extern void ExtraDataList_dtor(ExtraDataList *apList) throw();
 class ExtraDataList {
@@ -189,9 +184,7 @@ public:
   void DecRef() {
     if (_InterlockedDecrement(&uiRefCount) == 0) {
       ExtraDataList_dtor(this);
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-      MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+      MemoryManager::Instance().Deallocate(this, false);
     }
   }
   void SetPersistentCell(TESObjectCELL *apCell);

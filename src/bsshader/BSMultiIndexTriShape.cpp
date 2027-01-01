@@ -6,6 +6,7 @@
 #include "types/BSFadeNode.h"
 #include "NiRefObject.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428bde10  bsshader/BSMultiIndexTriShape.cpp:40
 namespace ns_BSMultiIndexTriShape_CopyMembers {
@@ -67,14 +68,14 @@ void BSTriShape_ctor(uint8_t*);
 uint64_t BSMultiIndexTriShape_ctor(uint64_t self)
 {
     BSTriShape_ctor((uint8_t*)self);
-    *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)BSMultiIndexTriShape_vftable;
+    *(uint64_t*)((uint8_t*)self) = (uint64_t)BSMultiIndexTriShape_vftable;
     ((BSMultiIndexTriShape*)self)->pAltIndexBuffer = (uint64_t)0;
     ((BSMultiIndexTriShape*)self)->uiAltPrimCount = 0;
     (&((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty)[0] = (uint64_t)0;
     ((BSMultiIndexTriShape*)self)->bUseAdditionalTriList = (uint8_t)0x0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1cc) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1d4) = (uint64_t)0;
-    ((uint64_t*)((uint8_t*)(uint8_t*)self + 0x1dc))[0] = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x1cc) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x1d4) = (uint64_t)0;
+    ((uint64_t*)((uint8_t*)self + 0x1dc))[0] = (uint64_t)0;
     uint64_t t0 = ((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty;
     if (t0 != (uint64_t)0) {
         ((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty = (uint64_t)0;
@@ -308,12 +309,12 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
             void* value12 = apArg2;
             if (m138 != 0)
             {
-                void* result4 = m138->GetRTTI();
+                void* rtti = m138->GetRTTI();
                 void* value11 = apArg2;
-                if (result4 == BSLightingShaderProperty_ms_RTTI)
+                if (rtti == BSLightingShaderProperty_ms_RTTI)
                 {
                     Object4* poriginalprop = m138;
-                    BSShaderProperty_SetFlag(pcloneprop, 0x25, ((unsigned __int64)(m138->m30 & 0x2000000000) > 0));
+                    BSShaderProperty_SetFlag(pcloneprop, 0x25, ((m138->m30 & 0x2000000000) > 0));
                     if (poriginalprop->m58->m50 != 0 && pcloneprop->m58->m50 != (void*)poriginalprop->m58->m50)
                     {
                         Object6* value7 = pcloneprop->m58;
@@ -494,7 +495,7 @@ ResourcePointer& ResourcePointer::NiPointer_BSShaderProperty_operator_assign(Ref
 
 // @f4 0x1428be4b0
 namespace ns_BSMultiIndexTriShape_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* BSMultiIndexTriShape_vftable[];struct Manager{void BSGraphics_Renderer_DecRef_IndexBuffer(void*);};extern Manager BSGraphics_gRenderer;struct NiRefObject{virtual void v0();virtual void DeleteThis();long m_uiRefCount;};struct BSMultiIndexTriShape{void* vtable;void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;void* field128;void* field130;void* field138;void* spSkinInstance;void* pRendererData;void* uiVertexDesc;void* field158;void* field160;void* field168;void* pAltIndexBuffer;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;NiRefObject* spAdditionalShaderProperty;void BSTriShape_dtor();BSMultiIndexTriShape* BSMultiIndexTriShape_scalar_deleting_dtor(unsigned);};BSMultiIndexTriShape* BSMultiIndexTriShape::BSMultiIndexTriShape_scalar_deleting_dtor(unsigned flags){void* h=pAltIndexBuffer;vtable=BSMultiIndexTriShape_vftable;if(h){BSGraphics_gRenderer.BSGraphics_Renderer_DecRef_IndexBuffer(h);pAltIndexBuffer=0;}NiRefObject* r=spAdditionalShaderProperty;if(r && !_InterlockedDecrement(&r->m_uiRefCount))r->DeleteThis();BSTriShape_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,true);}return this;}
+struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern void* BSMultiIndexTriShape_vftable[];struct Manager{void BSGraphics_Renderer_DecRef_IndexBuffer(void*);};extern Manager BSGraphics_gRenderer;struct NiRefObject{virtual void v0();virtual void DeleteThis();long m_uiRefCount;};struct BSMultiIndexTriShape{void* vtable;void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;void* field128;void* field130;void* field138;void* spSkinInstance;void* pRendererData;void* uiVertexDesc;void* field158;void* field160;void* field168;void* pAltIndexBuffer;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;NiRefObject* spAdditionalShaderProperty;void BSTriShape_dtor();BSMultiIndexTriShape* BSMultiIndexTriShape_scalar_deleting_dtor(unsigned);};BSMultiIndexTriShape* BSMultiIndexTriShape::BSMultiIndexTriShape_scalar_deleting_dtor(unsigned flags){void* h=pAltIndexBuffer;vtable=BSMultiIndexTriShape_vftable;if(h){BSGraphics_gRenderer.BSGraphics_Renderer_DecRef_IndexBuffer(h);pAltIndexBuffer=0;}NiRefObject* r=spAdditionalShaderProperty;if(r && !_InterlockedDecrement(&r->m_uiRefCount))r->DeleteThis();BSTriShape_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,true);}return this;}
 }   // namespace ns_BSMultiIndexTriShape_scalar_deleting_dtor
 
 // @f4 0x1428be560  bsshader/BSMultiIndexTriShape.h:49

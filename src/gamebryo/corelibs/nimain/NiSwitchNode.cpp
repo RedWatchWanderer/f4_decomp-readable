@@ -80,7 +80,7 @@ void NiSwitchNode::CopyMembers(Arg1* pkDest, unsigned __int64 kCloning)
 {
 	NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(&pkDest->k150, m_kChildRevID_m_usSize);
 	NiNode_CopyMembers(this, pkDest, kCloning);
-	pkDest->m_uFlags = (unsigned short)m_uFlags;
+	pkDest->m_uFlags = m_uFlags;
 	unsigned int u1442 = m_iIndex;
 	pkDest->m_iIndex = u1442;
 }
@@ -463,7 +463,6 @@ uint64_t NiSwitchNode_DetachChild(uint64_t self, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -497,7 +496,6 @@ uint64_t NiSwitchNode_DetachChildAt(uint64_t self, uint64_t i)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -610,7 +608,6 @@ uint64_t NiSwitchNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -1608,8 +1605,7 @@ extern unsigned char NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftab
 uint64_t NiSwitchNode_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self + 0x150) = reinterpret_cast<uintptr_t>(NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x158);
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x158));
     return NiNode_dtor(self);
 }
 
@@ -1624,11 +1620,7 @@ struct NiSwitchNode
     void* m_kChildRevID_m_pBase; // +0x158
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*, int);
 void* NiNode_dtor(void*);
 
@@ -1639,11 +1631,7 @@ void* NiSwitchNode_scalar_deleting_dtor(NiSwitchNode* apArg1, int apArg2)
     NiNode_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

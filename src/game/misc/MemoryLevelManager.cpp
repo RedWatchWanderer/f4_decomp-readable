@@ -106,15 +106,11 @@ extern uint32_t cbuffer_1112;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MemoryLevelManager_CheckMemoryLevel(char* self)
 {
-    int value1 = MemoryManager_Instance_uiinitFence;
-    if (value1 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    uint32_t value3 = cbuffer_1112;
-    bool value4 = value3 > 0;
-    *((self + 0x12)) = value4;
-    int value5 = MemoryManager_Instance_uiinitFence;
-    if (value5 != 2) {
+    *((self + 0x12)) = cbuffer_1112 > 0;
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     cbuffer_1112 = 0;
@@ -327,9 +323,9 @@ void BSGraphics_Renderer_Lock(uint64_t);
 void MemoryLevelManager_BeginMemoryFree(MemoryLevelManager* self,MEM_FREE_DATA* aFreeData,bool abLockRenderer,bool abPauseIOManager)
 
 {
-  if ((abPauseIOManager != '\0') && (static_cast<char>(self->bBackgroundThreadOOM) == '\0')) {
+  if (abPauseIOManager && !self->bBackgroundThreadOOM) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
     if (cbuffer_1112 == 0) {
       IOManager_Pause((uint64_t)(pIOManager));
@@ -339,8 +335,8 @@ void MemoryLevelManager_BeginMemoryFree(MemoryLevelManager* self,MEM_FREE_DATA* 
   }
   aFreeData->bPausedIOManager = '\0';
 finish:
-  if (abLockRenderer != '\0') {
-    BSGraphics_Renderer_Lock((uint64_t)(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer)));
+  if (abLockRenderer) {
+    BSGraphics_Renderer_Lock(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer));
   }
   aFreeData->bLockedRenderer = abLockRenderer;
 }

@@ -49,24 +49,17 @@ struct BSThreadStagesManager
 	unsigned __int64 pElements;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 void BSThreadStagesManager_ForEach_lambda_89f1a5d9(BSThreadStagesManager*, void*);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSThreadStagesManager_dtor(BSThreadStagesManager* apThis)
 {
 	Local8 kLocal8;
 	BSThreadStagesManager_ForEach_lambda_89f1a5d9(apThis, &kLocal8);
-	unsigned __int64 v0 = apThis->pElements;
-	if (v0)
+	unsigned __int64 oldElements = apThis->pElements;
+	if (oldElements)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager::Instance().Deallocate((void*)oldElements, false);
 	apThis->pElements = 0;
 	BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager = 0;
 	return;
@@ -78,10 +71,6 @@ void BSThreadStagesManager_dtor(BSThreadStagesManager* apThis)
 // @f4 0x141b62f40  bssystem/BSThreadStages.cpp:81
 namespace ns_BSThreadStagesManager_InitStages {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void* allocator, uint32_t size, uint32_t flags, uint32_t extra);
-void MemoryManager_UpdateInitState(void* a, void* b);
 void* BSThreadStages_ctor(void* object, uint32_t arg);
 }
 
@@ -94,10 +83,7 @@ struct BSThreadStagesManager {
 void BSThreadStagesManager::InitStages(uint32_t auiThread, uint32_t auiEventCount) {
     void** slot = &pElements[auiThread];
     uint32_t savedArg = auiEventCount;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* object = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 16, 0, 0);
+    void* object = MemoryManager::Instance().Allocate(16, 0, false);
     if (object) {
         *slot = BSThreadStages_ctor(object, savedArg);
     } else {
@@ -217,11 +203,11 @@ void BSThreadStagesManager_ResetThreadStages()
 {
     Object2* __restrict value7;
     auto t1 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8;
-    value7 = (Object2*)((t1)[(uint32_t)uiThreadStageIndex]);
-    if (0 != (((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[(unsigned int)uiThreadStageIndex]))
+    value7 = (Object2*)((t1)[uiThreadStageIndex]);
+    if (0 != (((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[uiThreadStageIndex]))
     {
         auto t3 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8;
-        Object2* sub = (Object2*)((t3)[(unsigned int)uiThreadStageIndex]);
+        Object2* sub = (Object2*)((t3)[uiThreadStageIndex]);
         for (uint32_t cur = 0; cur < sub->m8; ++cur)
         {
             auto t2 = (void**)sub->m0;
@@ -254,7 +240,7 @@ extern "C" __declspec(dllimport) void __stdcall SetEvent(void*);
 void BSThreadStagesManager_SetThreadStage(unsigned int auiStage)
 {
     Object2* sub = (Object2*)(((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[(unsigned int)uiThreadStageIndex]);
-    SetEvent(((void**)sub->m0)[(unsigned int)auiStage]);
+    SetEvent(((void**)sub->m0)[auiStage]);
 }
 }   // namespace ns_BSThreadStagesManager_SetThreadStage
 
@@ -263,8 +249,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 
 bool BSThreadStagesManager_TestThreadStage(uint64_t auiIndex, uint64_t auiStage)
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager + 0x8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
     if (value3 != 0) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
@@ -326,9 +311,9 @@ void BSThreadStagesManager_Kill(__int64 self)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSThreadStagesManager_ForEach_lambda_89f1a5d9((__int64)((__int64)(self)), (__int64)(v1001));
+    BSThreadStagesManager_ForEach_lambda_89f1a5d9(self, v1001);
     return;
 }
 
@@ -384,10 +369,7 @@ struct Arg1
 	unsigned __int64 u0;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void BSThreadStages_dtor(unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSThreadStages_lambda_89f1a5d9_operator_call(void*, Arg1* rValue)
 {
@@ -395,11 +377,7 @@ void BSThreadStages_lambda_89f1a5d9_operator_call(void*, Arg1* rValue)
 	if (v0)
 	{
 	BSThreadStages_dtor(v0);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager::Instance().Deallocate((void*)v0, false);
 	rValue->u0 = 0;
 	return;
 	}
@@ -409,12 +387,6 @@ void BSThreadStages_lambda_89f1a5d9_operator_call(void*, Arg1* rValue)
 
 // @f4 0x141b63400  bssystem/BSThreadStages.cpp:61
 namespace ns_BSThreadStages_lambda_89f1a5d9_helper_func_cdecl {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct BSThreadStages
 {
 };
@@ -427,9 +399,7 @@ void BSThreadStages_lambda_89f1a5d9_helper_func_cdecl(BSThreadStages** rValue)
     if (object)
     {
         BSThreadStages_dtor(object);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
         *rValue = 0;
     }
     else
@@ -454,18 +424,11 @@ struct Arg1
 	unsigned __int64 u0;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSThreadStages_ctor(unsigned __int64, unsigned int);
 
 void BSThreadStages_lambda_5ca19904_operator_call(Object* apThis, Arg1* rse)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10, 0, false);
 	if (r1)
 	{
 	unsigned __int64 r2 = BSThreadStages_ctor(r1, apThis->auiEventCount);
@@ -539,10 +502,6 @@ extern "C" void BSThreadStages_ForEach_void_cdecl_void(Container* self, void (*a
 // @f4 0x141b636e0  bssystem/BSThreadStages.h:167
 namespace ns_BSThreadStagesManager_ForEach_lambda_89f1a5d9 {
 extern "C" void* imp_CloseHandle;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" int MemoryManager_Instance_cbuffer;
 
 struct BSThreadStagesManager {
     uint8_t unk00[8];
@@ -571,16 +530,10 @@ extern "C" void BSThreadStagesManager_ForEach_lambda_89f1a5d9(BSThreadStagesMana
             }
             void** block = inner->handles;
             if (block != nullptr) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+                MemoryManager::Instance().Deallocate(block, false);
                 inner->handles = nullptr;
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, inner, false);
+            MemoryManager::Instance().Deallocate(inner, false);
         }
         *slot = nullptr;
         ++i;
@@ -692,33 +645,19 @@ extern "C" BSThreadStages* BSThreadStages_ctor(BSThreadStages* self, uint32_t au
 }   // namespace ns_BSThreadStages_ctor
 
 // @f4 0x141b63980  bscore/bsstaticarray.h:136
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSStaticArray_BSThreadStages_dtor(void* apArg1)
 {
     void* obj = *(void**)apArg1;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         *(void**)apArg1 = nullptr;
     }
 }
 
 // @f4 0x141b639e0  bscore/bsstaticarray.h:136
 namespace ns_BSStaticArray_void_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct BSStaticArray_void_ptr
 {
     void* pElements;
@@ -731,9 +670,7 @@ void BSStaticArray_void_ptr::BSStaticArray_void_dtor()
     void* buffer = pElements;
     if (buffer)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
+        MemoryManager::Instance().Deallocate(buffer, false);
         pElements = 0;
     }
 }
@@ -741,11 +678,7 @@ void BSStaticArray_void_ptr::BSStaticArray_void_dtor()
 
 // @f4 0x141b63a70  bssystem/win32/bsthreadstages_win32.inl:81
 namespace ns_BSThreadStages_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* imp_CloseHandle;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSThreadStages {
     void** pElements;
@@ -760,20 +693,13 @@ extern "C" void BSThreadStages_dtor(BSThreadStages* self)
     }
     void** block = self->pElements;
     if (block != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         self->pElements = nullptr;
     }
 }
 }   // namespace ns_BSThreadStages_dtor
 
 // @f4 0x141b63b30
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSThreadStages_dtor(void*, int);
 
 void* BSThreadStages_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -781,28 +707,16 @@ void* BSThreadStages_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSThreadStages_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x141b63b90  bscore/bsstaticarray.h:78
 namespace ns_BSStaticArray_BSThreadStages_AllocateElements {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 inline void* Allocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct BSStaticArray_BSThreadStages_ptr
@@ -823,11 +737,6 @@ void BSStaticArray_BSThreadStages_AllocateElements(BSStaticArray_BSThreadStages_
 
 // @f4 0x141b63c00  bscore/bsstaticarray.h:78
 namespace ns_BSStaticArray_void_AllocateElements {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct BSStaticArray_void_ptr
 {
     void* pElements;
@@ -839,10 +748,7 @@ extern "C" void BSStaticArray_void_AllocateElements(BSStaticArray_void_ptr* self
     uint32_t count = self->uiNumElements;
     if (count != 0) {
         uint64_t uisize = static_cast<uint64_t>(count) << 3;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        self->pElements = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uisize, 0, false);
+        self->pElements = MemoryManager::Instance().Allocate(uisize, 0, false);
     } else {
         self->pElements = nullptr;
     }
@@ -850,41 +756,25 @@ extern "C" void BSStaticArray_void_AllocateElements(BSStaticArray_void_ptr* self
 }   // namespace ns_BSStaticArray_void_AllocateElements
 
 // @f4 0x141b63c90  bscore/bsstaticarray.h:95
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSStaticArray_BSThreadStages_DeallocateElements(void* apArg1)
 {
     void* obj = *(void**)apArg1;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         *(void**)apArg1 = nullptr;
     }
 }
 
 // @f4 0x141b63cf0  bscore/bsstaticarray.h:95
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSStaticArray_void_DeallocateElements(void* apArg1)
 {
     void* obj = *(void**)apArg1;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         *(void**)apArg1 = nullptr;
     }
 }

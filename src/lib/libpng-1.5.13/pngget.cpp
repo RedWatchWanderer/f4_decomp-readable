@@ -171,7 +171,7 @@ unsigned char png_get_compression_type(unsigned __int64 auiArg0, Arg1* apArg1)
 	{
 	if (apArg1)
 	{
-	return (unsigned char)apArg1->u26;
+	return apArg1->u26;
 	}
 	}
 	return 0;
@@ -224,17 +224,17 @@ uint32_t png_get_y_pixels_per_meter(uint64_t arg1, uint64_t arg2)
 int png_get_pixels_per_meter(int64_t argument1,int64_t argument2)
 
 {
-  int value1;
+  int result;
 
   if ((((argument1 == 0) || (argument2 == 0)) || ((*(uint8_t *)(argument2 + 8) & 0x80) == 0)) ||
 
      (*(char *)(argument2 + 0x90) != '\x01' ||
 
-      (value1 = *(int *)(argument2 + 0x88), value1 != *(int *)(argument2 + 0x8c)))) {
-    value1 = 0;
+      (result = *(int *)(argument2 + 0x88), result != *(int *)(argument2 + 0x8c)))) {
+    result = 0;
   }
 
-  return value1;
+  return result;
 }
 
 // @f4 0x1424658c0
@@ -279,7 +279,7 @@ unsigned int png_get_pixel_aspect_ratio_fixed(unsigned __int64 auiArg0, Arg1* ap
 	if (u8c2 <= 0x7fffffff)
 	{
 	unsigned int muldiv = png_muldiv(&kLocal8, u8c2, 0x186a0, u882);
-	if ((unsigned int)muldiv)
+	if (muldiv)
 	{
 	return kLocal8.u0;
 	}
@@ -838,7 +838,7 @@ unsigned char png_get_rgb_to_gray_status(Object* apThis)
 {
 	if (apThis)
 	{
-	return (unsigned char)apThis->u421;
+	return apThis->u421;
 	}
 	return 0;
 }

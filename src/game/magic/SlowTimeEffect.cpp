@@ -371,9 +371,9 @@ extern "C" void SlowTimeEffect_LoadGame(Cls* self, void* apLoadGameBuffer)
     ScriptEffect_LoadGame(self);
     uint8_t result = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
     if (result >= 0xc) {
-        uint32_t out = 0;
-        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &out, 4, 4);
-        self->CurrUpdateStatus = out;
+        uint32_t uistatus = 0;
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uistatus, 4, 4);
+        self->CurrUpdateStatus = uistatus;
     }
 }
 
@@ -620,11 +620,6 @@ bool SlowTimeEffect_lambda_8e8e7bec_helper_func_cdecl(ManagedObject* const& obje
 
 // @f4 0x140c83890
 namespace ns_SlowTimeEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class SlowTimeEffect;
 
 void SlowTimeEffect_dtor(SlowTimeEffect* object);  // SlowTimeEffect's destructor
@@ -635,10 +630,7 @@ void* ScalarDeletingDestructor(SlowTimeEffect* object, unsigned int flags)
 {
     SlowTimeEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -658,15 +650,13 @@ unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
 unsigned char TargetIsPlayer(Object* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pTarget;
-	if (v0)
+	if (arArgs->pTarget)
 	{
-	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
+	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
 	if (targetAsActor)
 	{
 	unsigned __int64 r1 = MagicTarget_GetTargetAsActor(arArgs->pTarget);
-	unsigned __int64 v1 = r1;
-	if (v1 == TESObjectREFR_pPlayerRefr)
+	if (r1 == TESObjectREFR_pPlayerRefr)
 	{
 	return 1;
 	}

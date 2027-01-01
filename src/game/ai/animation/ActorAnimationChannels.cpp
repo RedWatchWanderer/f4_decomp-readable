@@ -720,10 +720,9 @@ extern float appTimer_fDelta;
 
 uint64_t ActorTimeDeltaChannel_Actor_float_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arActorC, uint64_t arfVal)
 {
-    const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_VATS;
-    const float value191 = appTimer_fDelta;
-    const float callResult271 = VATS_GetUpdateMult(value41, arActorC);
-    *reinterpret_cast<float*>(arfVal) = (callResult271 * value191);
+    const float delta = appTimer_fDelta;
+    const float callResult271 = VATS_GetUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS, arActorC);
+    *reinterpret_cast<float*>(arfVal) = (callResult271 * delta);
     return arfVal;
 }
 
@@ -955,14 +954,12 @@ uint64_t ActorSpeedSmoothedChannel_Actor_float_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
-    const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x14) = value4;
-    const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x18) = value6;
-    const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x14) = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x18) = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
+    const float rotationSpeedBlendOutTimeSC = fRotationSpeedBlendOutTimeSC_uValue_str;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorSpeedSmoothedChannel_Actor_float_vftable);
     *reinterpret_cast<uint32_t*>(self + 0x20) = 0x3f800000;
-    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    *reinterpret_cast<float*>(self + 0x1c) = rotationSpeedBlendOutTimeSC;
     return self;
 }
 }   // namespace ns_ActorSpeedSmoothedChannel_Actor_float_ctor
@@ -993,9 +990,8 @@ float TESObjectREFR_GetScale(uint64_t);
 void ActorSpeedSmoothedChannel_Actor_float_Reset(ActorSpeedSmoothedChannel_Actor_float* self, uint64_t arActorC)
 {
     const float callResult121 = TESObjectREFR_GetScale(arActorC);
-    const float value171 = 1.1920929e-07f;
     self->fScale = callResult121;
-    if (!(callResult121 >= value171)) {
+    if (!(callResult121 >= 1.1920929e-07f)) {
         self->fScale = 1.0f;
     }
 }
@@ -1087,9 +1083,8 @@ float TESObjectREFR_GetScale(uint64_t);
 void PlayerFirstSpeedSmoothedChannel_Actor_float_Reset(PlayerFirstSpeedSmoothedChannel_Actor_float* self, uint64_t arActorC)
 {
     const float callResult121 = TESObjectREFR_GetScale(arActorC);
-    const float value171 = 1.1920929e-07f;
     self->fScale = callResult121;
-    if (!(callResult121 >= value171)) {
+    if (!(callResult121 >= 1.1920929e-07f)) {
         self->fScale = 1.0f;
     }
 }
@@ -1125,13 +1120,11 @@ uint64_t ActorTurnDeltaSmoothedChannel_Actor_float_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
-    const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x14) = value4;
-    const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x18) = value6;
-    const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x14) = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x18) = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
+    const float rotationSpeedBlendOutTimeSC = fRotationSpeedBlendOutTimeSC_uValue_str;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorTurnDeltaSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    *reinterpret_cast<float*>(self + 0x1c) = rotationSpeedBlendOutTimeSC;
     return self;
 }
 }   // namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_ctor
@@ -1204,13 +1197,11 @@ uint64_t PlayerPitchDeltaSmoothedChannel_Actor_float_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
-    const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x14) = value4;
-    const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x18) = value6;
-    const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x14) = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x18) = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
+    const float rotationSpeedBlendOutTimeSC = fRotationSpeedBlendOutTimeSC_uValue_str;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PlayerPitchDeltaSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    *reinterpret_cast<float*>(self + 0x1c) = rotationSpeedBlendOutTimeSC;
     return self;
 }
 }   // namespace ns_PlayerPitchDeltaSmoothedChannel_Actor_float_ctor
@@ -1270,9 +1261,7 @@ unsigned __int64 Actor_GetDirection(unsigned __int64);
 void PlayerDirectionSmoothedChannel_Actor_float_Reset(PlayerDirectionSmoothedChannel_Actor_float* apThis, unsigned __int64 arActorC)
 {
 	unsigned __int64 direction = Actor_GetDirection(arActorC);
-	unsigned __int64 v0 = direction;
-	float v1 = apThis->LastDirection / 6.2831855f;
-	apThis->LastDirection = v1;
+	apThis->LastDirection = apThis->LastDirection / 6.2831855f;
 }
 }   // namespace ns_PlayerDirectionSmoothedChannel_Actor_float_Reset
 
@@ -1333,13 +1322,11 @@ uint64_t PlayerControllerYSmoothedChannel_Actor_float_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
-    const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x14) = value4;
-    const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x18) = value6;
-    const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x14) = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x18) = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
+    const float rotationSpeedBlendOutTimeSC = fRotationSpeedBlendOutTimeSC_uValue_str;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PlayerControllerYSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    *reinterpret_cast<float*>(self + 0x1c) = rotationSpeedBlendOutTimeSC;
     return self;
 }
 }   // namespace ns_PlayerControllerYSmoothedChannel_Actor_float_ctor
@@ -1445,7 +1432,7 @@ private:
 template <class T, class V>
 V PlayerControllerYSmoothedChannel<T, V>::GetCurrentMovementDelta(const T& arActorC)
 {
-    float fResult = 0.0f;
+    float freturnVal = 0.0f;
     bool abacceptInput = false;
     arActorC.GetGraphVariableImpl(15, abacceptInput);
     if (abacceptInput)
@@ -1453,14 +1440,14 @@ V PlayerControllerYSmoothedChannel<T, V>::GetCurrentMovementDelta(const T& arAct
         const float fcontrollerYSpeed = BSTSingletonSDMBase_pinstanceS_PlayerControls->fLookInputY * 180.0f;
         if (NiAbs(fcontrollerYSpeed) > 1.0f)
         {
-            fResult = fcontrollerYSpeed + this->kValue;
-            if (fResult > 180.0f)
-                fResult = 180.0f;
-            else if (!(fResult >= -180.0f))
-                fResult = -180.0f;
+            freturnVal = fcontrollerYSpeed + this->kValue;
+            if (freturnVal > 180.0f)
+                freturnVal = 180.0f;
+            else if (!(freturnVal >= -180.0f))
+                freturnVal = -180.0f;
         }
     }
-    return fResult;
+    return freturnVal;
 }
 
 template class PlayerControllerYSmoothedChannel<Actor, float>;
@@ -1479,13 +1466,11 @@ uint64_t PlayerControllerXSmoothedChannel_Actor_float_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
-    const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x14) = value4;
-    const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x18) = value6;
-    const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x14) = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x18) = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
+    const float rotationSpeedBlendOutTimeSC = fRotationSpeedBlendOutTimeSC_uValue_str;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PlayerControllerXSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    *reinterpret_cast<float*>(self + 0x1c) = rotationSpeedBlendOutTimeSC;
     return self;
 }
 }   // namespace ns_PlayerControllerXSmoothedChannel_Actor_float_ctor
@@ -1527,8 +1512,7 @@ extern Type* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 Arg4* PlayerControllerXRawChannel_Actor_float_operator_call(void*, void*, void*, void*, Arg4* arfVariableToSet)
 {
-	float v0 = BSTSingletonSDMBase_pinstanceS_PlayerControls->f54 * 100.0f;
-	arfVariableToSet->f0 = v0;
+	arfVariableToSet->f0 = BSTSingletonSDMBase_pinstanceS_PlayerControls->f54 * 100.0f;
 	return arfVariableToSet;
 }
 }   // namespace ns_PlayerControllerXRawChannel_Actor_float_operator_call
@@ -1769,11 +1753,6 @@ void* BSTObjectArena_ctor_AnimationSpeedInformationTypes(void* apArg1)
 
 // @f4 0x140f64490
 namespace ns_ActorMovementDeltaSmoothedChannel_Actor_float_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 template <class T0, class T1> class ActorMovementDeltaSmoothedChannel;
@@ -1791,10 +1770,7 @@ void* ScalarDeletingDestructor(ActorMovementDeltaSmoothedChannel<Actor, float>* 
 {
     object->ActorMovementDeltaSmoothedChannel<Actor, float>::~ActorMovementDeltaSmoothedChannel();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1802,11 +1778,6 @@ void* ScalarDeletingDestructor(ActorMovementDeltaSmoothedChannel<Actor, float>* 
 
 // @f4 0x140f644e0
 namespace ns_ActorSpeedSmoothedChannel_Actor_float_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 template <class T0, class T1> class ActorMovementDeltaSmoothedChannel;
@@ -1833,10 +1804,7 @@ void* ScalarDeletingDestructor(ActorSpeedSmoothedChannel<Actor, float>* object, 
 {
     object->ActorSpeedSmoothedChannel<Actor, float>::~ActorSpeedSmoothedChannel();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1844,11 +1812,6 @@ void* ScalarDeletingDestructor(ActorSpeedSmoothedChannel<Actor, float>* object, 
 
 // @f4 0x140f64530
 namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 template <class T0, class T1> class ActorMovementDeltaSmoothedChannel;
@@ -1875,10 +1838,7 @@ void* ScalarDeletingDestructor(ActorTurnDeltaSmoothedChannel<Actor, float>* obje
 {
     object->ActorTurnDeltaSmoothedChannel<Actor, float>::~ActorTurnDeltaSmoothedChannel();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1886,11 +1846,6 @@ void* ScalarDeletingDestructor(ActorTurnDeltaSmoothedChannel<Actor, float>* obje
 
 // @f4 0x140f64580
 namespace ns_PlayerControllerXSmoothedChannel_Actor_float_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 template <class T0, class T1> class ActorMovementDeltaSmoothedChannel;
@@ -1917,10 +1872,7 @@ void* ScalarDeletingDestructor(PlayerControllerXSmoothedChannel<Actor, float>* o
 {
     object->PlayerControllerXSmoothedChannel<Actor, float>::~PlayerControllerXSmoothedChannel();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1928,11 +1880,6 @@ void* ScalarDeletingDestructor(PlayerControllerXSmoothedChannel<Actor, float>* o
 
 // @f4 0x140f645d0
 namespace ns_PlayerControllerYSmoothedChannel_Actor_float_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 template <class T0, class T1> class ActorMovementDeltaSmoothedChannel;
@@ -1959,10 +1906,7 @@ void* ScalarDeletingDestructor(PlayerControllerYSmoothedChannel<Actor, float>* o
 {
     object->PlayerControllerYSmoothedChannel<Actor, float>::~PlayerControllerYSmoothedChannel();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1970,11 +1914,6 @@ void* ScalarDeletingDestructor(PlayerControllerYSmoothedChannel<Actor, float>* o
 
 // @f4 0x140f64620
 namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 template <class T0, class T1> class ActorMovementDeltaSmoothedChannel;
@@ -2001,10 +1940,7 @@ void* ScalarDeletingDestructor(PlayerFirstSpeedSmoothedChannel<Actor, float>* ob
 {
     object->PlayerFirstSpeedSmoothedChannel<Actor, float>::~PlayerFirstSpeedSmoothedChannel();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2012,11 +1948,6 @@ void* ScalarDeletingDestructor(PlayerFirstSpeedSmoothedChannel<Actor, float>* ob
 
 // @f4 0x140f64670
 namespace ns_PlayerPitchDeltaSmoothedChannel_Actor_float_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 template <class T0, class T1> class ActorMovementDeltaSmoothedChannel;
@@ -2043,10 +1974,7 @@ void* ScalarDeletingDestructor(PlayerPitchDeltaSmoothedChannel<Actor, float>* ob
 {
     object->PlayerPitchDeltaSmoothedChannel<Actor, float>::~PlayerPitchDeltaSmoothedChannel();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

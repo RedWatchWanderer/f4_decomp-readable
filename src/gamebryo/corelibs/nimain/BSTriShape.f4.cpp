@@ -7,36 +7,12 @@
 #include <intrin.h>
 #include "shared/NiBinaryStream.h"
 #include "types/NiCloningProcess.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bb5fa0  gamebryo/corelibs/nimain/BSTriShape.cpp:58
 namespace ns_BSTriShape_CreateClone {
 // Creates a copy of a triangle shape: a fresh BSTriShape, built under the thread's memory context for geometry, then
 // filled from this one.
-
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's memory context.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -147,16 +123,10 @@ namespace ns_BSTriShape_LoadBinary {
 // src: PC_PDB_2019 0x141bb6120
 
 extern __declspec(thread) uint32_t etMemContextS;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 static inline void* HeapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 class AutoMemContext {
@@ -275,27 +245,7 @@ void BSTriShape::LoadBinary(NiStream& kStream)
 
 // @f4 0x141bb6520  gamebryo/corelibs/nimain/BSTriShape.cpp:82
 namespace ns_BSTriShape_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -338,7 +288,7 @@ public:
 NiObject* BSTriShape::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = GetMemoryManager().MemoryManager_Allocate(sizeof(BSTriShape), 0x10, true);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(BSTriShape), 0x10, true);
     if (memory) {
         return new (memory) BSTriShape;
     }

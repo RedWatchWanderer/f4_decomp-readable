@@ -137,17 +137,16 @@ void hkbSenseHandleModifier_update(hkbSenseHandleModifier* apArg1, const hkbCont
         __int64 byteOffset = ((__int64)rangeIndex) << 5;
         if ((*(int*)((uint8_t*)ranges + byteOffset)) != -1)
         {
-            hkbBehaviorGraph* value3 = context.m_behavior;
-            hkbSymbolIdMap* value5 = value3->m_eventIdMap;
+            hkbSymbolIdMap* eventIdMap = context.m_behavior->m_eventIdMap;
             void* value2 = context.m_rootBehavior;
             if (value2 == 0)
             {
                 value2 = context.m_character->m_behaviorGraph_m_pntr;
             }
-            void* value4 = context.m_eventQueue;
-            if (value4 == 0)
+            void* eventQueue = context.m_eventQueue;
+            if (eventQueue == 0)
             {
-                value4 = context.m_character->m_eventQueue;
+                eventQueue = context.m_character->m_eventQueue;
             }
             hkbSenseHandleModifier* result = hkbBehaviorGraph_getNodeTemplate((hkbSenseHandleModifier*)value2, apArg1);
             int eventId = (*(int*)((uint8_t*)ranges + byteOffset));
@@ -155,11 +154,11 @@ void hkbSenseHandleModifier_update(hkbSenseHandleModifier* apArg1, const hkbCont
             tmp.m_id = eventId;
             tmp.m_payload = eventData;
             tmp.m_sender = result;
-            if (value5 != 0)
+            if (eventIdMap != 0)
             {
-                tmp.m_id = value5->getExternal(eventId, eventData);
+                tmp.m_id = eventIdMap->getExternal(eventId, eventData);
             }
-            hkQueue_hkbEvent_enqueue(value4, &tmp);
+            hkQueue_hkbEvent_enqueue(eventQueue, &tmp);
         }
         apArg1->m_rangeIndexForEventToSendNextUpdate = 0xffffffff;
     }
@@ -210,12 +209,12 @@ extern void hkbSenseHandleModifier_ctor(uint64_t, uint64_t);
 
 void hkbSenseHandleModifier_cloneNode(uint64_t self)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xf0);
   if (value1 == 0) {
     return;
   }
-  hkbSenseHandleModifier_ctor((uint64_t)(value1), (uint64_t)(self));
+  hkbSenseHandleModifier_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbSenseHandleModifier_cloneNode
 
@@ -626,9 +625,9 @@ hkbSenseHandleModifier_Range* hkbSenseHandleModifier_Range_ctor(hkbSenseHandleMo
     void* value3 = apArg2->m_event_m_payload;
     if (apArg2->m_event_m_payload != 0)
     {
-        void* value2 = apArg2->m_event_m_payload;
+        void* payload = apArg2->m_event_m_payload;
         HkAddReference(apArg2->m_event_m_payload);
-        value3 = value2;
+        value3 = payload;
     }
     if (apArg1->m_event_m_payload != 0)
     {

@@ -11,6 +11,7 @@
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x142876370  bsshader/shaders/BSDFCompositeShader.cpp:125
 namespace ns_BSDFCompositeShader_dtor {
@@ -31,15 +32,15 @@ uint64_t BSDFCompositeShader_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSDFCompositeShader_vftable_NiRefObject);
     *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSDFCompositeShader_vftable_BSReloadShaderI);
     BSDFCompositeShader_pInstance = 0;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x120);
-    if (value4 == 0) {
+    const uint64_t oldScreenTriShape = *reinterpret_cast<const uint64_t*>(self + 0x120);
+    if (oldScreenTriShape == 0) {
         return BSShader_dtor(self);
     }
-    const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue5 = reinterpret_cast<std::atomic<uint32_t>*>(oldScreenTriShape + 0x8)->fetch_sub(1) - 1;
     if (atomicValue5 != 0) {
         return BSShader_dtor(self);
     }
-    reinterpret_cast<NiRefObject*>(value4)->DeleteThis();
+    reinterpret_cast<NiRefObject*>(oldScreenTriShape)->DeleteThis();
     return BSShader_dtor(self);
 }
 }   // namespace ns_BSDFCompositeShader_dtor
@@ -1490,13 +1491,9 @@ struct BSTriShape
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSDFCompositeShader_vftable_NiRefObject[];
 extern unsigned char BSDFCompositeShader_vftable_BSReloadShaderI[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern BSDFCompositeShader* BSDFCompositeShader_pInstance;
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSShader_dtor(void*);
 
 void* BSDFCompositeShader_scalar_deleting_dtor(BSDFCompositeShader* apArg1, int apArg2)
@@ -1515,11 +1512,7 @@ void* BSDFCompositeShader_scalar_deleting_dtor(BSDFCompositeShader* apArg1, int 
     BSShader_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

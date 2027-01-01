@@ -454,7 +454,7 @@ Object* ConditionCheckParams_operator_assign(Object* apThis, Arg1* arSource)
 	apThis->pScopeQuest = arSource->pScopeQuest;
 	apThis->pScopeEvent = arSource->pScopeEvent;
 	apThis->pScopeActor = arSource->pScopeActor;
-	apThis->bOutDispFailure = (unsigned char)arSource->bOutDispFailure;
+	apThis->bOutDispFailure = arSource->bOutDispFailure;
 	apThis->pRunningPackageData = arSource->pRunningPackageData;
 	apThis->pObjectTemplateItem = arSource->pObjectTemplateItem;
 	apThis->u38 = arSource->u38;
@@ -482,7 +482,6 @@ void TESCondition_dtor(void)
 // @f4 0x14072aa30  shared/ai/TESCondition.cpp:213
 namespace ns_TESCondition_Load {
 struct TESFile;
-struct MemoryManager;
 
 struct TESConditionItem
 {
@@ -502,11 +501,6 @@ struct TESCondition
     void Load(TESFile* reader);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 uint32_t TESFile_GetTESChunk(TESFile* reader);
 TESConditionItem* TESConditionItem_ctor(void* storage);
 void TESConditionItem_Load(TESConditionItem* condition, TESFile* reader);
@@ -516,9 +510,7 @@ void TESCondition::Load(TESFile* apFile)
     const uint32_t conditionDataTag = 'ADTC';
     if (apFile && TESFile_GetTESChunk(apFile) == conditionDataTag)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESConditionItem), 0, false);
+        void* storage = MemoryManager::Instance().Allocate(sizeof(TESConditionItem), 0, false);
         TESConditionItem* pCondItem = storage ? TESConditionItem_ctor(storage) : 0;
         TESConditionItem_Load(pCondItem, apFile);
 
@@ -549,20 +541,10 @@ extern "C" void TESCondition_InitItem(Node** head, TESForm* apOwner)
 
 // @f4 0x14072ab20  shared/ai/TESCondition.cpp:267
 namespace ns_TESCondition_LoadCompact {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 // Allocates from the game heap, setting the heap up first if needed.
 inline void* GameHeapAlloc(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct TESFile;
@@ -607,11 +589,6 @@ void TESCondition_LoadCompact(TESConditionItem** head, TESFile* apFile)
 // @f4 0x14072ac20  shared/ai/TESCondition.cpp:301
 namespace ns_TESCondition_Copy {
 class TESForm;
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t*,size_t,int,int);
 
 void TESCondition_ClearAllConditionItems(void* dest, void* src);
 void* TESConditionItem_ctor(void* memory);
@@ -630,9 +607,7 @@ void TESCondition_Copy(void** out, Node** apCopy, TESForm* apOwner)
         void** ppTail = out;
         while (pCopyList)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);
             void* pCondItem = memory ? TESConditionItem_ctor(memory) : 0;
             TESConditionItem_Copy(pCondItem, pCopyList, apOwner);
             *ppTail = pCondItem;
@@ -651,31 +626,25 @@ bool TESCondition_Compare(TESConditionItem* const& first, TESConditionItem* cons
 {
     TESConditionItem* pitem = first;
     TESConditionItem* pcompitem = apCompare;
-    bool different = false;
-    while (pcompitem && !different)
+    bool bcompfailed = false;
+    while (pcompitem && !bcompfailed)
     {
-        different = !pitem || TESConditionItem_Compare(pcompitem, pitem);
+        bcompfailed = !pitem || TESConditionItem_Compare(pcompitem, pitem);
         if (pitem)
             pitem = pitem->pNext;
         pcompitem = pcompitem->pNext;
     }
-    return different || pitem != nullptr;
+    return bcompfailed || pitem != nullptr;
 }
 
 // @f4 0x14072ad90  shared/ai/TESCondition.cpp:455
 namespace ns_TESCondition_RemoveConditionItem_TESConditionItem {
-
 struct ListNode
 {
     ListNode* next;
 };
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void TESConditionItem_dtor(ListNode* node);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 void TESCondition_RemoveConditionItem_TESConditionItem(ListNode* head, ListNode* apCondItem)
 {
@@ -691,10 +660,7 @@ void TESCondition_RemoveConditionItem_TESConditionItem(ListNode* head, ListNode*
             previous->next = pitem->next;
             TESConditionItem_dtor(pitem);
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-            MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)pitem, false);
+            MemoryManager::Instance().Deallocate((OwnedObject*)pitem, false);
             return;
         }
         previous = pitem;
@@ -717,11 +683,11 @@ bool TESCondition::MoveConditionItem(TESConditionItem* apCondItem, bool abDown)
 {
     bool bResult = false;
     TESConditionItem* pitem = pHead;
-    TESConditionItem* pPrev = 0;
+    TESConditionItem* plastItem = 0;
     TESConditionItem* plastLastItem = 0;
     while (pitem && pitem != apCondItem) {
-        plastLastItem = pPrev;
-        pPrev = pitem;
+        plastLastItem = plastItem;
+        plastItem = pitem;
         pitem = pitem->pNext;
     }
     if (pitem) {
@@ -729,22 +695,22 @@ bool TESCondition::MoveConditionItem(TESConditionItem* apCondItem, bool abDown)
             TESConditionItem* pNext = pitem->pNext;
             if (pNext) {
                 TESConditionItem* pAfter = pNext->pNext;
-                if (!pPrev)
+                if (!plastItem)
                     pHead = pNext;
                 else
-                    pPrev->pNext = pNext;
+                    plastItem->pNext = pNext;
                 pitem->pNext->pNext = pitem;
                 pitem->pNext = pAfter;
                 bResult = true;
             }
-        } else if (pPrev) {
+        } else if (plastItem) {
             if (plastLastItem)
                 plastLastItem->pNext = pitem;
             else
                 pHead = pitem;
             TESConditionItem* pNext = pitem->pNext;
-            pitem->pNext = pPrev;
-            pPrev->pNext = pNext;
+            pitem->pNext = plastItem;
+            plastItem->pNext = pNext;
             bResult = true;
         }
     }
@@ -754,10 +720,6 @@ bool TESCondition::MoveConditionItem(TESConditionItem* apCondItem, bool abDown)
 
 // @f4 0x14072aec0  shared/ai/TESCondition.cpp:560
 namespace ns_TESCondition_ClearAllConditionItems {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 struct TESConditionItem
 {
     TESConditionItem* pNext;
@@ -782,9 +744,7 @@ void TESCondition::TESCondition_ClearAllConditionItems()
             TESConditionItem* pdel = pitem;
             pitem = pitem->pNext;
             TESConditionItem_dtor(pdel);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(pdel, false);
+            MemoryManager::Instance().Deallocate(pdel, false);
         } while (pitem);
         pHead = pitem;
     }
@@ -1042,18 +1002,6 @@ void TESCondition::GetConditionItem(int aiIndex)
 
 // @f4 0x14072b0f0  shared/ai/TESCondition.cpp:479
 namespace ns_TESCondition_RemoveConditionItem_int {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// Returns the memory manager, initialising it on first use.
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct TESConditionItem {
     TESConditionItem* pNext;
 };
@@ -1074,7 +1022,7 @@ void TESCondition::TESCondition_RemoveConditionItem_int(int32_t aiIndex) {
         if (iindex == aiIndex) {
             pphead->pNext = pitem->pNext;
             TESConditionItem_dtor(pitem);
-            GetMemoryManager()->Deallocate(pitem, false);
+            MemoryManager::Instance().Deallocate(pitem, false);
             return;
         }
         if (iindex >= aiIndex) {
@@ -1093,22 +1041,18 @@ extern __declspec(thread) uint64_t Script_pScopePackageDataList;
 
 uint64_t TESCondition_ScriptScopeData_ctor(uint64_t self, uint64_t arData)
 {
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
-    const uint64_t value321 = Script_pScopeQuest;
-    Script_pScopeQuest = value231;
-    *reinterpret_cast<uint64_t*>(self) = value321;
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(arData + 0x18);
-    const uint64_t value521 = Script_pScopeEvent;
-    Script_pScopeEvent = value481;
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value521;
-    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(arData + 0x20);
-    const uint64_t value741 = Script_pScopeActor;
-    Script_pScopeActor = value641;
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value741;
-    const uint64_t value921 = *reinterpret_cast<const uint64_t*>(arData + 0x28);
-    const uint64_t value961 = Script_pScopePackageDataList;
-    Script_pScopePackageDataList = value921;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value961;
+    const uint64_t oldScopeQuest = Script_pScopeQuest;
+    Script_pScopeQuest = *reinterpret_cast<const uint64_t*>(arData + 0x10);
+    *reinterpret_cast<uint64_t*>(self) = oldScopeQuest;
+    const uint64_t oldScopeEvent = Script_pScopeEvent;
+    Script_pScopeEvent = *reinterpret_cast<const uint64_t*>(arData + 0x18);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = oldScopeEvent;
+    const uint64_t oldScopeActor = Script_pScopeActor;
+    Script_pScopeActor = *reinterpret_cast<const uint64_t*>(arData + 0x20);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = oldScopeActor;
+    const uint64_t oldScopePackageDataList = Script_pScopePackageDataList;
+    Script_pScopePackageDataList = *reinterpret_cast<const uint64_t*>(arData + 0x28);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = oldScopePackageDataList;
     return self;
 }
 
@@ -1604,22 +1548,14 @@ bool TESCondition::IsTrue(ConditionCheckParams& aParamData, const ConditionItemI
 
 // @f4 0x14072b9a0
 namespace ns_TESConditionItem_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void TESConditionItem_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* TESConditionItem_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     TESConditionItem_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

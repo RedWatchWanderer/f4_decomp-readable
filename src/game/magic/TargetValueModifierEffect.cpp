@@ -259,20 +259,19 @@ unsigned char ActiveEffectFactory_CheckTargetLevelMagnitude(unsigned int, CheckT
 
 unsigned char TargetValueModifierEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pTarget;
-	if (v0)
+	if (arArgs->pTarget)
 	{
-	Result0* ptargetActor = MagicTarget_GetTargetAsActor(v0);
+	Result0* ptargetActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
 	if (ptargetActor)
 	{
 	unsigned char checkTarget = ValueModifierEffect_CheckTarget(arArgs);
-	if ((unsigned char)checkTarget)
+	if (checkTarget)
 	{
 	if ((ptargetActor->u130 & 0x1e0000) != 0x20000)
 	{
 	unsigned short level = Actor_GetLevel(ptargetActor);
-	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude((unsigned short)level, arArgs);
-	if ((unsigned char)checkTargetLevelMagnitude)
+	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude(level, arArgs);
+	if (checkTargetLevelMagnitude)
 	{
 	return 1;
 	}
@@ -368,15 +367,15 @@ void TargetValueModifierEffect::Start()
 {
     Actor* pActor = pTarget ? pTarget->GetTargetAsActor() : 0;
     const ActorValueInfo* pAV = pWhichActorValue;
-    float fDelta = GetTargetValue() - pActor->avOwner.GetValue(pAV);
+    float fmagnitude = GetTargetValue() - pActor->avOwner.GetValue(pAV);
     if (ShouldModifyOnStart())
     {
-        fMagnitude = fDelta;
+        fMagnitude = fmagnitude;
         ModifyOnStart();
     }
     else if (!pWhichActorValue->IsFlag2())
     {
-        fMagnitude = fDelta / fDuration;
+        fMagnitude = fmagnitude / fDuration;
     }
 }
 }   // namespace ns_TargetValueModifierEffect_Start
@@ -524,7 +523,7 @@ extern "C" void FrenzyEffect_Start(FrenzyEffect* self)
     if (p != nullptr) {
         Actor* ptargetActor = MagicTarget_GetTargetAsActor(p);
         if (ptargetActor != nullptr && ptargetActor->pCombatController != nullptr) {
-            reinterpret_cast<Actor*>(ptargetActor)->StopCombat();
+            ptargetActor->StopCombat();
         }
     }
     TargetValueModifierEffect_Start(self);
@@ -1297,11 +1296,6 @@ bool FinishFrenzyFunctor_operator_call(Object* apArg1, void* apArg2)
 
 // @f4 0x140c88d00
 namespace ns_BanishEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BanishEffect;
 
 void ActiveEffect_dtor(BanishEffect* object);  // BanishEffect's destructor
@@ -1312,10 +1306,7 @@ void* ScalarDeletingDestructor(BanishEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1323,11 +1314,6 @@ void* ScalarDeletingDestructor(BanishEffect* object, unsigned int flags)
 
 // @f4 0x140c88d60
 namespace ns_CalmEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CalmEffect;
 
 void ActiveEffect_dtor(CalmEffect* object);  // CalmEffect's destructor
@@ -1338,10 +1324,7 @@ void* ScalarDeletingDestructor(CalmEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1349,11 +1332,6 @@ void* ScalarDeletingDestructor(CalmEffect* object, unsigned int flags)
 
 // @f4 0x140c88dc0
 namespace ns_DemoralizeEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class DemoralizeEffect;
 
 void ActiveEffect_dtor(DemoralizeEffect* object);  // DemoralizeEffect's destructor
@@ -1364,10 +1342,7 @@ void* ScalarDeletingDestructor(DemoralizeEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1375,11 +1350,6 @@ void* ScalarDeletingDestructor(DemoralizeEffect* object, unsigned int flags)
 
 // @f4 0x140c88e20
 namespace ns_FrenzyEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class FrenzyEffect;
 
 void ActiveEffect_dtor(FrenzyEffect* object);  // FrenzyEffect's destructor
@@ -1390,10 +1360,7 @@ void* ScalarDeletingDestructor(FrenzyEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1401,11 +1368,6 @@ void* ScalarDeletingDestructor(FrenzyEffect* object, unsigned int flags)
 
 // @f4 0x140c88e80
 namespace ns_RallyEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class RallyEffect;
 
 void ActiveEffect_dtor(RallyEffect* object);  // RallyEffect's destructor
@@ -1416,10 +1378,7 @@ void* ScalarDeletingDestructor(RallyEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1427,11 +1386,6 @@ void* ScalarDeletingDestructor(RallyEffect* object, unsigned int flags)
 
 // @f4 0x140c88ee0
 namespace ns_TargetValueModifierEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class TargetValueModifierEffect;
 
 void ActiveEffect_dtor(TargetValueModifierEffect* object);  // TargetValueModifierEffect's destructor
@@ -1442,10 +1396,7 @@ void* ScalarDeletingDestructor(TargetValueModifierEffect* object, unsigned int f
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1453,11 +1404,6 @@ void* ScalarDeletingDestructor(TargetValueModifierEffect* object, unsigned int f
 
 // @f4 0x140c88f40
 namespace ns_TurnUndeadEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class TurnUndeadEffect;
 
 void ActiveEffect_dtor(TurnUndeadEffect* object);  // TurnUndeadEffect's destructor
@@ -1468,10 +1414,7 @@ void* ScalarDeletingDestructor(TurnUndeadEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -19,15 +19,11 @@ namespace ns_BSShaderManager_Initialize {
 // Renderer start-up: loads the shader package, builds the shader sets, fills the
 // shader callback tables and makes the eye cube map and the gore test texture set.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int etMemContextS;
-void MemoryManager_UpdateInitState(MemoryManager*, int*);
 
 static inline void* HeapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct NiRefObject {
@@ -36,7 +32,7 @@ struct NiRefObject {
     long m_uiRefCount;
     uint32_t DecRefCount()
     {
-        uint32_t count = _InterlockedDecrement((long*)&m_uiRefCount);
+        uint32_t count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0) DeleteThis();
         return count;
     }
@@ -46,7 +42,7 @@ static inline void Assign(NiRefObject*& slot, NiRefObject* const& value)
 {
     NiRefObject* previous = slot;
     if (previous != value) {
-        if (value) _InterlockedIncrement((long*)&value->m_uiRefCount);
+        if (value) _InterlockedIncrement(&value->m_uiRefCount);
         slot = value;
         if (previous) previous->DecRefCount();
     }
@@ -352,7 +348,7 @@ void BSShaderManager::Initialize()
     BSTextureDB_Demand("Textures\\Shared\\Cubemaps\\EyeCubeMap.dds", &eye, true, true, NiTexture_QLoadLevel(), false, true, false);
     if (!eye && BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject) {
         NiRefObject* fallback = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
-        _InterlockedIncrement((long*)&fallback->m_uiRefCount);
+        _InterlockedIncrement(&fallback->m_uiRefCount);
         eye = fallback;
     }
     Assign(BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject, eye);
@@ -377,7 +373,7 @@ void BSShaderManager::Initialize()
         BSShaderTextureSet** slot = static_cast<BSShaderTextureSet**>(BSShaderManager_DismembermentTextureArray.data) + index;
         if (slot) *slot = textures;
     }
-    if (retained && !_InterlockedDecrement((long*)&retained->m_uiRefCount)) eye->DeleteThis();
+    if (retained && !_InterlockedDecrement(&retained->m_uiRefCount)) eye->DeleteThis();
     scope.Leave();
 }
 }   // namespace ns_BSShaderManager_Initialize

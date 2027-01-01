@@ -2831,8 +2831,8 @@ void DrawableImage::addCommand(DICommand_CopyChannel* cmd)
             result2->m30 = cmd->SourceChannel;
             result2->m34 = cmd->DestChannel;
         }
-        unsigned char result4 = cmd->GetRenderCaps();
-        if ((result4 & 0x10) != 0)
+        unsigned char renderCaps = cmd->GetRenderCaps();
+        if ((renderCaps & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -3025,8 +3025,8 @@ void DrawableImage::addCommand(DICommand_Draw* cmd)
         {
             Scaleform_Render_DICommand_Draw_ctor(result2, cmd);
         }
-        unsigned char result4 = cmd->GetRenderCaps();
-        if ((result4 & 0x10) != 0)
+        unsigned char renderCaps = cmd->GetRenderCaps();
+        if ((renderCaps & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -3099,8 +3099,8 @@ void DrawableImage::addCommand(DICommand_FillRect* cmd)
         {
             Scaleform_Render_DICommand_FillRect_ctor_DICommand_FillRect(result2, cmd);
         }
-        unsigned char result4 = cmd->GetRenderCaps();
-        if ((result4 & 0x10) != 0)
+        unsigned char renderCaps = cmd->GetRenderCaps();
+        if ((renderCaps & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -3233,8 +3233,8 @@ void DrawableImage::addCommand(DICommand_GetColorBoundsRect* cmd)
         {
             Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DICommand_GetColorBoundsRect(result2, cmd);
         }
-        unsigned char result4 = cmd->GetRenderCaps();
-        if ((result4 & 0x10) != 0)
+        unsigned char renderCaps = cmd->GetRenderCaps();
+        if ((renderCaps & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -3367,8 +3367,8 @@ void DrawableImage::addCommand(DICommand_GetPixels* cmd)
         {
             Scaleform_Render_DICommand_GetPixels_ctor_DICommand_GetPixels(result2, cmd);
         }
-        unsigned char result4 = cmd->GetRenderCaps();
-        if ((result4 & 0x10) != 0)
+        unsigned char renderCaps = cmd->GetRenderCaps();
+        if ((renderCaps & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -3441,8 +3441,8 @@ void DrawableImage::addCommand(DICommand_Histogram* cmd)
         {
             Scaleform_Render_DICommand_Histogram_ctor_DICommand_Histogram(result2, cmd);
         }
-        unsigned char result4 = cmd->GetRenderCaps();
-        if ((result4 & 0x10) != 0)
+        unsigned char renderCaps = cmd->GetRenderCaps();
+        if ((renderCaps & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -3515,8 +3515,8 @@ void DrawableImage::addCommand(DICommand_HitTest* cmd)
         {
             Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(result2, cmd);
         }
-        unsigned char result4 = cmd->GetRenderCaps();
-        if ((result4 & 0x10) != 0)
+        unsigned char renderCaps = cmd->GetRenderCaps();
+        if ((renderCaps & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -3649,8 +3649,8 @@ void DrawableImage::addCommand(DICommand_Noise* cmd)
         {
             Scaleform_Render_DICommand_Noise_ctor_DICommand_Noise(result2, cmd);
         }
-        unsigned char result4 = cmd->GetRenderCaps();
-        if ((result4 & 0x10) != 0)
+        unsigned char renderCaps = cmd->GetRenderCaps();
+        if ((renderCaps & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -3723,8 +3723,8 @@ void DrawableImage::addCommand(DICommand_PaletteMap* cmd)
         {
             Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(result2, cmd);
         }
-        unsigned char result4 = cmd->GetRenderCaps();
-        if ((result4 & 0x10) != 0)
+        unsigned char renderCaps = cmd->GetRenderCaps();
+        if ((renderCaps & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -3797,8 +3797,8 @@ void DrawableImage::addCommand(DICommand_PerlinNoise* cmd)
         {
             Scaleform_Render_DICommand_PerlinNoise_ctor_DICommand_PerlinNoise(result2, cmd);
         }
-        unsigned char result4 = cmd->GetRenderCaps();
-        if ((result4 & 0x10) != 0)
+        unsigned char renderCaps = cmd->GetRenderCaps();
+        if ((renderCaps & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -3871,8 +3871,8 @@ void DrawableImage::addCommand(DICommand_PixelDissolve* cmd)
         {
             Scaleform_Render_DICommand_PixelDissolve_ctor(result2, cmd);
         }
-        unsigned char result4 = cmd->GetRenderCaps();
-        if ((result4 & 0x10) != 0)
+        unsigned char renderCaps = cmd->GetRenderCaps();
+        if ((renderCaps & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -3961,8 +3961,8 @@ void DrawableImage::addCommand(DICommand_Scroll* cmd)
             result2->m30 = cmd->X;
             result2->m34 = cmd->Y;
         }
-        unsigned char result4 = cmd->GetRenderCaps();
-        if ((result4 & 0x10) != 0)
+        unsigned char renderCaps = cmd->GetRenderCaps();
+        if ((renderCaps & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -4035,8 +4035,8 @@ void DrawableImage::addCommand(DICommand_SetPixel32* cmd)
         {
             Scaleform_Render_DICommand_SetPixel32_ctor_DICommand_SetPixel32(result2, cmd);
         }
-        unsigned char result4 = cmd->GetRenderCaps();
-        if ((result4 & 0x10) != 0)
+        unsigned char renderCaps = cmd->GetRenderCaps();
+        if ((renderCaps & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -4109,8 +4109,8 @@ void DrawableImage::addCommand(DICommand_SetPixels* cmd)
         {
             Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(result2, cmd);
         }
-        unsigned char result4 = cmd->GetRenderCaps();
-        if ((result4 & 0x10) != 0)
+        unsigned char renderCaps = cmd->GetRenderCaps();
+        if ((renderCaps & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -7458,9 +7458,9 @@ void* DICommand_HitTest::Scaleform_Render_DICommand_HitTest_ctor_Rect(DrawableIm
     this->SecondArea_y1 = value2;
     this->SecondArea_x2 = value4;
     this->SecondArea_y2 = value3;
-    int value6 = firstPoint->y;
+    int firstPointY = firstPoint->y;
     this->FirstPoint_x = firstPoint->x;
-    this->FirstPoint_y = value6;
+    this->FirstPoint_y = firstPointY;
     this->FirstThreshold = alphaThreshold;
     this->Result = result;
     this->SecondThreshold = 0;
@@ -7888,10 +7888,10 @@ void* Scaleform_Render_DICommand_PerlinNoise_ctor_DrawableImage(DICommand_Perlin
     apArg1->FractalNoise = fractal;
     apArg1->ChannelMask = channels;
     apArg1->GrayScale = grayScale;
-    apArg1->OffsetCount = ((unsigned int)offsetCount < 0x10 ? offsetCount : 0x10);
+    apArg1->OffsetCount = (offsetCount < 0x10 ? offsetCount : 0x10);
     if (offsetCount != 0)
     {
-        memcpy_2(&apArg1->m2c, offsets, ((unsigned __int64)(unsigned int)offsetCount) << 2);
+        memcpy_2(&apArg1->m2c, offsets, ((unsigned __int64)offsetCount) << 2);
     }
     return apArg1;
 }
@@ -8413,15 +8413,15 @@ uint64_t Scaleform_Render_DrawableImageContext_ctor(uint8_t* self, uint64_t cont
     *(uint64_t*)(self + 0x188) = (uint64_t)0;
     *(uint64_t*)(self + 0x190) = (uint64_t)0;
     *(uint64_t*)(self + 0x198) = (uint64_t)0;
-    *(uint64_t*)(self + 0x1a0) = *(uint64_t*)((uint8_t*)(uint8_t*)i);
-    *(uint64_t*)(self + 0x1a8) = *(uint64_t*)((uint8_t*)(uint8_t*)i + 0x8);
-    *(uint64_t*)(self + 0x1b0) = *(uint64_t*)((uint8_t*)(uint8_t*)i + 0x10);
-    *(uint64_t*)(self + 0x1b8) = *(uint64_t*)((uint8_t*)(uint8_t*)i + 0x18);
+    *(uint64_t*)(self + 0x1a0) = *(uint64_t*)((uint8_t*)i);
+    *(uint64_t*)(self + 0x1a8) = *(uint64_t*)((uint8_t*)i + 0x8);
+    *(uint64_t*)(self + 0x1b0) = *(uint64_t*)((uint8_t*)i + 0x10);
+    *(uint64_t*)(self + 0x1b8) = *(uint64_t*)((uint8_t*)i + 0x18);
     if ((uint64_t)(self + 0x38) != (uint64_t)0) {
         t0 = Scaleform_Memory_pGlobalHeap;
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
+        t1 = *(uint64_t*)((uint8_t*)t0);
         r2 = (uint64_t)((Scaleform::MemoryHeap *)t0)->GetAllocHeap(self);
-        t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x78);
+        t3 = *(uint8_t**)((uint8_t*)t1 + 0x78);
         r4 = Scaleform_Render_ContextImpl_Context_ctor((self + 0x38), (uint8_t*)r2);
         v0 = (self + 0x38);
         v1 = r4;
@@ -8432,9 +8432,9 @@ uint64_t Scaleform_Render_DrawableImageContext_ctor(uint8_t* self, uint64_t cont
     *(uint64_t*)(self + 0x30) = (uint64_t)v1;
     uint64_t t5 = Scaleform_Memory_pGlobalHeap;
     uint32_t h8 = 2;
-    uint64_t t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t5);
-    uint64_t r7 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x70))(t5, self, 0xf0, (uint8_t*)&h8);
-    uint8_t* t8 = *(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x70);
+    uint64_t t6 = *(uint64_t*)((uint8_t*)t5);
+    uint64_t r7 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)t6 + 0x70))(t5, self, 0xf0, (uint8_t*)&h8);
+    uint8_t* t8 = *(uint8_t**)((uint8_t*)t6 + 0x70);
     if (r7 != (uint64_t)0) {
         r9 = Scaleform_Render_DICommandQueue_ctor((uint8_t*)r7, self);
         v2 = r9;

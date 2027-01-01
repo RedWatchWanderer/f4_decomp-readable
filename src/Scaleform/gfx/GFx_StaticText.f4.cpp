@@ -1434,7 +1434,6 @@ namespace ns_Scaleform_GFx_StaticTextDef_Read {
 // (the game's body has no prevOffY / negative-Y-offset skip that 4.3.28 has; the listing was followed)
 
 namespace Scaleform {
-
 typedef unsigned char  UByte;
 typedef unsigned short UInt16;
 typedef short          SInt16;
@@ -1442,7 +1441,6 @@ typedef unsigned int   UInt32;
 typedef size_t         UPInt;
 
 namespace Render {
-
 template<class T> class __declspec(align(16)) Rect {
 public:
     T c[4];
@@ -1473,11 +1471,9 @@ template<class T> struct Point {
     const Point<T>& operator=(const Point<T>& pt) { SetPoint(pt); return *this; }
 };
 typedef Point<float> PointF;
-
 } // Render
 
 namespace GFx {
-
 enum TagType { Tag_DefineText = 11, Tag_DefineText2 = 33 };
 
 class Resource {
@@ -1698,7 +1694,7 @@ void StaticTextDef::Read(LoadProcess* p, TagType tagType)
     in->ReadRect(&TextRect);
 
     in->LogParse("  TextRect = { l: %f, t: %f, r: %f, b: %f }\n",
-        (float)TextRect.c[0], (float)TextRect.c[1], (float)TextRect.c[2], (float)TextRect.c[3]);
+        TextRect.c[0], TextRect.c[1], TextRect.c[2], TextRect.c[3]);
 
     in->ReadMatrix(&MatrixPriv);
 
@@ -1729,7 +1725,7 @@ void StaticTextDef::Read(LoadProcess* p, TagType tagType)
             break;
         }
 
-        if (lastRecordWasStyleChange == false)
+        if (!lastRecordWasStyleChange)
         {
             lastRecordWasStyleChange = true;
 
@@ -1799,6 +1795,5 @@ void StaticTextDef::Read(LoadProcess* p, TagType tagType)
         }
     }
 }
-
 }}
 }   // namespace ns_Scaleform_GFx_StaticTextDef_Read

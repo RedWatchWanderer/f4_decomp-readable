@@ -389,12 +389,12 @@ void TESResponse_Copy(int64_t self,int64_t apCopy)
   memcpy_s((void *)(self + 0x10), (size_t)(4), (const void *)(apCopy + 0x10), (size_t)(4));
   BSFixedStringCS_operator_assign((uint64_t)(self), (uint64_t)(apCopy));
   uint64_t value4 = TESResponse_GetSpeakerIdle((uint64_t)(apCopy));
-  TESResponse_SetSpeakerIdle((uint64_t)(self), (uint64_t)(value4));
+  TESResponse_SetSpeakerIdle((uint64_t)(self), value4);
   value4 = TESResponse_GetListenerIdle((uint64_t)(apCopy));
-  TESResponse_SetListenerIdle((uint64_t)(self), (uint64_t)(value4));
+  TESResponse_SetListenerIdle((uint64_t)(self), value4);
   ((fields::TESResponse *)self)->Data_uiPercent = ((fields::TESResponse *)apCopy)->Data_uiPercent;
   value4 = TESResponse_GetCameraPath((uint64_t)(apCopy));
-  TESResponse_SetCameraPath((uint64_t)(self), (uint64_t)(value4));
+  TESResponse_SetCameraPath((uint64_t)(self), value4);
   uint32_t value3 = (uint32_t)TESResponse_GetCameraTargetAlias((uint64_t)(apCopy));
   TESResponse_SetCameraTargetAlias((uint64_t)(self), (uint64_t)(value3));
   value3 = (uint32_t)TESResponse_GetCameraLocationAlias((uint64_t)(apCopy));
@@ -402,9 +402,9 @@ void TESResponse_Copy(int64_t self,int64_t apCopy)
   uint8_t stopOnSceneEnd = (uint8_t)TESResponse_GetStopOnSceneEnd((uint64_t)(apCopy));
   TESResponse_SetStopOnSceneEnd((uint64_t)(self), (uint64_t)(stopOnSceneEnd));
   value4 = TESResponse_GetVoiceSound((uint64_t)(apCopy));
-  TESResponse_SetVoiceSound((uint64_t)(self), (uint64_t)(value4));
+  TESResponse_SetVoiceSound((uint64_t)(self), value4);
   value4 = BGSKeyword_GetTypedKeywordByIndex((uint64_t)(0xf), (uint64_t)(((fields::TESResponse *)apCopy)->FaceArchetype_KeywordIndex));
-  uint16_t indexForTypedKeyword = (uint16_t)BGSKeyword_GetIndexForTypedKeyword((uint64_t)(value4), (uint64_t)(0xf));
+  uint16_t indexForTypedKeyword = (uint16_t)BGSKeyword_GetIndexForTypedKeyword(value4, (uint64_t)(0xf));
   ((fields::TESResponse *)self)->FaceArchetype_KeywordIndex = indexForTypedKeyword;
 }
 }   // namespace ns_TESResponse_Copy
@@ -2482,11 +2482,6 @@ bool TESResponse_GetAudioFullPath(TESResponse* owner, char* apDest, TESForm* apV
 
 // @f4 0x1406136f0  shared/tesforms/character/TESResponse.cpp:702
 namespace ns_TESResponse_KillSDM {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
-void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-
 template <class Pair> struct ScatterEntry {
   Pair value;
   ScatterEntry *next;
@@ -2522,9 +2517,7 @@ template <class Pair> struct ScatterTable {
       entry->clear();
   }
   static void freeMemory(void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 struct DialogueResponse;
@@ -2647,8 +2640,6 @@ bool BuildVoiceFilePath(const void* owner, char* apDest, const char* apDirPath, 
 namespace ns_ResponseWarn {
 extern unsigned char TESForm_RTTI_Type_Descriptor[];  // TESForm RTTI descriptor
 extern unsigned char TESTopicInfo_RTTI_Type_Descriptor[];  // TESTopicInfo RTTI descriptor
-extern unsigned char MemoryManager_Instance_cbuffer[];  // MemoryManager instance buffer
-extern unsigned int MemoryManager_Instance_uiinitFence;     // MemoryManager init fence
 
 // __RTDynamicCast  // src: PDB 1.10.155
 extern void* RTDynamicCast(void* object, int baseOffset, void* fromType, void* toType, int flags);
@@ -2656,10 +2647,6 @@ extern void* RTDynamicCast(void* object, int baseOffset, void* fromType, void* t
 extern void TESTopicInfo_GetInfoDisplayText(void* topicInfo, void* outText, bool fullText);
 // BSsprintf  // src: PDB 1.10.155
 extern int BSsprintf_char_uint64(char* buffer, unsigned __int64 size, const char* format, ...);
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(void* buffer, unsigned int* fence);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void* buffer, void* memory, bool align);
 
 struct TESForm {
     void* vtbl;
@@ -2722,9 +2709,7 @@ void ResponseWarn(const char* apTypeText, TESForm* apOwner, unsigned int auiID)
     char* allocated = infotext.pString;
     if (allocated != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, allocated, false);
+        MemoryManager::Instance().Deallocate(allocated, false);
     }
 }
 }   // namespace ns_ResponseWarn
@@ -3050,21 +3035,13 @@ TESIdleForm* TESForm_DefaultFormIDResolver_TESIdleForm_operator_call(Context* co
 
 // @f4 0x140616200
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BSTScatterTableDefaultKVStorage {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BSTScatterTableDefaultKVStorage(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3074,18 +3051,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BSTScatterTableDefau
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSCameraPath {
 struct BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr { char pad00[0x10]; BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCameraPath(BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* self, uint32_t flags) {
@@ -3101,18 +3068,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCameraPath(BSTScatterTableEnt
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BGSSoundDescriptorForm {
 struct BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr { char pad00[0x10]; BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BGSSoundDescriptorForm(BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* self, uint32_t flags) {
@@ -3128,18 +3085,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BGSSoundDescriptorFo
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESIdleForm {
 struct BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr { char pad00[0x10]; BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESIdleForm(BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* self, uint32_t flags) {
@@ -3153,13 +3100,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESIdleForm(BSTScatterTableEntry
 
 // @f4 0x140616340
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_bool {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct BSTScatterTableEntry_TESResponse_ptr_bool
 {
     const void* Key;
@@ -3174,11 +3114,7 @@ BSTScatterTableEntry_TESResponse_ptr_bool* BSTScatterTableEntry_TESResponse_ptr_
     pNext = 0;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3198,12 +3134,7 @@ class TESIdleForm;
 template BSTScatterTableEntry<TESResponse const*, TESIdleForm*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESResponse const*, TESIdleForm*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1406164d0  bscore/BSTScatterTable.h:1665
-class MemoryManager;
 class ArrayAllocator;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 template BSTScatterTableEntry<TESResponse const*, bool, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESResponse const*, bool, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1406166c0  bscore/BSTScatterTable.h:1666

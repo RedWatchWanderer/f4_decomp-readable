@@ -209,7 +209,7 @@ void ActorPackage_NullOut(uint8_t* self)
                 t5 = *(uint64_t *)&((fields::ActorPackage *)self)->pPackage;
                 *(uint64_t *)&((fields::ActorPackage *)self)->pPackage = (uint64_t)0;
                 if (t5 != (uint64_t)0) {
-                    ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5)))(t5, 1);
+                    ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t5)))(t5, 1);
                 }
             } else {
                 *(uint64_t *)&((fields::ActorPackage *)self)->pPackage = (uint64_t)0;
@@ -219,7 +219,7 @@ void ActorPackage_NullOut(uint8_t* self)
         }
     }
     if (*(uint64_t *)&((fields::ActorPackage *)self)->pData != (uint64_t)0) {
-        ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ActorPackage *)self)->pData)))(*(uint64_t *)&((fields::ActorPackage *)self)->pData, 1);
+        ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::ActorPackage *)self)->pData)))(*(uint64_t *)&((fields::ActorPackage *)self)->pData, 1);
     }
     ((uint64_t*)(self + 0x10))[0] = (uint64_t)0;
     *(uint32_t *)&((fields::ActorPackage *)self)->fPackageStartTime = 0xbf800000u;
@@ -475,7 +475,7 @@ void ActorPackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (pData != nullptr) {
         ActorPackageLoadFormBuffer loadGameBuffer;
         ActorPackageLoadFormBuffer_ctor_TESPackage(&loadGameBuffer, apLoadGameBuffer, pPackage);
-        ((::ActorPackageData *)pData)->InitLoadGame((ActorPackageLoadFormBuffer *)&loadGameBuffer);
+        ((::ActorPackageData *)pData)->InitLoadGame(&loadGameBuffer);
     }
 
     PackageLock.Unlock();
@@ -595,12 +595,10 @@ uint64_t TESPackage_QMaxSpeed(TESPackage*);
 
 void ActorPackage_ResetFlagsFromBasePackage(ActorPackage* self)
 {
-    TESPackage* value1 = self->pPackage;
-    const uint32_t value2 = value1->PackData.iPackFlags;
-    self->iModifiedPackageFlag = value2;
-    const uint16_t value4 = value1->PackData.iFOBehaviorFlags;
-    self->iModifiedInterruptFlag = static_cast<uint16_t>(static_cast<uint32_t>(value4));
-    const uint64_t callResult1 = TESPackage_QMaxSpeed(value1);
+    TESPackage* package = self->pPackage;
+    self->iModifiedPackageFlag = package->PackData.iPackFlags;
+    self->iModifiedInterruptFlag = static_cast<uint16_t>(static_cast<uint32_t>(package->PackData.iFOBehaviorFlags));
+    const uint64_t callResult1 = TESPackage_QMaxSpeed(package);
     self->ucPreferredSpeed = static_cast<uint8_t>(callResult1);
 }
 

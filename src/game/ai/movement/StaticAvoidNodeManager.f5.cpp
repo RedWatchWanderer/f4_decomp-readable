@@ -8,6 +8,7 @@
 #include <new>
 #include "types/BSNavmeshInfo.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
 // @f4 0x140f4d4a0  game/ai/movement/StaticAvoidNodeManager.cpp:120
 namespace ns_StaticAvoidNodeManager_AddAvoidNode {
@@ -50,10 +51,6 @@ class StaticAvoidNodeManager {
   public:
     virtual void AddAvoidNode(BSPathingLocation &, float, unsigned);
 };
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
 extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
 extern bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor(void *, BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr *, unsigned, const BSNavmeshInfo *const &,
                           StaticAvoidNodeArray *const &, void *);
@@ -98,9 +95,7 @@ void StaticAvoidNodeManager::AddAvoidNode(BSPathingLocation &arLocation, float a
     if (found)
         cached = parray;
     else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void *memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(StaticAvoidNodeArray), 0, false);
+        void *memory = MemoryManager::Instance().Allocate(sizeof(StaticAvoidNodeArray), 0, false);
         StaticAvoidNodeArray *fresh = static_cast<StaticAvoidNodeArray *>(memory);
         if (fresh) {
             BSTArrayHeapAllocator_ctor(&fresh->allocator);

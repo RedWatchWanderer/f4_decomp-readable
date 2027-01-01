@@ -13,6 +13,8 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "BSTObjectArena.h"
+#include "MemoryManager.h"
 
 // @f4 0x14270a430  bsscript/BSScriptErrorLogger.cpp:101
 namespace ns_BSScript_ErrorLogger_GetThreadWarningCount {
@@ -130,26 +132,6 @@ uint32_t ErrorLogger::BSScript_ErrorLogger_GetThreadWarningCount()
 
 // @f4 0x14270a780  bsscript/BSScriptErrorLogger.cpp:188
 namespace ns_BSScript_ErrorLogger_Reset {
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-
 template<class K, class V> struct BSTScatterTableDefaultKVStorage {
     K key;
     V value;
@@ -242,7 +224,7 @@ void BSScript::ErrorLogger::Reset()
             }
         }
         void* memory = table.pTable;
-        MemoryManager::GetSingleton().Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
         table.uiSize = 0;
         table.pTable = 0;
     } else {
@@ -558,73 +540,6 @@ public:
 };
 
 
-template <class T, class Alloc, unsigned N>
-class BSTObjectArena : public Alloc {
-public:
-  struct Page {
-    T cBuffer[N];
-    Page *pNext;
-  };
-  struct iterator {
-    T *cur;
-    Page *page;
-    iterator() {}
-    iterator(T *c, Page *p) : cur(c), page(p) {}
-    bool operator!=(const iterator &o) const { return cur != o.cur; }
-    T &operator*() const { return *cur; }
-    void operator++() {
-      ++cur;
-      if (cur >= page->cBuffer + N) {
-        page = page->pNext;
-        if (page)
-          cur = page->cBuffer;
-      }
-    }
-  };
-  Page *pHead, **ppTail, *pCurr, *pAvail;
-  T *pCurrAddPos, *pCurrHeadPos;
-  unsigned Size;
-  BSTObjectArena()
-      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
-        Size(0) {}
-  ~BSTObjectArena();
-  T *EndCursor() {
-    T *e = pCurrAddPos;
-    if (pCurr && e >= pCurr->cBuffer + N) {
-      Page *n = pCurr->pNext;
-      if (n)
-        e = n->cBuffer;
-    }
-    return e;
-  }
-  iterator end() { return iterator(EndCursor(), 0); }
-  iterator begin() {
-    return pCurrHeadPos == pCurrAddPos ? iterator(EndCursor(), 0)
-                         : iterator(pHead ? pCurrHeadPos : 0, pHead);
-  }
-  __forceinline void append(const T &line) {
-    if (!pCurr || pCurrAddPos == pCurr->cBuffer + N) {
-      Page *page = pAvail;
-      if (page)
-        pAvail = page->pNext;
-      else
-        page = static_cast<Page *>(this->Allocate(sizeof(Page)));
-      if (page) {
-        page->pNext = 0;
-        *ppTail = page;
-        ppTail = &page->pNext;
-        pCurr = page;
-      } else
-        pCurr = 0;
-      pCurrAddPos = reinterpret_cast<T *>(pCurr);
-      pCurrHeadPos = pCurrHeadPos ? pCurrHeadPos : pCurrAddPos;
-    }
-    ++Size;
-    T *slot = pCurrAddPos++;
-    if (slot)
-      new (slot) T(line);
-  }
-};
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> StackTrace;
 
 extern __declspec(thread) unsigned etMemContextS;
@@ -692,14 +607,14 @@ void FormatError(Stack *apStack, const char *asText,
     }
     StackTrace kstackTrace;
     if (!apStack)
-      kstackTrace.append(sEmptyStackTraceC_BSScriptErrorLogger);
+      kstackTrace.Add(sEmptyStackTraceC_BSScriptErrorLogger);
     else
       BSScript_Stack_ConvertToStackTrace(apStack, &kstackTrace);
     size_t uicurStrLen = strlen(apOut);
     size_t limit = auiStringSize - uiTruncatedStackMsgLenC;
     bool full = uicurStrLen >= limit;
-    StackTrace::iterator it = kstackTrace.begin();
-    StackTrace::iterator end = kstackTrace.end();
+    StackTrace::Iterator it = kstackTrace.begin();
+    StackTrace::Iterator end = kstackTrace.end();
     for (; it != end; ++it) {
       uicurStrLen += 2;
       full = uicurStrLen >= limit;

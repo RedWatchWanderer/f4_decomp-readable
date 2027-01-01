@@ -117,17 +117,17 @@ void hknpConvexConvexCollisionDetector::destructAndKillJacobian(
 void hknpConvexConvexCollisionDetector_destructCollisionCache(uint8_t *self,uint8_t *tl, uint8_t *sharedData,uint8_t *cacheToDestruct, uint8_t *childCdCacheStream,uint8_t *childCdCacheStreamPpu, uint8_t *cdBodyA,uint8_t *cdBodyB,uint32_t reason)
 {
     struct { uint32_t v; } w_v1;
-    uint32_t *v2;
+    uint32_t *modifierManager;
     int64_t *v3;
     uint32_t *v4;
     int index;
 
-    if (2 < (uint8_t)cacheToDestruct[9]) {
+    if (2 < cacheToDestruct[9]) {
         w_v1.v = *(uint32_t *)(cacheToDestruct + 0x24);
-        v2 = *(uint32_t **)(tl + 0x30);
-        if ((*v2 & w_v1.v) != 0) {
+        modifierManager = *(uint32_t **)(tl + 0x30);
+        if ((*modifierManager & w_v1.v) != 0) {
             index = 0;
-            v4 = v2;
+            v4 = modifierManager;
             do {
                 if ((v4[2] & w_v1.v) != 0) {
                     v3 = *(int64_t **)(v4 + 4);
@@ -135,7 +135,7 @@ void hknpConvexConvexCollisionDetector_destructCollisionCache(uint8_t *self,uint
                 }
                 ++index;
                 v4 += 4;
-            } while (index < (int)v2[1]);
+            } while (index < (int)modifierManager[1]);
         }
     }
 }
@@ -165,11 +165,11 @@ void hknpManifoldCollisionCache::_fireManifoldDestroyed(hknpSimulationThreadCont
     uint32_t *v4;
     int index;
 
-    uint32_t *v2 = *(uint32_t **)(a1 + 0x30);
+    uint32_t *modifierManager = *(uint32_t **)(a1 + 0x30);
     w_v1.v = *(uint32_t *)(self + 0x24);
-    if ((*v2 & w_v1.v) != 0) {
+    if ((*modifierManager & w_v1.v) != 0) {
         index = 0;
-        v4 = v2;
+        v4 = modifierManager;
         do {
             if ((v4[2] & w_v1.v) != 0) {
                 v3 = *(int64_t **)(v4 + 4);
@@ -177,7 +177,7 @@ void hknpManifoldCollisionCache::_fireManifoldDestroyed(hknpSimulationThreadCont
             }
             ++index;
             v4 += 4;
-        } while (index < (int)v2[1]);
+        } while (index < (int)modifierManager[1]);
     }
 }
 }   // namespace ns_hknpManifoldCollisionCache_fireManifoldDestroyed_hknpConvexConvexCollisionDetector

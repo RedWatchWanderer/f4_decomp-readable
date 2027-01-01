@@ -221,11 +221,8 @@ public:
 	virtual ~Type3_28();
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* GuardActorPackageData_vftable[];
 void PackageTarget_dtor(unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 void ActorPackageData_dtor(GuardActorPackageData*);
 
 void GuardActorPackageData_dtor(GuardActorPackageData* apThis)
@@ -235,11 +232,7 @@ void GuardActorPackageData_dtor(GuardActorPackageData* apThis)
 	if (u302)
 	{
 	PackageTarget_dtor(u302);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u302, false);
+	MemoryManager::Instance().Deallocate((void*)u302, false);
 	}
 	IAIWorldLocation* p202 = apThis->pWarnAndAttackArea;
 	apThis->pSuspiciousOf = 0;
@@ -710,11 +703,6 @@ uint32_t GuardPackage_lambda_9c1c5d6b_operator_call(Functor* self, Form** arEqui
 
 // @f4 0x140f572c0
 namespace ns_GuardActorPackageData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class GuardActorPackageData;
 
 void GuardActorPackageData_dtor(GuardActorPackageData* object);  // GuardActorPackageData's destructor
@@ -725,10 +713,7 @@ void* ScalarDeletingDestructor(GuardActorPackageData* object, unsigned int flags
 {
     GuardActorPackageData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -736,11 +721,6 @@ void* ScalarDeletingDestructor(GuardActorPackageData* object, unsigned int flags
 
 // @f4 0x140f57320
 namespace ns_GuardPackageData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVTESPackageData@@)
 class TESPackageData {
 public:
@@ -761,10 +741,7 @@ void* GuardPackageData::ScalarDeletingDestructor(unsigned int flags)
 {
     this->GuardPackageData::~GuardPackageData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

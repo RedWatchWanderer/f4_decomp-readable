@@ -1,4 +1,6 @@
 // Functions of game/interface/menus/TerminalMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRINGCS_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRINGCS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "shared/BlockPool.h"
@@ -10,68 +12,14 @@
 #include "shared/QueueNode.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "BSTScatterTable.h"
+#include "types/BSFixedStringCS.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140bd3040  bscore/BSTObjectArena.h:105
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_BSFixedStringCS(NodeQueue* queue, bool release)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (release)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
+template void BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140bd30d0  bscore/BSTObjectArena.h:72
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
+template void* BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x140bd3170  game/interface/menus/TerminalMenu.cpp:145
 struct Object;
@@ -184,8 +132,7 @@ void HolotapeMenuItemHandler_SetActiveHolotape()
     __int64 menu;
     BGSTerminal_MenuItem_SetDisplayResult();
     void* result2 = BSFixedString_ctor_char(&text, "SetHolotapeButtonText");
-    void* result3 = BSFixedString_ctor_char(&menu, "TerminalMenuButtons");
-    BSUIMessageData_SendUIStringMessage(result3, UIMT_USER_EVENT, result2);
+    BSUIMessageData_SendUIStringMessage(BSFixedString_ctor_char(&menu, "TerminalMenuButtons"), UIMT_USER_EVENT, result2);
     BSFixedString_dtor(&menu);
     BSFixedString_dtor(&text);
 }
@@ -275,30 +222,4 @@ void BSTArrayInternal_SwapItems_HackingGame_WordMapping_16_Swap(HackingGame::Wor
 }   // namespace ns_BSTArrayInternal_SwapItems_HackingGame_WordMapping_16_Swap
 
 // @f4 0x140bd3760  bscore/BSTObjectArena.h:555
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
+template BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::begin() const;

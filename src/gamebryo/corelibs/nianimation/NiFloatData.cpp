@@ -209,7 +209,7 @@ void NiFloatData::ReplaceAnim(NiFloatKey * pkKeys, unsigned int uiNumKeys, NiAni
         (*(void (**)(int64_t))(&NiAnimationKey_ms_deletes + (int64_t)*(int *)(self + 0x20) * 8))(*(int64_t *)(self + 0x18));
     }
     if (!(((a1 == nullptr) || (uiNumKeys == 0)) || (a3 == 0))) {
-        w_NVar1.v = *(uint8_t *)(&NiAnimationKey_ms_keysizes + (int)a3);
+        w_NVar1.v = *(&NiAnimationKey_ms_keysizes + (int)a3);
         *(uint32_t *)(self + 0x10) = uiNumKeys;
         *(uint8_t **)(self + 0x18) = a1;
         *(uint32_t *)(self + 0x20) = a3;
@@ -349,12 +349,9 @@ void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
     }
     if (m_uiNumKeys != 0)
     {
-        int value2 = m_uiNumKeys;
-        void* value3 = m_pkKeys;
-        int value4 = m_eType;
         pkNewKeys = 0;
         uiNewNumKeys = 0;
-        NiAnimationKey_CopySequence(0, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
+        NiAnimationKey_CopySequence(0, m_eType, m_pkKeys, m_uiNumKeys, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiFloatData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m_pObject != (void*)value8)

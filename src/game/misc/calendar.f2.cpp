@@ -330,12 +330,12 @@ int FindTimeSpanForHour(float afHour, __int64 unused, int value)
     float f;
     float f2;
     __int64 ptr = pGSTimeSpan_2_pEnd;
-    __int64 ptr2 = pGSTimeSpan_0_pStart;
-    unsigned int result = value | (unsigned int)-1;
+    __int64 start = pGSTimeSpan_0_pStart;
+    unsigned int eretspan = value | (unsigned int)-1;
     int i = 0;
     __int64 cursor = (__int64)pGSTimeSpan_0_pEnd;
     again:
-    if (result == -1) {
+    if (eretspan == -1) {
         if (i >= 0) {
             f = (float)0;
             f2 = (float)0;
@@ -343,12 +343,12 @@ int FindTimeSpanForHour(float afHour, __int64 unused, int value)
                 f = *(float*)((char*)*(__int64*)(cursor - 8) + 8);
                 f2 = *(float*)((char*)*(__int64*)cursor + 8);
             } else if (i == 8) {
-                f = *(float*)(ptr2 + 8);
+                f = *(float*)(start + 8);
                 f2 = *(float*)(ptr + 8);
             } else {
                 if (i != 9) goto done2;
                 f = *(float*)(ptr + 8);
-                f2 = *(float*)(ptr2 + 8);
+                f2 = *(float*)(start + 8);
             }
             if (!(f2 <= f)) {
                 if (afHour < f) goto done4;
@@ -358,12 +358,12 @@ int FindTimeSpanForHour(float afHour, __int64 unused, int value)
             done2:
             if (!(afHour >= f) && afHour >= f2) goto done4;
             done3:
-            result = i;
+            eretspan = i;
         }
         done4:
         ++i;
         cursor += 24;
         if (i < 7) goto again;
     }
-    return result;
+    return eretspan;
 }

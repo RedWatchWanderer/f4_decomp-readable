@@ -286,9 +286,6 @@ void PlayerCamera::PlayerCamera_dtor(){
 // @f4 0x141248ee0  game/ai/camera/PlayerCamera.cpp:248
 namespace ns_PlayerCamera_SetCameraRoot {
 class TESCamera;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
 extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
@@ -342,9 +339,7 @@ public:
   unsigned uiID;
   TESCameraState(TESCamera *owner, unsigned state) : rCamera(owner), uiID(state) {}
   static void *operator new(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   static void operator delete(void *);
 };
@@ -1370,11 +1365,11 @@ void PlayerCamera::StartFurnitureMode(const TESObjectREFR *apFurnitureREFR) {
     return;
   if (currentState.pPtr && currentState.pPtr == CameraStatesA[7].pPtr)
     return;
-  TESFurniture *pFurniture =
+  TESFurniture *pfurniture =
       bFurniture ? static_cast<TESFurniture *>(apFurnitureREFR->data_pObjectReference) : 0;
   FurnitureCameraState *pstate =
       reinterpret_cast<FurnitureCameraState *>(CameraStatesA[9].pPtr);
-  if (bFurniture && pFurniture->IsWorkbench(apFurnitureREFR)) {
+  if (bFurniture && pfurniture->IsWorkbench(apFurnitureREFR)) {
     TESCameraState *pWorkbenchState = CameraStatesA[8].pPtr;
     if (currentState.pPtr && currentState.pPtr == CameraStatesA[6].pPtr) {
       TempReturnStatesA.BSTArray_Add_PlayerCamera(pWorkbenchState);
@@ -3052,7 +3047,7 @@ class PlayerCamera : public TESCamera
 public:
     void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
     static void RestoreReferenceCollisionGroup(TESObjectREFR& arRef, unsigned int auiGroup);
-    void SetAllowAutoVanityMode(bool ab) { if (ab) bAllowAutoVanityMode = bDisableAutoVanityMode_G.uValue.b == false; else bAllowAutoVanityMode = false; }
+    void SetAllowAutoVanityMode(bool ab) { if (ab) bAllowAutoVanityMode = !bDisableAutoVanityMode_G.uValue.b; else bAllowAutoVanityMode = false; }
 
     unsigned char pad_0038[0x64 - 0x38];
     BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > hCameraTarget;   // 0x64

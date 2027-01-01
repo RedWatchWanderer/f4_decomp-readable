@@ -707,14 +707,9 @@ extern void NavMeshInfoMap_RemoveInfoFromCellKeyMap(NavMeshInfoMap *self,
                           class BSNavmeshInfo *apNavMeshInfo);
 extern class TESFile *TESForm_GetFile(TESForm const *self, int aiIndex);
 extern bool TESFile_GetMaster(TESFile const *self);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem,
-                          bool abAlignmentRequired);
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock *self);
 
 extern __declspec(thread) unsigned etMemContextS;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 struct MemoryContext {
   unsigned previous;
   MemoryContext() : previous(etMemContextS) { etMemContextS = 73; }
@@ -763,9 +758,7 @@ class NavMeshInfo : public BSNavmeshInfo {
 public:
   ~NavMeshInfo();
   static void operator delete(void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 struct BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr {

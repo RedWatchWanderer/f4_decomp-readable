@@ -7,14 +7,11 @@
 #include "shared/ScriptParameter.h"
 #include "shared/ScriptTypeInfo.h"
 #include "shared/ScriptVirtualMachine.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413e5ea0  game/script/bindings/BGSScrollItemBindings.cpp:182
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
 void GameScript_latentMem_Scroll_Cast();
 void* BSScript_NativeFunction2_ctor_ScrollItem(void* obj, const char* fnName, const char* clsName, void (*cb)(), void* vmHolder);
 extern void* BSScript_NativeLatentFunction2_vftable_ScrollItem[];
@@ -71,10 +68,7 @@ struct VMHolder {
 // src: PC_PDB_2019 0x1413e5ea0
 void BindScrollItemToScript(VMHolder* holder) {
     AutoTag guard(0x17);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (obj0) {
         BSScript_NativeFunction2_ctor_ScrollItem(obj0, "Cast", "Scroll", &GameScript_latentMem_Scroll_Cast, holder);
         obj0->vtbl = BSScript_NativeLatentFunction2_vftable_ScrollItem;

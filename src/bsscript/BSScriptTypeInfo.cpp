@@ -298,7 +298,7 @@ int64_t * BSScript_TypeInfo_GetArrayStructTypeInfo(uint64_t * __restrict self)
 
   uint32_t u1 = (int32_t)*self;
   if (((u1 - 0xb <= 6) || (u1 >= 0x12 && ((u1 & 1) != 0))) && (u1 >= 0x12)) {
-    if (((unsigned int)((unsigned int)*self) - 0xb <= 6) || (pl3 = (int64_t *)*self, 0 != ((uint64_t)pl3 & 1))) {
+    if (((unsigned int)*self - 0xb <= 6) || (pl3 = (int64_t *)*self, 0 != ((uint64_t)pl3 & 1))) {
       pl3 = (int64_t *)(*self & 0xfffffffffffffffe);
     }
     if ((int64_t *)0x0 != pl3) {
@@ -343,18 +343,11 @@ void* std_move_BSScript_IComplexType(void* object)
 // @f4 0x1426fcdf0
 namespace ns_BSScript_IComplexType_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSScript_IComplexType_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSScript_IComplexType_scalar_deleting_dtor(void** self, uint32_t flags) {

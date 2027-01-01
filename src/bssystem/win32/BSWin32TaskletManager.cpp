@@ -14408,11 +14408,6 @@ bool BSWin32TaskletManager_IsTaskletThread_Object::BSWin32TaskletManager_IsTaskl
 }
 
 // @f4 0x141b6bef0  bssystem/win32/BSWin32TaskletManager.cpp:117
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class BSWin32TaskletManager;
 class BSWin32Tasklet;
@@ -14422,10 +14417,7 @@ BSWin32Tasklet* BSWin32TaskletGroupData_ctor(void* memory);  // the tasklet's co
 // tasklet on the engine heap, stores it in the result and says whether that worked.
 bool BSWin32TaskletManager_CreateTaskGroupData(BSWin32TaskletManager* manager, BSWin32Tasklet** result)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
     BSWin32Tasklet* pData = memory ? BSWin32TaskletGroupData_ctor(memory) : 0;
     *result = pData;
     return pData != 0;
@@ -14851,10 +14843,6 @@ BSTaskletManager* BSTaskletManager_ctor(BSTaskletManager* apThis)
 }   // namespace ns_BSTaskletManager_ctor
 
 // @f4 0x141b6c4c0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class BSTaskletManager;
 
@@ -14866,10 +14854,7 @@ void* ScalarDeletingDestructor(BSTaskletManager* object, unsigned int flags)
 {
     BSTaskletManager_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14887,13 +14872,9 @@ struct BSWin32TaskletManager
     void* StartSemaphore; // +0x4a8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSWin32TaskletManager_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
 extern "C" __declspec(dllimport) void* __stdcall DeleteCriticalSection(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTaskletManager_dtor(void*);
 
 void* BSWin32TaskletManager_scalar_deleting_dtor(BSWin32TaskletManager* apArg1, int apArg2)
@@ -14904,11 +14885,7 @@ void* BSWin32TaskletManager_scalar_deleting_dtor(BSWin32TaskletManager* apArg1, 
     BSTaskletManager_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

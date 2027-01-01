@@ -2062,8 +2062,8 @@ uint32_t Scaleform_Render_Tessellator_GetMeshTriangleCount_Table::Scaleform_Rend
 // @f4 0x1423731f0  Scaleform/render/Render_Tessellator.h:285
 uint32_t Scaleform_Render_Tessellator_GetMeshVertexCount(uint64_t self, uint64_t meshIdx)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x378);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((static_cast<uint64_t>(static_cast<uint32_t>(meshIdx)) >> 4) * 8));
+    const uint64_t pages = *reinterpret_cast<const uint64_t*>(self + 0x378);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pages + ((static_cast<uint64_t>(static_cast<uint32_t>(meshIdx)) >> 4) * 8));
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + (static_cast<uint64_t>((static_cast<uint32_t>(meshIdx) & 15)) * 0x1c) + 0x18);
     return value3;
 }
@@ -3551,11 +3551,11 @@ extern "C" void Scaleform_Render_Tessellator_SetEdgeAAWidth(Tessellator* self, f
     self->EdgeAAWidth = w;
     if (w > 0.0f)
     {
-        *(uint8_t*)&self->unk3b4[0] = 1;
+        *&self->unk3b4[0] = 1;
     }
     else
     {
-        *(uint8_t*)&self->unk3b4[0] = 0;
+        *&self->unk3b4[0] = 0;
     }
 }
 }   // namespace ns_Scaleform_Render_Tessellator_SetEdgeAAWidth
@@ -11563,7 +11563,6 @@ void Scaleform::Render::Tessellator::growMonotone(
 namespace ns_Scaleform_Render_Tessellator_monotonize {
 namespace Scaleform {
 namespace Render {
-
 struct LinearHeap;
 
 template <typename T>
@@ -11687,7 +11686,6 @@ struct Tessellator : TessBase // src: PC_PDB_2019 0x14237e810
 private:
     void monotonize();
 };
-
 } // namespace Render
 } // namespace Scaleform
 
@@ -11743,8 +11741,8 @@ void Tessellator::monotonize()
             int64_t vertexOffset = scanbeamPages[scanIndex >> 4][scanIndex & 0xF] & 0xF;
             SrcVertexType* vertexPage = SrcVertices.Pages[
                 static_cast<uint64_t>(scanbeamPages[scanIndex >> 4][scanIndex & 0xF]) >> 4];
-            if (static_cast<float>(vertexPage[vertexOffset].y - previousY) >
-                static_cast<float>(static_cast<float>(fabs(static_cast<double>(vertexPage[vertexOffset].y))) * Epsilon))
+            if ((vertexPage[vertexOffset].y - previousY) >
+                (static_cast<float>(fabs(static_cast<double>(vertexPage[vertexOffset].y))) * Epsilon))
             {
                 uint64_t outputPage = writeIndex >> 4;
                 uint64_t outputOffset = writeIndex++ & 0xF;
@@ -13908,9 +13906,9 @@ void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m
     if (value1 != 0xffffffffu) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x2f8);
         if (value1 == (value2 - 1)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x2f8);
-            if (value3 != 0) {
-                *reinterpret_cast<uint64_t*>(self + 0x2f8) = (value3 - 1);
+            const uint64_t monoVerticesSize = *reinterpret_cast<const uint64_t*>(self + 0x2f8);
+            if (monoVerticesSize != 0) {
+                *reinterpret_cast<uint64_t*>(self + 0x2f8) = (monoVerticesSize - 1);
                 const uint32_t value5 = *reinterpret_cast<const uint32_t*>(m + 0xc);
                 const uint32_t value6 = *reinterpret_cast<const uint32_t*>(m + 0x10);
                 *reinterpret_cast<uint32_t*>(m + 0x10) = 0xffffffffu;
@@ -13939,18 +13937,18 @@ void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m
             *reinterpret_cast<uint64_t*>(value10 + ((static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value4)) & 15)) + static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value4)) & 15))) * 8) + 0x8) = 0;
             return;
         }
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(m + 0xc);
+        const uint32_t monoVerticesSize = *reinterpret_cast<const uint32_t*>(m + 0xc);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(m + 0x10);
         *reinterpret_cast<uint32_t*>(m + 0x10) = 0xffffffffu;
-        *reinterpret_cast<uint32_t*>(m + 0x8) = value3;
+        *reinterpret_cast<uint32_t*>(m + 0x8) = monoVerticesSize;
         *reinterpret_cast<uint32_t*>(m + 0xc) = value4;
-        if (value3 == 0xffffffffu) {
+        if (monoVerticesSize == 0xffffffffu) {
             *reinterpret_cast<uint64_t*>(m) = 0;
             return;
         }
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x310);
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + ((static_cast<uint64_t>(value3) >> 4) * 8));
-        *reinterpret_cast<uint64_t*>(value9 + ((static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value3)) & 15)) + static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value3)) & 15))) * 8) + 0x8) = 0;
+        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + ((static_cast<uint64_t>(monoVerticesSize) >> 4) * 8));
+        *reinterpret_cast<uint64_t*>(value9 + ((static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(monoVerticesSize)) & 15)) + static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(monoVerticesSize)) & 15))) * 8) + 0x8) = 0;
         return;
     }
 }
@@ -13981,12 +13979,12 @@ void Scaleform_Render_Tessellator_replaceMonotone_PendingEndType(uint64_t self,P
   if (style != 0) {
     destination4 = pe->monotone;
     if (destination4 == 0) {
-      startMonotone = reinterpret_cast<uint64_t>(Scaleform_Render_Tessellator_startMonotone((uint64_t)(self),(uint32_t)(style)));
+      startMonotone = reinterpret_cast<uint64_t>(Scaleform_Render_Tessellator_startMonotone(self,style));
       pe->monotone = reinterpret_cast<MonotoneType*>(startMonotone);
       return;
     }
     if ((static_cast<int>(destination4->style) != style) && (destination4->start != 0)) {
-      destination3 = Scaleform_Render_Tessellator_startMonotone((uint64_t)(self),(uint32_t)(style));
+      destination3 = Scaleform_Render_Tessellator_startMonotone(self,style);
       value1 = pe->monotone;
       destination3->start = value1->start;
       reinterpret_cast<uint64_t*>(destination3)[1] = reinterpret_cast<uint64_t*>(value1)[1];

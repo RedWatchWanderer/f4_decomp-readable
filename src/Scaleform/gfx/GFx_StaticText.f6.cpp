@@ -1702,7 +1702,7 @@ StaticTextCharacter::StaticTextCharacter(StaticTextDef* pdef,
             glyph.SetIndex(prec->Glyphs[i].GlyphIndex);
             glyph.SetAdvance((int)prec->Glyphs[i].GlyphAdvance);
             advanceAccum += (int)prec->Glyphs[i].GlyphAdvance;
-            glyph.SetFontSize((float)TwipsToPixels(prec->TextHeight));
+            glyph.SetFontSize(TwipsToPixels(prec->TextHeight));
             if (i == 0)
             {
                 gins.AddFont(pfontHandle);

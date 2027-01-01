@@ -309,14 +309,14 @@ struct TESObjectREFR
 // src: PC_PDB_2019 0x14047e9e0
 float TESObjectREFR::GetEndDistanceCap() const
 {
-    float result = 0.0f;
+    float fval = 0.0f;
     if (data.pObjectReference->cFormType == LIGH_ID)
     {
-        result = spExtraList->GetLightEndDistanceCap();
-        if (result == 0.0f)
-            result = GetRadius();
+        fval = spExtraList->GetLightEndDistanceCap();
+        if (fval == 0.0f)
+            fval = GetRadius();
     }
-    return result;
+    return fval;
 }
 }   // namespace ns_TESObjectREFR_GetEndDistanceCap
 
@@ -345,14 +345,14 @@ struct Holder
 // the source reports none.
 float TESObjectREFR_GetLightSpotNearClip(Holder* self)
 {
-    float result = 0.0f;
+    float fval = 0.0f;
     if (self->data_pObjectReference->cFormType == 0x22)
     {
-        result = ExtraDataList_GetLightSpotNearClip(self->spExtraList);
-        if (result == 0.0f)
-            result = self->data_pObjectReference->value;
+        fval = ExtraDataList_GetLightSpotNearClip(self->spExtraList);
+        if (fval == 0.0f)
+            fval = self->data_pObjectReference->value;
     }
-    return result;
+    return fval;
 }
 
 // @f4 0x14047ec50  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1674

@@ -189,7 +189,7 @@ bool BSFile::ChangeBufferSize(unsigned __int64 auiNewSize)
     uint8_t *self = (uint8_t *)this;
     uint32_t v2;
 
-    uint64_t v3 = (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x58)))(self);
+    uint64_t v3 = (**(vfunc_t **)(*(int64_t *)self + 0x58))(self);
     if (v3 < 0x2800) {
         v3 = 0x2800;
     }

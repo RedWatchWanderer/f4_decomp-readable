@@ -243,7 +243,7 @@ int hkxAttributeGroup_findAttributeIndexByName(int64_t self,uint64_t name)
   if (0 < ((fields::hkxAttributeGroup *)self)->m_attributes_m_size) {
     index2 = 0;
     do {
-      strCasecmp = (int)hkString_strCasecmp((uint64_t)(*(uint64_t *)(index2 + *(int64_t *)&((fields::hkxAttributeGroup *)self)->m_attributes_m_data) & 0xfffffffffffffffe), (uint64_t)(name));
+      strCasecmp = (int)hkString_strCasecmp(*(uint64_t *)(index2 + *(int64_t *)&((fields::hkxAttributeGroup *)self)->m_attributes_m_data) & 0xfffffffffffffffe, name);
       if (strCasecmp == 0) {
         return index;
       }

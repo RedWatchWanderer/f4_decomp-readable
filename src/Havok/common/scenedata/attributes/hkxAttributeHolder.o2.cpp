@@ -24,7 +24,7 @@ uint64_t * hkxAttributeHolder_findAttributeGroupByName(int64_t self,int64_t name
     do {
       value5 = (uint64_t *)(*(int64_t *)&((fields::hkxAttributeHolder *)self)->m_attributeGroups_m_data + index2);
       value2 = *value5 & 0xfffffffffffffffe;
-      if ((value2 != 0) && (value1 = (int)hkString_strCasecmp((uint64_t)(value2), (uint64_t)(name)), value1 == 0)) {
+      if ((value2 != 0) && (value1 = (int)hkString_strCasecmp(value2, (uint64_t)(name)), value1 == 0)) {
         return value5;
       }
       ++index;

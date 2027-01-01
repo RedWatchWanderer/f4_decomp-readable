@@ -91,9 +91,9 @@ void Perks_dtor(Perks* self)
     BSTArrayBase_dtor((uint64_t)(value1 + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
   value1 = (int64_t *)self->pTemporaryPerksA;
   if ((value1 != nullptr) && (*value1 != 0)) {
@@ -109,9 +109,9 @@ void Perks_dtor(Perks* self)
     BSTArrayBase_dtor((uint64_t)(value1 + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
   value1 = (int64_t *)self->pPermanentPerksA;
   if ((value1 != nullptr) && (*value1 != 0)) {
@@ -127,9 +127,9 @@ void Perks_dtor(Perks* self)
     BSTArrayBase_dtor((uint64_t)(value1 + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
 }
 }   // namespace ns_Perks_dtor
@@ -139,24 +139,6 @@ namespace ns_Perks_AddPerk {
 class BGSPerk;
 class PerkRankData;
 class ReferenceCountedPerk;
-
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* initState);
-};
 
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -209,7 +191,7 @@ void Perks::AddPerk(Actor& arOwner, BGSPerk* apPerk, unsigned char acRank)
     typedef BSTArray<BGSPerk*> PerkArray;
     PerkArray* perks = pPermanentPerksA;
     if (!perks) {
-        void* storage = MemoryManager::GetSingleton().Allocate(sizeof(PerkArray), 0, false);
+        void* storage = MemoryManager::Instance().Allocate(sizeof(PerkArray), 0, false);
         if (storage) {
             perks = static_cast<PerkArray*>(storage);
             BSTArrayHeapAllocator_ctor(perks);
@@ -688,11 +670,6 @@ struct Perks {
     void LoadGame(BGSLoadFormBuffer* stream);
 };
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor, uint32_t count, uint32_t itemSize);
@@ -706,9 +683,7 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 static inline void* HeapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 
@@ -827,16 +802,9 @@ void Perks::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 namespace ns_Perks_AddPerkImpl {
 // src: PC_PDB_2019 0x1409c95d0
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 static inline void* HeapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 template <class T, class Allocator>
@@ -1208,9 +1176,9 @@ unsigned int BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk(Obj
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = auiArg1;
@@ -1230,15 +1198,10 @@ unsigned __int64 CheckAllocArray_PerkRankData(unsigned __int64 auiArg0, unsigned
 {
 	if (!auiArg0)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x18, 0, false);
 	if (r1)
 	{
-	return BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor(r1, (unsigned int)auiArg1);
-
+	return BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor(r1, auiArg1);
 	}
 	return r1;
 	}
@@ -1247,20 +1210,12 @@ unsigned __int64 CheckAllocArray_PerkRankData(unsigned __int64 auiArg0, unsigned
 
 // @f4 0x1409c9be0  game/ai/Perks.cpp:63
 namespace ns_CheckAllocArray_BGSPerk {
-// Global registry object and its initialization flag (named from the call pattern).
-extern char MemoryManager_Instance_cbuffer;
-extern int  MemoryManager_Instance_uiinitFence;
-
-extern void  MemoryManager_UpdateInitState(void* registry, int* flag);
-extern void* MemoryManager_Allocate(void* registry, uint32_t size, int a, int b);
 extern void* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint(void* object, int value);
 
 // src: reasoned name — return the given object, or look one up in the global registry.
 void* GetOrCreateTypeHandler(void* apArray, int auiInitialSize) {
     if (!apArray) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* found = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        void* found = MemoryManager::Instance().Allocate(0x18, 0, false);
         if (found)
             return BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint(found, auiInitialSize);
         return nullptr;
@@ -1279,15 +1234,10 @@ unsigned __int64 CheckAllocArray_ReferenceCountedPerk(unsigned __int64 auiArg0, 
 {
 	if (!auiArg0)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x18, 0, false);
 	if (r1)
 	{
-	return BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_ctor(r1, (unsigned int)auiArg1);
-
+	return BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_ctor(r1, auiArg1);
 	}
 	return r1;
 	}
@@ -1694,13 +1644,8 @@ void ReferenceCountedPerkArray::BSTArray_ReferenceCountedPerk_BSTArrayHeapAlloca
 
 // @f4 0x1409ca680
 namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_PerkRankData_ptr {
@@ -1719,9 +1664,7 @@ void* BSTArray_PerkRankData_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1729,14 +1672,6 @@ void* BSTArray_PerkRankData_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_
 
 // @f4 0x1409ca700
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_scalar_deleting_dtor {
-// Memory manager singleton: its buffer and the initialisation fence.  src: PDB 1.10.155
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(unsigned char* apInitialized, unsigned int* apInitFence);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* apMemoryManager, void* apBlock, bool abAligned);
 // BSTArrayBase::~BSTArrayBase  // src: PDB 1.10.155
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
 // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: PDB 1.10.155
@@ -1761,9 +1696,7 @@ BSTArray_BGSPerk* BSTArray_BGSPerk_BSTArrayHeapAllocator_scalar_deleting_dtor(BS
     BSTArrayHeapAllocator_dtor(&this_->allocator);
     if ((aDestroy & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this_, false);
+        MemoryManager::Instance().Deallocate(this_, false);
     }
     return this_;
 }
@@ -1771,13 +1704,8 @@ BSTArray_BGSPerk* BSTArray_BGSPerk_BSTArrayHeapAllocator_scalar_deleting_dtor(BS
 
 // @f4 0x1409ca780
 namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_ReferenceCountedPerk {
@@ -1796,9 +1724,7 @@ void* BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_scalar_deleting_dtor(B
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -80,7 +80,7 @@ void CombatProjectileAimController::CalculateFireLocation(
 {
     void* fireNode = spFireNode;
     if (fireNode != 0 &&
-        ((((uint32_t)*(const uint32_t*)((const uint8_t*)apActor + 0x134) >> 14) & 0xfU) - 5U) <= 3U)
+        (((*(const uint32_t*)((const uint8_t*)apActor + 0x134) >> 14) & 0xfU) - 5U) <= 3U)
     {
         NiPoint3 offsetVector;
         offsetVector.x = ((NiAVObject*)fireNode)->m_kWorld_m_Translate_x - *(const float*)((const uint8_t*)apActor + 0xd0);
@@ -121,7 +121,7 @@ void CombatProjectileAimController::CalculateFireLocation(
     }
     else
     {
-        uint32_t equipIndex = *(const uint8_t*)((const uint8_t*)this + 0x30);
+        uint32_t equipIndex = *((const uint8_t*)this + 0x30);
         uint64_t stanceStorage;
         void* stance = Actor_GetFullStance(apActor, &stanceStorage);
         CombatProjectileAimController_CalculateFireLocationOffset(apActor, equipIndex, stance, &arAimAngles, &arFireLocation);

@@ -60,6 +60,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 // @f4 0x140335c80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectBOOK_lambda_3917b636_operator_call {
@@ -595,17 +596,17 @@ void TESObjectBOOK_dtor(TESObjectBOOK *self)
   *(uint8_t ***)&(*(uint8_t *)((char *)self + 0x148)) = (uint8_t **)(reinterpret_cast<uint64_t>(TESObjectBOOK_vftable_IKeywordFormBase));
   *(uint8_t ***)&(*(uint8_t *)((char *)self + 0x160)) = (uint8_t **)(reinterpret_cast<uint64_t>(TESObjectBOOK_vftable_BGSFeaturedItemMessage));
   *(uint8_t ***)&self->ItemCardDescription = (uint8_t **)(reinterpret_cast<uint64_t>(BaseFormComponent_vftable));
-  BGSFeaturedItemMessage_dtor((BGSFeaturedItemMessage*)((BGSFeaturedItemMessage *)&(*(uint8_t *)((char *)self + 0x160))));
-  BGSKeywordForm_dtor((BGSKeywordForm*)((BGSKeywordForm *)&(*(uint8_t *)((char *)self + 0x140))));
-  BGSPickupPutdownSounds_dtor((BGSPickupPutdownSounds*)((BGSPickupPutdownSounds *)&(*(uint8_t *)((char *)self + 0x128))));
-  BGSMessageIcon_dtor((BGSMessageIcon*)((BGSMessageIcon *)&(*(uint8_t *)((char *)self + 0x110))));
-  BGSDestructibleObjectForm_dtor((BGSDestructibleObjectForm*)((BGSDestructibleObjectForm *)&(*(uint8_t *)((char *)self + 0x100))));
+  BGSFeaturedItemMessage_dtor((BGSFeaturedItemMessage *)&(*(uint8_t *)((char *)self + 0x160)));
+  BGSKeywordForm_dtor((BGSKeywordForm *)&(*(uint8_t *)((char *)self + 0x140)));
+  BGSPickupPutdownSounds_dtor((BGSPickupPutdownSounds *)&(*(uint8_t *)((char *)self + 0x128)));
+  BGSMessageIcon_dtor((BGSMessageIcon *)&(*(uint8_t *)((char *)self + 0x110)));
+  BGSDestructibleObjectForm_dtor((BGSDestructibleObjectForm *)&(*(uint8_t *)((char *)self + 0x100)));
   *(uint8_t ***)&(*(uint8_t *)((char *)self + 0xe8)) = (uint8_t **)(reinterpret_cast<uint64_t>(BaseFormComponent_vftable));
-  TESWeightForm_dtor((TESWeightForm*)((TESWeightForm *)&(*(uint8_t *)((char *)self + 0xd8))));
-  TESValueForm_dtor((TESValueForm*)((TESValueForm *)&(*(uint8_t *)((char *)self + 0xc8))));
-  TESTexture_dtor((TESTexture*)((TESTexture *)&(*(uint8_t *)((char *)self + 0xb8))));
-  BGSModelMaterialSwap_dtor((BGSModelMaterialSwap*)((BGSModelMaterialSwap *)&(*(uint8_t *)((char *)self + 0x78))));
-  BSFixedStringCS_dtor((BSFixedStringCS*)(&(self->strFullName).StringData));
+  TESWeightForm_dtor((TESWeightForm *)&(*(uint8_t *)((char *)self + 0xd8)));
+  TESValueForm_dtor((TESValueForm *)&(*(uint8_t *)((char *)self + 0xc8)));
+  TESTexture_dtor((TESTexture *)&(*(uint8_t *)((char *)self + 0xb8)));
+  BGSModelMaterialSwap_dtor((BGSModelMaterialSwap *)&(*(uint8_t *)((char *)self + 0x78)));
+  BSFixedStringCS_dtor(&(self->strFullName).StringData);
   *(uint8_t ***)&(*(uint8_t *)((char *)self + 0x68)) = (uint8_t **)(reinterpret_cast<uint64_t>(BaseFormComponent_vftable));
   TESBoundObject_dtor((TESBoundObject*)(self));
 }
@@ -1507,16 +1508,16 @@ void TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     if ((value361 & 0x60) == 0) {
         return;
     } else {
-        const uint8_t value471 = *reinterpret_cast<const uint8_t*>(self + 0x170);
-        const uint32_t value541 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-        const uint32_t value591 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
-        if (!((value541 + 1) <= value591)) {
-            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value541 + 1));
+        const uint8_t flags = *reinterpret_cast<const uint8_t*>(self + 0x170);
+        const uint32_t bufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+        const uint32_t bufferSize = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+        if (!((bufferPosition + 1) <= bufferSize)) {
+            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 1));
         }
-        const uint32_t value741 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-        const uint64_t value771 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
-        *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value741) + value771) = static_cast<uint8_t>(static_cast<uint32_t>(value471));
-        *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value541 + 1);
+        const uint32_t oldBufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+        const uint64_t buffer = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+        *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(oldBufferPosition) + buffer) = static_cast<uint8_t>(static_cast<uint32_t>(flags));
+        *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (bufferPosition + 1);
         return;
     }
 }
@@ -2356,10 +2357,6 @@ TESObjectSTAT* TESForm_DefaultFormIDResolver_TESObjectSTAT_operator_call(Context
 // @f4 0x140337e30
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESObjectBOOK_30_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -2381,10 +2378,7 @@ ConcreteFormFactory<TESObjectBOOK, 30>* ConcreteFormFactory_TESObjectBOOK_30_sca
 {
     object->ConcreteFormFactory<TESObjectBOOK, 30>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2397,12 +2391,6 @@ namespace ns_ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_scalar_deleting_dtor
 // (the deleting destructor). Unwinds to ConcreteFormFactory, which unregisters the factory for
 // form type 0x1e and runs the factory base teardown, then returns the object to its pool when
 // bit 0 of a_flags asks for it.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 void IFormFactory_UnregisterFormFactory(unsigned char a_formType);
 void IFormFactory_dtor(void* a_factory);
@@ -2435,10 +2423,7 @@ ConcreteObjectFormFactory<T, FORM_TYPE, OBJECT_TYPE, UNK>::ConcreteObjectFormFac
 {
     this->ConcreteObjectFormFactory::~ConcreteObjectFormFactory();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2449,13 +2434,7 @@ ConcreteObjectFormFactory<TESObjectBOOK, 0x1e, 1, 0>::ConcreteObjectFormFactory_
 
 // @f4 0x140337f10
 namespace ns_TESObjectBOOK_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESObjectBOOK_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESObjectBOOK_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2463,9 +2442,7 @@ void* TESObjectBOOK_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectBOOK_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2485,14 +2462,9 @@ template void BSTArray<BSTEventSink<BooksRead::Event>*, BSTArrayHeapAllocator>::
 
 // @f4 0x140338050  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectBOOK_30_Create {
-class MemoryManager;
 class TESObjectBOOK;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESObjectBOOK* TESObjectBOOK_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -2509,12 +2481,9 @@ public:
 TESObjectBOOK* ConcreteFormFactory<TESObjectBOOK, static_cast<ENUM_FORM_ID>(30)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x1a8;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESObjectBOOK_ctor(storage);
     }

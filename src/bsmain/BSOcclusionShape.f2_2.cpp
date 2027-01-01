@@ -142,48 +142,48 @@ bool BSOcclusionShape::TestQuadVisible(const NiFrustumPlanes& aViewPlanes, NiPoi
               continue;
 
 
-          bool bIntersects = true;
+          bool bedgevis = true;
           unsigned int uitestplanes = uiStartFlag ^ uiEndFlag;
           if (uitestplanes & uitestplanes)
           {
               const NiPoint3& kStart = apQuadPoints[uiStart];
               NiPoint3 klinev = apQuadPoints[uiEnd] - kStart;
-              bIntersects = false;
+              bedgevis = false;
               unsigned int ishift = 1;
-              for (unsigned int uiPlane = 0; uiPlane < 6 && !bIntersects; ++uiPlane, ishift <<= 1)
+              for (unsigned int uiplane = 0; uiplane < 6 && !bedgevis; ++uiplane, ishift <<= 1)
               {
                   if (Cond_1(ishift, aViewPlanes, uitestplanes))
                   {
-                      const NiPlane& kPlane = aViewPlanes.m_akCullingPlanes[uiPlane];
-                      NiPoint3 kOnPlane = kPlane.m_kNormal * kPlane.m_fConstant;
+                      const NiPlane& kPlane = aViewPlanes.m_akCullingPlanes[uiplane];
+                      NiPoint3 kppoint = kPlane.m_kNormal * kPlane.m_fConstant;
                       float fDenominator = kPlane.m_kNormal.Dot(klinev);
                       if (fDenominator != 0.0f)
                       {
-                          float fFraction = kPlane.m_kNormal.Dot(kOnPlane - kStart) / fDenominator;
+                          float fFraction = kPlane.m_kNormal.Dot(kppoint - kStart) / fDenominator;
                           if (fFraction >= 0.0f && fFraction <= 1.0f)
                           {
                               NiPoint3 kHit = klinev * fFraction + kStart;
                               unsigned int uitshift = 1;
-                              bool bInside = true;
-                              for (unsigned int uitplane = 0; uitplane < 6 && bInside; ++uitplane, uitshift <<= 1)
+                              bool ballpositive = true;
+                              for (unsigned int uitplane = 0; uitplane < 6 && ballpositive; ++uitplane, uitshift <<= 1)
                               {
-                                  if ((uitshift & aViewPlanes.m_uiActivePlanes) && uitplane != uiPlane && aViewPlanes.m_akCullingPlanes[uitplane].Distance(kHit) < 0.0f)
-                                      bInside = false;
+                                  if ((uitshift & aViewPlanes.m_uiActivePlanes) && uitplane != uiplane && aViewPlanes.m_akCullingPlanes[uitplane].Distance(kHit) < 0.0f)
+                                      ballpositive = false;
                               }
-                              bIntersects = bInside;
+                              bedgevis = ballpositive;
                           }
                       }
                   }
               }
           }
-          apEdgeDisabled[iEdge] = !bIntersects;
+          apEdgeDisabled[iEdge] = !bedgevis;
       }
     }
 
     if (!apEdgeDisabled[0] || !apEdgeDisabled[1] || !apEdgeDisabled[2] || !apEdgeDisabled[3])
         return true;
 
-    bool bVisible = false;
+    bool bvisible = false;
     const NiPlane& kNearPlane = aViewPlanes.m_akCullingPlanes[0];
     NiPoint3 kRayStart;
 
@@ -207,18 +207,18 @@ bool BSOcclusionShape::TestQuadVisible(const NiFrustumPlanes& aViewPlanes, NiPoi
             NiPoint3 kFirstSide = apQuadPoints[1] - apQuadPoints[0];
             float fFirstLength = kFirstSide.UnitizeGetLength();
             float fFirstDistance = fabsf(kFirstSide.Dot(kvect));
-            bVisible = fSecondDistance <= fSecondLength * 0.5f && fFirstDistance <= fFirstLength * 0.5f;
+            bvisible = fSecondDistance <= fSecondLength * 0.5f && fFirstDistance <= fFirstLength * 0.5f;
         }
     }
 
-    if (!bVisible)
-    for (int iPlane = 2; iPlane < 6 && !bVisible; ++iPlane)
+    if (!bvisible)
+    for (int iPlane = 2; iPlane < 6 && !bvisible; ++iPlane)
     {
         if (TestLineSegmentAllPlanes(apQuadPoints[0], apQuadPoints[2], aViewPlanes.GetPlane(iPlane), aViewPlanes)
             || TestLineSegmentAllPlanes(*(1 + apQuadPoints), apQuadPoints[3], aViewPlanes.GetPlane(iPlane), aViewPlanes))
-            bVisible = true;
+            bvisible = true;
     }
-    return bVisible;
+    return bvisible;
 }
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

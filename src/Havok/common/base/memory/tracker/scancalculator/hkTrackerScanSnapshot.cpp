@@ -111,7 +111,7 @@ void hkTrackerScanSnapshot_findBlock(int64_t self,int64_t ptr)
 {
   int64_t uint = hkMapBase_getWithDefault_uint64((uint64_t)(self + 0x20), (uint64_t)(ptr), (uint64_t)(0));
   if (uint == 0) {
-    hkMapBase_getWithDefault_uint64((uint64_t)(self + 0x20), (uint64_t)(ptr - 0x10U & 0xfffffffffffffffe), (uint64_t)(0));
+    hkMapBase_getWithDefault_uint64((uint64_t)(self + 0x20), ptr - 0x10U & 0xfffffffffffffffe, (uint64_t)(0));
   }
 }
 

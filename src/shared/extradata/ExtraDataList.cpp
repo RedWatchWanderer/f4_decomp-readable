@@ -386,7 +386,7 @@ extern uint32_t BaseExtraList_iDirty;
 
 void BaseExtraList_CheckDirty(void)
 {
-  int i2 = (uint32_t)(BaseExtraList_iDirty);
+  int i2 = BaseExtraList_iDirty;
   if (BaseExtraList_iThreadDirty != BaseExtraList_iDirty) {
     BaseExtraList_pLastExtraList = 0;
     memset((void *)((int64_t)&BaseExtraList_ppLastExtraData),0,1712);
@@ -452,9 +452,9 @@ void BaseExtraList_RemoveExtra_BSExtraData(uint64_t self,BSExtraData* apExtra,bo
 
   if (((apExtra != 0) &&
 
-      (value1 = (uint64_t *)BaseExtraList_UnlinkExtra((uint64_t)(self),(uint64_t)(apExtra->cEtype)),
+      (value1 = (uint64_t *)BaseExtraList_UnlinkExtra(self,(uint64_t)(apExtra->cEtype)),
 
-      value1 != nullptr)) && (abDelete != '\0')) {
+      value1 != nullptr)) && abDelete) {
     delete reinterpret_cast<BSExtraData*>(value1);
   }
 }
@@ -856,7 +856,7 @@ public:
 // src: PC_PDB_2019 0x1400824e0
 bool ExtraDataList::ShouldClearFor(EXTRA_DATA_TYPE aeType, CLEAR_FOR aeFor)
 {
-    bool result = false;
+    bool bclear = false;
     switch (aeType) {
     case EXTRA_PERSISTENT_CELL:
     case EXTRA_KEYWORDS:
@@ -888,16 +888,16 @@ bool ExtraDataList::ShouldClearFor(EXTRA_DATA_TYPE aeType, CLEAR_FOR aeFor)
     case EXTRA_BOUND_ARMOR:
     case EXTRA_FAVORITE:
     case EXTRA_FROMALIAS:
-        result = aeFor != ::ExtraDataList::CF_CONTAINER;
+        bclear = aeFor != ::ExtraDataList::CF_CONTAINER;
         break;
     case EXTRA_LIGHT_DATA:
-        result = aeFor != ::ExtraDataList::CF_REFERENCE;
+        bclear = aeFor != ::ExtraDataList::CF_REFERENCE;
         break;
     default:
-        result = true;
+        bclear = true;
         break;
     }
-    return result;
+    return bclear;
 }
 }   // namespace ns_ExtraDataList_ShouldClearFor
 
@@ -1220,11 +1220,11 @@ void ExtraDataList::RemoveCulledBonesForParent(BSFixedString const & arParentBon
     struct { uint8_t *v; } w_this_00;
     uint8_t *v2;
 
-    bool v1 = ((ExtraDataList *)(self))->HasExtra(EXTRA_CULLED_BONE);
-    if (((v1) && (v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_CULLED_BONE))), v2 != nullptr)) && (((ExtraCulledBone *)(v2))->RemoveCulledBonesForParent(*(BSFixedString const *)(a1)), *(int *)(v2 + 0x28) == 0)) {
-        w_this_00.v = (uint8_t *)(self + 0x20);
+    bool hasExtra = ((ExtraDataList *)(self))->HasExtra(EXTRA_CULLED_BONE);
+    if (((hasExtra) && (v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_CULLED_BONE))), v2 != nullptr)) && (((ExtraCulledBone *)(v2))->RemoveCulledBonesForParent(*(BSFixedString const *)(a1)), *(int *)(v2 + 0x28) == 0)) {
+        w_this_00.v = self + 0x20;
         ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
-        v2 = ((uint8_t *)(((BaseExtraList *)((uint8_t *)(self + 8)))->UnlinkExtra((uint8_t)v2[0x12])));
+        v2 = ((uint8_t *)(((BaseExtraList *)(self + 8))->UnlinkExtra(v2[0x12])));
         if (v2 != nullptr) {
             delete (BSExtraData *)v2;
         }
@@ -5540,7 +5540,7 @@ void ExtraDataList_GetAttachRef(void* apThis, NiPointer_TESObjectREFR* arspOutRe
             value->DeleteThis(arspOutRef);
         }
     }
-    Object4* result3 = (Object4*)(ExtraDataList_GetExtraData(apThis, 0xac));
+    Object4* result3 = ExtraDataList_GetExtraData(apThis, 0xac);
     void* value19 = 0;
     if (result3 != 0)
     {
@@ -5554,24 +5554,23 @@ void ExtraDataList_GetAttachRef(void* apThis, NiPointer_TESObjectREFR* arspOutRe
             Object7* value16 = (Object7*)&result3->m18;
             if (result5 != 0)
             {
-                Object4* pmissing = (Object4*)(ExtraDataList_GetExtraData(apThis, 0xb3));
+                Object4* pmissing = ExtraDataList_GetExtraData(apThis, 0xb3);
                 TESForm* result7 = TESForm_GetFormByNumericID(pmissing->m34);
-                void* value10 = 0;
+                void* reference = 0;
                 if (result7 != 0)
                 {
-                    void* result8 = result7->IsReference();
-                    value10 = result8;
+                    reference = result7->IsReference();
                 }
-                NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive(arspOutRef, value10);
+                NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive(arspOutRef, reference);
                 Object7* value14 = (Object7*)&result3->m18;
                 if (arspOutRef->m_pObject != 0)
                 {
-                    BSPointerHandle_TESObjectREFR* result10 = (BSPointerHandle_TESObjectREFR*)(TESObjectREFR_GetHandle(arspOutRef->m_pObject, &tmp));
+                    BSPointerHandle_TESObjectREFR* result10 = TESObjectREFR_GetHandle(arspOutRef->m_pObject, &tmp);
                     Object7* sub = (Object7*)&result3->m18;
                     sub->m0 = result10->iBits;
                     value14 = sub;
                 }
-                value15 = value10;
+                value15 = reference;
                 value16 = value14;
             }
             value17 = value15;
@@ -6764,8 +6763,7 @@ uint32_t ExtraDataList_GetIsLinkedTo(uint64_t self, uint64_t apRef, uint64_t app
     uint8_t localState4 = 0;
     const uint64_t callResult1 = ExtraDataList_GetExtraData(self, EXTRA_LINKED_REF);
     if (callResult1 == 0) {
-        const uint8_t value3 = localState4;
-        return static_cast<uint32_t>(value3);
+        return static_cast<uint32_t>(localState4);
     }
     localState2.value2 = apRef;
     localState2.value1 = reinterpret_cast<uintptr_t>(&localState4);
@@ -6775,8 +6773,7 @@ uint32_t ExtraDataList_GetIsLinkedTo(uint64_t self, uint64_t apRef, uint64_t app
     localState3.value3 = reinterpret_cast<uintptr_t>(&localState1);
     localState3.value2 = callResult1;
     BSTArray_ForEach_lambda_348cf5da(callResult1 + 0x18, reinterpret_cast<uintptr_t>(&localState3));
-    const uint8_t value11 = localState4;
-    return static_cast<uint32_t>(value11);
+    return static_cast<uint32_t>(localState4);
 }
 
 // @f4 0x14008df50  shared/extradata/ExtraDataList.cpp:9432
@@ -8451,9 +8448,9 @@ uint8_t * ExtraDataList_GetAcousticParent(uint8_t *self, uint8_t *a1)
     struct { uint32_t v; } w_v1;
 
     w_v1.v = BSUntypedPointerHandle_21_5_hNull;
-    uint8_t *v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_ACOUSTIC_PARENT)));
-    if (v2 != nullptr) {
-        *(uint32_t *)a1 = *(uint32_t *)(v2 + 0x18);
+    uint8_t *extraData = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_ACOUSTIC_PARENT)));
+    if (extraData != nullptr) {
+        *(uint32_t *)a1 = *(uint32_t *)(extraData + 0x18);
         return a1;
     }
     *(uint32_t *)a1 = w_v1.v;
@@ -8880,11 +8877,11 @@ uint8_t ExtraDataList_GetRoomIsLinked(uint8_t *self,layout::BSPointerHandle_TESO
 {
     int *v2;
 
-    uint8_t *v1 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('w')));
-    if ((v1 == nullptr) || (*(int64_t *)(v1 + 0x18) == 0)) {
+    uint8_t *extraData = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('w')));
+    if ((extraData == nullptr) || (*(int64_t *)(extraData + 0x18) == 0)) {
         return false;
     }
-    for (v2 = (int *)(*(int64_t *)(v1 + 0x18) + 0x10); v2 != nullptr; v2 = *(int **)(v2 + 2)) {
+    for (v2 = (int *)(*(int64_t *)(extraData + 0x18) + 0x10); v2 != nullptr; v2 = *(int **)(v2 + 2)) {
         if (*v2 == static_cast<int>(ahRef->iBits)) break;
     }
     return v2 != nullptr;
@@ -10240,12 +10237,12 @@ struct ExtraDataList
 
 void ExtraDataList::RemoveTrespassPackage()
 {
-    ExtraTresPassPackage *entry = (ExtraTresPassPackage *)ExtraDataList_UnlinkExtra(this, EXTRA_TRESPASS_PACKAGE);
-    if (entry)
+    ExtraTresPassPackage *pextra = (ExtraTresPassPackage *)ExtraDataList_UnlinkExtra(this, EXTRA_TRESPASS_PACKAGE);
+    if (pextra)
     {
-        TESPackage_SetIsCreated(entry->pPack, 1);
-        entry->pPack = 0;
-        delete entry;
+        TESPackage_SetIsCreated(pextra->pPack, 1);
+        pextra->pPack = 0;
+        delete pextra;
     }
 }
 }   // namespace ns_ExtraDataList_RemoveTrespassPackage
@@ -11712,7 +11709,7 @@ void ExtraDataList::ToggleAction(int aeType)
     void* result8;
     void* result9;
     void* result10;
-    Object* result = (Object*)(ExtraDataList_GetExtraData(this, 0xd));
+    Object* result = ExtraDataList_GetExtraData(this, 0xd);
     if (result != 0)
     {
         unsigned int newAction;
@@ -11727,7 +11724,7 @@ void ExtraDataList::ToggleAction(int aeType)
         if (newAction == 1 && result->m20 == 0)
         {
             result2 = BSReadWriteLock_LockForWrite(ExtraRWLock);
-            result3 = (BSExtraData*)(BaseExtraList_UnlinkExtra(&m8, result->cEtype));
+            result3 = BaseExtraList_UnlinkExtra(&m8, result->cEtype);
             if (result3 != 0)
             {
                 result4 = result3->vf0(1);
@@ -12939,7 +12936,7 @@ void ExtraDataList::RemoveAliasFromExtraInstanceArray(void* apAlias)
 {
     int value = etMemContextS;
     etMemContextS = 0x5e;
-    Object* result = (Object*)(ExtraDataList_GetExtraData(this, 0x88));
+    Object* result = ExtraDataList_GetExtraData(this, 0x88);
     void* value10 = apAlias;
     if (result != 0)
     {
@@ -12951,7 +12948,7 @@ void ExtraDataList::RemoveAliasFromExtraInstanceArray(void* apAlias)
             if (((uint8_t)(BGSSaveLoadGame_iThreadSpecificFlags >> 3) & 1) == 0)
             {
                 BSReadWriteLock_LockForWrite(ExtraRWLock);
-                BSExtraData* result4 = (BSExtraData*)(BaseExtraList_UnlinkExtra(&m8, result->cEtype));
+                BSExtraData* result4 = BaseExtraList_UnlinkExtra(&m8, result->cEtype);
                 if (result4 != 0)
                 {
                     delete result4;
@@ -13164,8 +13161,7 @@ uint64_t ExtraDataList_GetForcedVoiceType(uint64_t self)
     finder.value2 = 0;
     finder.value1 = reinterpret_cast<uintptr_t>(VoiceTypeFinder_vftable);
     ExtraDataList_ForEachAliasInExtraInstanceArray(self, reinterpret_cast<uintptr_t>(&finder));
-    const uint64_t value22 = finder.value2;
-    return value22;
+    return finder.value2;
 }
 }   // namespace ns_ExtraDataList_GetForcedVoiceType
 

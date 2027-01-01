@@ -249,13 +249,13 @@ void hkbPoseMatchingGenerator_deactivate(uint8_t* self, uint8_t* context)
         t1 = ((hkaPoseMatchingUtility*)t0)->m_candidatePoses_m_capacityAndFlags;
         ((hkaPoseMatchingUtility*)t0)->m_candidatePoses_m_size = 0;
         if ((int32_t)t1 >= 0) {
-            ((hkMemoryAllocator *)hkContainerHeapAllocator_s_alloc)->bufFree((void *)(*(uint64_t*)((uint8_t*)(uint8_t*)t0)), ((t1 & 0x3fffffff) * 32));
+            ((hkMemoryAllocator *)hkContainerHeapAllocator_s_alloc)->bufFree((void *)(*(uint64_t*)((uint8_t*)t0)), ((t1 & 0x3fffffff) * 32));
         }
-        *(uint64_t*)((uint8_t*)(uint8_t*)t0) = (uint64_t)0;
+        *(uint64_t*)((uint8_t*)t0) = (uint64_t)0;
         ((hkaPoseMatchingUtility*)t0)->m_candidatePoses_m_capacityAndFlags = 0x80000000u;
         t2 = hkMemoryRouter_s_memoryRouter;
         r3 = TlsGetValue(t2);
-        ((hkMemoryAllocator *)(*(uint64_t*)((uint8_t*)(uint8_t*)r3 + 0x58)))->blockFree((void *)t0, 0x30);
+        ((hkMemoryAllocator *)(*(uint64_t*)((uint8_t*)r3 + 0x58)))->blockFree((void *)t0, 0x30);
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
@@ -350,12 +350,12 @@ extern void hkbPoseMatchingGenerator_ctor(uint64_t, uint64_t);
 
 void hkbPoseMatchingGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x130);
   if (value1 == 0) {
     return;
   }
-  hkbPoseMatchingGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
+  hkbPoseMatchingGenerator_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbPoseMatchingGenerator_cloneNode
 
@@ -504,8 +504,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkaPoseMatchingUtility_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x30);
 }
 }   // namespace ns_hkaPoseMatchingUtility_operator_new
 
@@ -546,11 +546,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkaPoseMatchingUtility_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x30);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x30);
   }
 }
 }   // namespace ns_hkaPoseMatchingUtility_operator_delete

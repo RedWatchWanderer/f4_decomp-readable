@@ -2649,7 +2649,6 @@ int hkbInternal_hks_getTableWeakness(hkbInternal::lua_State* s, hkbInternal::hks
 // @f4 0x141a50470  Havok/script/vm/virtualmachine/hksstruct.inl:49
 namespace ns_hkbInternal_hks_StructInst_getValue {
 namespace hkbInternal {
-
 union HksValue {
     void* ptr;
     unsigned __int64 ui64;
@@ -2662,7 +2661,6 @@ struct HksObject {
 };
 
 namespace hks {
-
 class InternString;
 
 struct ChunkHeader {
@@ -2722,7 +2720,7 @@ public:
     }
 
     HksObject getPosOffset(unsigned char pos) const {
-        return makeObj(m_slotStorage[(int)(pos & ~7)].bytes[pos & 7] & 0xf, m_slotStorage[pos]);
+        return makeObj(m_slotStorage[(pos & ~7)].bytes[pos & 7] & 0xf, m_slotStorage[pos]);
     }
 
     HksObject getAsRegister(const StructSlot* slot) const {
@@ -2731,7 +2729,6 @@ public:
 
     HksObject getValue(const HksObject* key) const;
 };
-
 } // namespace hks
 } // namespace hkbInternal
 
@@ -2739,7 +2736,6 @@ extern "C" hkbInternal::HksObject hkbInternal_hks_NilValue;
 
 namespace hkbInternal {
 namespace hks {
-
 // src: PC_PDB_2019 0x141a50470
 HksObject StructInst::getValue(const HksObject* key) const
 {
@@ -2755,7 +2751,6 @@ HksObject StructInst::getValue(const HksObject* key) const
     }
     return hkbInternal_hks_NilValue;
 }
-
 } // namespace hks
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_StructInst_getValue
@@ -5074,7 +5069,7 @@ int hkbInternal_hksi_lua_getmetatable(lua_State* s, int index)
         ((hkbInternal::lua_State*)s)->m_cEnv_v = value;
         obj = (const HksObject*)((uint8_t*)s + 0x80);
     } else {
-        int64_t off = (int64_t)(int)((int)0xffffd8ed - index);
+        int64_t off = (int64_t)((int)0xffffd8ed - index);
         uint8_t* slot = s->m_apistack_base;
         obj = (const HksObject*)(*(uint8_t**)(slot - 8) + ((off + 3) << 4));
     }
@@ -5458,7 +5453,7 @@ int hkbInternal_hksi_lua_isfunction(lua_State* s, int index)
         s->m_cEnv.v = value;
         obj = &s->m_cEnv;
     } else {
-        int64_t off = (int64_t)(int)((int)0xffffd8ed - index);
+        int64_t off = (int64_t)((int)0xffffd8ed - index);
         uint8_t* slot = s->m_apistack_base;
         obj = (const HksObject*)(*(uint8_t**)(slot - 8) + ((off + 3) << 4));
     }
@@ -6089,7 +6084,7 @@ int hkbInternal_hksi_lua_isuserdata(lua_State* s, int index)
         s->m_cEnv.v = value;
         obj = &s->m_cEnv;
     } else {
-        int64_t off = (int64_t)(int)((int)0xffffd8ed - index);
+        int64_t off = (int64_t)((int)0xffffd8ed - index);
         uint8_t* slot = s->m_apistack_base;
         obj = (const HksObject*)(*(uint8_t**)(slot - 8) + ((off + 3) << 4));
     }
@@ -11148,7 +11143,7 @@ after:
     uint32_t slotIndex = slot->m_slotPosIndex;
     uint64_t low = slotIndex & 7;
     uint64_t high = slotIndex & 0xfffffffffffffff8ULL;
-    *(uint8_t*)((uint8_t*)this + 0x10 + high * 8 + low) = (uint8_t)(value->t & 0xf);
+    *((uint8_t*)this + 0x10 + high * 8 + low) = (uint8_t)(value->t & 0xf);
     *(uint64_t*)((uint8_t*)this + 0x10 + (uint64_t)slot->m_slotPosIndex * 8) = value->v;
 
     GarbageCollector* collector = (GarbageCollector*)((uint8_t*)s->m_global + 0x58);
@@ -12660,7 +12655,7 @@ void hkbInternal_hks_GarbageCollector_markUserdata_resume(uint64_t self,uint64_t
   frame28[1] = *resumeState;
   frame28[2] = resumeState[1];
   frame28[0] = 0;
-  hkbInternal_hks_GarbageCollector_markUserdata_common((uint64_t)(self), (uint64_t)(frame28[2]), (uint64_t)(frame28), (uint64_t)(depthCount));
+  hkbInternal_hks_GarbageCollector_markUserdata_common(self, frame28[2], (uint64_t)(frame28), depthCount);
 }
 
 // @f4 0x141a57000  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407

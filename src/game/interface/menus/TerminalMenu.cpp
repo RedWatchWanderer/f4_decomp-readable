@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/TerminalMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRINGCS_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -74,6 +75,7 @@
 #include "layout/HackingGame_WordMapping.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace HackingGame { class WordBucket; }
@@ -304,7 +306,7 @@ TerminalMenu::~TerminalMenu()
     if (handle) {
         this->spTerminalRunResultsCallback = 0;
         if (_InterlockedDecrement(&handle->uiRefCount) == 0)
-            handle->release((int)(negativeOne + 2));
+            handle->release(negativeOne + 2);
     }
 
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
@@ -707,13 +709,9 @@ struct GlobalRef
 };
 extern GlobalRef TerminalMenuUtils_spTerminalRef;
 extern DataHolder* pPlayer;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer*, uint64_t, uint64_t);
 void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer*);
-void MemoryManager_UpdateInitState(void*, unsigned int*);
-void MemoryManager_Deallocate(void*, void*, bool);
 BGSTerminal* BGSNote_GetNoteTerminal(BGSNote*);
 const char* BGSLocalizedString_QString(const BSStringT_char_1*);
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1*, const char*, uint64_t);
@@ -815,9 +813,7 @@ void TerminalMenu::SetWelcomeText() // src: PC_PDB_2019 0x140bc95b0
     char* oldString = strwelcomeText.pString;
     if (oldString != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldString, false);
+        MemoryManager::Instance().Deallocate(oldString, false);
     }
 }
 }   // namespace ns_TerminalMenu_SetWelcomeText
@@ -1247,17 +1243,13 @@ extern uint32_t UserEvents_QActivate_local_static_guard;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool TerminalMenu_CanHandleWhenDisabled(char* self, char* apEvent)
 {
-    uint32_t value1 = UserEvents_QActivate_local_static_guard;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        UserEvents_QActivate_local_static_guard = value2;
+    if ((UserEvents_QActivate_local_static_guard & 1) == 0) {
+        UserEvents_QActivate_local_static_guard = UserEvents_QActivate_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QActivate_ActivateStr, "Activate");
         atexit_atonexit(atexit_UserEvents_QActivate_ActivateStr);
     }
-    char* value6 = UserEvents_QActivate_ActivateStr;
-    char* value7 = *reinterpret_cast<char**>((apEvent + 0x28));
-    bool value8 = value7 == value6;
-    return value8;
+    char* userEvent = *reinterpret_cast<char**>((apEvent + 0x28));
+    return userEvent == UserEvents_QActivate_ActivateStr;
 }
 }   // namespace ns_TerminalMenu_CanHandleWhenDisabled
 
@@ -1265,10 +1257,6 @@ bool TerminalMenu_CanHandleWhenDisabled(char* self, char* apEvent)
 namespace ns_TerminalMenu_OnHolotapeActivate {
 class BGSNote;
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase* self) throw();
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self) throw();
 
@@ -1331,9 +1319,7 @@ public:
 
     static void* operator new(size_t aSize) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), aSize, 0, false);
+        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
     static void operator delete(void*) throw() {}
 };
@@ -1499,13 +1485,12 @@ void TerminalMenuButtons_Call(char* self, char* params)
     uint32_t value1 = *reinterpret_cast<uint32_t*>((params + 0x30));
     if (value1 != 0xA) {
         if (value1 == 0xD) {
-            char* result3 = InterfaceStrings_QTerminalMenu();
-            BSUIMessageData_SendUIStringMessage(result3, UIMT_USER_EVENT, TerminalMenuUtils_strHolotapeActivate);
+            char* terminalMenuName = InterfaceStrings_QTerminalMenu();
+            BSUIMessageData_SendUIStringMessage(terminalMenuName, UIMT_USER_EVENT, TerminalMenuUtils_strHolotapeActivate);
         }
         return;
     }
-    char* result2 = InterfaceStrings_QTerminalMenu();
-    BSUIMessageData_SendUIStringMessage(result2, UIMT_USER_EVENT, TerminalMenuUtils_strBackLevel);
+    BSUIMessageData_SendUIStringMessage(InterfaceStrings_QTerminalMenu(), UIMT_USER_EVENT, TerminalMenuUtils_strBackLevel);
 }
 }   // namespace ns_TerminalMenuButtons_Call
 
@@ -1745,23 +1730,15 @@ char* ExtraDataList_GetOriginalReference(ExtraDataList*, uint64_t*);
 uint32_t TerminalMenu_lambda_0be2aa1e_operator_call(lambda_0be2aa1e* self, layout::BGSInventoryItem* arItem)
 {
     uint64_t out1;
-    TESBoundObject* value1 = arItem->pObject;
-    if (value1 != 0) {
-        uint8_t value2 = value1->cFormType;
-        if (value2 == 0x32) {
-            char* value3 = reinterpret_cast<char*>(self->pterminalHolotape);
-            *reinterpret_cast<char**>(value3) = reinterpret_cast<char*>(value1);
-            layout::BGSInventoryItem_Stack* value4 = arItem->spStackData.pPtr;
-            char* value5 = reinterpret_cast<char*>(self->aruiCurrentHolotapeBaseID);
-            ExtraDataList* value6 = value4->spExtra.pPtr;
+    if (arItem->pObject != 0) {
+        if (arItem->pObject->cFormType == 0x32) {
+            *reinterpret_cast<char**>(self->pterminalHolotape) = reinterpret_cast<char*>(arItem->pObject);
+            ExtraDataList* value6 = arItem->spStackData.pPtr->spExtra.pPtr;
             char* value7 = reinterpret_cast<char*>(self->arusCurrentHolotapeRefID);
-            ExtraDataList_GetUniqueID(value6, value7, value5);
-            layout::BGSInventoryItem_Stack* value9 = arItem->spStackData.pPtr;
-            ExtraDataList* value10 = value9->spExtra.pPtr;
+            ExtraDataList_GetUniqueID(value6, value7, reinterpret_cast<char*>(self->aruiCurrentHolotapeBaseID));
+            ExtraDataList* value10 = arItem->spStackData.pPtr->spExtra.pPtr;
             char* result11 = ExtraDataList_GetOriginalReference(value10, &out1);
-            layout::BSPointerHandle_TESObjectREFR* value12 = self->arhHolotapeOriginalRef;
-            uint32_t value13 = *reinterpret_cast<uint32_t*>(result11);
-            value12->iBits = value13;
+            self->arhHolotapeOriginalRef->iBits = *reinterpret_cast<uint32_t*>(result11);
         }
     }
     return 0;
@@ -1915,24 +1892,17 @@ void UpdateCount()
 
 // @f4 0x140bcbbd0  game/interface/menus/TerminalMenu.cpp:507
 namespace ns_HackingGame_Reset {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
 template <class T, int N> class DynamicMemoryManagementPol {
 protected:
   size_t Allocate(size_t count, T *&buffer) {
     if (count > static_cast<size_t>(N))
       count = static_cast<size_t>(N);
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    buffer = static_cast<T *>(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer)->Allocate(count * sizeof(T), 0, false));
+    buffer = static_cast<T *>(MemoryManager::Instance().Allocate(count * sizeof(T), 0, false));
     return buffer ? count : 0;
   }
   void Deallocate(T *&buffer) {
     T *allocation = buffer;
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer)->Deallocate(allocation, false);
+    MemoryManager::Instance().Deallocate(allocation, false);
     buffer = 0;
   }
 };
@@ -3302,7 +3272,7 @@ unsigned char BGSInventoryItem_IsQuestObject(void*, unsigned int);
 
 int TerminalMenu_lambda_4ef44d26_operator_call(Object* apArg1, ContainerObject* apContObj)
 {
-    int value9 = 1;
+    int result = 1;
     if (apContObj != 0)
     {
         BGSInventoryItem* value = apArg1->ritem;
@@ -3323,9 +3293,9 @@ int TerminalMenu_lambda_4ef44d26_operator_call(Object* apArg1, ContainerObject* 
                 value7 = 0;
             }
         }
-        value9 = value7;
+        result = value7;
     }
-    return value9;
+    return result;
 }
 }   // namespace ns_TerminalMenu_lambda_4ef44d26_operator_call
 
@@ -3359,12 +3329,9 @@ void TerminalMenu_lambda_8a3e806b_operator_call(char*, char*, char*);
 void TerminalMenu_lambda_9adff059_operator_call(char* self, char* arData)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x10));
-    char* value2 = *reinterpret_cast<char**>((self + 0x8));
     uint8_t value3 = *value1;
-    char* result4 = ExtraLinkedRef_GetReferenceFromData(value2, arData, value3);
-    char* value5 = *reinterpret_cast<char**>(arData);
-    char* value6 = *reinterpret_cast<char**>(self);
-    TerminalMenu_lambda_8a3e806b_operator_call(value6, value5, result4);
+    char* reference = ExtraLinkedRef_GetReferenceFromData(*reinterpret_cast<char**>((self + 0x8)), arData, value3);
+    TerminalMenu_lambda_8a3e806b_operator_call(*reinterpret_cast<char**>(self), *reinterpret_cast<char**>(arData), reference);
 }
 }   // namespace ns_TerminalMenu_lambda_9adff059_operator_call
 
@@ -4672,9 +4639,7 @@ uint32_t SortedFind_HackingGame(uint32_t arArray, char* arValue, char* arFunctor
 {
     uint8_t bfoundExact = 0x0;
     uint32_t iretIndex = FindFirstGreaterEqualSorted_HackingGame(arArray, arValue, arFunctor, &bfoundExact);
-    uint32_t value2 = arArray | 0xffffffff;
-    uint8_t value3 = bfoundExact;
-    uint32_t value4 = value3 != 0 ? iretIndex : value2;
+    uint32_t value4 = bfoundExact != 0 ? iretIndex : (arArray | 0xffffffff);
     return value4;
 }
 }   // namespace ns_SortedFind_HackingGame
@@ -4689,23 +4654,23 @@ int TerminalMenu_lambda_a6a7630a_operator_call(TraversalVisitor* visitor, Traver
 int BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = TerminalMenu_lambda_a6a7630a_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = TerminalMenu_lambda_a6a7630a_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a
 
@@ -4832,35 +4797,7 @@ Obj* BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_ctor(Obj* self)
 }   // namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140bd0cb0  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140bd0db0  shared/tesforms/world/TESObjectREFR_Events.h:92
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_TerminalRunResultsCallback {
@@ -5015,8 +4952,7 @@ void BSFixedStringCS_ctor_2(char*);
 char* HackingGame_WordMapping_ctor_TerminalMenu(char* self, char* arg1)
 {
     BSFixedStringCS_ctor_2(self);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
-    *reinterpret_cast<uint32_t*>((self + 0x8)) = value2;
+    *reinterpret_cast<uint32_t*>((self + 0x8)) = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
     uint8_t value3 = *((arg1 + 0xC));
     *((self + 0xC)) = value3;
     return self;
@@ -5278,8 +5214,7 @@ void BSFixedStringCS_operator_assign(char*);
 char* HackingGame_WordMapping_operator_assign(char* arg0, char* arg1)
 {
     BSFixedStringCS_operator_assign(arg0);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = value2;
+    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
     uint8_t value3 = *((arg1 + 0xC));
     *((arg0 + 0xC)) = value3;
     return arg0;
@@ -5352,8 +5287,7 @@ void TerminalRunResultsCallback_operator_call(char* arg0)
 {
     char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
     if (value1 != 0) {
-        char* value2 = appTimer_uiLastTime;
-        if (value2 < value1) {
+        if (appTimer_uiLastTime < value1) {
             TerminalRunResultsCallback_Run();
         }
         return;
@@ -5427,21 +5361,13 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
 
 // @f4 0x140bd19b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TerminalMenu {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_TerminalMenu(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5452,10 +5378,6 @@ namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dto
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
 extern const void* const REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback[];
 void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteEventCallbackFactoryOfTerminalRunResultsCallback; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteEventCallbackFactoryOfTerminalRunResultsCallback(void* object, uint32_t flags) {
@@ -5463,10 +5385,7 @@ void* DeleteConcreteEventCallbackFactoryOfTerminalRunResultsCallback(void* objec
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
     REFREventCallbacks_IEventCallbackFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5475,18 +5394,11 @@ void* DeleteConcreteEventCallbackFactoryOfTerminalRunResultsCallback(void* objec
 // @f4 0x140bd1a70
 namespace ns_TESObjectREFRDef_NativeLinkFunctor_lambda_8a3e806b_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t TESObjectREFRDef_ILinkedReferenceFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* TESObjectREFRDef_NativeLinkFunctor_lambda_8a3e806b_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -5511,11 +5423,7 @@ struct HolotapeSelectionCallback
     int HolotapeObjectsA_iSize; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IMessageBoxCallback_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, HolotapeSelectionCallback*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -5532,11 +5440,7 @@ HolotapeSelectionCallback* TerminalMenuUtils_HolotapeSelectionCallback_scalar_de
     apArg1->m0 = IMessageBoxCallback_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5590,11 +5494,6 @@ void *TerminalMenuButtons::TerminalMenuButtons_scalar_deleting_dtor(unsigned int
 
 // @f4 0x140bd1bd0
 namespace ns_TerminalRunResultsCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class TerminalRunResultsCallback;
 
 void REFREventCallbacks_IEventCallback_dtor(TerminalRunResultsCallback* object);  // TerminalRunResultsCallback's destructor
@@ -5605,10 +5504,7 @@ void* ScalarDeletingDestructor(TerminalRunResultsCallback* object, unsigned int 
 {
     REFREventCallbacks_IEventCallback_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5616,22 +5512,14 @@ void* ScalarDeletingDestructor(TerminalRunResultsCallback* object, unsigned int 
 
 // @f4 0x140bd1c30
 namespace ns_HackingGame_WordBucket_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HackingGame_WordBucket_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HackingGame_WordBucket_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HackingGame_WordBucket_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5639,10 +5527,6 @@ void* HackingGame_WordBucket_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140bd1c90
 namespace ns_HackingGame_WordMapping_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
 void* HackingGame_WordMapping_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -5650,11 +5534,7 @@ void* HackingGame_WordMapping_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedStringCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5746,12 +5626,10 @@ uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add(BSTObjec
 {
     const uint64_t callResult1 = BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve();
     if (callResult1 == 0) {
-        const uint32_t value2 = self->Size;
-        return (value2 - 1);
+        return (self->Size - 1);
     }
     BSFixedStringCS_ctor_2(callResult1, arElem);
-    const uint32_t value3 = self->Size;
-    return (value3 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add
 
@@ -5789,33 +5667,7 @@ template unsigned int BSTArray<ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAl
 template BSTScatterTableEntry<void*, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<void*, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140bd2090  bscore/BSTObjectArena.h:554
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
+template BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x140bd2100  game/interface/menus/TerminalMenu.cpp:110
 namespace ns_HolotapeMenuItemHandler_CheckActivateOptionText {
@@ -6079,12 +5931,6 @@ namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_TerminalRunR
 
 #define LocalTerminalRunResultsCallback TerminalRunResultsCallback
 
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class BSIntrusiveRefCounted {
 public:
     BSIntrusiveRefCounted() : m_uiRefCount(0) // starts unreferenced
@@ -6133,9 +5979,7 @@ public:
 
     static void* operator new(size_t size) // from the game heap
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) // never reached here
     {
@@ -6307,9 +6151,9 @@ template<class T, class Allocator>
 // src: PC_PDB_2019 0x140bd2870
 void BSTArray<T, Allocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    T* item = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++item)
-        item->~T();
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~T();
 }
 
 template void BSTArray<HackingGame::WordBucket, BSTArrayHeapAllocator>::DestructItems(unsigned, unsigned);
@@ -6377,10 +6221,8 @@ extern uint8_t HackingGame_ucFlags;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t HackingGame_GetLockedOut()
 {
-    uint8_t value1 = HackingGame_ucFlags;
-    uint32_t value2 = value1 >> 2;
-    uint32_t value3 = value2 & 1;
-    return value3;
+    uint32_t value2 = HackingGame_ucFlags >> 2;
+    return value2 & 1;
 }
 }   // namespace ns_HackingGame_GetLockedOut
 
@@ -6430,10 +6272,8 @@ extern uint8_t HackingGame_ucFlags;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t HackingGame_GetPositionDirty()
 {
-    uint8_t value1 = HackingGame_ucFlags;
-    uint32_t value2 = value1 >> 1;
-    uint32_t value3 = value2 & 1;
-    return value3;
+    uint32_t value2 = HackingGame_ucFlags >> 1;
+    return value2 & 1;
 }
 }   // namespace ns_HackingGame_GetPositionDirty
 
@@ -6457,10 +6297,8 @@ extern uint8_t HackingGame_ucFlags;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t HackingGame_GetReplenishUsed()
 {
-    uint8_t value1 = HackingGame_ucFlags;
-    uint32_t value2 = value1 >> 3;
-    uint32_t value3 = value2 & 1;
-    return value3;
+    uint32_t value2 = HackingGame_ucFlags >> 3;
+    return value2 & 1;
 }
 }   // namespace ns_HackingGame_GetReplenishUsed
 
@@ -6516,22 +6354,10 @@ void TerminalRunResultsCallback_Load(char* self)
 template void BSTDefaultScatterTable<void*, unsigned int>::TableKernel::NoOpFunctor(void* const&, const unsigned int&);
 
 // @f4 0x140bd2d20  bscore/BSTObjectArena.h:66
-struct BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd_Object {
-    uint8_t cBuffer[0x100];
-    uint8_t member[1];
-};
-
-// Returns the address of the embedded member at offset 0x100.
-void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd(BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd_Object* apPage)
-{
-    return apPage->member;
-}
+template const char* BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140bd2d30  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+template const BSFixedStringCS* BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140bd2d40  game/interface/menus/TerminalMenu.cpp:136
 namespace ns_TerminalRunResultsCallback_QActive {
@@ -6581,21 +6407,7 @@ void* MenuItem::QConditions() {
 }   // namespace ns_BGSTerminal_MenuItem_QConditions
 
 // @f4 0x140bd2d80  bscore/BSTObjectArena.h:157
-namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QEmpty {
-class NiAVObject {
-public:
-    bool BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QEmpty();
-
-    void* pScrapHeap;
-    uint8_t pad8[0x30];
-    uint32_t Size;
-};
-
-bool NiAVObject::BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QEmpty()
-{
-    return Size == 0;
-}
-}   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QEmpty
+template bool BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 
 // @f4 0x140bd2d90  game/interface/menus/TerminalMenu.cpp:137
 namespace ns_TerminalRunResultsCallback_QExpired {
@@ -6733,24 +6545,7 @@ void* MenuItem::QResponseText() {
 }   // namespace ns_BGSTerminal_MenuItem_QResponseText
 
 // @f4 0x140bd2e80  bscore/BSTObjectArena.h:154
-namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QSize {
-// Stand-in for the object whose 32-bit field at 0x38 is read.
-struct BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    uint64_t pHead;
-    uint64_t ppTail;
-    uint64_t pCurr;
-    uint64_t pAvail;
-    uint64_t pCurrAddPos;
-    uint64_t pCurrHeadPos;
-    uint32_t Size;
-};
-
-uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QSize(BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32* self)
-{
-    return self->Size;
-}
-}   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QSize
+template unsigned int BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 
 // @f4 0x140bd2e90  bscore/bsstring.h:698
 namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QString {
@@ -6759,8 +6554,7 @@ struct BSStringT_char_21_FixedLengthMemoryManagementPol { char pad00[0x18]; char
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSStringT_char_21_FixedLengthMemoryManagementPol_QString(BSStringT_char_21_FixedLengthMemoryManagementPol* self)
 {
-    char* value1 = self->pString;
-    char* value2 = value1 != 0 ? value1 : "";
+    char* value2 = self->pString != 0 ? self->pString : "";
     return value2;
 }
 }   // namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QString

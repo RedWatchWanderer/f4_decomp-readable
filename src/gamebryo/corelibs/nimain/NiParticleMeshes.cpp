@@ -12,10 +12,6 @@
 
 // @f4 0x141bd40b0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:128
 namespace ns_NiParticleMeshes_CreateClone {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
 enum MEM_CONTEXT : int { kCamera = 0x3b };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -152,7 +148,7 @@ void NiParticleMeshes_UpdateDownwardPass(void* rcx, void* rdx) {
     uint32_t val_rdx = *(uint32_t*)rdx;
     *field_170 = val_rdx;
 
-    uint8_t* field_174 = (uint8_t*)((uint8_t*)rcx + 0x174);
+    uint8_t* field_174 = (uint8_t*)rcx + 0x174;
     TargetData* data_rdx = (TargetData*)rdx;
     *field_174 = data_rdx->flag & 1;
 
@@ -516,7 +512,6 @@ void NiParticleMeshes_SetSelectiveUpdateFlags(Object* apThis, unsigned __int64 a
 	BSGeometry_SetSelectiveUpdateFlags(apThis, auiArg1, 1);
 	Type2_90* pkParticlesContainer = apThis->m_spModelData->p90;
 	unsigned __int64 r1 = pkParticlesContainer->V47(auiArg1, 1, apArg3);
-	unsigned __int64 v1 = r1;
 	apArg3->u0 = 0;
 	pkParticlesContainer->m_uFlags &= 0xffffffffffffffef;
 }
@@ -544,10 +539,6 @@ extern "C" NiParticleMeshes* NiParticleMeshes_ctor(NiParticleMeshes* self)
 }   // namespace ns_NiParticleMeshes_ctor
 
 // @f4 0x141bd4560
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiParticles_dtor(void*, int);
 
 void* NiParticleMeshes_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -555,11 +546,7 @@ void* NiParticleMeshes_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiParticles_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

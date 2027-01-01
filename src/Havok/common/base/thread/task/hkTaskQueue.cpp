@@ -764,7 +764,7 @@ void hkTaskQueue::finishTask(PrioritizedTask* finishedTask)
             return;
         }
         task->m48 = 3;
-        hkSemaphore_release_hkWin32Semaphore((uint8_t*)&m28 + ((uint64_t)finishedTask->m_graphId) * 8, 1);
+        hkSemaphore_release_hkWin32Semaphore(&m28 + ((uint64_t)finishedTask->m_graphId) * 8, 1);
     }
     else
     {
@@ -1562,11 +1562,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkTaskQueue_GraphInfo_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x58);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x58);
   }
 }
 }   // namespace ns_hkTaskQueue_GraphInfo_operator_delete

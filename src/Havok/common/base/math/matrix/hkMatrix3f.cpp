@@ -445,7 +445,7 @@ void constructSchurMatrixUnchecked_hkMatrix3f(const hkMatrix3f& M, int p, int q,
     float ratio =
         (matrix[(int64_t)q + (int64_t)q * 4] -
          matrix[(int64_t)p + (uint64_t)p * 4]) /
-        (*(matrix + (int64_t)p + (int)q * 4) * 2.0f);
+        (*(matrix + (int64_t)p + q * 4) * 2.0f);
 
     float temp = ratio * ratio + one;
     __m128 rootVector = _mm_sqrt_ss(_mm_load_ss(&temp));

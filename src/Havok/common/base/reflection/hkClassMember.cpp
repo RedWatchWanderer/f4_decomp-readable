@@ -220,7 +220,7 @@ extern void hkVariantDataUtil_setInt_2(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkClassMember_setEnumValue(int64_t self,uint64_t memberAddress,int value)
 {
-  hkVariantDataUtil_setInt_2((uint64_t)(((fields::hkClassMember *)self)->m_type_m_storage), (uint64_t)(((fields::hkClassMember *)self)->m_subtype_m_storage), (uint64_t)(memberAddress), (uint64_t)((int64_t)value));
+  hkVariantDataUtil_setInt_2((uint64_t)(((fields::hkClassMember *)self)->m_type_m_storage), (uint64_t)(((fields::hkClassMember *)self)->m_subtype_m_storage), memberAddress, (uint64_t)((int64_t)value));
 }
 
 // @f4 0x1417c4d40  Havok/common/base/reflection/hkClassMember.cpp:417
@@ -302,11 +302,11 @@ void getSimpleTypeName(int index, int kind, void* buffer)
 {
     if (kind == 0)
     {
-        void* name = ((void**)&ClassMemberProperties)[index * 3 + 1];
+        void* name = (&ClassMemberProperties)[index * 3 + 1];
         return hkStringBuf_operator_assign_char(buffer, name);
     }
 
-    void* name = ((void**)&ClassMemberProperties)[index * 3 + 1];
+    void* name = (&ClassMemberProperties)[index * 3 + 1];
     return hkStringBuf_printf(buffer, "%s[%i]", name, kind);
 }
 

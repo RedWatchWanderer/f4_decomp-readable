@@ -749,11 +749,11 @@ struct Crime_IsCrimeViolent_Object
 
 uint32_t Crime_IsCrimeViolent_Object::Crime_IsCrimeViolent() const
 {
-    bool result = false;
+    bool bviolent = false;
     int32_t s = ecrime;
     if (s >= 3 && s <= 4)
-        result = true;
-    return result;
+        bviolent = true;
+    return bviolent;
 }
 
 // @f4 0x140f50dd0  game/ai/custompackages/AlarmPackage.cpp:380
@@ -928,12 +928,6 @@ void *InitializeAlarmPackage(AlarmPackage* package, Crime* apcrime) {
 
 // @f4 0x140f510d0  game/ai/custompackages/AlarmPackage.cpp:426
 namespace ns_AlarmPackage_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct AlarmEntry;
 
 struct BSSimpleList_Crime_ptr
@@ -956,11 +950,7 @@ void TESPackage_dtor(AlarmPackage* package);
 
 inline void ReleaseListNode(BSSimpleList_Crime_ptr* node)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+    MemoryManager::Instance().Deallocate(node, false);
 }
 
 void AlarmPackage_dtor(AlarmPackage* package)
@@ -990,24 +980,13 @@ namespace ns_AlarmPackage_Copy {
 typedef uint64_t vfunc_t(...);
 
 class AlarmPackage;
-class MemoryManager;
 class AlarmPackage {
 public:
     virtual void Copy(TESForm * apCopy);
 };
-class MemoryManager {
-    friend class AlarmPackage;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern uint8_t TESForm_RTTI_Type_Descriptor;
 extern uint8_t AlarmPackage_RTTI_Type_Descriptor;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 void BSSimpleList_Crime_RemoveAll(uint8_t *, vfunc_t *, uint8_t *);
 
 int64_t RTDynamicCast(uint8_t *, uint64_t, uint8_t * *, uint8_t * *, uint32_t);
@@ -1031,10 +1010,7 @@ void AlarmPackage::Copy(TESForm * apCopy)
         this_00 = *(uint8_t **)(self + 0xd0);
         if (this_00 != nullptr) {
             BSSimpleList_Crime_RemoveAll(this_00,(vfunc_t *)0x0, (uint8_t *)0x0);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+            MemoryManager::Instance().Deallocate((void *)(this_00), false);
         }
         *(int64_t *)(self + 0xd0) = v3;
     }
@@ -1043,10 +1019,7 @@ void AlarmPackage::Copy(TESForm * apCopy)
     if (v3 != 0) {
         for (v1 = (int64_t *)(v3 + 200); (v1 != nullptr && (v3 = *v1, v3 != 0)); v1 = (int64_t *)v1[1]) {
             if (*(int64_t *)(self + 200) != 0) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-                }
-                v4 = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false))));
+                v4 = (uint64_t *)(((uint8_t *)(MemoryManager::Instance().Allocate(0x10, 0, false))));
                 if (v4 != nullptr) {
                     v2 = *(uint64_t *)(self + 200);
                     v4[1] = 0;
@@ -1085,27 +1058,19 @@ struct Result1
 	unsigned __int64 u8;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void AlarmPackage::AddCrime(unsigned __int64 apcrime)
 {
 	if (apcrime)
 	{
 	if (Crimes_m_item)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x10, 0, false));
 	Result1* v1;
 	if (r1)
 	{
 	unsigned __int64 uc82 = Crimes_m_item;
 	r1->u8 = 0;
-	r1->u0 = (unsigned __int64)uc82;
+	r1->u0 = uc82;
 	v1 = r1;
 	}
 	else
@@ -1284,18 +1249,6 @@ void AlarmPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140f51580  game/ai/custompackages/AlarmPackage.cpp:491
 namespace ns_AlarmPackage_LoadGame {
-void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                        // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // src: PC_PDB_2019
 namespace PackageNS
 {
@@ -1340,7 +1293,7 @@ template <class T>
 __forceinline void AddHead(BSSimpleList<T>& arList, T aItem)
 {
     if (arList.m_item) {
-        void* pMemory = GetMemoryManager().Allocate(sizeof(BSSimpleList<T>), 0, false);
+        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList<T>), 0, false);
         BSSimpleList<T>* pNode = pMemory ? InitNode(pMemory, arList.m_item) : 0;
         pNode->m_pkNext = arList.m_pkNext;
         arList.m_pkNext = pNode;
@@ -1726,11 +1679,6 @@ extern "C" bool StopActorsRespondingToCrimeVisitor_operator_call(StopActorsRespo
 
 // @f4 0x140f51d40
 namespace ns_AlarmPackage_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class AlarmPackage;
 
 void AlarmPackage_dtor(AlarmPackage* object);  // AlarmPackage's destructor
@@ -1741,10 +1689,7 @@ void* ScalarDeletingDestructor(AlarmPackage* object, unsigned int flags)
 {
     AlarmPackage_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

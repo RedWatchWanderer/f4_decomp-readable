@@ -60,7 +60,7 @@ public:
 };
 
 hkRangeInt32Attribute::hkRangeInt32Attribute(int absmin, int absmax, int softmin, int softmax)
-    : m_absmin((int)absmin), m_absmax((int)absmax), m_softmin((int)softmin), m_softmax((int)softmax)
+    : m_absmin(absmin), m_absmax(absmax), m_softmin(softmin), m_softmax(softmax)
 {
 }
 

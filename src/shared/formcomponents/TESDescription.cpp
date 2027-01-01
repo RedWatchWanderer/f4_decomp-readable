@@ -16,6 +16,7 @@
 #include "shared/BGSLocalizedStringDL.h"
 #include "types/ScrapHeap.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
+#include "MemoryManager.h"
 
 // @f4 0x14014fa00  shared/formcomponents/TESDescription.cpp:67
 extern void BGSLocalizedStringDL_ctor(BGSLocalizedStringDL *string);
@@ -120,43 +121,43 @@ void TESDescription_GetDescriptionFormatted(__int64 self, __int64 arBuffer, __in
     __int64 v1071;
     unsigned int v1072;
     __int64 v1073;
-    v1003 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_TESDataHandler));
-    v1004 = (__int64)((__int64)(self));
-    v1005 = (unsigned int)((unsigned int)0);
-    v1006 = (__int64)((__int64)(arBuffer));
-    *(__int64*)((char*)((__int64)&func) + 16) = (__int64)((__int64)(apBeginAngleBracketTag));
-    *(__int64*)((char*)((__int64)&func) + 24) = (__int64)((__int64)(apEndAngleBracketTag));
-    *(__int64*)((char*)((__int64)&func)) = (__int64)(v1005);
+    v1003 = *(__int64*)BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+    v1004 = self;
+    v1005 = (unsigned int)0;
+    v1006 = arBuffer;
+    *(__int64*)((char*)((__int64)&func) + 16) = apBeginAngleBracketTag;
+    *(__int64*)((char*)((__int64)&func) + 24) = apEndAngleBracketTag;
+    *(__int64*)((char*)((__int64)&func)) = v1005;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     *(int*)((char*)((__int64)&func) + 8) = (int)((unsigned int)(v1005));
-    if ((unsigned char)*(unsigned char*)((char*)(v1003) + 4112) == (unsigned char)(v1005)) {
-        v1007 = (__int64)((__int64)(apForm));
+    if (*(unsigned char*)((char*)(v1003) + 4112) == (unsigned char)(v1005)) {
+        v1007 = apForm;
         if (v1007 == (__int64)0) {
-            v1008 = (__int64)((__int64)TESForm_RTTI_Type_Descriptor);
-            v1009 = (__int64)((__int64)TESDescription_RTTI_Type_Descriptor);
-            v1010 = (unsigned int)((unsigned int)0);
-            v1011 = (__int64)(v1004);
-            v1007 = (__int64)RTDynamicCast((__int64)(v1011), (int)((int)(v1010)), (__int64)(v1009), (__int64)(v1008), (int)((int)(v1005)));
+            v1008 = (__int64)TESForm_RTTI_Type_Descriptor;
+            v1009 = (__int64)TESDescription_RTTI_Type_Descriptor;
+            v1010 = (unsigned int)0;
+            v1011 = v1004;
+            v1007 = RTDynamicCast(v1011, (int)(v1010), v1009, v1008, (int)(v1005));
         }
-        v1024 = (__int64)(v1007);
-        v1025 = (__int64)(v1006);
-        v1026 = (__int64)(v1004);
-        TESDescription_LoadDescriptionFromFile((__int64)(v1026), (__int64)(v1025), (__int64)(v1024));
+        v1024 = v1007;
+        v1025 = v1006;
+        v1026 = v1004;
+        TESDescription_LoadDescriptionFromFile(v1026, v1025, v1024);
     }
-    v1040 = (__int64)((__int64)&func);
-    v1041 = (__int64)(v1006);
-    ReplaceTagsWithText_DescriptionReplaceTagsFunc((__int64)(v1041), (__int64)(v1040));
-    v1055 = (__int64)(*(__int64*)((char*)((__int64)&func)));
+    v1040 = (__int64)&func;
+    v1041 = v1006;
+    ReplaceTagsWithText_DescriptionReplaceTagsFunc(v1041, v1040);
+    v1055 = *(__int64*)((char*)((__int64)&func));
     if (v1055 != (__int64)0) {
-        if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-            v1056 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-            v1057 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            MemoryManager_UpdateInitState((__int64)(v1057), (__int64)(v1056));
+        if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+            v1056 = (__int64)MemoryManager_Instance_uiinitFence;
+            v1057 = (__int64)MemoryManager_Instance_cbuffer;
+            MemoryManager_UpdateInitState(v1057, v1056);
         }
-        v1071 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-        v1072 = (unsigned int)((unsigned int)0);
-        v1073 = (__int64)(v1055);
-        MemoryManager_Deallocate((__int64)(v1071), (__int64)(v1073), (int)((int)(v1072)));
+        v1071 = (__int64)MemoryManager_Instance_cbuffer;
+        v1072 = (unsigned int)0;
+        v1073 = v1055;
+        MemoryManager_Deallocate(v1071, v1073, (int)(v1072));
     }
     return;
 }
@@ -206,21 +207,6 @@ bool TESDescription_lambda_3e6a09c2_helper_func_cdecl(void* const& aHandle)
 
 // @f4 0x14014ff40  shared/misc/GlobalFunc.h:166
 namespace ns_ReplaceTagsWithText_DescriptionReplaceTagsFunc {
-class MemoryManager {
-public:
-  static void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-  ScrapHeap *GetThreadScrapHeap();
-};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager &GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager::MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
-
-
 class BSString {
 public:
   char *pString;
@@ -264,7 +250,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
   if (!strchr(aInOutText.c_str(), '<'))
     return;
   unsigned uibuffsize = aInOutText.length() + 1;
-  char *pbuffer = (char *)GetMemoryManager().GetThreadScrapHeap()->Allocate(uibuffsize, 8);
+  char *pbuffer = (char *)MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uibuffsize, 8);
   strcpy_s(pbuffer, uibuffsize, aInOutText.c_str());
   aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_Set("", 0);
   char *cursor = pbuffer;
@@ -312,7 +298,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
     open = strchr(cursor, '<');
   }
   aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(cursor);
-  GetMemoryManager().GetThreadScrapHeap()->Deallocate(pbuffer);
+  MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuffer);
 }
 
 template void ReplaceTagsWithText<DescriptionReplaceTagsFunc>(BSString &, DescriptionReplaceTagsFunc &);
@@ -322,21 +308,12 @@ template void ReplaceTagsWithText<DescriptionReplaceTagsFunc>(BSString &, Descri
 namespace ns_DescriptionReplaceTagsFunc_dtor {
 struct DescriptionReplaceTagsFunc { layout::BSStringT_char_DynamicMemoryManagementPol cBuffer; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void DescriptionReplaceTagsFunc_dtor(DescriptionReplaceTagsFunc* apArg1)
 {
     void* obj = apArg1->cBuffer.pString;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         apArg1->cBuffer.pString = nullptr;
     }
 }
@@ -371,11 +348,6 @@ const char* DescriptionReplaceTagsFunc_operator_call(BSString* self, const char*
 // @f4 0x140150370
 #pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 namespace ns_TESDescription_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BaseFormComponent_DESTRUCTOR_DECLARED
 #define BaseFormComponent_DESTRUCTOR_DECLARED
 class BaseFormComponent {
@@ -388,10 +360,7 @@ BaseFormComponent* TESDescription_scalar_deleting_dtor(BaseFormComponent* object
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

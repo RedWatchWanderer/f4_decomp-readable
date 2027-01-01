@@ -101,18 +101,11 @@ namespace RadioManager {
 void EnablePlayerRadio(bool abEnable, bool abPlayOnOffSound);
 }
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned long long aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-
 class PipboyCommandResult {
 public:
     PipboyCommandResult(unsigned int auiCommandId, bool abSuccess, bool abRefresh);
     static void *operator new(size_t aSize) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), aSize, 0, false);
+        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
     char data[0x10];
 };

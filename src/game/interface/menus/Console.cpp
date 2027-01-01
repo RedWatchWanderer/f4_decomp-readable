@@ -107,7 +107,6 @@ void Console::MapCodeObjectFunctions()
 
 // @f4 0x14125bb30  game/interface/menus/Console.cpp:1694
 namespace ns_Console_SetTargetREFR {
-struct MemoryManager;
 struct MessageQueue;
 struct FixedString;
 
@@ -131,8 +130,6 @@ struct ConsoleMessage
 extern const void* const ConsoleData_vftable[];
 extern MessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern bool Console_bCreated;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int32_t etMemContextS;
 
 const FixedString* InterfaceStrings_QConsole();
@@ -140,8 +137,6 @@ void UIMessageQueue_AddMessage(MessageQueue* queue, const FixedString* menu, uin
 void UIMessageQueue_AddMessage_ConsoleData(MessageQueue* queue, const FixedString* menu, uint32_t type,
                    ConsoleMessage** message);
 void UIMessage_ctor(ConsoleMessage* message);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline ConsoleMessage* ConsoleMessage::Initialize()
 {
@@ -161,9 +156,7 @@ inline void ConsoleMessage::Destroy()
 
 inline void* AllocateMessage(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct AllocationContextScope
@@ -340,7 +333,6 @@ void Console_ToggleOpenConsoleToggles()
 // src: PC_PDB_2019 0x14125be60
 extern "C" void ReadConsoleFiles(uint32_t unused);
 extern "C" void MemoryManager_UpdateInitState(void* buffer, void* fence);
-extern "C" void* MemoryManager_Allocate(void* buffer, uint64_t size, uint32_t align, bool zero);
 extern "C" void* ScriptCompiler_ctor(void* self);
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 extern void* BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
@@ -358,8 +350,7 @@ void Console::InitSDM()
         BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer = ConsoleHotkeyManager_vftable;
         BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager = &BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* p = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 1, 0, false);
+    void* p = MemoryManager::Instance().Allocate(1, 0, false);
     Console_pCompiler = p ? ScriptCompiler_ctor(p) : nullptr;
 }
 
@@ -390,14 +381,14 @@ void Console_KillSDM()
         *reinterpret_cast<char**>(value4) = ConsoleHotkeyManager_vftable;
         BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager = 0;
     }
-    char* value5 = Console_pCompiler;
-    if (value5 != 0) {
-        ScriptCompiler_dtor(value5);
+    char* oldCompiler = Console_pCompiler;
+    if (oldCompiler != 0) {
+        ScriptCompiler_dtor(oldCompiler);
         int value7 = MemoryManager_Instance_uiinitFence;
         if (value7 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value5, false);
+        MemoryManager_Instance_cbuffer.Deallocate(oldCompiler, false);
     }
 }
 }   // namespace ns_Console_KillSDM
@@ -775,7 +766,7 @@ extern uint64_t BSStringUtilities_IsWhitespace(uint64_t);
 
 void ReadConsoleFiles(uint8_t *apUserName)
 {
-  char value1;
+  char isWhitespace;
   uint64_t value2;
   int64_t value3;
 
@@ -805,11 +796,11 @@ void ReadConsoleFiles(uint8_t *apUserName)
     BSTArrayHeapAllocator_Deallocate((uint64_t)(&ConsoleHotkeyArray));
     ConsoleHotkeyArray_iSize = 0;
   }
-  while (apUserName != nullptr && (value1 = (char)BSStringUtilities_IsWhitespace((uint64_t)(*apUserName)), value1 != '\0')) {
+  while (apUserName != nullptr && (isWhitespace = (char)BSStringUtilities_IsWhitespace((uint64_t)(*apUserName)), isWhitespace != '\0')) {
     ++apUserName;
   }
-  ReadConsoleFile_2((uint64_t)(sConsoleDefaultINIFile_uValue_str), (uint64_t)(apUserName), (uint8_t)(1));
-  ReadConsoleFile_2((uint64_t)(sConsoleINIFile_uValue_str), (uint64_t)(apUserName), (uint8_t)(0));
+  ReadConsoleFile_2(sConsoleDefaultINIFile_uValue_str, (uint64_t)(apUserName), (uint8_t)(1));
+  ReadConsoleFile_2(sConsoleINIFile_uValue_str, (uint64_t)(apUserName), (uint8_t)(0));
 }
 }   // namespace ns_ReadConsoleFiles
 
@@ -1220,33 +1211,33 @@ extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocati
 unsigned char Console_lambda_8a87c8c0_operator_call(void* apArg1, void* ahRef, void* apArg3)
 {
     NiRefObject* sub;
-    long result2;
+    long oldRefCount;
     Object* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
-    unsigned char value3;
+    unsigned char result;
     if (spref != 0)
     {
         if ((spref->m1a == 0x41 ? spref : 0) == 0)
         {
             goto L_35;
         }
-        value3 = 0;
+        result = 0;
     }
     else
     {
         L_35: ;
-        value3 = 1;
+        result = 1;
     }
     if (spref != 0)
     {
         sub = (NiRefObject*)&spref->m20;
-        result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result2 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
     }
-    return value3;
+    return result;
 }
 }   // namespace ns_Console_lambda_8a87c8c0_operator_call
 
@@ -1275,34 +1266,34 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 unsigned char Console_lambda_8a87c8c0_helper_func_cdecl(void* ahRef, void* apArg2)
 {
     NiRefObject* sub;
-    long result2;
+    long oldRefCount;
     void* result3;
     Object* tmp = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &tmp);
-    unsigned char value3;
+    unsigned char result;
     if (tmp != 0)
     {
         if ((tmp->m1a == 0x41 ? tmp : 0) == 0)
         {
             goto L_32;
         }
-        value3 = 0;
+        result = 0;
     }
     else
     {
         L_32: ;
-        value3 = 1;
+        result = 1;
     }
     if (tmp != 0)
     {
         sub = (NiRefObject*)&tmp->m20;
-        result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result2 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             result3 = sub->DeleteThis();
         }
     }
-    return value3;
+    return result;
 }
 }   // namespace ns_Console_lambda_8a87c8c0_helper_func_cdecl
 
@@ -3084,10 +3075,6 @@ ConsoleMacro& ConsoleMacro::operator=(const ConsoleMacro& that)
 
 // @f4 0x141261b90
 namespace ns_Rumble_AutoRumblePause_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void Rumble_AutoRumblePause_dtor(void*, int);
 
 void* Rumble_AutoRumblePause_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3095,11 +3082,7 @@ void* Rumble_AutoRumblePause_scalar_deleting_dtor(void* apArg1, int apArg2)
     Rumble_AutoRumblePause_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3146,11 +3129,6 @@ Console* Console_ScalarDeletingDestructor(Console* menu, uint32_t flags)
 
 // @f4 0x141261c40
 namespace ns_ConsoleCommand_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Stand-in for the element type; its destructor is Script_dtor.
 class Script
 {
@@ -3165,9 +3143,7 @@ class Pair
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     void* ConsoleCommand_scalar_deleting_dtor(uint32_t flags);
@@ -3187,22 +3163,14 @@ void* Pair::ConsoleCommand_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x141261cb0
 namespace ns_ConsoleHotkey_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void ConsoleHotkey_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ConsoleHotkey_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     ConsoleHotkey_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3236,20 +3204,10 @@ char* ConsoleHotkeyManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 
 // @f4 0x141261d70
 namespace ns_ConsoleLogPrinter_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Receiver of forwarded text.  src: RTTI
@@ -3281,22 +3239,14 @@ ConsoleLogPrinter* ConsoleLogPrinter::ConsoleLogPrinter_scalar_deleting_dtor(uin
 
 // @f4 0x141261dc0
 namespace ns_ConsoleMacro_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void ConsoleMacro_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ConsoleMacro_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     ConsoleMacro_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3304,13 +3254,6 @@ void* ConsoleMacro_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141261e20
 namespace ns_IStringForwarder_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IStringForwarder, vtable slot 0 is its scalar deleting destructor)
 class IStringForwarder
 {
@@ -3324,9 +3267,7 @@ void* IStringForwarder::IStringForwarder_scalar_deleting_dtor(unsigned int flags
 {
 	this->IStringForwarder::~IStringForwarder();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -3615,10 +3556,10 @@ ConsoleMacro* BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt(ConsoleMacro** i
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t ButtonEvent_GetBSButtonCode(layout::ButtonEvent* self)
 {
-    uint32_t value1 = self->eDevice;
-    uint32_t value2 = value1 == 2 ? 0x10000 : 0;
-    uint32_t value3 = self->iIDCode;
-    uint32_t value4 = value2 | value3;
+    uint32_t device = self->eDevice;
+    uint32_t value2 = device == 2 ? 0x10000 : 0;
+    uint32_t idCode = self->iIDCode;
+    uint32_t value4 = value2 | idCode;
     return value4;
 }
 

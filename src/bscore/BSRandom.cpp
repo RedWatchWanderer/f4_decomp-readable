@@ -314,12 +314,12 @@ uint32_t std_mersenne_twister::std_mersenne_twister_operator_call()
 	else if (2 * kN <= _Idx)
 		std_mersenne_twister_Refill_lower();
 
-	uint32_t result = _Ax[_Idx++];
-	result ^= (result >> 11) & _Dxval;
-	result ^= (result << 7) & 0x9D2C5680;
-	result ^= (result << 15) & 0xEFC60000;
-	result ^= result >> 18;
-	return result;
+	uint32_t _Res = _Ax[_Idx++];
+	_Res ^= (_Res >> 11) & _Dxval;
+	_Res ^= (_Res << 7) & 0x9D2C5680;
+	_Res ^= (_Res << 15) & 0xEFC60000;
+	_Res ^= _Res >> 18;
+	return _Res;
 }
 }   // namespace ns_std_mersenne_twister_operator_call
 
@@ -336,20 +336,20 @@ uint32_t std_mersenne_twister_operator_call(void* object);
 
 uint32_t std_Rng_from_urng_Get_all_bits(std__Rng_from_urng* context)
 {
-    uint32_t result = 0;
-    uint64_t position = 0;
+    uint32_t _Ret = 0;
+    uint64_t _Num = 0;
     do
     {
-        result <<= context->_Bits;
+        _Ret <<= context->_Bits;
         uint32_t value;
         do
         {
             value = std_mersenne_twister_operator_call(context->_Ref);
         } while (value > context->_Bmask);
-        position += context->_Bits;
-        result |= value;
-    } while (position < 0x20);
-    return result;
+        _Num += context->_Bits;
+        _Ret |= value;
+    } while (_Num < 0x20);
+    return _Ret;
 }
 }   // namespace ns_std_Rng_from_urng_Get_all_bits
 
@@ -370,9 +370,9 @@ unsigned int std_Rng_from_urng_Get_bits(RngFromUrng* self)
 {
     for (;;)
     {
-        unsigned int value = (*self->_Ref)() - (std::mt19937::min)();
-        if (value <= self->_Bmask)
-            return value;
+        unsigned int _Val = (*self->_Ref)() - (std::mt19937::min)();
+        if (_Val <= self->_Bmask)
+            return _Val;
     }
 }
 
@@ -401,12 +401,12 @@ struct std_mersenne_twister
 void std_mersenne_twister_seed(std_mersenne_twister* block, uint32_t _X0, uint32_t _Fx)
 {
     block->seed = _X0;
-    uint32_t offset = 1;
+    uint32_t _Ix = 1;
     uint32_t* current = block->values;
     for (uint64_t remaining = 0x26f; remaining != 0; --remaining)
     {
         _X0 ^= _X0 >> 0x1e;
-        _X0 = _X0 * _Fx + offset++;
+        _X0 = _X0 * _Fx + _Ix++;
         *current = _X0;
         ++current;
     }

@@ -58,6 +58,7 @@
 #include "BSTArray.inl"
 #include "BSPointerHandle.h"
 #include "BSTScatterTable.h"
+#include "MemoryManager.h"
 
 // @f4 0x14064c340  shared/sky/Sky.cpp:230
 namespace ns_Sky_ctor {
@@ -566,14 +567,10 @@ void Sky::InitMoons()
     void* result2;
     void* result3;
     void* value5;
-    void* result4;
-    void* result5;
-    void* result6;
     void* result7;
     void* value11;
     void* result8;
     void* value12;
-    void* result9;
     if (pCurrentClimate != 0)
     {
         if ((pCurrentClimate->m85 & 0x80) != 0)
@@ -597,14 +594,14 @@ void Sky::InitMoons()
                 }
                 value5 = spMoonsRoot_m_pObject;
                 pMasser = (Moon*)value4;
-                result4 = Moon_Init(value4, value5);
+                Moon_Init(value4, value5);
             }
         }
         else
         {
             if (pMasser != 0)
             {
-                result5 = pMasser->vf0(1);
+                pMasser->vf0(1);
             }
             pMasser = 0;
         }
@@ -614,11 +611,7 @@ void Sky::InitMoons()
             {
                 return;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                result6 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            result7 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xd8, 0, 0);
+            result7 = MemoryManager::Instance().Allocate(0xd8, 0, false);
             value11 = 0;
             if (result7 != 0)
             {
@@ -632,7 +625,7 @@ void Sky::InitMoons()
         }
         if (pSecunda != 0)
         {
-            result9 = pSecunda->vf0(1);
+            pSecunda->vf0(1);
         }
         pSecunda = 0;
     }
@@ -784,7 +777,7 @@ void Sky::ResetWeather()
 	if (udb82)
 	{
 	unsigned char spellTarget = MagicTarget_IsSpellTarget(&pPlayer->k110, udb82);
-	if ((unsigned char)spellTarget)
+	if (spellTarget)
 	{
 	kLocal8.u0 = BSUntypedPointerHandle_21_5_hNull;
 	MagicTarget_Dispel_BSPointerHandle(&pPlayer->k110, udb82, &kLocal8, 0);
@@ -857,7 +850,7 @@ unsigned int Sky::ForceWeather(unsigned __int64 apWeather, bool abOverride)
 {
 	Sky_ResetWeather();
 	pCurrentWeather = apWeather;
-	if ((unsigned char)((unsigned char)abOverride))
+	if ((unsigned char)abOverride)
 	{
 	pOverrideWeather = apWeather;
 	pDefaultWeather = 0;
@@ -1181,9 +1174,9 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
     }
     float v3 = Sky_GetSunriseEnd_fcache;
     uint8_t *v1 = a1 + 0x14;
-    float v4 = ((Sky *)(self))->GetEndSunsetColors();
-    float v5 = ((Sky *)(self))->GetBeginSunriseColors();
-    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)((float *)(a1 + 0x10)), *(float *)(v1), v5, v3, v2, v4);
+    float endSunsetColors = ((Sky *)(self))->GetEndSunsetColors();
+    float beginSunriseColors = ((Sky *)(self))->GetBeginSunriseColors();
+    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)(a1 + 0x10), *(float *)(v1), beginSunriseColors, v3, v2, endSunsetColors);
     v2 = *(float *)(a1 + 0x10);
     v3 = *(float *)(a1 + 0x14);
     *(float *)(a1 + 0x18) = v2;
@@ -1233,9 +1226,9 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
     }
     float v3 = Sky_GetSunriseEnd_fcache;
     uint8_t *v1 = a1 + 0x14;
-    float v4 = ((Sky *)(self))->GetEndSunsetColors();
-    float v5 = ((Sky *)(self))->GetBeginSunriseColors();
-    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)((float *)(a1 + 0x10)), *(float *)(v1), v5, v3, v2, v4);
+    float endSunsetColors = ((Sky *)(self))->GetEndSunsetColors();
+    float beginSunriseColors = ((Sky *)(self))->GetBeginSunriseColors();
+    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)(a1 + 0x10), *(float *)(v1), beginSunriseColors, v3, v2, endSunsetColors);
     v2 = *(float *)(a1 + 0x10);
     v3 = *(float *)(a1 + 0x14);
     *(float *)(a1 + 0x10) = v2 * aWeatherPct;
@@ -1295,27 +1288,27 @@ public:
 
 void Sky_FillCloudColorBlendColors(uint8_t *self,COLOR_BLEND* aColorBlend,float *afAlpha,uint8_t *apCurrentWeather,uint8_t *apLastWeather, int aiLayer,uint32_t *aeTime1,uint32_t *aeTime2)
 {
-    uint32_t v1;
-    float v2;
+    uint32_t cloudColor;
+    float cloudAlpha;
 
     if (apCurrentWeather != nullptr) {
-        v1 = ((TESWeather *)(apCurrentWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime1));
-        aColorBlend->uiRGBVal[0] = v1;
-        v1 = ((TESWeather *)(apCurrentWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime2));
-        aColorBlend->uiRGBVal[1] = v1;
-        v2 = ((TESWeather *)(apCurrentWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime1));
-        *afAlpha = v2 * aColorBlend->fBlend[0];
-        v2 = ((TESWeather *)(apCurrentWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime2));
-        *afAlpha = v2 * aColorBlend->fBlend[1] + *afAlpha;
+        cloudColor = ((TESWeather *)(apCurrentWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime1));
+        aColorBlend->uiRGBVal[0] = cloudColor;
+        cloudColor = ((TESWeather *)(apCurrentWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime2));
+        aColorBlend->uiRGBVal[1] = cloudColor;
+        cloudAlpha = ((TESWeather *)(apCurrentWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime1));
+        *afAlpha = cloudAlpha * aColorBlend->fBlend[0];
+        cloudAlpha = ((TESWeather *)(apCurrentWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime2));
+        *afAlpha = cloudAlpha * aColorBlend->fBlend[1] + *afAlpha;
         if (apLastWeather != nullptr) {
-            v1 = ((TESWeather *)(apLastWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime1));
-            aColorBlend->uiRGBVal[2] = v1;
-            v1 = ((TESWeather *)(apLastWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime2));
-            aColorBlend->uiRGBVal[3] = v1;
-            v2 = ((TESWeather *)(apLastWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime1));
-            *afAlpha = v2 * aColorBlend->fBlend[2] + *afAlpha;
-            v2 = ((TESWeather *)(apLastWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime2));
-            *afAlpha = v2 * aColorBlend->fBlend[3] + *afAlpha;
+            cloudColor = ((TESWeather *)(apLastWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime1));
+            aColorBlend->uiRGBVal[2] = cloudColor;
+            cloudColor = ((TESWeather *)(apLastWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime2));
+            aColorBlend->uiRGBVal[3] = cloudColor;
+            cloudAlpha = ((TESWeather *)(apLastWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime1));
+            *afAlpha = cloudAlpha * aColorBlend->fBlend[2] + *afAlpha;
+            cloudAlpha = ((TESWeather *)(apLastWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime2));
+            *afAlpha = cloudAlpha * aColorBlend->fBlend[3] + *afAlpha;
             if (aColorBlend->uiRGBVal[0] == 0) {
                 aColorBlend->uiRGBVal[0] = aColorBlend->uiRGBVal[2];
             }
@@ -1796,19 +1789,15 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 
 uint64_t Sky_GetRegionForWeather()
 {
-    layout::TES* value1 = tes;
-    TESObjectCELL* value2 = value1->pInteriorCell;
-    if (value2 == 0) {
-        const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x48);
+    if (tes->pInteriorCell == 0) {
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(BSTSingletonSDMBase_pinstanceS_PlayerRegionState + 0x48);
         return value4;
     }
-    const uint64_t callResult1 = TESObjectCELL_GetSkyRegion(value2);
+    const uint64_t callResult1 = TESObjectCELL_GetSkyRegion(tes->pInteriorCell);
     if (callResult1 != 0) {
         return callResult1;
     }
-    const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x48);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(BSTSingletonSDMBase_pinstanceS_PlayerRegionState + 0x48);
     return value5;
 }
 }   // namespace ns_Sky_GetRegionForWeather
@@ -1901,8 +1890,8 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
     __int64 v1083;
     unsigned int v1084;
     __int64 v1085;
-    __int64 v1086;
-    __int64 v1087;
+    __int64 skySoundList;
+    __int64 initFence;
     __int64 v1088;
     unsigned int v1102;
     __int64 v1103;
@@ -1911,116 +1900,116 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
     __int64 allocate;
     __int64 v1119;
     __int64 v1120;
-    if ((__int64)(apWeather) != (__int64)0) {
-        v1009 = (__int64)((__int64)(apWeather) + (__int64)3528);
-        v1010 = (__int64)((__int64)(apWeather));
-        v1011 = (__int64)((__int64)(self));
+    if (apWeather != (__int64)0) {
+        v1009 = apWeather + (__int64)3528;
+        v1010 = apWeather;
+        v1011 = self;
         if (v1009 != (__int64)0) {
-            v1012 = (unsigned int)((unsigned int)0);
+            v1012 = (unsigned int)0;
             LocalL:;
-            v1013 = (__int64)(*(__int64*)((char*)(v1009)));
+            v1013 = *(__int64*)((char*)(v1009));
             if (v1013 != (__int64)0) {
-                v1014 = (__int64)(*(__int64*)((char*)(v1013)));
+                v1014 = *(__int64*)((char*)(v1013));
                 if (v1014 != (__int64)0) {
                     v1015 = (unsigned int)(*(int*)((char*)(v1013) + 8));
                     uisoundFormID = (unsigned int)(*(int*)((char*)(v1014) + 20));
-                    if (v1015 != (unsigned int)1 || (unsigned char)(*(unsigned char*)bPrecipitation_uValue_str) != (unsigned char)(v1012)) {
+                    if (v1015 != (unsigned int)1 || *bPrecipitation_uValue_str != (unsigned char)(v1012)) {
                         baddSound = ((unsigned char)1);
                     } else {
                         std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = ((unsigned char)0);
                     }
-                    if ((__int64)(baddSound) & 1) { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); } else { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); }
+                    if ((__int64)(baddSound) & 1) { v1017 = *(__int64*)((char*)(v1011) + 880); } else { v1017 = *(__int64*)((char*)(v1011) + 880); }
                     if ((unsigned char)(baddSound) != (unsigned char)0) {
                         LType:;
                         if (v1017 != (__int64)0) {
-                            v1018 = (__int64)(*(__int64*)((char*)(v1017)));
+                            v1018 = *(__int64*)((char*)(v1017));
                             if (v1018 != (__int64)0) {
-                                v1019 = (__int64)(*(__int64*)((char*)(v1018) + 16));
+                                v1019 = *(__int64*)((char*)(v1018) + 16);
                                 if (v1019 != (__int64)0) {
                                     v1020 = (unsigned int)(*(int*)((char*)(v1019) + 20));
                                 } else {
-                                    v1020 = (unsigned int)((unsigned int)(v1012));
+                                    v1020 = (unsigned int)(v1012);
                                 }
-                                if (v1020 == uisoundFormID && (__int64)*(__int64*)((char*)(v1018) + 8) == v1010) {
-                                    if ((int)*(int*)((char*)(v1018) + 24) == (int)(v1015)) {
+                                if (v1020 == uisoundFormID && *(__int64*)((char*)(v1018) + 8) == v1010) {
+                                    if (*(int*)((char*)(v1018) + 24) == (int)(v1015)) {
                                         std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = ((unsigned char)0);
                                         goto L1406548bb;
                                     }
                                 }
                                 baddSound = ((unsigned char)1);
                                 L1406548bb:;
-                                v1017 = (__int64)(*(__int64*)((char*)(v1017) + 8));
+                                v1017 = *(__int64*)((char*)(v1017) + 8);
                                 if ((unsigned char)(baddSound) != (unsigned char)0) goto LType;
                                 goto L1406549d2;
                             }
                         }
                         if ((unsigned char)(baddSound) != (unsigned char)0) {
-                            soundHand.f0 = (int)((int)(-1));
-                            soundHand.f4 = (unsigned short)((unsigned short)(v1012));
-                            instance = (__int64)BSAudioManager_QInstance();
-                            v1034 = (float)((float)0);
-                            v1035 = (__int64)(v1014 + (__int64)32);
-                            v1036 = (__int64)((__int64)&soundHand);
-                            v1037 = (__int64)(instance);
-                            BSAudioManager_GetSoundHandle((__int64)(v1037), (__int64)(v1036), (__int64)(v1035), (float)(v1034), (int)((int)(v1012)), (__int64)(v1012));
-                            if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                                v1051 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                                v1052 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                                MemoryManager_UpdateInitState((__int64)(v1052), (__int64)(v1051));
+                            soundHand.f0 = -1;
+                            soundHand.f4 = (unsigned short)(v1012);
+                            instance = BSAudioManager_QInstance();
+                            v1034 = (float)0;
+                            v1035 = v1014 + (__int64)32;
+                            v1036 = (__int64)&soundHand;
+                            v1037 = instance;
+                            BSAudioManager_GetSoundHandle(v1037, v1036, v1035, v1034, (int)(v1012), v1012);
+                            if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                                v1051 = (__int64)MemoryManager_Instance_uiinitFence;
+                                v1052 = (__int64)MemoryManager_Instance_cbuffer;
+                                MemoryManager_UpdateInitState(v1052, v1051);
                             }
-                            v1066 = (unsigned int)((unsigned int)0);
-                            v1067 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                            v1068 = (unsigned int)((unsigned int)0);
-                            v1069 = (unsigned int)(v1066 + (unsigned int)32);
-                            v1004s = (__int64)MemoryManager_Allocate((__int64)(v1067), (int)((int)(v1069)), (int)((int)(v1068)), (int)((int)(v1066)));
-                            v1082 = (__int64)(v1004s);
+                            v1066 = (unsigned int)0;
+                            v1067 = (__int64)MemoryManager_Instance_cbuffer;
+                            v1068 = (unsigned int)0;
+                            v1069 = v1066 + (unsigned int)32;
+                            v1004s = MemoryManager_Allocate(v1067, (int)(v1069), (int)(v1068), (int)(v1066));
+                            v1082 = v1004s;
                             if (v1004s != (__int64)0) {
-                                v1083 = (__int64)(*(__int64*)((char*)(v1013)));
+                                v1083 = *(__int64*)((char*)(v1013));
                                 std::atomic_signal_fence(std::memory_order_seq_cst); v1084 = (unsigned int)(*(int*)((char*)(v1013) + 8));
-                                v1085 = (__int64)((*(__int64*)&soundHand));
-                                std::atomic_signal_fence(std::memory_order_seq_cst); *(__int64*)((char*)(v1004s)) = (__int64)(v1085);
-                                *(__int64*)((char*)(v1004s) + 16) = (__int64)(v1083);
+                                v1085 = (*(__int64*)&soundHand);
+                                std::atomic_signal_fence(std::memory_order_seq_cst); *(__int64*)((char*)(v1004s)) = v1085;
+                                *(__int64*)((char*)(v1004s) + 16) = v1083;
                                 *(int*)((char*)(v1004s) + 24) = (int)(v1084);
-                                *(__int64*)((char*)(v1004s) + 8) = (__int64)(v1010);
+                                *(__int64*)((char*)(v1004s) + 8) = v1010;
                                 *(int*)((char*)(v1004s) + 28) = (int)((unsigned int)(v1012));
                             } else {
-                                v1082 = (__int64)(v1012);
+                                v1082 = v1012;
                             }
-                            v1086 = (__int64)(*(__int64*)((char*)(v1011) + 880));
+                            skySoundList = *(__int64*)((char*)(v1011) + 880);
                             if (v1082 != (__int64)0) {
-                                if ((__int64)*(__int64*)((char*)(v1086)) != v1012) {
-                                    if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                                        v1087 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                                        v1088 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                                        MemoryManager_UpdateInitState((__int64)(v1088), (__int64)(v1087));
+                                if (*(__int64*)((char*)(skySoundList)) != v1012) {
+                                    if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                                        initFence = (__int64)MemoryManager_Instance_uiinitFence;
+                                        v1088 = (__int64)MemoryManager_Instance_cbuffer;
+                                        MemoryManager_UpdateInitState(v1088, initFence);
                                     }
-                                    v1102 = (unsigned int)((unsigned int)0);
-                                    v1103 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                                    v1104 = (unsigned int)((unsigned int)0);
-                                    v1105 = (unsigned int)(v1102 + (unsigned int)16);
-                                    allocate = (__int64)MemoryManager_Allocate((__int64)(v1103), (int)((int)(v1105)), (int)((int)(v1104)), (int)((int)(v1102)));
-                                    v1119 = (__int64)(allocate);
+                                    v1102 = (unsigned int)0;
+                                    v1103 = (__int64)MemoryManager_Instance_cbuffer;
+                                    v1104 = (unsigned int)0;
+                                    v1105 = v1102 + (unsigned int)16;
+                                    allocate = MemoryManager_Allocate(v1103, (int)(v1105), (int)(v1104), (int)(v1102));
+                                    v1119 = allocate;
                                     if (allocate != (__int64)0) {
-                                        v1120 = (__int64)(*(__int64*)((char*)(v1086)));
-                                        *(__int64*)((char*)(allocate) + 8) = (__int64)(v1012);
-                                        *(__int64*)((char*)(allocate)) = (__int64)(v1120);
+                                        v1120 = *(__int64*)((char*)(skySoundList));
+                                        *(__int64*)((char*)(allocate) + 8) = v1012;
+                                        *(__int64*)((char*)(allocate)) = v1120;
                                     } else {
-                                        v1119 = (__int64)(v1012);
+                                        v1119 = v1012;
                                     }
-                                    v1004s = (__int64)(*(__int64*)((char*)(v1086) + 8));
-                                    *(__int64*)((char*)(v1119) + 8) = (__int64)(v1004s);
-                                    *(__int64*)((char*)(v1086) + 8) = (__int64)(v1119);
+                                    v1004s = *(__int64*)((char*)(skySoundList) + 8);
+                                    *(__int64*)((char*)(v1119) + 8) = v1004s;
+                                    *(__int64*)((char*)(skySoundList) + 8) = v1119;
                                 }
-                                *(__int64*)((char*)(v1086)) = (__int64)(v1082);
+                                *(__int64*)((char*)(skySoundList)) = v1082;
                             }
-                            if ((int)*(int*)((char*)(v1013) + 8) == (int)3) {
-                                *(unsigned char*)SkySound_ucThunderCount = (unsigned char)((unsigned char)(*(unsigned char*)SkySound_ucThunderCount) + (unsigned char)1);
+                            if (*(int*)((char*)(v1013) + 8) == 3) {
+                                *SkySound_ucThunderCount = (unsigned char)(*SkySound_ucThunderCount + (unsigned char)1);
                             }
                         }
                     }
                 }
                 L1406549d2:;
-                v1009 = (__int64)(*(__int64*)((char*)(v1009) + 8));
+                v1009 = *(__int64*)((char*)(v1009) + 8);
                 if (v1009 != (__int64)0) goto LocalL;
             }
         }
@@ -2267,14 +2256,10 @@ struct SkyEffectController
 };
 
 extern BGSSaveLoadGame* pSaveLoadGame;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* buffer, uint32_t* formID);
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 ReferenceEffect* ModelReferenceEffect_ctor_ReferenceEffectController(void* memory, SkyEffectController* owner);
 
 inline void AssignEffect(ReferenceEffect*& slot, ReferenceEffect* effect)
@@ -2371,22 +2356,14 @@ void Sky::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
     if (ucwhich & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xd8, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0xd8, 0, false);
         ReferenceEffect* effect = memory ? ModelReferenceEffect_ctor_ReferenceEffectController(memory, &effectOwner) : 0;
         AssignEffect(spCurrentReferenceEffect, effect);
         spCurrentReferenceEffect->LoadGame(apLoadGameBuffer);
     }
     if (ucwhich & 2)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xd8, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0xd8, 0, false);
         ReferenceEffect* effect = memory ? ModelReferenceEffect_ctor_ReferenceEffectController(memory, &effectOwner) : 0;
         AssignEffect(spLastReferenceEffect, effect);
         spLastReferenceEffect->LoadGame(apLoadGameBuffer);
@@ -2618,13 +2595,13 @@ void Sky_RemoveReferenceEffect(uint8_t* apEffect)
     int32_t interlockedDecrement2;
     uint64_t t0 = Sky_pInstance;
     if (t0 != (uint64_t)0) {
-        if (*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x420) == (uint64_t)apEffect) {
-            t1 = ((Vol_420_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
+        if (*(uint64_t*)((uint8_t*)t0 + 0x420) == (uint64_t)apEffect) {
+            t1 = ((Vol_420_uint64_t*)((uint8_t*)t0))->f;
             if (t1 != (uint64_t)0) {
                 ((Sky*)t0)->spCurrentReferenceEffect = (uint64_t)0;
-                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t1 + 0x8));
                 if (interlockedDecrement == 0) {
-                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))(t1);
+                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t1) + 0x8))(t1);
                     return;
                 } else {
                     return;
@@ -2633,14 +2610,14 @@ void Sky_RemoveReferenceEffect(uint8_t* apEffect)
                 return;
             }
         } else {
-            t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x428);
+            t3 = *(uint64_t*)((uint8_t*)t0 + 0x428);
             if (t3 == (uint64_t)apEffect) {
-                t4 = ((Vol_428_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
+                t4 = ((Vol_428_uint64_t*)((uint8_t*)t0))->f;
                 if (t4 != (uint64_t)0) {
                     ((Sky*)t0)->spLastReferenceEffect = (uint64_t)0;
-                    interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
+                    interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)t4 + 0x8));
                     if (interlockedDecrement2 == 0) {
-                        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4) + 0x8))(t4);
+                        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t4) + 0x8))(t4);
                         return;
                     } else {
                         return;
@@ -3779,9 +3756,9 @@ void Sky_ClearSounds(int64_t self,bool abDestruct)
       BSSoundHandle_Release((uint64_t)(*destination4),(uint8_t)(1));
       value1 = *destination4;
       if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+        MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
       }
-      MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+      MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
       destination4 = (int64_t *)destination4[1];
     } while (destination4 != nullptr);
     destination2 = *(uint64_t * *)&((fields::Sky *)self)->pSkySoundList;
@@ -3793,22 +3770,22 @@ void Sky_ClearSounds(int64_t self,bool abDestruct)
       if (value3 != 0) {
         BSSimpleList_SkySound_dtor((uint64_t)(value3));
         if (MemoryManager_Instance_uiinitFence != 2) {
-          MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+          MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
         }
-        MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value3),(uint64_t)(0));
+        MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value3),(uint64_t)(0));
       }
       destination2[1] = value1;
     }
     *destination2 = 0;
     SkySound_ucThunderCount = 0;
-    if (abDestruct != '\0') {
+    if (abDestruct) {
       value1 = *(int64_t *)&((fields::Sky *)self)->pSkySoundList;
       if (value1 != 0) {
         BSSimpleList_SkySound_dtor((uint64_t)(value1));
         if (MemoryManager_Instance_uiinitFence != 2) {
-          MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+          MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
         }
-        MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+        MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
       }
       *(uint64_t *)&((fields::Sky *)self)->pSkySoundList = 0;
     }
@@ -4367,11 +4344,6 @@ VtableObject* TempLoadGameBuffer_ctor(VtableObject* object)
 
 // @f4 0x140656d60  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_ReferenceEffect_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_ReferenceEffect_dtor(ListNode* list)
 {
@@ -4381,9 +4353,7 @@ void BSSimpleList_ReferenceEffect_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_ReferenceEffect_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -4393,11 +4363,6 @@ void BSSimpleList_ReferenceEffect_dtor(ListNode* list)
 
 // @f4 0x140656e00  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_SkySound_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_SkySound_dtor(ListNode* list)
 {
@@ -4407,9 +4372,7 @@ void BSSimpleList_SkySound_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_SkySound_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -4618,10 +4581,6 @@ Vector3& Vector3::NiColor_operator_add_assign(const Vector3& other) { x += other
 
 // @f4 0x140657250
 namespace ns_BSSimpleList_ReferenceEffect_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 extern void BSSimpleList_ReferenceEffect_RemoveAll(void*, int, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
@@ -4636,10 +4595,7 @@ Cls* Cls::BSSimpleList_ReferenceEffect_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_ReferenceEffect_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -4648,22 +4604,15 @@ Cls* Cls::BSSimpleList_ReferenceEffect_scalar_deleting_dtor(int flags)
 // @f4 0x1406572b0
 namespace ns_BSSimpleList_SkySound_scalar_deleting_dtor {
 struct Entry;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_SkySound_dtor(Entry* entry);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 Entry* BSSimpleList_SkySound_scalar_deleting_dtor(Entry* entry, uint32_t flags)
 {
     BSSimpleList_SkySound_dtor(entry);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
     }
     return entry;
 }
@@ -4671,18 +4620,8 @@ Entry* BSSimpleList_SkySound_scalar_deleting_dtor(Entry* entry, uint32_t flags)
 
 // @f4 0x140657310
 namespace ns_NiPointer_NiTexture_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_NiTexture_scalar_deleting_dtor(layout::NiPointer_NiTexture* self, uint32_t flags) {
@@ -4699,13 +4638,7 @@ void* NiPointer_NiTexture_scalar_deleting_dtor(layout::NiPointer_NiTexture* self
 
 // @f4 0x140657380
 namespace ns_Sky_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void Sky_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* Sky_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4713,9 +4646,7 @@ void* Sky_scalar_deleting_dtor(void* object, uint32_t flags)
     Sky_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4723,13 +4654,7 @@ void* Sky_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1406573e0
 namespace ns_SkyEffectController_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void SkyEffectController_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* SkyEffectController_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4737,9 +4662,7 @@ void* SkyEffectController_scalar_deleting_dtor(void* object, uint32_t flags)
     SkyEffectController_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4747,13 +4670,7 @@ void* SkyEffectController_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140657440
 namespace ns_TempLoadGameBuffer_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSLoadGameBuffer_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TempLoadGameBuffer_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4761,9 +4678,7 @@ void* TempLoadGameBuffer_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSLoadGameBuffer_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4771,12 +4686,6 @@ void* TempLoadGameBuffer_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1406574b0  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_SkySound_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_SkySound_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -4793,10 +4702,7 @@ void BSSimpleList_SkySound_AddHead(ValueChainNode* head, void** item, ValueChain
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -4849,12 +4755,6 @@ void BGSSaveLoadBuffer_AllocateBuffer(BGSSaveLoadBuffer* block, uint32_t auiSize
 // @f4 0x140657660  game/savegame/buffers/BGSSaveLoadBuffer.h:85
 namespace ns_BGSSaveLoadScrapBuffer_AllocateBuffer {
 
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-};
-
 // The container being allocated.
 struct BGSSaveLoadScrapBuffer
 {
@@ -4863,11 +4763,8 @@ struct BGSSaveLoadScrapBuffer
     uint32_t uiSize;            // 0x10
 };
 
-extern "C" void* MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" __declspec(thread) int32_t etMemContextS;
 
-extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern "C" void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t align);
 
 // Allocates the container's storage from the thread scrap heap.
@@ -4883,9 +4780,7 @@ extern "C" void BGSSaveLoadScrapBuffer_AllocateBuffer(BGSSaveLoadScrapBuffer* se
     self->uiSize = auiSize;
     ScrapGuard guard;
     guard.Begin();
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->GetThreadScrapHeap();
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     self->pScrapHeap = heap;
     self->pBuffer = ScrapHeap_Allocate(heap, auiSize, 8);
     guard.End();
@@ -4927,10 +4822,10 @@ void Sky_ClearSavedWeatherState(uint64_t self)
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
+  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), value1, (uint64_t)(0));
   holdBuffer = 0;
   uibufferSize = 0;
-  Sky_ClearStoredCloudTextures((uint64_t)(self));
+  Sky_ClearStoredCloudTextures(self);
 }
 }   // namespace ns_Sky_ClearSavedWeatherState
 
@@ -5004,7 +4899,6 @@ namespace ns_BGSSaveLoadScrapBuffer_CopyBuffer {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, size_t destinationSize, const void* source, size_t count);
 
 // A heap-backed byte buffer: data, owning heap, capacity.
-class ScrapHeap;
 struct BGSSaveLoadScrapBuffer {
     void* pBuffer;         // 00
     ScrapHeap* pScrapHeap;         // 08
@@ -5212,16 +5106,16 @@ private:
 // src: PC_PDB_2019 0x1406582b0
 float TESWeather::GetFogColorScale(ColorType aeColorType, ColorTime aeColorTime)
 {
-    unsigned int row = 0;
+    unsigned int uiindex = 0;
     switch (aeColorType) {
     case FOG_NEAR: break;
-    case FOG_FAR: row = 1; break;
-    case FOG_HIGH_NEAR: row = 2; break;
-    case FOG_HIGH_FAR: row = 3; break;
-    default: row = FogScaleRowCount; break;
+    case FOG_FAR: uiindex = 1; break;
+    case FOG_HIGH_NEAR: uiindex = 2; break;
+    case FOG_HIGH_FAR: uiindex = 3; break;
+    default: uiindex = FogScaleRowCount; break;
     }
 
-    return row < FogScaleRowCount ? FogColorScales[row][aeColorTime] : 1.0f;
+    return uiindex < FogScaleRowCount ? FogColorScales[uiindex][aeColorTime] : 1.0f;
 }
 }   // namespace ns_TESWeather_GetFogColorScale
 
@@ -5406,18 +5300,8 @@ struct BSSimpleList_ReferenceEffect_ptr   // the members used here
     BSSimpleList_ReferenceEffect_ptr* m_pkNext;   // 0x08
 };
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BSSimpleList_ReferenceEffect_RemoveAll(BSSimpleList_ReferenceEffect_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -5493,7 +5377,6 @@ namespace ns_BGSSaveLoadScrapBuffer_SetBufferSize {
 extern "C" void ScrapHeap_Deallocate(void* allocator, void* data);
 extern "C" void BGSSaveLoadScrapBuffer_AllocateBuffer(void* self, uint32_t count);
 
-class ScrapHeap;
 struct BGSSaveLoadScrapBuffer {
     void* pBuffer;
     ScrapHeap* pScrapHeap;

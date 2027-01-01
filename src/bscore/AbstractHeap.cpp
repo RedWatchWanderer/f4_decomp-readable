@@ -406,7 +406,7 @@ void AbstractHeap::BaseFree(void * apPointer)
     struct { uint8_t * v; } w_lpCriticalSection;
 
     if (a1 != nullptr) {
-        w_lpCriticalSection.v = (uint8_t *)(self + 8);
+        w_lpCriticalSection.v = self + 8;
         EnterCriticalSection(w_lpCriticalSection.v);
         *(uint64_t *)(self + 0x78) = *(int64_t *)(self + 0x78) + (-0x20 - ((*(uint64_t *)((int64_t)a1 - 0x20) & 0x1fffffffffffffff) + 0xf & 0xfffffffffffffff0));
         ((AbstractHeap *)(self))->AddBlockToFreeList((HeapBlock *)((uint8_t *)((int64_t)a1 - 0x20)));
@@ -743,16 +743,16 @@ struct HeapBlock {
 extern "C" void AbstractHeap_RemoveBlockFromFreeList(AbstractHeap* self, HeapBlock* apBlock)
 {
     uint64_t rax = apBlock->uiMemSize;
-    uint64_t rcx = 0x1fffffffffffffffULL;
-    rax &= rcx;
-    rcx = 1;
-    if (((rax + 0xf) >> 4) > rcx) {
-        rcx = (rax + 0xf) >> 4;
+    uint64_t uismallFreeListIndex = 0x1fffffffffffffffULL;
+    rax &= uismallFreeListIndex;
+    uismallFreeListIndex = 1;
+    if (((rax + 0xf) >> 4) > uismallFreeListIndex) {
+        uismallFreeListIndex = (rax + 0xf) >> 4;
     }
-    --rcx;
-    if (rcx < 0x20) {
-        if (self->SmallFreeListsA[rcx] == apBlock) {
-            self->SmallFreeListsA[rcx] = apBlock->pNextFree;
+    --uismallFreeListIndex;
+    if (uismallFreeListIndex < 0x20) {
+        if (self->SmallFreeListsA[uismallFreeListIndex] == apBlock) {
+            self->SmallFreeListsA[uismallFreeListIndex] = apBlock->pNextFree;
         }
         HeapBlock* prev = apBlock->FreeOrUsed;
         HeapBlock* next = apBlock->pNextFree;
@@ -838,12 +838,8 @@ struct AbstractHeap
     unsigned char CriticalSectionO[0x28]; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char AbstractHeap_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" __declspec(dllimport) void* __stdcall DeleteCriticalSection(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* IMemoryHeap_dtor(void*);
 
 void* AbstractHeap_scalar_deleting_dtor(AbstractHeap* apArg1, int apArg2)
@@ -853,11 +849,7 @@ void* AbstractHeap_scalar_deleting_dtor(AbstractHeap* apArg1, int apArg2)
     IMemoryHeap_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

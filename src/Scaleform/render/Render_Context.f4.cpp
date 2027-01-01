@@ -1633,7 +1633,7 @@ void Scaleform::Render::ContextImpl::Entry::destroyHelper()
     if (v3 != nullptr) {
         (*(void (**)(int64_t *))(*v5 + 0x20))(v5);
         if (bit_31(*(uint32_t *)(v3 + 1))) {
-            if (((uint8_t)self[0x10] & 1) != 0) {
+            if ((self[0x10] & 1) != 0) {
                 CriticalSectionGuard guard((uint8_t *)(*(int64_t *)(*(int64_t *)(v4 + 0x10) + 0x70) + 0x10));
                 ((Scaleform::Render::ContextImpl::Context *)(*(uint8_t **)(v4 + 0x10)))->clearRTHandle((Scaleform::Render::ContextImpl::Entry *)(self));
             }

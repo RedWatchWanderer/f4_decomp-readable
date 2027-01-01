@@ -39,23 +39,22 @@ void NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiParticlesData_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x90);
-    if (value291 == callResult241) {
+    const uint64_t oldParticleMeshes = *reinterpret_cast<const uint64_t*>(self + 0x90);
+    if (oldParticleMeshes == callResult241) {
         return;
     } else {
         if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x90) = callResult241;
-        if (value291 == 0) {
+        if (oldParticleMeshes == 0) {
             return;
         } else {
-            const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
+            const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldParticleMeshes)->value));
             if (atomicValue621 != 0) {
                 return;
             } else {
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value291);
-                reinterpret_cast<DispatchInterface_47*>(value291)->DeleteThis();
+                reinterpret_cast<DispatchInterface_47*>(oldParticleMeshes)->DeleteThis();
                 return;
             }
         }
@@ -75,7 +74,6 @@ struct NiParticleMeshesData
 
 class NiNode
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -114,9 +112,9 @@ unsigned char NiParticlesData_RegisterStreamables();
 unsigned char NiParticleMeshesData_RegisterStreamables(NiParticleMeshesData* apThis, unsigned __int64 kStream)
 {
 	unsigned char registerStreamables = NiParticlesData_RegisterStreamables();
-	if (!(unsigned char)registerStreamables)
+	if (!registerStreamables)
 	{
-	return (unsigned char)registerStreamables;
+	return registerStreamables;
 	}
 	apThis->m_spParticleMeshes->RegisterStreamables(kStream);
 	return 1;
@@ -249,11 +247,7 @@ struct NiNode
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiParticleMeshesData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void*, int, int, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 Object2* NiNode_ctor(void*, int);
 void NiParticlesData_ctor(void*);
 
@@ -262,15 +256,11 @@ void* NiParticleMeshesData_ctor(NiParticleMeshesData* apArg1)
     NiParticlesData_ctor(apArg1);
     apArg1->m0 = NiParticleMeshesData_vftable;
     (&apArg1->m_spParticleMeshes)[0] = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x140, 0x10, 1);
+    void* memory = MemoryManager::Instance().Allocate(0x140, 0x10, true);
     Object2* value5 = 0;
-    if (result3 != 0)
+    if (memory != 0)
     {
-        Object2* result4 = (Object2*)(NiNode_ctor(result3, 0));
+        Object2* result4 = NiNode_ctor(memory, 0);
         value5 = result4;
     }
     if (apArg1->m_spParticleMeshes != (void*)value5)
@@ -278,9 +268,9 @@ void* NiParticleMeshesData_ctor(NiParticleMeshesData* apArg1)
         NiNode* value7 = apArg1->m_spParticleMeshes;
         if (value5 != 0)
         {
-            void* value6 = apArg1->m_spParticleMeshes;
+            void* particleMeshes = apArg1->m_spParticleMeshes;
             _InterlockedIncrement((long*)&value5->m8);
-            value7 = (NiNode*)value6;
+            value7 = (NiNode*)particleMeshes;
         }
         apArg1->m_spParticleMeshes = (NiNode*)value5;
         if (value7 != 0)
@@ -605,11 +595,7 @@ void NiParticleMeshesData_RemoveParticle(NiParticleMeshesData* self, uint16_t us
 
 // @f4 0x141bd3ff0
 namespace ns_NiParticleMeshesData_scalar_deleting_dtor {
-struct MemoryManager;
-
 extern const void* const NiParticleMeshesData_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 
 struct NiNode
 {
@@ -643,8 +629,6 @@ struct NiParticleMeshesData
 };
 
 void NiParticlesData_dtor(NiParticleMeshesData* object);
-void MemoryManager_UpdateInitState(MemoryManager*,int*);
-void MemoryManager_Deallocate(uint64_t* heap, NiParticleMeshesData* object, int mode);
 
 void* NiParticleMeshesData_scalar_deleting_dtor(NiParticleMeshesData* object, uint32_t flags)
 {
@@ -667,9 +651,7 @@ void* NiParticleMeshesData_scalar_deleting_dtor(NiParticleMeshesData* object, ui
     NiParticlesData_dtor(object);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((MemoryManager*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

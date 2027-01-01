@@ -18,6 +18,7 @@
 #include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "shared/BSSystemFile.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141c815d0  bsmain/BSStaticTriShapeDB.cpp:126
 namespace ns_BSStaticTriShapeDB_DBTraits_Create {
@@ -1657,20 +1658,6 @@ public:
 }
 
 
-template <class T, class Alloc, uint32_t PageSize>
-class BSTObjectArena : public Alloc {
-public:
-    BSTObjectArena()
-        : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-    void* pHead;
-    void** ppTail;
-    void* pCurr;
-    void* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    uint32_t Size;
-};
-
 template <class Key, class Value, class Entry, class Alloc, uint32_t PageSize, uint32_t Mode>
 class BSTBTreePolicy : public Alloc {
 public:
@@ -2497,30 +2484,10 @@ void lambda_d4be7055fa439260259132f8bd5d18e8::operator()(unsigned int aEntryCoun
 
 // @f4 0x141c86c80  bsmain/BSStaticTriShapeDB.cpp:508
 namespace ns_BSStaticTriShapeDB_CsgStream_ctor {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // Heap allocation through the engine's memory manager.
 inline void* MemoryAllocate(size_t size)
 {
-    return MemoryManager::GetSingleton().Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // src: PC_PDB_2019 (class name)

@@ -23,6 +23,7 @@
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSBaseAlias.h"
 #include "types/BGSMessage.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413a83f0  game/script/bindings/BGSBGSKeywordBindings.cpp:58
 namespace ns_GameScript_latentMem_Keyword_SendStoryEventAndWait {
@@ -247,10 +248,6 @@ bool latentMem_Keyword_SendStoryEventAndWait(BSScript::IVirtualMachine* apVM, un
 // @f4 0x1413a8580  game/script/bindings/BGSBGSKeywordBindings.cpp:87
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
 void GameScript_mem_Keyword_SendStoryEvent();
 void* __fastcall BSScript_NativeFunction5_ctor_BGSKeyword_BGSLocation_TESObjectREFR(void* obj, const char* fnName, const char* clsName, void (*cb)(), void* vmHolder);
 extern void* BSScript_NativeLatentFunction5_vftable_BGSKeyword[];
@@ -313,20 +310,14 @@ struct VMHolder {
 // src: reasoned name
 void BindBGSKeywordToScript(VMHolder* holder) {
     AutoTag guard(0x17);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (obj0) {
         obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction5_ctor_BGSKeyword_BGSLocation_TESObjectREFR(obj0, "SendStoryEvent", "Keyword", &GameScript_mem_Keyword_SendStoryEvent, holder));
     } else {
         obj0 = 0;
     }
     holder->pPtr->BindNativeMethod(obj0);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    NativeLatentFn* obj1 = reinterpret_cast<NativeLatentFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    NativeLatentFn* obj1 = reinterpret_cast<NativeLatentFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (obj1) {
         new (obj1) NativeLatentFn("SendStoryEventAndWait", "Keyword", &GameScript_latentMem_Keyword_SendStoryEventAndWait, holder, 5);
     } else {

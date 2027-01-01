@@ -8,28 +8,11 @@
 #include "types/BGSKeywordForm.h"
 #include "types/BGSMusicType.h"
 #include "types/BGSEncounterZone.h"
+#include "MemoryManager.h"
 
 // @f4 0x14037d8e0  shared/tesforms/world/BGSLocation.cpp:170
 namespace ns_BGSLocation_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
 
 class MemoryContextScope
 {
@@ -158,7 +141,7 @@ public:
 
         void operator delete(void* apMemory)
         {
-            MemoryManager::GetSingleton().Deallocate(apMemory, false);
+            MemoryManager::Instance().Deallocate(apMemory, false);
         }
     };
 

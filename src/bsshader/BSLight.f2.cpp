@@ -664,10 +664,6 @@ public:
   NiTransform world;
 };
 class NiLight : public NiSceneObject {};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 class NiCamera : public NiSceneObject {
 public:
   char cameraData[0xb0];
@@ -676,8 +672,7 @@ public:
   NiCamera() throw();
   void SetViewFrustum(const NiFrustum &);
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),size,16,true);
+    return MemoryManager::Instance().Allocate(size,16,true);
   }
 };
 template<class T> struct NiPointer {

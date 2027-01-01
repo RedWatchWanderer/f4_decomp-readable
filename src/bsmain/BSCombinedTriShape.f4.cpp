@@ -38,24 +38,14 @@ public:
     static void GlobalDeallocate(void* apMemory, bool abAligned);
 };
 
-// The engine heap and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 inline void* MemoryManager::GlobalAllocate(size_t auiSize, uint32_t auiAlignment, bool abAligned)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(auiSize, auiAlignment, abAligned);
+    return ::MemoryManager::Instance().Allocate(auiSize, auiAlignment, abAligned);
 }
 
 inline void MemoryManager::GlobalDeallocate(void* apMemory, bool abAligned)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(apMemory, abAligned);
+    ::MemoryManager::Instance().Deallocate(apMemory, abAligned);
 }
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -306,15 +296,9 @@ BSCombinedTriShape::BSCombinedTriShape(void* apRendererData, uint64_t auiVertexD
 
 // @f4 0x141d00310  bsmain/BSCombinedTriShape.cpp:146
 namespace ns_BSCombinedTriShape_dtor {
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();  // MemoryManager::UpdateInitState
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 static __forceinline void MemoryManagerFree(void* apMem, bool abAligned) throw()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(apMem, abAligned);
+    MemoryManager::Instance().Deallocate(apMem, abAligned);
 }
 
 extern void BSTArrayBase_dtor(BSTArrayBase*) throw();

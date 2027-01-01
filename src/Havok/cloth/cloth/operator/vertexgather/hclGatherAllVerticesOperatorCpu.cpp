@@ -549,7 +549,7 @@ hclOperator* hclOperator_ctor_hclOperatorType(hclOperator* apThis, unsigned int 
 	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = hclOperator_vftable;
 	hkStringPtr_ctor_char(&apThis->m_name, 0);
-	apThis->m_type = (unsigned int)type;
+	apThis->m_type = type;
 	return apThis;
 }
 }   // namespace ns_hclOperator_ctor_hclOperatorType

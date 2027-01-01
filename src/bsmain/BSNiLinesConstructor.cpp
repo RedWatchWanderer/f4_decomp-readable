@@ -6,6 +6,7 @@
 #include "shared/NiColorA.h"
 #include "types/BSNiLinesConstructor.h"
 #include "types/NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x141d03510  bsmain/BSNiLinesConstructor.cpp:25
 namespace ns_BSNiLinesConstructor_ctor {
@@ -17,12 +18,6 @@ public:
 protected:
     static void UpdateInitState(char* buffer, unsigned int* fence);
 };
-
-extern "C" {
-extern MemoryManager MemoryManager_Instance_cbuffer;  // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;  // uiinitFence
-}
-
 
 class NiNode {
 public:
@@ -50,9 +45,7 @@ public:
 };
 
 void* MemoryManager::AllocateChecked(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return ::MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 static inline NiColorA* InitColors(NiColorA* colors) {
@@ -121,26 +114,26 @@ void BSNiLinesConstructor_dtor(BSNiLinesConstructor* apArg1)
     void* value7 = apArg1->pColorArray;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value5 = apArg1->pColorArray;
+        void* colorArray = apArg1->pColorArray;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        value7 = value5;
+        value7 = colorArray;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value7, 0);
     void* value11 = apArg1->pBoolArray;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value9 = apArg1->pBoolArray;
+        void* boolArray = apArg1->pBoolArray;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        value11 = value9;
+        value11 = boolArray;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value11, 0);
     if (apArg1->spParentNode != 0)
     {
-        NiNode* value13 = apArg1->spParentNode;
+        NiNode* oldParentNode = apArg1->spParentNode;
         long count0 = _InterlockedDecrement((long*)&apArg1->spParentNode->m_uiRefCount);
         if (count0 == 0)
         {
-            value13->DeleteThis();
+            oldParentNode->DeleteThis();
         }
     }
 }
@@ -443,10 +436,6 @@ struct NiNode
 };
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* ScrapHeap_Allocate(void*, unsigned __int64, int);
 void* ScrapHeap_Deallocate(void*, void*);
 
@@ -454,28 +443,24 @@ void BSNiLinesConstructor::Flush()
 {
     if (uiVertexCount > 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* pscrapheap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-        void* vertices = ScrapHeap_Allocate(pscrapheap, (((unsigned __int64)(unsigned int)uiVertexCount) * 3) << 2, 8);
-        void* normals = ScrapHeap_Allocate(pscrapheap, ((unsigned __int64)(unsigned int)uiVertexCount) << 4, 8);
-        void* indices = ScrapHeap_Allocate(pscrapheap, ((unsigned __int64)(unsigned int)(uiVertexCount * 2 - 2)) + ((unsigned __int64)(unsigned int)(uiVertexCount * 2 - 2)), 8);
+        void* pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
+        void* vertices = ScrapHeap_Allocate(pscrapheap, (((unsigned __int64)uiVertexCount) * 3) << 2, 8);
+        void* normals = ScrapHeap_Allocate(pscrapheap, ((unsigned __int64)uiVertexCount) << 4, 8);
+        void* indices = ScrapHeap_Allocate(pscrapheap, ((unsigned __int64)(uiVertexCount * 2 - 2)) + ((unsigned __int64)(uiVertexCount * 2 - 2)), 8);
         unsigned int uinumindices = 0;
         for (unsigned int i = 0; i < uiVertexCount; ++i)
         {
-            if (((unsigned char*)pBoolArray)[(unsigned int)i] != 0)
+            if (((unsigned char*)pBoolArray)[i] != 0)
             {
                 ((unsigned short*)indices)[uinumindices] = i;
-                ((unsigned short*)indices)[(unsigned int)(uinumindices + 1)] = i + 1;
+                ((unsigned short*)indices)[(uinumindices + 1)] = i + 1;
                 uinumindices += 2;
             }
         }
-        memcpy(vertices, pVertexArray, (((unsigned __int64)(unsigned int)uiVertexCount) * 3) << 2);
-        memcpy(normals, pColorArray, ((unsigned __int64)(unsigned int)uiVertexCount) << 4);
+        memcpy(vertices, pVertexArray, (((unsigned __int64)uiVertexCount) * 3) << 2);
+        memcpy(normals, pColorArray, ((unsigned __int64)uiVertexCount) << 4);
         Object4* plines = (Object4*)IRendererResourceManager_pInstance->CreateLineShape(uinumindices >> 1, indices, uiVertexCount, vertices, 0, 0, 0, 0, 0, normals, 0, 0, 0, 0, 0);
-        NiShadeProperty* mesh = (NiShadeProperty*)(IRendererResourceManager_pInstance->CreateDefaultEffectShaderProperty(1, 0));
+        NiShadeProperty* mesh = IRendererResourceManager_pInstance->CreateDefaultEffectShaderProperty(1, 0);
         if (mesh != 0)
         {
             mesh->SetupGeometry(plines);

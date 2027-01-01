@@ -48,6 +48,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiCamera.h"
 #include "types/NiCullingProcess.h"
+#include "MemoryManager.h"
 
 // @f4 0x141b984c0  gamebryo/corelibs/nimain/NiNode.cpp:845
 namespace ns_NiNode_CopyMembers {
@@ -701,7 +702,6 @@ uint64_t NiNode_DetachChild(uint64_t self, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -847,7 +847,6 @@ uint64_t NiNode_DetachChildAt(uint64_t self, uint64_t i)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -982,7 +981,6 @@ uint64_t NiNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -2705,19 +2703,12 @@ NiTObjectArray_NiPointer_NiAVObject* NiTObjectArray_NiPointer_NiAVObject::NiTObj
 // @f4 0x141b99f60
 namespace ns_NiTArray_scalar_deleting_dtor_NiAVObject_NiTNewInterface {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_vftable_NiAVObject_NiTNewInterface[];
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTArray_scalar_deleting_dtor_NiAVObject_NiTNewInterface(void** self, uint32_t flags) {
@@ -2732,19 +2723,12 @@ void* NiTArray_scalar_deleting_dtor_NiAVObject_NiTNewInterface(void** self, uint
 
 // @f4 0x141b99fd0
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_vftable_NiAVObject_NiTNewInterface[];
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTObjectArray_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -2758,26 +2742,6 @@ void* NiTObjectArray_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint
 
 // @f4 0x141b9a040
 namespace ns_NiNode_scalar_deleting_dtor {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, uint64_t size, uint32_t alignment, bool aligned);
-void  MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // src: RTTI
 
 // src: RTTI
@@ -2829,7 +2793,7 @@ void* NiNodeLayout::NiNode_scalar_deleting_dtor(uint32_t flags)
     NiAVObject_dtor();
     if (flags & 1)
     {
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, true);
+        MemoryManager::Instance().Deallocate(this, true);
     }
     return this;
 }

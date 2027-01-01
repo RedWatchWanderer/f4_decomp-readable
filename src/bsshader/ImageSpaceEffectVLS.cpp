@@ -7,6 +7,7 @@
 #include <math.h>
 #include "shared/Member40_Object.h"
 #include "enums/BSGraphics.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428d79f0  bsshader/ImageSpaceEffectVLS.cpp:38
 namespace ns_ImageSpaceEffectVLSLight_ctor {
@@ -91,12 +92,12 @@ uint64_t ImageSpaceEffectVLSLight_dtor(ImageSpaceEffectVLSLight* typed1)
         const uint64_t value841 = typed1->pEffectParamList_m_pBase;
         *reinterpret_cast<uint64_t*>(value841 + 0x38) = 0;
     }
-    const uint64_t value961 = typed1->spNoiseLUT;
-    if (value961 != 0) {
-        const uint32_t atomicValue1081 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value961)->value));
+    const uint64_t oldNoiseLUT = typed1->spNoiseLUT;
+    if (oldNoiseLUT != 0) {
+        const uint32_t atomicValue1081 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldNoiseLUT)->value));
         if (atomicValue1081 == 0) {
-            const uint64_t value1141 = *reinterpret_cast<const uint64_t*>(value961);
-            reinterpret_cast<NiRefObject*>(value961)->DeleteThis();
+            const uint64_t value1141 = *reinterpret_cast<const uint64_t*>(oldNoiseLUT);
+            reinterpret_cast<NiRefObject*>(oldNoiseLUT)->DeleteThis();
         }
     }
     return ImageSpaceEffect_dtor(reinterpret_cast<uintptr_t>(typed1));
@@ -106,15 +107,10 @@ uint64_t ImageSpaceEffectVLSLight_dtor(ImageSpaceEffectVLSLight* typed1)
 // @f4 0x1428d7ad0  bsshader/ImageSpaceEffectVLS.cpp:201
 namespace ns_ImageSpaceEffectVLSLight_Setup {
 struct EngineHeap;
-extern EngineHeap MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(EngineHeap*,unsigned*);
-extern void* MemoryManager_Allocate(EngineHeap*,size_t,unsigned,bool);
 struct LightPass;
 extern LightPass* ImageSpaceShaderParam_ctor(void*);
 inline LightPass* createLightPass() {
-    if (MemoryManager_Instance_uiinitFence!=2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-    void* memory=MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,0x90,0,false);
+    void* memory=MemoryManager::Instance().Allocate(0x90,0,false);
     return memory ? ImageSpaceShaderParam_ctor(memory) : 0;
 }
 struct EffectBase { char effectState[0x118]; };
@@ -502,10 +498,6 @@ uint32_t ImageSpaceEffectVLS_SetEnabled(uint8_t abEnabled)
 }
 
 // @f4 0x1428d8cc0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectVLS_dtor(void*, int);
 
 void* ImageSpaceEffectVLS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -513,20 +505,12 @@ void* ImageSpaceEffectVLS_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectVLS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1428d8d20
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectVLSLight_dtor(void*, int);
 
 void* ImageSpaceEffectVLSLight_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -534,11 +518,7 @@ void* ImageSpaceEffectVLSLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectVLSLight_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -595,12 +595,12 @@ void CombatBehaviorThread_Descend_uint(CombatBehaviorThread*, unsigned int);
 void CombatBehaviorTreeRootNode_Enter(const CombatBehaviorTreeRootNode* apArg1, CombatBehaviorThread* apThread)
 {
     int value = apThread->Stack_uiSize + 8;
-    void* __restrict value2 = apThread->pPreviousNode;
+    void* __restrict previousNode = apThread->pPreviousNode;
     CombatBehaviorStack_CheckBuffer(apThread, 8 + (&apThread->Stack_uiSize)[0]);
     int value3 = (&apThread->Stack_uiSize)[0];
     apThread->Stack_uiSize = value;
     Object2* __restrict sub = (Object2*)((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)value3));
-    sub->m0 = value2;
+    sub->m0 = previousNode;
     CombatBehaviorThread_Descend_uint(apThread, 0);
 }
 }   // namespace ns_CombatBehaviorTreeRootNode_Enter
@@ -610,10 +610,10 @@ uint64_t CombatBehaviorThread_Ascend_CombatBehaviorTreeNode(layout::CombatBehavi
 
 void CombatBehaviorTreeRootNode_Update(uint64_t self, layout::CombatBehaviorThread* apThread)
 {
-    const uint32_t value1 = apThread->Stack.uiSize;
-    const uint64_t value41 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
-    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(static_cast<uint64_t>((value1 + 0xfffffff8u)) + value41);
-    apThread->Stack.uiSize = (value1 + 0xfffffff8u);
+    const uint32_t stackSize = apThread->Stack.uiSize;
+    const uint64_t stackBuffer = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
+    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(static_cast<uint64_t>((stackSize + 0xfffffff8u)) + stackBuffer);
+    apThread->Stack.uiSize = (stackSize + 0xfffffff8u);
     CombatBehaviorThread_Ascend_CombatBehaviorTreeNode(apThread, value171);
 }
 
@@ -629,8 +629,8 @@ struct vc0 {
 
 void CombatBehaviorTreeRootNode_Abort(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->Update();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->Update();
 }
 
 // @f4 0x1410cbde0  game/ai/combat/CombatBehaviorTreeNode.cpp:146
@@ -932,9 +932,6 @@ void CombatBehaviorStack::StoreData(const NodePtr* arData)
 namespace ns_CombatBehaviorTreeNode_scalar_deleting_dtor {
 extern "C" const void* const CombatBehaviorTreeNode_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 struct DeletingMember
 {
     virtual ~DeletingMember();
@@ -949,8 +946,6 @@ struct CombatBehaviorTreeNode
     DeletingMember** pChildArray;
     uint32_t uiChildCount;
 };
-void MemoryManager_UpdateInitState(void*,int*);
-void MemoryManager_Deallocate(uint64_t* heap, CombatBehaviorTreeNode* object, int mode);
 
 CombatBehaviorTreeNode* CombatBehaviorTreeNode_scalar_deleting_dtor(CombatBehaviorTreeNode* object, uint32_t flags)
 {
@@ -967,9 +962,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNode_scalar_deleting_dtor(CombatBehavi
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

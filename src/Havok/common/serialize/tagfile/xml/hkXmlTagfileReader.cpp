@@ -42,55 +42,39 @@ struct hkDataRefCounted {
 __int64 hkXmlTagfileReader_load(__int64 a0, __int64 a1, __int64 stream, __int64 world)
 {
     struct { __int64 q[2]; } obj;
-    __int64 v1002;
-    __int64 v1003;
-    __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
     __int64 v1020;
     __int64 v1021;
-    __int64 v1022;
     __int64 v1036;
     unsigned int v1037;
-    __int64 v1039;
     unsigned int v1040;
     __int64 v1054;
-    __int64 v1068;
     __int64 reader[39];
 
-    v1002 = stream;
-    v1003 = a1;
-    v1004 = (__int64)reader;
-    v1005 = v1002;
-    v1006 = world;
-    Reader_ctor_hkXmlTagfileReader(v1004, v1005, v1006);
+    Reader_ctor_hkXmlTagfileReader((__int64)reader, stream, world);
     v1020 = (__int64)(&obj);
     v1021 = (__int64)((char*)&obj + 8);
-    v1022 = (__int64)reader;
     *(__int64*)((char*)&obj) = 0;
-    Reader_parseRoot(v1022, v1021, v1020);
+    Reader_parseRoot((__int64)reader, v1021, v1020);
     v1036 = *(__int64*)((char*)&obj);
     if (*(int*)((char*)&obj + 8) != 0) {
-        *(__int64*)(v1003) = 0;
+        *(__int64*)(a1) = 0;
         if (v1036 == 0) goto L;
         v1037 = 65535;
         *(unsigned short*)(v1036 + 8) += (unsigned short)v1037;
         if (--(*(int*)(v1036 + 12)) != 0) goto L;
     } else {
-        *(__int64*)(v1003) = v1036;
+        *(__int64*)(a1) = v1036;
         if (v1036 == 0) goto L;
         int c = ((hkDataRefCounted*)v1036)->refs;
         ((hkDataRefCounted*)v1036)->refs = c;
         if (c != 0) goto L;
     }
-    v1039 = *(__int64*)(v1036);
     v1040 = 1;
     ((hkDataRefCounted*)(v1036))->s0((int)v1040);
 L:
     v1054 = (__int64)reader;
     Reader_dtor_hkXmlTagfileReader(v1054);
-    v1068 = v1003;
-    return v1068;
+    return a1;
 }
 }   // namespace ns_hkXmlTagfileReader_load
 
@@ -103,8 +87,8 @@ uint64_t hkXmlTagfileReader_readHeader(uint64_t argument1,uint64_t argument2,uin
 {
   uint8_t buffer148 [320];
 
-  Reader_ctor_hkXmlTagfileReader((uint64_t)(buffer148), (uint64_t)(argument3), (uint64_t)(0));
-  Reader_readHeader_hkXmlTagfile((uint64_t)(buffer148), (uint64_t)(argument2), (uint64_t)(argument4));
+  Reader_ctor_hkXmlTagfileReader((uint64_t)(buffer148), argument3, (uint64_t)(0));
+  Reader_readHeader_hkXmlTagfile((uint64_t)(buffer148), argument2, argument4);
   Reader_dtor_hkXmlTagfileReader((uint64_t)(buffer148));
   return argument2;
 }
@@ -2151,8 +2135,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void ReferenceInfo_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x28);
 }
 }   // namespace ns_ReferenceInfo_operator_new
 

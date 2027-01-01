@@ -318,7 +318,7 @@ hkBool* hkTypeManager_Type_equals(hkTypeManager_Type* apArg1, hkBool* apArg2, Ob
             apArg2->m_bool = (apArg1->m10 == rhs->m10);
             return apArg2;
         }
-        apArg2->m_bool = ((void*)(*(void**)&apArg1->m10) == (void*)(*(void**)&rhs->m10));
+        apArg2->m_bool = (*(void**)&apArg1->m10 == *(void**)&rhs->m10);
         return apArg2;
     }
     apArg2->m_bool = 0;
@@ -549,14 +549,14 @@ void hkTypeManager_renameClass(uint8_t* self, uint8_t* clsName, uint8_t* newName
         r1 = hkTypeManager_getClass(self, newName);
         if ((uint64_t)r1 == (uint64_t)0) {
             findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((self + 0x68), (uint64_t)clsName);
-            hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((self + 0x68), (uint8_t*)&h20, findKey);
+            hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((self + 0x68), &h20, findKey);
             if (h20 != (uint8_t)0x0) {
                 key = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey((self + 0x68), findKey);
                 hkString_strFree_hkMemoryAllocator((uint8_t*)key, hkContainerHeapAllocator_s_alloc);
                 hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_Dummy((self + 0x68), findKey);
             }
             findKey2 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((self + 0x68), (uint64_t)newName);
-            hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((self + 0x68), (uint8_t*)&h20, findKey2);
+            hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((self + 0x68), &h20, findKey2);
             if (h20 == (uint8_t)0x0) {
                 hkMemoryAllocator = hkString_strDup_hkMemoryAllocator(newName, hkContainerHeapAllocator_s_alloc);
                 hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((self + 0x68), (uint64_t)hkMemoryAllocator, (uint64_t)r0);

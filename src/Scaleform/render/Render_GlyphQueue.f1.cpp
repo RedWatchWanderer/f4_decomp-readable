@@ -7,7 +7,6 @@
 // from Scaleform/Render/Render_GlyphQueue.cpp.
 
 namespace Scaleform {
-
 typedef size_t UPInt;
 typedef ptrdiff_t SPInt;
 typedef unsigned char UByte;
@@ -16,7 +15,6 @@ typedef short SInt16;
 typedef unsigned int UInt32;
 
 namespace Render {
-
 class GlyphEvictNotifier;
 class TextMeshProvider;
 class FontCacheHandle;
@@ -35,7 +33,7 @@ class List
 public:
     const T* GetFirst() const { return Root.pNext; }
           T* GetFirst()       { return Root.pNext; }
-    bool IsNull(const T* p) const { return p == (const T*)(const B*)&Root; }
+    bool IsNull(const T* p) const { return p == (const B*)&Root; }
 
 private:
     ListNode<B> Root;
@@ -354,5 +352,4 @@ void GlyphQueue::VisitGlyphs(GlyphQueueVisitor* visitor) const
         visitor->Visit(it->First.Param, uvRect, GlyphQueueVisitor::Rect_Glyph);
     }
 }
-
 }} // Scaleform::Render

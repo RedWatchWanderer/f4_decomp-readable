@@ -43,8 +43,8 @@ struct BSMultiBoundOBB
 
 int BSMultiBoundOBB::CheckBound(const NiBound& aTargetBound) const
 {
-    bool contained = true;
-    bool overlaps = true;
+    bool bwithin = true;
+    bool bintersect = true;
     const BoundPoint& boxCenter = this->center;
     const float r = aTargetBound.m_fRadius;
     const BoundPoint P = aTargetBound.m_kCenter;
@@ -54,34 +54,34 @@ int BSMultiBoundOBB::CheckBound(const NiBound& aTargetBound) const
         const float projected = P.x * normal.x + normal.y * P.y + P.z * normal.z;
         const float plane = boxCenter.x * normal.x + normal.y * boxCenter.y + boxCenter.z * normal.z;
         const float distance = fabsf(projected - plane);
-        if (contained)
-            contained &= !(distance - (extentX - r) > 0.0f);
-        overlaps &= !(distance - (extentX + r) > 0.0f);
+        if (bwithin)
+            bwithin &= !(distance - (extentX - r) > 0.0f);
+        bintersect &= !(distance - (extentX + r) > 0.0f);
     }
     const float& extentY = this->HalfExtents[1];
-    if (contained || overlaps) {
+    if (bwithin || bintersect) {
         const NiMatrix3 normal = this->Axis[1];
         const float projected = P.x * normal.x + P.y * normal.y + P.z * normal.z;
         const float plane = boxCenter.x * normal.x + boxCenter.y * normal.y + boxCenter.z * normal.z;
         const float distance = fabsf(projected - plane);
-        if (contained)
-            contained &= !(distance - (extentY - r) > 0.0f);
-        overlaps &= !(distance - (extentY + r) > 0.0f);
+        if (bwithin)
+            bwithin &= !(distance - (extentY - r) > 0.0f);
+        bintersect &= !(distance - (extentY + r) > 0.0f);
 
         const float& extentZ = this->HalfExtents[2];
-        if (contained || overlaps) {
+        if (bwithin || bintersect) {
             const NiMatrix3 normal = this->Axis[2];
             const float projected = P.x * normal.x + P.y * normal.y + P.z * normal.z;
             const float plane = boxCenter.x * normal.x + boxCenter.y * normal.y + boxCenter.z * normal.z;
             const float distance = fabsf(projected - plane);
-            if (contained)
-                contained &= !(distance - (extentZ - r) > 0.0f);
-            overlaps &= !(distance - (extentZ + r) > 0.0f);
-            if (contained)
+            if (bwithin)
+                bwithin &= !(distance - (extentZ - r) > 0.0f);
+            bintersect &= !(distance - (extentZ + r) > 0.0f);
+            if (bwithin)
                 return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;
         }
     }
-    return overlaps ? BSMultiBoundShape::BS_INTERSECT_PARTIAL : BSMultiBoundShape::BS_INTERSECT_NONE;
+    return bintersect ? BSMultiBoundShape::BS_INTERSECT_PARTIAL : BSMultiBoundShape::BS_INTERSECT_NONE;
 }
 }   // namespace ns_BSMultiBoundOBB_CheckBound_NiBound
 
@@ -189,8 +189,8 @@ static_assert(sizeof(BSMultiBoundOBB) == 112, "OBB size");
 
 BSMultiBoundShape::BSMBIntersectResult BSMultiBoundOBB::CheckBound(const BSMultiBound& aTargetBound) const
 {
-    int type = aTargetBound.spShape->GetType();
-    if (type == 2) {
+    int kshape = aTargetBound.spShape->GetType();
+    if (kshape == 2) {
         NiPoint3 kOBBPoint[8];
         static_cast<const BSMultiBoundOBB*>(aTargetBound.spShape)->GetVertices(kOBBPoint);
         NiPlane kobbplane[3];
@@ -208,7 +208,7 @@ BSMultiBoundShape::BSMBIntersectResult BSMultiBoundOBB::CheckBound(const BSMulti
         }
         return BS_INTERSECT_CONTAINSTARGET;
     }
-    if (type == 1) {
+    if (kshape == 1) {
         NiPoint3 kAABBPoint[8];
         static_cast<const BSMultiBoundAABB*>(aTargetBound.spShape)->GetVertices(kAABBPoint);
         NiPlane kobbplane[3];
@@ -231,7 +231,7 @@ BSMultiBoundShape::BSMBIntersectResult BSMultiBoundOBB::CheckBound(const BSMulti
         }
         return BS_INTERSECT_CONTAINSTARGET;
     }
-    if (type == 3) {
+    if (kshape == 3) {
         BSMultiBoundShape* shape = aTargetBound.spShape;
         NiBound kbound;
         shape->GetBound(kbound);

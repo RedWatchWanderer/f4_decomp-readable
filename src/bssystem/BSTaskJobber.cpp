@@ -66,24 +66,6 @@ void Task::TaskYield()
 namespace ns_BSTaskJobber_ctor {
 // src: PC_PDB_2019 0x141b60b70
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t auiSize, unsigned auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned* apInitFence);
-};
-
 namespace BSJobs {
     class JobList;
 }
@@ -130,7 +112,7 @@ BSTaskJobber::BSTaskJobber(bool abSharedSlots, unsigned int auiMaxJobs)
 
     if (abSharedSlots) {
         size_t uitotalsize = static_cast<size_t>(auiMaxJobs) * 16;
-        void* pMem = MemoryManager::GetSingleton()->Allocate(uitotalsize, 0, false);
+        void* pMem = MemoryManager::Instance().Allocate(uitotalsize, 0, false);
         pJobListAddingHeads = static_cast<Task**>(pMem);
         ppJobListAddingTails = reinterpret_cast<Task***>(static_cast<Task**>(pMem) + uiMaxJobs);
         memset(pMem, 0, uitotalsize);
@@ -140,29 +122,18 @@ BSTaskJobber::BSTaskJobber(bool abSharedSlots, unsigned int auiMaxJobs)
 
 // @f4 0x141b60c30  bssystem/BSTaskJobber.cpp:70
 extern "C" void* BSTaskJobber_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 
 extern "C" void BSTaskJobber_dtor(void* self)
 {
     void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
     *reinterpret_cast<void**>(self) = &BSTaskJobber_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 // @f4 0x141b60de0  bssystem/BSTaskJobber.cpp:130
 namespace ns_BSTaskJobber_Shutdown {
 extern "C" void BSTaskJobber_Reset(void* self);
 extern "C" void BSJobs_JobList_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct BSTaskJobber {
     uint8_t unk00[8];
@@ -177,19 +148,13 @@ extern "C" void BSTaskJobber_Shutdown(BSTaskJobber* self)
     void* p1 = self->unk08;
     if (p1 != nullptr) {
         BSJobs_JobList_dtor(p1);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p1, false);
+        MemoryManager::Instance().Deallocate(p1, false);
     }
 
     void* p2 = self->unk10;
     if (p2 != nullptr) {
         BSJobs_JobList_dtor(p2);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p2, false);
+        MemoryManager::Instance().Deallocate(p2, false);
     }
 }
 }   // namespace ns_BSTaskJobber_Shutdown
@@ -609,28 +574,16 @@ struct BSTaskJobber
     void* pJobListAddingHeads; // +0x18
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTaskJobber_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 BSTaskJobber* BSTaskJobber_scalar_deleting_dtor(BSTaskJobber* apArg1, int apArg2)
 {
     void* value = apArg1->pJobListAddingHeads;
     apArg1->m0 = BSTaskJobber_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+    MemoryManager::Instance().Deallocate(value, false);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -638,11 +591,6 @@ BSTaskJobber* BSTaskJobber_scalar_deleting_dtor(BSTaskJobber* apArg1, int apArg2
 
 // @f4 0x141b61480
 namespace ns_BSTaskJobber_Task_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVTask@BSTaskJobber@@)
 class BSTaskJobber {
 public:
@@ -658,10 +606,7 @@ void* ScalarDeletingDestructor(BSTaskJobber::Task* object, unsigned int flags)
 {
     object->BSTaskJobber::Task::~Task();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -721,28 +666,28 @@ private:
 bool BSTaskJobber::AddTaskJob(Task* apTask)
 {
 	unsigned int uiJobList = uiWhichJoblistAdding;
-	unsigned int uiAdded = uiAddedCount[uiJobList];
-	if (uiAdded < uiMaxJobs)
+	unsigned int uicount = uiAddedCount[uiJobList];
+	if (uicount < uiMaxJobs)
 	{
 		BSJobs_JobList_AddJob(pJobListA[uiJobList], JobFn, apTask, 0);
-		uiAddedCount[uiWhichJoblistAdding] = uiAdded + 1;
+		uiAddedCount[uiWhichJoblistAdding] = uicount + 1;
 		apTask->pOwner = this;
 		apTask->pNext = 0;
 		if (bSharedSlots)
 		{
-			pJobListAddingHeads[uiAdded] = apTask;
-			ppJobListAddingTails[uiAdded] = &apTask->pNext;
+			pJobListAddingHeads[uicount] = apTask;
+			ppJobListAddingTails[uicount] = &apTask->pNext;
 		}
 		return true;
 	}
 
 	if (bSharedSlots)
 	{
-		unsigned int uipos = (uiMaxJobs - 1) & uiAdded;
+		unsigned int uipos = (uiMaxJobs - 1) & uicount;
 		Task** ppTail = ppJobListAddingTails[uipos];
 		*ppTail = apTask;
 		ppJobListAddingTails[uipos] = &apTask->pNext;
-		uiAddedCount[uiWhichJoblistAdding] = uiAdded + 1;
+		uiAddedCount[uiWhichJoblistAdding] = uicount + 1;
 		apTask->pNext = 0;
 		apTask->pOwner = this;
 		return true;
@@ -793,15 +738,15 @@ uint64_t BSJobs_JobList_Submit(uint64_t, uint32_t, uint32_t);
 
 void BSTaskJobber_SubmitCurrentJobListAndSwap(BSTaskJobber* self)
 {
-    const uint32_t value1 = self->uiWhichJoblistAdding;
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value1) * 4) + 0x40);
+    const uint32_t oldWhichJoblistAdding = self->uiWhichJoblistAdding;
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(oldWhichJoblistAdding) * 4) + 0x40);
     if (value2 == 0) {
         return;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value1) * 8) + 0x8);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(oldWhichJoblistAdding) * 8) + 0x8);
     BSJobs_JobList_Submit(value3, 0, 0);
     self->uiWhichJoblistAdding = (self->uiWhichJoblistAdding ^ 1);
-    const uint32_t value6 = self->uiWhichJoblistAdding;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value6) * 4) + 0x40) = 0;
+    const uint32_t whichJoblistAdding = self->uiWhichJoblistAdding;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(whichJoblistAdding) * 4) + 0x40) = 0;
 }
 }   // namespace ns_BSTaskJobber_SubmitCurrentJobListAndSwap

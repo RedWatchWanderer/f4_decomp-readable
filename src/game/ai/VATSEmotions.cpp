@@ -335,18 +335,11 @@ int VATSEmotions_lambda_1f952b89_operator_call(TypeMatcher* matcher, Form** arEq
 // @f4 0x1409dd700
 namespace ns_BSTEventSink_VATSEvents_ModeChange_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_VATSEvents_ModeChange_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTEventSink_VATSEvents_ModeChange_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -360,12 +353,6 @@ void* BSTEventSink_VATSEvents_ModeChange_scalar_deleting_dtor(void** self, uint3
 
 // @f4 0x1409dd750
 namespace ns_BSTEventSink_VATSCommand_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class VATSCommand;
 
 // src: RTTI (BSTEventSink<VATSCommand>, vtable slot 0 is its scalar deleting destructor)
@@ -383,9 +370,7 @@ void* BSTEventSink<VATSCommand>::BSTEventSink_VATSCommand_scalar_deleting_dtor(u
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -394,19 +379,12 @@ void* BSTEventSink<VATSCommand>::BSTEventSink_VATSCommand_scalar_deleting_dtor(u
 // @f4 0x1409dd7a0
 namespace ns_VATSFaceEmotionManager_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_VATSEvents_ModeChange_vftable[];
 extern uint8_t BSTEventSink_VATSCommand_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* VATSFaceEmotionManager_scalar_deleting_dtor(void** self, uint32_t flags) {

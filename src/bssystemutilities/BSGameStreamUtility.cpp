@@ -45,10 +45,10 @@ struct Object
 void BSGameStreamUtility_doInitialize(Object* apThis, bool auiArg1, void*, void*, unsigned int auiArg4, unsigned int auiArg5, bool auiArg6, bool auiArg7)
 {
 	apThis->SkipStreamInstall = (unsigned char)auiArg1;
-	apThis->FirstChunkId = (unsigned int)auiArg4;
-	apThis->LastChunkId = (unsigned int)auiArg5;
-	apThis->HighPriorityInstallation = (unsigned char)((unsigned char)auiArg6);
-	apThis->EmulationMode = (unsigned char)((unsigned char)auiArg7);
+	apThis->FirstChunkId = auiArg4;
+	apThis->LastChunkId = auiArg5;
+	apThis->HighPriorityInstallation = (unsigned char)auiArg6;
+	apThis->EmulationMode = (unsigned char)auiArg7;
 }
 
 // @f4 0x14292d790  bssystemutilities/BSGameStreamUtility.cpp:52

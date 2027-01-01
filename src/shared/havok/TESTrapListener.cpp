@@ -12,7 +12,6 @@
 #include <new>
 #include "TESObjectREFR.h"
 #include <xmmintrin.h>
-#include "shared/ArenaPage.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/Container.h"
 #include "shared/Cursor.h"
@@ -20,7 +19,6 @@
 #include "shared/Dispatcher.h"
 #include "shared/ManagedObject.h"
 #include "shared/NodeQueue.h"
-#include "shared/ObjectArena.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/Page.h"
 #include "shared/Position.h"
@@ -28,13 +26,12 @@
 #include "shared/RefCounted.h"
 #include "hknpCollisionTypes.h"
 #include "BSPointerHandle.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/HandleManager.h"
 #include "havok_base.h"
 #include "fields/TrapEntry.h"
 #include "types/hknpEvent.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "types/hknpEventHandlerInput.h"
 #include "types/TargetEntry.h"
 #include "types/hknpEventType.h"
@@ -42,6 +39,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -496,6 +494,14 @@ bool TESTrapListener::contactPointAddedCallback(const hknpCollisionResult& arCol
 
 // @f4 0x140641510  shared/havok/TESTrapListener.cpp:751
 namespace ns_TESTrapListener_onBodyRemovedSignalImpl {
+class ScrapHeap;
+struct BSTObjectArenaScrapAllocBase
+{
+    BSTObjectArenaScrapAllocBase() throw();
+    BSTObjectArenaScrapAllocBase(ScrapHeap* apScrapHeap) throw();
+    ~BSTObjectArenaScrapAllocBase() throw();
+    ScrapHeap* pScrapHeap;
+};
 // src: PC_PDB_2019 0x140641510
 struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyId : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> {};
@@ -685,6 +691,8 @@ public:
 
     Node* Map_pRoot;
     Node* Map_pAvailNodes;
+
+    ~BSTBTreePolicy();
 };
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
@@ -702,7 +710,6 @@ struct TriggerVisitor {
 };
 
 void BSTBTreePolicy_IterateNode_BSPointerHandle(TriggerSet::Node* node, const void* visitor);
-void BSTBTreePolicy_dtor_BSPointerHandle(TriggerSet* set);
 
 // src: PC_PDB_2019 0x140641510
 class TESTrapListener {
@@ -721,6 +728,7 @@ void TESTrapListener::onBodyRemovedSignalImpl(hknpBSWorld* apWorld, hknpBodyId a
     }
 
     ActiveTriggers_TriggerDataLock.Lock();
+    {
     TriggerSet triggerSet;
     auto entry = ActiveTriggers_ActiveTriggersA.begin();
     const auto end = ActiveTriggers_ActiveTriggersA.end();
@@ -733,7 +741,7 @@ void TESTrapListener::onBodyRemovedSignalImpl(hknpBSWorld* apWorld, hknpBodyId a
     TriggerVisitor<RemoveBodyFromTrigger> visitor = {removeBody};
     if (triggerSet.Map_pRoot)
         BSTBTreePolicy_IterateNode_BSPointerHandle(triggerSet.Map_pRoot, &visitor);
-    BSTBTreePolicy_dtor_BSPointerHandle(&triggerSet);
+    }
     ActiveTriggers_TriggerDataLock.Unlock();
 }
 }   // namespace ns_TESTrapListener_onBodyRemovedSignalImpl
@@ -1264,14 +1272,14 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
     hknpClosestPointsQuery query;
     CFilter* result2;
     uint64_t layerFlags;
-    unsigned char result3;
+    unsigned char isDead;
     hknpBSWorld* pworld;
     hknpBodyId* result5;
     void* rsignal;
     unsigned char result7;
     hknpBody* pbody;
-    void* value10;
-    void* value12;
+    void* shape;
+    void* collisionFilter;
     void* value14;
     unsigned char result = bhkNPCollisionObject_HasInstance(apColObj);
     if (result != 0)
@@ -1279,8 +1287,8 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
         result2 = bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &tmp);
         uint32_t layer = result2->uiFilter & 0x7f;
         layerFlags = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->m1a0[layer];
-        result3 = apArg1->pactor->IsDead(1, layer);
-        if ((result3 != 0 && (0x100000000 & layerFlags) != 0) || (layerFlags & 0x100) != 0)
+        isDead = apArg1->pactor->IsDead(1, layer);
+        if ((isDead != 0 && (0x100000000 & layerFlags) != 0) || (layerFlags & 0x100) != 0)
         {
             pworld = bhkNPCollisionObject_AccessWorld(apColObj);
             result5 = bhkNPCollisionObject_GetBodyId(apColObj, &tmp);
@@ -1297,16 +1305,16 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
                 query.m_filterData_m_materialId = pbody->m_materialId;
                 query.m_filterData_m_collisionFilterInfo = pbody->m_collisionFilterInfo;
                 query.m_filterData_m_userData = pbody->m_userData;
-                value10 = pbody->m_shape;
+                shape = pbody->m_shape;
                 query.m_body = pbody;
                 query.m_maxDistance = 0.0f;
-                query.m_shape = value10;
+                query.m_shape = shape;
                 {
                     ReadAccessGuard guard(pworld->m_threadSafetyCheck);
-                    value12 = pworld->m_modifierManager->m_collisionFilter;
+                    collisionFilter = pworld->m_modifierManager->m_collisionFilter;
                 }
                 value14 = apArg1->collector;
-                query.m_filter = value12;
+                query.m_filter = collisionFilter;
                 hknpWorld_getClosestPoints(pworld, &query, pbody, value14);
             }
         }
@@ -2011,35 +2019,7 @@ IndexedArray* BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListe
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener_2
 
 // @f4 0x140643030  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* pHead;
-    void* ppTail;
-    void* field3;
-    void* field4;
-    void* pCurrAddPos;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->pHead = nullptr;
-    obj->ppTail = (uint8_t*)apArg1 + 8;
-    obj->pCurrAddPos = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140643070  bscore/BSTSmallArray.inl:165
 namespace ns_BSTSmallArray_hknpBodyId_1_ctor_TESTrapListener {
@@ -2300,52 +2280,7 @@ void SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_dtor()
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_dtor
 
 // @f4 0x140643420  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_dtor {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140643540
 namespace ns_BSTSmallArray_hknpBodyId_1_dtor {
@@ -2591,12 +2526,8 @@ struct TESTrapListener
 
 extern const void* TESTrapListener_vftable_BGSZoneTargetListener[];
 extern const void* TESTrapListener_vftable_bhkTrapListener[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BGSZoneTargetListener_dtor(TESTrapListener* listener);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 TESTrapListener* TESTrapListener_scalar_deleting_dtor(TESTrapListener* listener, uint32_t flags)
 {
@@ -2606,9 +2537,7 @@ TESTrapListener* TESTrapListener_scalar_deleting_dtor(TESTrapListener* listener,
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, listener, false);
+        MemoryManager::Instance().Deallocate(listener, false);
     }
     return listener;
 }
@@ -2616,13 +2545,7 @@ TESTrapListener* TESTrapListener_scalar_deleting_dtor(TESTrapListener* listener,
 
 // @f4 0x1406438b0
 namespace ns_TrapEntry_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void ZoneEntry_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TrapEntry_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2630,9 +2553,7 @@ void* TrapEntry_scalar_deleting_dtor(void* object, uint32_t flags)
     ZoneEntry_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2640,20 +2561,10 @@ void* TrapEntry_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140643910
 namespace ns_ActiveTriggers_TrapTriggerInfo_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Small-array block: one pointer inline (flag bit 31 set), otherwise on the heap.
@@ -2717,12 +2628,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * ActiveTriggers_hknpBSSpecificBodiesCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0xa0);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0xa0);
   }
   return argument1;
 }
@@ -2833,35 +2744,7 @@ uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_AddUninitialized
 
 // @f4 0x140643b80  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Begin
+template BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x140643bf0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Clear {
@@ -2959,74 +2842,7 @@ void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4::BSTArray_hknpBodyId_BSTSm
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear
 
 // @f4 0x140643cd0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Clear {
-struct BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32_Page {
-    void* cBuffer[32];
-    BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32_Page* pNext;
-};
-
-struct BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32_Page* pHead;
-    BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32_Page** ppTail;
-    BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32_Page* pCurr;
-    BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32_Page* pAvail;
-    void** pCurrAddPos;
-    void** pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32_Page* block);
-
-inline void DiscardBlock(BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32_Page* block, BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32_Page* next, bool release)
-{
-    if (block == list->pCurr) {
-        list->pCurrAddPos = 0;
-        list->pCurrHeadPos = 0;
-        list->ppTail = &list->pHead;
-        list->pCurr = 0;
-    } else {
-        list->pCurrHeadPos = reinterpret_cast<void**>(next);
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(list, block);
-    } else {
-        block->pNext = list->pAvail;
-        list->pAvail = list->pHead;
-    }
-    list->pHead = next;
-}
-
-// Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32* list, bool abFreeMemory)
-{
-    if (list->Size != 0) {
-        do {
-            BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32_Page* block = list->pHead;
-            list->pCurrHeadPos += 1;
-            if (list->pCurrHeadPos >= block->cBuffer + 32)
-                DiscardBlock(list, block, block->pNext, abFreeMemory);
-            --list->Size;
-        } while (list->Size != 0);
-    }
-    if (list->pHead != 0) {
-        do {
-            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
-        } while (list->pHead != 0);
-    }
-    list->pCurr = 0;
-    list->pCurrAddPos = 0;
-    list->pCurrHeadPos = 0;
-    list->ppTail = &list->pHead;
-    if (abFreeMemory) {
-        while (list->pAvail != 0) {
-            BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32_Page* pnext = list->pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x140643e20  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ClearFront {
@@ -3090,12 +2906,6 @@ void BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena_hkn
 
 // @f4 0x140643eb0  shared/havok/TESTrapListener.h:201
 namespace ns_TESTrapListener_CreateZoneEntry {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-
 struct BSPointerHandle_TESObjectREFR {
     uint32_t iBits;
     BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& o) : iBits(o.iBits) {}
@@ -3114,9 +2924,7 @@ public:
     virtual ~TrapEntry();
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 
@@ -3401,39 +3209,7 @@ void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, 
 }
 
 // @f4 0x1406444e0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
+template void BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140644560  shared/havok/TESTrapListener.cpp:431
 struct FormatState {
@@ -3457,35 +3233,7 @@ void ActiveTriggers_hknpBSSpecificBodiesCollector_addHit(FormatState* state, voi
 }
 
 // @f4 0x1406445f0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_begin
+template BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x140644660  bshavok/bhkWorld.h:868
 namespace ns_bhkTrapListener_contactPointAddedCallback {
@@ -3541,23 +3289,7 @@ extern "C" void** BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_end(Cls* self
 }
 
 // @f4 0x1406446f0  bscore/BSTObjectArena.h:551
-struct PagedBuffer
-{
-    uint8_t unknown000[0x18];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-
-    Position BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_end() const;
-};
-
-Position PagedBuffer::BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_end() const
-{
-    unsigned char* where = pCurrAddPos;
-    if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
-        where = pCurr->next->data;
-    return Position(where, 0);
-}
+template BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::end() const;
 
 // @f4 0x140644730  Havok/physics/physics/collide/query/hknpCollisionQuery.inl:52
 namespace ns_hknpQueryFilterData_setFromBody {
@@ -3585,7 +3317,7 @@ struct hknpQueryFilterData
 
 void hknpQueryFilterData::setFromBody(const hknpBody& body)
 {
-	m_materialId = (unsigned short)body.m_materialId;
+	m_materialId = body.m_materialId;
 	m_collisionFilterInfo = body.m_collisionFilterInfo;
 	unsigned __int64 u882 = body.m_userData;
 	m_userData = u882;
@@ -3832,7 +3564,7 @@ extern Slot BSTSingletonSDMBase_pinstanceS_Pathing;
 // whose reference count's low ten bits just reached zero.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener() {
     int i = 0x1fffff;
-    Slot* it = (Slot*)&BSTSingletonSDMBase_pinstanceS_Pathing;
+    Slot* it = &BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         NiRefObject* node = (--it)->node;
         if (node != 0) {

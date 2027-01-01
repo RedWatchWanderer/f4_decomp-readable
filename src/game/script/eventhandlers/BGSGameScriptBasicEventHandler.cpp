@@ -2424,9 +2424,9 @@ bool Object::BGSGameScriptBasicEventHandler_lambda_ba86ef1f_operator_call(BSScra
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, 1);
     Variable tmp;
     BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptBasicEventHandler(&tmp, arEvt->pObject, __this->pVM);
-    Variable* value2 = arArgs->pBuffer;
-    std::swap(tmp.VarType, value2->VarType);
-    std::swap(tmp.uiValue, value2->uiValue);
+    Variable* argsBuffer = arArgs->pBuffer;
+    std::swap(tmp.VarType, argsBuffer->VarType);
+    std::swap(tmp.uiValue, argsBuffer->uiValue);
     return true;
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_ba86ef1f_operator_call

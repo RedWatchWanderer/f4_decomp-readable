@@ -28,8 +28,7 @@ extern hkError* hkSingleton_hkError_s_instance;
 
 void hkError_messageReport(int id, unsigned __int64 description, unsigned __int64 file, int line)
 {
-	hkError* v0 = hkSingleton_hkError_s_instance;
-	v0->message(0, (unsigned int)id, description, file, (unsigned int)line);
+	hkSingleton_hkError_s_instance->message(0, (unsigned int)id, description, file, (unsigned int)line);
 }
 }   // namespace ns_hkError_messageReport
 
@@ -52,8 +51,7 @@ extern hkError* hkSingleton_hkError_s_instance;
 
 void hkError_messageWarning(int id, unsigned __int64 description, unsigned __int64 file, int line)
 {
-	hkError* v0 = hkSingleton_hkError_s_instance;
-	v0->message(1, (unsigned int)id, description, file, (unsigned int)line);
+	hkSingleton_hkError_s_instance->message(1, (unsigned int)id, description, file, (unsigned int)line);
 }
 }   // namespace ns_hkError_messageWarning
 
@@ -101,8 +99,7 @@ extern hkError* hkSingleton_hkError_s_instance;
 
 void hkError_messageError(int id, unsigned __int64 description, unsigned __int64 file, int line)
 {
-	hkError* v0 = hkSingleton_hkError_s_instance;
-	v0->message(3, (unsigned int)id, description, file, (unsigned int)line);
+	hkSingleton_hkError_s_instance->message(3, (unsigned int)id, description, file, (unsigned int)line);
 }
 }   // namespace ns_hkError_messageError
 
@@ -192,15 +189,14 @@ void Object::hkReferenceCountError(void* why)
 
     void* result3 = hkOstream_operator_shl(result2, this);
     void* result5 = hkOstream_operator_shl_int((hkOstream_operator_shl_char_2(result3, " with ref count of ")), value2);
-    void* result6 = hkOstream_operator_shl_char_2(result5, " in ");
-    void* result7 = hkOstream_operator_shl_char_2(result6, why);
+    void* result7 = hkOstream_operator_shl_char_2(hkOstream_operator_shl_char_2(result5, " in "), why);
     void* __restrict result8 = hkOstream_operator_shl_char_2(result7, ".\n");
     void* result9 = hkOstream_operator_shl_char_2(result8, " * Are you calling delete instead of removeReference?\n");
     void* result10 = hkOstream_operator_shl_char_2(result9, " * Have you called removeReference too many times?\n");
     void* result11 = hkOstream_operator_shl_char_2(result10, " * In a multithreaded environment, what is the hkReferencedObject lock mode you use (see setLockMode())?\n");
     void* result12 = hkOstream_operator_shl_char_2(result11, " * Is this a valid object?\n");
     hkOstream_operator_shl_char_2(result12, " * Do you have more than 32768 references? (unlikely)\n");
-    int result14 = hkError_messageError(0x2c66f2d8, assertBuf, (const char *)("System\\Error\\hkError.cpp"), 0x26);
+    int result14 = hkError_messageError(0x2c66f2d8, assertBuf, "System\\Error\\hkError.cpp", 0x26);
     if (result14)
     {
         __debugbreak();

@@ -972,7 +972,7 @@ Script_SetIgnoreFriendlyHitsFunction(uint64_t apParameters,uint64_t apCompiledPa
   uint32_t iindex [4];
 
   iindex[0] = 0xffffffff;
-  char parseParameters = (char)(Script_ParseParameters((uint64_t)(apParameters),(uint64_t)(apCompiledParams),(uint64_t)(auiOffset),(uint64_t)(apRefObject),(uint64_t)(apContainer),(uint64_t)(apScript),(uint64_t)(apScriptLocals),(uint64_t)(iindex)));
+  char parseParameters = (char)(Script_ParseParameters(apParameters,apCompiledParams,auiOffset,(uint64_t)(apRefObject),apContainer,apScript,apScriptLocals,(uint64_t)(iindex)));
   if (parseParameters == '\0') {
     return 0;
   }
@@ -1076,11 +1076,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 class TESQuest;
 class PlayerCharacter;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 extern PlayerCharacter* pPlayer;  // the player
 
 // A heap-allocated text buffer.
@@ -1151,10 +1146,7 @@ inline void ShowQuestObjectivesFree(BSStringT_char_1& text)
 {
     char* block = text.pString;
     if (block) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         text.pString = NULL;
     }
 }
@@ -1491,13 +1483,11 @@ uint8_t Script_SetTalkingActivatorActorFunction(uint64_t apParameters, uint64_t 
     if (apRefObject == 0) {
         return 1;
     }
-    TESBoundObject* value3 = apRefObject->data.pObjectReference;
-    const uint8_t value4 = value3->cFormType;
-    if (value4 != 0x1c) {
+    TESBoundObject* objectReference = apRefObject->data.pObjectReference;
+    if (objectReference->cFormType != 0x1c) {
         return 1;
     }
-    const uint64_t value5 = pactor;
-    BGSTalkingActivator_SetTempRef(reinterpret_cast<uint64_t>(value3), value5);
+    BGSTalkingActivator_SetTempRef(reinterpret_cast<uint64_t>(objectReference), pactor);
     return 1;
 }
 }   // namespace ns_Script_SetTalkingActivatorActorFunction
@@ -2381,18 +2371,18 @@ unsigned char Script_SetImageSpace(unsigned __int64 apParameters, unsigned __int
 	Localm18 pimagespace;
 	pimagespace.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pimagespace);
-	if (!(unsigned char)parseParameters)
+	if (!parseParameters)
 	{
-	return (unsigned char)parseParameters;
+	return parseParameters;
 	}
 	unsigned __int64 v0 = pimagespace.u0;
-	unsigned __int64 v1 = ImageSpaceManager_pInstance;
+	unsigned __int64 imageSpaceManager = ImageSpaceManager_pInstance;
 	if (v0)
 	{
-	ImageSpaceManager_SetOverrideBaseData(v1, v0 + 0x20);
+	ImageSpaceManager_SetOverrideBaseData(imageSpaceManager, v0 + 0x20);
 	return 1;
 	}
-	ImageSpaceManager_SetOverrideBaseData(v1, v0);
+	ImageSpaceManager_SetOverrideBaseData(imageSpaceManager, v0);
 	return 1;
 }
 }   // namespace ns_Script_SetImageSpace
@@ -3141,11 +3131,10 @@ void MagicTarget_EvaluateSpellConditions(unsigned __int64);
 
 unsigned char Script_EvaluateSpellConditionsFunction(void*, void*, TESObjectREFR* apRefObject)
 {
-	unsigned __int64 r0 = apRefObject->GetMagicTarget();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	unsigned __int64 ptarget = apRefObject->GetMagicTarget();
+	if (ptarget)
 	{
-	MagicTarget_EvaluateSpellConditions(v0);
+	MagicTarget_EvaluateSpellConditions(ptarget);
 	}
 	return 1;
 }
@@ -3225,12 +3214,11 @@ extern uint64_t pPlayer;
 uint8_t Script_ClearLocationMarkersFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    const uint64_t value1 = pPlayer;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xb8);
-    if (value2 == 0) {
+    const uint64_t parentCell = *reinterpret_cast<const uint64_t*>(pPlayer + 0xb8);
+    if (parentCell == 0) {
         return 1;
     }
-    TESObjectCELL_ClearLocationMarkers(value2);
+    TESObjectCELL_ClearLocationMarkers(parentCell);
     return 1;
 }
 }   // namespace ns_Script_ClearLocationMarkersFunction
@@ -4799,9 +4787,9 @@ unsigned char Script_MatchFaceGeometryFunction(unsigned __int64 apParameters, un
 	ival.u8 = 0;
 	ival.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ival.u8, &ival);
-	if (!(unsigned char)parseParameters)
+	if (!parseParameters)
 	{
-	return (unsigned char)parseParameters;
+	return parseParameters;
 	}
 	TaskQueueInterface_QueueScriptFunctionCall(TaskQueueInterface_pInstance, 0x11de, apRefObject, ival.u8, ival.u0);
 	return 1;
@@ -6871,17 +6859,11 @@ namespace ns_Script_ShowQuestStagesFunction {
 class Script;
 
 
-extern void MemoryManager_Deallocate(void* apCbuffer, void* apBlock, bool abAligned);  // MemoryManager::Deallocate
-extern void MemoryManager_UpdateInitState(void* apCbuffer, unsigned int* apuiInitFence);    // MemoryManager::UpdateInitState
-
 // ConsoleLog singleton.
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // Per-thread switch that mirrors script output to the console.
 extern __declspec(thread) char Script_m_bSystemOutput;
-
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 // BSTArray<TESQuestStage*, BSTArrayHeapAllocator>  // src: PDB 1.10.155
 template <class T, class Allocator>
@@ -6933,9 +6915,7 @@ struct BSStringT
         char* pText = pString;
         if (pText != nullptr)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pText, false);
+            MemoryManager::Instance().Deallocate(pText, false);
         }
     }
 };
@@ -8720,11 +8700,11 @@ bool Cmd_SetCrimeGold_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
                         return true;
                     }
                 }
-                reinterpret_cast<PlayerCharacter*>(pPlayer)->SetCrimeGoldValue(pfaction, false, gold);
+                pPlayer->SetCrimeGoldValue(pfaction, false, gold);
                 if (Script_m_bSystemOutput) {
                     TESFullName* name = reinterpret_cast<TESFullName*>(reinterpret_cast<char*>(pfaction) + 0x20);
                     ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    const uint32_t current = reinterpret_cast<PlayerCharacter*>(pPlayer)->GetCrimeGoldValue(pfaction);
+                    const uint32_t current = pPlayer->GetCrimeGoldValue(pfaction);
                     console->PrintLine("Actor Crime Gold for faction %s has been set to %u ", name->GetFullName(), current);
                     return true;
                 }
@@ -9030,11 +9010,11 @@ bool Cmd_ModCrimeGold_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
                 if (violent > 0) {
                     isViolent = true;
                 }
-                reinterpret_cast<PlayerCharacter*>(pPlayer)->ModCrimeGoldValue(pfaction, isViolent, icount);
+                pPlayer->ModCrimeGoldValue(pfaction, isViolent, icount);
                 if (Script_m_bSystemOutput) {
                     TESFullName* name = reinterpret_cast<TESFullName*>(reinterpret_cast<char*>(pfaction) + 0x20);
                     ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    const uint32_t current = reinterpret_cast<PlayerCharacter*>(pPlayer)->GetCrimeGoldValue(pfaction);
+                    const uint32_t current = pPlayer->GetCrimeGoldValue(pfaction);
                     console->PrintLine("Actor Crime Gold for faction %s has been modified to %u ", name->GetFullName(), current);
                     return true;
                 }
@@ -9885,11 +9865,11 @@ unsigned char Script_GetIsCrimeFactionFunction(unsigned __int64 apParameters, un
 	Localm88 locals;
 	locals.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &locals);
-	if ((unsigned char)parseParameters)
+	if (parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&locals.k10, apRefObject);
 	unsigned char bresult = Script_GetIsCrimeFactionConditionFunction(&locals.k10, locals.u0, 0, afReturnValue);
-	return (unsigned char)bresult;
+	return bresult;
 	}
 	return 1;
 }
@@ -11130,11 +11110,11 @@ unsigned char Script_GetStolenItemValueNoCrimeFunction(unsigned __int64 apParame
 	Localm88 locals;
 	locals.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &locals);
-	if (!(unsigned char)parseParameters)
+	if (!parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&locals.k10, apRefObject);
 	unsigned char bresult = Script_GetStolenItemValueNoCrimeConditionFunction(&locals.k10, 0, 0, afReturnValue);
-	return (unsigned char)bresult;
+	return bresult;
 	}
 	return 0;
 }
@@ -11912,11 +11892,11 @@ unsigned char Script_WouldRefuseCommandFunction(unsigned __int64 apParameters, u
 	Localm88 pref;
 	pref.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pref);
-	if ((unsigned char)parseParameters)
+	if (parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&pref.k10, apRefObject);
 	unsigned char bresult = Script_WouldRefuseCommandConditionFunction(&pref.k10, pref.u0, 0, afReturnValue);
-	return (unsigned char)bresult;
+	return bresult;
 	}
 	return 1;
 }
@@ -13761,11 +13741,11 @@ unsigned char Script_GetIsWarningAboutFunction(unsigned __int64 apParameters, un
 	Localm88 pform;
 	pform.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pform);
-	if ((unsigned char)parseParameters)
+	if (parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&pform.k10, apRefObject);
 	unsigned char bresult = Script_GetIsWarningAboutConditionFunction(&pform.k10, 0, 0, afReturnValue);
-	return (unsigned char)bresult;
+	return bresult;
 	}
 	return 0;
 }

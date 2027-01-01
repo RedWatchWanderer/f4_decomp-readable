@@ -804,7 +804,7 @@ float MagicUtilities_GetCooldownTimer(MagicItem* apSpell)
 	if (apSpell)
 	{
 	unsigned int r0 = apSpell->GetSpellType();
-	unsigned int v0 = (unsigned int)r0 - 2;
+	unsigned int v0 = r0 - 2;
 	if (v0)
 	{
 	if (v0 - 1)

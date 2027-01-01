@@ -86,8 +86,8 @@ bool NiCapsuleBV::CapsuleCapsuleTestIntersect(float fTime,const NiBoundingVolume
   kPgm.m_kEdge1=velocity*fTime;
   fSqrDist=NiSqrDistance::Compute(a.m_kCapsule.m_kSegment,kPgm,fS0,fP0,fP1);
  }
- float radius=a.m_kCapsule.m_fRadius+b.m_kCapsule.m_fRadius;
- return fSqrDist<=radius*radius;
+ float fRadiusSum=a.m_kCapsule.m_fRadius+b.m_kCapsule.m_fRadius;
+ return fSqrDist<=fRadiusSum*fRadiusSum;
 }
 
 

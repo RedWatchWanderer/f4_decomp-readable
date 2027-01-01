@@ -7,6 +7,8 @@
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
 public:
-    void *Allocate(unsigned int) const;
-    void Deallocate(void *) const;
+    BSTObjectArenaScrapAlloc() {}
+    ~BSTObjectArenaScrapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
 };   // 0x8

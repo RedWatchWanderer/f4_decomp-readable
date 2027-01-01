@@ -12,7 +12,7 @@ void hknpRagdollKeyFrameHierarchyController_driveToPose(int64_t self)
      (0.0 < ((fields::hknpRagdollKeyFrameHierarchyController *)self)->m_ragdollControl_m_deltaTime)) {
     *(uint64_t *)&((fields::hknpRagdollKeyFrameHierarchyController *)self)->m_keyFrameData_m_desiredPoseLocalSpace = *(uint64_t *)&((fields::hknpRagdollKeyFrameHierarchyController *)self)->m_desiredPose_m_data;
     *(uint64_t *)&((fields::hknpRagdollKeyFrameHierarchyController *)self)->m_ragdollControl_m_boneWeights = *(uint64_t *)&((fields::hknpRagdollKeyFrameHierarchyController *)self)->m_boneStrengths_m_data;
-    hknpRagdollKeyFrameHierarchyUtility_applyKeyFrame((uint64_t)(self + 0x80), (uint64_t)(self + 0x50), (uint64_t)(*(uint64_t *)&((fields::hknpRagdollKeyFrameHierarchyController *)self)->m_controlDatas_m_data), (uint64_t)(*(uint64_t *)&((fields::hknpRagdollKeyFrameHierarchyController *)self)->m_latestOutput_m_data));
+    hknpRagdollKeyFrameHierarchyUtility_applyKeyFrame((uint64_t)(self + 0x80), (uint64_t)(self + 0x50), *(uint64_t *)&((fields::hknpRagdollKeyFrameHierarchyController *)self)->m_controlDatas_m_data, *(uint64_t *)&((fields::hknpRagdollKeyFrameHierarchyController *)self)->m_latestOutput_m_data);
     return;
   }
 }

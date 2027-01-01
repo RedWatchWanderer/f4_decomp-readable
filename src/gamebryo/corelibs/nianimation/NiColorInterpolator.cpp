@@ -433,13 +433,13 @@ public:
 
 void NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value131 != 0) {
+    const uint64_t oldColorData = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (oldColorData != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
-        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldColorData)->value));
         if (atomicValue331 == 0) {
-            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface141c1f260_2a*>(value131)->DeleteThis();
+            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(oldColorData);
+            reinterpret_cast<DispatchInterface141c1f260_2a*>(oldColorData)->DeleteThis();
         }
     }
     const uint32_t value451 = *reinterpret_cast<const uint32_t*>(kPoseValue);

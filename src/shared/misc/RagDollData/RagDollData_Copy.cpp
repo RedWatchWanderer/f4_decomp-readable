@@ -2,25 +2,10 @@
 #include "f4_common.h"
 #include <string.h>
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
-extern char MemoryManager_Instance_cbuffer[];       // MemoryManager cbuffer
-extern uint32_t MemoryManager_Instance_uiinitFence;     // MemoryManager uiinitFence
-
-class MemoryManager {
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAlignmentRequired);
-    void Deallocate(void* apMemory, bool abAlignmentRequired);
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apInitFence);
-};
-
-inline void* operator new[](size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
-inline void operator delete[](void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+inline void* operator new[](size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+inline void operator delete[](void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 struct RagDollBone {
     uint32_t unk00;

@@ -122,6 +122,8 @@
 #include "layout/NiPointer_QueuedFile.h"
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
+#include "types/SubGraphData.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1400b7040  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -257,23 +259,23 @@ public:
 
 bool ExtraAnimGraphManager_QAnimationGraphManager(uint64_t self, uint64_t arReturnedAnimGraphMgr)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arReturnedAnimGraphMgr);
-    if (value61 != value101) {
-        if (value61 != 0) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value);
+    const uint64_t animGraphMgr = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t oldReturnedAnimGraphMgr = *reinterpret_cast<const uint64_t*>(arReturnedAnimGraphMgr);
+    if (animGraphMgr != oldReturnedAnimGraphMgr) {
+        if (animGraphMgr != 0) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(animGraphMgr)->value);
         }
-        *reinterpret_cast<uint64_t*>(arReturnedAnimGraphMgr) = value61;
-        if (value101 != 0) {
-            const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value101)->value));
+        *reinterpret_cast<uint64_t*>(arReturnedAnimGraphMgr) = animGraphMgr;
+        if (oldReturnedAnimGraphMgr != 0) {
+            const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldReturnedAnimGraphMgr)->value));
             if (atomicValue381 == 0) {
-                const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value101);
-                delete reinterpret_cast<BSAnimationGraphManager*>(value101);
+                const uint64_t value441 = *reinterpret_cast<const uint64_t*>(oldReturnedAnimGraphMgr);
+                delete reinterpret_cast<BSAnimationGraphManager*>(oldReturnedAnimGraphMgr);
             }
         }
     }
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arReturnedAnimGraphMgr);
-    return value561 != static_cast<uint64_t>(0);
+    const uint64_t returnedAnimGraphMgr = *reinterpret_cast<const uint64_t*>(arReturnedAnimGraphMgr);
+    return returnedAnimGraphMgr != static_cast<uint64_t>(0);
 }
 }   // namespace ns_ExtraAnimGraphManager_QAnimationGraphManager
 
@@ -727,12 +729,12 @@ void ExtraCulledBone_SaveGame(uint8_t* self, uint8_t* apSaveGameBuffer)
     uint64_t v5;
     uint64_t t0;
     uint8_t* string;
-    uint32_t v0 = (((uint64_t)(self + 0x18) != (uint64_t)0) ? (((fields::ExtraCulledBone *)self)->CulledBoneA_iSize) : (0));
+    uint32_t saveGameArrayCount = (((uint64_t)(self + 0x18) != (uint64_t)0) ? (((fields::ExtraCulledBone *)self)->CulledBoneA_iSize) : (0));
     uint8_t* v1 = (((uint64_t)(self + 0x18) != (uint64_t)0) ? (self + 0x18) : (0));
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, v0);
-    if (v0 != 0) {
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, saveGameArrayCount);
+    if (saveGameArrayCount != 0) {
         v2 = 0;
-        v3 = (uint64_t)v0;
+        v3 = (uint64_t)saveGameArrayCount;
         do {
             t0 = *(uint64_t*)(v1);
             string = BSFixedString_QString((uint8_t*)(t0 + v2));
@@ -787,13 +789,12 @@ uint64_t ExtraBiped_ctor(uint64_t self, uint64_t aspBiped)
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint16_t*>(self + 0x10) = static_cast<uint16_t>(0);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ExtraBiped_vftable);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(aspBiped);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value5;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(aspBiped);
-    if (value7 == 0) {
+    *reinterpret_cast<uint64_t*>(self + 0x18) = *reinterpret_cast<const uint64_t*>(aspBiped);
+    const uint64_t biped = *reinterpret_cast<const uint64_t*>(aspBiped);
+    if (biped == 0) {
         return self;
     }
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value7)->value);
+    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(biped)->value);
     return self;
 }
 
@@ -3211,11 +3212,11 @@ void MemoryManager_UpdateInitState(__int64, __int64);
 __int64 ExtraRunOncePacks_dtor(__int64 obj)
 {
     __int64 value;
-    __int64 ptr2;
+    __int64 packageList;
     __int64 ptr3;
-    __int64 value2;
+    __int64 oldNext;
     __int64 value3;
-    __int64 value4;
+    __int64 oldPackageList;
     __int64 ptr = *(__int64 *)&((fields::ExtraRunOncePacks *)obj)->pPackageList;
     *(__int64*)obj = (__int64)ExtraRunOncePacks_vftable;
     if (ptr != 0) {
@@ -3229,13 +3230,13 @@ __int64 ExtraRunOncePacks_dtor(__int64 obj)
             ptr = *(__int64*)((char*)ptr + 8);
             if (ptr != 0) goto again;
         }
-        ptr2 = *(__int64 *)&((fields::ExtraRunOncePacks *)obj)->pPackageList;
-        if (*(__int64*)(ptr2 + 8) != 0) {
+        packageList = *(__int64 *)&((fields::ExtraRunOncePacks *)obj)->pPackageList;
+        if (*(__int64*)(packageList + 8) != 0) {
             do {
-                ptr3 = *(__int64*)(ptr2 + 8);
-                value2 = *(__int64*)(ptr3 + 8);
+                ptr3 = *(__int64*)(packageList + 8);
+                oldNext = *(__int64*)(ptr3 + 8);
                 *(__int64*)(ptr3 + 8) = 0;
-                value3 = *(__int64*)(ptr2 + 8);
+                value3 = *(__int64*)(packageList + 8);
                 if (value3 != 0) {
                     BSSimpleList_RunOncePackage_dtor(value3);
                     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
@@ -3243,17 +3244,17 @@ __int64 ExtraRunOncePacks_dtor(__int64 obj)
                     }
                     MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, value3, 0);
                 }
-                *(__int64*)(ptr2 + 8) = value2;
-            } while (value2 != 0);
+                *(__int64*)(packageList + 8) = oldNext;
+            } while (oldNext != 0);
         }
-        *(__int64*)ptr2 = 0;
-        value4 = *(__int64 *)&((fields::ExtraRunOncePacks *)obj)->pPackageList;
-        if (value4 != 0) {
-            BSSimpleList_RunOncePackage_dtor(value4);
+        *(__int64*)packageList = 0;
+        oldPackageList = *(__int64 *)&((fields::ExtraRunOncePacks *)obj)->pPackageList;
+        if (oldPackageList != 0) {
+            BSSimpleList_RunOncePackage_dtor(oldPackageList);
             if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, value4, 0);
+            MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, oldPackageList, 0);
         }
         *(__int64*)obj = (__int64)BSExtraData_vftable;
         return (__int64)BSExtraData_vftable;
@@ -3849,14 +3850,14 @@ public:
 // src: PC_PDB_2019 0x1400b9ff0
 bool ExtraLinkedRef::HasLinkedRef(BGSKeyword* apKey) const
 {
-    bool found = false;
+    bool bretval = false;
     for (const LinkedRef* it = LinkedRefsA.begin(), *end = LinkedRefsA.end(); it != end; ++it) {
         if (it->pKeyword == apKey) {
-            found = it->pREFR != 0;
+            bretval = it->pREFR != 0;
             break;
         }
     }
-    return found;
+    return bretval;
 }
 }   // namespace ns_ExtraLinkedRef_HasLinkedRef
 
@@ -5603,10 +5604,9 @@ void ExtraPoison::SetPoison(unsigned __int64 apItem)
 	if (u202)
 	{
 	unsigned char created = TESForm_IsCreated(u202);
-	if ((unsigned char)created)
+	if (created)
 	{
-	Type* v1 = pSaveLoadGame;
-	if (!v1 || !((unsigned char)(v1->u360 >> 1) & 1))
+	if (!pSaveLoadGame || !((unsigned char)(pSaveLoadGame->u360 >> 1) & 1))
 	{
 	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, pPoison);
 	}
@@ -5616,10 +5616,9 @@ void ExtraPoison::SetPoison(unsigned __int64 apItem)
 	if (apItem)
 	{
 	unsigned char created2 = TESForm_IsCreated(apItem);
-	if ((unsigned char)created2)
+	if (created2)
 	{
-	Type* v2 = pSaveLoadGame;
-	if (!v2 || !((unsigned char)(pSaveLoadGame->u360 >> 1) & 1))
+	if (!pSaveLoadGame || !((unsigned char)(pSaveLoadGame->u360 >> 1) & 1))
 	{
 	BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, pPoison);
 	}
@@ -6958,7 +6957,7 @@ ExtraFactionChanges* ExtraFactionChanges_ctor_ExtraDataObjects_2(ExtraFactionCha
 	apThis->pNext = 0;
 	apThis->usFlags = 0;
 	apThis->pVtable = ExtraFactionChanges_vftable;
-	apThis->bRemoveCrimeFaction = (unsigned char)arOther->bRemoveCrimeFaction;
+	apThis->bRemoveCrimeFaction = arOther->bRemoveCrimeFaction;
 	BSTArray_FACTION_RANK_BSTArrayHeapAllocator_ctor_ExtraDataObjects(&apThis->FactionChangesA, &arOther->k20);
 	apThis->pCrimeFaction = arOther->pCrimeFaction;
 	return apThis;
@@ -10166,7 +10165,7 @@ struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetC
     ExtraTextDisplayData* v1005;
     __int64 v1006;
     __int64 v1007;
-    unsigned short v1021;
+    unsigned short customNameLength;
     __int64 v1022;
     unsigned int length;
     unsigned short v1036;
@@ -10184,35 +10183,35 @@ struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetC
     v1005 = self;
     if ((__int64)arDisplayData->pDisplayNameText == (__int64)0) {
         if ((__int64)arDisplayData->pOwnerQuest == (__int64)0) {
-            if ((int)arDisplayData->uiOwnerInstance == (int)(-2)) {
-                v1006 = (__int64)((__int64)(arDisplayData) + (__int64)24);
-                v1007 = (__int64)((__int64)(self) + (__int64)24);
-                BSFixedStringCS_operator_assign((__int64)(v1007), (__int64)(v1006));
-                v1021 = (unsigned int)(v1004->usCustomNameLength);
-                v1005->usCustomNameLength = (unsigned short)((unsigned short)(v1021));
+            if ((int)arDisplayData->uiOwnerInstance == -2) {
+                v1006 = (__int64)(arDisplayData) + (__int64)24;
+                v1007 = (__int64)(self) + (__int64)24;
+                BSFixedStringCS_operator_assign(v1007, v1006);
+                customNameLength = (unsigned int)(v1004->usCustomNameLength);
+                v1005->usCustomNameLength = customNameLength;
                 if ((__int64)v1005->pDisplayNameText == (__int64)0) {
                     if ((__int64)v1005->pOwnerQuest == (__int64)0) {
-                        if ((int)v1005->uiOwnerInstance == (int)(-2)) {
-                            v1022 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)24);
-                            length = (int)BSFixedStringCS_QLength((__int64)(v1022));
-                            v1036 = (unsigned int)((unsigned short)(v1021));
+                        if ((int)v1005->uiOwnerInstance == -2) {
+                            v1022 = reinterpret_cast<__int64>(v1005) + (__int64)24;
+                            length = (int)BSFixedStringCS_QLength(v1022);
+                            v1036 = (unsigned int)(customNameLength);
                             if (length > v1036) {
-                                v1037 = (unsigned int)((int)259);
-                                if ((unsigned short)(v1021) < (unsigned short)(v1037)) {
-                                    v1037 = (unsigned int)((unsigned short)(v1021));
+                                v1037 = (unsigned int)(259);
+                                if (customNameLength < (unsigned short)(v1037)) {
+                                    v1037 = (unsigned int)(customNameLength);
                                 }
-                                v1038 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)24);
+                                v1038 = reinterpret_cast<__int64>(v1005) + (__int64)24;
                                 v1039 = (unsigned int)(v1037);
-                                string = (__int64)BSFixedStringCS_QString((__int64)(v1038));
-                                v1053 = (__int64)(v1039 + (__int64)1);
-                                v1054 = (__int64)((__int64)&lframe);
-                                v1055 = (__int64)(string);
-                                v1056 = (unsigned int)((unsigned int)(v1039));
-                                imp_strncpy_s((__int64)(v1054), (__int64)(v1053), (__int64)(v1055), (int)((int)(v1056)));
-                                v1070 = (__int64)((__int64)&lframe);
-                                v1071 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)24);
-                                *(unsigned char*)((char*)((__int64)&lframe) + v1039) = (unsigned char)((unsigned char)0);
-                                BSFixedStringCS_operator_shl((__int64)(v1071), (__int64)(v1070));
+                                string = BSFixedStringCS_QString(v1038);
+                                v1053 = v1039 + (__int64)1;
+                                v1054 = (__int64)&lframe;
+                                v1055 = string;
+                                v1056 = (unsigned int)(v1039);
+                                imp_strncpy_s(v1054, v1053, v1055, (int)(v1056));
+                                v1070 = (__int64)&lframe;
+                                v1071 = reinterpret_cast<__int64>(v1005) + (__int64)24;
+                                *(unsigned char*)((char*)((__int64)&lframe) + v1039) = (unsigned char)0;
+                                BSFixedStringCS_operator_shl(v1071, v1070);
                             }
                         }
                     }
@@ -10469,7 +10468,7 @@ void ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __i
     __int64 allocate;
     __int64 value5;
     __int64 value6;
-    __int64 value7;
+    __int64 fullName;
     __int64 ptr3;
     __int64 first2;
     __int64 value9;
@@ -10502,10 +10501,10 @@ void ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __i
             }
         }
     }
-    __int64 ptr2 = *(__int64 *)&((fields::ExtraTextDisplayData *)obj)->pDisplayNameText;
-    if (ptr2 != 0) {
-        value7 = (__int64)((TESFullName *)(ptr2 + 32))->GetFullName();
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutString, value7, 0);
+    __int64 displayNameText = *(__int64 *)&((fields::ExtraTextDisplayData *)obj)->pDisplayNameText;
+    if (displayNameText != 0) {
+        fullName = (__int64)((TESFullName *)(displayNameText + 32))->GetFullName();
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutString, fullName, 0);
         if (apBaseObject == 0) goto done2;
         ptr3 = TESFullName_GetFullName_TESForm(apBaseObject);
         parsefunc.first = 0;
@@ -10817,7 +10816,6 @@ void ExtraAttachedArrows3D::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         value12 = value9;
         value13 = usNextStorage2;
     }
-    void* value15 = apSaveGameBuffer->Buffer;
     (*(unsigned short*)((uint8_t*)apSaveGameBuffer->Buffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value13;
     apSaveGameBuffer->iBufferPosition = value12;
     int value18 = usOldestStorage;
@@ -12167,7 +12165,7 @@ unsigned char ExtraInteraction::ShouldSave(unsigned __int64 apRef)
 	kLocal18.u0 = 1;
 	kLocalm18.breturn = &kLocal18;
 	BSTArray_ForEach_lambda_4842ca24(&k18, &kLocalm18);
-	return (unsigned char)kLocal18.u0;
+	return kLocal18.u0;
 	}
 	return 0;
 }
@@ -12179,8 +12177,7 @@ void ExtraInteraction_SaveGame(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x28);
     if (!(value1 <= 0)) {
-        const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-        const uint64_t value101 = *reinterpret_cast<const uint64_t*>(value61);
+        const uint64_t value101 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x18));
         RefrInteraction_SaveGame(value101);
     }
 }
@@ -12406,20 +12403,20 @@ public:
 bool ExtraWaterData::CompareImpl(const BSExtraData& arCompare) const
 {
     const ExtraWaterData& other = (const ExtraWaterData&)arCompare;
-    bool bDiff = false;
+    bool bdiff = false;
     if (!pCurrentArray || !other.pCurrentArray) {
         if (pCurrentArray || other.pCurrentArray)
-            bDiff = true;
+            bdiff = true;
     } else if (pCurrentArray->uiEffectiveSize != other.pCurrentArray->uiEffectiveSize) {
-        bDiff = true;
+        bdiff = true;
     } else {
-        for (uint32_t i = 0; !bDiff && i < pCurrentArray->uiEffectiveSize; ++i) {
+        for (uint32_t i = 0; !bdiff && i < pCurrentArray->uiEffectiveSize; ++i) {
             __m128 vec = pCurrentArray->pBuffer[i];
             __m128 vcomp = other.pCurrentArray->pBuffer[i];
-            bDiff = memcmp(&vec, &vcomp, sizeof(vec)) ? 1 : bDiff;
+            bdiff = memcmp(&vec, &vcomp, sizeof(vec)) ? 1 : bdiff;
         }
     }
-    return bDiff;
+    return bdiff;
 }
 }   // namespace ns_ExtraWaterData_CompareImpl
 
@@ -13442,8 +13439,7 @@ ParamData_Untilv13* ExtraBendableSplineParams_ParamData_Untilv13_ctor(ParamData_
 	apThis->fThickness = 0x41200000;
 	apThis->HalfExtents_x = NiPoint3_ZERO;
 	apThis->HalfExtents_y = NiPoint3_ZERO_y;
-	float v0 = NiPoint3_ZERO_z;
-	apThis->HalfExtents_z = v0;
+	apThis->HalfExtents_z = NiPoint3_ZERO_z;
 	return apThis;
 }
 }   // namespace ns_ExtraBendableSplineParams_ParamData_Untilv13_ctor
@@ -16620,68 +16616,4 @@ namespace ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds { class Sound
 template BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1400d8a00  bscore/BSTObjectArena.h:554
-// Two-pointer value handed back by the cursor walk below.
-struct PointerPair {
-    void* pCurrPos;
-    void* pCurrPage;
-
-    PointerPair() {}
-    PointerPair(const PointerPair& other)
-    {
-        pCurrPos = other.pCurrPos;
-        pCurrPage = other.pCurrPage;
-    }
-};
-
-// Cursor storage: seven pointer slots, of which the walk reads the four at
-// 0x08, 0x18, 0x28 and 0x30.
-struct UnkCursor {
-    void* pScrapHeap;
-    void* pHead;
-    void* ppTail;
-    void* pCurr;
-    void* pAvail;
-    void* pCurrAddPos;
-    void* pCurrHeadPos;
-};
-
-// The two markers are equal, so the walk stays on the current block: report
-// the block's position, or the link stored at the end of the block when the
-// position has reached it.
-static PointerPair AtEnd(UnkCursor* cursor)
-{
-    PointerPair pair;
-    void* position = cursor->pCurrAddPos;
-
-    if (cursor->pCurr) {
-        char* blockEnd = (char*)cursor->pCurr + 0xe00;
-        if (position >= blockEnd) {
-            void* link = *(void**)blockEnd;
-            if (link)
-                position = link;
-        }
-    }
-    pair.pCurrPos = position;
-    pair.pCurrPage = 0;
-    return pair;
-}
-
-// The two markers differ, so the walk reports the element marker together
-// with the pointer the cursor holds at 0x08; a null element yields a null
-// position.
-static PointerPair AtElement(UnkCursor* cursor)
-{
-    PointerPair pair;
-    void* element = cursor->pHead;
-
-    pair.pCurrPage = element;
-    pair.pCurrPos = element ? cursor->pCurrHeadPos : 0;
-    return pair;
-}
-
-// Writes the current cursor position to out and returns out.
-PointerPair* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Begin(UnkCursor* cursor, PointerPair* out)
-{
-    *out = (cursor->pCurrHeadPos == cursor->pCurrAddPos) ? AtEnd(cursor) : AtElement(cursor);
-    return out;
-}
+template BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Begin() const;

@@ -419,7 +419,7 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
     unsigned char result4;
     void* result5;
     NiRefObject* sub;
-    long result6;
+    long oldRefCount;
     void* result7;
     Actor* value2;
     if (apArg1->pTarget != 0)
@@ -432,7 +432,7 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
         value2 = 0;
     }
     int tmp2 = apArg1->hCaster;
-    int value3 = apArg1->hCaster;
+    int casterHandle = apArg1->hCaster;
     void* spcaster = 0;
     void* result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spcaster);
     void* value8 = spcaster;
@@ -457,8 +457,8 @@ L_83: ;
     if (value10 != 0)
     {
         sub = (NiRefObject*)&value10->m20;
-        result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result6 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             result7 = sub->DeleteThis();
         }
@@ -525,8 +525,8 @@ void SoulTrapEffect_Finish(SoulTrapEffect* apArg1)
             value7 = (Object2*)value5;
         }
         NiRefObject* sub = (NiRefObject*)&value7->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -646,11 +646,6 @@ ConstructedObject* SoulTrapEffect_ctor(ConstructedObject* object, Actor* apCaste
 
 // @f4 0x140c84010
 namespace ns_SoulTrapEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class SoulTrapEffect;
 
 void ActiveEffect_dtor(SoulTrapEffect* object);  // SoulTrapEffect's destructor
@@ -661,10 +656,7 @@ void* ScalarDeletingDestructor(SoulTrapEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

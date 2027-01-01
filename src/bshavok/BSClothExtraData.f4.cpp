@@ -29,6 +29,7 @@
 #include "types/hclTransformSetUsage.h"
 #include "types/hclAction.h"
 #include "enums/BSContainer.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141da5d80  bshavok/BSClothExtraData.cpp:60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -442,60 +443,6 @@ public:
     void* pEntries;       // 0x28
 };
 
-
-template <class T, class Allocator, unsigned int N>
-class BSTObjectArena : public Allocator
-{
-public:
-    struct Page
-    {
-        T Items[N];
-        Page* pNext;
-    };
-
-    // src: reasoned
-    class const_iterator
-    {
-    public:
-        const_iterator(const T* apPos, const Page* apPage) : pPos(apPos), pPage(apPage) {}
-        const T& operator*() const { return *pPos; }
-        bool operator!=(const const_iterator& arOther) const { return pPos != arOther.pPos; }
-        const_iterator& operator++()
-        {
-            ++pPos;
-            if (pPos >= pPage->Items + N) {
-                pPage = pPage->pNext;
-                if (pPage)
-                    pPos = pPage->Items;
-            }
-            return *this;
-        }
-
-        const T* pPos;
-        const Page* pPage;
-    };
-
-    const_iterator end() const
-    {
-        const T* pPos = reinterpret_cast<const T*>(pCurrAddPos);
-        if (pCurr && pPos >= pCurr->Items + N && pCurr->pNext)
-            pPos = pCurr->pNext->Items;
-        return const_iterator(pPos, 0);
-    }
-    const_iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end()
-                                           : const_iterator(pHead ? reinterpret_cast<const T*>(pCurrHeadPos) : 0, pHead);
-    }
-
-    Page* pHead;        // 0x08
-    Page** ppTail;      // 0x10
-    Page* pCurr;        // 0x18
-    Page* pAvail;       // 0x20
-    char* pCurrAddPos;  // 0x28
-    char* pCurrHeadPos; // 0x30
-    unsigned int Size;  // 0x38
-};
 
 template <class Key, class Value, class Entry, class Allocator, unsigned int N, unsigned int Mode>
 class BSTBTreePolicy

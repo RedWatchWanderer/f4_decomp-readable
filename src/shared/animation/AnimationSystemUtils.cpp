@@ -1,4 +1,5 @@
 // Functions of shared/animation/AnimationSystemUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -30,7 +31,6 @@
 #include "Setting.h"
 #include "NiPoint4.h"
 #include "shared/TESObjectWEAP.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "Actor.h"
 #include "TESForm.h"
 #include "shared/Filter.h"
@@ -49,6 +49,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1407ff740  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationSystemUtils_lambda_3917b636_operator_call {
@@ -322,8 +324,8 @@ bool AnimationSystemUtils_GetTimesForClipDataFromEvent(MeasureSource* source, Me
 // The same measurement when only the first result is wanted.
 bool AnimationSystemUtils_GetEventTimeFromClipData(MeasureSource* arClipData, MeasureTarget* arEventName, float* arfTime, bool abRelativeToCurrent)
 {
-    float unused;
-    return AnimationSystemUtils_GetTimesForClipDataFromEvent(arClipData, arEventName, arfTime, &unused, abRelativeToCurrent);
+    float funused;
+    return AnimationSystemUtils_GetTimesForClipDataFromEvent(arClipData, arEventName, arfTime, &funused, abRelativeToCurrent);
 }
 
 // @f4 0x140800520  shared/animation/AnimationSystemUtils.cpp:503
@@ -944,16 +946,16 @@ extern "C" NiControllerManager* NiControllerManager_GetNiControllerManager(void*
 // Checks whether any entry carries the wanted value.  src: reasoned name
 bool AnimationSystemUtils_DoesControllerManagerHaveActiveSequences(void* ar3D)
 {
-    bool found = false;
+    bool breturnVal = false;
     NiControllerManager* pmanagerC = NiControllerManager_GetNiControllerManager(ar3D);
     if (pmanagerC != 0) {
         uint32_t uisequenceCountC = pmanagerC->m_kSequenceArray_m_usSize;
-        for (uint32_t ui = 0; ui < uisequenceCountC && !found; ++ui) {
+        for (uint32_t ui = 0; ui < uisequenceCountC && !breturnVal; ++ui) {
             NiControllerSequence* psequence = pmanagerC->m_kSequenceArray_m_pBase[ui];
-            found = psequence != 0 && psequence->m_eState == 1;
+            breturnVal = psequence != 0 && psequence->m_eState == 1;
         }
     }
-    return found;
+    return breturnVal;
 }
 }   // namespace ns_AnimationSystemUtils_DoesControllerManagerHaveActiveSequences
 
@@ -1729,6 +1731,14 @@ void KillSDM()
 
 // @f4 0x140803440  shared/animation/AnimationSystemUtils.cpp:1522
 namespace ns_AnimationSystemUtils_PreloadAnimationData {
+class ScrapHeap;
+struct BSTObjectArenaScrapAllocBase
+{
+    BSTObjectArenaScrapAllocBase() throw();
+    BSTObjectArenaScrapAllocBase(ScrapHeap* apScrapHeap) throw();
+    ~BSTObjectArenaScrapAllocBase() throw();
+    ScrapHeap* pScrapHeap;
+};
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
@@ -1749,7 +1759,6 @@ struct BTreeNode {
   unsigned int uiCount;
 };
 extern void BSTBTreePolicy_IterateNode_SubgraphIdentifier(BTreeNode *apNode, void *apVisitor) throw();
-extern void BSTBTreePolicy_dtor_SubgraphIdentifier(void *self) throw();
 
 template <class T> class BSTScrapSet : public BSTObjectArenaScrapAlloc {
 public:
@@ -1759,7 +1768,7 @@ public:
     pNode->pChild = 0;
     pRoot = pNode;
   }
-  ~BSTScrapSet() { BSTBTreePolicy_dtor_SubgraphIdentifier(this); }
+  ~BSTScrapSet();
   template <class F> void ForEach(F &arFunctor) {
     struct Visitor {
       F *pFunctor;
@@ -2362,9 +2371,9 @@ unsigned int BSTArray_Add_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocat
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm28(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm28, capacity2, 0x20);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->f10 = aP2;
@@ -2596,7 +2605,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -2659,7 +2668,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(BSAnimat
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -3906,13 +3915,7 @@ NiQuaternion& NiQuaternion::operator*=(NiQuaternion const& q)
 
 // @f4 0x1408060a0
 namespace ns_BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSAnimationSubGraphDataSingleton_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3920,9 +3923,7 @@ void* BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor(void* object, uint3
     BGSAnimationSubGraphDataSingleton_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3930,11 +3931,6 @@ void* BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor(void* object, uint3
 
 // @f4 0x140806100
 namespace ns_AnimationGraphData_WeightedClipData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: AnimationGraphData::WeightedClipData::scalar deleting destructor. src: reasoned name. An object seen only as the parts its destructor destroys.
 struct WeightedClipData {
     char unk000[0x8];
@@ -3951,10 +3947,7 @@ void* AnimationGraphData_WeightedClipData_scalar_deleting_dtor(WeightedClipData*
     BSFixedString_dtor(object->AnimationFilename);
     BSFixedString_dtor(object->ClipGeneratorName);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3999,58 +3992,7 @@ uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized(S
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized
 
 // @f4 0x140806280  bscore/BSTObjectArena.h:554
-// src: reasoned name. A block of a chunked queue: 0x200 bytes of items, then the link to the next block.
-struct QueueBlock200 {
-    char cBuffer[0x200];    // 000
-    QueueBlock200* pNext;  // 200
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition {
-    QueuePosition(char* item, QueueBlock200* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    QueueBlock200* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x200-byte blocks.
-struct ChunkedQueue200 {
-    void* unk00;           // 00
-    QueueBlock200* first;  // 08
-    void* unk10;           // 10
-    QueueBlock200* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueue200Reader : public ChunkedQueue200 {
-public:
-    QueuePosition BSTObjectArena_Begin_BSFixedString_float();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition ChunkedQueue200Reader::BSTObjectArena_Begin_BSFixedString_float()
-{
-    return writePosition == readPosition ? QueuePosition(ReadStart(), 0)
-                                         : QueuePosition(first ? writePosition : 0, first);
-}
+template BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x1408062f0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_AnimationGraphData {

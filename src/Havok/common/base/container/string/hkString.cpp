@@ -560,9 +560,9 @@ void hkString_strNcpy(uint8_t*, uint8_t*, int32_t);
 uint8_t* hkString_strNdup_hkMemoryAllocator(uint8_t* src, int32_t maxlen, uint8_t* alloc)
 {
     int32_t strLen = hkString_strLen(src);
-    uint8_t* easyAlloc = hkMemoryRouter_easyAlloc(alloc, (int32_t)((((int32_t)strLen > (int32_t)maxlen) ? (uint32_t)maxlen : (uint32_t)strLen) + 1));
-    hkString_strNcpy(easyAlloc, src, (int32_t)(((int32_t)strLen > (int32_t)maxlen) ? (uint32_t)maxlen : (uint32_t)strLen));
-    *(uint8_t*)(((uint8_t*)(uint8_t*)(int64_t)(int32_t)(((int32_t)strLen > (int32_t)maxlen) ? (uint32_t)maxlen : (uint32_t)strLen) + (int64_t)easyAlloc)) = (uint8_t)0x0;
+    uint8_t* easyAlloc = hkMemoryRouter_easyAlloc(alloc, (int32_t)(((strLen > maxlen) ? (uint32_t)maxlen : (uint32_t)strLen) + 1));
+    hkString_strNcpy(easyAlloc, src, (int32_t)((strLen > maxlen) ? (uint32_t)maxlen : (uint32_t)strLen));
+    *((uint8_t*)(int64_t)(int32_t)((strLen > maxlen) ? (uint32_t)maxlen : (uint32_t)strLen) + (int64_t)easyAlloc) = (uint8_t)0x0;
     return easyAlloc;
 }
 
@@ -584,8 +584,8 @@ extern void hkString_strFree_hkMemoryAllocator(uint64_t, uint64_t);
 
 void hkString_strFree(uint64_t s)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkString_strFree_hkMemoryAllocator((uint64_t)(s), (uint64_t)(*(uint64_t *)(value1 + 0x58)));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkString_strFree_hkMemoryAllocator(s, *(uint64_t *)(memoryRouter + 0x58));
 }
 }   // namespace ns_hkString_strFree
 
@@ -597,8 +597,8 @@ extern void hkString_strDup_hkMemoryAllocator(uint64_t, uint64_t);
 
 void hkString_strDup(uint64_t src)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkString_strDup_hkMemoryAllocator((uint64_t)(src), (uint64_t)(*(uint64_t *)(value1 + 0x58)));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkString_strDup_hkMemoryAllocator(src, *(uint64_t *)(memoryRouter + 0x58));
 }
 }   // namespace ns_hkString_strDup
 

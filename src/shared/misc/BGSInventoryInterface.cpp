@@ -82,13 +82,12 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 layout::InventoryInterface_Handle* InventoryInterface_Handle_ctor_BGSInventoryInterface(layout::InventoryInterface_Handle* self, layout::InventoryInterface_Handle* arhCopy)
 {
-    const uint32_t value1 = arhCopy->uiID;
-    self->uiID = value1;
-    if (value1 == 0xffffffffu) {
+    const uint32_t arhCopyId = arhCopy->uiID;
+    self->uiID = arhCopyId;
+    if (arhCopyId == 0xffffffffu) {
         return self;
     }
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-    BGSInventoryInterface_IncRefCount(value3, reinterpret_cast<uint64_t>(self));
+    BGSInventoryInterface_IncRefCount(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, reinterpret_cast<uint64_t>(self));
     return self;
 }
 }   // namespace ns_InventoryInterface_Handle_ctor_BGSInventoryInterface
@@ -347,8 +346,7 @@ unsigned char BGSInventoryInterface_GetQuickkeyIndex(void*, void*, unsigned int 
 	unsigned __int64 v0 = pitem;
 	if (v0)
 	{
-	return BGSInventoryItem_GetQuickkeyIndex(v0, (unsigned int)auiStackID);
-
+	return BGSInventoryItem_GetQuickkeyIndex(v0, auiStackID);
 	}
 	return 0xfe;
 }

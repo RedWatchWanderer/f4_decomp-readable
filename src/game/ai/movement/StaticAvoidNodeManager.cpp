@@ -32,6 +32,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "MemoryManager.h"
 
 // @f4 0x140f4d2e0  game/ai/movement/StaticAvoidNodeManager.cpp:43
 namespace ns_StaticAvoidNodeManager_ctor {
@@ -816,20 +817,10 @@ StaticAvoidNodeManager::StaticAvoidNodeManager()
 
 // @f4 0x140f4f000
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_StaticAvoidNodeArray {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Heap object holding a non-owning pointer at 0x10.
@@ -854,35 +845,23 @@ BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr* BSTScatterTable
 
 // @f4 0x140f4f050
 struct MenuShaderTarget;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void IStaticAvoidNodeManager_dtor(MenuShaderTarget* target);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 MenuShaderTarget* IStaticAvoidNodeManager_scalar_deleting_dtor(MenuShaderTarget* target, uint32_t flags)
 {
     IStaticAvoidNodeManager_dtor(target);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, target, false);
+        MemoryManager::Instance().Deallocate(target, false);
     }
     return target;
 }
 
 // @f4 0x140f4f0b0
 namespace ns_StaticAvoidNodeArray_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct StaticAvoidNodeArray {
@@ -901,9 +880,7 @@ void* StaticAvoidNodeArray_scalar_deleting_dtor(StaticAvoidNodeArray* object, ui
     BSTArrayBase_dtor(&object->AvoidNodes_iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -911,11 +888,6 @@ void* StaticAvoidNodeArray_scalar_deleting_dtor(StaticAvoidNodeArray* object, ui
 
 // @f4 0x140f4f130
 namespace ns_StaticAvoidNodeManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // StaticAvoidNodeManager (src: RTTI)
 struct StaticAvoidNodeManager {
     const void* const* vtable;
@@ -944,9 +916,7 @@ StaticAvoidNodeManager* StaticAvoidNodeManager_ScalarDeletingDestructor(StaticAv
     object->vtable08 = BSTEventSink_CellAttachDetachEvent_vftable;
     IStaticAvoidNodeManager_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

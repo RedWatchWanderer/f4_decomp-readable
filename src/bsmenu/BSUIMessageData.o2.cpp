@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "MemoryManager.h"
 
 // @f4 0x14204ffd0  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_BSUIScaleformData {
@@ -33,13 +34,13 @@ void* UIMessageDataFactory_CreateT_BSUIScaleformData(std_unique_ptr_BSUIScalefor
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    BSUIScaleformData* result2 = (BSUIScaleformData*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
-    if (result2 != 0)
+    BSUIScaleformData* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+    if (memory != 0)
     {
-        UIMessage_ctor(result2);
-        result2->pScaleformEvent = 0;
-        result2->m0 = BSUIScaleformData_vftable;
-        apArg1->_Myptr = result2;
+        UIMessage_ctor(memory);
+        memory->pScaleformEvent = 0;
+        memory->m0 = BSUIScaleformData_vftable;
+        apArg1->_Myptr = memory;
         return apArg1;
     }
     apArg1->_Myptr = 0;
@@ -79,11 +80,7 @@ struct BSUIScaleformData
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IUIMessageData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void UIMessage_dtor(BSUIScaleformData*, int);
 
 void* BSUIScaleformData_scalar_deleting_dtor(BSUIScaleformData* apArg1, int apArg2)
@@ -92,11 +89,7 @@ void* BSUIScaleformData_scalar_deleting_dtor(BSUIScaleformData* apArg1, int apAr
     UIMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

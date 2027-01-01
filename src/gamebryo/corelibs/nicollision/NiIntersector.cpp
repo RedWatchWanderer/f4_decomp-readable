@@ -67,8 +67,8 @@ struct vc0 {
 
 void NiIntersector_Test(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->Find();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->Find();
 }
 
 // @f4 0x141bfbf10  gamebryo/corelibs/nicollision/NiIntersector.cpp:160
@@ -135,11 +135,6 @@ void* NiIntersector::GetContactNormal() {
 }   // namespace ns_NiIntersector_GetContactNormal
 
 // @f4 0x141bfbf50
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 
 // src: RTTI (slot 0 of NiIntersector's vtable: its scalar deleting destructor, written out). Runs the destructor
 // chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
@@ -147,10 +142,7 @@ void* ScalarDeletingDestructor(NiIntersector* object, unsigned int flags)
 {
     object->NiIntersector::~NiIntersector();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
