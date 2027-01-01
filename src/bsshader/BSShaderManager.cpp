@@ -157,14 +157,14 @@ void BSShaderManager::Free(bool apArg1)
         void* value10 = ImageSpaceManager_pInstance;
         if (ImageSpaceManager_pInstance != 0)
         {
-            void* value6 = ImageSpaceManager_pInstance;
+            void* imageSpaceManager = ImageSpaceManager_pInstance;
             ImageSpaceManager_dtor(ImageSpaceManager_pInstance);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value6, 0);
-            value10 = value6;
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, imageSpaceManager, 0);
+            value10 = imageSpaceManager;
         }
         ImageSpaceManager_pInstance = 0;
         int i = 0;
@@ -535,18 +535,18 @@ public:
 
 void BSShaderManager_State_dtor(uint64_t self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x1b8);
-    if (!(value131 == 0)) {
-        const uint32_t atomicValue251 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+    const uint64_t oldClipVolumeGeom = *reinterpret_cast<const uint64_t*>(self + 0x1b8);
+    if (!(oldClipVolumeGeom == 0)) {
+        const uint32_t atomicValue251 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldClipVolumeGeom)->value));
         if (!(atomicValue251 != 0)) {
-            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldClipVolumeGeom)->DeleteThis();
         }
     }
-    const uint64_t value371 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-    if (!(value371 == 0)) {
-        const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value371)->value));
+    const uint64_t oldPipboyFXTexture = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    if (!(oldPipboyFXTexture == 0)) {
+        const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPipboyFXTexture)->value));
         if (!(atomicValue461 != 0)) {
-            reinterpret_cast<DispatchInterface_37*>(value371)->DeleteThis();
+            reinterpret_cast<DispatchInterface_37*>(oldPipboyFXTexture)->DeleteThis();
         }
     }
 }

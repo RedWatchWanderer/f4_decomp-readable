@@ -673,16 +673,16 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(uint8_t *)
 
 void IOManager_dtor(uint8_t *self)
 {
-    uint64_t *v1;
+    uint64_t *thread;
     struct { uint8_t *v; } w_v2;
 
     *(uint8_t ***)self = (uint8_t **)(&IOManager_vftable);
     if (uiIOManagerShutdown == 0) {
         ((IOManager *)(self))->Shutdown();
     }
-    v1 = *(uint64_t * *)&((fields::IOManager *)self)->pThread;
-    if (v1 != (uint64_t *)0x0) {
-        (*(void (**)(uint64_t *, uint64_t))*v1)(v1,1);
+    thread = *(uint64_t * *)&((fields::IOManager *)self)->pThread;
+    if (thread != (uint64_t *)0x0) {
+        (*(void (**)(uint64_t *, uint64_t))*thread)(thread,1);
     }
     w_v2.v = *(uint8_t * *)&((fields::IOManager *)self)->pBucketCounts;
     if (MemoryManager_Instance_uiinitFence != 2) {

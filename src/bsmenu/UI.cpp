@@ -5016,11 +5016,11 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 uint64_t BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value1 == 0) {
+    const uint64_t oldMenu = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (oldMenu == 0) {
         return BSFixedString_dtor(self);
     }
-    Scaleform_RefCountImpl_Release(value1);
+    Scaleform_RefCountImpl_Release(oldMenu);
     return BSFixedString_dtor(self);
 }
 

@@ -1604,9 +1604,9 @@ uint64_t BSTArray_ConstructItems_BSCombinedTriShape(uint64_t, uint32_t, uint32_t
 
 uint32_t BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Add(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0xf0));
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(allocSize), static_cast<uint32_t>(0xf0));
     if (!(iindex == 0xffffffffu)) {
         BSTArray_ConstructItems_BSCombinedTriShape(self, iindex, 1, aValue);
     }
@@ -1874,14 +1874,14 @@ void BSStaticArray_unsigned_int_SetSize(BSStaticArray_unsigned_int* apThis, unsi
 {
 	if ((unsigned int)aiNumElements != apThis->uiNumElements)
 	{
-	unsigned __int64 v0 = apThis->pElements;
-	if (v0)
+	unsigned __int64 oldElements = apThis->pElements;
+	if (oldElements)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldElements, false);
 	apThis->pElements = 0;
 	}
 	apThis->uiNumElements = (unsigned int)aiNumElements;

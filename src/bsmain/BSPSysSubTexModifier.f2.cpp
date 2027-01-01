@@ -64,7 +64,7 @@ unsigned char BSPSysSubTexModifier_Update(__int64 self, __int64 a1, __int64 pkDa
     __int64 v1004;
     int v1012;
     __int64 v1013;
-    Elem141cf* v1014;
+    Elem141cf* particleInfo;
     unsigned int ipreviousFrame;
     float v1016;
     float v1025;
@@ -88,21 +88,21 @@ unsigned char BSPSysSubTexModifier_Update(__int64 self, __int64 a1, __int64 pkDa
             v1012 = (unsigned int)((unsigned int)0);
             v1013 = (unsigned int)((unsigned int)(v1004));
             do {
-                v1014 = *(Elem141cf**)((char*)(pkData) + 144);
-                ipreviousFrame = (unsigned int)(v1014[v1012].m1c);
+                particleInfo = *(Elem141cf**)((char*)(pkData) + 144);
+                ipreviousFrame = (unsigned int)(particleInfo[v1012].m1c);
                 if (ipreviousFrame == (unsigned int)(-1)) {
                     v1016 = (float)(*(float*)((char*)(self) + 72));
                     v1025 = (float)BSRandom_Float((float)(0), (float)(v1016));
                     v1031 = (float)(v1025 + (float)*(float*)((char*)(self) + 68));
                     v1032 = (int)(v1031);
-                    v1014[v1012].m1e = (unsigned short)((unsigned short)(v1032));
+                    particleInfo[v1012].m1e = (unsigned short)((unsigned short)(v1032));
                 }
-                v1033 = (unsigned int)(v1014[v1012].m1e);
-                v1034 = (float)(v1014[v1012].m0c);
-                v1035 = (float)(v1034 / (float)v1014[v1012].m10);
+                v1033 = (unsigned int)(particleInfo[v1012].m1e);
+                v1034 = (float)(particleInfo[v1012].m0c);
+                v1035 = (float)(v1034 / (float)particleInfo[v1012].m10);
                 v1004 = (__int64)((float)(int)v1033 * v1035);
                 if ((int)((unsigned int)(v1004)) > (int)(ipreviousFrame)) {
-                    v1014[v1012].m1c = (unsigned short)((unsigned short)(v1004));
+                    particleInfo[v1012].m1c = (unsigned short)((unsigned short)(v1004));
                     if (ipreviousFrame == (unsigned int)(-1)) {
                         v1039 = (float)(*(float*)((char*)(self) + 52));
                         v1048 = (float)BSRandom_Float((float)(0), (float)(v1039));

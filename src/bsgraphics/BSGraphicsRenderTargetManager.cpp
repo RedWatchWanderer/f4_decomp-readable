@@ -745,8 +745,8 @@ uint32_t BSGraphics_RenderTargetManager_QCurrentRenderTarget()
         const uint32_t value331 = *reinterpret_cast<const uint32_t*>(BSGraphics_pCurContext + 0x1bf4);
         return value331;
     } else {
-        const uint32_t value471 = BSGraphics_pDefaultContext->ShadowState.CurrentRenderTargetIndex;
-        return value471;
+        const uint32_t currentRenderTargetIndex = BSGraphics_pDefaultContext->ShadowState.CurrentRenderTargetIndex;
+        return currentRenderTargetIndex;
     }
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QCurrentRenderTarget
@@ -1445,8 +1445,8 @@ uint32_t BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTarget()
         const uint32_t value331 = *reinterpret_cast<const uint32_t*>(BSGraphics_pCurContext + 0x1bfc);
         return value331;
     } else {
-        const uint32_t value471 = BSGraphics_pDefaultContext->ShadowState.CurrentCubeMapRenderTargetIndex;
-        return value471;
+        const uint32_t currentCubeMapRenderTargetIndex = BSGraphics_pDefaultContext->ShadowState.CurrentCubeMapRenderTargetIndex;
+        return currentCubeMapRenderTargetIndex;
     }
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTarget
@@ -8910,28 +8910,28 @@ struct Type3_8
 
 unsigned int BSGraphicsRenderTargetManager_lambda_c100f464_operator_call(Object* apThis, BSGraphics_RenderTargetManager_TTargetHandles* apHandles)
 {
-	BSGraphics_RenderTargetProperties* v0 = apThis->arProps;
-	if (apHandles->Properties_uiWidth == v0->uiWidth)
+	BSGraphics_RenderTargetProperties* props = apThis->arProps;
+	if (apHandles->Properties_uiWidth == props->uiWidth)
 	{
-	if (apHandles->Properties_uiHeight == v0->uiHeight)
+	if (apHandles->Properties_uiHeight == props->uiHeight)
 	{
-	if (apHandles->Properties_eFormat == v0->eFormat)
+	if (apHandles->Properties_eFormat == props->eFormat)
 	{
-	if (apHandles->Properties_uiMultiSample == v0->uiMultiSample)
+	if (apHandles->Properties_uiMultiSample == props->uiMultiSample)
 	{
-	if (apHandles->Properties_bCopyable == (unsigned char)v0->bCopyable)
+	if (apHandles->Properties_bCopyable == (unsigned char)props->bCopyable)
 	{
-	if (apHandles->Properties_bSupportUnorderedAccess == (unsigned char)v0->bSupportUnorderedAccess)
+	if (apHandles->Properties_bSupportUnorderedAccess == (unsigned char)props->bSupportUnorderedAccess)
 	{
-	if (apHandles->Properties_bAllowMipGeneration == (unsigned char)v0->bAllowMipGeneration)
+	if (apHandles->Properties_bAllowMipGeneration == (unsigned char)props->bAllowMipGeneration)
 	{
-	if (apHandles->Properties_bForceLinear == (unsigned char)v0->bForceLinear)
+	if (apHandles->Properties_bForceLinear == (unsigned char)props->bForceLinear)
 	{
-	if (apHandles->Properties_iMipLevel == v0->iMipLevel)
+	if (apHandles->Properties_iMipLevel == props->iMipLevel)
 	{
-	if (apHandles->Properties_uiTextureTarget == v0->uiTextureTarget)
+	if (apHandles->Properties_uiTextureTarget == props->uiTextureTarget)
 	{
-	if (apHandles->Properties_bEnableFastClear == (unsigned char)v0->bEnableFastClear)
+	if (apHandles->Properties_bEnableFastClear == (unsigned char)props->bEnableFastClear)
 	{
 	apThis->aprHandles->p0 = apHandles;
 	return BSContainer::Stop;
@@ -9013,24 +9013,24 @@ struct Type3_8
 
 unsigned int BSGraphicsRenderTargetManager_lambda_ee2d7e17_operator_call(Object* apThis, BSGraphics_RenderTargetManager_TTargetHandles* apHandles)
 {
-	BSGraphics_DepthStencilTargetProperties* v0 = apThis->arProps;
-	if (apHandles->Properties_uiWidth == v0->uiWidth)
+	BSGraphics_DepthStencilTargetProperties* props = apThis->arProps;
+	if (apHandles->Properties_uiWidth == props->uiWidth)
 	{
-	if (apHandles->Properties_uiHeight == v0->uiHeight)
+	if (apHandles->Properties_uiHeight == props->uiHeight)
 	{
-	if (apHandles->Properties_uiArraySize == v0->uiArraySize)
+	if (apHandles->Properties_uiArraySize == props->uiArraySize)
 	{
-	if (apHandles->Properties_uiMultiSample == v0->uiMultiSample)
+	if (apHandles->Properties_uiMultiSample == props->uiMultiSample)
 	{
-	if (apHandles->Properties_iAlias == v0->iAlias)
+	if (apHandles->Properties_iAlias == props->iAlias)
 	{
-	if (apHandles->Properties_bSampleable == (unsigned char)v0->bSampleable)
+	if (apHandles->Properties_bSampleable == (unsigned char)props->bSampleable)
 	{
-	if (apHandles->Properties_bHTILE == (unsigned char)v0->bHTILE)
+	if (apHandles->Properties_bHTILE == (unsigned char)props->bHTILE)
 	{
-	if (apHandles->Properties_Stencil == (unsigned char)v0->Stencil)
+	if (apHandles->Properties_Stencil == (unsigned char)props->Stencil)
 	{
-	if (apHandles->Properties_Use16BitsDepth == (unsigned char)v0->Use16BitsDepth)
+	if (apHandles->Properties_Use16BitsDepth == (unsigned char)props->Use16BitsDepth)
 	{
 	apThis->aprHandles->p0 = apHandles;
 	return BSContainer::Stop;
@@ -9964,7 +9964,7 @@ __int64 BSTArray_Add_CubeMapRenderTargetProperties(BSTArray* self, __int64 aValu
 {
     __int64 v1005;
     __int64 v1006;
-    unsigned int v1008;
+    unsigned int allocSize;
     __int64 addUninitialized;
     __int64 v1023;
     __int64 v1025;
@@ -9974,8 +9974,8 @@ __int64 BSTArray_Add_CubeMapRenderTargetProperties(BSTArray* self, __int64 aValu
     {
         LFrame lframe(v1005, (__int64)(self));
         v1006 = (__int64)((__int64)(self) + (__int64)16);
-        v1008 = (unsigned int)(static_cast<int>(self->iAllocSize));
-        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(&lframe), (int)((int)(v1008)), (int)((int)(8)));
+        allocSize = (unsigned int)(static_cast<int>(self->iAllocSize));
+        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(&lframe), (int)((int)(allocSize)), (int)((int)(8)));
     }
     if ((unsigned int)(addUninitialized) != (unsigned int)(-1)) {
         v1023 = (unsigned int)((unsigned int)(addUninitialized));
@@ -10011,7 +10011,7 @@ __int64 BSTArray_Add_DepthStencilTargetProperties(BSTArray* self, __int64 aValue
 {
     __int64 v1005;
     __int64 v1006;
-    unsigned int v1008;
+    unsigned int allocSize;
     __int64 addUninitialized;
     __int64 v1023;
     __int64 v1025;
@@ -10021,8 +10021,8 @@ __int64 BSTArray_Add_DepthStencilTargetProperties(BSTArray* self, __int64 aValue
     {
         LFrame lframe(v1005, (__int64)(self));
         v1006 = (__int64)((__int64)(self) + (__int64)16);
-        v1008 = (unsigned int)(static_cast<int>(self->iAllocSize));
-        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(&lframe), (int)((int)(v1008)), (int)((int)(8)));
+        allocSize = (unsigned int)(static_cast<int>(self->iAllocSize));
+        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(&lframe), (int)((int)(allocSize)), (int)((int)(8)));
     }
     if ((unsigned int)(addUninitialized) != (unsigned int)(-1)) {
         v1023 = (unsigned int)((unsigned int)(addUninitialized));
@@ -10058,7 +10058,7 @@ __int64 BSTArray_Add_RenderTargetProperties(BSTArray* self, __int64 aValue)
 {
     __int64 v1005;
     __int64 v1006;
-    unsigned int v1008;
+    unsigned int allocSize;
     __int64 addUninitialized;
     __int64 v1023;
     __int64 v1025;
@@ -10068,8 +10068,8 @@ __int64 BSTArray_Add_RenderTargetProperties(BSTArray* self, __int64 aValue)
     {
         LFrame lframe(v1005, (__int64)(self));
         v1006 = (__int64)((__int64)(self) + (__int64)16);
-        v1008 = (unsigned int)(static_cast<int>(self->iAllocSize));
-        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(&lframe), (int)((int)(v1008)), (int)((int)(8)));
+        allocSize = (unsigned int)(static_cast<int>(self->iAllocSize));
+        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(&lframe), (int)((int)(allocSize)), (int)((int)(8)));
     }
     if ((unsigned int)(addUninitialized) != (unsigned int)(-1)) {
         v1023 = (unsigned int)((unsigned int)(addUninitialized));

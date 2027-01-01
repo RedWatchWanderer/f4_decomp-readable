@@ -8036,8 +8036,8 @@ uint64_t BSStaticTriShapeDB_CsgStream_DoReadAt(CsgStream*, uint64_t, uint64_t, u
 uint64_t BSStaticTriShapeDB_CsgStream_DoRead(CsgStream* self, uint64_t apBuffer, uint64_t aBytes, uint64_t arRead)
 {
     const uint64_t callResult1 = BSStaticTriShapeDB_CsgStream_DoReadAt(self, apBuffer, aBytes, self->CurrentOffset, arRead);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arRead);
-    self->CurrentOffset = (self->CurrentOffset + value3);
+    const uint64_t read = *reinterpret_cast<const uint64_t*>(arRead);
+    self->CurrentOffset = (self->CurrentOffset + read);
     return callResult1;
 }
 }   // namespace ns_BSStaticTriShapeDB_CsgStream_DoRead
@@ -8787,24 +8787,24 @@ void BSBTreeFile_BPTree_NewRoot_BSStaticTriShapeDB(BSBTreeFile_BPTree* apThis, I
 {
 	Local8 kLocal8;
 	Local20 uinewPage;
-	unsigned __int64 v0 = apThis->pFPol;
+	unsigned __int64 fPol = apThis->pFPol;
 	uinewPage.u0 = 0;
 	kLocal8.u0 = 0;
-	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &uinewPage);
+	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(fPol, &kLocal8, &uinewPage);
 	if ((unsigned char)allocatePage)
 	{
 	memcpy_s((void*)kLocal8.u0, 0x1000, apThis->pRoot, 0x1000);
-	Type4_8* v1 = apThis->pRoot;
+	Type4_8* root = apThis->pRoot;
 	unsigned __int64 v2 = uinewPage.u0;
-	if (v1)
+	if (root)
 	{
-	v1->u0 = arKey->uiFile;
-	v1->u4 = arKey->uiExt;
-	v1->u8 = arKey->uiDir;
+	root->u0 = arKey->uiFile;
+	root->u4 = arKey->uiExt;
+	root->u8 = arKey->uiDir;
 	}
-	v1->u990 = v2;
-	v1->u998 = auiRight;
-	v1->uffc = 1;
+	root->u990 = v2;
+	root->u998 = auiRight;
+	root->uffc = 1;
 	++apThis->uiDepth;
 	}
 }

@@ -376,11 +376,11 @@ Texture* BSTextureArray_Texture_ctor(Texture* apArg1, Info* arInfo)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x800, 0, 0);
-    apArg1->pfLODLevel = result5;
-    memset(result5, 0, 0x800);
-    void* result7 = BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, 0 + 4, 0x200, 0, 0, apArg1->pfLODLevel, 0, 0);
-    apArg1->pLODLevelsBuffer = result7;
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x800, 0, 0);
+    apArg1->pfLODLevel = memory;
+    memset(memory, 0, 0x800);
+    void* structuredBuffer = BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, 0 + 4, 0x200, 0, 0, apArg1->pfLODLevel, 0, 0);
+    apArg1->pLODLevelsBuffer = structuredBuffer;
     BSsprintf_char_uint64((char *)(name), 0x104, "TextureArray: %u %u %u %u", arInfo->uiWidth, arInfo->uiHeight, arInfo->uiFormat, arInfo->uiUserKey);
     BSFixedString_operator_assign(&apArg1->m10, BSFixedString_ctor_char(&tmp2, name));
     BSFixedString_dtor(&tmp2);
@@ -7093,25 +7093,25 @@ void BSBTreeFile_BPTree_NewRoot_MasterTextureDB(BSBTreeFile_BPTree* apThis, Info
 {
 	Local8 kLocal8;
 	Local20 uinewPage;
-	unsigned __int64 v0 = apThis->pFPol;
+	unsigned __int64 fPol = apThis->pFPol;
 	uinewPage.u0 = 0;
 	kLocal8.u0 = 0;
-	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &uinewPage);
+	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(fPol, &kLocal8, &uinewPage);
 	if ((unsigned char)allocatePage)
 	{
 	memcpy_s((void*)kLocal8.u0, 0x800, apThis->pRoot, 0x800);
-	Type4_8* v1 = apThis->pRoot;
+	Type4_8* root = apThis->pRoot;
 	unsigned __int64 v2 = uinewPage.u0;
-	if (v1)
+	if (root)
 	{
-	v1->u0 = arKey->uiWidth;
-	v1->u4 = arKey->uiHeight;
-	v1->u8 = arKey->uiFormat;
-	v1->uc = arKey->uiUserKey;
+	root->u0 = arKey->uiWidth;
+	root->u4 = arKey->uiHeight;
+	root->u8 = arKey->uiFormat;
+	root->uc = arKey->uiUserKey;
 	}
-	v1->u540 = v2;
-	v1->u548 = auiRight;
-	v1->u7fc = 1;
+	root->u540 = v2;
+	root->u548 = auiRight;
+	root->u7fc = 1;
 	++apThis->uiDepth;
 	}
 }
@@ -7169,24 +7169,24 @@ void BSBTreeFile_BPTree_NewRoot_MasterTexture(BSBTreeFile_BPTree* apThis, ID* ar
 {
 	Local8 kLocal8;
 	Local20 uinewPage;
-	unsigned __int64 v0 = apThis->pFPol;
+	unsigned __int64 fPol = apThis->pFPol;
 	uinewPage.u0 = 0;
 	kLocal8.u0 = 0;
-	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &uinewPage);
+	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(fPol, &kLocal8, &uinewPage);
 	if ((unsigned char)allocatePage)
 	{
 	memcpy_s((void*)kLocal8.u0, 0x800, apThis->pRoot, 0x800);
-	Type4_8* v1 = apThis->pRoot;
+	Type4_8* root = apThis->pRoot;
 	unsigned __int64 v2 = uinewPage.u0;
-	if (v1)
+	if (root)
 	{
-	v1->u0 = arKey->uiFile;
-	v1->u4 = arKey->uiExt;
-	v1->u8 = arKey->uiDir;
+	root->u0 = arKey->uiFile;
+	root->u4 = arKey->uiExt;
+	root->u8 = arKey->uiDir;
 	}
-	v1->u4b0 = v2;
-	v1->u4b8 = auiRight;
-	v1->u7fc = 1;
+	root->u4b0 = v2;
+	root->u4b8 = auiRight;
+	root->u7fc = 1;
 	++apThis->uiDepth;
 	}
 }

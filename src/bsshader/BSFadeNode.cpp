@@ -626,14 +626,14 @@ void BSFadeNode_KillSDM()
     void* value7 = BSFadeNode_pFadeNodeAnimName;
     if (BSFadeNode_pFadeNodeAnimName != 0)
     {
-        void* fadeNodeAnimName = BSFadeNode_pFadeNodeAnimName;
+        void* oldFadeNodeAnimName = BSFadeNode_pFadeNodeAnimName;
         BSFixedString_dtor(BSFadeNode_pFadeNodeAnimName);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, fadeNodeAnimName, 0);
-        value7 = fadeNodeAnimName;
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldFadeNodeAnimName, 0);
+        value7 = oldFadeNodeAnimName;
     }
     BSFadeNode_pFadeNodeAnimName = 0;
     if (BSFadeNode_spNullFadeNode != 0)

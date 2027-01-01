@@ -51,19 +51,19 @@ Result2* BSParentVelocityModifier_CreateClone(BSParentVelocityModifier* apThis, 
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x58, 0, false);
-	Result2* v0;
+	Result2* result;
 	if (r1)
 	{
 	Result2* r2 = BSParentVelocityModifier_ctor(r1);
-	v0 = r2;
+	result = r2;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	NiPSysModifier_CopyMembers(apThis, v0, arCloneData);
-	v0->u38 = apThis->fDamping;
-	return v0;
+	NiPSysModifier_CopyMembers(apThis, result, arCloneData);
+	result->u38 = apThis->fDamping;
+	return result;
 }
 }   // namespace ns_BSParentVelocityModifier_CreateClone
 

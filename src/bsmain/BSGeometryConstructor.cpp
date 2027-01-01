@@ -334,14 +334,14 @@ void BSShapeConstructor_dtor(void*);
 void BSGeometryConstructor_AddBox(void*, NiPoint3* arExtents, unsigned __int64 arCenter, unsigned __int64 arColor, unsigned __int64 arOrientation)
 {
 	BSBoxConstructor boxConstructor;
-	float v0 = arExtents->x;
-	float v1 = arExtents->y;
+	float extentsX = arExtents->x;
+	float extentsY = arExtents->y;
 	boxConstructor.pVtable = BSBoxConstructor_vftable;
-	boxConstructor.Extents_x = v0;
-	float v2 = arExtents->z;
-	boxConstructor.Extents_y = v1;
-	boxConstructor.Extents_z = v2;
-	BSGeometryConstructor_AddShape(v2, &boxConstructor, arCenter, arColor, arOrientation);
+	boxConstructor.Extents_x = extentsX;
+	float extentsZ = arExtents->z;
+	boxConstructor.Extents_y = extentsY;
+	boxConstructor.Extents_z = extentsZ;
+	BSGeometryConstructor_AddShape(extentsZ, &boxConstructor, arCenter, arColor, arOrientation);
 	BSShapeConstructor_dtor(&boxConstructor);
 }
 }   // namespace ns_BSGeometryConstructor_AddBox
@@ -404,19 +404,19 @@ void BSGeometryConstructor_AddOrientedBox(void* __restrict apArg1, const NiPoint
 {
     BSOrientedBoxConstructor orientedBoxConstructor;
     float value = arLeftVertex.x;
-    float value2 = arLeftVertex.y;
+    float leftVertexY = arLeftVertex.y;
     orientedBoxConstructor.m0 = BSOrientedBoxConstructor_vftable;
     orientedBoxConstructor.LeftVertex_x = value;
-    float value3 = arLeftVertex.z;
-    orientedBoxConstructor.LeftVertex_y = value2;
-    float value4 = arRightVertex->x;
-    orientedBoxConstructor.LeftVertex_z = value3;
-    orientedBoxConstructor.RightVertex_x = value4;
+    float leftVertexZ = arLeftVertex.z;
+    orientedBoxConstructor.LeftVertex_y = leftVertexY;
+    float rightVertexX = arRightVertex->x;
+    orientedBoxConstructor.LeftVertex_z = leftVertexZ;
+    orientedBoxConstructor.RightVertex_x = rightVertexX;
     orientedBoxConstructor.RightVertex_y = arRightVertex->y;
-    float value5 = arRightVertex->z;
+    float rightVertexZ = arRightVertex->z;
     orientedBoxConstructor.fHeight = afHeight;
     orientedBoxConstructor.fDepth = afDepth;
-    orientedBoxConstructor.RightVertex_z = value5;
+    orientedBoxConstructor.RightVertex_z = rightVertexZ;
     BSGeometryConstructor_AddShape(afHeight, &orientedBoxConstructor, NiPoint3_ZERO, arColor, arOrientation);
     BSShapeConstructor_dtor(&orientedBoxConstructor);
 }

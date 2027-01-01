@@ -3618,10 +3618,10 @@ uint32_t BSTArray_AddUninitialized_AddDynamicBodyContactCmd(char* self)
         char* f8;
     };
     Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
+    uint32_t allocSize = *reinterpret_cast<uint32_t*>((self + 0x8));
     out1.f8 = self;
     out1.f0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
-    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x50);
+    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, allocSize, 0x50);
     return result2;
 }
 }   // namespace ns_BSTArray_AddUninitialized_AddDynamicBodyContactCmd
@@ -3639,10 +3639,10 @@ uint32_t BSTArray_AddUninitialized_DeferredHkObjectInteractionsCmd(char* self)
         char* f8;
     };
     Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
+    uint32_t allocSize = *reinterpret_cast<uint32_t*>((self + 0x8));
     out1.f8 = self;
     out1.f0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
-    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x18);
+    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, allocSize, 0x18);
     return result2;
 }
 }   // namespace ns_BSTArray_AddUninitialized_DeferredHkObjectInteractionsCmd
@@ -3659,10 +3659,10 @@ uint32_t BSTArray_AddUninitialized_bhkCharProxyManager_HandleBumpedCharacterCmd(
         char* f8;
     };
     Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
+    uint32_t allocSize = *reinterpret_cast<uint32_t*>((self + 0x8));
     out1.f8 = self;
     out1.f0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
-    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x30);
+    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, allocSize, 0x30);
     return result2;
 }
 

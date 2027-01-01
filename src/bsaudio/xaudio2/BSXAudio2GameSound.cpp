@@ -1063,19 +1063,19 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void BSXAudio2GameSound_ClearDefaultOutputMatrices()
 {
-	unsigned __int64 v0 = pDefaultMonoOutputMatrix;
+	unsigned __int64 oldDefaultMonoOutputMatrix = pDefaultMonoOutputMatrix;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
-	unsigned __int64 v1 = pDefaultStereoOutputMatrix;
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldDefaultMonoOutputMatrix, false);
+	unsigned __int64 oldDefaultStereoOutputMatrix = pDefaultStereoOutputMatrix;
 	pDefaultMonoOutputMatrix = 0;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldDefaultStereoOutputMatrix, false);
 	pDefaultStereoOutputMatrix = 0;
 }
 }   // namespace ns_BSXAudio2GameSound_ClearDefaultOutputMatrices

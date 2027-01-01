@@ -1848,11 +1848,11 @@ uint8_t BSTextureDB_lambda_0084b712_operator_call(lambda_0084b712* self, layout:
         const uint64_t callResult2 = BSTextureStreamer_EscalateHandle(aHandle);
         return 0;
     }
-    const uint64_t value3 = reinterpret_cast<uint64_t>(aHandle->pEntry);
-    if (!(value3 == 0)) {
-        const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+    const uint64_t handleEntry = reinterpret_cast<uint64_t>(aHandle->pEntry);
+    if (!(handleEntry == 0)) {
+        const uint64_t textureDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         const uint32_t value5 = self->aeNewPriority;
-        const uint64_t callResult2 = BSResource_Streamer_RescheduleEntry_NiTexture((value4 + 0x200), value3, value5);
+        const uint64_t callResult2 = BSResource_Streamer_RescheduleEntry_NiTexture((textureDB + 0x200), handleEntry, value5);
         return 0;
     }
     return 0;

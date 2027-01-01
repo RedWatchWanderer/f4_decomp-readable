@@ -87,24 +87,24 @@ MovementAgentPathFollowerFlight::~MovementAgentPathFollowerFlight()
     void* value7 = this->spPath_pPtr;
     if (this->spPath_pPtr != 0)
     {
-        void* value3 = this->spPath_pPtr;
+        void* oldPath = this->spPath_pPtr;
         if (_InterlockedDecrement((long*)&this->spPath_pPtr->uiRefCount) == 0)
         {
-            BSPathingSolution_dtor(value3);
+            BSPathingSolution_dtor(oldPath);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPath, 0);
         }
-        value7 = value3;
+        value7 = oldPath;
     }
     if (this->spRequest_pPtr != 0)
     {
-        BSPathingRequest* value8 = this->spRequest_pPtr;
+        BSPathingRequest* request = this->spRequest_pPtr;
         if (_InterlockedDecrement((long*)&this->spRequest_pPtr->uiRefCount) == 0)
         {
-            value8->vf0(1);
+            request->vf0(1);
         }
     }
     this->m48 = IMovementQueryFlight_vftable;

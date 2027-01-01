@@ -33,13 +33,13 @@ void* UIMessageDataFactory_CreateT_BSUIScaleformData(std_unique_ptr_BSUIScalefor
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    BSUIScaleformData* result2 = (BSUIScaleformData*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
-    if (result2 != 0)
+    BSUIScaleformData* memory = (BSUIScaleformData*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
+    if (memory != 0)
     {
-        UIMessage_ctor(result2);
-        result2->pScaleformEvent = 0;
-        result2->m0 = BSUIScaleformData_vftable;
-        apArg1->_Myptr = result2;
+        UIMessage_ctor(memory);
+        memory->pScaleformEvent = 0;
+        memory->m0 = BSUIScaleformData_vftable;
+        apArg1->_Myptr = memory;
         return apArg1;
     }
     apArg1->_Myptr = 0;

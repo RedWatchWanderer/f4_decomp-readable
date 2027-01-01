@@ -885,19 +885,19 @@ void MovementAgentPathFollowerStandard_dtor(MovementAgentPathFollowerStandard* a
     }
     if (apArg1->spCurrentStateDebugGeometry != 0)
     {
-        NiNode* value3 = apArg1->spCurrentStateDebugGeometry;
+        NiNode* oldCurrentStateDebugGeometry = apArg1->spCurrentStateDebugGeometry;
         long count0 = _InterlockedDecrement((long*)&apArg1->spCurrentStateDebugGeometry->m_uiRefCount);
         if (count0 == 0)
         {
-            value3->DeleteThis();
+            oldCurrentStateDebugGeometry->DeleteThis();
         }
     }
     if (apArg1->spPathDebugGeometry != 0)
     {
-        NiRefObject* value5 = apArg1->spPathDebugGeometry;
+        NiRefObject* oldPathDebugGeometry = apArg1->spPathDebugGeometry;
         if (_InterlockedDecrement((long*)&apArg1->spPathDebugGeometry->m_uiRefCount) == 0)
         {
-            value5->DeleteThis();
+            oldPathDebugGeometry->DeleteThis();
         }
     }
     void* value12 = apArg1->spStoredIdle;
@@ -919,24 +919,24 @@ void MovementAgentPathFollowerStandard_dtor(MovementAgentPathFollowerStandard* a
     void* value17 = apArg1->spPath;
     if (apArg1->spPath != 0)
     {
-        void* value13 = apArg1->spPath;
+        void* oldPath = apArg1->spPath;
         if (_InterlockedDecrement((long*)&apArg1->spPath->uiRefCount) == 0)
         {
-            BSPathingSolution_dtor(value13);
+            BSPathingSolution_dtor(oldPath);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value13, 0);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPath, 0);
         }
-        value17 = value13;
+        value17 = oldPath;
     }
     if (apArg1->spRequest != 0)
     {
-        BSPathingRequest* value18 = apArg1->spRequest;
+        BSPathingRequest* request = apArg1->spRequest;
         if (_InterlockedDecrement((long*)&apArg1->spRequest->uiRefCount) == 0)
         {
-            value18->vf0(1);
+            request->vf0(1);
         }
     }
     Object8* sub = (Object8*)&apArg1->m148;

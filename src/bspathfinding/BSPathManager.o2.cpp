@@ -1332,11 +1332,11 @@ bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop(BSTCommonStatic
         }
         if (pmessage->m_pObject != 0)
         {
-            NiRefObject* value9 = pmessage->m_pObject;
+            NiRefObject* oldMessage = pmessage->m_pObject;
             long count0 = _InterlockedDecrement((long*)&pmessage->m_pObject->m_uiRefCount);
             if (count0 == 0)
             {
-                value9->DeleteThis();
+                oldMessage->DeleteThis();
             }
         }
         BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add((uint8_t*)apArg1->pLLQueue + 0x1a00, pmessage);

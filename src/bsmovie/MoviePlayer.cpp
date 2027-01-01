@@ -676,11 +676,11 @@ public:
 
 void MoviePlayer_ClearPreloaded(uint64_t self)
 {
-    const uint64_t threadLoadedMovie = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (threadLoadedMovie == 0) {
+    const uint64_t oldThreadLoadedMovie = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (oldThreadLoadedMovie == 0) {
         return;
     }
-    delete reinterpret_cast<DispatchInterface_1a*>(threadLoadedMovie);
+    delete reinterpret_cast<DispatchInterface_1a*>(oldThreadLoadedMovie);
     *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
     *reinterpret_cast<uint8_t*>(self + 0x30) = 0;
     return;

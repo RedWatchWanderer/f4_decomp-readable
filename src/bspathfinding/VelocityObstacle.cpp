@@ -394,9 +394,9 @@ void ObstacleMovingSphere::CreateDebugGeometry(unsigned __int64 arConstructor, u
 	kLocalm18.f0 = SphereData_Velocity_x + SphereData_Center_x;
 	float f182 = SphereData_Velocity_z;
 	kLocalm18.f4 = v0;
-	float v3 = SphereData_fRadius;
+	float radius = SphereData_fRadius;
 	kLocalm18.f8 = f182 + SphereData_Center_z;
-	BSGeometryConstructor_AddCircle(arConstructor, v3, &kLocalm18, arColor, NiMatrix3_IDENTITY);
+	BSGeometryConstructor_AddCircle(arConstructor, radius, &kLocalm18, arColor, NiMatrix3_IDENTITY);
 }
 }   // namespace ns_VelocityObstacle_ObstacleMovingSphere_CreateDebugGeometry
 
@@ -741,9 +741,9 @@ void VelocityObstacle_Utilities_RaySphereIntersection(const NiPoint3& arRayStart
 	Localm18 kLocalm18;
 	float v0 = arRayEnd->y - arRayStart.y;
 	kLocalm18.f0 = arRayEnd->x - arRayStart.x;
-	float v1 = arRayEnd->z;
+	float rayEndZ = arRayEnd->z;
 	kLocalm18.f4 = v0;
-	float v2 = v1 - arRayStart.z;
+	float v2 = rayEndZ - arRayStart.z;
 	kLocalm18.f8 = v2;
 	BSNavmeshMath_RaySphereIntersection(v2, &kLocalm18, arSphereCenter, afSphereRadius, arfRetTOI, arfRetTOE);
 }
@@ -1835,13 +1835,13 @@ __int64 BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Insert(BSTArray_B
         __int64 second;
     } locals;
     __int64 ptr;
-    unsigned int value2 = obj->uiAllocSize;
-    __int64 value3 = reinterpret_cast<__int64>(obj->pBuffer);
+    unsigned int allocSize = obj->uiAllocSize;
+    __int64 buffer = reinterpret_cast<__int64>(obj->pBuffer);
     locals.second = reinterpret_cast<__int64>(obj);
     __int64 value4 = (__int64)&locals;
     __int64 value5 = reinterpret_cast<__int64>(obj) + 24;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    __int64 result = BSTArrayBase_InsertUninitialized(value5, value4, value3, value2, (unsigned int)aiIndex, 16);
+    __int64 result = BSTArrayBase_InsertUninitialized(value5, value4, buffer, allocSize, (unsigned int)aiIndex, 16);
     if ((unsigned char)result != 0) {
         ptr = ((__int64)(unsigned int)aiIndex << 4) + reinterpret_cast<__int64>(obj->pBuffer);
         if (ptr != 0) {

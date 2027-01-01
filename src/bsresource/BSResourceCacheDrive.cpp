@@ -613,12 +613,12 @@ uint64_t BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(uint64_t, 
 void BSResource_CacheDrive_Task_CleanFilesFromDrive(uint64_t self, uint64_t arCtx)
 {
     uint64_t functor;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value1 == 0) {
+    const uint64_t cleanFilesList = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (cleanFilesList == 0) {
         return;
     }
     functor = *reinterpret_cast<const uint64_t*>(arCtx + 0x20);
-    BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(value1, reinterpret_cast<uintptr_t>(&functor));
+    BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(cleanFilesList, reinterpret_cast<uintptr_t>(&functor));
     return;
 }
 }   // namespace ns_BSResource_CacheDrive_Task_CleanFilesFromDrive

@@ -1171,11 +1171,11 @@ uint64_t BSScript_Stack_DumpFrameDebugInfo(uint64_t, uint64_t, uint64_t, uint64_
 uint64_t BSScript_Stack_DumpDebugInfo_BSScriptStack(uint64_t self, uint64_t arkErrorLogger)
 {
     const uint64_t callResult211 = BSScript_Stack_DumpBaseDebugInfo();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    if (value261 == 0) {
+    const uint64_t top = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    if (top == 0) {
         return callResult211;
     } else {
-        uint64_t loopValue1 = value261;
+        uint64_t loopValue1 = top;
         for (;;) {
             const uint64_t callResult691 = BSScript_Stack_DumpFrameDebugInfo(self, loopValue1, reinterpret_cast<uintptr_t>("\t\t"), arkErrorLogger, 1);
             const uint64_t value741 = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x8);

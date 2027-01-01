@@ -285,19 +285,19 @@ BSPathingRequest::~BSPathingRequest()
     BSTArrayHeapAllocator_dtor(sub);
     if (this->spDefaultParameters_pPtr != 0)
     {
-        IMovementParameters* value12 = this->spDefaultParameters_pPtr;
+        IMovementParameters* defaultParameters = this->spDefaultParameters_pPtr;
         if (_InterlockedDecrement((long*)&this->spDefaultParameters_pPtr->uiRefCount) == 0)
         {
-            value12->vf0(1);
+            defaultParameters->vf0(1);
         }
     }
     MovementActorAvoidanceParameters_dtor(&this->me0);
     if (this->ActorAttributes_spLockData_pPtr != 0)
     {
-        BSPathingLockData* value15 = this->ActorAttributes_spLockData_pPtr;
+        BSPathingLockData* lockData = this->ActorAttributes_spLockData_pPtr;
         if (_InterlockedDecrement((long*)&this->ActorAttributes_spLockData_pPtr->uiRefCount) == 0)
         {
-            value15->vf0(1);
+            lockData->vf0(1);
         }
     }
     if (this->Restrictions_spAvoidNodeArray_m_pObject != 0)

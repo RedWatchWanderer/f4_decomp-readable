@@ -1210,16 +1210,16 @@ int BSScriptInternalEventRelay_lambda_42d55911_operator_call(Worker* worker, BST
 
     Frame frame;
 
-    void* v0 = worker->aLinePrefix;
-    IVirtualMachine* v4 = worker->arVM;
+    void* linePrefix = worker->aLinePrefix;
+    IVirtualMachine* vm = worker->arVM;
     frame.captured.unk10 = aspEventTarget;
-    frame.captured.unk00 = v0;
-    void* v1 = worker->aSourceObject;
-    frame.captured.unk20 = v4;
-    frame.captured.unk08 = v1;
+    frame.captured.unk00 = linePrefix;
+    void* sourceObject = worker->aSourceObject;
+    frame.captured.unk20 = vm;
+    frame.captured.unk08 = sourceObject;
     frame.captured.unk18 = worker->aEventName;
 
-    void* target = v4->GetErrorLogger();
+    void* target = vm->GetErrorLogger();
     BSScript_ICachedErrorMessage_ctor(&frame.error);
     frame.error.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_vftable;
     frame.error.captured = &frame.captured;

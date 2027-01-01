@@ -268,7 +268,7 @@ void BSScript_Struct_Reset(Struct* self)
 
 {
 
-  uint32_t value1;
+  uint32_t variablesSize;
 
   int64_t value2;
 
@@ -278,11 +278,11 @@ void BSScript_Struct_Reset(Struct* self)
 
   if (static_cast<char>(self->bConstructed) != '\0') {
 
-    value1 = self->pType.pPtr->VariablesA.iSize;
+    variablesSize = self->pType.pPtr->VariablesA.iSize;
 
-    if (value1 != 0) {
+    if (variablesSize != 0) {
 
-      value3 = (uint64_t)value1;
+      value3 = (uint64_t)variablesSize;
 
       value2 = reinterpret_cast<int64_t>(self) + 0x20;
 
@@ -358,13 +358,13 @@ uint64_t BSScript_Variable_ClearIfRefTo(uint64_t, uint64_t);
 
 void BSScript_Struct_ClearCircularRefsToSelf(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint32_t value131 = *reinterpret_cast<const uint32_t*>(value61 + 0x30);
-    if (value131 == 0) {
+    const uint64_t type = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint32_t variablesSize = *reinterpret_cast<const uint32_t*>(type + 0x30);
+    if (variablesSize == 0) {
         return;
     } else {
         uint64_t loopValue1 = self + 0x20;
-        uint64_t loopValue2 = static_cast<uint64_t>(value131);
+        uint64_t loopValue2 = static_cast<uint64_t>(variablesSize);
         for (;;) {
             BSScript_Variable_ClearIfRefTo(loopValue1, self);
             loopValue1 = (loopValue1 + 16);

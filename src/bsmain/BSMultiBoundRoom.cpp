@@ -325,9 +325,9 @@ void BSMultiBoundRoom_AddOccluder(uint64_t self, uint64_t apOccluder)
         *reinterpret_cast<uint64_t*>(callResult331 + 0x10) = apOccluder;
         *reinterpret_cast<uint64_t*>(callResult331) = 0;
         *reinterpret_cast<uint64_t*>(callResult331 + 0x8) = *reinterpret_cast<const uint64_t*>(self + 0x170);
-        const uint64_t value601 = *reinterpret_cast<const uint64_t*>(self + 0x170);
-        if (!(value601 == 0)) {
-            *reinterpret_cast<uint64_t*>(value601) = callResult331;
+        const uint64_t oldOccluderListTail = *reinterpret_cast<const uint64_t*>(self + 0x170);
+        if (!(oldOccluderListTail == 0)) {
+            *reinterpret_cast<uint64_t*>(oldOccluderListTail) = callResult331;
         } else {
             *reinterpret_cast<uint64_t*>(self + 0x168) = callResult331;
         }

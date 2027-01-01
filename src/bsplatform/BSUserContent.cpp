@@ -5190,10 +5190,10 @@ int64_t * bnet_impl_FixedVector_cend_128_16(int64_t *self)
 uint64_t bnet_impl_FixedVector_cend_MediaImage(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value2 == value3)) {
-        return ((value1 * 0x4f0) + value2);
+    const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t mylast = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(myfirst == mylast)) {
+        return ((value1 * 0x4f0) + myfirst);
     }
     return (((value1 * 0x4f0) + 0x20) + self);
 }
@@ -5203,10 +5203,10 @@ namespace ns_bnet_impl_FixedVector_cend_UgcReleaseNote {
 uint64_t bnet_impl_FixedVector_cend_UgcReleaseNote(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value2 == value3)) {
-        return ((value1 * 0x330) + value2);
+    const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t mylast = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(myfirst == mylast)) {
+        return ((value1 * 0x330) + myfirst);
     }
     return (((value1 * 0x330) + 0x20) + self);
 }

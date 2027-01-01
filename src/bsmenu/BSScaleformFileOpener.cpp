@@ -224,13 +224,13 @@ extern uint64_t BSResource_ID_ctor_char_BSResourceID(uint64_t, uint64_t);
 
 void BSScaleformFileOpener_ExistsIn(uint64_t apFilePath)
 {
-  uint64_t value1;
+  uint64_t scaleformFile;
   uint64_t bSResourceID;
   uint8_t buffer18 [16];
 
-  value1 = BSTSingletonSDMBase_pinstanceS_ScaleformFile;
+  scaleformFile = BSTSingletonSDMBase_pinstanceS_ScaleformFile;
   bSResourceID = BSResource_ID_ctor_char_BSResourceID((uint64_t)(buffer18), (uint64_t)(apFilePath));
-  BSResource_IEntryDB_ExistsIn((uint64_t)(value1), (uint64_t)(bSResourceID));
+  BSResource_IEntryDB_ExistsIn((uint64_t)(scaleformFile), (uint64_t)(bSResourceID));
   return;
 }
 }   // namespace ns_BSScaleformFileOpener_ExistsIn
@@ -2209,7 +2209,7 @@ void ScaleformFile_MemoryFile_dtor(__int64 self)
     __int64 v1026;
     __int64 v1043;
     __int64 v1045;
-    __int64 v1046;
+    __int64 oldGlobalHeap;
 
     __int64 t4;
     __int64 t5;
@@ -2235,9 +2235,9 @@ void ScaleformFile_MemoryFile_dtor(__int64 self)
     t8 = (__int64)((__int64)&*(int*)((char*)(v1045) + 8));
     t10 = (int)_InterlockedDecrement((long*)(t8));
     if (t10 == (int)0) {
-        v1046 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
-        __assume(v1046 != 0);
-        ((MemoryHeap*)(v1046))->Free((__int64)(v1045));
+        oldGlobalHeap = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
+        __assume(oldGlobalHeap != 0);
+        ((MemoryHeap*)(oldGlobalHeap))->Free((__int64)(v1045));
     }
     Scaleform_RefCountImplCore_dtor((__int64)(self));
     return;

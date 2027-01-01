@@ -1031,8 +1031,8 @@ uint64_t BSTScatterTableBase_GetAtImpl_BSThread(uint64_t self, uint64_t aKey, ui
     uint32_t outputValue1;
     BSCRC32_GenerateCRC_uint64(reinterpret_cast<uintptr_t>(&outputValue1), *reinterpret_cast<const uint64_t*>(aKey), 0);
     const uint32_t value3 = outputValue1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x1018);
-    const uint64_t callResult2 = BSTScatterTableKernel_GetAt_BSThread(self, value4, value3, aKey, aValue);
+    const uint64_t table = *reinterpret_cast<const uint64_t*>(self + 0x1018);
+    const uint64_t callResult2 = BSTScatterTableKernel_GetAt_BSThread(self, table, value3, aKey, aValue);
     return callResult2;
 }
 

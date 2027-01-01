@@ -1276,7 +1276,7 @@ int BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(layout::BSTArr
 {
     __int64 v1003;
     __int64 v1004;
-    unsigned int v1006;
+    unsigned int allocSize;
     unsigned int iindex;
     __int64 v1022;
     __int64 v1024;
@@ -1286,8 +1286,8 @@ int BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(layout::BSTArr
     {
         LFrame lframe(v1003, (__int64)(self));
         v1004 = (__int64)((__int64)(self) + (__int64)16);
-        v1006 = (unsigned int)(static_cast<int>(self->iAllocSize));
-        iindex = (int)BSTArrayBase_AddUninitialized((__int64)(v1004), (__int64)(&lframe), (int)((int)(v1006)), (int)((int)(592)));
+        allocSize = (unsigned int)(static_cast<int>(self->iAllocSize));
+        iindex = (int)BSTArrayBase_AddUninitialized((__int64)(v1004), (__int64)(&lframe), (int)((int)(allocSize)), (int)((int)(592)));
     }
     if (iindex != (unsigned int)(-1)) {
         v1022 = (unsigned int)(iindex);
@@ -1406,13 +1406,13 @@ void* BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_begin(Source* se
 // @f4 0x141d239f0  bscore/BSTArray.inl:308
 uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_end(layout::BSTArray_CameraStateData* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->iSize;
-    if (!(value1 != 0)) {
+    const uint32_t size = arg1->iSize;
+    if (!(size != 0)) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
     const uint64_t value2 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) * 0x250) + value2);
+    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(size) * 0x250) + value2);
     return arg2;
 }
 

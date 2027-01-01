@@ -39,12 +39,12 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 
 void BSBehaviorGraphSwapUtils_KillSDM()
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
-    if (value1 == 0) {
+    const uint64_t stateMachineDefaultConstruction = BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
+    if (stateMachineDefaultConstruction == 0) {
         return;
     }
-    hkbGenerator_dtor(value1 + 0x150);
-    hkbStateMachine_dtor(value1 + 0x8);
+    hkbGenerator_dtor(stateMachineDefaultConstruction + 0x150);
+    hkbStateMachine_dtor(stateMachineDefaultConstruction + 0x8);
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
     return;
 }
@@ -746,12 +746,12 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 
 void BSTSingletonSDM_KillSDM_StateMachineDefaultConstruction()
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
-    if (value1 == 0) {
+    const uint64_t stateMachineDefaultConstruction = BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
+    if (stateMachineDefaultConstruction == 0) {
         return;
     }
-    hkbGenerator_dtor(value1 + 0x150);
-    hkbStateMachine_dtor(value1 + 0x8);
+    hkbGenerator_dtor(stateMachineDefaultConstruction + 0x150);
+    hkbStateMachine_dtor(stateMachineDefaultConstruction + 0x8);
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
     return;
 }
@@ -766,12 +766,12 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 
 void BSTSingletonSDMBase_KillSDM_StateMachineDefaultConstruction()
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
-    if (value1 == 0) {
+    const uint64_t stateMachineDefaultConstruction = BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
+    if (stateMachineDefaultConstruction == 0) {
         return;
     }
-    hkbGenerator_dtor(value1 + 0x150);
-    hkbStateMachine_dtor(value1 + 0x8);
+    hkbGenerator_dtor(stateMachineDefaultConstruction + 0x150);
+    hkbStateMachine_dtor(stateMachineDefaultConstruction + 0x8);
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
     return;
 }

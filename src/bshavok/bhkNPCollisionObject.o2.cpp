@@ -691,8 +691,8 @@ bool bhkNPCollisionObject::GetLinearVelocity(hkVector4f& arLinVel)
             value4 = (hknpBodyId*)&tmp;
         }
         int value5 = value4->m_value;
-        Object3* result4 = (Object3*)(hknpWorld_getBodyLinearVelocity(bhkPhysicsSystem_getWorld(spSystem), value5));
-        arLinVel.m_quad = result4->m_quad;
+        Object3* bodyLinearVelocity = (Object3*)(hknpWorld_getBodyLinearVelocity(bhkPhysicsSystem_getWorld(spSystem), value5));
+        arLinVel.m_quad = bodyLinearVelocity->m_quad;
         return true;
     }
     return false;

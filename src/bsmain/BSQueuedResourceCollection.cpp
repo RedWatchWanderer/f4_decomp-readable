@@ -188,8 +188,8 @@ void BSQueuedResourceCollectionBase_DoOnChildrenFinished(uint64_t self)
         const bool atomicSuccess3 = reinterpret_cast<std::atomic<uint32_t>*>(self + 0x34)->compare_exchange_strong(atomicValue2, 3);
         if (!(!atomicSuccess3)) {
             _mm_mfence();
-            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x78);
-            if (!(value5 != 0)) {
+            const uint32_t busyCount = *reinterpret_cast<const uint32_t*>(self + 0x78);
+            if (!(busyCount != 0)) {
                 *reinterpret_cast<uint32_t*>(self + 0x34) = 5;
                 if (!(eoldState != BS_TASK_STATE_QUEUED)) {
                     IOManager_RemoveTask(pIOManager, self, 3);

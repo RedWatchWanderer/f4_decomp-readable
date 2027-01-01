@@ -130,18 +130,18 @@ void* BSNavmeshObstacleData_dtor(BSNavmeshObstacleData* apArg1)
     BSTArrayHeapAllocator_dtor(&apArg1->Navmeshes_pBuffer);
     if (apArg1->spCoverData != 0)
     {
-        BSNavmeshObstacleCoverData* value6 = apArg1->spCoverData;
+        BSNavmeshObstacleCoverData* oldCoverData = apArg1->spCoverData;
         if (_InterlockedDecrement((long*)&apArg1->spCoverData->m_uiRefCount) == 0)
         {
-            value6->DeleteThis();
+            oldCoverData->DeleteThis();
         }
     }
     if (apArg1->pColObj != 0)
     {
-        bhkNPCollisionObject* value8 = apArg1->pColObj;
+        bhkNPCollisionObject* oldColObj = apArg1->pColObj;
         if (_InterlockedDecrement((long*)&apArg1->pColObj->m_uiRefCount) == 0)
         {
-            value8->DeleteThis();
+            oldColObj->DeleteThis();
         }
     }
     apArg1->m0 = NiRefObject_vftable;

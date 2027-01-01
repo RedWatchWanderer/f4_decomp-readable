@@ -327,7 +327,7 @@ bool BSScript_ObjectTypeInfo_HasVariableRecurse(layout::BSScript_ObjectTypeInfo*
     unsigned int v1030;
     __int64 v1031;
     __int64 variableInfo;
-    layout::BSScript_ObjectTypeInfo* v1046;
+    layout::BSScript_ObjectTypeInfo* parentTypeInfo;
     __int64 v1048;
     unsigned char v1053;
     __int64 t5; bool vret = true;
@@ -346,10 +346,10 @@ bool BSScript_ObjectTypeInfo_HasVariableRecurse(layout::BSScript_ObjectTypeInfo*
         variableInfo = (__int64)BSScript_ObjectTypeInfo_BinarySearch_VariableInfo((__int64)(self), (__int64)(v1031), (int)((int)(v1030)), (__int64)(v1025));
         if (variableInfo != (__int64)0) goto LCopy;
     }
-    v1046 = self->pParentTypeInfo.pPtr;
-    if (v1046 != (__int64)0) {
+    parentTypeInfo = self->pParentTypeInfo.pPtr;
+    if (parentTypeInfo != (__int64)0) {
         v1048 = (__int64)((asName));
-        v1053 = ((((unsigned char)BSScript_ObjectTypeInfo_HasVariableRecurse(v1046, (__int64)(v1048), (int)((int)(((unsigned char)(abCheckValid)))))) != 0) != 0) != 0;
+        v1053 = ((((unsigned char)BSScript_ObjectTypeInfo_HasVariableRecurse(parentTypeInfo, (__int64)(v1048), (int)((int)(((unsigned char)(abCheckValid)))))) != 0) != 0) != 0;
         if (v1053 != (unsigned char)0) goto LCopy;
     }
     vret = false; goto L_ret;
@@ -1163,8 +1163,8 @@ bool ObjectTypeInfo::HasState(BSFixedString* asName, bool abCheckValid)
         return true;
     }
     void* result = BSFixedString_QString(asName, asName, abCheckValid, m40 & 3);
-    void* result2 = BSScript_ObjectTypeInfo_FindLinkedState(this, result);
-    return (result2 != 0);
+    void* linkedState = BSScript_ObjectTypeInfo_FindLinkedState(this, result);
+    return (linkedState != 0);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_HasState
 

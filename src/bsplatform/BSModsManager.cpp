@@ -9744,9 +9744,9 @@ uint64_t std_vector_Insert_Platform(std_vector_bnet_Platform_bnet__impl_StdAlloc
 void std_vector_assign_Platform(std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform* self, uint64_t _First, uint64_t _Last)
 {
     uint8_t outputValue1;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->_Mylast);
+    const uint64_t mylast = reinterpret_cast<uint64_t>(self->_Mylast);
     const uint64_t value2 = reinterpret_cast<uint64_t>(self->_Myfirst);
-    std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_erase(self, reinterpret_cast<uintptr_t>(&outputValue1), value2, value1);
+    std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_erase(self, reinterpret_cast<uintptr_t>(&outputValue1), value2, mylast);
     const uint8_t value4 = outputValue1;
     const uint64_t value5 = reinterpret_cast<uint64_t>(self->_Myfirst);
     std_vector_Insert_Platform(self, value5, _First, _Last, static_cast<uint8_t>(static_cast<uint32_t>(value4)));

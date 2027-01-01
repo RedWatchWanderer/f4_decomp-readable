@@ -187,10 +187,10 @@ void BSScript_Internal_LinkedType_dtor(LinkedType* apArg1)
     BSTScatterTableBase_dtor_uchar_BSTScatterTableScrapAllocator((uint8_t*)apArg1 + 0x18);
     if (apArg1->pParentTypeInfo != 0)
     {
-        ObjectTypeInfo* value28 = apArg1->pParentTypeInfo;
+        ObjectTypeInfo* parentTypeInfo = apArg1->pParentTypeInfo;
         if (_InterlockedDecrement((long*)&apArg1->pParentTypeInfo->uiRefCount) == 0)
         {
-            value28->vf0(1);
+            parentTypeInfo->vf0(1);
         }
     }
     BSFixedString_dtor(apArg1);
@@ -13932,8 +13932,8 @@ uint64_t BSFixedString_dtor(uint64_t, uint32_t);
 
 void BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveLast(layout::BSTArray_BSFixedString_BSScrapArrayAllocator* self)
 {
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->pBuffer);
-    BSFixedString_dtor(value2 + (static_cast<uint64_t>((self->iSize - 1)) * 8), (self->iSize - 1));
+    const uint64_t oldBuffer = reinterpret_cast<uint64_t>(self->pBuffer);
+    BSFixedString_dtor(oldBuffer + (static_cast<uint64_t>((self->iSize - 1)) * 8), (self->iSize - 1));
     self->iSize = (self->iSize - 1);
 }
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveLast

@@ -99,10 +99,10 @@ void BSPortalGraphEntry_dtor(BSPortalGraphEntry* apArg1)
     void* vt0 = BSPortalGraphEntry_vftable;
     thisPtr->m0 = vt0;
     BSPortalGraphEntry_ClearVisibility(thisPtr);
-    Object2* value10 = (Object2*)thisPtr->lMultiBoundRoomAccumList_pBuffer;
-    if (value10 != 0)
+    Object2* multiBoundRoomAccumListBuffer = (Object2*)thisPtr->lMultiBoundRoomAccumList_pBuffer;
+    if (multiBoundRoomAccumListBuffer != 0)
     {
-        Object2* value8 = value10;
+        Object2* value8 = multiBoundRoomAccumListBuffer;
         if (thisPtr->lMultiBoundRoomAccumList_iSize != 0)
         {
             uint64_t count = (uint32_t)thisPtr->lMultiBoundRoomAccumList_iSize;
@@ -425,16 +425,16 @@ public:
 void BSPortalGraphEntry_SetPortalGraph(uint64_t self, uint64_t apPortalGraph)
 {
     *reinterpret_cast<uint64_t*>(self + 0x10) = apPortalGraph;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (value2 == 0) {
+    const uint64_t oldMultiBoundRoomRoot = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    if (oldMultiBoundRoomRoot == 0) {
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldMultiBoundRoomRoot + 0x8)->fetch_sub(1) - 1);
     if (atomicValue4 != 0) {
         return;
     }
-    reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
+    reinterpret_cast<NiRefObject*>(oldMultiBoundRoomRoot)->DeleteThis();
     return;
 }
 }   // namespace ns_BSPortalGraphEntry_SetPortalGraph
@@ -961,9 +961,9 @@ void BSPortalGraph_AddPortal(uint64_t self, uint64_t apPortal)
         *reinterpret_cast<uint64_t*>(callResult301 + 0x10) = apPortal;
         *reinterpret_cast<uint64_t*>(callResult301) = 0;
         *reinterpret_cast<uint64_t*>(callResult301 + 0x8) = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        const uint64_t value541 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        if (!(value541 == 0)) {
-            *reinterpret_cast<uint64_t*>(value541) = callResult301;
+        const uint64_t oldPortalListTail = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        if (!(oldPortalListTail == 0)) {
+            *reinterpret_cast<uint64_t*>(oldPortalListTail) = callResult301;
         } else {
             *reinterpret_cast<uint64_t*>(self + 0x28) = callResult301;
         }

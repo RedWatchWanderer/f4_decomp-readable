@@ -169,7 +169,7 @@ void BSDistantObjectInstanceRenderer::SetTextures(NiTexture * apDiffuse, NiTextu
     uint8_t * a1 = (uint8_t *)apDiffuse;
     uint8_t * a2 = (uint8_t *)apNormal;
     uint8_t * a3 = (uint8_t *)apSpecular;
-    int64_t v1;
+    int64_t material;
     uint8_t *v2;
     uint8_t *v3;
 
@@ -177,20 +177,20 @@ void BSDistantObjectInstanceRenderer::SetTextures(NiTexture * apDiffuse, NiTextu
     if (a1 != (uint8_t *)0x0) {
         v2 = a1;
     }
-    v1 = *(int64_t *)(self + 0x28);
-    v3 = *(uint8_t **)(v1 + 0x48);
+    material = *(int64_t *)(self + 0x28);
+    v3 = *(uint8_t **)(material + 0x48);
     if (v3 != v2) {
         if (v2 != (uint8_t *)0x0) {
             _InterlockedIncrement((long *)&*(int *)(v2 + 8));
         }
-        *(uint8_t **)(v1 + 0x48) = v2;
+        *(uint8_t **)(material + 0x48) = v2;
         if (v3 != (uint8_t *)0x0) {
             v2 = v3 + 8;
-            decref_17(v1, v2, v3);
+            decref_17(material, v2, v3);
         }
     }
-    v1 = *(int64_t *)(self + 0x28);
-    v2 = *(uint8_t **)(v1 + 0x50);
+    material = *(int64_t *)(self + 0x28);
+    v2 = *(uint8_t **)(material + 0x50);
     v3 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
     if (a2 != (uint8_t *)0x0) {
         v3 = a2;
@@ -199,16 +199,16 @@ void BSDistantObjectInstanceRenderer::SetTextures(NiTexture * apDiffuse, NiTextu
         if (v3 != (uint8_t *)0x0) {
             _InterlockedIncrement((long *)&*(int *)(v3 + 8));
         }
-        *(uint8_t **)(v1 + 0x50) = v3;
+        *(uint8_t **)(material + 0x50) = v3;
         if (v2 != (uint8_t *)0x0) {
             v3 = v2 + 8;
             if (_InterlockedDecrement((long *)&*v3) == 0) {
-                (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v2 + 8))(v2,v1);
+                (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v2 + 8))(v2,material);
             }
         }
     }
-    v1 = *(int64_t *)(self + 0x28);
-    v2 = *(uint8_t **)(v1 + 0x60);
+    material = *(int64_t *)(self + 0x28);
+    v2 = *(uint8_t **)(material + 0x60);
     v3 = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
     if (a3 != (uint8_t *)0x0) {
         v3 = a3;
@@ -217,11 +217,11 @@ void BSDistantObjectInstanceRenderer::SetTextures(NiTexture * apDiffuse, NiTextu
         if (v3 != (uint8_t *)0x0) {
             _InterlockedIncrement((long *)&*(int *)(v3 + 8));
         }
-        *(uint8_t **)(v1 + 0x60) = v3;
+        *(uint8_t **)(material + 0x60) = v3;
         if (v2 != (uint8_t *)0x0) {
             v3 = v2 + 8;
             if (_InterlockedDecrement((long *)&*v3) == 0) {
-                (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v2 + 8))(v2,v1);
+                (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v2 + 8))(v2,material);
             }
         }
     }
@@ -1349,11 +1349,11 @@ InstancedGeom* BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dto
     BSTArrayHeapAllocator_dtor(&apArg1->Blocks_pBuffer);
     if (apArg1->spGeom != 0)
     {
-        BSTriShape* value4 = apArg1->spGeom;
+        BSTriShape* oldGeom = apArg1->spGeom;
         long count0 = _InterlockedDecrement((long*)&apArg1->spGeom->m_uiRefCount);
         if (count0 == 0)
         {
-            value4->DeleteThis();
+            oldGeom->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

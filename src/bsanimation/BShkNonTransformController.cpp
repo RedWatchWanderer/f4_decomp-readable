@@ -145,23 +145,23 @@ BShkNonTransformController* BShkNonTransformController_Create_hkStringPtr(void* 
     cinfo.pRoot = apRoot;
     BSFixedString tmp3;
     void* result2 = BSFixedString_ctor_char(&tmp3, cinfo.name);
-    BShkNonTransformController* value6 = 0;
+    BShkNonTransformController* result = 0;
     void* result3 = BSTSingletonImplicit_QInstance_BShkNonTransformController();
     Object* result4 = BSTFactoryManager_GetFactory_BShkNonTransformController(result3, result2);
     if (result4 != 0)
     {
-        value6 = result4->Create();
+        result = result4->Create();
     }
     BSFixedString_dtor(&tmp3);
-    if (value6 != 0)
+    if (result != 0)
     {
-        if (!value6->Init(&cinfo))
+        if (!result->Init(&cinfo))
         {
-            value6->vf0(1);
-            value6 = 0;
+            result->vf0(1);
+            result = 0;
         }
     }
-    return value6;
+    return result;
 }
 }   // namespace ns_BShkNonTransformController_Create_hkStringPtr
 
@@ -239,23 +239,23 @@ bool BShkNonTransformController::FindTarget(char const * apName, NiAVObject * ap
     uint8_t *self = (uint8_t *)this;
     char * a1 = (char *)apName;
     uint8_t * a2 = (uint8_t *)apRoot;
-    uint8_t *v1;
+    uint8_t *oldTarget;
     uint8_t *v2;
-    uint8_t *v3;
+    uint8_t *newTarget;
     uint64_t home_10;
 
     if ((a1 != (char *)0x0) && (*a1 != '\0')) {
         v2 = (uint8_t *)BSFixedString_ctor_char((uint8_t *)(&home_10),a1);
-        v3 = ((uint8_t *)(BSUtilities::GetObjectByName((NiAVObject *)(a2), *(BSFixedString const *)(v2), true, true)));
-        v1 = *(uint8_t **)(self + 0x10);
-        if (v1 != v3) {
-            if (v3 != (uint8_t *)0x0) {
-                _InterlockedIncrement((long *)&*(int *)(v3 + 8));
+        newTarget = ((uint8_t *)(BSUtilities::GetObjectByName((NiAVObject *)(a2), *(BSFixedString const *)(v2), true, true)));
+        oldTarget = *(uint8_t **)(self + 0x10);
+        if (oldTarget != newTarget) {
+            if (newTarget != (uint8_t *)0x0) {
+                _InterlockedIncrement((long *)&*(int *)(newTarget + 8));
             }
-            *(uint8_t **)(self + 0x10) = v3;
-            if (v1 != (uint8_t *)0x0) {
-                v3 = v1 + 8;
-                decref_16(v1, v3);
+            *(uint8_t **)(self + 0x10) = newTarget;
+            if (oldTarget != (uint8_t *)0x0) {
+                newTarget = oldTarget + 8;
+                decref_16(oldTarget, newTarget);
             }
         }
         BSFixedString_dtor((uint8_t *)(&home_10));

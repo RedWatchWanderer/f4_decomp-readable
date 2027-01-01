@@ -9810,9 +9810,9 @@ uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocat
 
 void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_reserve(uint64_t self, uint64_t _Count)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(static_cast<uint64_t>((static_cast<int64_t>((value1 - value2)) >> 2)) >= _Count)) {
+    const uint64_t myend = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
+    if (!(static_cast<uint64_t>((static_cast<int64_t>((myend - myfirst)) >> 2)) >= _Count)) {
         if (!(_Count <= 0x3fffffffffffffffULL)) {
             std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("vector<T> too long")));
         }

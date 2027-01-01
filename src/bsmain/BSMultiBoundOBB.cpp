@@ -41,19 +41,19 @@ NiObject* BSMultiBoundOBB_CreateClone(unsigned __int64 auiArg0, unsigned __int64
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x70, 0x10, true));
-	NiObject* v0;
+	NiObject* result;
 	if (r1)
 	{
 	BSMultiBoundAABB_ctor(r1);
 	r1->pVtable = BSMultiBoundOBB_vftable;
-	v0 = r1;
+	result = r1;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	BSMultiBoundOBB_CopyMembers(auiArg0, v0, arCloneData);
-	return v0;
+	BSMultiBoundOBB_CopyMembers(auiArg0, result, arCloneData);
+	return result;
 }
 }   // namespace ns_BSMultiBoundOBB_CreateClone
 

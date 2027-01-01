@@ -103,9 +103,9 @@ unsigned char BSSoundHandle::IsPlaying()
 	{
 	return eState == 1;
 	}
-	unsigned int v0 = iSoundID;
+	unsigned int soundID = iSoundID;
 	unsigned __int64 instance = BSAudioManager_QInstance();
-	return BSAudioManager_IsPlaying(instance, v0);
+	return BSAudioManager_IsPlaying(instance, soundID);
 
 	}
 	return 0;
@@ -176,11 +176,11 @@ unsigned int BSAudioManager_GetSoundType(unsigned __int64, unsigned int);
 
 unsigned int BSSoundHandle::GetSoundType()
 {
-	unsigned int v0 = iSoundID;
-	if (v0 != 0xffffffff)
+	unsigned int soundID = iSoundID;
+	if (soundID != 0xffffffff)
 	{
 	unsigned __int64 instance = BSAudioManager_QInstance();
-	return BSAudioManager_GetSoundType(instance, v0);
+	return BSAudioManager_GetSoundType(instance, soundID);
 
 	}
 	return 0;
@@ -779,11 +779,11 @@ unsigned __int64 BSAudioManager_Release(unsigned __int64, unsigned int, unsigned
 
 unsigned char BSSoundHandle::Release(bool abImmediate)
 {
-	unsigned int v0 = iSoundID;
-	if (v0 != 0xffffffff)
+	unsigned int oldSoundID = iSoundID;
+	if (oldSoundID != 0xffffffff)
 	{
 	unsigned __int64 instance = BSAudioManager_QInstance();
-	unsigned __int64 release = BSAudioManager_Release(instance, v0, (unsigned char)((unsigned char)abImmediate));
+	unsigned __int64 release = BSAudioManager_Release(instance, oldSoundID, (unsigned char)((unsigned char)abImmediate));
 	iSoundID = 0xffffffff;
 	return 1;
 	}
@@ -806,11 +806,11 @@ unsigned __int64 BSAudioManager_NonForwardingRelease(unsigned __int64, unsigned 
 
 unsigned char BSSoundHandle::NonForwardingRelease(bool abImmediate)
 {
-	unsigned int v0 = iSoundID;
-	if (v0 != 0xffffffff)
+	unsigned int oldSoundID = iSoundID;
+	if (oldSoundID != 0xffffffff)
 	{
 	unsigned __int64 instance = BSAudioManager_QInstance();
-	unsigned __int64 nonForwardingRelease = BSAudioManager_NonForwardingRelease(instance, v0, (unsigned char)((unsigned char)abImmediate));
+	unsigned __int64 nonForwardingRelease = BSAudioManager_NonForwardingRelease(instance, oldSoundID, (unsigned char)((unsigned char)abImmediate));
 	iSoundID = 0xffffffff;
 	return 1;
 	}
@@ -862,17 +862,17 @@ void BSAudioManager_FadeInPlay(unsigned __int64, unsigned int, unsigned int);
 
 unsigned char BSSoundHandle::FadeInPlay(unsigned short ausMilliseconds)
 {
-	unsigned int v0 = iSoundID;
-	if (v0 != 0xffffffff)
+	unsigned int soundID = iSoundID;
+	if (soundID != 0xffffffff)
 	{
 	eState = 1;
 	unsigned __int64 instance = BSAudioManager_QInstance();
 	if (!(unsigned short)((unsigned short)ausMilliseconds))
 	{
-	BSAudioManager_Play(instance, v0);
+	BSAudioManager_Play(instance, soundID);
 	return 1;
 	}
-	BSAudioManager_FadeInPlay(instance, v0, (unsigned short)((unsigned short)ausMilliseconds));
+	BSAudioManager_FadeInPlay(instance, soundID, (unsigned short)((unsigned short)ausMilliseconds));
 	return 1;
 	}
 	return 0;

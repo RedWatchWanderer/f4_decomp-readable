@@ -143,11 +143,11 @@ void* BSBound_CreateObject()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
     void* pb;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        pb = BSBound_ctor(result2);
+        pb = BSBound_ctor(memory);
     }
     else
     {

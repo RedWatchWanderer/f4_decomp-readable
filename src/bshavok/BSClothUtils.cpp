@@ -352,19 +352,19 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 sel
     __int64 v_lh1;
     __int64 v1027;
     __int64 v_lh2;
-    __int64 v1028;
+    __int64 cloth3d;
     __int64 v1030;
     __int64 v1045;
     __int64 bSClothUtils;
     __int64 v1060;
     __int64 v1075;
-    __int64 v1095;
+    __int64 subType;
     __int64 v1096;
     __int64 v1097;
     unsigned int v1098;
-    void* v1103;
+    void* threadData;
     __int64 v1113;
-    __int64 v1119;
+    __int64 memory;
     __int64 v1130;
     __int64 v1135;
     __int64 v1144;
@@ -383,11 +383,11 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 sel
         v1027 = (__int64)(v1026 & (__int64)(-2));
         v_lh2 = (__int64)(v1027);
         if (v1027 != (__int64)0) {
-            v1028 = (__int64)(*(__int64*)((char*)(self) + 32));
+            cloth3d = (__int64)(*(__int64*)((char*)(self) + 32));
             v1030 = (__int64)((__int64)&lframe);
             *(__int64*)((char*)((__int64)&lframe)) = (__int64)(&v_lh2);
             *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(&v_lh1);
-            BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5((__int64)(v1028), (__int64)(v1030));
+            BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5((__int64)(cloth3d), (__int64)(v1030));
             v1045 = (__int64)(v_lh1);
             if (v1045 != (__int64)0) {
                 bSClothUtils = (__int64)BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve((__int64)(v1005));
@@ -412,15 +412,15 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 sel
         return (__int64)((int)(0));
     }
     LocalL:;
-    v1095 = (unsigned int)(*(int*)((char*)(apBufferDefinition) + 28));
+    subType = (unsigned int)(*(int*)((char*)(apBufferDefinition) + 28));
     v1096 = (__int64)(*(__int64*)((char*)(v1025) + 16));
-    v1097 = (__int64)(*(__int64*)((char*)(v1096) + (v1095)*8));
+    v1097 = (__int64)(*(__int64*)((char*)(v1096) + (subType)*8));
     v1098 = (unsigned int)((int)(*(int*)hkMemoryRouter_s_memoryRouter));
-    v1103 = TlsGetValue(v1098);
-    v1113 = (__int64)(*(__int64*)((char*)v1103 + 88));
-    v1119 = (__int64)((hkMemoryAllocator*)(v1113))->blockAlloc((int)((int)(320)));
-    if (v1119 != (__int64)0) {
-        v1130 = (__int64)(v1119);
+    threadData = TlsGetValue(v1098);
+    v1113 = (__int64)(*(__int64*)((char*)threadData + 88));
+    memory = (__int64)((hkMemoryAllocator*)(v1113))->blockAlloc((int)((int)(320)));
+    if (memory != (__int64)0) {
+        v1130 = (__int64)(memory);
         v1135 = (__int64)BSClothUtils_BSTriShapeBuffer_ctor((__int64)(v1130), (__int64)(v1097), (__int64)(apBufferDefinition));
         v1010 = (__int64)(v1135);
     }
@@ -3220,12 +3220,12 @@ void* BSClothUtils_BSTriShapeBuffer_ctor(BSTriShapeBuffer* apArg1, BSTriShape* a
     BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m10, ((ts->VertexCount)), sub);
     Object4* ts2;
     ts2 = (&apArg1->spTriShape)[0];
-    int32_t value3;
-    value3 = ts2->TriangleCount;
+    int32_t triangleCount;
+    triangleCount = ts2->TriangleCount;
     apArg1->m_triangles_m_bufferStart = (void*)mask;
     (&apArg1->m_triangles_m_stride)[0] = 0x2;
     apArg1->m_triangles_m_use16BitsIndices = 0x1;
-    apArg1->m_triangles_m_numElements = value3;
+    apArg1->m_triangles_m_numElements = triangleCount;
     mask = 0x200800000000000;
     if (arBufferDefinition->m2c != 0xfa && (BSGeometry_GetVertexDesc(apArg1->spTriShape) & mask) != 0)
     {

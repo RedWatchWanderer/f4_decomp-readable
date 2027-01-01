@@ -755,21 +755,21 @@ void BSNavmeshMath::RandomPointOnTriangle(const NiPoint3& aVert0, const NiPoint3
 // @f4 0x1424c9680  bspathfinding/BSNavmeshMath.cpp:2464
 float BSNavmeshMath_SqrLengthFromVerticalSegment(NiPoint3* arPoint, NiPoint3* arSegmentMidPoint, float afSegmentHalfHeight)
 {
-    const float value1 = arSegmentMidPoint->z;
-    const float value2 = arPoint->z;
-    if (!(value2 >= (value1 - afSegmentHalfHeight))) {
+    const float segmentMidPointZ = arSegmentMidPoint->z;
+    const float pointZ = arPoint->z;
+    if (!(pointZ >= (segmentMidPointZ - afSegmentHalfHeight))) {
         const float value3 = arSegmentMidPoint->x;
         const float value4 = arSegmentMidPoint->y;
         const float value5 = arPoint->y;
         const float value6 = arPoint->x;
-        return ((((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6))) + (((value1 - afSegmentHalfHeight) - value2) * ((value1 - afSegmentHalfHeight) - value2)));
+        return ((((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6))) + (((segmentMidPointZ - afSegmentHalfHeight) - pointZ) * ((segmentMidPointZ - afSegmentHalfHeight) - pointZ)));
     }
-    if (!(!(value2 > (value1 + afSegmentHalfHeight)))) {
+    if (!(!(pointZ > (segmentMidPointZ + afSegmentHalfHeight)))) {
         const float value3 = arSegmentMidPoint->x;
         const float value4 = arSegmentMidPoint->y;
         const float value5 = arPoint->y;
         const float value6 = arPoint->x;
-        return ((((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6))) + (((value1 + afSegmentHalfHeight) - value2) * ((value1 + afSegmentHalfHeight) - value2)));
+        return ((((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6))) + (((segmentMidPointZ + afSegmentHalfHeight) - pointZ) * ((segmentMidPointZ + afSegmentHalfHeight) - pointZ)));
     }
     const float value3 = arPoint->x;
     const float value4 = arPoint->y;

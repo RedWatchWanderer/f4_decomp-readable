@@ -509,7 +509,7 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
     unsigned int v1034;
 
 
-    __int64 v1040;
+    __int64 ptrAndFlagsStorage;
     __int64 v1041;
     __int64 v1042;
     unsigned int processGraphEvent;
@@ -553,8 +553,8 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
         v1029 = false; for (BSAnimationGraphManager_DependentManagerSmartPtr curr : *(BSTArray_BSAnimationGraphManager_DependentManagerSmartPtr*)((char*)(self) + 88)) {
 
 
-            v1040 = (__int64)(curr.uiPtrAndFlagsStorage);
-            v1041 = (__int64)(v1040);
+            ptrAndFlagsStorage = (__int64)(curr.uiPtrAndFlagsStorage);
+            v1041 = (__int64)(ptrAndFlagsStorage);
 
             v1042 = (__int64)(v1041 & (__int64)(-2));
             if (v1042 != (__int64)0) {
@@ -594,7 +594,7 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
 
                     std::atomic_signal_fence(std::memory_order_seq_cst); v1034 = (unsigned int)((int)2496);
                 }
-                v1040 = (__int64)(curr.uiPtrAndFlagsStorage);
+                ptrAndFlagsStorage = (__int64)(curr.uiPtrAndFlagsStorage);
             }
 
         }

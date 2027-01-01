@@ -54,11 +54,11 @@ extern char MovementMessagePathEvent_vftable[];
 void MovementMessagePathEvent_dtor(char* self)
 {
     *reinterpret_cast<char**>(self) = MovementMessagePathEvent_vftable;
-    char* value1 = *reinterpret_cast<char**>((self + 0x10));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* oldRequest = *reinterpret_cast<char**>((self + 0x10));
+    if (oldRequest != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldRequest + 0x8)));
         if (interlockedDecrement == 0) {
-            delete reinterpret_cast<BSPathingRequest*>(value1);
+            delete reinterpret_cast<BSPathingRequest*>(oldRequest);
         }
     }
     *reinterpret_cast<char**>(self) = MovementMessage_vftable;

@@ -61,10 +61,10 @@ void* BSDismember_BSShaderDismembermentExtraData_ctor_Blade(BSShaderDismembermen
     BSTArrayBase_ctor(&sub->m10);
     apArg1->bSeveredLimb = 0;
     NiExtraData_SetName(apArg1, BSDismember_BSShaderDismembermentExtraData_sTag);
-    int value6 = sub->iAllocSize;
+    int allocSize = sub->iAllocSize;
     tmp.m8 = sub;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    int result5 = BSTArrayBase_AddUninitialized(&sub->m10, &tmp, value6, 0xe0);
+    int result5 = BSTArrayBase_AddUninitialized(&sub->m10, &tmp, allocSize, 0xe0);
     if (result5 != -1)
     {
         BSTArray_ConstructItems_Blade(sub, result5, 1, arHitData);

@@ -309,9 +309,9 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
             void* value12 = apArg2;
             if (m138 != 0)
             {
-                void* result4 = m138->GetRTTI();
+                void* rtti = m138->GetRTTI();
                 void* value11 = apArg2;
-                if (result4 == BSLightingShaderProperty_ms_RTTI)
+                if (rtti == BSLightingShaderProperty_ms_RTTI)
                 {
                     Object4* poriginalprop = m138;
                     BSShaderProperty_SetFlag(pcloneprop, 0x25, ((unsigned __int64)(m138->m30 & 0x2000000000) > 0));

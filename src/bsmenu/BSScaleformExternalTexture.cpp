@@ -58,7 +58,7 @@ void BSScaleformExternalTexture_dtor(BSScaleformExternalTexture* apArg1)
 {
     int result;
     NiTexture* value3;
-    NiTexture* value7;
+    NiTexture* oldGamebryoTexture;
     if (apArg1->spGamebryoTexture == 0)
     {
         result = BSFixedString_QLength(&apArg1->TexturePath);
@@ -83,10 +83,10 @@ void BSScaleformExternalTexture_dtor(BSScaleformExternalTexture* apArg1)
     BSFixedString_dtor(&apArg1->TexturePath);
     if (apArg1->spGamebryoTexture != 0)
     {
-        value7 = apArg1->spGamebryoTexture;
+        oldGamebryoTexture = apArg1->spGamebryoTexture;
         if (_InterlockedDecrement((long*)&apArg1->spGamebryoTexture->m_uiRefCount) == 0)
         {
-            value7->DeleteThis();
+            oldGamebryoTexture->DeleteThis();
         }
     }
 }
@@ -176,7 +176,7 @@ bool BSScaleformExternalTexture::SetTexture(Object4* apNewTexture)
 {
     int result;
     NiTexture* value3;
-    long result3;
+    long oldRefCount;
     void* value7;
     NiTexture* value8;
     if (spGamebryoTexture != (void*)apNewTexture)
@@ -195,8 +195,8 @@ bool BSScaleformExternalTexture::SetTexture(Object4* apNewTexture)
         {
             value3 = spGamebryoTexture;
             spGamebryoTexture = 0;
-            result3 = _InterlockedExchangeAdd((long*)&value3->m_uiRefCount, -1);
-            if ((result3 - 1) == 0)
+            oldRefCount = _InterlockedExchangeAdd((long*)&value3->m_uiRefCount, -1);
+            if ((oldRefCount - 1) == 0)
             {
                 value3->DeleteThis();
             }

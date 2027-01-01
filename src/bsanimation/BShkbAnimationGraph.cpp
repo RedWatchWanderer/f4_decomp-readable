@@ -273,9 +273,9 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
         hkbCharacter_deactivate(&apArg1->m1c8, 0);
         if (apArg1->CharacterInstance_m_eventQueue != 0)
         {
-            Object2* value2 = apArg1->CharacterInstance_m_eventQueue;
-            *(void**)((uint8_t*)value2 + 0xc) = 0;
-            *(int*)((uint8_t*)value2 + 0x14) = 0;
+            Object2* eventQueue = apArg1->CharacterInstance_m_eventQueue;
+            *(void**)((uint8_t*)eventQueue + 0xc) = 0;
+            *(int*)((uint8_t*)eventQueue + 0x14) = 0;
         }
     }
     if (BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton != 0)
@@ -288,11 +288,11 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
         void* value8 = apArg1->pOutput;
         if (apArg1->pOutput->m_deleteTracks != 0)
         {
-            void* value4 = apArg1->pOutput;
-            void* value5 = apArg1->pOutput->m_tracks;
+            void* output = apArg1->pOutput;
+            void* outputTracks = apArg1->pOutput->m_tracks;
             Object4* result3 = (Object4*)TlsGetValue((unsigned long)hkMemoryRouter_s_memoryRouter);
-            hkMemoryRouter_easyFree(result3->m58, value5);
-            value8 = value4;
+            hkMemoryRouter_easyFree(result3->m58, outputTracks);
+            value8 = output;
         }
         {
             Object4* result5 = (Object4*)TlsGetValue((unsigned long)hkMemoryRouter_s_memoryRouter);
@@ -305,11 +305,11 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
         void* value16 = apArg1->pLastOutput;
         if (apArg1->pLastOutput->m_deleteTracks != 0)
         {
-            void* value12 = apArg1->pLastOutput;
-            void* value13 = apArg1->pLastOutput->m_tracks;
+            void* lastOutput = apArg1->pLastOutput;
+            void* lastOutputTracks = apArg1->pLastOutput->m_tracks;
             Object4* result7 = (Object4*)TlsGetValue((unsigned long)hkMemoryRouter_s_memoryRouter);
-            hkMemoryRouter_easyFree(result7->m58, value13);
-            value16 = value12;
+            hkMemoryRouter_easyFree(result7->m58, lastOutputTracks);
+            value16 = lastOutput;
         }
         Object4* result9 = (Object4*)TlsGetValue((unsigned long)hkMemoryRouter_s_memoryRouter);
         result9->m58->blockFree(value16, 0x10);
@@ -320,11 +320,11 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
     BShkbAnimationGraph_KillNonTransControllers(apArg1);
     if (apArg1->spSkeletonRoot != 0)
     {
-        NiAVObject* value22 = apArg1->spSkeletonRoot;
+        NiAVObject* oldSkeletonRoot = apArg1->spSkeletonRoot;
         long newRefCount22 = _InterlockedDecrement((long*)&apArg1->spSkeletonRoot->m_uiRefCount);
         if (newRefCount22 == 0)
         {
-            value22->DeleteThis();
+            oldSkeletonRoot->DeleteThis();
         }
     }
     if (apArg1->sphkbBehaviorGraph != 0 && *(uint16_t*)((uint8_t*)apArg1->sphkbBehaviorGraph + 0xa) != 0)
@@ -347,15 +347,15 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
     void* handle = apArg1->ProjectHandle;
     if (handle != 0)
     {
-        Object9* value26 = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+        Object9* bShkbHkxDB = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
         unsigned char result15 = BSResource_EntryDBBaseUtil_ReleaseEntryAction(handle);
         if (result15 != 0)
         {
-            const uint32_t& q = value26->m22a00 + 0x1f;
+            const uint32_t& q = bShkbHkxDB->m22a00 + 0x1f;
             uint64_t slot = q % 32;
             uint64_t offset = slot * 3;
             offset = offset + 0x44e0;
-            BSResource_EntryQueue_Push_BSAnimationDBData((uint8_t*)value26 + offset * 8, handle);
+            BSResource_EntryQueue_Push_BSAnimationDBData((uint8_t*)bShkbHkxDB + offset * 8, handle);
         }
     }
     BSFixedString_dtor(&apArg1->m360);
@@ -1047,13 +1047,13 @@ void BShkbAnimationGraph_PostGenerate(uint64_t self, uint64_t apResults)
     if (static_cast<uint8_t>(callResult671) != 0) {
         return;
     } else {
-        const uint16_t value771 = *reinterpret_cast<const uint16_t*>(self + 0x3c0);
-        if (static_cast<uint16_t>(static_cast<uint32_t>(value771)) == 0) {
+        const uint16_t numBones = *reinterpret_cast<const uint16_t*>(self + 0x3c0);
+        if (static_cast<uint16_t>(static_cast<uint32_t>(numBones)) == 0) {
             return;
         } else {
-            const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x1f8));
-            const int16_t value1171 = *reinterpret_cast<const int16_t*>(value1071 + 0x34);
-            BShkbUtils_SyncSceneGraphs((static_cast<uint64_t>(static_cast<int64_t>(value1171)) + value1071), self + 0x2a0, static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value771))), self + 0x360);
+            const uint64_t tracks = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x1f8));
+            const int16_t value1171 = *reinterpret_cast<const int16_t*>(tracks + 0x34);
+            BShkbUtils_SyncSceneGraphs((static_cast<uint64_t>(static_cast<int64_t>(value1171)) + tracks), self + 0x2a0, static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(numBones))), self + 0x360);
             return;
         }
     }
@@ -13846,15 +13846,15 @@ uint64_t BSTArray_ctor_BShkbAnimationGraph(uint64_t, uint64_t);
 uint64_t BSTScatterTableEntry_ctor_SavedLookAtModifierData(uint64_t self, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
     BSFixedString_ctor_2(self, aKey);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(aValue);
-    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(aValue + 0x1);
-    *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
-    const uint8_t value6 = *reinterpret_cast<const uint8_t*>(aValue + 0x2);
-    *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
+    const uint8_t prevLookAtTarget = *reinterpret_cast<const uint8_t*>(aValue);
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(prevLookAtTarget));
+    const uint8_t targetOutsideLimitsPrev = *reinterpret_cast<const uint8_t*>(aValue + 0x1);
+    *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(targetOutsideLimitsPrev));
+    const uint8_t useCustomRefPose = *reinterpret_cast<const uint8_t*>(aValue + 0x2);
+    *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(useCustomRefPose));
     *reinterpret_cast<uint32_t*>(self + 0xc) = *reinterpret_cast<const uint32_t*>(aValue + 0x4);
-    const uint8_t value10 = *reinterpret_cast<const uint8_t*>(aValue + 0x8);
-    *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(value10));
+    const uint8_t snapToTarget = *reinterpret_cast<const uint8_t*>(aValue + 0x8);
+    *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(snapToTarget));
     BSTArray_ctor_BShkbAnimationGraph(self + 0x18, aValue + 0x10);
     BSTArray_ctor_BShkbAnimationGraph(self + 0x38, aValue + 0x30);
     *reinterpret_cast<uint64_t*>(self + 0x58) = apNext;
@@ -13930,12 +13930,12 @@ uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t BSTScatterTableEntry_ctor_SavedPoseMatchingGenData(BSTScatterTableEntry* self, uint64_t apNext, uint64_t aKey, layout::BShkbUtils_SavedPoseMatchingGenData* aValue)
 {
     BSFixedString_ctor_2(reinterpret_cast<uint64_t>(self), aKey);
-    const uint32_t value2 = aValue->iCurrentMatch;
-    self->Value.iCurrentMatch = value2;
-    const uint32_t value4 = aValue->iBestMatch;
-    self->Value.iBestMatch = value4;
-    const uint32_t value6 = *reinterpret_cast<uint32_t*>(&aValue->fTimeSinceBetterMatch);
-    *reinterpret_cast<uint32_t*>(&self->Value.fTimeSinceBetterMatch) = value6;
+    const uint32_t currentMatch = aValue->iCurrentMatch;
+    self->Value.iCurrentMatch = currentMatch;
+    const uint32_t bestMatch = aValue->iBestMatch;
+    self->Value.iBestMatch = bestMatch;
+    const uint32_t timeSinceBetterMatch = *reinterpret_cast<uint32_t*>(&aValue->fTimeSinceBetterMatch);
+    *reinterpret_cast<uint32_t*>(&self->Value.fTimeSinceBetterMatch) = timeSinceBetterMatch;
     *reinterpret_cast<uint32_t*>(&self->Value.fError) = *reinterpret_cast<uint32_t*>(&aValue->fError);
     const uint32_t value10 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(aValue) + 0x10);
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + 0x18) = value10;

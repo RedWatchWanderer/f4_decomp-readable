@@ -141,9 +141,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 
 void BSCompanionAutodiscover_KillSDM()
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
-    *reinterpret_cast<uint8_t*>((value1 + 0x18) + 0x60) = 0;
-    BSCompanionThread_Close((value1 + 0x18));
+    const uint64_t companionAutodiscover = BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
+    *reinterpret_cast<uint8_t*>((companionAutodiscover + 0x18) + 0x60) = 0;
+    BSCompanionThread_Close((companionAutodiscover + 0x18));
     if (BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover == 0) {
         return;
     }

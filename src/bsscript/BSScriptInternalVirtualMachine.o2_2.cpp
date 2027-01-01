@@ -2364,17 +2364,17 @@ uint64_t BSStorage_PrepareStreamBuffer(uint64_t, uint32_t);
 void BSScript_Internal_VirtualMachine_MarkSaveInvalid(uint64_t self, uint64_t arBuffer)
 {
     uint16_t outputValue1;
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arBuffer + 0x18);
+    const uint8_t useStreamBuffer = *reinterpret_cast<const uint8_t*>(arBuffer + 0x18);
     outputValue1 = static_cast<uint16_t>(0xffff);
-    if ((value61 == 0) || ((*reinterpret_cast<const uint64_t*>(arBuffer + 0x10)) == 0)) {
+    if ((useStreamBuffer == 0) || ((*reinterpret_cast<const uint64_t*>(arBuffer + 0x10)) == 0)) {
         reinterpret_cast<BSStorage*>(arBuffer)->Write(2, reinterpret_cast<uintptr_t>(&outputValue1));
     } else {
         const uint64_t callResult401 = BSStorage_PrepareStreamBuffer(arBuffer, 2);
         if (!(static_cast<uint32_t>(callResult401) != 0)) {
             const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arBuffer + 0x10);
             const uint16_t value531 = outputValue1;
-            const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value491 + 0x10);
-            *reinterpret_cast<uint16_t*>(value581) = static_cast<uint16_t>(static_cast<uint32_t>(value531));
+            const uint64_t oldHead = *reinterpret_cast<const uint64_t*>(value491 + 0x10);
+            *reinterpret_cast<uint16_t*>(oldHead) = static_cast<uint16_t>(static_cast<uint32_t>(value531));
             *reinterpret_cast<uint64_t*>(value491 + 0x10) = (*reinterpret_cast<const uint64_t*>(value491 + 0x10) + 2);
         }
     }
@@ -3914,14 +3914,14 @@ void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(__int64, __int64, 
 void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint(__int64 self, __int64 aErrorFunctor, unsigned int aStackID, unsigned int aSeverity)
 {
     struct { __int64 q[7]; } lframe;
-    __int64 v1004;
+    __int64 rkErrorLogger;
     __int64 v1007;
     unsigned int v1008;
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
     __int64 v1054;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 128));
+    rkErrorLogger = (__int64)(*(__int64*)((char*)((__int64)(self)) + 128));
     *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)((__int64)(self));
     *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)((__int64)(&aStackID));
     v1007 = (__int64)((__int64)&lframe);
@@ -3935,7 +3935,7 @@ void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint(__int64 self,
     v1024 = (__int64)((__int64)&lframe + (__int64)24);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1024);
     BSFixedString_ctor((__int64)(v1023));
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((__int64)(v1004), (__int64)(&lframe), (int)((int)(v1008)));
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((__int64)(rkErrorLogger), (__int64)(&lframe), (int)((int)(v1008)));
     v1054 = (__int64)((__int64)&lframe + (__int64)16);
     BSFixedString_dtor((__int64)(v1054));
     BSScript_ICachedErrorMessage_dtor((__int64)(&lframe));
@@ -9137,7 +9137,7 @@ struct BSTLocklessQueue_ObjMultiProdCons {
 void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t self,uint64_t *akFunctor)
 {
     bool bcontinue;
-    uint8_t *v2;
+    uint8_t *suspendedStack;
     BSTLocklessQueue_ObjMultiProdCons *ring;
     uint32_t w;
     uint32_t r;
@@ -9158,13 +9158,13 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t self,uint64_t *a
     }
     if (v5 != 0) {
         do {
-            v2 = ((uint8_t *)(BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
-            if (v2 != (uint8_t *)0x0) {
-                if (*(uint8_t **)(v2 + 8) != (uint8_t *)0x0) {
-                    ((BSScript::Internal::IFuncCallQuery *)(*(uint8_t **)(v2 + 8)))->PreSave(*(BSScript::IVMSaveLoadInterface *)((uint8_t *)*akFunctor));
+            suspendedStack = ((uint8_t *)(BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
+            if (suspendedStack != (uint8_t *)0x0) {
+                if (*(uint8_t **)(suspendedStack + 8) != (uint8_t *)0x0) {
+                    ((BSScript::Internal::IFuncCallQuery *)(*(uint8_t **)(suspendedStack + 8)))->PreSave(*(BSScript::IVMSaveLoadInterface *)((uint8_t *)*akFunctor));
                 }
                 bcontinue = true;
-                BSTLocklessQueue_PtrMultiProdCons_Add_BSScript((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800),v2);
+                BSTLocklessQueue_PtrMultiProdCons_Add_BSScript((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800),suspendedStack);
             }
             else {
                 bcontinue = false;
@@ -9173,9 +9173,9 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t self,uint64_t *a
         } while ((v5 != 0) && (bcontinue));
         bcontinue = true;
         while ((v5 != 0 && (v5 = v5 + -1, bcontinue))) {
-            v2 = ((uint8_t *)(BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
-            if (v2 != (uint8_t *)0x0) {
-                BSTLocklessQueue_PtrMultiProdCons_Add_BSScript((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800),v2);
+            suspendedStack = ((uint8_t *)(BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
+            if (suspendedStack != (uint8_t *)0x0) {
+                BSTLocklessQueue_PtrMultiProdCons_Add_BSScript((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800),suspendedStack);
             }
             else {
                 bcontinue = false;

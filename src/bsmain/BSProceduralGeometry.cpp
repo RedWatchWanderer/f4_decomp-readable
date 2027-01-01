@@ -59,9 +59,9 @@ int Geometry::Clear()
         void* value5 = pTriIndices;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value3 = pTriIndices;
+            void* triIndices = pTriIndices;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            value5 = value3;
+            value5 = triIndices;
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
         NiGeometryData_DeallocateColors(&VertColors);

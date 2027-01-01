@@ -5003,12 +5003,12 @@ uint64_t AnimationGraphData_WeightedClipData_ctor_BShkbUtils(uint64_t self, uint
     *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x1c);
     *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x20);
     *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x24);
-    const uint8_t value13 = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x28);
-    *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(value13));
-    const uint8_t value15 = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x29);
-    *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(value15));
-    const uint8_t value17 = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x2a);
-    *reinterpret_cast<uint8_t*>(self + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(value17));
+    const uint8_t mirroredAnimation = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x28);
+    *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(mirroredAnimation));
+    const uint8_t clipInvalid = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x29);
+    *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(clipInvalid));
+    const uint8_t dynamicallyLoaded = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x2a);
+    *reinterpret_cast<uint8_t*>(self + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(dynamicallyLoaded));
     return self;
 }
 }   // namespace ns_AnimationGraphData_WeightedClipData_ctor_BShkbUtils

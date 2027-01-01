@@ -5839,9 +5839,9 @@ uint64_t BSTArray_ConstructItems_SavedLookAtModifierBoneData(uint64_t, uint32_t,
 
 uint32_t BSTArray_Add_SavedLookAtModifierBoneData(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x10);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0xfc));
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(allocSize), static_cast<uint32_t>(0xfc));
     if (!(iindex == 0xffffffffu)) {
         BSTArray_ConstructItems_SavedLookAtModifierBoneData(self, iindex, 1, aValue);
     }
@@ -9016,13 +9016,13 @@ uint64_t BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScra
 
 void BSTObjectArena_ClearFront_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph(BSTObjectArena* self, uint8_t abFreeMemory)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    BSFixedString_dtor(value1 + 0x8);
-    BSFixedString_dtor(value1);
-    Page* value4 = self->pHead;
+    const uint64_t oldCurrHeadPos = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    BSFixedString_dtor(oldCurrHeadPos + 0x8);
+    BSFixedString_dtor(oldCurrHeadPos);
+    Page* head = self->pHead;
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 16);
-    const uint64_t value6 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    if (!(value6 < (reinterpret_cast<uint64_t>(value4) + 0x200))) {
+    const uint64_t currHeadPos = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    if (!(currHeadPos < (reinterpret_cast<uint64_t>(head) + 0x200))) {
         BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
         self->Size = (self->Size - 1);
         return;
@@ -9141,15 +9141,15 @@ uint64_t BSTObjectArena_RemoveHeadPage_SavedActiveTransitionInfo(BSTObjectArena*
 
 void BSTObjectArena_ClearFront_SavedActiveTransitionInfo(BSTObjectArena* self, uint8_t abFreeMemory)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    BSFixedString_dtor(value1 + 0x30);
-    BSFixedString_dtor(value1 + 0x28);
-    BSFixedString_dtor(value1 + 0x18);
-    BSFixedString_dtor(value1 + 0x8);
-    Page* value6 = self->pHead;
+    const uint64_t oldCurrHeadPos = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    BSFixedString_dtor(oldCurrHeadPos + 0x30);
+    BSFixedString_dtor(oldCurrHeadPos + 0x28);
+    BSFixedString_dtor(oldCurrHeadPos + 0x18);
+    BSFixedString_dtor(oldCurrHeadPos + 0x8);
+    Page* head = self->pHead;
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 0x48);
-    const uint64_t value8 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    if (!(value8 < (reinterpret_cast<uint64_t>(value6) + 0x900))) {
+    const uint64_t currHeadPos = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    if (!(currHeadPos < (reinterpret_cast<uint64_t>(head) + 0x900))) {
         BSTObjectArena_RemoveHeadPage_SavedActiveTransitionInfo(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
         self->Size = (self->Size - 1);
         return;

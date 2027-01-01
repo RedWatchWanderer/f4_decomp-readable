@@ -329,7 +329,7 @@ public:
 // src: PC_PDB_2019 0x141c95d60
 void BSTextureDB::InitSDM()
 {
-    uint8_t *v2;
+    uint8_t *textureDB;
     uint8_t *instance;
     uint8_t *proot;
 
@@ -341,15 +341,15 @@ void BSTextureDB::InitSDM()
     }
     *(uint8_t **)(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x100) = proot;
     BSTextureDB::InitNullTextures();
-    v2 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+    textureDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
     instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
-    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 4), (BSResource::IEntryDB *)(v2));
-    v2 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 4), (BSResource::IEntryDB *)(textureDB));
+    textureDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
     instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
-    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 0x10), (BSResource::IEntryDB *)(v2));
-    v2 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 0x10), (BSResource::IEntryDB *)(textureDB));
+    textureDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
     instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
-    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 0x1c), (BSResource::IEntryDB *)(v2));
+    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 0x1c), (BSResource::IEntryDB *)(textureDB));
     if (ITextureDB_pHandler == (uint64_t *)0x0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);

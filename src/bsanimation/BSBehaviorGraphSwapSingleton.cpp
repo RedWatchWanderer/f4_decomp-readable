@@ -3798,13 +3798,13 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
 
 uint64_t BehaviorGraphSwapData_dtor(uint64_t self)
 {
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x40);
-    if (value61 > 0) {
+    const uint8_t useCount = *reinterpret_cast<const uint8_t*>(self + 0x40);
+    if (useCount > 0) {
         const uint64_t value241 = BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
         const uint64_t callResult311 = BSSubBehaviorGraphSingleton_RemoveSubGraph(value241, self);
     } else {
-        const uint8_t value151 = *reinterpret_cast<const uint8_t*>(self + 0x41);
-        if (!(value151 == 0)) {
+        const uint8_t waitingForRemove = *reinterpret_cast<const uint8_t*>(self + 0x41);
+        if (!(waitingForRemove == 0)) {
             const uint64_t value241 = BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
             const uint64_t callResult311 = BSSubBehaviorGraphSingleton_RemoveSubGraph(value241, self);
         }
@@ -4545,8 +4545,8 @@ void* hkbSymbolIdMap_scalar_deleting_dtor(hkbSymbolIdMap* apArg1, int apArg2)
         {
             value2 = apArg1->ma;
         }
-        Object2* result2 = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        result2->m58->blockFree(apArg1, value2);
+        Object2* memoryRouter = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        memoryRouter->m58->blockFree(apArg1, value2);
         value5 = value2;
     }
     return apArg1;
@@ -5935,23 +5935,23 @@ const void* BGSProcedureRangeExecState::CleanupQueue_GetName_GlobalTransitionDat
 // @f4 0x1416faf40  bscore/bstlocklessqueue.h:211
 uint32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr(layout::BSTLocklessQueue_PtrMultiProdCons_GlobalTransitionData* self)
 {
-    const uint32_t value1 = self->uiQueueEnd;
-    if (!(static_cast<int32_t>((value1 & 0x7f)) < static_cast<int32_t>((self->uiQueueStart & 0x7f)))) {
-        return ((value1 & 0x7f) - (self->uiQueueStart & 0x7f));
+    const uint32_t queueEnd = self->uiQueueEnd;
+    if (!(static_cast<int32_t>((queueEnd & 0x7f)) < static_cast<int32_t>((self->uiQueueStart & 0x7f)))) {
+        return ((queueEnd & 0x7f) - (self->uiQueueStart & 0x7f));
     }
-    return (((value1 & 0x7f) - (self->uiQueueStart & 0x7f)) - 0xffffff80u);
+    return (((queueEnd & 0x7f) - (self->uiQueueStart & 0x7f)) - 0xffffff80u);
 }
 
 // @f4 0x1416faf60  bscore/bstlocklessqueue.h:373
 namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_hkRefPtr {
 uint32_t BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_hkRefPtr(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x700);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x600);
-    if (!(static_cast<int32_t>((value1 & 0x7f)) < static_cast<int32_t>((value2 & 0x7f)))) {
-        return ((value1 & 0x7f) - (value2 & 0x7f));
+    const uint32_t queueEnd = *reinterpret_cast<const uint32_t*>(self + 0x700);
+    const uint32_t queueStart = *reinterpret_cast<const uint32_t*>(self + 0x600);
+    if (!(static_cast<int32_t>((queueEnd & 0x7f)) < static_cast<int32_t>((queueStart & 0x7f)))) {
+        return ((queueEnd & 0x7f) - (queueStart & 0x7f));
     }
-    return (((value1 & 0x7f) - (value2 & 0x7f)) - 0xffffff80u);
+    return (((queueEnd & 0x7f) - (queueStart & 0x7f)) - 0xffffff80u);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_hkRefPtr
 
@@ -7096,8 +7096,8 @@ template Dummy*hkPointerMap<int, short, hkContainerHeapAllocator>::getIterator()
 // @f4 0x1416fc6d0  Havok/common/base/container/pointermap/hkpointermap.h:251
 uint32_t hkPointerMap_int_short_hkContainerHeapAllocator_getKey(uint64_t self, uint64_t i)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(i)))) + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(i))))) * 8));
+    const uint64_t elem = *reinterpret_cast<const uint64_t*>(self);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(elem + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(i)))) + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(i))))) * 8));
     return value2;
 }
 

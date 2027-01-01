@@ -425,8 +425,8 @@ void BSPathSmootherPOVSearch::AddStartPOV()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result2 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    Object* result3 = (Object*)(ScrapHeap_Allocate(result2, 0x40, 0x40 - 0x38));
+    void* threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    Object* result3 = (Object*)(ScrapHeap_Allocate(threadScrapHeap, 0x40, 0x40 - 0x38));
     Object* value4;
     if (result3 != 0)
     {
@@ -445,10 +445,10 @@ void BSPathSmootherPOVSearch::AddStartPOV()
     }
     pStartPov = (BSPathSmootherPOV*)value4;
     value4->m0 = 2;
-    BSPathSmootherPOV* value5 = pStartPov;
+    BSPathSmootherPOV* startPov = pStartPov;
     pStartPov->SphereData_Center_x = StartTriLocation_Location_x;
-    value5->SphereData_Center_y = StartTriLocation_Location_y;
-    value5->SphereData_Center_z = StartTriLocation_Location_z;
+    startPov->SphereData_Center_y = StartTriLocation_Location_y;
+    startPov->SphereData_Center_z = StartTriLocation_Location_z;
     pStartPov->SphereData_fRadius = 0;
     if (pTracker != 0)
     {

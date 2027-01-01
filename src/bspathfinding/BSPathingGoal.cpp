@@ -19,8 +19,8 @@ void BSPathingGoal_SetFaceTarget(layout::BSPathingGoal* self, BSPathingFaceTarge
                 *reinterpret_cast<uint32_t*>(&self->TargetPoint.y) = *reinterpret_cast<uint32_t*>(&arTarget->Point.y);
                 *reinterpret_cast<uint32_t*>(&self->TargetPoint.z) = *reinterpret_cast<uint32_t*>(&arTarget->Point.z);
                 const uint32_t value391 = arTarget->eType;
-                const uint8_t value551 = self->Location.uiClientData;
-                self->Location.uiClientData = (static_cast<uint8_t>((value391 == 2) ? 8 : 12) | (static_cast<uint8_t>(static_cast<uint32_t>(value551)) & 0xf3));
+                const uint8_t clientData = self->Location.uiClientData;
+                self->Location.uiClientData = (static_cast<uint8_t>((value391 == 2) ? 8 : 12) | (static_cast<uint8_t>(static_cast<uint32_t>(clientData)) & 0xf3));
             }
         } else {
             self->Location.uiClientData = (self->Location.uiClientData & 0xf7);
@@ -30,11 +30,11 @@ void BSPathingGoal_SetFaceTarget(layout::BSPathingGoal* self, BSPathingFaceTarge
     } else {
         self->Location.uiClientData = (self->Location.uiClientData & 0xf3);
     }
-    const float value891 = arTarget->fAngleToleranceCW;
-    if (!(arTarget->fAngleToleranceCCW >= value891)) {
+    const float angleToleranceCW = arTarget->fAngleToleranceCW;
+    if (!(arTarget->fAngleToleranceCCW >= angleToleranceCW)) {
         self->fTargetAngleTolerance = arTarget->fAngleToleranceCCW;
     } else {
-        self->fTargetAngleTolerance = value891;
+        self->fTargetAngleTolerance = angleToleranceCW;
     }
 }
 

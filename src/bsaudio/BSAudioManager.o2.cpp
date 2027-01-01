@@ -7525,20 +7525,20 @@ uint64_t BSSoundMessage_SetSPData(BSSoundMessage* self, layout::NiPointer_NiAVOb
         }
     }
     NiAVObject* value711 = self->spData.m_pObject;
-    NiAVObject* value751 = arspIn->m_pObject;
-    if (value711 == value751) {
-        return reinterpret_cast<uint64_t>(value751);
+    NiAVObject* in = arspIn->m_pObject;
+    if (value711 == in) {
+        return reinterpret_cast<uint64_t>(in);
     } else {
-        if (!(value751 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value751)->value);
+        if (!(in == 0)) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(in)->value);
         }
-        self->spData.m_pObject = value751;
+        self->spData.m_pObject = in;
         if (value711 == 0) {
-            return reinterpret_cast<uint64_t>(value751);
+            return reinterpret_cast<uint64_t>(in);
         } else {
             const uint32_t atomicValue1011 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value711)->value));
             if (atomicValue1011 != 0) {
-                return reinterpret_cast<uint64_t>(value751);
+                return reinterpret_cast<uint64_t>(in);
             } else {
                 const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->DeleteThis();
                 return callResult1101;

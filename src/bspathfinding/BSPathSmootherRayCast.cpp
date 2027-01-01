@@ -299,19 +299,19 @@ extern unsigned char IPathSmootherRayCast_vftable[];
 uint64_t PathSmootherRayCastUseTrianglePath_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PathSmootherRayCastUseTrianglePath_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-    if (value2 == 0) {
+    const uint64_t actorLockData = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    if (actorLockData == 0) {
         const uint64_t callResult1 = BSTScatterTableBase_dtor_BSNavmeshTriangle(self + 0x18);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
         return reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(actorLockData + 0x8)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
         const uint64_t callResult1 = BSTScatterTableBase_dtor_BSNavmeshTriangle(self + 0x18);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
         return reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
     }
-    const uint64_t callResult1 = reinterpret_cast<BSPathingLockData*>(value2)->Invoke(1);
+    const uint64_t callResult1 = reinterpret_cast<BSPathingLockData*>(actorLockData)->Invoke(1);
     BSTScatterTableBase_dtor_BSNavmeshTriangle(self + 0x18);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
     return reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);

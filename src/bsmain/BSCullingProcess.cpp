@@ -2023,9 +2023,9 @@ void BSCullingProcess_AppendNonAccum(BSCullingProcess*)
 namespace ns_BSCullingProcess_PushCullMode {
 void BSCullingProcess_PushCullMode(BSCullingProcess* self, uint64_t aeType)
 {
-    const uint32_t value1 = self->iCTStackIndex;
-    const uint32_t value2 = self->kCullMode;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value1) * 4) + 0x15c) = value2;
+    const uint32_t oldCtStackIndex = self->iCTStackIndex;
+    const uint32_t oldCullMode = self->kCullMode;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(oldCtStackIndex) * 4) + 0x15c) = oldCullMode;
     self->iCTStackIndex = (self->iCTStackIndex + 1);
     self->kCullMode = static_cast<uint32_t>(aeType);
 }
@@ -6178,8 +6178,8 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
         self->pCurrHeadPos = reinterpret_cast<char*>(pnext);
     }
     if (!(static_cast<uint8_t>(abFreeMemory) == 0)) {
-        const uint64_t value601 = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
-        const uint64_t callResult671 = CullingJob_SubGroupScrapHeap_Deallocate(value601, value131);
+        const uint64_t subGroupScrapHeap = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
+        const uint64_t callResult671 = CullingJob_SubGroupScrapHeap_Deallocate(subGroupScrapHeap, value131);
         self->pHead = pnext;
         result = callResult671;
     } else {

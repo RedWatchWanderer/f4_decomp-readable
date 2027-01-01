@@ -900,8 +900,8 @@ uint8_t BSPathingStreamRead_Read_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator(u
     uint32_t loopValue1 = 0;
     if (!(outputValue1 <= 0)) {
         for (;;) {
-            const uint64_t value611 = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
-            AvoidActorInfo_Read(((static_cast<uint64_t>(loopValue1) << 6) + value611), self);
+            const uint64_t buffer = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
+            AvoidActorInfo_Read(((static_cast<uint64_t>(loopValue1) << 6) + buffer), self);
             loopValue1 = (loopValue1 + 1);
             if (!(loopValue1 < outputValue1)) {
                 break;
@@ -1505,9 +1505,9 @@ uint64_t BSTArray_ConstructItems_AvoidActorInfo(uint64_t, uint32_t, uint32_t, ui
 
 uint32_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvoider(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(allocSize), static_cast<uint32_t>(0x40));
     if (!(iindex == 0xffffffffu)) {
         BSTArray_ConstructItems_AvoidActorInfo(self, iindex, 1, aValue);
     }

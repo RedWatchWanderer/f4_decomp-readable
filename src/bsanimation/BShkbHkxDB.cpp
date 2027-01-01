@@ -481,13 +481,13 @@ bool ProjectDBData::BeginPopulateHandles(HandleArrayT*& arpHandleA)
 // @f4 0x1414a6730  bsanimation/BShkbHkxDB.cpp:318
 uint32_t BShkbHkxDB_ProjectDBData_EndPopulateHandles(layout::BShkbHkxDB_ProjectDBData* self)
 {
-    const uint32_t value1 = self->uiLoadedState;
-    if (value1 != 1) {
-        return value1;
+    const uint32_t oldLoadedState = self->uiLoadedState;
+    if (oldLoadedState != 1) {
+        return oldLoadedState;
     }
     _mm_mfence();
     self->uiLoadedState = 2;
-    return value1;
+    return oldLoadedState;
 }
 
 // @f4 0x1414a6750  bsanimation/BShkbHkxDB.cpp:335
@@ -570,13 +570,13 @@ bool ProjectDBData::BeginInit(InitData& arInitData)
 // @f4 0x1414a68c0  bsanimation/BShkbHkxDB.cpp:383
 uint32_t BShkbHkxDB_ProjectDBData_EndInit(layout::BShkbHkxDB_ProjectDBData* self)
 {
-    const uint32_t value1 = self->uiLoadedState;
-    if (value1 != 3) {
-        return value1;
+    const uint32_t oldLoadedState = self->uiLoadedState;
+    if (oldLoadedState != 3) {
+        return oldLoadedState;
     }
     _mm_mfence();
     self->uiLoadedState = 4;
-    return value1;
+    return oldLoadedState;
 }
 
 // @f4 0x1414a68e0  bsanimation/BShkbHkxDB.cpp:400

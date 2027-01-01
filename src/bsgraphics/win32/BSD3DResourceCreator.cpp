@@ -913,9 +913,9 @@ struct Buffer
 void BSD3DResourceCreator::AddUAVToCreate(Buffer* apBuffer)
 {
     imp_WaitForSingleObject(RequestAvailable, -1);
-    BSD3DResourceCreator_Request* result2 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&m48300);
-    result2->RequestId = 6;
-    result2->m18 = apBuffer;
+    BSD3DResourceCreator_Request* request = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&m48300);
+    request->RequestId = 6;
+    request->m18 = apBuffer;
     uint64_t ticket = (uint64_t)_InterlockedExchangeAdd64(&CurrentEventFlagIndex, 1);
     uint64_t nextIndex = ticket + 1;
     nextIndex &= 0xfff;
@@ -923,8 +923,8 @@ void BSD3DResourceCreator::AddUAVToCreate(Buffer* apBuffer)
     imp_ResetEvent(*eventSlot);
     apBuffer->pRequestEventToWait = eventSlot;
     _InterlockedIncrement(&apBuffer->PendingRequests);
-    result2->pEventToSignal = eventSlot;
-    BSTLocklessQueue_PtrMultiProdCons_Add_Request(&m38100, result2);
+    request->pEventToSignal = eventSlot;
+    BSTLocklessQueue_PtrMultiProdCons_Add_Request(&m38100, request);
     imp_SetEvent(RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToCreate_Buffer

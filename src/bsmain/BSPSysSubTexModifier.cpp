@@ -110,53 +110,53 @@ void BSPSysSubTexModifier_SaveBinary(int64_t self,layout::NiStream* kStream)
 
 {
 
-  layout::NiBinaryStream* value1;
+  layout::NiBinaryStream* ostr;
 
   int64_t value2;
 
   NiPSysModifier_SaveBinary();
 
-  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+  ostr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
 
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x30), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(ostr) + 0x30)))((uint64_t)(ostr), (uint64_t)(self + 0x30), (uint64_t)(4));
 
-  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
+  ostr->m_uiAbsoluteCurrentPos = ostr->m_uiAbsoluteCurrentPos + value2;
 
-  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+  ostr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
 
-  value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x34), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(ostr) + 0x30)))((uint64_t)(ostr), (uint64_t)(self + 0x34), (uint64_t)(4));
 
-  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
+  ostr->m_uiAbsoluteCurrentPos = ostr->m_uiAbsoluteCurrentPos + value2;
 
-  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+  ostr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
 
-  value2 = (*reinterpret_cast<const StoredCallback3*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x38), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback3*>((*reinterpret_cast<int64_t*>(ostr) + 0x30)))((uint64_t)(ostr), (uint64_t)(self + 0x38), (uint64_t)(4));
 
-  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
+  ostr->m_uiAbsoluteCurrentPos = ostr->m_uiAbsoluteCurrentPos + value2;
 
-  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+  ostr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
 
-  value2 = (*reinterpret_cast<const StoredCallback4*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x3c), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback4*>((*reinterpret_cast<int64_t*>(ostr) + 0x30)))((uint64_t)(ostr), (uint64_t)(self + 0x3c), (uint64_t)(4));
 
-  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
+  ostr->m_uiAbsoluteCurrentPos = ostr->m_uiAbsoluteCurrentPos + value2;
 
-  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+  ostr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
 
-  value2 = (*reinterpret_cast<const StoredCallback5*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x40), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback5*>((*reinterpret_cast<int64_t*>(ostr) + 0x30)))((uint64_t)(ostr), (uint64_t)(self + 0x40), (uint64_t)(4));
 
-  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
+  ostr->m_uiAbsoluteCurrentPos = ostr->m_uiAbsoluteCurrentPos + value2;
 
-  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+  ostr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
 
-  value2 = (*reinterpret_cast<const StoredCallback6*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x44), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback6*>((*reinterpret_cast<int64_t*>(ostr) + 0x30)))((uint64_t)(ostr), (uint64_t)(self + 0x44), (uint64_t)(4));
 
-  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
+  ostr->m_uiAbsoluteCurrentPos = ostr->m_uiAbsoluteCurrentPos + value2;
 
-  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+  ostr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
 
-  value2 = (*reinterpret_cast<const StoredCallback7*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x48), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback7*>((*reinterpret_cast<int64_t*>(ostr) + 0x30)))((uint64_t)(ostr), (uint64_t)(self + 0x48), (uint64_t)(4));
 
-  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
+  ostr->m_uiAbsoluteCurrentPos = ostr->m_uiAbsoluteCurrentPos + value2;
 
   return;
 

@@ -4042,9 +4042,9 @@ void BSTObjectArena_RemoveHeadPage_ObstaclePolygon(BSTObjectArena*, unsigned int
 void BSTObjectArena_ClearFront_ObstaclePolygon(BSTObjectArena* apThis, unsigned char abFreeMemory)
 {
 	VelocityObstacle_ObstaclePolygon_dtor(apThis->pCurrHeadPos);
-	unsigned __int64 v0 = apThis->pHead;
+	unsigned __int64 head = apThis->pHead;
 	apThis->pCurrHeadPos = apThis->pCurrHeadPos + 0xa8;
-	if (apThis->pCurrHeadPos >= (v0 + 0x1500))
+	if (apThis->pCurrHeadPos >= (head + 0x1500))
 	{
 	BSTObjectArena_RemoveHeadPage_ObstaclePolygon(apThis, (unsigned char)((unsigned char)abFreeMemory));
 	}
@@ -4366,8 +4366,8 @@ public:
 uint32_t MovementControllerAI_KillArbiter(ActiveArbiterSmartPtr* arArbiter)
 {
     arArbiter->uiPtrAndFlagsStorage = (arArbiter->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL);
-    const uint64_t value2 = arArbiter->uiPtrAndFlagsStorage;
-    reinterpret_cast<DispatchInterface_17*>((value2 & 0xfffffffffffffffeULL))->Invoke();
+    const uint64_t ptrAndFlagsStorage = arArbiter->uiPtrAndFlagsStorage;
+    reinterpret_cast<DispatchInterface_17*>((ptrAndFlagsStorage & 0xfffffffffffffffeULL))->Invoke();
     reinterpret_cast<DispatchInterface_27*>((arArbiter->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL))->Invoke();
     reinterpret_cast<DispatchInterface_34*>((arArbiter->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL))->Invoke();
     reinterpret_cast<DispatchInterface_41*>((arArbiter->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL))->Invoke();

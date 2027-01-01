@@ -3349,18 +3349,18 @@ uint64_t BSTBTreePolicy_IterateNode_lambda_352b0f28(uint64_t, uint64_t);
 void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t arFunctor)
 {
     uint64_t outputValue1;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t root = *reinterpret_cast<const uint64_t*>(self + 0x10);
     outputValue1 = arFunctor;
-    if (value61 == 0) {
+    if (root == 0) {
         return;
     } else {
-        const uint32_t value251 = *reinterpret_cast<const uint32_t*>(value61 + 0x68);
-        if (value251 == 0) {
+        const uint32_t usedEntries = *reinterpret_cast<const uint32_t*>(root + 0x68);
+        if (usedEntries == 0) {
             return;
         } else {
-            uint64_t loopValue1 = value61;
-            uint64_t loopValue2 = value61 + 0x20;
-            uint32_t loopValue3 = value251;
+            uint64_t loopValue1 = root;
+            uint64_t loopValue2 = root + 0x20;
+            uint32_t loopValue3 = usedEntries;
             for (;;) {
                 const uint64_t value481 = *reinterpret_cast<const uint64_t*>(loopValue2);
                 if (value481 == 0) {
@@ -5940,12 +5940,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpCompressedMeshShapeCinfo_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpCompressedMeshShapeCinfo_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x38);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x38);
   }
   return argument1;
 }
@@ -5959,12 +5959,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpDefaultCompressedMeshShapeCinfo_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpCompressedMeshShapeCinfo_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x50);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x50);
   }
   return argument1;
 }

@@ -728,9 +728,9 @@ void BSConnectPoint_Parent_SaveBinary(uint64_t self, uint64_t arStream)
     NiStream_SaveCString(arStream, callResult3);
     NiQuaternion_SaveBinary(self + 0x18, arStream);
     NiPoint3_SaveBinary(self + 0x28, arStream);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
-    const uint64_t callResult7 = reinterpret_cast<NiBinaryStream*>(value7)->DoWrite(self + 0x34, 4);
-    *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult7);
+    const uint64_t ostr = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    const uint64_t callResult7 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(self + 0x34, 4);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult7);
 }
 }   // namespace ns_BSConnectPoint_Parent_SaveBinary
 
@@ -2734,11 +2734,11 @@ int BSConnectPoint_lambda_778fbeb9_operator_call(Object* apArg1, bhkNPCollisionO
             NiCollisionObject* value8 = apColObj->m_pkSceneObject->m_spCollisionObject;
             if (result2 != 0)
             {
-                void* value5 = apColObj->m_pkSceneObject;
-                void* value6 = apColObj->m_pkSceneObject->m_spCollisionObject;
+                void* sceneObject = apColObj->m_pkSceneObject;
+                void* collisionObject = apColObj->m_pkSceneObject->m_spCollisionObject;
                 _InterlockedIncrement((long*)((uint8_t*)result2 + 8));
-                value7 = (NiAVObject*)value5;
-                value8 = (NiCollisionObject*)value6;
+                value7 = (NiAVObject*)sceneObject;
+                value8 = (NiCollisionObject*)collisionObject;
             }
             value7->m_spCollisionObject = (NiCollisionObject*)result2;
             if (value8 != 0)
@@ -5377,15 +5377,15 @@ public:
 
 uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x2028);
-    if (value1 == 0) {
+    const uint64_t oldOriginData = *reinterpret_cast<const uint64_t*>(self + 0x2028);
+    if (oldOriginData == 0) {
         return BSTScatterTableBase_dtor_BSFlattenedBoneRef(self + 0x8);
     }
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldOriginData + 0x8)->fetch_sub(1) - 1);
     if (atomicValue2 != 0) {
         return BSTScatterTableBase_dtor_BSFlattenedBoneRef(self + 0x8);
     }
-    reinterpret_cast<DispatchInterface_1e*>(value1)->DeleteThis();
+    reinterpret_cast<DispatchInterface_1e*>(oldOriginData)->DeleteThis();
     return BSTScatterTableBase_dtor_BSFlattenedBoneRef(self + 0x8);
 }
 
@@ -5489,10 +5489,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFlattenedBoneRef(BSTScatterTab
     }
     if (apArg1->Key != 0)
     {
-        NiRefObject* value2 = apArg1->Key;
+        NiRefObject* oldKey = apArg1->Key;
         if (_InterlockedDecrement((long*)&apArg1->Key->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldKey->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

@@ -2386,12 +2386,12 @@ __int64 BSResource_LooseFileLocation_CreateAsyncStreamFromNames(__int64, __int64
 __int64 BSResource_LooseFileStream_DoCreateAsync(__int64 obj, __int64 value)
 {
     __int64 value6;
-    unsigned int value2 = *(int*)(obj + 0xc);
+    unsigned int flags = *(int*)(obj + 0xc);
     __int64 string = BSFixedString_QString(obj + 32);
     __int64 string2 = BSFixedString_QString(obj + 24);
-    unsigned char flag = (unsigned char)((unsigned char)value2 & 1);
-    __int64 value7 = *(__int64*)(obj + 0x48);
-    return BSResource_LooseFileLocation_CreateAsyncStreamFromNames(value7, string2, string, value, (__int64)&value6, flag);
+    unsigned char flag = (unsigned char)((unsigned char)flags & 1);
+    __int64 location = *(__int64*)(obj + 0x48);
+    return BSResource_LooseFileLocation_CreateAsyncStreamFromNames(location, string2, string, value, (__int64)&value6, flag);
 }
 
 // @f4 0x141b85ff0  bsresource/BSResourceLooseFiles.cpp:660

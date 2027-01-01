@@ -8226,7 +8226,7 @@ void BSResourceNiBinaryStream_dtor(uint8_t *);
 
 bool SubgraphAndOffsetDBData_LoadImpl(uint8_t *self,char *apAssetName, uint8_t *arpStream)
 {
-    bool v1;
+    bool result;
     uint64_t strtoui;
     char *v3;
     uint64_t identifier;
@@ -8254,17 +8254,17 @@ bool SubgraphAndOffsetDBData_LoadImpl(uint8_t *self,char *apAssetName, uint8_t *
     }
     strtoui = _strtoui64(v3,(char **)0x0,10);
     SubgraphIdentifier_ctor_uint64((uint8_t *)&identifier,strtoui);
-    v1 = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->ContainsSubgraphAndOffsetData(*(SubgraphIdentifier const *)((uint8_t *)&identifier));
-    if (!v1) {
+    result = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->ContainsSubgraphAndOffsetData(*(SubgraphIdentifier const *)((uint8_t *)&identifier));
+    if (!result) {
         *(uint64_t *)&((fields::SubgraphAndOffsetDBData *)self)->IdentifierForData_ulIdentifier = identifier;
         BSResourceNiBinaryStream_ctor_BSTSmartPointer(subgraphDataFile,arpStream,true,false);
-        v1 = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->ReadSubgraphDataHelper(*(BSResourceNiBinaryStream *)(subgraphDataFile), *(SubgraphIdentifier const *)((uint8_t *)(self + 8)), *(_FILETIME const *)((uint8_t *)(&s3a8)), true, false, false);
+        result = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->ReadSubgraphDataHelper(*(BSResourceNiBinaryStream *)(subgraphDataFile), *(SubgraphIdentifier const *)((uint8_t *)(self + 8)), *(_FILETIME const *)((uint8_t *)(&s3a8)), true, false, false);
         BSResourceNiBinaryStream_dtor(subgraphDataFile);
     }
     else {
-        v1 = false;
+        result = false;
     }
-    return v1;
+    return result;
 }
 }   // namespace ns_SubgraphAndOffsetDBData_LoadImpl
 

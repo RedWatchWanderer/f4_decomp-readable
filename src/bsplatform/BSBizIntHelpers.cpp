@@ -496,8 +496,8 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uin
 
 void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t self)
 {
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x84);
-    if (!(value61 == 0)) {
+    const uint8_t oldDidInitialDauEvent = *reinterpret_cast<const uint8_t*>(self + 0x84);
+    if (!(oldDidInitialDauEvent == 0)) {
         *reinterpret_cast<uint8_t*>(self + 0x84) = 0;
         BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, reinterpret_cast<uintptr_t>(""), 0);
         BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self + 0x38, reinterpret_cast<uintptr_t>(""), 0);

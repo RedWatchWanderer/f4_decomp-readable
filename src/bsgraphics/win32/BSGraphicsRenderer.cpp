@@ -4202,10 +4202,10 @@ void Renderer::DecRef(TriShape* apTriShape)
 	{
 	BSD3DResourceCreator_AddBufferToRelease(Data_D3DResourceCreator, p102);
 	}
-	VertexBuffer* v1 = apTriShape->pVB;
+	VertexBuffer* vb = apTriShape->pVB;
 	if (!_InterlockedDecrement(&apTriShape->pVB->uiRefCount))
 	{
-	BSD3DResourceCreator_AddBufferToRelease(Data_D3DResourceCreator, v1);
+	BSD3DResourceCreator_AddBufferToRelease(Data_D3DResourceCreator, vb);
 	}
 	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(BSGraphics_TriShapeCache_pAlloc, apTriShape);
 	}
@@ -4906,10 +4906,10 @@ void Renderer::DecRef(DynamicTriShape* apTriShape)
 	{
 	BSD3DResourceCreator_AddBufferToRelease(Data_D3DResourceCreator, p102);
 	}
-	VertexBuffer* v1 = apTriShape->pVB;
+	VertexBuffer* vb = apTriShape->pVB;
 	if (!_InterlockedDecrement(&apTriShape->pVB->uiRefCount))
 	{
-	BSD3DResourceCreator_AddBufferToRelease(Data_D3DResourceCreator, v1);
+	BSD3DResourceCreator_AddBufferToRelease(Data_D3DResourceCreator, vb);
 	}
 	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_40_BSGraphics(BSGraphics_DynamicTriShapeCache_pAlloc, apTriShape);
 	}
@@ -5170,10 +5170,10 @@ void Renderer::DecRef(LineShape* apLineShape)
 	{
 	BSD3DResourceCreator_AddBufferToRelease(Data_D3DResourceCreator, p102);
 	}
-	VertexBuffer* v1 = apLineShape->pVB;
+	VertexBuffer* vb = apLineShape->pVB;
 	if (!_InterlockedDecrement(&apLineShape->pVB->uiRefCount))
 	{
-	BSD3DResourceCreator_AddBufferToRelease(Data_D3DResourceCreator, v1);
+	BSD3DResourceCreator_AddBufferToRelease(Data_D3DResourceCreator, vb);
 	}
 	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(BSGraphics_LineShapeCache_pAlloc, apLineShape);
 	}
@@ -5557,10 +5557,10 @@ void Renderer::DecRef(DynamicLineShape* apLineShape)
 	{
 	BSD3DResourceCreator_AddBufferToRelease(Data_D3DResourceCreator, p102);
 	}
-	VertexBuffer* v1 = apLineShape->pVB;
+	VertexBuffer* vb = apLineShape->pVB;
 	if (!_InterlockedDecrement(&apLineShape->pVB->uiRefCount))
 	{
-	BSD3DResourceCreator_AddBufferToRelease(Data_D3DResourceCreator, v1);
+	BSD3DResourceCreator_AddBufferToRelease(Data_D3DResourceCreator, vb);
 	}
 	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_48_BSGraphics(BSGraphics_DynamicLineShapeCache_pAlloc, apLineShape);
 	}
@@ -5766,15 +5766,15 @@ BSGraphics::ByteBuffer * BSGraphics::Renderer::CreateByteBuffer(unsigned int aDa
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a2 = (uint8_t *)apData;
-    uint8_t *v1;
+    uint8_t *buffer;
     struct { uint8_t f0[8]; uint32_t f1; uint32_t f2; uint8_t f3; } bufferCreationRequest;
 
     bufferCreationRequest.f1 = 2;
     bufferCreationRequest.f2 = aDataSize;
     bufferCreationRequest.f3 = BSD3DResourceCreator_bCreateBypassHeap;
-    v1 = ((uint8_t *)(((BSD3DResourceCreator *)(*(uint8_t **)(self + 0x18)))->AddBufferToCreate(*(BSD3DResourceCreator::BufferCreationRequest const *)(bufferCreationRequest.f0), (void const *)(a2))));
-    BSD3DResourceCreator_AddSRVToCreate_Buffer(*(uint8_t **)(BSGraphics_pData + 8),v1);
-    return (BSGraphics::ByteBuffer *)(v1);
+    buffer = ((uint8_t *)(((BSD3DResourceCreator *)(*(uint8_t **)(self + 0x18)))->AddBufferToCreate(*(BSD3DResourceCreator::BufferCreationRequest const *)(bufferCreationRequest.f0), (void const *)(a2))));
+    BSD3DResourceCreator_AddSRVToCreate_Buffer(*(uint8_t **)(BSGraphics_pData + 8),buffer);
+    return (BSGraphics::ByteBuffer *)(buffer);
 }
 }   // namespace ns_BSGraphics_Renderer_CreateByteBuffer
 
@@ -6227,11 +6227,11 @@ void Renderer::ReleaseTriShapeDataAccess(TriShapeDataAccess* apTSDA)
 	if (apTSDA->pQuery)
 	{
 	EnterCriticalSection(&k2590);
-	ID3D11Query* v0 = apTSDA->pQuery;
+	ID3D11Query* oldQuery = apTSDA->pQuery;
 	unsigned char r1 = BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_TryAdd(EventQueryPool, apTSDA->pQuery);
 	if (!(unsigned char)r1)
 	{
-	v0->Release();
+	oldQuery->Release();
 	}
 	BSGraphics_pImmediateContext->Unmap(apTSDA->pBuffer, 0);
 	apTSDA->pBuffer->Release();
@@ -6361,7 +6361,7 @@ uint64_t BSGraphics_Renderer_CreateStructuredBuffer(layout::BSGraphics_Renderer*
         uint8_t value7;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->Data.D3DResourceCreator);
+    const uint64_t d3DResourceCreator = reinterpret_cast<uint64_t>(self->Data.D3DResourceCreator);
     localState1.value4 = static_cast<uint32_t>(auiElementCount);
     localState1.value1 = static_cast<uint64_t>(0);
     localState1.value2 = static_cast<uint64_t>(0);
@@ -6369,7 +6369,7 @@ uint64_t BSGraphics_Renderer_CreateStructuredBuffer(layout::BSGraphics_Renderer*
     localState1.value6 = static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abCPUReadback)));
     localState1.value5 = static_cast<uint8_t>(abCreateUAV);
     localState1.value7 = static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abDynamic)));
-    const uint64_t callResult1 = BSD3DResourceCreator_AddStructuredBufferToCreate(value1, reinterpret_cast<uintptr_t>(&localState1), apData);
+    const uint64_t callResult1 = BSD3DResourceCreator_AddStructuredBufferToCreate(d3DResourceCreator, reinterpret_cast<uintptr_t>(&localState1), apData);
     return callResult1;
 }
 
@@ -18141,13 +18141,13 @@ public:
 void BSGraphics_CopyBuffer(ID3D11DeviceContext* apContext, Buffer* apDstBuffer, unsigned int aDstOffsetBytes, Arg3* apSrcBuffer, unsigned int aSrcOffsetBytes, unsigned int aSizeInBytes)
 {
 	D3D11_BOX box;
-	unsigned __int64 v0 = apDstBuffer->pBuffer;
+	unsigned __int64 buffer = apDstBuffer->pBuffer;
 	box.left = (unsigned int)aSrcOffsetBytes;
 	box.right = (unsigned int)aSrcOffsetBytes + (unsigned int)aSizeInBytes;
 	box.u4 = 0;
 	box.bottom = 1;
 	box.back = 1;
-	apContext->CopySubresourceRegion(v0, 0, (unsigned int)aDstOffsetBytes, 0, 0, apSrcBuffer->pBuffer, 0, &box);
+	apContext->CopySubresourceRegion(buffer, 0, (unsigned int)aDstOffsetBytes, 0, 0, apSrcBuffer->pBuffer, 0, &box);
 }
 }   // namespace ns_BSGraphics_CopyBuffer
 

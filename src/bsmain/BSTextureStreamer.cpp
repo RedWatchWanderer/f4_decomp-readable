@@ -10648,24 +10648,24 @@ void BSBTreeFile_BPTree_NewRoot_BSTextureStreamer(BSBTreeFile_BPTree* apThis, ID
 {
 	Local8 kLocal8;
 	Local20 uinewPage;
-	unsigned __int64 v0 = apThis->pFPol;
+	unsigned __int64 fPol = apThis->pFPol;
 	uinewPage.u0 = 0;
 	kLocal8.u0 = 0;
-	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &uinewPage);
+	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(fPol, &kLocal8, &uinewPage);
 	if ((unsigned char)allocatePage)
 	{
 	memcpy_s((void*)kLocal8.u0, 0x1000, apThis->pRoot, 0x1000);
-	Type4_8* v1 = apThis->pRoot;
+	Type4_8* root = apThis->pRoot;
 	unsigned __int64 v2 = uinewPage.u0;
-	if (v1)
+	if (root)
 	{
-	v1->u0 = arKey->uiFile;
-	v1->u4 = arKey->uiExt;
-	v1->u8 = arKey->uiDir;
+	root->u0 = arKey->uiFile;
+	root->u4 = arKey->uiExt;
+	root->u8 = arKey->uiDir;
 	}
-	v1->u990 = v2;
-	v1->u998 = auiRight;
-	v1->uffc = 1;
+	root->u990 = v2;
+	root->u998 = auiRight;
+	root->uffc = 1;
 	++apThis->uiDepth;
 	}
 }
@@ -11673,39 +11673,39 @@ void BSTextureStreamer_Manager_ScheduleList(int64_t self,int64_t *appList)
 
 {
 
-  int64_t value1;
+  int64_t newLowestRequest;
 
-  int64_t value2;
+  int64_t oldLowestRequest;
 
   uint8_t auStackX_10 [8];
 
-  value1 = *appList;
+  newLowestRequest = *appList;
 
-  while (value1 != 0) {
+  while (newLowestRequest != 0) {
 
-    *appList = *(int64_t *)(value1 + 0xb0);
+    *appList = *(int64_t *)(newLowestRequest + 0xb0);
 
-    *(uint64_t *)(value1 + 0xb0) = 0;
+    *(uint64_t *)(newLowestRequest + 0xb0) = 0;
 
-    value2 = *(int64_t *)(self + 0x98d98);
+    oldLowestRequest = *(int64_t *)(self + 0x98d98);
 
-    if ((value2 == 0) ||
+    if ((oldLowestRequest == 0) ||
 
-       ((((int64_t)*(int *)(value1 + 0x104) << 0x1c | (uint64_t)*(uint32_t *)(value1 + 0xec)) << 0x20 |
+       ((((int64_t)*(int *)(newLowestRequest + 0x104) << 0x1c | (uint64_t)*(uint32_t *)(newLowestRequest + 0xec)) << 0x20 |
 
-        (uint64_t)*(uint32_t *)(value1 + 0xf0)) <
+        (uint64_t)*(uint32_t *)(newLowestRequest + 0xf0)) <
 
-        (((int64_t)*(int *)(value2 + 0x104) << 0x1c | (uint64_t)*(uint32_t *)(value2 + 0xec)) << 0x20 |
+        (((int64_t)*(int *)(oldLowestRequest + 0x104) << 0x1c | (uint64_t)*(uint32_t *)(oldLowestRequest + 0xec)) << 0x20 |
 
-        (uint64_t)*(uint32_t *)(value2 + 0xf0)))) {
+        (uint64_t)*(uint32_t *)(oldLowestRequest + 0xf0)))) {
 
-      *(int64_t *)(self + 0x98d98) = value1;
+      *(int64_t *)(self + 0x98d98) = newLowestRequest;
 
     }
 
-    BSTIntrusiveRBTree_Insert_TextureRequest((uint64_t)(self + 0x98d90),(uint64_t)(value1),(uint64_t)(auStackX_10));
+    BSTIntrusiveRBTree_Insert_TextureRequest((uint64_t)(self + 0x98d90),(uint64_t)(newLowestRequest),(uint64_t)(auStackX_10));
 
-    value1 = *appList;
+    newLowestRequest = *appList;
 
   }
 

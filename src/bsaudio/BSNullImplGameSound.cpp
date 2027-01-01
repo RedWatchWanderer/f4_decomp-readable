@@ -108,10 +108,10 @@ uint64_t BSGameSound_Update();
 uint8_t BSNullImplGameSound_Update(uint64_t self)
 {
     BSGameSound_Update();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x94);
-    if (!((value2 & (1u << 11)) != 0)) {
-        if (!((value2 & (1u << 13)) != 0)) {
-            if (!((value2 & (1u << 12)) != 0)) {
+    const uint32_t soundTypeFlags = *reinterpret_cast<const uint32_t*>(self + 0x94);
+    if (!((soundTypeFlags & (1u << 11)) != 0)) {
+        if (!((soundTypeFlags & (1u << 13)) != 0)) {
+            if (!((soundTypeFlags & (1u << 12)) != 0)) {
                 *reinterpret_cast<uint32_t*>(self + 0x98) = (*reinterpret_cast<const uint32_t*>(self + 0x98) & 0xffffff7fu);
                 return 1;
             }

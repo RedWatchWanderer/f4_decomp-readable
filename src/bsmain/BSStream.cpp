@@ -2084,9 +2084,9 @@ uint64_t BSTScatterTableBase_RemoveAtImpl_char(uint64_t self, uint64_t aKey, uin
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aKey);
     BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), value1, BSCRC32::FORCE_CASE_NONE, 0);
     const uint32_t value3 = outputValue1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t table = *reinterpret_cast<const uint64_t*>(self + 0x20);
     outputValue2 = aValue;
-    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_char(self, value4, value3, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
+    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_char(self, table, value3, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
     return callResult2;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_char

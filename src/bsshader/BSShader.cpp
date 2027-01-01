@@ -185,8 +185,8 @@ uint64_t BSShader_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSShader_vftable_NiRefObject);
     *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSShader_vftable_BSReloadShaderI);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x110);
-    if (value3 == 0) {
+    const uint64_t fxpFilename = *reinterpret_cast<const uint64_t*>(self + 0x110);
+    if (fxpFilename == 0) {
         const uint64_t callResult1 = BSShader_DeleteShaders(self);
         const uint64_t callResult2 = BSTScatterTableBase_dtor_ComputeShader(self + 0xe8);
         const uint64_t callResult3 = BSTScatterTableBase_dtor_PixelShader(self + 0xb8);
@@ -197,7 +197,7 @@ uint64_t BSShader_dtor(uint64_t self)
         _InterlockedDecrement(&NiRefObject_ms_uiObjects);
         return reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     }
-    const uint64_t callResult1 = BSShaderManager_UnregisterShaderLoader(value3);
+    const uint64_t callResult1 = BSShaderManager_UnregisterShaderLoader(fxpFilename);
     const uint64_t callResult2 = BSShader_DeleteShaders(self);
     const uint64_t callResult3 = BSTScatterTableBase_dtor_ComputeShader(self + 0xe8);
     const uint64_t callResult4 = BSTScatterTableBase_dtor_PixelShader(self + 0xb8);
@@ -1142,11 +1142,11 @@ unsigned char BSGraphics_Renderer_SetShaders(__int64, __int64, __int64, __int64,
 
 unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsigned int auiHsID, unsigned int auiDsID, unsigned int auiPsID)
 {
-    __int64 v1005;
+    __int64 vertexShaderMapTable;
     __int64 v1006;
     __int64 v1008;
     __int64 v1009;
-    unsigned int v1010;
+    unsigned int vertexShaderMapSize;
     __int64 v1011;
     __int64 v1012;
     __int64 v1014;
@@ -1154,19 +1154,19 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     __int64 v1016;
     unsigned char v1017;
     __int64 v1018;
-    __int64 v1019;
-    unsigned int v1020;
+    __int64 hullShaderMapTable;
+    unsigned int hullShaderMapSize;
     __int64 v1021;
     __int64 v1022;
     __int64 v1023;
     __int64 v1025;
-    __int64 v1026;
-    unsigned int v1027;
+    __int64 domainShaderMapTable;
+    unsigned int domainShaderMapSize;
     __int64 v1028;
     __int64 v1029;
     __int64 v1031;
-    __int64 v1032;
-    unsigned int v1034;
+    __int64 pixelShaderMapTable;
+    unsigned int pixelShaderMapSize;
     __int64 v1035;
     __int64 v1036;
     __int64 v1038;
@@ -1183,18 +1183,18 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     __int64 t21;
     uint64_t hsFound;
     uint64_t dsFound;
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 72));
+    vertexShaderMapTable = (__int64)(*(__int64*)((char*)((__int64)(self)) + 72));
     v1006 = (unsigned int)((unsigned int)0);
     v1008 = (unsigned int)((unsigned int)(auiDsID));
     v1009 = (unsigned int)((unsigned int)(v1006));
     hsFound = v1006;
     dsFound = v1006;
-    if (v1005 != (__int64)0) {
-        v1010 = (unsigned int)(*(int*)((char*)(self) + 44));
+    if (vertexShaderMapTable != (__int64)0) {
+        vertexShaderMapSize = (unsigned int)(*(int*)((char*)(self) + 44));
         v1011 = (unsigned int)((unsigned int)(auiVsID));
-        v1012 = (unsigned int)(v1010 - (unsigned int)1);
+        v1012 = (unsigned int)(vertexShaderMapSize - (unsigned int)1);
         v1014 = (__int64)((__int64)(v1012 & v1011) << (unsigned char)4);
-        v1015 = (__int64)(v1014 + v1005);
+        v1015 = (__int64)(v1014 + vertexShaderMapTable);
         if (v1015 != (__int64)0) {
             if ((__int64)*(__int64*)((char*)(v1015) + 8) != v1009) {
                 LocalL:;
@@ -1218,15 +1218,15 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
         v1018 = (__int64)((__int64)(*(__int64*)BSShader_pCurrentVertexShader));
     }
     if ((unsigned int)(auiHsID) != (unsigned int)0) {
-        v1019 = (__int64)(*(__int64*)((char*)(self) + 120));
-        if (v1019 != (__int64)0) {
-            v1020 = (unsigned int)(*(int*)((char*)(self) + 92));
+        hullShaderMapTable = (__int64)(*(__int64*)((char*)(self) + 120));
+        if (hullShaderMapTable != (__int64)0) {
+            hullShaderMapSize = (unsigned int)(*(int*)((char*)(self) + 92));
             v1021 = (unsigned int)((unsigned int)(auiHsID));
-            v1022 = (unsigned int)(v1020 - (unsigned int)1);
+            v1022 = (unsigned int)(hullShaderMapSize - (unsigned int)1);
             v1023 = (__int64)(v1022 & v1021);
             t11 = (__int64)(v1023 << (int)1);
             t12 = (__int64)((__int64)(v1023 + t11) << (int)3);
-            v1009 = (__int64)(v1019 + t12);
+            v1009 = (__int64)(hullShaderMapTable + t12);
             if (v1009 != (__int64)0) {
                 if ((__int64)*(__int64*)((char*)(v1009) + 16) != v1006) {
                     LType:;
@@ -1246,14 +1246,14 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     v1025 = (__int64)((__int64)(*(__int64*)BSShader_pCurrentHullShader));
     L142891e7f:;
     if ((unsigned int)(v1008) != (unsigned int)0) {
-        v1026 = (__int64)(*(__int64*)((char*)(self) + 168));
-        if (v1026 != (__int64)0) {
-            v1027 = (unsigned int)(*(int*)((char*)(self) + 140));
-            v1028 = (unsigned int)(v1027 - (unsigned int)1);
+        domainShaderMapTable = (__int64)(*(__int64*)((char*)(self) + 168));
+        if (domainShaderMapTable != (__int64)0) {
+            domainShaderMapSize = (unsigned int)(*(int*)((char*)(self) + 140));
+            v1028 = (unsigned int)(domainShaderMapSize - (unsigned int)1);
             v1029 = (__int64)(v1028 & v1008);
             t20 = (__int64)(v1029 << (int)1);
             t21 = (__int64)((__int64)(v1029 + t20) << (int)3);
-            v1009 = (__int64)(v1026 + t21);
+            v1009 = (__int64)(domainShaderMapTable + t21);
             if (v1009 != (__int64)0) {
                 if ((__int64)*(__int64*)((char*)(v1009) + 16) != v1006) {
                     L142891eb0:;
@@ -1272,13 +1272,13 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     L142891eca:;
     v1031 = (__int64)((__int64)(*(__int64*)BSShader_pCurrentDomainShader));
     L142891ed1:;
-    v1032 = (__int64)(*(__int64*)((char*)(self) + 216));
-    if (v1032 == (__int64)0) goto L142891f4a;
-    v1034 = (unsigned int)(*(int*)((char*)(self) + 188));
+    pixelShaderMapTable = (__int64)(*(__int64*)((char*)(self) + 216));
+    if (pixelShaderMapTable == (__int64)0) goto L142891f4a;
+    pixelShaderMapSize = (unsigned int)(*(int*)((char*)(self) + 188));
     v1035 = (unsigned int)((int)(auiPsID));
-    v1036 = (unsigned int)(v1034 - (unsigned int)1);
+    v1036 = (unsigned int)(pixelShaderMapSize - (unsigned int)1);
     v1038 = (__int64)((__int64)(v1036 & v1035) << (unsigned char)4);
-    v1009 = (__int64)(v1038 + v1032);
+    v1009 = (__int64)(v1038 + pixelShaderMapTable);
     if (v1009 == (__int64)0) goto L142891f4a;
     if ((__int64)*(__int64*)((char*)(v1009) + 8) == v1006) goto L142891f4a;
     do {

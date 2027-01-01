@@ -87,9 +87,9 @@ struct BSPathingNode {
 extern "C" BSPathingNode* BSPathingNode_ctor_BSPathingLocation_NiPoint3(BSPathingNode* self, void* arLocation, const NiPoint3& arTangent)
 {
     BSPathingLocation_ctor_2(self);
-    uint32_t v0 = arTangent.x;
+    uint32_t tangentX = arTangent.x;
     self->spActionAtNode = nullptr;
-    self->Tangent_x = v0;
+    self->Tangent_x = tangentX;
     self->Tangent_y = arTangent.y;
     self->Tangent_z = arTangent.z;
     self->Location_uiClientData = 0;
@@ -484,8 +484,8 @@ void BSPathingNode::SetTeleportDoor(BSTSmartPointer_BSPathingDoor* aspDoor)
     BSPathingLocation_ctor(markerLoc, aspDoor);
     if (aspDoor->pPtr != 0)
     {
-        unsigned char result2 = aspDoor->pPtr->GetThisSideDoorLoc(markerLoc);
-        if (result2 != 0)
+        unsigned char thisSideDoorLoc = aspDoor->pPtr->GetThisSideDoorLoc(markerLoc);
+        if (thisSideDoorLoc != 0)
         {
             BSPathingLocation_SetLocation(this, markerLoc);
         }
@@ -493,11 +493,11 @@ void BSPathingNode::SetTeleportDoor(BSTSmartPointer_BSPathingDoor* aspDoor)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        void* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
-        Object4* value7 = (Object4*)result5;
-        if (result5 != 0)
+        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+        Object4* value7 = (Object4*)memory;
+        if (memory != 0)
         {
-            Object4* result6 = (Object4*)(MovementMessageActivateDoor_ctor(result5, aspDoor));
+            Object4* result6 = (Object4*)(MovementMessageActivateDoor_ctor(memory, aspDoor));
             value7 = result6;
         }
         if (value7 != (void*)spActionAtNode)

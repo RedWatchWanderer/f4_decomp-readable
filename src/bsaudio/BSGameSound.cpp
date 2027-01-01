@@ -241,19 +241,19 @@ __int64 FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(__int64, _
 int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int value4, __int64 obj, const char* apDebugID)
 {
     unsigned int uiprevCue;
-    unsigned int value6;
+    unsigned int size;
     unsigned int value7;
     unsigned int result;
     __int64 bSTArrayHeapAllocator;
     __int64 value9;
     uiprevCue = value3;
-    value6 = *(int*)(obj + 0x10);
+    size = *(int*)(obj + 0x10);
     value7 = value;
     result = value4;
-    if (value6 != 0) {
+    if (size != 0) {
         bSTArrayHeapAllocator = FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(obj, (__int64)&value);
         if ((unsigned int)bSTArrayHeapAllocator == -1) {
-            value9 = value6 + -1;
+            value9 = size + -1;
         } else {
             if ((unsigned int)bSTArrayHeapAllocator == 0) goto done;
             value9 = (unsigned int)bSTArrayHeapAllocator + -1;
@@ -776,8 +776,8 @@ void BSGameSound_UnPause(BSGameSound* self, uint64_t abFromCategory)
     if (!(static_cast<uint8_t>(abFromCategory) != 0)) {
         self->uiStateFlags = (self->uiStateFlags & 0xfff7ffffu);
     }
-    const uint32_t value231 = self->uiStateFlags;
-    if (!((static_cast<uint8_t>((value231 >> 9)) & 1) == 0)) {
+    const uint32_t stateFlags = self->uiStateFlags;
+    if (!((static_cast<uint8_t>((stateFlags >> 9)) & 1) == 0)) {
         if (static_cast<uint8_t>(abFromCategory) == 0) {
             const uint64_t value501 = reinterpret_cast<uint64_t>(self->pCategory);
             if (value501 == 0) {
@@ -789,7 +789,7 @@ void BSGameSound_UnPause(BSGameSound* self, uint64_t abFromCategory)
                 }
             }
         } else {
-            if (!((static_cast<uint8_t>((value231 >> 0x13)) & 1) != 0)) {
+            if (!((static_cast<uint8_t>((stateFlags >> 0x13)) & 1) != 0)) {
                 const uint64_t value501 = reinterpret_cast<uint64_t>(self->pCategory);
                 if (value501 == 0) {
                     reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();

@@ -330,9 +330,9 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, char*, char*, char
 void BSGFxObject_Invoke(char* self, char* name, char* presult)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
-    char* value3 = *reinterpret_cast<char**>(self);
+    char* objectInterface = *reinterpret_cast<char**>(self);
     bool value5 = (value1 & 0x8f) == 0xA;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(value3, *reinterpret_cast<char**>((self + 0x10)), presult, name, 0, 0, value5);
+    Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, *reinterpret_cast<char**>((self + 0x10)), presult, name, 0, 0, value5);
 }
 
 // @f4 0x1420f0ae0  bsmenu/components/BSGFxObject.cpp:322

@@ -2895,14 +2895,14 @@ void BSScript_Internal_WritableStringTable_dtor(WritableStringTable* apArg1)
     void* value9 = apArg1->spStringTable;
     if (apArg1->spStringTable != 0)
     {
-        void* value5 = apArg1->spStringTable;
+        void* oldStringTable = apArg1->spStringTable;
         BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(apArg1->spStringTable);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
-        value9 = value5;
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldStringTable, 0);
+        value9 = oldStringTable;
     }
 }
 }   // namespace ns_BSScript_Internal_WritableStringTable_dtor
@@ -3477,10 +3477,10 @@ void BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(Object*, unsig
 
 Object* BSScript_Internal_AttachedScript_operator_assign(Object* apThis, BSScript_Internal_AttachedScript* apArg1)
 {
-	unsigned __int64 v0 = apArg1->uiPtrAndFlagsStorage;
+	unsigned __int64 ptrAndFlagsStorage = apArg1->uiPtrAndFlagsStorage;
 	apThis->u0 = apThis->u0 & 0xfffffffffffffffe;
-	BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(apThis, v0 & 0xfffffffffffffffe);
-	apThis->u0 = v0;
+	BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(apThis, ptrAndFlagsStorage & 0xfffffffffffffffe);
+	apThis->u0 = ptrAndFlagsStorage;
 	return apThis;
 }
 }   // namespace ns_BSScript_Internal_AttachedScript_operator_assign

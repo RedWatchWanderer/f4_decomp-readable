@@ -471,10 +471,10 @@ public:
 uint64_t BShkbHkxDB_StreamAdaptor_read(uint64_t self, uint64_t apBuf, uint64_t aiBytes)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xc);
+    const uint64_t stream = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(stream + 0xc);
     if (!((value2 & 1) != 0)) {
-        reinterpret_cast<DispatchInterface_1e*>(value1)->DoRead(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))), reinterpret_cast<uintptr_t>(&outputValue1));
+        reinterpret_cast<DispatchInterface_1e*>(stream)->DoRead(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))), reinterpret_cast<uintptr_t>(&outputValue1));
         const uint64_t value5 = outputValue1;
         *reinterpret_cast<uint64_t*>(self + 0x18) = (*reinterpret_cast<const uint64_t*>(self + 0x18) + value5);
         return value5;

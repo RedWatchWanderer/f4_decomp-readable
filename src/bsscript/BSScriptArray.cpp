@@ -1187,11 +1187,11 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_GetErrorMsg(Object
         unsigned char tmp[1024];
         if (sub->pData == BSFixedString_QEmptyString_empty)
         {
-            Object3* value4 = apArg1->Functor;
-            void* result3 = apArg1->Functor->aSaveLoadInterface->GetSaveHandleForArray(apArg1->Functor->apArrayToLoad->m0);
-            BSsprintf_char_uint64(tmp, 0x400, "Failed to read element data for element %u in array 0x%016llX from save", value4->uicurElement->m0, result3);
+            Object3* functor = apArg1->Functor;
+            void* saveHandle = apArg1->Functor->aSaveLoadInterface->GetSaveHandleForArray(apArg1->Functor->apArrayToLoad->m0);
+            BSsprintf_char_uint64(tmp, 0x400, "Failed to read element data for element %u in array 0x%016llX from save", functor->uicurElement->m0, saveHandle);
             BSFixedString_operator_shl(sub, tmp);
-            value8 = value4;
+            value8 = functor;
         }
     }
     BSFixedString_operator_assign(arMessage, sub);
@@ -1267,11 +1267,11 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_GetErrorMsg(Object
         unsigned char tmp[1024];
         if (sub->pData == BSFixedString_QEmptyString_empty)
         {
-            Object3* value4 = apArg1->Functor;
-            void* result3 = apArg1->Functor->aSaveLoadInterface->GetSaveHandleForArray(apArg1->Functor->__this);
-            BSsprintf_char_uint64(tmp, 0x400, "Failed to write element %u on array 0x%016llX to save game", value4->uicurElement->m0, result3);
+            Object3* functor = apArg1->Functor;
+            void* saveHandle = apArg1->Functor->aSaveLoadInterface->GetSaveHandleForArray(apArg1->Functor->__this);
+            BSsprintf_char_uint64(tmp, 0x400, "Failed to write element %u on array 0x%016llX to save game", functor->uicurElement->m0, saveHandle);
             BSFixedString_operator_shl(sub, tmp);
-            value8 = value4;
+            value8 = functor;
         }
     }
     BSFixedString_operator_assign(arMessage, sub);

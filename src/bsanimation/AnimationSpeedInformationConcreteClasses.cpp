@@ -2843,17 +2843,17 @@ template const NiPoint2& BSTArray<NiPoint2, BSTArrayHeapAllocator>::GetFirst() c
 // @f4 0x1416f2ad0  bscore/BSTArray.inl:537
 uint64_t BSTArray_GetLast_float(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    return value2 + (static_cast<uint64_t>((value1 - 1)) * 8);
+    const uint32_t size = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t buffer = *reinterpret_cast<const uint64_t*>(self);
+    return buffer + (static_cast<uint64_t>((size - 1)) * 8);
 }
 
 // @f4 0x1416f2ae0  bscore/BSTArray.inl:537
 uint64_t BSTArray_GetLast_BSTSmartPointer(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    return value2 + (static_cast<uint64_t>((value1 - 1)) * 8);
+    const uint32_t size = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t buffer = *reinterpret_cast<const uint64_t*>(self);
+    return buffer + (static_cast<uint64_t>((size - 1)) * 8);
 }
 
 // @f4 0x1416f2af0  bscore/BSTArray.inl:537
@@ -2936,11 +2936,11 @@ uint64_t BSTArray_InsertUninitialized_AnimationSpeedInformationTypes(uint64_t se
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint64_t buffer = *reinterpret_cast<const uint64_t*>(self);
     localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 8);
+    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), buffer, allocSize, static_cast<uint32_t>(aiIndex), 8);
     return callResult1;
 }
 

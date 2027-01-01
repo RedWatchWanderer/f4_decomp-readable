@@ -3348,16 +3348,16 @@ uint64_t BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(uint6
 void bhkCharacterController_HoldCollisionObjectResources(uint64_t self, uint64_t apDeferredReleaseColObjs)
 {
     if (!(apDeferredReleaseColObjs == 0)) {
-        const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self + 0x390);
-        if (!(value281 == 0)) {
+        const uint64_t supportBody = *reinterpret_cast<const uint64_t*>(self + 0x390);
+        if (!(supportBody == 0)) {
             BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(apDeferredReleaseColObjs, self + 0x390);
         }
-        const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
-        if (!(value491 == 0)) {
+        const uint64_t bumpedBody = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
+        if (!(bumpedBody == 0)) {
             BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(apDeferredReleaseColObjs, self + 0x3a0);
         }
-        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(self + 0x3a8);
-        if (!(value701 == 0)) {
+        const uint64_t bumpedCharCollisionObject = *reinterpret_cast<const uint64_t*>(self + 0x3a8);
+        if (!(bumpedCharCollisionObject == 0)) {
             BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(apDeferredReleaseColObjs, self + 0x3a8);
         }
     }
@@ -7764,13 +7764,13 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpBSMoveLimitModifier_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   BSTSingletonSDMBase_pinstanceS_hknpBSMoveLimitModifier = 0;
   *argument1 = reinterpret_cast<uint64_t>(hknpModifier_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

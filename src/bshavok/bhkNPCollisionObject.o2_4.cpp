@@ -60,16 +60,16 @@ void bhkNPCollisionObject_CopyMembers(layout::bhkNPCollisionObject* self, layout
     bhkPhysicsSystem* value371 = self->spSystem.m_pObject;
     if (!(value371 == 0)) {
         const uint64_t callResult521 = reinterpret_cast<DispatchInterface_34*>(value371)->CreateClone(arCloneData);
-        bhkPhysicsSystem* value581 = apDest->spSystem.m_pObject;
-        if (!(reinterpret_cast<uint64_t>(value581) == callResult521)) {
+        bhkPhysicsSystem* oldSystem = apDest->spSystem.m_pObject;
+        if (!(reinterpret_cast<uint64_t>(oldSystem) == callResult521)) {
             if (!(callResult521 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult521)->value);
             }
             apDest->spSystem.m_pObject = reinterpret_cast<bhkPhysicsSystem*>(callResult521);
-            if (!(value581 == 0)) {
-                const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value581)->value));
+            if (!(oldSystem == 0)) {
+                const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldSystem)->value));
                 if (!(atomicValue851 != 0)) {
-                    reinterpret_cast<DispatchInterface_5e*>(value581)->DeleteThis();
+                    reinterpret_cast<DispatchInterface_5e*>(oldSystem)->DeleteThis();
                 }
             }
         }

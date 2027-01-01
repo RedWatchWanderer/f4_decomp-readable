@@ -666,13 +666,13 @@ void MovementTweenerAgentTargetPosAndVel::SetCorrection(const NiPoint3& arGoalLo
     EndRotSpeed_x = arEndRotSpeed->x;
     EndRotSpeed_y = arEndRotSpeed->y;
     (&EndRotSpeed_z)[0] = arEndRotSpeed->z;
-    IMovementState* value2 = pMovementState;
+    IMovementState* movementState = pMovementState;
     fStartTime = afStartTime;
     fEndTime = afEndTime;
     fStartTimeRotate = afStartRotatetime;
     fEndTimeRotate = afEndRotateTime;
     fClipTime = afClipTime;
-    value2->DoGetLocation(&m30, arGoalRotation, arEndVelocity);
+    movementState->DoGetLocation(&m30, arGoalRotation, arEndVelocity);
     pMovementState->DoGetEulerAngles(&m3c);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_SetCorrection

@@ -487,24 +487,24 @@ public:
 
 void SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<char*>(self) + 0x1d0);
-    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
-    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value171 + 0x78);
-    if (!(value241 == value101)) {
-        if (!(value101 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value101)->value);
+    const uint64_t textureSet = *reinterpret_cast<const uint64_t*>(reinterpret_cast<char*>(self) + 0x1d0);
+    const uint64_t oldMaterial = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
+    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(oldMaterial + 0x78);
+    if (!(value241 == textureSet)) {
+        if (!(textureSet == 0)) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(textureSet)->value);
         }
-        *reinterpret_cast<uint64_t*>(value171 + 0x78) = value101;
+        *reinterpret_cast<uint64_t*>(oldMaterial + 0x78) = textureSet;
         if (!(value241 == 0)) {
             const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value241)->value));
             if (!(atomicValue541 != 0)) {
-                reinterpret_cast<NiRefObject*>(value241)->DeleteThis(apShaderProp, value171);
+                reinterpret_cast<NiRefObject*>(value241)->DeleteThis(apShaderProp, oldMaterial);
             }
         }
     }
     const uint64_t value661 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
-    const uint32_t value701 = self->eClampMode;
-    *reinterpret_cast<uint32_t*>(value661 + 0x70) = value701;
+    const uint32_t clampMode = self->eClampMode;
+    *reinterpret_cast<uint32_t*>(value661 + 0x70) = clampMode;
 }
 }   // namespace ns_BSShaderData_SetupTexturesLightingShader
 
@@ -2210,7 +2210,7 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
     int64_t *v2;
     uint32_t v3;
     int v4;
-    uint8_t *v5;
+    uint8_t *geometry;
     uint8_t *v6;
     uint8_t *this_00;
     uint8_t *this_01;
@@ -2232,8 +2232,8 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
                 ((BSShaderData *)(self))->SetupDataLightingShader((BSLightingShaderProperty *)(this_00));
                 ((BSShaderData *)(self))->SetupTexturesLightingShader((BSLightingShaderProperty *)(this_00));
                 ((BSLightingShaderProperty *)(this_00))->LoadTextureSet(0);
-                v5 = (uint8_t *)((BSGeometry *)a1)->IsGeometry();
-                ((BSLightingShaderProperty *)(this_00))->MakeValidForRendering((BSGeometry *)(v5));
+                geometry = (uint8_t *)((BSGeometry *)a1)->IsGeometry();
+                ((BSLightingShaderProperty *)(this_00))->MakeValidForRendering((BSGeometry *)(geometry));
                 v2 = *(int64_t **)(this_00 + 0x58);
                 if ((v2 != (int64_t *)0x0) && (v4 = ((BSShaderMaterial *)v2)->GetFeature(), v4 == 1)) {
                     if (self[0xa3] != (uint8_t)0x0) {

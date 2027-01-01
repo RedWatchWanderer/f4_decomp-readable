@@ -31,19 +31,19 @@ NiObject* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 a
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
-	NiObject* v0;
+	NiObject* result;
 	if (r1)
 	{
 	BSRangeNode_ctor(r1);
 	r1->pVtable = BSDamageStage_vftable;
-	v0 = r1;
+	result = r1;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	BSRangeNode_CopyMembers(auiArg0, v0, arCloneData);
-	return v0;
+	BSRangeNode_CopyMembers(auiArg0, result, arCloneData);
+	return result;
 }
 }   // namespace ns_BSDamageStage_CreateClone
 

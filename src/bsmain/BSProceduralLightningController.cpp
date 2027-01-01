@@ -1003,15 +1003,15 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
     __int64 v1020;
     __int64 v1021;
     __int64 v1022;
-    __int64 v1054;
-    unsigned int v1055;
+    __int64 cloneMapTable;
+    unsigned int cloneMapSize;
     __int64 v1056;
     int v_lh0;
     __int64 v1057;
     __int64 v1058;
     __int64 v1060;
     __int64 v1065;
-    __int64 v1066;
+    __int64 target;
     __int64 v1072;
     __int64 v1081;
     __int64 v1082;
@@ -1040,15 +1040,15 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
         v1021 = (__int64)(v1021 - (__int64)1);
     } while (v1021 != (__int64)0);
     BSCRC32_GenerateCRC_uint64((__int64)(&v_lh0), (__int64)(v1006), (int)((int)(0)));
-    v1054 = (__int64)(*(__int64*)((char*)(arCloning) + 40));
-    if (v1054 != (__int64)0) {
-        v1055 = (unsigned int)(*(int*)((char*)(arCloning) + 12));
+    cloneMapTable = (__int64)(*(__int64*)((char*)(arCloning) + 40));
+    if (cloneMapTable != (__int64)0) {
+        cloneMapSize = (unsigned int)(*(int*)((char*)(arCloning) + 12));
         v1056 = (unsigned int)(v_lh0);
-        v1057 = (unsigned int)(v1055 - (unsigned int)1);
+        v1057 = (unsigned int)(cloneMapSize - (unsigned int)1);
         v1058 = (__int64)(v1057 & v1056);
         t9 = (__int64)(v1058 << (int)1);
         t10 = (__int64)((__int64)(v1058 + t9) << (int)3);
-        v1060 = (__int64)(v1054 + t10);
+        v1060 = (__int64)(cloneMapTable + t10);
         if (v1060 != (__int64)0 && (__int64)*(__int64*)((char*)(v1060) + 16) != v1021) {
             while ((__int64)*(__int64*)((char*)(v1060)) != v1006) {
                 v1060 = (__int64)(*(__int64*)((char*)(v1060) + 16));
@@ -1059,10 +1059,10 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
             if (hold16(v1060).p != (__int64)0) {
                 v1065 = (__int64)(*(__int64*)((char*)(v1060) + 8));
                 if (v1065 != (__int64)0 && (__int64)*(__int64*)((char*)(v1065) + 56) != (__int64)0) {
-                    v1066 = (__int64)(*(__int64*)((char*)(v1006) + 56));
-                    if (v1066 != (__int64)0) {
-                        (*(__int64*)((char*)(v1066)));
-                        v1072 = (__int64)((vc1*)(v1066))->IsNode((__int64)(v1054));
+                    target = (__int64)(*(__int64*)((char*)(v1006) + 56));
+                    if (target != (__int64)0) {
+                        (*(__int64*)((char*)(target)));
+                        v1072 = (__int64)((vc1*)(target))->IsNode((__int64)(cloneMapTable));
                         if (v1072 != (__int64)0 && (unsigned short)*(unsigned short*)((char*)(v1072) + 306) > (unsigned short)0) {
                             v1081 = (__int64)(*(__int64*)((char*)(v1072) + 296));
                             v1082 = (__int64)(*(__int64*)((char*)(v1081)));

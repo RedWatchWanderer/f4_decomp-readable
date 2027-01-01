@@ -623,9 +623,9 @@ void BSResource_RegisterArchive2(uint64_t apNameText, uint64_t apOptionalStart)
     LocalHelperState1 locs;
     locs.value3 = apOptionalStart;
     locs.value1 = reinterpret_cast<uintptr_t>(BSResource_LocationTree_vftable);
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
+    const uint64_t globalPaths = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
     locs.value2 = 0;
-    locs.value4 = value3;
+    locs.value4 = globalPaths;
     BSResource_Archive2_Register(apNameText, reinterpret_cast<uintptr_t>(&locs));
     const uint8_t value22 = locs.value2;
     locs.value1 = reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
@@ -2615,18 +2615,18 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor(__int64 obj, 
 {
     __int64 ptr;
     __int64 result;
-    __int64 ptr2;
-    __int64 value2;
+    __int64 rhs;
+    __int64 traverser;
     ptr = *(__int64*)(obj + 0x10);
     result = 0;
     if (ptr != 0) {
         result = ((Location*)ptr)->DoGetInfo(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
         if ((unsigned int)result == 0) return result;
     }
-    ptr2 = *(__int64*)(obj + 0x18);
-    if (ptr2 != 0) {
-        value2 = *(__int64*)(arFunctor + 8);
-        result = ((VObject2*)ptr2)->Unk_07(apPath, *(__int64*)arFunctor, value2);
+    rhs = *(__int64*)(obj + 0x18);
+    if (rhs != 0) {
+        traverser = *(__int64*)(arFunctor + 8);
+        result = ((VObject2*)rhs)->Unk_07(apPath, *(__int64*)arFunctor, traverser);
     }
     return result;
 }
@@ -2812,7 +2812,7 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int
 {
     __int64 ptr;
     __int64 result;
-    __int64 ptr2;
+    __int64 rhs;
     __int64 value2;
     ptr = *(__int64*)(obj + 0x10);
     result = 0;
@@ -2820,10 +2820,10 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int
         result = ((Location*)ptr)->DoGetInfo(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
         if ((unsigned int)result == 0) return result;
     }
-    ptr2 = *(__int64*)(obj + 0x18);
-    if (ptr2 != 0) {
+    rhs = *(__int64*)(obj + 0x18);
+    if (rhs != 0) {
         value2 = *(__int64*)(arFunctor + 8);
-        result = ((VObject2*)ptr2)->Unk_06(apPath, *(__int64*)arFunctor, value2);
+        result = ((VObject2*)rhs)->Unk_06(apPath, *(__int64*)arFunctor, value2);
     }
     return result;
 }
@@ -4377,7 +4377,7 @@ uint64_t BSResource_LocationTree_DoGetInfo_Location(LocationTree* self,uint64_t 
 
 {
 
-  Location* value1;
+  Location* rhs;
 
   uint64_t value2;
 
@@ -4391,11 +4391,11 @@ uint64_t BSResource_LocationTree_DoGetInfo_Location(LocationTree* self,uint64_t 
 
   }
 
-  value1 = self->pRhs;
+  rhs = self->pRhs;
 
-  if (value1 != 0) {
+  if (rhs != 0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(arResult), (uint64_t)(arpLocation));
+    value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(rhs) + 0x30)))((uint64_t)(rhs), (uint64_t)(apPath), (uint64_t)(arResult), (uint64_t)(arpLocation));
 
   }
 
@@ -4539,29 +4539,29 @@ uint64_t BSResource_LocationTree_DoTraversePrefix(LocationTree* self,uint64_t ap
 
 {
 
-  Location* value1;
+  Location* rhs;
 
-  uint64_t value2;
+  uint64_t result;
 
-  value2 = 0;
+  result = 0;
 
   if ((self->pLhs != 0) &&
 
-     (value2 = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(self->pLhs) + 0x28)))(), (int)value2 == 0)) {
+     (result = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(self->pLhs) + 0x28)))(), (int)result == 0)) {
 
-    return value2;
-
-  }
-
-  value1 = self->pRhs;
-
-  if (value1 != 0) {
-
-    value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x28)))((uint64_t)(value1), (uint64_t)(apPrefix), (uint64_t)(arTraverser));
+    return result;
 
   }
 
-  return value2;
+  rhs = self->pRhs;
+
+  if (rhs != 0) {
+
+    result = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(rhs) + 0x28)))((uint64_t)(rhs), (uint64_t)(apPrefix), (uint64_t)(arTraverser));
+
+  }
+
+  return result;
 
 }
 }   // namespace ns_BSResource_LocationTree_DoTraversePrefix
@@ -5753,9 +5753,9 @@ uint64_t BSTScatterTableBase_RemoveAtImpl_IEntryDB(uint64_t self, uint64_t aKey,
 {
     uint64_t outputValue1;
     outputValue1 = aValue;
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aKey);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0xc18);
-    const uint64_t callResult1 = BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(self, value3, value2, aKey, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint32_t key = *reinterpret_cast<const uint32_t*>(aKey);
+    const uint64_t table = *reinterpret_cast<const uint64_t*>(self + 0xc18);
+    const uint64_t callResult1 = BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(self, table, key, aKey, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 

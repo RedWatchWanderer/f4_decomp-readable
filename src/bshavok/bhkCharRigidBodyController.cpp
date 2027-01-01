@@ -579,12 +579,12 @@ void bhkCharRigidBodyController::BetweenPhysicsCollideAndSolve(void* arCollideOu
         if (pbhkWorld->spWorldNP != 0)
         {
             void* pnpWorld = pbhkWorld->spWorldNP;
-            void* value5 = CharRigidBody_spCharRigidObject;
+            void* charRigidObject = CharRigidBody_spCharRigidObject;
             newContactPointsA.m_data = 0;
             newContactPointsA.m_size = 0;
             newContactPointsA.m_capacityAndFlags = 0x80000000;
-            bhkCharRigidBodyController_PostCollide(this, value5, arCollideOut, &newContactPointsA, apDeferredReleaseColObjs);
-            hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve(value5, pnpWorld, arCollideOut, &newContactPointsA);
+            bhkCharRigidBodyController_PostCollide(this, charRigidObject, arCollideOut, &newContactPointsA, apDeferredReleaseColObjs);
+            hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve(charRigidObject, pnpWorld, arCollideOut, &newContactPointsA);
             newContactPointsA.m_size = 0;
             if ((int)newContactPointsA.m_capacityAndFlags >= 0)
             {
@@ -1613,15 +1613,15 @@ bool bhkCharRigidBodyController_SetShapeImpl(bhkCharRigidBodyController* apArg1,
         if (result2->m_shape != apShape)
         {
             apArg1->GetBodyIdImpl(&tmp);
-            Object3* value4 = apArg1->CharRigidBody_spCharRigidObject;
+            Object3* charRigidObject = apArg1->CharRigidBody_spCharRigidObject;
             cmd.m_sizePaddedTo16 = 0x20;
             *(uint32_t*)cmd.m2Parts = 0x140100;
             cmd.m_shape = apShape;
             cmd.m_bodyId = tmp;
-            Object3* value5 = value4;
-            if (value4 != 0)
+            Object3* value5 = charRigidObject;
+            if (charRigidObject != 0)
             {
-                value5 = (Object3*)value4->m20;
+                value5 = (Object3*)charRigidObject->m20;
             }
             hkPrimaryCommandDispatcher_exec(value5->m598, &cmd);
             return true;

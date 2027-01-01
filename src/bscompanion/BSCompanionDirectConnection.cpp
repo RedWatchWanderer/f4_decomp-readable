@@ -140,8 +140,8 @@ void BSCompanionDirectConnection_ReceiveCore(uint64_t self, uint64_t apData, uin
 {
     uint32_t outputValue1;
     reinterpret_cast<BSCompanionSocket*>((self + 0x98))->Receive(reinterpret_cast<uintptr_t>(&outputValue1), apData, aLength, arBytesReceived);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arBytesReceived);
-    if (value3 <= 0) {
+    const uint64_t bytesReceived = *reinterpret_cast<const uint64_t*>(arBytesReceived);
+    if (bytesReceived <= 0) {
         return;
     }
     const uint32_t value4 = outputValue1;

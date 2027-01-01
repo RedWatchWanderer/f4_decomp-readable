@@ -449,8 +449,8 @@ extern unsigned char BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[]
 
 void BSEffectShaderPropertyFloatController_GetTargetFloatValue(BSEffectShaderPropertyFloatController* self, uint64_t fValue)
 {
-    const uint32_t value1 = self->uiType;
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BSEffectShaderPropertyFloatController_uiFloatOffsetTableA) + (static_cast<uint64_t>(value1) * 4));
+    const uint32_t type = self->uiType;
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BSEffectShaderPropertyFloatController_uiFloatOffsetTableA) + (static_cast<uint64_t>(type) * 4));
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self->m_pkTarget) + 0x58);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4 + (static_cast<uint64_t>(value2) * 4));
     *reinterpret_cast<uint32_t*>(fValue) = value5;

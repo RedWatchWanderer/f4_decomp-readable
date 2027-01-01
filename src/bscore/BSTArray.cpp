@@ -381,14 +381,14 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void BSTAlignedHeapArrayAllocatorBase::Deallocate()
 {
-	unsigned __int64 buffer = pBuffer;
-	if (buffer)
+	unsigned __int64 oldBuffer = pBuffer;
+	if (oldBuffer)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)buffer, true);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldBuffer, true);
 	pBuffer = 0;
 	iAllocSize = 0;
 	return;

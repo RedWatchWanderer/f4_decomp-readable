@@ -739,9 +739,9 @@ void BSTScatterTableBase_dtor_short_BSTScatterTableHeapAllocator(BSTScatterTable
         void* value6 = apArg1->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value5 = apArg1->pTable;
+            void* table = apArg1->pTable;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            value6 = value5;
+            value6 = table;
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value6, 0);
 
@@ -909,8 +909,8 @@ void* hkbnpRagdollSkeletonRemapData_scalar_deleting_dtor(hkbnpRagdollSkeletonRem
         {
             value2 = apArg1->ma;
         }
-        Object2* result2 = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        result2->m58->blockFree(apArg1, value2);
+        Object2* memoryRouter = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        memoryRouter->m58->blockFree(apArg1, value2);
         value5 = value2;
     }
     return apArg1;

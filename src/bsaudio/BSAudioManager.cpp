@@ -2238,7 +2238,7 @@ void BSReadWriteLock_UnlockRead(__int64);
 int BSAudioManager_IsValid(__int64 self)
 {
     unsigned int multisoundMasterID;
-    __int64 v1048;
+    __int64 soundStateMapTable;
     unsigned int v1049;
     __int64 v1050;
     int v_lh0;
@@ -2252,15 +2252,15 @@ int BSAudioManager_IsValid(__int64 self)
     multisoundMasterID = (int)BSAudioManager_GetMultisoundMasterID();
     BSReadWriteLock_LockForRead((__int64)(StateMapRWLock));
     BSCRC32_GenerateCRC_2((__int64)(&v_lh0), (int)((int)(multisoundMasterID)), (int)((int)(0)));
-    v1048 = (__int64)(*(__int64*)((char*)(self) + 128));
-    if (v1048 != (__int64)0) {
+    soundStateMapTable = (__int64)(*(__int64*)((char*)(self) + 128));
+    if (soundStateMapTable != (__int64)0) {
         v1049 = (unsigned int)(*(int*)((char*)(self) + 100));
         v1050 = (unsigned int)(v_lh0);
         v1051 = (unsigned int)(v1049 - (unsigned int)1);
         v1041 = (__int64)(v1051 & v1050);
         t6 = (__int64)(v1041 << (int)1);
         t7 = (__int64)((__int64)(v1041 + t6) << (int)3);
-        v1053 = (__int64)(v1048 + t7);
+        v1053 = (__int64)(soundStateMapTable + t7);
         if (v1053 != (__int64)0 && (__int64)*(__int64*)((char*)(v1053) + 16) != (__int64)0) {
             do {
                 if ((int)*(int*)((char*)(v1053)) == (int)(multisoundMasterID)) {

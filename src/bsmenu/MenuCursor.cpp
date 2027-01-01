@@ -266,13 +266,13 @@ uint64_t MenuCursor_SetCursorPos(float, uint32_t, uint32_t);
 
 void MenuCursor_SetCursorConstraints(MenuCursor* self, float afLeftPct, float afRightPct, float afTopPct, float afBottomPct)
 {
-    const uint32_t value1 = self->iCursorPosY;
-    const uint32_t value2 = self->iCursorPosX;
+    const uint32_t cursorPosY = self->iCursorPosY;
+    const uint32_t cursorPosX = self->iCursorPosX;
     self->fLeftConstraintPct = afLeftPct;
     self->fRightConstraintPct = afRightPct;
     self->fTopConstraintPct = afTopPct;
     self->fBottomConstraintPct = afBottomPct;
-    MenuCursor_SetCursorPos(afBottomPct, value2, value1);
+    MenuCursor_SetCursorPos(afBottomPct, cursorPosX, cursorPosY);
 }
 
 // @f4 0x142113d70  bsmenu/MenuCursor.cpp:119

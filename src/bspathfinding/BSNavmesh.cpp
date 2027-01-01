@@ -10007,9 +10007,9 @@ unsigned char ArrayEqualFunctor_operator_call_BSNavmeshClosedDoorInfo(void* apAr
 {
     Object4* value = arOne->spDoor;
     int result = arTwo->spDoor->GetNumericID(arOne, arTwo);
-    int result2 = value->GetNumericID();
+    int numericID = value->GetNumericID();
     unsigned char value4;
-    if (result == result2 && arTwo->iTriangleIndex == arOne->iTriangleIndex)
+    if (result == numericID && arTwo->iTriangleIndex == arOne->iTriangleIndex)
     {
         value4 = 1;
     }
@@ -12802,29 +12802,29 @@ int BSTBTreePolicy_SetAtImpl_ushort_BSTScrapSet(BSTBTreePolicy* apArg1, void* ar
         apArg1->pRoot = value4;
         value4->m18 = 0;
     }
-    void* value5 = apArg1->pRoot;
+    void* root = apArg1->pRoot;
     tmp2.rHandler = &tmp;
     tmp3.pNode = 0;
     tmp4 = 0;
     tmp2.uiUniqueKey = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry_ushort_PreviousValueInvokedDetect(apArg1, value5, &tmp4, &tmp3, arKey, arValue, &tmp2, 0);
+    unsigned char result2 = BSTBTreePolicy_InsertEntry_ushort_PreviousValueInvokedDetect(apArg1, root, &tmp4, &tmp3, arKey, arValue, &tmp2, 0);
     if (tmp4 != 0)
     {
         BSTBTreePolicy_Node* value9;
         if (apArg1->pAvailNodes != 0)
         {
-            void* value7 = apArg1->pAvailNodes;
+            void* oldAvailNodes = apArg1->pAvailNodes;
             apArg1->pAvailNodes = (Object2*)apArg1->pAvailNodes->m18;
-            value9 = (BSTBTreePolicy_Node*)value7;
+            value9 = (BSTBTreePolicy_Node*)oldAvailNodes;
         }
         else
         {
-            void* result3 = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
+            void* memory = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
             apArg1->uiAllocatedSize += 0xa;
-            value9 = (BSTBTreePolicy_Node*)result3;
+            value9 = (BSTBTreePolicy_Node*)memory;
         }
         value9->uiUsedEntries = 1;
-        value9->m18 = value5;
+        value9->m18 = root;
         value9->m0 = tmp3.Entry;
         value9->m20 = tmp3.pNode;
         apArg1->pRoot = value9;

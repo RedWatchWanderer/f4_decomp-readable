@@ -878,10 +878,10 @@ int BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_Insert(BSTArray_BSBoneLODTuple
 {
     StackObj30 tmp;
     int value = apArg1->iAllocSize;
-    void* value2 = apArg1->pBuffer;
+    void* buffer = apArg1->pBuffer;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    unsigned char bres = BSTArrayBase_InsertUninitialized(&apArg1->m10, &tmp, value2, value, aiIndex, 0x10);
+    unsigned char bres = BSTArrayBase_InsertUninitialized(&apArg1->m10, &tmp, buffer, value, aiIndex, 0x10);
     if (bres != 0)
     {
         if (((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) << 4)) != 0)

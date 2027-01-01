@@ -70,17 +70,17 @@ NiObject* PArrayPoint_CreateObject()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    NiObject* result2 = (NiObject*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
-    NiObject* value5;
-    if (result2 != 0)
+    NiObject* memory = (NiObject*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
+    NiObject* result;
+    if (memory != 0)
     {
-        NiExtraData_ctor_BSFixedString(result2, PArrayPoint_TagS);
-        result2->m0 = PArrayPoint_vftable;
-        value5 = result2;
+        NiExtraData_ctor_BSFixedString(memory, PArrayPoint_TagS);
+        memory->m0 = PArrayPoint_vftable;
+        result = memory;
     }
     else
     {
-        value5 = 0;
+        result = 0;
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -88,8 +88,8 @@ NiObject* PArrayPoint_CreateObject()
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    NiExtraData_SetName(value5, BSFixedString_QEmptyString_empty);
-    return value5;
+    NiExtraData_SetName(result, BSFixedString_QEmptyString_empty);
+    return result;
 }
 }   // namespace ns_PArrayPoint_CreateObject
 

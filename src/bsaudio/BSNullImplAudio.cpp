@@ -88,13 +88,13 @@ public:
 void BSNullImplAudio::Shutdown()
 {
     uint8_t *self = (uint8_t *)this;
-    uint64_t *v2;
+    uint64_t *oldListener;
 
     MemoryContextScope ctx0(0x2e);
-    v2 = *(uint64_t **)(self + 8);
+    oldListener = *(uint64_t **)(self + 8);
     self[0x14] = (uint8_t)0x0;
-    if (v2 != (uint64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)*v2))(v2,1);
+    if (oldListener != (uint64_t *)0x0) {
+        (*(vfunc_t *)(*(vfunc_t **)*oldListener))(oldListener,1);
     }
     *(uint64_t *)(self + 8) = 0;
     return;

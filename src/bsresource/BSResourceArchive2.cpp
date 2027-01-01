@@ -6051,11 +6051,11 @@ uint64_t BSTObjectArena_RemoveHeadPage_Archive2(BSTObjectArena*, uint32_t);
 
 void BSTObjectArena_ClearFront_Archive2(BSTObjectArena* self, uint8_t abFreeMemory)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0xe);
+    const uint64_t oldCurrHeadPos = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(oldCurrHeadPos + 0xe);
     if (!(value2 != 0)) {
-        const uint64_t callResult1 = BSFixedString_dtor(value1 + 0x18);
-        const uint64_t callResult2 = BSFixedString_dtor(value1 + 0x20);
+        const uint64_t callResult1 = BSFixedString_dtor(oldCurrHeadPos + 0x18);
+        const uint64_t callResult2 = BSFixedString_dtor(oldCurrHeadPos + 0x20);
         Page* value5 = self->pHead;
         self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 0x28);
         const uint64_t value7 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
@@ -6067,7 +6067,7 @@ void BSTObjectArena_ClearFront_Archive2(BSTObjectArena* self, uint8_t abFreeMemo
         self->Size = (self->Size - 1);
         return;
     }
-    const uint64_t callResult1 = BSFixedString_dtor(value1 + 0x20);
+    const uint64_t callResult1 = BSFixedString_dtor(oldCurrHeadPos + 0x20);
     Page* value4 = self->pHead;
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 0x28);
     const uint64_t value6 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);

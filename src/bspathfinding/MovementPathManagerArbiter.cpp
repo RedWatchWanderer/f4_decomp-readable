@@ -349,19 +349,19 @@ void MovementArbiter_dtor(uint8_t *);
 void MovementPathManagerArbiter_dtor(uint8_t *self)
 {
     struct { uint8_t *v; } w_this_00;
-    int64_t *v2;
+    int64_t *oldRegisterInterface;
     uint8_t *this_01;
     uint8_t *this_02;
-    uint64_t *v3;
+    uint64_t *oldRequest;
 
     w_this_00.v = (uint8_t *)(self + 0x68);
     *(uint8_t ***)self = (uint8_t **)(&MovementPathManagerArbiter_vftable_MovementArbiter);
     *(uint8_t ***)(self + 0x18) = (uint8_t **)(&MovementPathManagerArbiter_vftable_IMovementSetGoal);
     *(uint8_t ***)(self + 0x20) = (uint8_t **)(&MovementPathManagerArbiter_vftable_IMovementQueryPathingState);
     ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
-    v2 = *(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface;
-    if (v2 != (int64_t *)0x0) {
-        (*(void (**)(int64_t *, uint8_t *))(*v2 + 0x20))(v2,&IMovementSetGoal_TypeString);
+    oldRegisterInterface = *(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface;
+    if (oldRegisterInterface != (int64_t *)0x0) {
+        (*(void (**)(int64_t *, uint8_t *))(*oldRegisterInterface + 0x20))(oldRegisterInterface,&IMovementSetGoal_TypeString);
         (*(void (**)(int64_t *, uint8_t *))(**(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface + 0x20))(*(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface,&IMovementQueryPathingState_TypeString);
         *(uint64_t *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface = 0;
     }
@@ -384,10 +384,10 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
             ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_02), false);
         }
     }
-    v3 = *(uint64_t * *)&((fields::MovementPathManagerArbiter *)self)->spRequest_pPtr;
-    if (v3 != (uint64_t *)0x0) {
-        if (_InterlockedDecrement((long *)&*(int *)(v3 + 1)) == 0) {
-            delete (BSPathingRequest *)v3;
+    oldRequest = *(uint64_t * *)&((fields::MovementPathManagerArbiter *)self)->spRequest_pPtr;
+    if (oldRequest != (uint64_t *)0x0) {
+        if (_InterlockedDecrement((long *)&*(int *)(oldRequest + 1)) == 0) {
+            delete (BSPathingRequest *)oldRequest;
         }
     }
     if (*(int64_t *)&((fields::MovementPathManagerArbiter *)self)->pAgentsA_pBuffer != 0) {
@@ -1677,7 +1677,7 @@ __int64 MovementPathManagerArbiter_ProcessAgentResult(__int64, int, __int64);
 struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter_UpdateProcessingPath(__int64 self, __int64 arUpdateData)
 {
     U_lframe lframe;
-    unsigned int v1011; int v_pre108;
+    unsigned int agentsSize; int v_pre108;
     __int64 v1012; int v_pre102;
     __int64 v1014;
     __int64 v1029;
@@ -1693,7 +1693,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
     __int64 v1053;
     unsigned int v1066;
     unsigned int v1067;
-    __int64 v1068;
+    __int64 agentsBuffer;
     __int64 v1069;
     __int64 v1070;
     __int64 v1071;
@@ -1702,7 +1702,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
     __int64 v1091;
     unsigned int v1092;
     int v_lh0;
-    __int64 v1094;
+    __int64 dataTracker;
     __int64 v1109;
     unsigned int v1112;
     __int64 v1114;
@@ -1721,7 +1721,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
     __int64 v1186;
     unsigned char t22;
     unsigned char t30;
-    v1011 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 56));
+    agentsSize = (unsigned int)(*(int*)((char*)((__int64)(self)) + 56));
     v1012 = (unsigned int)((unsigned int)0);
     v1014 = (__int64)((__int64)&lframe + (__int64)40);
     *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1012);
@@ -1734,15 +1734,15 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
     v1031 = (__int64)((__int64)&lframe + (__int64)16);
     v1032 = (unsigned int)((unsigned int)(v1012) + (unsigned int)64);
     v1034 = (__int64)((__int64)&lframe + (__int64)40);
-    v1035 = (unsigned int)((((unsigned int)(v_pre108)) > v1011) ? v1011 : v1030);
+    v1035 = (unsigned int)((((unsigned int)(v_pre108)) > agentsSize) ? agentsSize : v1030);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1031);
     *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1012));
     v1040 = (__int64)BSTArrayBase_InitialReserve((__int64)(v1034), (__int64)(&lframe), (int)((int)(v1035)), (int)((int)(v1032)));
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(BSTArrayBase_IAllocatorFunctor_vftable);
     if ((unsigned char)(v1040) != (unsigned char)0) {
-        if (v1011 != (unsigned int)0) {
+        if (agentsSize != (unsigned int)0) {
             v1050 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-            v1051 = (unsigned int)(v1011);
+            v1051 = (unsigned int)(agentsSize);
             v1052 = (__int64)(v1050);
             do {
                 v1040 = (__int64)((v1052 + (__int64)50) + (__int64)(-50));
@@ -1756,25 +1756,25 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
                 v1052 = (__int64)(v1052 + (__int64)64);
                 v1051 = (__int64)(v1051 - (__int64)1);
             } while (v1051 != (__int64)0);
-            *(int*)((char*)((__int64)&lframe) + 40) = (int)(v1011);
+            *(int*)((char*)((__int64)&lframe) + 40) = (int)(agentsSize);
         }
     }
     v1066 = (unsigned int)((unsigned int)(v1012));
     v1067 = (unsigned int)((unsigned int)(v1012));
     if ((unsigned int)*(int*)((char*)(self) + 56) > (unsigned int)(v1012)) {
         do {
-            v1068 = (__int64)(*(__int64*)((char*)(self) + 40));
+            agentsBuffer = (__int64)(*(__int64*)((char*)(self) + 40));
             v1069 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
             v1070 = (unsigned int)(v1067);
-            v1071 = (__int64)(*(__int64*)((char*)(v1068) + (v1070)*8));
+            v1071 = (__int64)(*(__int64*)((char*)(agentsBuffer) + (v1070)*8));
             v1072 = (__int64)(v1070 << (unsigned char)6);
             ((IMovementPathManagerAgent*)(v1071))->PathManagerUpdate((__int64)(arUpdateData), (__int64)(v1069 + v1072));
             v1090 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
             v1091 = (__int64)((__int64)&v_lh0);
             v1092 = (unsigned int)(*(int*)((char*)(v1072) + v1090));
             v_lh0 = (int)(v1092);
-            v1094 = (__int64)(*(__int64*)((char*)(self) + 120));
-            ((vc1*)(v1094))->TrackAgentData((__int64)(v1071), (__int64)(v1091));
+            dataTracker = (__int64)(*(__int64*)((char*)(self) + 120));
+            ((vc1*)(dataTracker))->TrackAgentData((__int64)(v1071), (__int64)(v1091));
             v1066 = (unsigned int)((v_lh0 > (int)(v1066)) ? (unsigned int)(v_lh0) : v1066);
             v1067 = (unsigned int)(v1067 + (unsigned int)1);
         } while (v1067 < (unsigned int)*(int*)((char*)(self) + 56));

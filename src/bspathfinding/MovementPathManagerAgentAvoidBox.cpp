@@ -102,32 +102,32 @@ MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox()
     void* value7 = this->spPathingSolution_pPtr;
     if (this->spPathingSolution_pPtr != 0)
     {
-        void* value3 = this->spPathingSolution_pPtr;
+        void* oldPathingSolution = this->spPathingSolution_pPtr;
         if (_InterlockedDecrement((long*)&this->spPathingSolution_pPtr->uiRefCount) == 0)
         {
-            BSPathingSolution_dtor(value3);
+            BSPathingSolution_dtor(oldPathingSolution);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPathingSolution, 0);
         }
-        value7 = value3;
+        value7 = oldPathingSolution;
     }
     if (this->spLockData_pPtr != 0)
     {
-        BSPathingLockData* value8 = this->spLockData_pPtr;
+        BSPathingLockData* lockData = this->spLockData_pPtr;
         if (_InterlockedDecrement((long*)&this->spLockData_pPtr->uiRefCount) == 0)
         {
-            value8->vf0(1);
+            lockData->vf0(1);
         }
     }
     if (this->spLastDoor_pPtr != 0)
     {
-        BSPathingDoor* value10 = this->spLastDoor_pPtr;
+        BSPathingDoor* lastDoor = this->spLastDoor_pPtr;
         if (_InterlockedDecrement((long*)&this->spLastDoor_pPtr->uiRefCount) == 0)
         {
-            value10->vf0(1);
+            lastDoor->vf0(1);
         }
     }
     if (this->AvoidBoxResult_Value_spDoor_pPtr != 0)

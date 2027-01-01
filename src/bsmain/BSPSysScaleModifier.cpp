@@ -31,17 +31,17 @@ public:
 void BSPSysScaleModifier_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     NiPSysModifier_CopyMembers();
-    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(pkDest + 0x30);
-    const uint64_t value251 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (!(value211 == value251)) {
-        if (!(value251 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value251)->value);
+    const uint64_t oldTableCurve = *reinterpret_cast<const uint64_t*>(pkDest + 0x30);
+    const uint64_t tableCurve = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    if (!(oldTableCurve == tableCurve)) {
+        if (!(tableCurve == 0)) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(tableCurve)->value);
         }
-        *reinterpret_cast<uint64_t*>(pkDest + 0x30) = value251;
-        if (!(value211 == 0)) {
-            const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value211)->value));
+        *reinterpret_cast<uint64_t*>(pkDest + 0x30) = tableCurve;
+        if (!(oldTableCurve == 0)) {
+            const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldTableCurve)->value));
             if (!(atomicValue521 != 0)) {
-                reinterpret_cast<DispatchInterface_3d*>(value211)->DeleteThis();
+                reinterpret_cast<DispatchInterface_3d*>(oldTableCurve)->DeleteThis();
             }
         }
     }
@@ -88,20 +88,20 @@ void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* kStream)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
-    Object2* value5 = (Object2*)result3;
-    if (result3 != 0)
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+    Object2* value5 = (Object2*)memory;
+    if (memory != 0)
     {
-        value5 = BSTableCurve_ctor(result3);
+        value5 = BSTableCurve_ctor(memory);
     }
     if (apArg1->spTableCurve != (void*)value5)
     {
         BSTableCurve* value7 = apArg1->spTableCurve;
         if (value5 != 0)
         {
-            void* value6 = apArg1->spTableCurve;
+            void* tableCurve = apArg1->spTableCurve;
             _InterlockedIncrement((long*)&value5->m8);
-            value7 = (BSTableCurve*)value6;
+            value7 = (BSTableCurve*)tableCurve;
         }
         apArg1->spTableCurve = (BSTableCurve*)value5;
         if (value7 != 0)

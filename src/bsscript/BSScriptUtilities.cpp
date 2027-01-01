@@ -1920,16 +1920,16 @@ uint64_t BSTScatterTableBase_dtor_ObjectTypeInfo(uint64_t);
 
 void BSScript_Internal_WritableTypeTable_dtor(uint64_t self)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value101 == 0)) {
-        BSTScatterTableBase_dtor_ObjectTypeInfo(value101 + 0x8);
-        ScrapHeap_Deallocate(*reinterpret_cast<const uint64_t*>(value101 - 0x8), value101 - 0x8);
+    const uint64_t oldObjTypeMap = *reinterpret_cast<const uint64_t*>(self);
+    if (!(oldObjTypeMap == 0)) {
+        BSTScatterTableBase_dtor_ObjectTypeInfo(oldObjTypeMap + 0x8);
+        ScrapHeap_Deallocate(*reinterpret_cast<const uint64_t*>(oldObjTypeMap - 0x8), oldObjTypeMap - 0x8);
         *reinterpret_cast<uint64_t*>(self) = 0;
     }
-    const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value501 == 0)) {
-        BSTScatterTableBase_dtor_StructTypeInfo(value501 + 0x8);
-        ScrapHeap_Deallocate(*reinterpret_cast<const uint64_t*>(value501 - 0x8), value501 - 0x8);
+    const uint64_t oldStructTypeMap = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(oldStructTypeMap == 0)) {
+        BSTScatterTableBase_dtor_StructTypeInfo(oldStructTypeMap + 0x8);
+        ScrapHeap_Deallocate(*reinterpret_cast<const uint64_t*>(oldStructTypeMap - 0x8), oldStructTypeMap - 0x8);
         *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
     }
 }
@@ -2667,11 +2667,11 @@ void BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(uint64_t 
     }
     layout::BSScript_StructTypeInfo* value6 = apType->pPtr;
     BSScript_Internal_WritableStringTable_AddToStringTable(callResult1, (reinterpret_cast<uint64_t>(&value6->sName)));
-    layout::BSScript_StructTypeInfo* value8 = apType->pPtr;
-    localState1.value1 = reinterpret_cast<uint64_t>(value8);
+    layout::BSScript_StructTypeInfo* type = apType->pPtr;
+    localState1.value1 = reinterpret_cast<uint64_t>(type);
     localState2 = callResult1;
     localState1.value2 = reinterpret_cast<uintptr_t>(&localState2);
-    BSTScatterTableBase_ForEachImpl_lambda_eda8ee28((reinterpret_cast<uint64_t>(value8) + 0x40), reinterpret_cast<uintptr_t>(&localState1));
+    BSTScatterTableBase_ForEachImpl_lambda_eda8ee28((reinterpret_cast<uint64_t>(type) + 0x40), reinterpret_cast<uintptr_t>(&localState1));
 }
 }   // namespace ns_BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo
 
@@ -2683,16 +2683,16 @@ uint64_t BSTScatterTableBase_dtor_ObjectTypeInfo(uint64_t);
 
 void BSScript_Internal_WritableTypeTable_Clear(uint64_t self)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value101 == 0)) {
-        BSTScatterTableBase_dtor_ObjectTypeInfo(value101 + 0x8);
-        ScrapHeap_Deallocate(*reinterpret_cast<const uint64_t*>(value101 - 0x8), value101 - 0x8);
+    const uint64_t oldObjTypeMap = *reinterpret_cast<const uint64_t*>(self);
+    if (!(oldObjTypeMap == 0)) {
+        BSTScatterTableBase_dtor_ObjectTypeInfo(oldObjTypeMap + 0x8);
+        ScrapHeap_Deallocate(*reinterpret_cast<const uint64_t*>(oldObjTypeMap - 0x8), oldObjTypeMap - 0x8);
         *reinterpret_cast<uint64_t*>(self) = 0;
     }
-    const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value501 == 0)) {
-        BSTScatterTableBase_dtor_StructTypeInfo(value501 + 0x8);
-        ScrapHeap_Deallocate(*reinterpret_cast<const uint64_t*>(value501 - 0x8), value501 - 0x8);
+    const uint64_t oldStructTypeMap = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(oldStructTypeMap == 0)) {
+        BSTScatterTableBase_dtor_StructTypeInfo(oldStructTypeMap + 0x8);
+        ScrapHeap_Deallocate(*reinterpret_cast<const uint64_t*>(oldStructTypeMap - 0x8), oldStructTypeMap - 0x8);
         *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
     }
 }
@@ -4356,7 +4356,7 @@ uint8_t * BSFixedString_operator_assign(uint8_t *, uint8_t *);
 
 int BSScriptUtilities_lambda_d2d5ece5_operator_call(lambda_d2d5ece5* self,uint8_t *asName,uint32_t auiIndex)
 {
-    int64_t v1;
+    int64_t orderedNamesBuffer;
     uint8_t *v2;
     uint32_t v3;
 
@@ -4364,9 +4364,9 @@ int BSScriptUtilities_lambda_d2d5ece5_operator_call(lambda_d2d5ece5* self,uint8_
     if (*(char *)self->bsuccess == '\0') goto LocalLAB;
     auiIndex = auiIndex - *(int *)self->auiOffset;
     if (auiIndex < self->orderedNamesA->iSize) {
-        v1 = reinterpret_cast<int64_t>(self->orderedNamesA->pBuffer);
+        orderedNamesBuffer = reinterpret_cast<int64_t>(self->orderedNamesA->pBuffer);
         v2 = ((uint8_t *)&(BSFixedString::QEmptyString()));
-        if (*(int64_t *)(v1 + (uint64_t)auiIndex * 8) != *(int64_t *)v2) goto LAB;
+        if (*(int64_t *)(orderedNamesBuffer + (uint64_t)auiIndex * 8) != *(int64_t *)v2) goto LAB;
         v3 = 1;
     }
     else {

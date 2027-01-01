@@ -1103,9 +1103,9 @@ struct FadeNodeListT   // the members used here
 
 void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(FadeNodeListT* self, uint64_t arIter)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arIter);
-    if (!(value1 != reinterpret_cast<uint64_t>(self->m_pkHead))) {
-        *reinterpret_cast<uint64_t*>(arIter) = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t oldIter = *reinterpret_cast<const uint64_t*>(arIter);
+    if (!(oldIter != reinterpret_cast<uint64_t>(self->m_pkHead))) {
+        *reinterpret_cast<uint64_t*>(arIter) = *reinterpret_cast<const uint64_t*>(oldIter);
         NiTListItem* value201 = self->m_pkHead->m_pkNext;
         self->m_pkHead = value201;
         if (!(value201 == 0)) {
@@ -1114,9 +1114,9 @@ void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(FadeNodeListT* self, uint64_
             self->m_pkTail = nullptr;
         }
     } else {
-        if (!(value1 != reinterpret_cast<uint64_t>(self->m_pkTail))) {
+        if (!(oldIter != reinterpret_cast<uint64_t>(self->m_pkTail))) {
             *reinterpret_cast<uint64_t*>(arIter) = static_cast<uint64_t>(0);
-            const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
+            const uint64_t value601 = *reinterpret_cast<const uint64_t*>(oldIter + 0x8);
             self->m_pkTail = reinterpret_cast<NiTListItem*>(value601);
             if (!(value601 == 0)) {
                 *reinterpret_cast<uint64_t*>(value601) = static_cast<uint64_t>(0);
@@ -1124,8 +1124,8 @@ void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(FadeNodeListT* self, uint64_
                 self->m_pkHead = nullptr;
             }
         } else {
-            const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-            const uint64_t value911 = *reinterpret_cast<const uint64_t*>(value1);
+            const uint64_t value871 = *reinterpret_cast<const uint64_t*>(oldIter + 0x8);
+            const uint64_t value911 = *reinterpret_cast<const uint64_t*>(oldIter);
             *reinterpret_cast<uint64_t*>(arIter) = value911;
             if (!(value871 == 0)) {
                 *reinterpret_cast<uint64_t*>(value871) = value911;

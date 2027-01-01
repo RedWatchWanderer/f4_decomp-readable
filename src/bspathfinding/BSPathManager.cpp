@@ -2917,7 +2917,7 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTScatterTableBase_dtor_PathingTaskData(int64_t self)
 
 {
-  uint64_t value1;
+  uint64_t oldTable;
   int64_t value2;
   int value3;
 
@@ -2933,11 +2933,11 @@ void BSTScatterTableBase_dtor_PathingTaskData(int64_t self)
       }
       value2 = value2 + 0x18;
     }
-    value1 = *(uint64_t *)(self + 0x20);
+    oldTable = *(uint64_t *)(self + 0x20);
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(oldTable),(uint64_t)(0));
     *(uint64_t *)(self + 4) = 0;
     *(uint64_t *)(self + 0x20) = 0;
     *(uint32_t *)(self + 0xc) = 0;

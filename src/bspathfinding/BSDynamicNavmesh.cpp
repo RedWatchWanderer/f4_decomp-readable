@@ -827,7 +827,7 @@ struct HeapPair {
 void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScrapArray* arOutNewNavmeshesA)
 {
     struct { __int64 q[12]; } lframe;
-    unsigned int v1007;
+    unsigned int allocSize;
     __int64 v1010;
     __int64 v1012;
     unsigned int addUninitialized;
@@ -840,18 +840,18 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
     __int64 v1049;
     __int64 threadScrapHeap;
     __int64 v1077;
-    __int64 v1078;
+    __int64 interiorCell;
     __int64 v1080;
     __int64 v1081;
-    __int64 v1095;
-    unsigned int v1096;
+    __int64 gridCell;
+    unsigned int dimension;
     unsigned int v1097;
     unsigned int v1098;
     unsigned int v1099;
     unsigned int v1100;
     unsigned int v1101;
     GridCell* get;
-    TESObjectCELL* v1116;
+    TESObjectCELL* cell;
     __int64 v1117;
     unsigned int v1122;
     TESObjectCELL* skyCell;
@@ -862,11 +862,11 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
     __int64 t9;
     int t11;
     unsigned char t14;
-    v1007 = (unsigned int)(static_cast<int>(arOutNewNavmeshesA->uiAllocSize));
+    allocSize = (unsigned int)(static_cast<int>(arOutNewNavmeshesA->uiAllocSize));
     v1010 = (__int64)((__int64)(arOutNewNavmeshesA) + (__int64)24);
     new ((AllocFunctor*)&lframe) AllocFunctor((void*)arOutNewNavmeshesA);
     v1012 = (__int64)((__int64)&lframe);
-    addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1010), (__int64)(v1012), (int)((int)(v1007)), (int)((int)(8)));
+    addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1010), (__int64)(v1012), (int)((int)(allocSize)), (int)((int)(8)));
     if (addUninitialized != (unsigned int)(-1)) {
         v1027 = (unsigned int)(addUninitialized);
         t6 = (__int64)(v1027 << (int)3);
@@ -895,45 +895,45 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
             threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(MemoryManager_Instance_cbuffer));
             v1077 = (__int64)((__int64)(*(__int64*)tes));
             new ((HeapPair*)((char*)&lframe + 80)) HeapPair((void*)threadScrapHeap);
-            v1078 = (__int64)(((TES*)v1077)->pInteriorCell);
+            interiorCell = (__int64)(((TES*)v1077)->pInteriorCell);
             *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(&pparentCell);
             v1080 = (__int64)((__int64)&lframe + (__int64)48);
             *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)(arspNavmesh);
             *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(arOutNewNavmeshesA);
             *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1080);
-            if (v1078 != (__int64)0) {
+            if (interiorCell != (__int64)0) {
                 v1081 = (__int64)((__int64)&lframe + (__int64)16);
-                BSDynamicNavmesh_lambda_0ac9e295_operator_call((__int64)(v1081), (__int64)(v1078));
+                BSDynamicNavmesh_lambda_0ac9e295_operator_call((__int64)(v1081), (__int64)(interiorCell));
             } else {
-                v1095 = (__int64)(((TES*)v1077)->pGridCellA);
-                v1096 = (unsigned int)(((GridCellArray*)v1095)->iDimension);
+                gridCell = (__int64)(((TES*)v1077)->pGridCellA);
+                dimension = (unsigned int)(((GridCellArray*)gridCell)->iDimension);
                 v1097 = (unsigned int)((int)1);
                 v1098 = (unsigned int)((unsigned int)0);
-                if (v1096 != (unsigned int)0) {
+                if (dimension != (unsigned int)0) {
                     do {
                         if (v1097 != (unsigned int)1) goto LCopy;
                         v1099 = (unsigned int)((unsigned int)0);
-                        if (v1096 != (unsigned int)0) {
+                        if (dimension != (unsigned int)0) {
                             LocalL:;
                             if (v1097 == (unsigned int)1) {
                                 v1100 = (unsigned int)(v1099);
                                 v1101 = (unsigned int)(v1098);
-                                get = GridCellArray_Get((__int64)(v1095), (int)((int)(v1101)), (int)((int)(v1100)));
-                                v1116 = get->pCell;
-                                if (v1116 != (__int64)0) {
-                                    if ((unsigned char)v1116->cCellState == (unsigned char)8) {
+                                get = GridCellArray_Get((__int64)(gridCell), (int)((int)(v1101)), (int)((int)(v1100)));
+                                cell = get->pCell;
+                                if (cell != (__int64)0) {
+                                    if ((unsigned char)cell->cCellState == (unsigned char)8) {
                                         v1117 = (__int64)((__int64)&lframe + (__int64)16);
-                                        v1122 = (int)BSDynamicNavmesh_lambda_0ac9e295_operator_call((__int64)(v1117), (__int64)(v1116));
+                                        v1122 = (int)BSDynamicNavmesh_lambda_0ac9e295_operator_call((__int64)(v1117), (__int64)(cell));
                                         v1097 = (unsigned int)(v1122);
                                     }
                                 }
                                 v1099 = (unsigned int)(v1099 + (unsigned int)1);
-                                if (v1099 < (unsigned int)((GridCellArray*)v1095)->iDimension) goto LocalL;
+                                if (v1099 < (unsigned int)((GridCellArray*)gridCell)->iDimension) goto LocalL;
                             }
                         }
-                        v1096 = (unsigned int)(((GridCellArray*)v1095)->iDimension);
+                        dimension = (unsigned int)(((GridCellArray*)gridCell)->iDimension);
                         v1098 = (unsigned int)(v1098 + (unsigned int)1);
-                    } while (v1098 < v1096);
+                    } while (v1098 < dimension);
                     if (v1097 != (unsigned int)1) goto LCopy;
                 }
                 skyCell = TES_GetSkyCell((__int64)(v1077));

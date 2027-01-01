@@ -133,14 +133,14 @@ struct IMovementControllerRegisterInterface {
 
 void MovementTweenerArbiter_dtor(uint64_t *self)
 {
-  int64_t *value1;
+  int64_t *oldRegisterInterface;
 
   *self = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_MovementArbiter);
   self[3] = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_IMovementSetTweener);
   self[4] = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_IMovementQueryTweener);
-  value1 = (int64_t *)self[0x20];
-  if (value1 != (int64_t *)0x0) {
-    reinterpret_cast<IMovementControllerRegisterInterface*>(value1)->UnregisterInterface((uint64_t)(IMovementSetTweener_TypeString));
+  oldRegisterInterface = (int64_t *)self[0x20];
+  if (oldRegisterInterface != (int64_t *)0x0) {
+    reinterpret_cast<IMovementControllerRegisterInterface*>(oldRegisterInterface)->UnregisterInterface((uint64_t)(IMovementSetTweener_TypeString));
     reinterpret_cast<IMovementControllerRegisterInterface*>(self[0x20])->UnregisterInterface((uint64_t)(IMovementQueryTweener_TypeString));
     self[0x20] = 0;
   }

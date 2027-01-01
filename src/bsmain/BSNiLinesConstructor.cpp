@@ -136,11 +136,11 @@ void BSNiLinesConstructor_dtor(BSNiLinesConstructor* apArg1)
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value11, 0);
     if (apArg1->spParentNode != 0)
     {
-        NiNode* parentNode = apArg1->spParentNode;
+        NiNode* oldParentNode = apArg1->spParentNode;
         long count0 = _InterlockedDecrement((long*)&apArg1->spParentNode->m_uiRefCount);
         if (count0 == 0)
         {
-            parentNode->DeleteThis();
+            oldParentNode->DeleteThis();
         }
     }
 }

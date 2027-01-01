@@ -145,24 +145,24 @@ void MovementAgentPathFollowerVirtual_dtor(MovementAgentPathFollowerVirtual* apA
     void* value7 = apArg1->spPath;
     if (apArg1->spPath != 0)
     {
-        void* value3 = apArg1->spPath;
+        void* oldPath = apArg1->spPath;
         if (_InterlockedDecrement((long*)&apArg1->spPath->uiRefCount) == 0)
         {
-            BSPathingSolution_dtor(value3);
+            BSPathingSolution_dtor(oldPath);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPath, 0);
         }
-        value7 = value3;
+        value7 = oldPath;
     }
     if (apArg1->spRequest != 0)
     {
-        BSPathingRequest* value8 = apArg1->spRequest;
+        BSPathingRequest* request = apArg1->spRequest;
         if (_InterlockedDecrement((long*)&apArg1->spRequest->uiRefCount) == 0)
         {
-            value8->vf0(1);
+            request->vf0(1);
         }
     }
     apArg1->m30 = IMovementSetPathFollowing_vftable;
@@ -1019,11 +1019,11 @@ uint64_t MovementAgentPathFollowerVirtual_LoadGame(uint64_t self, uint64_t arStr
     *reinterpret_cast<uint32_t*>(self + 0x40) = outputValue1;
     reinterpret_cast<DispatchInterface_34*>(arStream)->DoReadPathingRequest(self + 0x48);
     const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(arStream)->DoReadPathingSolution(self + 0x50);
-    const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (value681 == 0) {
+    const uint64_t path = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    if (path == 0) {
         return callResult651;
     } else {
-        const uint64_t callResult771 = BSPathingSolution_IsValid(value681);
+        const uint64_t callResult771 = BSPathingSolution_IsValid(path);
         if (static_cast<uint8_t>(callResult771) != 0) {
             return callResult771;
         } else {

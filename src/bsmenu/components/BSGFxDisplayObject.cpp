@@ -778,13 +778,13 @@ uint64_t Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(uint64_t, uint64_t, 
 
 void BSGFxDisplayObjectScopedUpdate_dtor(uint64_t self)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x1c4);
-    if (static_cast<uint16_t>(0) == (static_cast<uint16_t>(static_cast<uint32_t>(value1)) & static_cast<uint16_t>(0xfff))) {
+    const uint16_t varsSet = *reinterpret_cast<const uint16_t*>(self + 0x1c4);
+    if (static_cast<uint16_t>(0) == (static_cast<uint16_t>(static_cast<uint32_t>(varsSet)) & static_cast<uint16_t>(0xfff))) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(value4, *reinterpret_cast<const uint64_t*>(value2 + 0x18), (self + 0xf0));
+    const uint64_t refDisplayObject = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t objectInterface = *reinterpret_cast<const uint64_t*>(refDisplayObject + 0x8);
+    Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(objectInterface, *reinterpret_cast<const uint64_t*>(refDisplayObject + 0x18), (self + 0xf0));
     return;
 }
 

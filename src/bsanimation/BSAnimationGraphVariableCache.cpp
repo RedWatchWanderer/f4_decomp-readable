@@ -162,10 +162,10 @@ BSAnimationGraphVariableCache::~BSAnimationGraphVariableCache()
     }
     if (this->spGraphToCacheFor_pPtr != 0)
     {
-        BShkbAnimationGraph* value11 = this->spGraphToCacheFor_pPtr;
+        BShkbAnimationGraph* graphToCacheFor = this->spGraphToCacheFor_pPtr;
         if (_InterlockedDecrement((long*)&this->spGraphToCacheFor_pPtr->uiRefCount) == 0)
         {
-            value11->vf0(1);
+            graphToCacheFor->vf0(1);
         }
     }
     if (this->VariableQuickLookupA_pBuffer != 0)

@@ -102,17 +102,17 @@ extern unsigned char BSPathingSearchRayCast_vftable[];
 uint64_t BSPathingSearchRayCast_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSPathingSearchRayCast_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-    if (value2 == 0) {
+    const uint64_t request = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    if (request == 0) {
         const uint64_t callResult1 = BSPathingLocation_dtor(self + 0x38);
         return BSPathingLocation_dtor(self + 0x8);
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(request + 0x8)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
         const uint64_t callResult1 = BSPathingLocation_dtor(self + 0x38);
         return BSPathingLocation_dtor(self + 0x8);
     }
-    const uint64_t callResult1 = reinterpret_cast<BSPathingRequest*>(value2)->Invoke(1);
+    const uint64_t callResult1 = reinterpret_cast<BSPathingRequest*>(request)->Invoke(1);
     BSPathingLocation_dtor(self + 0x38);
     return BSPathingLocation_dtor(self + 0x8);
 }

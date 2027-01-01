@@ -7546,9 +7546,9 @@ DeferredPhysicsWorld_Command_hknpSetBodyMassCommand* DeferredPhysicsWorld_Comman
 	apThis->u0 = arNPCommand->u0;
 	apThis->u4 = arNPCommand->u4;
 	apThis->NPCommand_m_bodyId = arNPCommand->m_bodyId;
-	unsigned int v0 = arNPCommand->m_massOrNegativeDensity;
+	unsigned int massOrNegativeDensity = arNPCommand->m_massOrNegativeDensity;
 	apThis->pPhysicsWorld = apPhysicsWorld;
-	apThis->NPCommand_m_massOrNegativeDensity = v0;
+	apThis->NPCommand_m_massOrNegativeDensity = massOrNegativeDensity;
 	return apThis;
 }
 }   // namespace ns_DeferredPhysicsWorld_Command_hknpSetBodyMassCommand_ctor
@@ -11603,8 +11603,8 @@ void* hknpBSWorld_scalar_deleting_dtor(hknpBSWorld* apArg1, unsigned int apArg2)
         {
             value4 = apArg1->ma;
         }
-        Object3* __restrict result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result4->m58->blockFree(apArg1, value4);
+        Object3* __restrict memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value4);
         value7 = value4;
     }
     return apArg1;
@@ -11620,13 +11620,13 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpBackfaceCollisionModifier_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier = 0;
   *argument1 = reinterpret_cast<uint64_t>(hknpModifier_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

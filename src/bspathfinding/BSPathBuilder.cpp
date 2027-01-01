@@ -316,10 +316,10 @@ BSPathBuilder::BSPathBuilder(BSTSmartPointer_BSPathingRequest* aspRequest, BSTSm
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result3 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    void* threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
     BSPathingRequest* value6 = this->spRequest_pPtr;
     this->bPathUpdate = 0;
-    this->pScrapHeap = result3;
+    this->pScrapHeap = threadScrapHeap;
     BSPathingLocation_ClearTriangleData(&value6->m10);
     BSPathingLocation_ClearTriangleData(this->spRequest_pPtr->Goal_Location);
     BSPathingLocation_operator_assign(&this->m8, &this->spRequest_pPtr->m10);
@@ -1538,7 +1538,7 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
     __int64 v1085;
     unsigned int v1086;
     __int64 v1102;
-    unsigned int v1103;
+    unsigned int size;
     __int64 v1104;
     int v_lh1;
     __int64 v1105;
@@ -1586,9 +1586,9 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
                 BSCRC32_GenerateCRC_2((__int64)(&v_lh1), (int)((int)(v1086)), (int)((int)(0)));
                 v1102 = (__int64)(*(__int64*)((char*)(aspLoadedNavmeshes) + 40));
                 if (v1102 != (__int64)0) {
-                    v1103 = (unsigned int)(*(int*)((char*)(aspLoadedNavmeshes) + 12));
+                    size = (unsigned int)(*(int*)((char*)(aspLoadedNavmeshes) + 12));
                     v1104 = (unsigned int)(v_lh1);
-                    v1105 = (unsigned int)(v1103 - (unsigned int)1);
+                    v1105 = (unsigned int)(size - (unsigned int)1);
                     v1106 = (__int64)(v1105 & v1104);
                     t18 = (__int64)(v1106 << (int)1);
                     t19 = (__int64)((__int64)(v1106 + t18) << (int)3);
@@ -1631,20 +1631,20 @@ void UseAllLoadedNavmeshes(uint64_t, uint64_t);
 
 void SetAllowedNavmeshArray(short aiPass,int64_t arOutAllowedMeshesA,uint64_t arPathSoFar,uint32_t auiFirstLoadedVirtualNode, uint64_t arStartLocation,uint32_t auiLastLoadedVirtualNode,uint64_t arEndLocation,uint64_t aspLoadedNavmeshes)
 {
-  uint32_t value1;
+  uint32_t size;
   int64_t value2;
   int64_t value3;
 
   if (aiPass == 0) {
     AddLoadedPathMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(arPathSoFar), (uint32_t)(auiFirstLoadedVirtualNode), (uint32_t)(auiLastLoadedVirtualNode), (uint64_t)(aspLoadedNavmeshes));
-    value1 = *(uint32_t *)(arOutAllowedMeshesA + 0x18);
-    if (value1 == 0) {
+    size = *(uint32_t *)(arOutAllowedMeshesA + 0x18);
+    if (size == 0) {
       UseAllLoadedNavmeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(aspLoadedNavmeshes));
       return;
     }
-    if (value1 <= uSmallNavmeshInfoPathSC_uValue_str) {
+    if (size <= uSmallNavmeshInfoPathSC_uValue_str) {
       value2 = **(int64_t **)(arOutAllowedMeshesA + 8);
-      value3 = (*(int64_t **)(arOutAllowedMeshesA + 8))[value1 - 1];
+      value3 = (*(int64_t **)(arOutAllowedMeshesA + 8))[size - 1];
       if ((value2 != 0) && (value3 != 0)) {
         AddConnectedPreferredMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(value2), (uint64_t)(arStartLocation), (uint64_t)(aspLoadedNavmeshes));
         AddConnectedPreferredMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(value3), (uint64_t)(arEndLocation), (uint64_t)(aspLoadedNavmeshes));
@@ -3563,11 +3563,11 @@ uint32_t BSTArray_InsertUninitialized_BSPathBuilder(char* self, uint32_t aiIndex
         char* f8;
     };
     Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
-    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    uint32_t allocSize = *reinterpret_cast<uint32_t*>((self + 0x10));
+    char* buffer = *reinterpret_cast<char**>((self + 0x8));
     out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x10);
+    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, buffer, allocSize, aiIndex, 0x10);
     return result3;
 }
 

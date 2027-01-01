@@ -339,7 +339,7 @@ int GetIDFromIdentifier(uint8_t *arRootBehavior,hkbStateMachine* arStateMachine,
 {
     int64_t v1;
     bool v2;
-    uint8_t *v3;
+    uint8_t *graph;
     int64_t v4;
     int i;
     int backupID;
@@ -358,14 +358,14 @@ int GetIDFromIdentifier(uint8_t *arRootBehavior,hkbStateMachine* arStateMachine,
         home_20 = arStateName;
         do {
             if (v7 != -1) break;
-            v3 = ((uint8_t *)(BShkbAnimationGraphHelpers::GetGraphFromRootBehavior(*(hkbBehaviorGraph const *)(arRootBehavior))));
+            graph = ((uint8_t *)(BShkbAnimationGraphHelpers::GetGraphFromRootBehavior(*(hkbBehaviorGraph const *)(arRootBehavior))));
             v1 = *(int64_t *)(index2 + reinterpret_cast<int64_t>(arStateMachine->m_states.m_data));
             v4 = *(int64_t *)(v1 + 0x58);
             if ((v4 == 0) || (*(char *)(v4 + 0x43) != '\x01')) {
                 v4 = 0;
             }
             SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifierToTest);
-            if (!((((v3 == (uint8_t *)0x0) || (v4 == 0)) || (v2 = ((BSBehaviorGraphSwapSingleton *)(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton))->GetSubGraphID(*(BShkbAnimationGraph *)(v3), *(uint64_t *)(v4 + 0x30), *(SubgraphIdentifier *)((uint8_t *)&identifierToTest)), !v2)) || (identifierToTest != static_cast<int64_t>(home_18->ulIdentifier)))) {
+            if (!((((graph == (uint8_t *)0x0) || (v4 == 0)) || (v2 = ((BSBehaviorGraphSwapSingleton *)(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton))->GetSubGraphID(*(BShkbAnimationGraph *)(graph), *(uint64_t *)(v4 + 0x30), *(SubgraphIdentifier *)((uint8_t *)&identifierToTest)), !v2)) || (identifierToTest != static_cast<int64_t>(home_18->ulIdentifier)))) {
                 v7 = *(int *)(v1 + 0x68);
             }
             else {
@@ -2127,15 +2127,15 @@ uint64_t BSTArray_ctor_BShkbAnimationGraph(uint64_t, uint64_t);
 uint64_t BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSaveLoadUtils(uint64_t self, uint64_t arOtherPair)
 {
     BSFixedString_ctor_2();
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x8);
-    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x9);
-    *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
-    const uint8_t value6 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0xa);
-    *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
+    const uint8_t prevLookAtTarget = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x8);
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(prevLookAtTarget));
+    const uint8_t targetOutsideLimitsPrev = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x9);
+    *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(targetOutsideLimitsPrev));
+    const uint8_t useCustomRefPose = *reinterpret_cast<const uint8_t*>(arOtherPair + 0xa);
+    *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(useCustomRefPose));
     *reinterpret_cast<uint32_t*>(self + 0xc) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0xc);
-    const uint8_t value10 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x10);
-    *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(value10));
+    const uint8_t snapToTarget = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x10);
+    *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(snapToTarget));
     BSTArray_ctor_BShkbAnimationGraph(self + 0x18, arOtherPair + 0x18);
     BSTArray_ctor_BShkbAnimationGraph(self + 0x38, arOtherPair + 0x38);
     return self;
@@ -2538,16 +2538,16 @@ uint64_t BShkbUtils_SavedActiveTransitionInfo_ctor(uint64_t self, uint64_t arg2)
     BSFixedString_ctor_2(self + 0x30, arg2 + 0x30);
     *reinterpret_cast<uint32_t*>(self + 0x38) = *reinterpret_cast<const uint32_t*>(arg2 + 0x38);
     *reinterpret_cast<uint32_t*>(self + 0x3c) = *reinterpret_cast<const uint32_t*>(arg2 + 0x3c);
-    const uint16_t value15 = *reinterpret_cast<const uint16_t*>(arg2 + 0x40);
-    *reinterpret_cast<uint16_t*>(self + 0x40) = static_cast<uint16_t>(static_cast<uint32_t>(value15));
-    const uint16_t value17 = *reinterpret_cast<const uint16_t*>(arg2 + 0x42);
-    *reinterpret_cast<uint16_t*>(self + 0x42) = static_cast<uint16_t>(static_cast<uint32_t>(value17));
+    const uint16_t stateMachineTransitionHeldID = *reinterpret_cast<const uint16_t*>(arg2 + 0x40);
+    *reinterpret_cast<uint16_t*>(self + 0x40) = static_cast<uint16_t>(static_cast<uint32_t>(stateMachineTransitionHeldID));
+    const uint16_t transitionIndex = *reinterpret_cast<const uint16_t*>(arg2 + 0x42);
+    *reinterpret_cast<uint16_t*>(self + 0x42) = static_cast<uint16_t>(static_cast<uint32_t>(transitionIndex));
     const uint16_t value19 = *reinterpret_cast<const uint16_t*>(arg2 + 0x44);
     *reinterpret_cast<uint16_t*>(self + 0x44) = static_cast<uint16_t>(static_cast<uint32_t>(value19));
-    const uint8_t value21 = *reinterpret_cast<const uint8_t*>(arg2 + 0x46);
-    *reinterpret_cast<uint8_t*>(self + 0x46) = static_cast<uint8_t>(static_cast<uint32_t>(value21));
-    const uint8_t value23 = *reinterpret_cast<const uint8_t*>(arg2 + 0x47);
-    *reinterpret_cast<uint8_t*>(self + 0x47) = static_cast<uint8_t>(static_cast<uint32_t>(value23));
+    const uint8_t globalTransition = *reinterpret_cast<const uint8_t*>(arg2 + 0x46);
+    *reinterpret_cast<uint8_t*>(self + 0x46) = static_cast<uint8_t>(static_cast<uint32_t>(globalTransition));
+    const uint8_t applySelfTransition = *reinterpret_cast<const uint8_t*>(arg2 + 0x47);
+    *reinterpret_cast<uint8_t*>(self + 0x47) = static_cast<uint8_t>(static_cast<uint32_t>(applySelfTransition));
     return self;
 }
 }   // namespace ns_BShkbUtils_SavedActiveTransitionInfo_ctor_BShkbSaveLoadUtils
@@ -2648,12 +2648,12 @@ uint64_t BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbSaveLoadUtils(uint64_t
 {
     BSFixedString_ctor_2(self, arg2);
     BSFixedString_ctor_2(self + 0x8, arg2 + 0x8);
-    const uint8_t value341 = *reinterpret_cast<const uint8_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(value341));
-    const uint8_t value411 = *reinterpret_cast<const uint8_t*>(arg2 + 0x11);
-    *reinterpret_cast<uint8_t*>(self + 0x11) = static_cast<uint8_t>(static_cast<uint32_t>(value411));
-    const uint8_t value481 = *reinterpret_cast<const uint8_t*>(arg2 + 0x12);
-    *reinterpret_cast<uint8_t*>(self + 0x12) = static_cast<uint8_t>(static_cast<uint32_t>(value481));
+    const uint8_t wildcardTransition = *reinterpret_cast<const uint8_t*>(arg2 + 0x10);
+    *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(wildcardTransition));
+    const uint8_t insideInitiateInterval = *reinterpret_cast<const uint8_t*>(arg2 + 0x11);
+    *reinterpret_cast<uint8_t*>(self + 0x11) = static_cast<uint8_t>(static_cast<uint32_t>(insideInitiateInterval));
+    const uint8_t insideTriggerInterval = *reinterpret_cast<const uint8_t*>(arg2 + 0x12);
+    *reinterpret_cast<uint8_t*>(self + 0x12) = static_cast<uint8_t>(static_cast<uint32_t>(insideTriggerInterval));
     return self;
 }
 }   // namespace ns_BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbSaveLoadUtils

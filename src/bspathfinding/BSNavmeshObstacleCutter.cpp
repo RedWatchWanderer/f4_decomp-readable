@@ -3103,11 +3103,11 @@ void* BSNavmeshObstacleUndoData_dtor(BSNavmeshObstacleUndoData* apArg1)
     BSTArrayHeapAllocator_dtor(&apArg1->DisabledTrianglesA_pBuffer);
     if (apArg1->spObstacle != 0)
     {
-        BSNavmeshObstacleData* value16 = apArg1->spObstacle;
+        BSNavmeshObstacleData* oldObstacle = apArg1->spObstacle;
         long count0 = _InterlockedDecrement((long*)&apArg1->spObstacle->m_uiRefCount);
         if (count0 == 0)
         {
-            value16->DeleteThis();
+            oldObstacle->DeleteThis();
         }
     }
     apArg1->m0 = NiRefObject_vftable;
@@ -3464,34 +3464,34 @@ bool BSTHashMapBase<BSTHashMapTraits<BSNavmeshEdgeHandle, unsigned short,
 unsigned char BSTScatterTableKernel_QContainsKey_BSNavmeshEdgeHandle(__int64 self, __int64 apTable, int auiHashValue, __int64 aKey)
 {
     __int64 v1003;
-    unsigned int v1005;
+    unsigned int size;
     __int64 v1006;
     __int64 v1007;
     __int64 v1008;
     __int64 v1001;
-    __int64 v1010;
+    __int64 navMeshInfo;
     unsigned int v1011;
-    unsigned int v1012;
+    unsigned int edgeIndex;
     __int64 t2;
     __int64 t3;
     v1003 = (unsigned int)((unsigned int)0);
     if ((__int64)(apTable) != (__int64)0) {
-        v1005 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 4));
+        size = (unsigned int)(*(int*)((char*)((__int64)(self)) + 4));
         v1006 = (unsigned int)((unsigned int)(auiHashValue));
-        v1007 = (unsigned int)(v1005 - (unsigned int)1);
+        v1007 = (unsigned int)(size - (unsigned int)1);
         v1008 = (__int64)(v1007 & v1006);
         t2 = (__int64)(v1008 << (int)2);
         t3 = (__int64)((__int64)(v1008 + t2) << (int)3);
         v1001 = (__int64)((__int64)(apTable) + t3);
         if (v1001 != (__int64)0) {
             if ((__int64)*(__int64*)((char*)(v1001) + 32) != v1003) {
-                v1010 = (__int64)(*(__int64*)((char*)((__int64)(aKey))));
+                navMeshInfo = (__int64)(*(__int64*)((char*)((__int64)(aKey))));
                 while (true) {
-                    if ((__int64)*(__int64*)((char*)(v1001)) == v1010) {
+                    if ((__int64)*(__int64*)((char*)(v1001)) == navMeshInfo) {
                         v1011 = (unsigned int)(*(unsigned short*)((char*)((__int64)(aKey)) + 8));
                         if ((unsigned short)*(unsigned short*)((char*)(v1001) + 8) == (unsigned short)(v1011)) {
-                            v1012 = (unsigned int)(*(int*)((char*)((__int64)(aKey)) + 16));
-                            if ((int)*(int*)((char*)(v1001) + 16) == (int)(v1012)) {
+                            edgeIndex = (unsigned int)(*(int*)((char*)((__int64)(aKey)) + 16));
+                            if ((int)*(int*)((char*)(v1001) + 16) == (int)(edgeIndex)) {
                                 v1003 = v1001;
                                 break;
                             }

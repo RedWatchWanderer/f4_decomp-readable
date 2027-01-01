@@ -98,10 +98,10 @@ void* BSScrapNavmeshInfoPath_ctor(BSScrapNavmeshInfoPath* apArg1)
     sub->m8 = 0;
     sub->m10 = 0;
     BSTArrayBase_ctor(&sub->m18);
-    int value2 = apArg1->Infos_uiAllocSize;
+    int allocSize = apArg1->Infos_uiAllocSize;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    BSTArrayBase_SetAllocSize(&apArg1->m18, &tmp, value2, 0 + 0x20, 8);
+    BSTArrayBase_SetAllocSize(&apArg1->m18, &tmp, allocSize, 0 + 0x20, 8);
     int value3 = sub->m10;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = sub;
@@ -666,15 +666,15 @@ int BSPathing_CheckSphere(const BSPathing* apThis, BSPathingLocation& arLocation
 {
     StackObj30 checkSphereVisitor;
     float value = arLocation.Location_x;
-    float value2 = arLocation.Location_y;
+    float locationY = arLocation.Location_y;
     checkSphereVisitor.m0 = CheckSphereVisitor_vftable;
     checkSphereVisitor.Center_x = value;
-    float value3 = arLocation.Location_z;
-    checkSphereVisitor.Center_y = value2;
+    float locationZ = arLocation.Location_z;
+    checkSphereVisitor.Center_y = locationY;
     checkSphereVisitor.bSphereFits = 1;
-    checkSphereVisitor.Center_z = value3;
+    checkSphereVisitor.Center_z = locationZ;
     checkSphereVisitor.fRadius = afRadius;
-    ForEachEdgeWithinRadius_BSPathingLocation(GatherOpenEdges_BSNavmesh, value2, afRadius, aucActorTraversalFlags, &checkSphereVisitor);
+    ForEachEdgeWithinRadius_BSPathingLocation(GatherOpenEdges_BSNavmesh, locationY, afRadius, aucActorTraversalFlags, &checkSphereVisitor);
     return checkSphereVisitor.bSphereFits;
 }
 }   // namespace ns_BSPathing_CheckSphere

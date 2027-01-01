@@ -1585,9 +1585,9 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(BSTScatterTableBase* apArg1, v
     {
         apArg1->uiSize = 0;
     }
-    int value2 = apArg1->uiSize;
-    apArg1->uiFree = value2;
-    apArg1->uiLastFree = value2;
+    int size = apArg1->uiSize;
+    apArg1->uiFree = size;
+    apArg1->uiLastFree = size;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_SubgraphHandle
 
@@ -2796,11 +2796,11 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
     BSTArrayHeapAllocator_dtor(sub2);
     if (apThis->spSubBehaviorHandles_m_pObject != 0)
     {
-        IOTask* value24 = apThis->spSubBehaviorHandles_m_pObject;
+        IOTask* subBehaviorHandles = apThis->spSubBehaviorHandles_m_pObject;
         long count0 = _InterlockedDecrement((long*)&apThis->spSubBehaviorHandles_m_pObject->iRefCount);
         if (count0 == 0)
         {
-            value24->vf0(1);
+            subBehaviorHandles->vf0(1);
         }
     }
     SharedBehaviorGraphData_dtor(&apThis->m40);
@@ -2859,10 +2859,10 @@ void BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_dtor(BSSubBehaviorG
     }
     if (apArg1->spDataToDelete != 0)
     {
-        BSSubBehaviorGraphSingletonData* value6 = apArg1->spDataToDelete;
+        BSSubBehaviorGraphSingletonData* dataToDelete = apArg1->spDataToDelete;
         if (_InterlockedDecrement((long*)&apArg1->spDataToDelete->iRefCount) == 0)
         {
-            value6->vf0(1);
+            dataToDelete->vf0(1);
         }
     }
     IOTask_dtor(apArg1);

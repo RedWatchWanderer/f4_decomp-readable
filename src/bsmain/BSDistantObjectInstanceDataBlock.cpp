@@ -601,9 +601,9 @@ public:
 
 void NiStreamLoadBinary_BSDistantObjectInstanceDataBlock_Instance(NiStream* kStream, uint64_t pValue, uint64_t uiNumEls)
 {
-    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1a*>(value1)->DoRead(pValue, (static_cast<uint64_t>(static_cast<uint32_t>(uiNumEls)) << 5));
-    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
+    layout::NiBinaryStream* istr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1a*>(istr)->DoRead(pValue, (static_cast<uint64_t>(static_cast<uint32_t>(uiNumEls)) << 5));
+    istr->m_uiAbsoluteCurrentPos = (istr->m_uiAbsoluteCurrentPos + callResult1);
 }
 
 // @f4 0x141d02d80  gamebryo/corelibs/nimain/NiStream.inl:55
@@ -620,9 +620,9 @@ public:
 
 void NiStreamSaveBinary_BSDistantObjectInstanceDataBlock_Instance(NiStream* arStream, uint64_t apValue, uint64_t auiNumEls)
 {
-    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(value1)->DoWrite(apValue, (static_cast<uint32_t>(auiNumEls) << 5));
-    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
+    layout::NiBinaryStream* ostr = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(ostr)->DoWrite(apValue, (static_cast<uint32_t>(auiNumEls) << 5));
+    ostr->m_uiAbsoluteCurrentPos = (ostr->m_uiAbsoluteCurrentPos + callResult1);
 }
 
 // @f4 0x141d02db0

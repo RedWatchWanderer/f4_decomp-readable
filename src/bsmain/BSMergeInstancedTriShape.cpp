@@ -23,8 +23,8 @@ extern unsigned char BSGraphics_gRenderer[];
 void BSMergeInstancedTriShape_CopyMembers(BSMergeInstancedTriShape* self, uint64_t pkDest)
 {
     BSTriShape_CopyMembers();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
-    if (value2 == 0) {
+    const uint64_t shapeDataBuffer = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
+    if (shapeDataBuffer == 0) {
         const uint64_t value3 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
         if (value3 == 0) {
             return;
@@ -33,7 +33,7 @@ void BSMergeInstancedTriShape_CopyMembers(BSMergeInstancedTriShape* self, uint64
         *reinterpret_cast<uint64_t*>(pkDest + 0x178) = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
         return;
     }
-    const uint64_t callResult2 = BSGraphics_Renderer_IncRef_StructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value2);
+    const uint64_t callResult2 = BSGraphics_Renderer_IncRef_StructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), shapeDataBuffer);
     *reinterpret_cast<uint64_t*>(pkDest + 0x170) = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
     const uint64_t value6 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
     if (value6 == 0) {
