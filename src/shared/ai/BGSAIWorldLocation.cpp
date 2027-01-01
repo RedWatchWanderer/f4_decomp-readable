@@ -1751,12 +1751,8 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_IAIWorldLocation() {
 // @f4 0x140002e10  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_CellVisibilityData {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSPrecomputedVisibility_CellVisibilityData_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -1771,18 +1767,13 @@ void BSTSmartPointer_dtor_CellVisibilityData(RefCountedBlock** slot)
 
     BSPrecomputedVisibility_CellVisibilityData_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_dtor_CellVisibilityData
 
 // @f4 0x140002ef0  bsresource/bsresourceentry.h:148
 namespace ns_BSResource_Entry_dtor_BSPrecomputedVisibility {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Ref-counted block; its count word sits first and the rest is owned by the
 // release helper of this unit.
@@ -1805,8 +1796,6 @@ struct BSResource_Entry
 };
 
 void BSPrecomputedVisibility_CellVisibilityData_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 void BSResource_EntryBase_dtor(void* object);
 
 // Drops the held block, then runs the second half of the release.
@@ -1818,10 +1807,7 @@ void BSResource_Entry_dtor_BSPrecomputedVisibility(BSResource_Entry* holder)
         {
             BSPrecomputedVisibility_CellVisibilityData_dtor(object);
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 
@@ -1945,36 +1931,19 @@ void BSResource_EntryDBTraits_CArgs_dtor_BShkbHkxDB(BSResource_EntryDBTraits_CAr
 
 // @f4 0x1400030d0  bscore/newoverloads.inl:111
 namespace ns_operator_new {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool alignmentRequired);
-
 // src: initializes the memory manager and passes the requested byte count to its allocator.
 void* AllocateDefaultAlignedBytes(size_t aSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 0, false);
+    return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 }   // namespace ns_operator_new
 
 // @f4 0x140003110  bscore/newoverloads.inl:121
 namespace ns_operator_delete_BGSAIWorldLocation {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 // src: uses the global memory manager's deallocator with the aligned flag clear.
 void FreeDefaultAlignedAllocation(void* apPtr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+    MemoryManager::Instance().Deallocate(apPtr, false);
 }
 }   // namespace ns_operator_delete_BGSAIWorldLocation
 
@@ -2142,8 +2111,6 @@ bool BSResource_StreamerTraits_StreamRequestKey_operator_gt_BSAnimationDBData(Ra
 // @f4 0x140003350
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IAIWorldLocation {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Reference slot released by the shared release routine; it sits at the start
 // of the block freed below.
@@ -2151,9 +2118,6 @@ struct RefSlot;
 
 typedef void RefReleaseFn(RefSlot* slot);
 extern RefReleaseFn BSFixedString_dtor;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 
 // Head of the block being released: the slot first, then the field at +0x10
 // that is cleared before the release.
@@ -2173,10 +2137,7 @@ ReleasedBlockHead* BSTScatterTableEntry_scalar_deleting_dtor_IAIWorldLocation(Re
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2186,12 +2147,8 @@ ReleasedBlockHead* BSTScatterTableEntry_scalar_deleting_dtor_IAIWorldLocation(Re
 // @f4 0x1400033b0
 namespace ns_BSResource_Entry_scalar_deleting_dtor_BSStaticTriShapeDB {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSResource_EntryBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 
 // Releases a block through the default allocator when the low flag bit is set.
 void* BSResource_Entry_scalar_deleting_dtor_BSStaticTriShapeDB(void* object, int flags)
@@ -2200,10 +2157,7 @@ void* BSResource_Entry_scalar_deleting_dtor_BSStaticTriShapeDB(void* object, int
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2213,12 +2167,8 @@ void* BSResource_Entry_scalar_deleting_dtor_BSStaticTriShapeDB(void* object, int
 // @f4 0x140003410
 namespace ns_BSResource_Entry_scalar_deleting_dtor_BGSTerrainVisibilityData {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSResource_EntryBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 
 // Releases a block through the default allocator when the low flag bit is set.
 void* BSResource_Entry_scalar_deleting_dtor_BGSTerrainVisibilityData(void* object, int flags)
@@ -2227,10 +2177,7 @@ void* BSResource_Entry_scalar_deleting_dtor_BGSTerrainVisibilityData(void* objec
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2239,11 +2186,8 @@ void* BSResource_Entry_scalar_deleting_dtor_BGSTerrainVisibilityData(void* objec
 
 // @f4 0x140003470
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSResource_EntryBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 
 // Releases a block through the default allocator when the low flag bit is set.
@@ -2253,10 +2197,7 @@ void* BSResource_Entry_scalar_deleting_dtor_BSAnimationDBData(void* object, int 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2265,12 +2206,7 @@ void* BSResource_Entry_scalar_deleting_dtor_BSAnimationDBData(void* object, int 
 // @f4 0x1400034d0
 namespace ns_BSResource_Entry_scalar_deleting_dtor_BSPrecomputedVisibility {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSPrecomputedVisibility_CellVisibilityData_dtor(long* object);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
-void MemoryManager_Deallocate(void* heap, void* object, bool aligned);
 void BSResource_EntryBase_dtor(void* self);
 }
 
@@ -2279,16 +2215,12 @@ void* BSResource_Entry_scalar_deleting_dtor_BSPrecomputedVisibility(void* self, 
     long* object = *reinterpret_cast<long**>(static_cast<uint8_t*>(self) + 0x20);
     if (object && _InterlockedDecrement(object) == 0) {
         BSPrecomputedVisibility_CellVisibilityData_dtor(object);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     BSResource_EntryBase_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -2297,10 +2229,6 @@ void* BSResource_Entry_scalar_deleting_dtor_BSPrecomputedVisibility(void* self, 
 
 // @f4 0x140003580
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSStaticTriShapeDB {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 void BSResource_EntryBase_dtor(void*);
 void BSPrecomputedVisibility_CellVisibilityData_dtor(void*);
 void BSFixedString_dtor(void*);
@@ -2311,9 +2239,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSStaticTriShapeDB(BSR
 {
     BSFixedString_dtor(&self->NameText);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -2321,10 +2247,6 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSStaticTriShapeDB(BSR
 
 // @f4 0x1400035e0
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BShkbHkxDB {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 void BSResource_EntryBase_dtor(void*);
 void BSPrecomputedVisibility_CellVisibilityData_dtor(void*);
 void BSFixedString_dtor(void*);
@@ -2336,9 +2258,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BShkbHkxDB(BSResource_
     BSFixedString_dtor(&self->NameText);
     BSFixedString_dtor(&self->UserArgs_DBDataType);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -2346,13 +2266,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BShkbHkxDB(BSResource_
 
 // @f4 0x140003650
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSPrecomputedVisibility_CellVisibilityData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSPrecomputedVisibility_CellVisibilityData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2360,9 +2274,7 @@ void* BSPrecomputedVisibility_CellVisibilityData_scalar_deleting_dtor(void* obje
     BSPrecomputedVisibility_CellVisibilityData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2378,20 +2290,12 @@ public:
     IAIWorldLocation* IAIWorldLocation_scalar_deleting_dtor(uint32_t deleteFlags);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 IAIWorldLocation* IAIWorldLocation::IAIWorldLocation_scalar_deleting_dtor(uint32_t deleteFlags)
 {
     IAIWorldLocation::~IAIWorldLocation();
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2656,12 +2560,8 @@ int BSResource_StreamBase_DecRef(RefCountedHandle* handle)
 // @f4 0x140003f10  bsresource/bsresourceentrycache.h:796
 namespace ns_BSResource_REntryCache_Destroy_BSStaticTriShapeDB {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSResource_EntryBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Runs the finaliser and hands the block to the default allocator.
 void BSResource_REntryCache_Destroy_BSStaticTriShapeDB(void* unused, void* apEntry)
@@ -2671,34 +2571,23 @@ void BSResource_REntryCache_Destroy_BSStaticTriShapeDB(void* unused, void* apEnt
 
     BSResource_EntryBase_dtor(apEntry);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
+    MemoryManager::Instance().Deallocate(apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BSStaticTriShapeDB
 
 // @f4 0x140003f60  bsresource/bsresourceentrycache.h:796
 namespace ns_BSResource_REntryCache_Destroy_BGSTerrainVisibilityData {
-struct MemoryManager;
 struct EntryOwner;
 struct OwnedEntry;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSResource_EntryBase_dtor(OwnedEntry* entry);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void BSResource_REntryCache_Destroy_BGSTerrainVisibilityData(EntryOwner* owner, OwnedEntry* apEntry)
 {
     if (apEntry)
     {
         BSResource_EntryBase_dtor(apEntry);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
+        MemoryManager::Instance().Deallocate(apEntry, false);
     }
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BGSTerrainVisibilityData
@@ -2706,12 +2595,8 @@ void BSResource_REntryCache_Destroy_BGSTerrainVisibilityData(EntryOwner* owner, 
 // @f4 0x140003fb0  bsresource/bsresourceentrycache.h:796
 namespace ns_BSResource_REntryCache_Destroy_BSAnimationDBData {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSResource_EntryBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Runs the finaliser and hands the block to the default allocator.
 void BSResource_REntryCache_Destroy_BSAnimationDBData(void* unused, void* apEntry)
@@ -2721,10 +2606,7 @@ void BSResource_REntryCache_Destroy_BSAnimationDBData(void* unused, void* apEntr
 
     BSResource_EntryBase_dtor(apEntry);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
+    MemoryManager::Instance().Deallocate(apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BSAnimationDBData
 
@@ -3303,20 +3185,11 @@ void BSTIntrusiveRBTree<
 // @f4 0x1400048a0  bscore/MemoryManager.h:561
 namespace ns_MemoryManager_Instance {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 
 // Hands out the allocator instance, taking its lock first unless it is already set up.
 void* MemoryManager_Instance()
 {
-    void* allocator = &MemoryManager_Instance_cbuffer;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return allocator;
+    return &MemoryManager::Instance();
 }
 }   // namespace ns_MemoryManager_Instance
 
@@ -3889,20 +3762,14 @@ WorldLocationFactory& BSTSingletonImplicit<WorldLocationFactory>::QInstance()
 
 // @f4 0x1400058f0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_CellVisibilityData {
-extern int MemoryManager_Instance_uiinitFence_address;
-extern char MemoryManager_Instance_cbuffer_address;
 void BSPrecomputedVisibility_CellVisibilityData_dtor();
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 
 void BSTSmartPointerIntrusiveRefCount_Release_BSPrecomputedVisibility(uint32_t* apPtr)
 {
     if (!apPtr) return;
     if (_InterlockedDecrement(apPtr) != 0) return;
     BSPrecomputedVisibility_CellVisibilityData_dtor();
-    if (MemoryManager_Instance_uiinitFence_address != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer_address, apPtr, 0);
+    MemoryManager::Instance().Deallocate(apPtr, false);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_CellVisibilityData
 
@@ -4075,13 +3942,9 @@ void ReleaseHandle(EntryNode* apEntry) {
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB {
 extern "C" {
 extern char BSResource_REntryCache_deadbeef_BGSTerrainVisibilityData;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 bool __fastcall BGSTerrainVisibilityDataDB_DBTraits_IsReleasable(void* entry, void* data);
 void __fastcall BGSTerrainVisibilityDataDB_DBTraits_Destroy(void* data);
 void __fastcall BSResource_EntryBase_dtor(void* entry);
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void __fastcall MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
 void __fastcall BSResource_EntryQueue_Push_BGSTerrainVisibilityData(void* queue, void* entry);
 }
 
@@ -4163,10 +4026,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
         BGSTerrainVisibilityDataDB_DBTraits_Destroy(apEntry->Data);
         if (apEntry) {
             BSResource_EntryBase_dtor(apEntry);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
+            MemoryManager::Instance().Deallocate(apEntry, false);
         }
     } else {
         BSResource_EntryQueue_Push_BGSTerrainVisibilityData(&ReleaseQueue_Buckets[(auiStep - 1) & 0x7f], apEntry);
@@ -4180,13 +4040,9 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_BSStaticTriShapeDB {
 extern "C" {
     extern char BSResource_REntryCache_deadbeef_BSStaticTriShapeDB;
-    extern uint8_t MemoryManager_Instance_cbuffer_address[];
-    extern uint32_t MemoryManager_Instance_uiinitFence_address;
     bool __fastcall BSStaticTriShapeDB_DBTraits_IsReleasable(void* entry, void* data);
     void __fastcall BSStaticTriShapeDB_DBTraits_Destroy(void* data);
     void __fastcall BSResource_EntryBase_dtor(void* entry);
-    void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-    void __fastcall MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
     void __fastcall BSResource_EntryQueue_Push_BSStaticTriShapeDB(void* queue, void* entry);
 }
 
@@ -4268,10 +4124,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
         BSStaticTriShapeDB_DBTraits_Destroy(apEntry->Data);
         if (apEntry) {
             BSResource_EntryBase_dtor(apEntry);
-            if (MemoryManager_Instance_uiinitFence_address != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer_address, apEntry, false);
+            MemoryManager::Instance().Deallocate(apEntry, false);
         }
     } else {
         BSResource_EntryQueue_Push_BSStaticTriShapeDB(&ReleaseQueue_Buckets[(auiStep - 1) & 0x1ffu], apEntry);
@@ -4382,13 +4235,9 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_BShkbHkxDB {
 extern "C" {
 extern char BSResource_REntryCache_deadbeef_BSAnimationDBData;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 bool __fastcall BShkbHkxDB_DBTraits_IsReleasable(void* entry, void* data);
 void __fastcall BShkbHkxDB_DBTraits_Destroy(void* data);
 void __fastcall BSResource_EntryBase_dtor(void* entry);
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void __fastcall MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
 void __fastcall BSResource_EntryQueue_Push_BSAnimationDBData(void* queue, void* entry);
 }
 
@@ -4470,10 +4319,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
         BShkbHkxDB_DBTraits_Destroy(&apEntry->Data);
         if (apEntry) {
             BSResource_EntryBase_dtor(apEntry);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
+            MemoryManager::Instance().Deallocate(apEntry, false);
         }
     } else {
         BSResource_EntryQueue_Push_BSAnimationDBData(&ReleaseQueue_Buckets[(auiStep - 1) & 0x1f], apEntry);

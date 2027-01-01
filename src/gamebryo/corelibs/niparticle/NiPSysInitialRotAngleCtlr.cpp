@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include "shared/DispatchObject.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c73f40  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:61
 namespace ns_NiPSysInitialRotAngleCtlr_CreateClone {
@@ -11,7 +12,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
 extern void* MemoryManager_Allocate(void* pool, size_t size, uint32_t alignment, bool aligned) throw();
-extern void MemoryManager_Deallocate(void* pool, void* block, int flags) throw();
 extern const void* const NiPSysInitialRotAngleCtlr_vftable[];
 
 // Sets the thread's current memory context for the lifetime of the scope.
@@ -37,9 +37,7 @@ public:
     }
     static void operator delete(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
+        MemoryManager::Instance().Deallocate(block, false);
     }
     NiPSysInitialRotAngleCtlr()
     {
@@ -265,7 +263,6 @@ void NiPSysInitialRotAngleCtlr_dtor(void)
 // @f4 0x141c74260
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifierCtlr_dtor(void*, int);
 
@@ -274,11 +271,7 @@ void* NiPSysInitialRotAngleCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

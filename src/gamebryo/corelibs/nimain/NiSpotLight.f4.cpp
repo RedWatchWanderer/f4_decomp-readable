@@ -22,9 +22,6 @@
 
 // @f4 0x141bd45f0  gamebryo/corelibs/nimain/NiSpotLight.cpp:42
 namespace ns_NiSpotLight_CreateClone {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
 enum MEM_CONTEXT { kLightContext = 0x3B };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -38,24 +35,6 @@ public:
 private:
     MEM_CONTEXT previousContext;
 };
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
-
-
-
-
-
 
 class __declspec(align(16)) NiPoint3A { float x, y, z; };
 
@@ -85,7 +64,7 @@ public:
     virtual NiObject* CreateClone(NiCloningProcess& process);
 
     static void* operator new(size_t size) {
-        return MemoryManager::GetSingleton().Allocate(size, 16, true);
+        return MemoryManager::Instance().Allocate(size, 16, true);
     }
     static void operator delete(void* storage);
 

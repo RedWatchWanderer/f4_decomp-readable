@@ -13,6 +13,7 @@
 #include "types/NiPSysAirFieldModifier.h"
 #include "types/NiRTTI.h"
 #include "types/NiPSysFieldModifier.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c67e40  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:62
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_CreateClone {
@@ -21,13 +22,9 @@ namespace ns_NiPSysAirFieldInheritVelocityCtlr_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysAirFieldInheritVelocityCtlr_vftable;  // NiPSysAirFieldInheritVelocityCtlr vtable
 
 
@@ -47,9 +44,7 @@ struct NiPSysAirFieldInheritVelocityCtlr
 NiObject* NiPSysAirFieldInheritVelocityCtlr_CreateClone(NiPSysAirFieldInheritVelocityCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysAirFieldInheritVelocityCtlr_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysAirFieldInheritVelocityCtlr), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysAirFieldInheritVelocityCtlr), 0, false);
 	NiPSysAirFieldInheritVelocityCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -380,10 +375,6 @@ void NiPSysAirFieldInheritVelocityCtlr_dtor(void)
 }
 
 // @f4 0x141c68180
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifierCtlr_dtor(void*, int);
 
 void* NiPSysAirFieldInheritVelocityCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -391,11 +382,7 @@ void* NiPSysAirFieldInheritVelocityCtlr_scalar_deleting_dtor(void* apArg1, int a
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -3658,9 +3658,6 @@ extern "C" void NiTStringTemplateMap_dtor_NiObject(NiTStringTemplateMap* self)
 
 // @f4 0x141bbd710
 namespace ns_NiTArray_scalar_deleting_dtor_NiStream {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiStream;
 
 struct ArrayObject {
@@ -3669,8 +3666,6 @@ struct ArrayObject {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTArray_scalar_deleting_dtor_NiStream(ArrayObject* self, uint32_t flags)
@@ -3680,12 +3675,7 @@ void* NiTArray_scalar_deleting_dtor_NiStream(ArrayObject* self, uint32_t flags)
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -3694,9 +3684,6 @@ void* NiTArray_scalar_deleting_dtor_NiStream(ArrayObject* self, uint32_t flags)
 
 // @f4 0x141bbd780
 namespace ns_NiTLargeArray_scalar_deleting_dtor_NiTMallocInterface {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable;
 
 struct NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int {
@@ -3705,8 +3692,6 @@ struct NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTLargeArray_scalar_deleting_dtor_NiTMallocInterface(NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int* self, uint32_t flags)
@@ -3716,12 +3701,7 @@ void* NiTLargeArray_scalar_deleting_dtor_NiTMallocInterface(NiTLargeArray_unsign
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -3730,9 +3710,6 @@ void* NiTLargeArray_scalar_deleting_dtor_NiTMallocInterface(NiTLargeArray_unsign
 
 // @f4 0x141bbd7f0
 namespace ns_NiTLargeArray_scalar_deleting_dtor_NiPointer {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTLargeArray_vftable;
 
 struct NiTLargeArray {
@@ -3741,8 +3718,6 @@ struct NiTLargeArray {
 };
 
 void NiTNewInterface_NiPointer_NiObject_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTLargeArray_scalar_deleting_dtor_NiPointer(NiTLargeArray* self, uint32_t flags)
@@ -3752,12 +3727,7 @@ void* NiTLargeArray_scalar_deleting_dtor_NiPointer(NiTLargeArray* self, uint32_t
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -3766,9 +3736,6 @@ void* NiTLargeArray_scalar_deleting_dtor_NiPointer(NiTLargeArray* self, uint32_t
 
 // @f4 0x141bbd860
 namespace ns_NiTLargeArray_scalar_deleting_dtor_BSFixedString {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_vftable;
 
 struct NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString {
@@ -3777,8 +3744,6 @@ struct NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString {
 };
 
 void NiTNewInterface_BSFixedString_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTLargeArray_scalar_deleting_dtor_BSFixedString(NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString* self, uint32_t flags)
@@ -3788,12 +3753,7 @@ void* NiTLargeArray_scalar_deleting_dtor_BSFixedString(NiTLargeArray_BSFixedStri
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -3802,9 +3762,6 @@ void* NiTLargeArray_scalar_deleting_dtor_BSFixedString(NiTLargeArray_BSFixedStri
 
 // @f4 0x141bbd8d0
 namespace ns_NiTLargeObjectArray_NiPointer_NiObject_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTLargeArray_vftable;
 
 struct NiTLargeObjectArray_NiPointer_NiObject {
@@ -3813,8 +3770,6 @@ struct NiTLargeObjectArray_NiPointer_NiObject {
 };
 
 void NiTNewInterface_NiPointer_NiObject_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTLargeObjectArray_NiPointer_NiObject_scalar_deleting_dtor(NiTLargeObjectArray_NiPointer_NiObject* self, uint32_t flags)
@@ -3824,12 +3779,7 @@ void* NiTLargeObjectArray_NiPointer_NiObject_scalar_deleting_dtor(NiTLargeObject
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -3838,9 +3788,6 @@ void* NiTLargeObjectArray_NiPointer_NiObject_scalar_deleting_dtor(NiTLargeObject
 
 // @f4 0x141bbd940
 namespace ns_NiTLargeObjectArray_BSFixedString_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_vftable;
 
 struct NiTLargeObjectArray_BSFixedString {
@@ -3849,8 +3796,6 @@ struct NiTLargeObjectArray_BSFixedString {
 };
 
 void NiTNewInterface_BSFixedString_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTLargeObjectArray_BSFixedString_scalar_deleting_dtor(NiTLargeObjectArray_BSFixedString* self, uint32_t flags)
@@ -3860,12 +3805,7 @@ void* NiTLargeObjectArray_BSFixedString_scalar_deleting_dtor(NiTLargeObjectArray
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -3874,9 +3814,6 @@ void* NiTLargeObjectArray_BSFixedString_scalar_deleting_dtor(NiTLargeObjectArray
 
 // @f4 0x141bbd9b0
 namespace ns_NiTLargePrimitiveArray_unsigned_int_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable;
 
 struct NiTLargePrimitiveArray_unsigned_int {
@@ -3885,8 +3822,6 @@ struct NiTLargePrimitiveArray_unsigned_int {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTLargePrimitiveArray_unsigned_int_scalar_deleting_dtor(NiTLargePrimitiveArray_unsigned_int* self, uint32_t flags)
@@ -3896,12 +3831,7 @@ void* NiTLargePrimitiveArray_unsigned_int_scalar_deleting_dtor(NiTLargePrimitive
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -3910,24 +3840,6 @@ void* NiTLargePrimitiveArray_unsigned_int_scalar_deleting_dtor(NiTLargePrimitive
 
 // @f4 0x141bbda20
 namespace ns_NiTMapBase_scalar_deleting_dtor_ushort {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned) throw();
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 extern void* NiTMapBase_vftable_ushort[]; // ??_7?$NiTMapBase@V?$NiTPointerAllocator@_K@@PEBDG@@6B@
 
 void NiFree_NiMemoryDefines(void* block) throw(); // NiFree
@@ -3951,7 +3863,7 @@ NiTMapBase* NiTMapBase::NiTMapBase_scalar_deleting_dtor_ushort(uint32_t flags)
     NiFree_NiMemoryDefines(m_ppkHashTable);
     if (flags & 1)
     {
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3968,11 +3880,7 @@ struct NiTMapBase
     void* m_ppkHashTable; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiTMapBase_vftable_char_NiObject[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*);
 void* NiTMapBase_RemoveAll_char_NiObject(NiTMapBase*, int);
 
@@ -3983,11 +3891,7 @@ void* NiTMapBase_scalar_deleting_dtor_char_NiObject(NiTMapBase* apArg1, int apAr
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4004,11 +3908,7 @@ struct NiTMapBase
     void* m_ppkHashTable; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiTMapBase_vftable_NiObject_uint[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*);
 void* NiTMapBase_RemoveAll_NiObject_uint(NiTMapBase*, int);
 
@@ -4019,11 +3919,7 @@ void* NiTMapBase_scalar_deleting_dtor_NiTPointerAllocator_NiObject(NiTMapBase* a
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4040,12 +3936,8 @@ struct NiTPointerMap_char_ptr_unsigned_short
     void* m_ppkHashTable; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiTMapBase_vftable_ushort[];
 extern unsigned char NiTPointerMap_char_unsigned_short_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*);
 void* NiTMapBase_RemoveAll_ushort(void*);
 
@@ -4058,11 +3950,7 @@ void* NiTPointerMap_char_unsigned_short_scalar_deleting_dtor(NiTPointerMap_char_
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4079,12 +3967,8 @@ struct NiTPointerMap_char_ptr_NiObject_void
     void* m_ppkHashTable; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiTMapBase_vftable_char_NiObject[];
 extern unsigned char NiTPointerMap_char_NiObject_cdecl_void_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*);
 void* NiTMapBase_RemoveAll_char_NiObject(void*);
 
@@ -4097,11 +3981,7 @@ void* NiTPointerMap_char_NiObject_cdecl_void_scalar_deleting_dtor(NiTPointerMap_
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4116,11 +3996,7 @@ extern "C" char NiTPointerMap_NiObject_unsigned_int_vftable[];  // ??_7?$NiTPoin
 extern "C" char NiTMapBase_vftable_NiObject_uint[];  // ??_7?$NiTMapBase@V?$NiTPointerAllocator@_K@@PEBVNiObject@@I@@6B@
 
 extern "C" void NiTMapBase_RemoveAll_NiObject_uint(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* manager, int32_t* mode);
 void NiFree(void* block);
-
-extern "C" char MemoryManager_Instance_cbuffer[];   // the global memory manager
-extern "C" int32_t MemoryManager_Instance_uiinitFence;  // memory mode
 
 struct NiTMap
 {
@@ -4139,9 +4015,7 @@ void* NiTPointerMap_NiObject_unsigned_int_scalar_deleting_dtor(NiTMap* self, uns
     NiFree(self->m_pData);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -4149,9 +4023,6 @@ void* NiTPointerMap_NiObject_unsigned_int_scalar_deleting_dtor(NiTMap* self, uns
 
 // @f4 0x141bbdcf0
 namespace ns_NiTPrimitiveArray_void_cdecl_NiStream_NiObject_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiStream;
 
 struct ArrayObject {
@@ -4160,8 +4031,6 @@ struct ArrayObject {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTPrimitiveArray_void_cdecl_NiStream_NiObject_scalar_deleting_dtor(ArrayObject* self, uint32_t flags)
@@ -4171,12 +4040,7 @@ void* NiTPrimitiveArray_void_cdecl_NiStream_NiObject_scalar_deleting_dtor(ArrayO
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -4185,11 +4049,6 @@ void* NiTPrimitiveArray_void_cdecl_NiStream_NiObject_scalar_deleting_dtor(ArrayO
 
 // @f4 0x141bbdd60
 namespace ns_NiTStringPointerMap_unsigned_short_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 template <class T> class NiTStringPointerMap;
 
 void NiTStringTemplateMap_dtor_ushort(NiTStringPointerMap<unsigned short>* object);  // NiTStringPointerMap<unsigned short>'s destructor
@@ -4200,10 +4059,7 @@ void* ScalarDeletingDestructor(NiTStringPointerMap<unsigned short>* object, unsi
 {
     NiTStringTemplateMap_dtor_ushort(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4211,11 +4067,6 @@ void* ScalarDeletingDestructor(NiTStringPointerMap<unsigned short>* object, unsi
 
 // @f4 0x141bbddc0
 namespace ns_NiTStringPointerMap_NiObject_cdecl_void_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiObject;
 
 template <class T> class NiTStringPointerMap;
@@ -4228,10 +4079,7 @@ void* ScalarDeletingDestructor(NiTStringPointerMap<NiObject* (*)()>* object, uns
 {
     NiTStringTemplateMap_dtor_NiObject(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4239,11 +4087,6 @@ void* ScalarDeletingDestructor(NiTStringPointerMap<NiObject* (*)()>* object, uns
 
 // @f4 0x141bbde20
 namespace ns_NiTStringTemplateMap_scalar_deleting_dtor_ushort {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 template <class T0, class T1> class NiTPointerMap;
 
 template <class T0, class T1> class NiTStringTemplateMap;
@@ -4256,10 +4099,7 @@ void* ScalarDeletingDestructor(NiTStringTemplateMap<NiTPointerMap<const char*, u
 {
     NiTStringTemplateMap_dtor_ushort(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4267,11 +4107,6 @@ void* ScalarDeletingDestructor(NiTStringTemplateMap<NiTPointerMap<const char*, u
 
 // @f4 0x141bbde80
 namespace ns_NiTStringTemplateMap_scalar_deleting_dtor_NiObject {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiObject;
 
 template <class T0, class T1> class NiTPointerMap;
@@ -4286,10 +4121,7 @@ void* ScalarDeletingDestructor(NiTStringTemplateMap<NiTPointerMap<const char*, N
 {
     NiTStringTemplateMap_dtor_NiObject(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4297,11 +4129,6 @@ void* ScalarDeletingDestructor(NiTStringTemplateMap<NiTPointerMap<const char*, N
 
 // @f4 0x141bbdee0
 namespace ns_NiStream_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiStream;
 
 void NiStream_dtor(NiStream* object);  // NiStream's destructor
@@ -4312,10 +4139,7 @@ void* ScalarDeletingDestructor(NiStream* object, unsigned int flags)
 {
     NiStream_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4741,17 +4565,9 @@ void NiTMallocInterface_void_cdecl_NiStream_NiObject_Deallocate(void)
 
 // @f4 0x141bbe410  gamebryo/corelibs/nimain/NiTCollection.h:42
 namespace ns_NiTNewInterface_BSFixedString_Deallocate {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 inline void Free_141bbe410(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 void NiTNewInterface_BSFixedString_Deallocate(BSFixedString_dtor_* pArray)

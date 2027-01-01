@@ -8,18 +8,11 @@
 #include "types/NiNode.h"
 #include "types/NiCollisionObject.h"
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 struct SceneHeap {};
 
 inline void* operator new[](size_t bytes, SceneHeap)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    return MemoryManager::Instance().Allocate(bytes, 0, false);
 }
 
 

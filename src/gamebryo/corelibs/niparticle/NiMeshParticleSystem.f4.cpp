@@ -4,29 +4,11 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x141c613c0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:222
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
 
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -65,7 +47,7 @@ public:
 NiObject* NiMeshParticleSystem::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = GetMemoryManager().Allocate(sizeof(NiMeshParticleSystem), 0x10, true);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(NiMeshParticleSystem), 0x10, true);
     if (memory) {
         return new (memory) NiMeshParticleSystem;
     }

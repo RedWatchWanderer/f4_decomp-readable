@@ -13,35 +13,14 @@
 namespace ns_NiPSysData_CopyMembers {
 // src: PC_PDB_2019 0x141c638b0
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    void Deallocate(void* data, bool aligned);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
-
 void* NiMalloc(size_t bytes);
 void NiFree(void* data);
 
 class NiMemObject
 {
 public:
-    static void* operator new[](size_t bytes) { return MemoryManager::GetSingleton()->Allocate(bytes, 0, false); }
-    static void operator delete[](void* data) { MemoryManager::GetSingleton()->Deallocate(data, false); }
+    static void* operator new[](size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
+    static void operator delete[](void* data) { MemoryManager::Instance().Deallocate(data, false); }
 };
 
 class NiPoint3 : public NiMemObject
@@ -240,17 +219,11 @@ void NiPSysData::CopyMembers(NiPSysData* pkDest, NiCloningProcess& kCloning)
 
 // @f4 0x141c63d40  gamebryo/corelibs/niparticle/NiPSysData.cpp:269
 namespace ns_NiPSysData_LoadBinary {
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
 extern void *NiMalloc_uint64(size_t stSizeInBytes);
 class NiMemObject {
 public:
     static void *operator new[](size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 class NiPoint3 : public NiMemObject {
@@ -314,30 +287,13 @@ void NiPSysData::LoadBinary(NiStream &kStream)
 
 // @f4 0x141c64180  gamebryo/corelibs/niparticle/NiPSysData.cpp:28
 namespace ns_NiPSysData_ctor_ushort {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
 void* NiMalloc(size_t size);
 
 class NiParticleInfo {
 public:
     NiParticleInfo();
     static void* operator new[](size_t size) {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
 private:

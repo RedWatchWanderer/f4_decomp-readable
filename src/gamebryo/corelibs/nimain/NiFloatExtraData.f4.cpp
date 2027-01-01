@@ -9,10 +9,6 @@
 
 // @f4 0x141bd1270  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:25
 namespace ns_NiFloatExtraData_CreateClone {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
 enum MEM_CONTEXT : int
 {
     kExtraData = 0x3c
@@ -84,27 +80,7 @@ NiObject* NiFloatExtraData::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x141bd1460  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:39
 namespace ns_NiFloatExtraData_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -139,7 +115,7 @@ public:
 NiObject* NiFloatExtraData::CreateObject()
 {
     MemoryContextScope context(0x3C);
-    void* memory = GetMemoryManager().MemoryManager_Allocate(sizeof(NiFloatExtraData), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(NiFloatExtraData), 0, false);
     if (memory) {
         return new (memory) NiFloatExtraData;
     }

@@ -31,6 +31,7 @@
 #include "types/NiPSysSpawnModifier.h"
 #include "shared/NiColorA.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c80c40  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:88
 namespace ns_NiPSysCollider_CopyMembers {
@@ -732,12 +733,8 @@ struct NiRefObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* NiPSysCollider_scalar_deleting_dtor(NiPSysCollider* apArg1, int apArg2)
 {
@@ -753,11 +750,7 @@ void* NiPSysCollider_scalar_deleting_dtor(NiPSysCollider* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

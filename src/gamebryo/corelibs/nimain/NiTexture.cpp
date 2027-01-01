@@ -74,27 +74,8 @@ extern "C" void NiTexture_dtor(NiTexture* self)
 
 // @f4 0x141ba5050  gamebryo/corelibs/nimain/NiTexture.cpp:145
 namespace ns_NiTexture_CreateStreaming {
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage (cbuffer)
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence (uiinitFence)
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 extern __declspec(thread) bool NiTextureThreadData_AllowDegrade;       // the thread allows texture degrading
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned) throw();
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence) throw();
-};
 
 // sets the thread's memory context for its lifetime
 class MemoryContextScope
@@ -111,7 +92,7 @@ public:
 class NiObject
 {
 public:
-    static void* operator new(size_t auiSize) throw() { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 
     virtual ~NiObject();
@@ -595,11 +576,6 @@ NiTexture::NiTexture()
 
 // @f4 0x141ba56c0
 namespace ns_NiTexture_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiTexture;
 
 void NiTexture_dtor(NiTexture* object);  // NiTexture's destructor
@@ -610,10 +586,7 @@ void* ScalarDeletingDestructor(NiTexture* object, unsigned int flags)
 {
     NiTexture_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

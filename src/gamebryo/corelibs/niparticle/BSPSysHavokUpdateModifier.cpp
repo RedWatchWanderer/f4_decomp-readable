@@ -36,6 +36,7 @@
 #include "layout/BSPSysHavokUpdateModifier.h"
 #include "layout/NiPointer_NiPSysRotationModifier.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c605d0  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:151
 uint64_t NiPSysMeshUpdateModifier_CopyMembers();
@@ -1131,9 +1132,6 @@ namespace ns_BSPSysHavokUpdateModifier_scalar_deleting_dtor {
 extern const void* const BSPSysHavokUpdateModifier_vftable[];
 extern const void* const NiTArray_vftable_NiAVObject_NiTNewInterface[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct ICollisionObjectHandler
 {
     virtual ~ICollisionObjectHandler();
@@ -1146,9 +1144,6 @@ struct NiPSysRotationModifier
 
     long m_uiRefCount;      // 0x08
 };
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, void* object, int mode);
 
 // src: RTTI (class name; this is its virtual function slot 0)
 class BSPSysHavokUpdateModifier
@@ -1186,9 +1181,7 @@ void* BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_scalar_deleting_dtor(
     NiPSysModifier_dtor(this);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

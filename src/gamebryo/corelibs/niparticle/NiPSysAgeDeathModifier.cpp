@@ -9,6 +9,7 @@
 #include "types/NiPSysSpawnModifier.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c69ee0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:104
 namespace ns_NiPSysAgeDeathModifier_CreateClone {
@@ -30,13 +31,8 @@ struct NiPSysAgeDeathModifier
 
 extern void* NiPSysAgeDeathModifier_vftable;  // NiPSysAgeDeathModifier vtable
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifier_ctor(void* memory);
 void NiPSysModifier_CopyMembers(void* self, void* clone, void* cloning);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysAgeDeathModifier_CreateClone
 {
@@ -48,9 +44,7 @@ struct ContextSave_NiPSysAgeDeathModifier_CreateClone
 NiObject* NiPSysAgeDeathModifier_CreateClone(NiPSysAgeDeathModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysAgeDeathModifier_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysAgeDeathModifier), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysAgeDeathModifier), 0, false);
 	NiPSysAgeDeathModifier* clone;
 	if (memory) {
 		NiPSysModifier_ctor(memory);
@@ -447,7 +441,6 @@ void CreateNS_NiPSysAgeDeathModifier_Create(void)
 // @f4 0x141c6a5d0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
@@ -456,11 +449,7 @@ void* NiPSysAgeDeathModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

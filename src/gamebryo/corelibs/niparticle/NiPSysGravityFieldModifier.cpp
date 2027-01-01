@@ -7,6 +7,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiCloningProcess.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c72760  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:162
 namespace ns_NiPSysGravityFieldModifier_CreateClone {
@@ -26,14 +27,9 @@ struct NiPSysGravityFieldModifier
 	char pad5C[0xC];
 };
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 NiPSysGravityFieldModifier* NiPSysGravityFieldModifier_ctor(void* memory);
 void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
 void NiPSysGravityFieldModifier_SetDirection(NiPSysGravityFieldModifier* self, const NiPoint3* gravityAxis);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysGravityFieldModifier_CreateClone
 {
@@ -45,9 +41,7 @@ struct ContextSave_NiPSysGravityFieldModifier_CreateClone
 NiObject* NiPSysGravityFieldModifier_CreateClone(NiPSysGravityFieldModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysGravityFieldModifier_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysGravityFieldModifier), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysGravityFieldModifier), 0, false);
 	NiPSysGravityFieldModifier* pkObject;
 	if (memory)
 		pkObject = NiPSysGravityFieldModifier_ctor(memory);
@@ -282,10 +276,6 @@ void CreateNS_NiPSysGravityFieldModifier_Create(void)
 }
 
 // @f4 0x141c73400
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysGravityFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -293,11 +283,7 @@ void* NiPSysGravityFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

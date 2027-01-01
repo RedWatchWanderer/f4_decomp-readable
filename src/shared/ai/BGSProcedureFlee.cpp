@@ -56,6 +56,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "MemoryManager.h"
 
 // @f4 0x1406d3c10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -3341,12 +3342,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<BGSProcedureFlee, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -3354,10 +3349,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureFlee_ScalarDeletingDest
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -3365,13 +3357,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureFlee_ScalarDeletingDest
 
 // @f4 0x1406d8170
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFlee {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_IProcedure_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFlee(PolymorphicObject* object, uint32_t flags)
@@ -3380,12 +3366,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFlee(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3394,22 +3375,14 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFlee(PolymorphicObjec
 
 // @f4 0x1406d81c0
 namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureFleeParamTypes {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSProcedureBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureFleeParamTypes(void* apArg1, int apArg2)
 {
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3417,13 +3390,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureFleeParamTypes(void* apAr
 
 // @f4 0x1406d8220
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureFleeExecState {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IProcedureTreeExecState_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFleeExecState(PolymorphicObject* object, uint32_t flags)
@@ -3432,12 +3399,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFleeExecState(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3455,10 +3417,6 @@ struct BSTArrayRefCounted_BSPathingAvoidNode
     int iSize; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, BSTArrayRefCounted_BSPathingAvoidNode*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(BSTArrayRefCounted_BSPathingAvoidNode*);
 void* BSTArrayHeapAllocator_dtor(BSTArrayRefCounted_BSPathingAvoidNode*);
@@ -3479,11 +3437,7 @@ BSTArrayRefCounted_BSPathingAvoidNode* BSTArrayRefCounted_scalar_deleting_dtor_B
     BSTArrayHeapAllocator_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3500,12 +3454,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<BGSProcedureFlee, IProcedure>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -3513,10 +3461,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureFlee_ScalarDeletingDestru
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -3525,12 +3470,8 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureFlee_ScalarDeletingDestru
 // @f4 0x1406d8350
 namespace ns_BGSProcedureFlee_scalar_deleting_dtor {
 extern const unsigned char BGSProcedureFlee_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 extern void BGSProcedureBase_dtor(void* p);
-extern void MemoryManager_Deallocate(void* mgr, void* p, bool release);
-extern void MemoryManager_UpdateInitState(void* mgr, unsigned* state);
 
 // BGSProcedureFlee: only the vtable pointer is needed here. // src: PDB 1.10.155
 struct BGSProcedureFlee {
@@ -3543,9 +3484,7 @@ BGSProcedureFlee* BGSProcedureFlee_scalar_deleting_dtor(BGSProcedureFlee* self, 
     self->vftable = BGSProcedureFlee_vftable;
     BGSProcedureBase_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -3553,22 +3492,14 @@ BGSProcedureFlee* BGSProcedureFlee_scalar_deleting_dtor(BGSProcedureFlee* self, 
 
 // @f4 0x1406d83b0
 namespace ns_BGSProcedureFleeExecState_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSProcedureFleeExecState_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSProcedureFleeExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSProcedureFleeExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3578,11 +3509,6 @@ void* BGSProcedureFleeExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount {
 struct BSPathingAvoidNode;
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-extern "C" void MemoryManager_UpdateInitState(void* pool, uint32_t* initState);
-extern "C" void MemoryManager_Deallocate(void* pool, void* block, int flags);
 extern "C" void BSTArrayBase_dtor(BSTArrayBase* array);
 extern "C" void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* allocator);
@@ -3609,9 +3535,7 @@ void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(BST
             }
             BSTArrayBase_dtor(&obj->count);
             BSTArrayHeapAllocator_dtor(&obj->allocator);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+            MemoryManager::Instance().Deallocate(obj, false);
         }
     }
 }

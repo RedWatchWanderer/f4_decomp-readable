@@ -22,15 +22,6 @@ void** TESEatPackageData_ctor(void** apThis)
 
 // @f4 0x140722e50  shared/ai/PackageDataEat.cpp:41
 namespace ns_TESEatPackageData_Copy {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-
 PackageLocation* PackageLocation_ctor(void* memory);
 void PackageLocation_Copy(PackageLocation* record, PackageLocation* source, int32_t flags);
 
@@ -51,11 +42,7 @@ public:
 
 inline void* AllocateRecord(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Copies the eat-package record of the source into this holder, replacing any record held.
@@ -203,10 +190,7 @@ struct TESEatPackageData
 	unsigned __int64 pSearchLocation;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 unsigned __int64 BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 PackageLocation_ctor(unsigned __int64);
 unsigned __int64 PackageLocation_LoadGame(unsigned __int64, unsigned __int64);
 
@@ -219,11 +203,7 @@ void TESEatPackageData_LoadGame(TESEatPackageData* apThis, unsigned __int64 apLo
 	v1 = loadDataEndian;
 	if (bhasLocation.u0)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x20, 0, false);
 	unsigned __int64 v0;
 	v0 = r2;
 	if (r2)
@@ -242,10 +222,6 @@ void TESEatPackageData_LoadGame(TESEatPackageData* apThis, unsigned __int64 apLo
 namespace ns_TESEatPackageData_scalar_deleting_dtor {
 extern "C" void* TESEatPackageData_vftable;
 extern "C" void* TESPackageData_vftable;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct TESEatPackageData {
     void* vtable;
@@ -261,10 +237,7 @@ extern "C" TESEatPackageData* TESEatPackageData_scalar_deleting_dtor(TESEatPacka
     }
     self->vtable = &TESPackageData_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

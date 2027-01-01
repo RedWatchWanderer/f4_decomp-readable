@@ -296,12 +296,8 @@ size_t NiMemStream::DoWrite(const void* pBuffer, size_t uiBytes)
 // @f4 0x141b40520
 namespace ns_NiMemStream_scalar_deleting_dtor {
 extern const void* const NiMemStream_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
 void NiFree_NiMemoryDefines(void* buffer);
 void NiBinaryStream_dtor(void* stream);
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiMemStream; REASONED deleting destructor that releases the stream's owned buffer.
 void* DeleteNiMemStream(NiMemStream* stream, uint32_t flags) {
@@ -312,10 +308,7 @@ void* DeleteNiMemStream(NiMemStream* stream, uint32_t flags) {
     }
     NiBinaryStream_dtor(stream);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, stream, false);
+        MemoryManager::Instance().Deallocate(stream, false);
     }
     return stream;
 }

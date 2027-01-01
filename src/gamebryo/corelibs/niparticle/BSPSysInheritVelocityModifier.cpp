@@ -12,6 +12,7 @@
 #include "types/BSPSysInheritVelocityModifier.h"
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c5c770  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:102
 namespace ns_BSPSysInheritVelocityModifier_CopyMembers {
@@ -408,13 +409,6 @@ void CreateNS_BSPSysInheritVelocityModifier_Create(void)
 
 // @f4 0x141c5ce90
 namespace ns_BSPSysInheritVelocityModifier_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiPSysModifier_dtor(void* object);
 
@@ -431,9 +425,7 @@ void* BSPSysInheritVelocityModifier::BSPSysInheritVelocityModifier_scalar_deleti
 {
 	this->BSPSysInheritVelocityModifier::~BSPSysInheritVelocityModifier();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

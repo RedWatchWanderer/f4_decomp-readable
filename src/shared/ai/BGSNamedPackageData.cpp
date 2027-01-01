@@ -339,11 +339,6 @@ bool BGSPackageDataList::BGSPackageDataList_MoveTowardEnd(const IPackageData* ap
 
 // @f4 0x1406a7660  shared/ai/BGSNamedPackageData.cpp:383
 namespace ns_BGSPackageDataList_DeleteData {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint8_t MemoryManager_Instance_uiinitFence[];
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-
 struct BGSPackageDataList {
     void** pDataA;
     void* pUIDsA;
@@ -361,15 +356,9 @@ extern "C" void BGSPackageDataList_DeleteData(BGSPackageDataList* self)
             }
         }
         void** data = self->pDataA;
-        if (*reinterpret_cast<int*>(MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, false);
+        MemoryManager::Instance().Deallocate(data, false);
         void* unk08 = self->pUIDsA;
-        if (*reinterpret_cast<int*>(MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, unk08, false);
+        MemoryManager::Instance().Deallocate(unk08, false);
     }
     self->pDataA = nullptr;
     self->pUIDsA = nullptr;
@@ -1629,10 +1618,6 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_IPackageData() {
 }   // namespace ns_BSTScatterTableBase_dtor_IPackageData
 
 // @f4 0x1406a89d0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_IPackageData(void* apArg1, int apArg2)
@@ -1641,22 +1626,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IPackageData(void* apArg1, int a
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1406a8a30
 namespace ns_BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor {
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct NameMapData
 {
@@ -1672,9 +1648,7 @@ NameMapData* NameMapData::BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor
     BSFixedString_dtor(this);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

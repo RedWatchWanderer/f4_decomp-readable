@@ -138,21 +138,6 @@ uint32_t Callback::Package_lambda_8070c6ed_operator_call(void* a_key, Item* a_it
 
 // @f4 0x140717660  shared/ai/Package.cpp:593
 namespace ns_TESPackage_CreatePackage {
-// src: symbol map (MemoryManager::UpdateInitState); creates the singleton
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);
-// src: reasoned name (the memory manager singleton)
-extern MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned name (its initialization state, 2 = ready)
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: reasoned name (MemoryManager::GetSingleton, inlined)
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -275,7 +260,7 @@ TESPackage* TESPackage::CreatePackage(PTYPE aPackageType)
     case PTYPE_COUNT:
         break;
     default: {
-        void* memory = GetMemoryManager().Allocate(sizeof(TESPackage), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(TESPackage), 0, false);
         package = memory ? static_cast<TESPackage*>(memory)->TESPackage_ctor() : 0;
         break;
     }
@@ -1336,11 +1321,6 @@ void TESPackage::SetPackType(int aeType) {
 
 // @f4 0x1407186e0  shared/ai/Package.cpp:952
 namespace ns_TESPackage_SetPackageLocation {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 struct PackageLocation
 {
     virtual ~PackageLocation();
@@ -1369,9 +1349,7 @@ void TESPackage::SetPackageLocation(void* apPackLoc)
     {
         if (pPackLoc == 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
             pPackLoc = memory ? PackageLocation_ctor(memory) : 0;
         }
         PackageLocation_Copy(pPackLoc, apPackLoc, 0);
@@ -1388,21 +1366,6 @@ void TESPackage::SetPackageLocation(void* apPackLoc)
 
 // @f4 0x140718790  shared/ai/Package.cpp:972
 namespace ns_TESPackage_SetPackageSecondLocation {
-// src: symbol map (MemoryManager::UpdateInitState); creates the singleton
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);
-// src: reasoned name (the memory manager singleton)
-extern MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned name (its initialization state, 2 = ready)
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: reasoned name (MemoryManager::GetSingleton, inlined)
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -1546,7 +1509,7 @@ void TESPackage::SetPackageSecondLocation(PackageLocation* apPackLoc)
     if (type == 0xf || type == 0x1c) {
         TESDialoguePackageData* data = static_cast<TESDialoguePackageData*>(pPackData);
         if (!data) {
-            void* memory = GetMemoryManager().Allocate(sizeof(TESDialoguePackageData), 0, false);
+            void* memory = MemoryManager::Instance().Allocate(sizeof(TESDialoguePackageData), 0, false);
             data = memory ? static_cast<TESDialoguePackageData*>(memory)->TESDialoguePackageData_ctor_PackageDataDialogue() : 0;
             pPackData = data;
         }
@@ -1555,7 +1518,7 @@ void TESPackage::SetPackageSecondLocation(PackageLocation* apPackLoc)
             data->pSecondLocation = 0;
         } else {
             if (!data->pSecondLocation) {
-                void* memory = GetMemoryManager().Allocate(sizeof(PackageLocation), 0, false);
+                void* memory = MemoryManager::Instance().Allocate(sizeof(PackageLocation), 0, false);
                 data->pSecondLocation = memory ? static_cast<PackageLocation*>(memory)->PackageLocation_ctor() : 0;
             }
             data->pSecondLocation->Copy(apPackLoc, false);
@@ -1706,11 +1669,6 @@ void TESPackage::SetPackageConditions(TESCondition* apPackCond)
 
 // @f4 0x140718bd0  shared/ai/Package.cpp:1799
 namespace ns_TESPackage_SetPackageIdles {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 struct BGSIdleCollection
 {
     virtual ~BGSIdleCollection();
@@ -1745,9 +1703,7 @@ void TESPackage::SetPackageIdles(BGSIdleCollection* apIdles)
     {
         if (pIdleCollection == 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
             pIdleCollection = memory ? BGSIdleCollection_ctor(memory) : 0;
         }
         pIdleCollection->CopyComponent(apIdles);
@@ -1764,21 +1720,6 @@ void TESPackage::SetPackageIdles(BGSIdleCollection* apIdles)
 
 // @f4 0x140718c80  shared/ai/Package.cpp:1466
 namespace ns_TESPackage_SetDialogueTopic {
-// src: symbol map (MemoryManager::UpdateInitState); creates the singleton
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);
-// src: reasoned name (the memory manager singleton)
-extern MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned name (its initialization state, 2 = ready)
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: reasoned name (MemoryManager::GetSingleton, inlined)
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -1826,7 +1767,7 @@ void TESPackage::SetDialogueTopic(TESTopic* apTopic)
     if (PackData.cPackType == PTYPE_DIALOGUE || PackData.cPackType == PTYPE_IN_GAME_DIALOGUE) {
         TESDialoguePackageData* data = static_cast<TESDialoguePackageData*>(pPackData);
         if (!data) {
-            void* memory = GetMemoryManager().Allocate(sizeof(TESDialoguePackageData), 0, false);
+            void* memory = MemoryManager::Instance().Allocate(sizeof(TESDialoguePackageData), 0, false);
             data = memory ? static_cast<TESDialoguePackageData*>(memory)->TESDialoguePackageData_ctor_PackageDataDialogue() : 0;
             pPackData = data;
         }
@@ -1837,21 +1778,6 @@ void TESPackage::SetDialogueTopic(TESTopic* apTopic)
 
 // @f4 0x140718d10  shared/ai/Package.cpp:1542
 namespace ns_TESPackage_SetDialogueNoHeadTrack {
-// src: symbol map (MemoryManager::UpdateInitState); creates the singleton
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);
-// src: reasoned name (the memory manager singleton)
-extern MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned name (its initialization state, 2 = ready)
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: reasoned name (MemoryManager::GetSingleton, inlined)
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -1889,7 +1815,7 @@ void TESPackage::SetDialogueNoHeadTrack(bool abHead)
     if (PackData.cPackType == PTYPE_DIALOGUE || PackData.cPackType == PTYPE_IN_GAME_DIALOGUE) {
         TESDialoguePackageData* data = static_cast<TESDialoguePackageData*>(pPackData);
         if (!data) {
-            void* memory = GetMemoryManager().Allocate(sizeof(TESDialoguePackageData), 0, false);
+            void* memory = MemoryManager::Instance().Allocate(sizeof(TESDialoguePackageData), 0, false);
             data = memory ? static_cast<TESDialoguePackageData*>(memory)->TESDialoguePackageData_ctor_PackageDataDialogue() : 0;
             pPackData = data;
         }
@@ -1900,21 +1826,6 @@ void TESPackage::SetDialogueNoHeadTrack(bool abHead)
 
 // @f4 0x140718da0  shared/ai/Package.cpp:1580
 namespace ns_TESPackage_SetDialogueFOV {
-// src: symbol map (MemoryManager::UpdateInitState); creates the singleton
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);
-// src: reasoned name (the memory manager singleton)
-extern MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned name (its initialization state, 2 = ready)
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: reasoned name (MemoryManager::GetSingleton, inlined)
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -1967,7 +1878,7 @@ void TESPackage::SetDialogueFOV(float afFov)
     if (PackData.cPackType == PTYPE_DIALOGUE || PackData.cPackType == PTYPE_IN_GAME_DIALOGUE) {
         TESDialoguePackageData* data = static_cast<TESDialoguePackageData*>(pPackData);
         if (!data) {
-            void* memory = GetMemoryManager().Allocate(sizeof(TESDialoguePackageData), 0, false);
+            void* memory = MemoryManager::Instance().Allocate(sizeof(TESDialoguePackageData), 0, false);
             data = memory ? static_cast<TESDialoguePackageData*>(memory)->TESDialoguePackageData_ctor_PackageDataDialogue() : 0;
             pPackData = data;
         }
@@ -1978,11 +1889,6 @@ void TESPackage::SetDialogueFOV(float afFov)
 
 // @f4 0x140718e20  shared/ai/Package.cpp:1505
 namespace ns_TESPackage_SetDialogueDoNotControlTarget {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 struct Extra
 {
     uint8_t pad[0x21];
@@ -2007,9 +1913,7 @@ void TESPackage::SetDialogueDoNotControlTarget(bool abControl)
         Extra* e = pPackData;
         if (!e)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x30, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);
             e = memory ? TESDialoguePackageData_ctor_PackageDataDialogue(memory) : 0;
             pPackData = e;
         }
@@ -2020,14 +1924,8 @@ void TESPackage::SetDialogueDoNotControlTarget(bool abControl)
 
 // @f4 0x140718eb0  shared/ai/Package.cpp:1428
 namespace ns_TESPackage_SetDialogueSayToFlag {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct Extra {
@@ -2223,21 +2121,6 @@ void TESPackage_SetMaxSpeed(layout::TESPackage* object, char value)
 
 // @f4 0x140718fe0  shared/ai/Package.cpp:539
 namespace ns_TESPackage_InitializeData {
-// src: symbol map (MemoryManager::UpdateInitState); creates the singleton
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);
-// src: reasoned name (the memory manager singleton)
-extern MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned name (its initialization state, 2 = ready)
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: reasoned name (MemoryManager::GetSingleton, inlined)
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -2394,10 +2277,7 @@ public:
 	virtual ~TESPackageData();
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void PackageTarget_dtor(unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 void TESCondition_ClearAllConditionItems(void*);
 void TESForm_ClearData(TESPackage*);
 
@@ -2412,11 +2292,7 @@ void TESPackage_ClearData(TESPackage* apThis)
 	if (u402)
 	{
 	PackageTarget_dtor(u402);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u402, false);
+	MemoryManager::Instance().Deallocate((void*)u402, false);
 	}
 	BGSIdleCollection* p482 = apThis->pIdleCollection;
 	if (p482)
@@ -2719,21 +2595,6 @@ bool TESPackage::IsReadyToRun(Reference* apActor)
 
 // @f4 0x140719f30  shared/ai/Package.cpp:1623
 namespace ns_TESPackage_GetOrCreateUseWeaponPackageData {
-// src: symbol map (MemoryManager::UpdateInitState); creates the singleton
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);
-// src: reasoned name (the memory manager singleton)
-extern MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned name (its initialization state, 2 = ready)
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: reasoned name (MemoryManager::GetSingleton, inlined)
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -2775,7 +2636,7 @@ TESUseWeaponPackageData* TESPackage::GetOrCreateUseWeaponPackageData()
 {
     TESUseWeaponPackageData* data = static_cast<TESUseWeaponPackageData*>(pPackData);
     if (!data) {
-        void* memory = GetMemoryManager().Allocate(sizeof(TESUseWeaponPackageData), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(TESUseWeaponPackageData), 0, false);
         data = memory ? static_cast<TESUseWeaponPackageData*>(memory)->TESUseWeaponPackageData_ctor_PackageDataUseWeapon() : 0;
         pPackData = data;
     }
@@ -2785,10 +2646,6 @@ TESUseWeaponPackageData* TESPackage::GetOrCreateUseWeaponPackageData()
 
 // @f4 0x140719fa0  shared/ai/Package.cpp:1645
 namespace ns_TESPackage_GetOrCreatePatrolPackageData {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-
 // src: RTTI (class name)
 class TESPatrolPackageData
 {
@@ -2798,9 +2655,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     uint64_t data08;
@@ -2829,12 +2684,6 @@ TESPatrolPackageData* TESPackage::TESPackage_GetOrCreatePatrolPackageData()
 
 // @f4 0x14071a010  shared/ai/Package.cpp:1667
 namespace ns_TESPackage_GetOrCreateEscortPackageData {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
-
 struct Created;
 Created* TESEscortPackageData_ctor_PackageDataEscort(void* memory) throw();
 
@@ -2851,9 +2700,7 @@ Created* TESPackage::TESPackage_GetOrCreateEscortPackageData() throw()
     Created* result = pPackData;
     if (!result)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);
         result = memory ? TESEscortPackageData_ctor_PackageDataEscort(memory) : 0;
         pPackData = result;
     }
@@ -4550,9 +4397,6 @@ enum
     kTERM = 0x37
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* AllocateDefaultAlignedBytes(size_t size);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
@@ -4683,9 +4527,7 @@ public:
 
 static inline void FreeHeap(void* p)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 void TESPackage::CalculateProcedureType(TESObjectREFR* apLinkedRef)
@@ -5749,23 +5591,6 @@ void TESPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x14071dab0  shared/ai/Package.cpp:8186
 namespace ns_TESPackage_LoadGame {
-// src: symbol map (MemoryManager::UpdateInitState); creates the singleton
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);
-// src: reasoned name (the memory manager singleton)
-extern MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned name (its initialization state, 2 = ready)
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: reasoned name (MemoryManager::GetSingleton, inlined)
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-
-
 // src: PC_PDB_2019 (TESDataHandler)
 class TESDataHandler
 {
@@ -5871,12 +5696,12 @@ void TESPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         unsigned char csavedDataFlags = 0;
         apLoadGameBuffer->LoadDataEndian(&csavedDataFlags, 1, 1);
         if (csavedDataFlags & 1) {
-            void* memory = GetMemoryManager().Allocate(sizeof(PackageLocation), 0, false);
+            void* memory = MemoryManager::Instance().Allocate(sizeof(PackageLocation), 0, false);
             pPackLoc = memory ? static_cast<PackageLocation*>(memory)->PackageLocation_ctor() : 0;
             pPackLoc->LoadGame(apLoadGameBuffer);
         }
         if (csavedDataFlags & 2) {
-            void* memory = GetMemoryManager().Allocate(sizeof(PackageTarget), 0, false);
+            void* memory = MemoryManager::Instance().Allocate(sizeof(PackageTarget), 0, false);
             pPackTarg = memory ? static_cast<PackageTarget*>(memory)->PackageTarget_ctor() : 0;
             pPackTarg->LoadGame(apLoadGameBuffer);
         }
@@ -7218,22 +7043,14 @@ uint64_t PackageCreator_dtor(uint64_t self)
 
 // @f4 0x14071f1f0
 namespace ns_DialoguePackage_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void DialoguePackage_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* DialoguePackage_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     DialoguePackage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7248,13 +7065,9 @@ struct PackageCreator
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char PackageCreator_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* IFormFactory_dtor(void*);
 void* IFormFactory_UnregisterFormFactory(unsigned char, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* PackageCreator_scalar_deleting_dtor(PackageCreator* apArg1, int apArg2)
 {
@@ -7263,11 +7076,7 @@ void* PackageCreator_scalar_deleting_dtor(PackageCreator* apArg1, int apArg2)
     IFormFactory_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7275,22 +7084,14 @@ void* PackageCreator_scalar_deleting_dtor(PackageCreator* apArg1, int apArg2)
 
 // @f4 0x14071f2c0
 namespace ns_TESPackage_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void TESPackage_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* TESPackage_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     TESPackage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7298,13 +7099,8 @@ void* TESPackage_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14071f330  shared/ai/Package.cpp:124
 namespace ns_PackageCreator_Create {
-class MemoryManager;
 class TESPackage;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESPackage* TESPackage_ctor(void* storage);
 
 class PackageCreator {
@@ -7317,12 +7113,9 @@ public:
 TESPackage* PackageCreator::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0xc8;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return TESPackage_ctor(storage);
     }

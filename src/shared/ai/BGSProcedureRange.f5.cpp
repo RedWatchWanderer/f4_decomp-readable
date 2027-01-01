@@ -894,20 +894,7 @@ namespace BSContainer
     };
 }
 
-extern "C" char MemoryManager_Instance_cbuffer[];            // cbuffer: the storage of the heap
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence: 2 once the heap is set up
 extern "C" float AITimer_fTimer;             // the time the follower times are compared with
-
-// src: PC_PDB_2019 0x141b0f450 (MemoryManager::UpdateInitState)
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-// src: reasoned name (the heap, set up on first use)
-inline MemoryManager& GetHeapManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 
 // src: PC_PDB_2019 (the closure of a lambda in Shared/AI/BGSProcedureRange.cpp)
 // src: reasoned name (the captures: the singleton, a flag that drops every follower, a flag set once one is dropped)
@@ -938,7 +925,7 @@ BSContainer::ForEachResult lambda_53988c36a183fc66f0cb842d2b07498d::operator()(
     if (abremoveFollower)
     {
         // Free its info and take it out of the table.
-        GetHeapManager().Deallocate(pfollowerInfo, false);
+        MemoryManager::Instance().Deallocate(pfollowerInfo, false);
         __this->followerInfoMap.Remove(ahfollower);
         bremovedAny = true;
     }

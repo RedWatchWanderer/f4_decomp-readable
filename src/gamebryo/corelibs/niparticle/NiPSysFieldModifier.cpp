@@ -7,6 +7,7 @@
 #include "NiObject.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c802f0  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:47
 namespace ns_NiPSysFieldModifier_CopyMembers {
@@ -346,10 +347,6 @@ NiPSysFieldModifier* NiPSysFieldModifier_ctor(NiPSysFieldModifier* apThis)
 }   // namespace ns_NiPSysFieldModifier_ctor
 
 // @f4 0x141c807a0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -357,11 +354,7 @@ void* NiPSysFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

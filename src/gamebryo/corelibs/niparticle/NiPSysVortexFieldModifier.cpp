@@ -10,6 +10,7 @@
 #include "types/NiCloningProcess.h"
 #include "NiAVObject.h"
 #include "types/NiPSysVortexFieldModifier.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c7baf0  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:200
 namespace ns_NiPSysVortexFieldModifier_CreateClone {
@@ -19,14 +20,10 @@ namespace ns_NiPSysVortexFieldModifier_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysFieldModifier_ctor(void* self);
 void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern const NiPoint3 NiPoint3_ZERO;  // default direction
 extern void* NiPSysVortexFieldModifier_vftable;  // NiPSysVortexFieldModifier vtable
 
@@ -49,9 +46,7 @@ struct NiPSysVortexFieldModifier
 NiObject* NiPSysVortexFieldModifier_CreateClone(NiPSysVortexFieldModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysVortexFieldModifier_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysVortexFieldModifier), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysVortexFieldModifier), 0, false);
 	NiPSysVortexFieldModifier* clone;
 	if (memory) {
 		NiPSysFieldModifier_ctor(memory);
@@ -269,10 +264,6 @@ void CreateNS_NiPSysVortexFieldModifier_Create(void)
 }
 
 // @f4 0x141c7cf10
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysVortexFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -280,11 +271,7 @@ void* NiPSysVortexFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -15,12 +15,12 @@
 #include "types/NiNode.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c65330  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:110
 namespace ns_NiPSysMeshUpdateModifier_CreateClone {
 struct NiAVObject;
 struct NiCloningProcess;
-struct MemoryManager;
 
 extern const void* const NiTObjectArray_NiPointer_NiAVObject_vftable[];
 
@@ -53,11 +53,7 @@ struct NiPSysMeshUpdateModifier
 };
 
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void NiPSysModifier_ctor(NiPSysMeshUpdateModifier* modifier);
 void NiPSysMeshUpdateModifier_CopyMembers(const NiPSysMeshUpdateModifier* source, NiPSysMeshUpdateModifier* clone,
                    NiCloningProcess& process);
@@ -89,10 +85,8 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_CreateClone(NiPSysMeshUpdateM
     AllocationContext context;
     context.Enter(0x3e);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     NiPSysMeshUpdateModifier* allocation = static_cast<NiPSysMeshUpdateModifier*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysMeshUpdateModifier), 0, false));
+        MemoryManager::Instance().Allocate(sizeof(NiPSysMeshUpdateModifier), 0, false));
     NiPSysMeshUpdateModifier* clone = allocation ? InitializeMeshModifier(allocation) : 0;
     NiPSysMeshUpdateModifier_CopyMembers(source, clone, kCloning);
 
@@ -571,7 +565,6 @@ void CreateNS_NiPSysMeshUpdateModifier_Create(void)
 // @f4 0x141c65e40
 namespace ns_NiPSysMeshUpdateModifier_scalar_deleting_dtor {
 struct NiAVObject;
-struct MemoryManager;
 
 struct NiTObjectArray_NiPointer_NiAVObject
 {
@@ -599,13 +592,9 @@ struct NiPSysMeshUpdateModifier : ParticleModifier
 };
 
 extern const void* const NiTArray_vftable_NiAVObject_NiTNewInterface[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(NiAVObject** objects);
 void NiPSysModifier_dtor(ParticleModifier* modifier);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_scalar_deleting_dtor(NiPSysMeshUpdateModifier* modifier, uint32_t deletionFlags)
 {
@@ -614,11 +603,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_scalar_deleting_dtor(NiPSysMe
     NiPSysModifier_dtor(modifier);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, modifier, false);
+        MemoryManager::Instance().Deallocate(modifier, false);
     }
     return modifier;
 }

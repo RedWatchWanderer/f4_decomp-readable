@@ -826,25 +826,6 @@ void NiTriStripsData_SetData(int64_t *self,uint16_t usStrips,int64_t pusStripLen
 
 // @f4 0x141bd70b0  gamebryo/corelibs/nimain/NiTriStripsData.cpp:164
 namespace ns_NiTriStripsData_Replace {
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 void NiFree(void* pMemory);
 
 class NiObjectGroup
@@ -864,7 +845,7 @@ public:
         if (--m_uiRefCount == 0)
         {
             this->~NiObjectGroup();
-            MemoryManager::GetSingleton().Deallocate(this, false);
+            MemoryManager::Instance().Deallocate(this, false);
         }
     }
 };
@@ -1004,10 +985,6 @@ int NiTriStripsData_GetBlockAllocationSize(NiTriStripsData* self)
 }   // namespace ns_NiTriStripsData_GetBlockAllocationSize
 
 // @f4 0x141bd72b0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiObjectGroup_dtor(void*, int);
 
 void* NiObjectGroup_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1015,22 +992,13 @@ void* NiObjectGroup_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiObjectGroup_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x141bd7310
 namespace ns_NiTriStripsData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiTriStripsData;
 
 void NiTriStripsData_dtor(NiTriStripsData* object);  // NiTriStripsData's destructor
@@ -1041,10 +1009,7 @@ void* ScalarDeletingDestructor(NiTriStripsData* object, unsigned int flags)
 {
     NiTriStripsData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1053,10 +1018,6 @@ void* ScalarDeletingDestructor(NiTriStripsData* object, unsigned int flags)
 // @f4 0x141bd73a0  gamebryo/corelibs/nimain/NiObjectGroup.inl:24
 namespace ns_NiObjectGroup_DecRefCount {
 extern "C" void NiObjectGroup_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 
 extern "C" void NiObjectGroup_DecRefCount(NiObjectGroup* self)
@@ -1065,10 +1026,7 @@ extern "C" void NiObjectGroup_DecRefCount(NiObjectGroup* self)
         return;
     }
     NiObjectGroup_dtor(self);
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+    MemoryManager::Instance().Deallocate(self, false);
 }
 }   // namespace ns_NiObjectGroup_DecRefCount
 

@@ -37,13 +37,8 @@ struct NiPSysData
 
 extern void* NiPSysData_vftable;  // NiPSysData vtable
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiParticlesData_ctor(void* memory);
 void NiPSysData_CopyMembers(void* self, void* clone, void* cloning);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysData_CreateClone
 {
@@ -55,9 +50,7 @@ struct ContextSave_NiPSysData_CreateClone
 NiObject* NiPSysData_CreateClone(NiPSysData* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysData_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysData), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysData), 0, false);
 	NiPSysData* clone;
 	if (memory) {
 		NiParticlesData_ctor(memory);
@@ -123,14 +116,8 @@ void NiPSysData_SaveBinary(int64_t self,int64_t kStream)
 
 // @f4 0x141c640b0  gamebryo/corelibs/niparticle/NiPSysData.cpp:266
 namespace ns_NiPSysData_CreateObject {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -229,18 +216,10 @@ struct NiPSysData
     void Replace(unsigned __int64 auiArg1);
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void NiPSysData::Replace(unsigned __int64 pkParticleInfo)
 {
 	unsigned __int64 u902 = m_pkParticleInfo;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u902, false);
+	MemoryManager::Instance().Deallocate((void*)u902, false);
 	m_pkParticleInfo = pkParticleInfo;
 }
 }   // namespace ns_NiPSysData_Replace
@@ -493,9 +472,7 @@ NiPSysData* NiPSysData_scalar_deleting_dtor(NiPSysData* self, int flags)
     NiPSysData_dtor(self);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

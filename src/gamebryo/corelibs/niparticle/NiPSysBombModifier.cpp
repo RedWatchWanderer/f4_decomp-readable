@@ -13,6 +13,7 @@
 #include "types/NiPSysBombModifier.h"
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c6a790  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:152
 namespace ns_NiPSysBombModifier_CopyMembers {
@@ -524,10 +525,6 @@ void NiStreamSaveEnum_NiPSysBombModifier_SymmType(NiStream* kStream, void* conte
 }   // namespace ns_NiStreamSaveEnum_NiPSysBombModifier_SymmType
 
 // @f4 0x141c6b4e0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysBombModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -535,11 +532,7 @@ void* NiPSysBombModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

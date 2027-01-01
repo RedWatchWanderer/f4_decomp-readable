@@ -249,11 +249,7 @@ struct NiNode
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiParticleMeshesData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void*, int, int, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 Object2* NiNode_ctor(void*, int);
 void NiParticlesData_ctor(void*);
 
@@ -262,11 +258,7 @@ void* NiParticleMeshesData_ctor(NiParticleMeshesData* apArg1)
     NiParticlesData_ctor(apArg1);
     apArg1->m0 = NiParticleMeshesData_vftable;
     (&apArg1->m_spParticleMeshes)[0] = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x140, 0x10, 1);
+    void* result3 = MemoryManager::Instance().Allocate(0x140, 0x10, true);
     Object2* value5 = 0;
     if (result3 != 0)
     {
@@ -605,11 +597,7 @@ void NiParticleMeshesData_RemoveParticle(NiParticleMeshesData* self, uint16_t us
 
 // @f4 0x141bd3ff0
 namespace ns_NiParticleMeshesData_scalar_deleting_dtor {
-struct MemoryManager;
-
 extern const void* const NiParticleMeshesData_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 
 struct NiNode
 {
@@ -643,8 +631,6 @@ struct NiParticleMeshesData
 };
 
 void NiParticlesData_dtor(NiParticleMeshesData* object);
-void MemoryManager_UpdateInitState(MemoryManager*,int*);
-void MemoryManager_Deallocate(uint64_t* heap, NiParticleMeshesData* object, int mode);
 
 void* NiParticleMeshesData_scalar_deleting_dtor(NiParticleMeshesData* object, uint32_t flags)
 {
@@ -667,9 +653,7 @@ void* NiParticleMeshesData_scalar_deleting_dtor(NiParticleMeshesData* object, ui
     NiParticlesData_dtor(object);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((MemoryManager*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
