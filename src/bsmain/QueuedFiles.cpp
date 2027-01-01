@@ -12,7 +12,7 @@
 #include "fields/QueuedFile.h"
 #include "enums/BS_TASK_STATE.h"
 #include "layout/NiPointer_QueuedFile.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141ca7d00  bsmain/QueuedFiles.cpp:159
 namespace ns_QueuedFile_GetChildCount {
@@ -765,7 +765,7 @@ void* QueuedChildren_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -779,7 +779,7 @@ void* QueuedFile_scalar_deleting_dtor(void* apArg1, int apArg2)
     QueuedFile_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -793,7 +793,7 @@ void QueuedFile_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* QueuedNamedFile_scalar_deleting_dtor(void** self, uint32_t flags) {

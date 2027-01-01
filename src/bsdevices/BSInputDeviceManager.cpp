@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include <type_traits>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/InputEvent.h"
 #include "types/BSInputDevice.h"
 #include "BSFixedString.h"
@@ -865,7 +865,7 @@ void* BSInputEventQueue_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSInputEventQueue_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -885,7 +885,7 @@ void* ScalarDeletingDestructor(CharacterEvent* object, unsigned int flags)
 {
     object->CharacterEvent::~CharacterEvent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -901,7 +901,7 @@ extern "C" InputEvent* CursorMoveEvent_scalar_deleting_dtor(InputEvent* self, ui
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x28);
     self->vtable = &InputEvent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -921,7 +921,7 @@ void* ScalarDeletingDestructor(DeviceConnectEvent* object, unsigned int flags)
 {
     object->DeviceConnectEvent::~DeviceConnectEvent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -940,7 +940,7 @@ extern "C" InputEvent* KinectEvent_scalar_deleting_dtor(InputEvent* self, int fl
     BSFixedString_dtor(p + 0x28);
     self->vtable = &InputEvent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -956,7 +956,7 @@ extern "C" InputEvent* MouseMoveEvent_scalar_deleting_dtor(InputEvent* self, uin
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x28);
     self->vtable = &InputEvent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -972,7 +972,7 @@ extern "C" InputEvent* ThumbstickEvent_scalar_deleting_dtor(InputEvent* self, ui
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x28);
     self->vtable = &InputEvent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

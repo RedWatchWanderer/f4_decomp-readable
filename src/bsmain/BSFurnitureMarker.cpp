@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "shared/StringHandle.h"
@@ -466,11 +466,6 @@ class BSFurnitureMarkerNode : public NodeBase_NiExtraData_dtor
 public:
     virtual ~BSFurnitureMarkerNode() throw() {}
     void* BSFurnitureMarkerNode_scalar_deleting_dtor(uint32_t flags);
-
-    static void operator delete(void* memory) throw()
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     LocalBSTArray<void*> MarkersA;   // 0x18
 };

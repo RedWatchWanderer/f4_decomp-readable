@@ -11,6 +11,7 @@
 #include "BSSpinLock.h"
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <math.h>
 #include "hkPlanarPrelude.h"
@@ -56,7 +57,7 @@ class BSSoundInfo;
 namespace ns_BSTListHeapAllocator_BSGameSound_Deallocate {
 void BSTListHeapAllocator_BSGameSound_Deallocate(void*, void* apNode)
 {
-    MemoryManager::Instance().Deallocate(apNode, false);
+    ourFree(apNode);
 }
 }   // namespace ns_BSTListHeapAllocator_BSGameSound_Deallocate
 
@@ -76,7 +77,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BS
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_SndCallbackEntry {
 void BSTScatterTableHeapAllocator_Deallocate_SndCallbackEntry(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_SndCallbackEntry
 
@@ -84,7 +85,7 @@ void BSTScatterTableHeapAllocator_Deallocate_SndCallbackEntry(void*, void* apBlo
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CategoryChangeCrossfade {
 void BSTScatterTableHeapAllocator_Deallocate_CategoryChangeCrossfade(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CategoryChangeCrossfade
 
@@ -92,7 +93,7 @@ void BSTScatterTableHeapAllocator_Deallocate_CategoryChangeCrossfade(void*, void
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_SyncedSeekInfo {
 void BSTScatterTableHeapAllocator_Deallocate_SyncedSeekInfo(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_SyncedSeekInfo
 
@@ -100,7 +101,7 @@ void BSTScatterTableHeapAllocator_Deallocate_SyncedSeekInfo(void*, void* apBlock
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_VolumeFadeDesc {
 void BSTScatterTableHeapAllocator_Deallocate_VolumeFadeDesc(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_VolumeFadeDesc
 
@@ -111,7 +112,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, Ni
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSISoundCategory {
 void BSTScatterTableHeapAllocator_Deallocate_BSISoundCategory(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSISoundCategory
 
@@ -128,7 +129,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject const
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSISoundCategoryUtils {
 void BSTScatterTableHeapAllocator_Deallocate_BSISoundCategoryUtils(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSISoundCategoryUtils
 
@@ -264,7 +265,7 @@ void BSTCreateFactoryManager<BSFixedString, BSAudio, 4>::Destroy(BSFixedString& 
 void BSTList_BSGameSound_BSTListHeapAllocator_DestroyList(layout::BSTList_BSGameSound* apArg1)
 {
     void* lValue = apArg1->pList;
-    MemoryManager::Instance().Deallocate(lValue, false);
+    ourFree(lValue);
     apArg1->pList = nullptr;
 }
 
@@ -2695,7 +2696,7 @@ void BSTScatterTableBase_Rehash_SndCallbackEntry(Table_BSTScatterTableBase_Rehas
     Entry_BSTScatterTableBase_Rehash_SndCallbackEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    Entry_BSTScatterTableBase_Rehash_SndCallbackEntry* entries = (Entry_BSTScatterTableBase_Rehash_SndCallbackEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_SndCallbackEntry), 0, false);
+    Entry_BSTScatterTableBase_Rehash_SndCallbackEntry* entries = (Entry_BSTScatterTableBase_Rehash_SndCallbackEntry*)ourMalloc((size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_SndCallbackEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -2724,7 +2725,7 @@ void BSTScatterTableBase_Rehash_SndCallbackEntry(Table_BSTScatterTableBase_Rehas
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SndCallbackEntry
@@ -2764,7 +2765,7 @@ void BSTScatterTableBase_Rehash_CategoryChangeCrossfade(Table_BSTScatterTableBas
     Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* entries = (Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade), 0, false);
+    Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* entries = (Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade*)ourMalloc((size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -2793,7 +2794,7 @@ void BSTScatterTableBase_Rehash_CategoryChangeCrossfade(Table_BSTScatterTableBas
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CategoryChangeCrossfade
@@ -2833,7 +2834,7 @@ void BSTScatterTableBase_Rehash_SyncedSeekInfo(Table_BSTScatterTableBase_Rehash_
     Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo* entries = (Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo), 0, false);
+    Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo* entries = (Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo*)ourMalloc((size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -2862,7 +2863,7 @@ void BSTScatterTableBase_Rehash_SyncedSeekInfo(Table_BSTScatterTableBase_Rehash_
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SyncedSeekInfo
@@ -2902,7 +2903,7 @@ void BSTScatterTableBase_Rehash_VolumeFadeDesc(Table_BSTScatterTableBase_Rehash_
     Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc* entries = (Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc), 0, false);
+    Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc* entries = (Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc*)ourMalloc((size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -2931,7 +2932,7 @@ void BSTScatterTableBase_Rehash_VolumeFadeDesc(Table_BSTScatterTableBase_Rehash_
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_VolumeFadeDesc
@@ -2969,7 +2970,7 @@ void BSTScatterTableBase_Rehash_BSISoundCategory(ScatterTable* table)
 	ScatterEntry* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(ScatterEntry), 0, false));
+		ourMalloc(uinewsize * sizeof(ScatterEntry)));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -2998,7 +2999,7 @@ void BSTScatterTableBase_Rehash_BSISoundCategory(ScatterTable* table)
 		}
 		++pentry;
 	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
+	ourFree(poldTable);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSISoundCategory
 
@@ -3046,7 +3047,7 @@ void BSTScatterTableBase_Rehash_BSISoundCategoryUtils(Table_BSTScatterTableBase_
     Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* entries = (Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils), 0, false);
+    Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* entries = (Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils*)ourMalloc((size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -3075,7 +3076,7 @@ void BSTScatterTableBase_Rehash_BSISoundCategoryUtils(Table_BSTScatterTableBase_
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSISoundCategoryUtils
@@ -3092,7 +3093,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_CategoryChangeCrossfade_Release
         return;
     }
     if (_InterlockedDecrement(&apPtr->uiRefCount) == 0) {
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_CategoryChangeCrossfade_Release
@@ -3105,7 +3106,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_CategoryFadeDesc_Release(Catego
         return;
     }
     if (_InterlockedDecrement(&apPtr->refCount) == 0) {
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_CategoryFadeDesc_Release
@@ -3147,7 +3148,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_VolumeFadeDesc_Release(VolumeFa
         return;
     }
     if (_InterlockedDecrement(&apPtr->uiRefCount) == 0) {
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_VolumeFadeDesc_Release
@@ -3365,7 +3366,7 @@ BSTListIterator_BSGameSound_ptr* BSTList_BSGameSound_BSTListHeapAllocator_Remove
     pnode->pNext->pPrev = pnode->pPrev;
     pnode->pPrev = 0;
     pnode->pNext = 0;
-    MemoryManager::Instance().Deallocate(pnode, false);
+    ourFree(pnode);
     out->pCurrent = pnext;
     return out;
 }
@@ -3891,7 +3892,7 @@ extern "C" void BSTList_BSGameSound_BSTListHeapAllocator_RemoveLast(BSTList_BSGa
     pnode->pNext->pPrev = pnode->pPrev;
     pnode->pPrev = nullptr;
     pnode->pNext = nullptr;
-    MemoryManager::Instance().Deallocate(pnode, false);
+    ourFree(pnode);
 }
 }   // namespace ns_BSTList_BSGameSound_BSTListHeapAllocator_RemoveLast
 

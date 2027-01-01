@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include "Setting.h"
@@ -3192,7 +3193,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_bool {
 struct BSTScatterTableEntry_NiAVObject_ptr_bool { char pad00[0x10]; BSTScatterTableEntry_NiAVObject_ptr_bool* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_bool(BSTScatterTableEntry_NiAVObject_ptr_bool* self, uint32_t flags) {
@@ -3300,7 +3301,7 @@ void* BSCullingProcess_scalar_deleting_dtor(BSCullingProcess* object, uint32_t f
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3315,7 +3316,7 @@ void* CullingJob_BatchCull_scalar_deleting_dtor(void* apArg1, int apArg2)
     CullingJob_BatchCull_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3347,7 +3348,7 @@ BatchParam* CullingJob_BatchCull_BatchParam_scalar_deleting_dtor(BatchParam* apT
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -3378,7 +3379,7 @@ CullerArenaScrapHeap* CullerArenaScrapHeap::CullerArenaScrapHeap_scalar_deleting
 	unk08.ScrapHeap_dtor();
 	BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap = 0;
 	if (a_flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3393,7 +3394,7 @@ extern "C" void* CullingJob_SubGroupScrapHeap_scalar_deleting_dtor(void* self, u
     ScrapHeap_dtor(static_cast<uint8_t*>(self) + 8);
     BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = 0;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

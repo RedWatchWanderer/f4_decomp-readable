@@ -26,6 +26,7 @@
 #include "BSTArray.h"
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <Windows.h>
 #include <windows.h>
 #include "shared/Batch.h"
@@ -10280,7 +10281,7 @@ void* BSTArray_scalar_deleting_dtor_bhkNPCollisionObject(void* apArg1, int apArg
     BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10302,7 +10303,7 @@ BSTScatterTableEntry_bhkCharProxyController_ptr_unsigned_int* BSTScatterTableEnt
     pNext = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -10316,7 +10317,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_bhkCharRigidBodyController(Owned
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10327,7 +10328,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_hknpBSWorld {
 struct BSTScatterTableEntry { char pad00[0x8]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_hknpBSWorld(BSTScatterTableEntry* self, uint32_t flags) {
@@ -10713,7 +10714,7 @@ struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2()
 struct hkArray_hknpCharacterProxy_ObjectInteraction {Entry* m_data;int m_size;unsigned m_capacityAndFlags;void Clear(Allocator* allocator){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000)==0)allocator->bufFree(m_data,(cap&0x3fffffff)*sizeof(Entry));m_data=0;m_capacityAndFlags=0x80000000;}};
 
 struct DeferredHkObjectInteractionsCmd {void* pHkCharacterProxy;hkArray_hknpCharacterProxy_ObjectInteraction ObjectInteractionsA;DeferredHkObjectInteractionsCmd* bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned);};
-DeferredHkObjectInteractionsCmd* DeferredHkObjectInteractionsCmd::bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned flags){ObjectInteractionsA.Clear(&hkContainerHeapAllocator_s_alloc);if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+DeferredHkObjectInteractionsCmd* DeferredHkObjectInteractionsCmd::bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned flags){ObjectInteractionsA.Clear(&hkContainerHeapAllocator_s_alloc);if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor
 
 // @f4 0x141d79d10
@@ -10844,7 +10845,7 @@ void* bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_scalar_deleting_dtor(voi
     bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10859,7 +10860,7 @@ void* bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_scalar_deleting_dtor
     bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10874,7 +10875,7 @@ void* DeferredPhysicsWorld_ThreadLocalCommands_scalar_deleting_dtor(void* apArg1
     DeferredPhysicsWorld_ThreadLocalCommands_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10889,7 +10890,7 @@ void* bhkCharProxyManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharProxyManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10904,7 +10905,7 @@ void* bhkCharRigidBodyManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharRigidBodyManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10921,7 +10922,7 @@ void bhkMultithreadedSystem_dtor(void* self);
 void* bhkMultithreadedSystem_scalar_deleting_dtor(void* self, uint32_t flags) {
     bhkMultithreadedSystem_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

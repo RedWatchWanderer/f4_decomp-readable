@@ -13,7 +13,7 @@
 #include "BSSpinLock.h"
 #include <Windows.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/BSTArrayIterator.h"
 #include "types/BSTGlobalEvent.h"
@@ -260,7 +260,7 @@ BSTGlobalEvent* BSTGlobalEvent_scalar_deleting_dtor(BSTGlobalEvent* event, uint3
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(event, false);
+        operator delete(event);
     }
 
     return event;

@@ -1,6 +1,6 @@
 // Functions of bscompanion/BSCompanionAutodiscover in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstring>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -367,7 +367,7 @@ void BSCompanionAutodiscover::RespondToRequest(const sockaddr_in& clientAddr) co
     if (reply._Myres >= 16)
     {
         char* block = reply.ptr;
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
     reply._Myres = 15;
     reply._Mysize = 0;
@@ -463,7 +463,7 @@ extern "C" BSCompanionAutodiscover* BSCompanionAutodiscover_scalar_deleting_dtor
     BSThread_dtor(&self->unk18);
     BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -1571,7 +1571,7 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(BSTScatterTableBase* apArg1, v
         if (abFreeMemory != 0)
         {
             Object2* block = (Object2*)apArg1->pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             apArg1->uiSize = 0;
             apArg1->pTable = zero;
         }
@@ -2383,7 +2383,7 @@ void BSTScatterTableBase_dtor_SubgraphHandle(HashMap* map)
             ++entry;
         }
         void* block = map->buckets;
-        MemoryManager::Instance().Deallocate((OwnedObject*)block, false);
+        ourFree((OwnedObject*)block);
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
@@ -3109,7 +3109,7 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
         block->DeleteThis(1);
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3148,7 +3148,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SubgraphHandle(BSTScatterTableEn
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3215,7 +3215,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3230,7 +3230,7 @@ void* CleanupQueue_scalar_deleting_dtor_BSSubBehaviorGraphSingletonDataQueuePoli
     CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3244,7 +3244,7 @@ void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSSubBehaviorGraphSingletonData_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3291,7 +3291,7 @@ BSSubBehaviorGraphSingleton* BSSubBehaviorGraphSingleton_scalar_deleting_dtor(BS
     BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3309,7 +3309,7 @@ void* ScalarDeletingDestructor(BSSubBehaviorGraphSingletonData* object, unsigned
 {
     BSSubBehaviorGraphSingletonData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3327,7 +3327,7 @@ void* ScalarDeletingDestructor(BSSubBehaviorGraphSingletonDataAddToDeferredDelet
 {
     BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3366,7 +3366,7 @@ extern "C" void* QueuedSubBehaviorHandles_scalar_deleting_dtor(QueuedSubBehavior
 
     if ((deleting & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <type_traits>
 #include "NiPoint3.h"
@@ -39,9 +40,9 @@ BSNiTriShapeConstructor *BSNiTriShapeConstructor_ctor(BSNiTriShapeConstructor *s
     self->pIndicesArray = 0;
     self->unk20 = 0;
 
-    self->pVertexArray = MemoryManager::Instance().Allocate(0xbfff4, 0, false);
+    self->pVertexArray = operator new[](0xbfff4);
 
-    void *block = MemoryManager::Instance().Allocate(0xffff0, 0, false);
+    void *block = operator new[](0xffff0);
     if (block != 0)
     {
         int count = 0xfffe;
@@ -60,7 +61,7 @@ BSNiTriShapeConstructor *BSNiTriShapeConstructor_ctor(BSNiTriShapeConstructor *s
     }
     self->pColorArray = block;
 
-    self->pIndicesArray = MemoryManager::Instance().Allocate(0x5fffa, 0, false);
+    self->pIndicesArray = operator new[](0x5fffa);
 
     return self;
 }

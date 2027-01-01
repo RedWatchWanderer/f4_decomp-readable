@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "types/ScrapHeap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141af1880  bsaudio/xaudio2/BSXAudio2Audio.cpp:995
 struct MonitorAPO {
@@ -137,7 +138,7 @@ unsigned BSXAudio2Audio::CreateMonitor(float afDecayHalflife) {
                                  sizeof(Monitor));
     --InactiveMonitorsA.base.size;
   } else {
-    void *storage = MemoryManager::Instance().Allocate(sizeof(MonitorAPO), 0, false);
+    void *storage = operator new(sizeof(MonitorAPO));
     newMonitor.pDSP = storage ? MonitorAPO_ctor(storage, afDecayHalflife) : 0;
     EffectDescriptor effectsA = {newMonitor.pDSP, 1, 1};
     EffectChain effectChain(1, &effectsA);

@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new.h>
 #include <string.h>
 #include "BSReadWriteLock.h"
@@ -2121,7 +2122,7 @@ struct RemovalTable {
                 }
             }
             RemovalEntry* buffer = entries;
-            MemoryManager::Instance().Deallocate(buffer, false);
+            ourFree(buffer);
             entries = 0;
         }
         capacity = 0;

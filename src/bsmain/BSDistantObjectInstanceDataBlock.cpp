@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <type_traits>
 #include "Setting.h"
@@ -33,18 +34,10 @@ uint8_t* NiObject_ctor(uint8_t*);
 
 struct Slot32 {
     uint8_t b[32];
-    static void* operator new[](size_t sz)
-    {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
 };
 
 struct Slot4 {
     uint8_t b[4];
-    static void* operator new[](size_t sz)
-    {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
 };
 
 uint64_t BSDistantObjectInstanceDataBlock_ctor_uint(uint64_t self, uint32_t auiObject, uint32_t auiInstanceCount)
@@ -201,18 +194,10 @@ public:
 
 struct Instance {
     char pad[0x20];
-    static void* operator new[](size_t n)
-    {
-        return MemoryManager::Instance().Allocate(n, 0, false);
-    }
 };
 
 struct InstanceID {
     unsigned int value;
-    static void* operator new[](size_t n)
-    {
-        return MemoryManager::Instance().Allocate(n, 0, false);
-    }
 };
 
 void BSDistantObjectInstanceDataBlock::CopyMembers(
@@ -222,7 +207,7 @@ void BSDistantObjectInstanceDataBlock::CopyMembers(
 
     void* pData = pkDest->pData;
     if (pData) {
-        MemoryManager::Instance().Deallocate(pData, false);
+        operator delete[](pData);
     }
 
     pkDest->pData = new Instance[uiInstanceCount];
@@ -240,18 +225,10 @@ void NiObject_LoadBinary();
 
 struct Slot32 {
     uint8_t b[32];
-    static void* operator new[](size_t sz)
-    {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
 };
 
 struct Slot4 {
     uint8_t b[4];
-    static void* operator new[](size_t sz)
-    {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
 };
 
 void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* kStream)
@@ -576,7 +553,7 @@ void* BSDistantObjectInstanceDataBlock_scalar_deleting_dtor(void* apArg1, int ap
     BSDistantObjectInstanceDataBlock_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -8,7 +8,7 @@
 #include "NiRefObject.h"
 #include <type_traits>
 #include <atomic>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <new>
 #include <stdlib.h>
@@ -1310,9 +1310,6 @@ public:
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -2570,7 +2567,7 @@ void* BSResource_EntryDB_BSModelDB_DBTraits_scalar_deleting_dtor(void* object, u
 	BSResource_EntryDB_BSModelDB_DBTraits_dtor(object);
 	if (flags & 1)
 	{
-		MemoryManager::Instance().Deallocate(object, false);
+		operator delete(object);
 	}
 	return object;
 }
@@ -3062,7 +3059,7 @@ void BSResource_EntryBase_ctor_uint(Result1*, unsigned __int64, unsigned int);
 
 Result1* BSResource_REntryCache_Create_NiNode_BSModelDB_uint(void*, unsigned __int64 arID, unsigned int aInitialCtrl)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x30));
 	if (r1)
 	{
 	BSResource_EntryBase_ctor_uint(r1, arID, aInitialCtrl);

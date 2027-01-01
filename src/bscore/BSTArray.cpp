@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include "types/ScrapHeap.h"
 #include "BSTAlignedHeapArrayAllocatorBase.h"
@@ -153,7 +154,7 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* self, uint
     if (aiMinNewSize > inewSize) {
         inewSize = aiMinNewSize;
     }
-    void* ptr = MemoryManager::Instance().Allocate(inewSize * aiElemSize, 0, false);
+    void* ptr = ourMalloc(inewSize * aiElemSize);
     self->pBuffer = ptr;
     if (ptr != nullptr) {
         self->iAllocSize = inewSize;
@@ -167,7 +168,7 @@ namespace ns_BSTArrayHeapAllocator_Deallocate {
 void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* allocator)
 {
     void* data = allocator->data;
-    MemoryManager::Instance().Deallocate(data, false);
+    ourFree(data);
     allocator->data = 0;
     allocator->capacity = 0;
 }
@@ -350,7 +351,7 @@ void BSTAlignedHeapArrayAllocatorBase::Deallocate()
 	unsigned __int64 oldBuffer = pBuffer;
 	if (oldBuffer)
 	{
-	MemoryManager::Instance().Deallocate((void*)oldBuffer, true);
+	ourMemalignFree((void*)oldBuffer);
 	pBuffer = 0;
 	iAllocSize = 0;
 	return;

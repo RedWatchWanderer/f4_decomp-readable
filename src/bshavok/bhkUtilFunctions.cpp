@@ -47,6 +47,7 @@
 #include "layout/NiAVObject.h"
 #include "layout/NiPointer_NiCollisionObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
@@ -5869,7 +5870,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MaterialData {
 struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_MaterialData(BSTScatterTableEntry* self, uint32_t flags) {

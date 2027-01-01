@@ -11,7 +11,7 @@
 #include "NiPoint3A.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "NiAVObject.h"
 #include "hknpCollisionTypes.h"
@@ -29,18 +29,6 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkUtilFunctions
 #define HKMASKALIGN_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 class bhkWorld;
 class hknpBSWorld;

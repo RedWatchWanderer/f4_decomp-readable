@@ -44,6 +44,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1420419c0  bsmenu/UI.cpp:88
 namespace ns_UI_ctor {
@@ -3799,7 +3800,7 @@ void BSTScatterTableBase_KillTable_UIMenuEntry(BSTScatterTableBase* apArg1, void
         if (abFreeMemory != 0)
         {
             Object2* block = (Object2*)apArg1->pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             apArg1->uiSize = 0;
             apArg1->pTable = zero;
         }
@@ -5160,7 +5161,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_UIMenuEntry(BSTScatterTableEntry
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5181,7 +5182,7 @@ extern "C" Scaleform_Ptr_IMenu* Scaleform_Ptr_IMenu_scalar_deleting_dtor(Scalefo
         Scaleform_RefCountImpl_Release(p);
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -5202,7 +5203,7 @@ extern "C" void* std_unique_ptr_scalar_deleting_dtor_UIMessage(std_unique_ptr_sc
         fn(obj, 1);
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -5217,7 +5218,7 @@ void* UI_scalar_deleting_dtor(void* apArg1, int apArg2)
     UI_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

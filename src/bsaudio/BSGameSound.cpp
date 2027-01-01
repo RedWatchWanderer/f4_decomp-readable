@@ -4,7 +4,7 @@
 #include <float.h>
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -1589,7 +1589,7 @@ void* BSGameSound_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGameSound_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

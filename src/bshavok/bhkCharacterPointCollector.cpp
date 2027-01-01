@@ -11,7 +11,7 @@
 #include "BSTArray.h"
 #include <atomic>
 #include <type_traits>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "hknpCollisionTypes.h"
 #include "BSTArray_inst.h"
@@ -985,7 +985,7 @@ CollisionData* bhkCharacterPointCollector_CollisionData_scalar_deleting_dtor(Col
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

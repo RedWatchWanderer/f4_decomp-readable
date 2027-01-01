@@ -8,6 +8,7 @@
 #include <new>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -63,7 +64,7 @@ void BSTextureArray_Texture_dtor(Texture* apThis)
 	apThis->pVtable = BSTextureArray_Texture_vftable;
 	BSGraphics_Renderer_DecRef_StructuredBuffer(BSGraphics_gRenderer, u502);
 	unsigned __int64 u482 = apThis->pfLODLevel;
-	MemoryManager::Instance().Deallocate((void*)u482, false);
+	operator delete[]((void*)u482);
 	NiTexture_dtor(apThis);
 }
 }   // namespace ns_BSTextureArray_Texture_dtor
@@ -358,7 +359,7 @@ Texture* BSTextureArray_Texture_ctor(Texture* apArg1, Info* arInfo)
     NiTexture_AddTextureToList(apArg1);
     apArg1->bDirty = 1;
     apArg1->m0 = BSTextureArray_Texture_vftable;
-    void* memory = MemoryManager::Instance().Allocate(0x800, 0, false);
+    void* memory = operator new[](0x800);
     apArg1->pfLODLevel = memory;
     memset(memory, 0, 0x800);
     void* structuredBuffer = BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, 0 + 4, 0x200, 0, 0, apArg1->pfLODLevel, 0, 0);
@@ -1917,7 +1918,7 @@ extern "C" void BSTextureArray_MasterTexture_dtor(MasterTexture* self)
         BSTextureArray_MasterTextureDB_RemoveAt(BSTSingletonSDMBase_pinstanceS_BSTextureArray, &self->creationInfo, self);
 
         void* physical = self->PhysicalEntryA;
-        MemoryManager::Instance().Deallocate(physical, false);
+        operator delete[](physical);
     }
 
     MasterTexture::ArrayStorage* available = &self->virtualAvailable;
@@ -1955,7 +1956,7 @@ extern "C" void BSTextureArray_MasterTexture_dtor(MasterTexture* self)
 // @f4 0x141ce8b20
 namespace ns_NiPointer_BSTextureArray_MasterTexture_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSTextureArray_MasterTexture_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1976,7 +1977,7 @@ void* BSTextureArray_MasterTextureDB_Entry_scalar_deleting_dtor(void* apArg1, un
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1988,7 +1989,7 @@ void* BSTextureArray_MasterTexture_IDToVirtualEntry_scalar_deleting_dtor(void* a
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2003,7 +2004,7 @@ void* BSTextureArray_MasterTexture_scalar_deleting_dtor(void* apArg1, int apArg2
     BSTextureArray_MasterTexture_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2017,7 +2018,7 @@ void* BSTextureArray_MasterTextureDB_scalar_deleting_dtor(void* apArg1, int apAr
     BSTextureArray_MasterTextureDB_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2042,7 +2043,7 @@ namespace BSTextureArray
 	{
 		this->StaticTexture::~StaticTexture();
 		if (flags & 1) {
-			MemoryManager::Instance().Deallocate(this, false);
+			operator delete(this);
 		}
 		return this;
 	}
@@ -2057,7 +2058,7 @@ void BSTextureArray_StaticTextureIndexed_dtor(StaticTextureIndexed* texture);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct StaticTextureIndexed
@@ -2088,7 +2089,7 @@ void* BSTextureArray_Texture_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTextureArray_Texture_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5746,7 +5747,7 @@ public:
 	// Carves a block for one engine array out of the shared heap.
 	static void* AllocateBlock(unsigned __int64 size)
 	{
-		return ::MemoryManager::Instance().Allocate(size, 0, false);
+		return operator new[](size);
 	}
 };
 

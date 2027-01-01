@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <atomic>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
@@ -559,7 +559,7 @@ struct GraphInspectionFunctor {
 
 GraphInspectionFunctor::GraphInspectionFunctor(uint32_t flags) {
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 
@@ -579,7 +579,7 @@ struct BehaviorGraphSwapSetupFunctor {
 BehaviorGraphSwapSetupFunctor* BehaviorGraphSwapSetupFunctor_scalar_deleting_dtor(BehaviorGraphSwapSetupFunctor* thisObj, char deleteFlag) {
   thisObj->vftable = BShkbUtils_GraphInspectionFunctor_vftable;
   if ((deleteFlag & 1) != 0) {
-    MemoryManager::Instance().Deallocate(thisObj, false);
+    operator delete(thisObj);
   }
   return thisObj;
 }
@@ -609,7 +609,7 @@ void* ScalarDeletingDestructor(BShkbUtils::SearchAllStateMachineChildrenFunctor*
 {
     object->BShkbUtils::SearchAllStateMachineChildrenFunctor::~SearchAllStateMachineChildrenFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -638,7 +638,7 @@ void* StateMachineDefaultConstruction_scalar_deleting_dtor(StateMachineDefaultCo
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

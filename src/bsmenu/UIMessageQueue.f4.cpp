@@ -8,7 +8,7 @@
 #include "BSFixedString.h"
 #include "BSTSingletonSDM.h"
 #include "types/UIMessage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14204cb90  bsmenu/UIMessageQueue.cpp:106
 namespace ns_UIMessageQueue_AddMessage {
@@ -27,10 +27,6 @@ enum UI_MESSAGE_TYPE {};
 class UIMessage {
 public:
     UIMessage(const BSFixedString& a_menu, UI_MESSAGE_TYPE a_type);
-    void* operator new(size_t a_size)
-    {
-        return MemoryManager::Instance().Allocate(a_size, 0, false);
-    }
     void operator delete(void* a_memory);
 
     uint8_t unk[0x18];

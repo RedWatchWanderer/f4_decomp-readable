@@ -5,7 +5,7 @@
 #define HKVOLATILE_SPECIAL_MEMBERS
 #include "BSFixedString.h"
 #include "BSTEventSource.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hkbContext.h"
 #include "shared/BShkNonTransformController.h"
 #include "NiAVObject.h"
@@ -72,16 +72,6 @@ public:
     // Q14: The constructor has no unwind cleanup at the allocation site.
     explicit BShkbAnimationGraphSwapData(BSSpinLock& arLock) throw() : rInstanceDataLock(arLock) {}
     ~BShkbAnimationGraphSwapData(); // src: PC_PDB_2019 0x1416f8df0
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     BSTArray<hkbBehaviorGraph*, BSTArrayHeapAllocator> SubBehaviorA;
     hkRefPtr<hkbBehaviorGraph> spSwapStateMachineClone;

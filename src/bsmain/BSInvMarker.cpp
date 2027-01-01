@@ -9,7 +9,7 @@
 #include "types/InvMarkerData.h"
 #include "types/BSInvMarker.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141cfc620  bsmain/BSInvMarker.cpp:180
 
@@ -343,7 +343,7 @@ void atexit_atonexit(const void* obj);
 
 Marker* BSInvMarker_CreateObject()
 {
-    Marker* pf = (Marker*)MemoryManager::Instance().Allocate(0x28, 0, false);
+    Marker* pf = (Marker*)operator new(0x28);
     if (pf)
     {
         NiExtraData_ctor(pf);
@@ -426,7 +426,7 @@ void* BSInvMarker::BSInvMarker_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSInvMarker::~BSInvMarker();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

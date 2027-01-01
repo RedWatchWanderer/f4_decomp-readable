@@ -13,6 +13,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -123,7 +124,7 @@ void NiObjectNET_AddExtraData(NiAVObject*, unsigned __int64);
 
 void BSClothUtils_CacheCurrentAVObjectName(NiAVObject& arObj)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x20, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x20);
 	unsigned __int64 v0;
 	if (r1)
 	{
@@ -4844,7 +4845,7 @@ struct hclVectorBuffer
 
 void BSClothUtils_BSTriShapeBuffer_setupTempBuffer(void*, hclVectorBuffer* arBuffer, unsigned int auiNumElem, Arg3* arpTempBuffer)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate((unsigned __int64)(auiNumElem) << 4, 0x10, true);
+	unsigned __int64 r1 = (unsigned __int64)ourMemalign(0x10, (unsigned __int64)(auiNumElem) << 4);
 	arpTempBuffer->u0 = r1;
 	arBuffer->m_flags = 1;
 	arBuffer->m_stride = 0x10;

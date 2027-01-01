@@ -19,6 +19,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <new>
 #include <utility>
@@ -7213,7 +7214,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_DamageImpactData(OwnedObject* ob
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7290,7 +7291,7 @@ void* bhkCharacterControllerShapeManager_scalar_deleting_dtor(void* apArg1, int 
     bhkCharacterControllerShapeManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7401,7 +7402,7 @@ bhkICharOrientationController* bhkICharOrientationController::bhkICharOrientatio
     this->bhkICharOrientationController::~bhkICharOrientationController();
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8237,9 +8238,9 @@ template <class Entry>
 struct BSTScatterTableHeapAllocator {
     Entry* Allocate(uint32_t count)
     {
-        return static_cast<Entry*>(MemoryManager::Instance().Allocate(count * sizeof(Entry), 0, false));
+        return static_cast<Entry*>(ourMalloc(count * sizeof(Entry)));
     }
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
     Entry* entries;

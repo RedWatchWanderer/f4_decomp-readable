@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <atomic>
 #include "BSSpinLock.h"
@@ -40,7 +41,7 @@ void BSShaderData_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSMaterialDB_DBTraits_Destroy(void** arpMaterialData) {
@@ -940,11 +941,6 @@ struct BSTAtomicValue {
     void Decrement() { _InterlockedDecrement(&value); }
 };
 
-inline void* MemoryAllocate(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
 struct SpinWait {
     uint32_t uiCount;
 
@@ -1064,7 +1060,7 @@ ShaderEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BSShaderData
                 if (pOld && pOld != &BSResource_REntryCache_deadbeef_BSShaderData)
                     InsertEntry(ppNewTable, uiNewSize, pOld);
             }
-            void* pMemory = MemoryAllocate(sizeof(ShaderEntry));
+            void* pMemory = operator new(sizeof(ShaderEntry));
             pEntry = pMemory ? static_cast<ShaderEntry*>(pMemory)->Construct(arID) : 0;
             arFunctor(*pEntry);
             InsertEntry(ppNewTable, uiNewSize, pEntry);
@@ -1133,9 +1129,6 @@ public:
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -2560,7 +2553,7 @@ void* BSResource_EntryDB_BSMaterialDB_DBTraits_scalar_deleting_dtor(void* apArg1
     BSResource_EntryDB_BSMaterialDB_DBTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2574,7 +2567,7 @@ void* BSShaderData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShaderData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2627,7 +2620,7 @@ BSQueuedResourceCollection_HandleEntry* BSQueuedResourceCollection_HandleEntry::
     }
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2696,7 +2689,7 @@ QueuedHandles* BSMaterialDB_QueuedHandles_scalar_deleting_dtor(QueuedHandles* se
 {
     self->~QueuedHandles();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3581,7 +3574,7 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argum
 // Allocates a heap object, initialises its base and clears its trailing fields.
 HeapObject* BSResource_REntryCache_Create_BSShaderData(void* owner, void* arID)
 {
-    HeapObject* object = static_cast<HeapObject*>(MemoryManager::Instance().Allocate(sizeof(HeapObject), 0, false));
+    HeapObject* object = static_cast<HeapObject*>(operator new(sizeof(HeapObject)));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->field_18 = 0;

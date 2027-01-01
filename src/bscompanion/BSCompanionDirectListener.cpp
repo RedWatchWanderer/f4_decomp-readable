@@ -1,7 +1,7 @@
 // Functions of bscompanion/BSCompanionDirectListener in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <memory>
 #include <stdint.h>
@@ -68,7 +68,7 @@ unsigned int BSCompanionDirectListener_Accept(BSCompanionDirectListener* apThis,
 	apArg1->u0 = 0;
 	if (BSSocketError_NONE == platformCode)
 	{
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x108, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x108);
 	if (!r2)
 	{
 	return 0;
@@ -112,7 +112,7 @@ void* BSCompanionDirectListener_scalar_deleting_dtor(BSCompanionDirectListener* 
     BSCompanionIListener_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

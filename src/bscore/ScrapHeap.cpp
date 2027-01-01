@@ -3,6 +3,7 @@
 #include <random>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "shared/IMemoryStore.h"
 #include "types/ScrapHeap.h"
@@ -1438,11 +1439,6 @@ class ScrapHeap : public HeapBase_IMemoryStore_dtor
 {
 public:
     virtual ~ScrapHeap() throw() {}
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     void* ScrapHeap_scalar_deleting_dtor(uint32_t flags);
 

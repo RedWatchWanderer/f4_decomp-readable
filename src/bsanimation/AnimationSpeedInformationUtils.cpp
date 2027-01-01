@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "BSTArray.h"
@@ -266,7 +266,7 @@ void* ScalarDeletingDestructor(StateMachineSpeedInformationInitializationFunctor
 {
     object->StateMachineSpeedInformationInitializationFunctor::~StateMachineSpeedInformationInitializationFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

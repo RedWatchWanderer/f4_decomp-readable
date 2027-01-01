@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // Fallout 4 animation stance types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x1416b1850
@@ -50,11 +50,6 @@ struct FireLocationData
 };
 
 extern "C" void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(const void*, void*);
-
-void* operator new[](size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 extern "C" void AnimationStanceFireLocationData_NiPoint3_Init(FireLocationData* self, const AnimationBoneTransformData& arFireLocationTransformData,
                               const BSTPoint2Char& arGridExtents, const BSTPoint2Float& arGridStart,

@@ -7,7 +7,7 @@
 #include "Setting.h"
 #include "types/NiStream.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141cd76e0  bsmain/BSBound.cpp:39
 namespace ns_BSBound_CreateClone {
@@ -135,7 +135,7 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 void* BSBound_CreateObject()
 {
-    void* memory = MemoryManager::Instance().Allocate(0 + 0x30, 0, false);
+    void* memory = operator new(0 + 0x30);
     void* pb;
     if (memory != 0)
     {
@@ -278,7 +278,7 @@ void* BSBound_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiExtraData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

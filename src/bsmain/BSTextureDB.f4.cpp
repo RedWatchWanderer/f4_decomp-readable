@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer_NiTexture.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -337,7 +338,7 @@ void BSTextureDB::InitSDM()
     instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
     BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 0x1c), (BSResource::IEntryDB *)(textureDB));
     if (ITextureDB_pHandler == nullptr) {
-        uint64_t *p = (uint64_t *)((uint8_t *)(MemoryManager::Instance().Allocate(8, 0, false)));
+        uint64_t *p = (uint64_t *)((uint8_t *)(operator new(8)));
         if (p != nullptr) {
             *p = (uint64_t)(&BSTextureDB_NiTextureDBForwarded_vftable);
         }

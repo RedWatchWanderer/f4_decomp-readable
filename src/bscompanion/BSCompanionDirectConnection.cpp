@@ -1,7 +1,7 @@
 // Functions of bscompanion/BSCompanionDirectConnection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <memory>
 #include <stdint.h>
@@ -189,10 +189,6 @@ public:
 class BSCompanionDirectConnection : public Base_BSCompanionConnection_dtor
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     virtual ~BSCompanionDirectConnection() throw() {}
     void* BSCompanionDirectConnection_scalar_deleting_dtor(uint32_t flags);

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <d3d11.h>
@@ -568,7 +569,7 @@ BSGraphics::StructuredBuffer* BSD3DResourceCreator::AddStructuredBufferToCreate(
     if (apSrcData)
     {
         unsigned int uiSize = arRequest.ElementCount * arRequest.ElementSize;
-        void* pData = MemoryManager::Instance().Allocate(uiSize, 0, false);
+        void* pData = operator new[](uiSize);
         pRequest->StructuredBufferRequest.pSrcData = pData;
         memcpy_s(pData, uiSize, apSrcData, uiSize);
     }

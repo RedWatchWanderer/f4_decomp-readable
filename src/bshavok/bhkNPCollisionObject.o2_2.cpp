@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/AlwaysMatch.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/ScatterTable.h"
@@ -322,7 +322,7 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(BSTScatterTableB
         if (abFreeMemory != 0)
         {
             Object2* block = (Object2*)apArg1->pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             apArg1->uiSize = 0;
             apArg1->pTable = zero;
         }
@@ -768,7 +768,7 @@ void BSTScatterTableBase_dtor_bhkNPCollisionObjectUnlinked(BSTScatterTableBase* 
             pTable = (Object2*)((uint8_t*)pTable + 0x10);
         }
         Object2* block = (Object2*)apArg1->pTable;
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
         *(void**)((uint8_t*)apArg1 + 4) = zero;
         apArg1->pTable = zero;
         apArg1->uiLastFree = 0;
@@ -871,7 +871,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionOb
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -886,7 +886,7 @@ void* bhkNPCollisionObjectUnlinked_LinkExtraData_scalar_deleting_dtor(void* apAr
     bhkNPCollisionObjectUnlinked_LinkExtraData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -901,7 +901,7 @@ void* bhkNPCollisionObject_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkNPCollisionObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -916,7 +916,7 @@ void* bhkNPCollisionObjectBase_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiCollisionObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -931,7 +931,7 @@ void* bhkNPCollisionObjectUnlinked_scalar_deleting_dtor(void* apArg1, int apArg2
     bhkNPCollisionObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -944,7 +944,7 @@ void NiCollisionObject_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* bhkNPCollisionProxyObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -966,5 +966,5 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObjectUnlinked(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 16;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }

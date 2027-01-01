@@ -10,6 +10,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
@@ -187,7 +188,7 @@ bool BSAudioManager::SyncedPlaybackManager::HandleSeek(BSGameSound &arSound,
           info.pPtr = held.pPtr;
         }
       } else {
-        void *storage = MemoryManager::Instance().Allocate(sizeof(SyncedSeekInfo), 0, false);
+        void *storage = operator new(sizeof(SyncedSeekInfo));
         if (storage)
           value = SyncedSeekInfo_ctor(storage, count - 1);
         if (value) {
@@ -228,7 +229,7 @@ bool BSAudioManager::SyncedPlaybackManager::HandleSeek(BSGameSound &arSound,
     if (held.pPtr && !held.pPtr->DecRef()) {
       held.pPtr = info.pPtr;
       held.pPtr->~SyncedSeekInfo();
-      MemoryManager::Instance().Deallocate(held.pPtr, false);
+      operator delete(held.pPtr);
     }
     return true;
   }
@@ -255,9 +256,6 @@ class BSAudioManager {
 public:
     BSAudioManager() throw();
     static void InitSDM();
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     char pad[568];
 };
 extern BSAudioManager* tManagerInstanceS;
@@ -344,10 +342,7 @@ void BSAudioManager::KillSDM()
     BSAudioAPIInitializer::KillSDM();
 
     BSAudioManager* pManager = tManagerInstanceS;
-    if (pManager) {
-        pManager->~BSAudioManager();
-        MemoryManager::Instance().Deallocate(pManager, false);
-    }
+    delete pManager;
     tManagerInstanceS = 0;
 }
 }   // namespace ns_BSAudioManager_KillSDM
@@ -2158,7 +2153,6 @@ struct SoundKeys : BSTArray<unsigned, BSTArrayHeapAllocator> {
 struct SyncedSeekInfo {
     long uiRefCount;
     SoundKeys WaitingSoundsA;
-    static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 template <class T> struct ExtractValue {
     T &value;
@@ -3290,10 +3284,6 @@ public:
 // src: PC_PDB_2019 (class and member names; reasoned size)
 class BSMultisound {
 public:
-    static void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 
     BSMultisound(const BSScrapArray<BSISoundDescriptor::Resolution>& arResolutions, float afUnk, unsigned int auiFlags);
     unsigned int QMasterID() const;
@@ -4608,7 +4598,6 @@ namespace
     class SyncedSeekInfo : public BSIntrusiveRefCounted
     {
     public:
-        static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
         BSTArray<uint32_t, BSTArrayHeapAllocator> SeekA;   // name guessed
     };
@@ -4631,7 +4620,7 @@ struct BSTScatterTableHeapAllocator
 {
     void Deallocate(Entry* memory) const
     {
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
     }
 };
 
