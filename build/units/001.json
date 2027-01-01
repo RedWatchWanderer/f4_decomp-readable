@@ -154671,7 +154671,7 @@
 },
 {
 "address":"0x1424fe720",
-"symbol":"?TrackAgent@MovementPathManagerArbiter@ns_AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_4@@QEAAHPEAXM00@Z",
+"symbol":"?TrackAgent@AStarSearch@ns_AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_4@@QEAAHPEAXM00@Z",
 "size":43
 },
 {

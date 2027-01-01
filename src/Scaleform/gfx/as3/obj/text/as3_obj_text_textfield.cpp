@@ -5862,16 +5862,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_text_Font_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_text_Font_vftable[];
 
-struct CombatInventoryItem {
+struct Font {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_text_Font_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    Font* Scaleform_GFx_AS3_Classes_fl_text_Font_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(Font* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_text_Font_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+Font* Font::Scaleform_GFx_AS3_Classes_fl_text_Font_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_text_Font_vftable;
@@ -6776,16 +6776,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_vftable[];
 
-struct CombatInventoryItem {
+struct TextRenderer {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    TextRenderer* Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(TextRenderer* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+TextRenderer* TextRenderer::Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_vftable;

@@ -4373,21 +4373,21 @@ CombatNavmeshSearchT* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyRetreat_C
 
 // @f4 0x1410feb60  game/ai/combat/CombatTunnelPath.inl:96
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyRetreat {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatNavmeshSearchTunnel<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard>.  src: RTTI
 extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyRetreat[];
 
-struct CombatInventoryItem {
+struct CombatNavmeshSearchTunnel {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyRetreat(CombatPathBuilder* apBuilder,
+    CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyRetreat(CombatPathBuilder* apBuilder,
     const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest);
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item, CombatPathBuilder*,
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchTunnel* self, CombatPathBuilder*,
     const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyRetreat(CombatPathBuilder* apBuilder,
+// src: RTTI - CombatNavmeshSearchTunnel<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard> constructor.
+CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyRetreat(CombatPathBuilder* apBuilder,
     const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
     CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel(this, apBuilder, arspRequest);

@@ -75,7 +75,7 @@ struct IMovementState : IMovementInterface
 {
     virtual void UnknownVirtual08();
     virtual void UnknownVirtual10();
-    virtual void GetLocation(NiPoint3A& arLocation) const;   // name is a guess
+    virtual void DoGetLocation(NiPoint3A& arLocation) const;
     void GetCCRotation(NiMatrix3& arRotation) const;
 };
 
@@ -209,7 +209,7 @@ bool MovementSelectIdleUtils::PickAndPlayLargeDeltaWithPathIdle(IMovementState c
         NiMatrix3 actorCCRot;
         arStateC.GetCCRotation(actorCCRot);
         __declspec(align(16)) NiPoint3A idleEndLoc;
-        arStateC.GetLocation(idleEndLoc);
+        arStateC.DoGetLocation(idleEndLoc);
         StorePoint(idleEndLoc, XMVectorAdd(RotateVector(actorCCRot, LoadPoint(resultData.kUnknown00)), LoadPoint(idleEndLoc)));
 
         XMVECTOR length = XMVector3Length(LoadPoint(resultData.kUnknown00));

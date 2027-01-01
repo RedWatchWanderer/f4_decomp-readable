@@ -14497,7 +14497,7 @@
 },
 {
 "address":"0x1419d80a0",
-"symbol":"?buildJacobianFromLinAtom@hkpLinConstraintAtom@ns_NpJacobianBuilder_buildJacobianFromLinAtom@@SAXPEBUhkpConstraintQueryIn@2@PEBXPEBUhkTransformf@2@2PEAX@Z",
+"symbol":"?buildJacobianFromLinAtom@NpJacobianBuilder@ns_NpJacobianBuilder_buildJacobianFromLinAtom@@SAXPEBUhkpConstraintQueryIn@2@PEBXPEBUhkTransformf@2@2PEAX@Z",
 "size":64
 },
 {

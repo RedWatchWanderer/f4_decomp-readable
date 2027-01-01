@@ -187283,7 +187283,7 @@
 },
 {
 "address":"0x141734c70",
-"symbol":"?setPoseWorldSpace@hkbnpSerializedRagdollInterface@ns_hkbnpSerializedRagdollInterface_setSkeleton@@UEAAXPEBVhkaSkeleton@@@Z",
+"symbol":"?setSkeleton@hkbnpSerializedRagdollInterface@ns_hkbnpSerializedRagdollInterface_setSkeleton@@UEAAXPEBVhkaSkeleton@@@Z",
 "size":3
 },
 {

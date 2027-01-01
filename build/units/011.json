@@ -22691,7 +22691,7 @@
 },
 {
 "address":"0x141938780",
-"symbol":"?castObject@hkDataWorld@ns_hkDataWorld_findObjectsByBaseClass@@UEAAXAEAVhkDataObject@@AEBUhkArray@2@@Z",
+"symbol":"?findObjectsByBaseClass@hkDataWorld@ns_hkDataWorld_findObjectsByBaseClass@@UEAAXAEAVhkDataObject@@AEBUhkArray@2@@Z",
 "size":3
 },
 {

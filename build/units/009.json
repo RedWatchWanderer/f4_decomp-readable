@@ -24104,7 +24104,7 @@
 },
 {
 "address":"0x1419fb1b0",
-"symbol":"?accessBehavior@hkbLuaBase@ns_hkbLuaBase_accessContext@@CAPEBVhkbBehaviorGraph@2@PEAUlua_State@hkbInternal@2@PEBVLuaOptions@2@@Z",
+"symbol":"?accessContext@hkbLuaBase@ns_hkbLuaBase_accessContext@@CAPEBVhkbBehaviorGraph@2@PEAUlua_State@hkbInternal@2@PEBVLuaOptions@2@@Z",
 "size":40
 },
 {
@@ -26047,7 +26047,7 @@
 "?lua_isnumber@hkbInternal@ns_hkbLuaBase_hklua_hkbGetBoneName@@YAHPEAUlua_State@12@H@Z":"0x141a56040",
 "?lua_isnumber@hkbInternal@ns_hkbLuaBase_hklua_hkbGetBoneParent@@YAHPEAUlua_State@12@H@Z":"0x141a56040",
 "?lua_isstring@hkbInternal@ns_hkbLuaBase_checkBoneIndexInternal@@YAHPEAUlua_State@12@H@Z":"0x141a56050",
-"?lua_isthread@hkbInternal@ns_hkbLuaBase_hklua_hkbGetBoneIndex@@YAHPEAUlua_State@12@H@Z":"0x141a56050",
+"?lua_isstring@hkbInternal@ns_hkbLuaBase_hklua_hkbGetBoneIndex@@YAHPEAUlua_State@12@H@Z":"0x141a56050",
 "?lua_isthread@hkbInternal@ns_hkbLuaBase_hklua_hkbGetBoneName@@YAHPEAUlua_State@12@H@Z":"0x141a56050",
 "?lua_isthread@hkbInternal@ns_hkbLuaBase_hklua_hkbGetBoneParent@@YAHPEAUlua_State@12@H@Z":"0x141a56050",
 "?lua_newuserdata@hkbInternal@ns_hkbLuaBase_hkQsTransform_push@@YAPEAXPEAUlua_State@12@_K@Z":"0x141a033c0",
@@ -26386,7 +26386,7 @@
 "?lua_pushlightuserdata@hkbInternal@ns_hkbLuaBase_callLua@@YAXPEAUlua_State@12@PEAX@Z":"0x141a56110",
 "?lua_pushlightuserdata@hkbInternal@ns_hkbLuaBase_loadFileContents@@YAXPEAUlua_State@12@PEAX@Z":"0x141a56110",
 "?lua_pushvalue@hkbInternal@ns_hkbLuaBase_callLua@@YAXPEAUlua_State@12@H@Z":"0x141a56460",
-"?lua_rawget@hkbInternal@ns_hkbLuaBase_hklua_hkbPrint@@YAXPEAUlua_State@12@H@Z":"0x141a56460",
+"?lua_pushvalue@hkbInternal@ns_hkbLuaBase_hklua_hkbPrint@@YAXPEAUlua_State@12@H@Z":"0x141a56460",
 "?lua_rawgeti@hkbInternal@ns_hkbLuaBase_callLua@@YAXPEAUlua_State@12@HH@Z":"0x141a56490",
 "?lua_settop@hkbInternal@@YAXPEAUlua_State@1@H@Z":"0x141a56580",
 "?lua_settop@hkbInternal@ns_hkbLuaBase_hklua_dofile@@YAXPEAUlua_State@12@H@Z":"0x141a56580",
@@ -90905,7 +90905,7 @@
 },
 {
 "address":"0x141a16d80",
-"symbol":"?hksf_fgetc@hkbInternal@ns_hkbInternal_hksf_feof@@YAHPEAUHksFile@12@@Z",
+"symbol":"?hksf_feof@hkbInternal@ns_hkbInternal_hksf_feof@@YAHPEAUHksFile@12@@Z",
 "size":10
 },
 {

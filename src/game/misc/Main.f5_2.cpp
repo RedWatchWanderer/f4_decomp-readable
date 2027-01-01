@@ -703,7 +703,7 @@ void SetSunQueryGeom(BSTriShape* apGeom);
 void SetWeatherRoot(NiNode* apRoot);
 void SetPathingDebugZBiasRoot(NiNode* apRoot);
 void Set1stPerson(NiAVObject* apObject);
-void SetCombatDebugRoot(NiAVObject* apObject);
+void SetInterior(NiAVObject* apObject);
 void SetWaterRoot(NiAVObject* apObject);
 void SetScreenSplatterRoot(NiAVObject* apObject);
 void SetScreenSplatterCamera(NiCamera* apCamera);
@@ -856,7 +856,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
     NiNode* pCellRoot = 0;
     if (tes->pInteriorCell)
         pCellRoot = tes->pInteriorCell->Get3D();
-    DrawWorld::SetCombatDebugRoot(reinterpret_cast<NiAVObject*>(pCellRoot));
+    DrawWorld::SetInterior(reinterpret_cast<NiAVObject*>(pCellRoot));
     DrawWorld::SetWaterRoot(reinterpret_cast<NiAVObject*>(BSTSingletonSDMBase_pinstanceS_TESWaterSystem->GetWaterRoot()));
     DrawWorld::SetScreenSplatterRoot(reinterpret_cast<NiAVObject*>(ScreenSplatter_spRoot));
     DrawWorld::SetScreenSplatterCamera(ScreenSplatter_spCamera);

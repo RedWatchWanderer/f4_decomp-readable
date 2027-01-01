@@ -105,19 +105,19 @@ bool DispelEffect_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140c5c090  game/magic/DispelEffect.cpp:50
 namespace ns_DispelEffect_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of DispelEffect.  src: RTTI
 extern const void* const DispelEffect_vftable[];
 
-struct CombatInventoryItem {
+struct DispelEffect {
     const void* const* vftable;
 
-    CombatInventoryItem* DispelEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+    DispelEffect* DispelEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ActiveEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
+void ActiveEffect_ctor(DispelEffect* self, Actor*, MagicItem*, EffectItem*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::DispelEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+// src: RTTI - DispelEffect constructor.
+DispelEffect* DispelEffect::DispelEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ActiveEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = DispelEffect_vftable;

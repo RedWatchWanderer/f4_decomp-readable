@@ -151,16 +151,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_vftable[];
 
-struct CombatInventoryItem {
+struct Accelerometer {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    Accelerometer* Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(Accelerometer* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+Accelerometer* Accelerometer::Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_vftable;

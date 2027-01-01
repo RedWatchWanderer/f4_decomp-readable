@@ -143,19 +143,19 @@ void* Create_NiFloatExtraDataController()
 
 // @f4 0x141c25990  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:30
 namespace ns_NiFloatExtraDataController_ctor_BSFixedString {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiFloatExtraDataController.  src: RTTI
 extern const void* const NiFloatExtraDataController_vftable[];
 
-struct CombatInventoryItem {
+struct NiFloatExtraDataController {
     const void* const* vftable;
 
-    CombatInventoryItem* NiFloatExtraDataController_ctor_BSFixedString(const BSFixedString& kFloatExtraDataName);
+    NiFloatExtraDataController* NiFloatExtraDataController_ctor_BSFixedString(const BSFixedString& kFloatExtraDataName);
 };
 // Base class constructor.
-void NiExtraDataController_ctor_BSFixedString(CombatInventoryItem* item, const BSFixedString&);
+void NiExtraDataController_ctor_BSFixedString(NiFloatExtraDataController* self, const BSFixedString&);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor_BSFixedString(const BSFixedString& kFloatExtraDataName)
+// src: RTTI - NiFloatExtraDataController constructor.
+NiFloatExtraDataController* NiFloatExtraDataController::NiFloatExtraDataController_ctor_BSFixedString(const BSFixedString& kFloatExtraDataName)
 {
     NiExtraDataController_ctor_BSFixedString(this, kFloatExtraDataName);
     vftable = NiFloatExtraDataController_vftable;

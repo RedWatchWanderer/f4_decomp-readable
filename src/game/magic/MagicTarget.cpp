@@ -9896,11 +9896,12 @@ int BSTArray_ForEach_SpellEffectGatherFunctor(ScanEntryArray* entries, SpellEffe
 
 // @f4 0x140c71440  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor {
-class TESObjectREFR;
+struct BSTArray;
+class ActiveEffectList;
 
-void BSTArray_ForEach_SpellEffectGatherFunctor(TESObjectREFR* refr, StartSpellHelpers::SpellEffectGatherFunctor&);
+void BSTArray_ForEach_SpellEffectGatherFunctor(BSTArray* self, StartSpellHelpers::SpellEffectGatherFunctor&);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor(StartSpellHelpers::SpellEffectGatherFunctor& arFunctor);
 
@@ -9908,10 +9909,10 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor(StartSpellHelpers::SpellEffectGatherFunctor& arFunctor)
+void ActiveEffectList::ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor(StartSpellHelpers::SpellEffectGatherFunctor& arFunctor)
 {
     unk18++;
-    BSTArray_ForEach_SpellEffectGatherFunctor(this, arFunctor);
+    BSTArray_ForEach_SpellEffectGatherFunctor(reinterpret_cast<BSTArray*>(this), arFunctor);
     unk18--;
 }
 }   // namespace ns_ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor

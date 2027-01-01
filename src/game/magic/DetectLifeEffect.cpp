@@ -142,19 +142,19 @@ bool DetectLifeEffect_lambda_6684f2bd_helper_func_cdecl(ManagedObject* const& ob
 
 // @f4 0x140c5a8b0  game/magic/DetectLifeEffect.cpp:33
 namespace ns_DetectLifeEffect_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of DetectLifeEffect.  src: RTTI
 extern const void* const DetectLifeEffect_vftable[];
 
-struct CombatInventoryItem {
+struct DetectLifeEffect {
     const void* const* vftable;
 
-    CombatInventoryItem* DetectLifeEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+    DetectLifeEffect* DetectLifeEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ActiveEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
+void ActiveEffect_ctor(DetectLifeEffect* self, Actor*, MagicItem*, EffectItem*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::DetectLifeEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+// src: RTTI - DetectLifeEffect constructor.
+DetectLifeEffect* DetectLifeEffect::DetectLifeEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ActiveEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = DetectLifeEffect_vftable;

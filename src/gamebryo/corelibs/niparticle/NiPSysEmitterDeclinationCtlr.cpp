@@ -113,19 +113,19 @@ bool NiPSysEmitterDeclinationCtlr_IsEqual(void)
 
 // @f4 0x141c70470  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationCtlr.cpp:25
 namespace ns_NiPSysEmitterDeclinationCtlr_ctor_char {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysEmitterDeclinationCtlr.  src: RTTI
 extern const void* const NiPSysEmitterDeclinationCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysEmitterDeclinationCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysEmitterDeclinationCtlr_ctor_char(const char* pcModifierName);
+    NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
+void NiPSysModifierFloatCtlr_ctor_char(NiPSysEmitterDeclinationCtlr* self, const char*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysEmitterDeclinationCtlr_ctor_char(const char* pcModifierName)
+// src: RTTI - NiPSysEmitterDeclinationCtlr constructor.
+NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::NiPSysEmitterDeclinationCtlr_ctor_char(const char* pcModifierName)
 {
     NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysEmitterDeclinationCtlr_vftable;

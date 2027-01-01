@@ -9320,7 +9320,7 @@
 },
 {
 "address":"0x140f42820",
-"symbol":"?ProcessEvent@PlayerControls@ns_PlayerControls_ProcessEvent_MenuOpenCloseEvent@@QEAAHAEBUToggleRunHandler@2@PEAX@Z",
+"symbol":"?ProcessEvent@PlayerControls@ns_PlayerControls_ProcessEvent_MenuOpenCloseEvent@@QEAAHAEBUMenuOpenCloseEvent@2@PEAX@Z",
 "size":335
 },
 {

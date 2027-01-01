@@ -947,7 +947,7 @@ namespace ns_hkbLuaBase_hklua_hkbGetBoneIndex {
 namespace hkbInternal {
 struct lua_State;
 int lua_isnumber(lua_State* L, int idx);
-int lua_isthread(lua_State* L, int idx);
+int lua_isstring(lua_State* L, int idx);
 int luaL_checkinteger(lua_State* L, int idx);
 const char* luaL_checklstring(lua_State* L, int idx, unsigned __int64* len);
 void lua_pushinteger(lua_State* L, int n);
@@ -974,7 +974,7 @@ private:
 int hkbLuaBase::hklua_hkbGetBoneIndex(hkbInternal::lua_State* L)
 {
     checkNumArgs(L, 1, "getBoneName");
-    hklua_error(L, hkbInternal::lua_isnumber(L, 1) || hkbInternal::lua_isthread(L, 1),
+    hklua_error(L, hkbInternal::lua_isnumber(L, 1) || hkbInternal::lua_isstring(L, 1),
                 "Expected name or number for bone identifier");
     if (hkbInternal::lua_isnumber(L, 1))
     {
@@ -2377,11 +2377,11 @@ struct lua_State;
 class hkbLuaBase
 {
     static int hklua_error(hkbInternal::lua_State* L, bool a2, const char* a3, ...);
-    static const hkbBehaviorGraph* accessBehavior(hkbInternal::lua_State* L, const LuaOptions* options);
+    static const hkbBehaviorGraph* accessContext(hkbInternal::lua_State* L, const LuaOptions* options);
 };
 
 // src: PC_PDB_2019 0x1419fb1b0
-const hkbBehaviorGraph* hkbLuaBase::accessBehavior(hkbInternal::lua_State* L, const LuaOptions* options)
+const hkbBehaviorGraph* hkbLuaBase::accessContext(hkbInternal::lua_State* L, const LuaOptions* options)
 {
     const hkbBehaviorGraph* behavior = *reinterpret_cast<const hkbBehaviorGraph* const*>(reinterpret_cast<const char*>(options) + 0x10);
     hklua_error(L, behavior != 0, "The Behavior Context is not available from this callback.");

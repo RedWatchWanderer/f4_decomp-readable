@@ -14481,7 +14481,7 @@ public:
     void SetEvalTimer(float afTime);
     void ClearScriptHeadTrackTarget(Actor* apActor);
     COMMAND_TYPE QCommandType();
-    void SetPCapLineFired(bool abFired);
+    void SetDoingCommand(bool abFired);
     bool FindSpecialIdletoPlay(Actor& arActor, DEFAULT_OBJECT aeIdle, TESBoundObject* apObject, TESObjectREFR* apTarget);
     TESPackage* GetCommandPackage() const;
     void SetCommandPackage(TESPackage* apPackage);
@@ -14970,7 +14970,7 @@ void Actor::DoCommand(TESObjectREFR* apRef)
     REFR_LOCK* pLock = apRef->GetLock();
     TESBoundObject* pnewDogMouthItem = 0;
     DropDogItems();
-    pCurrentProcess->SetPCapLineFired(false);
+    pCurrentProcess->SetDoingCommand(false);
     TESBoundObject* pBase = apRef->pObjectReference;
     switch (pBase->cFormType) {
     case NPC__ID:
@@ -15088,7 +15088,7 @@ void Actor::DoCommand(TESObjectREFR* apRef)
                 SetAlerted(false);
                 pCurrentProcess->ProcessGreet(this, (DIALOGUE_TYPE)DT_FAVORS, (DIALOGUE_SUBTYPE)0x14, pPlayer, 0, false, false, true, false);
                 pCurrentProcess->SetCommandPackage(0);
-                pCurrentProcess->SetPCapLineFired(false);
+                pCurrentProcess->SetDoingCommand(false);
                 ClearPath();
             }
         }
@@ -17206,7 +17206,7 @@ public:
     bool GetPickNewIdle() const;
     unsigned short GetTryTalkAmount();
     void SetTryTalkTimer(float afTimer);
-    void SetPlayingPCap(bool abPlaying);
+    void SetPCapLineFired(bool abPlaying);
     void AIProcess_SetPlayingPCap(bool abValue);
     void SetPCapLineFailed(bool abValue);
 };
@@ -17320,7 +17320,7 @@ bool Actor::PlayTalkIdle(TESIdleForm* apResponseSpeakerIdle, const char* arSound
         } else {
             pCurrentProcess->SetupSpecialIdle(*this, DO_ACTION_IDLE_TALKING, apResponseSpeakerIdle, true, ptarget);
             if (!IsTalkingToPlayer())
-                pCurrentProcess->SetPlayingPCap(false);
+                pCurrentProcess->SetPCapLineFired(false);
         }
     }
     pCurrentProcess->AIProcess_SetPlayingPCap(bResult);

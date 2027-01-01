@@ -351,12 +351,12 @@ struct hkArray;
 // src: PC_PDB_2019 (hkDataWorld), 16 bytes
 class hkDataWorld {
 public:
-    virtual void castObject(hkDataObject& obj, const hkArray& objClass);
+    virtual void findObjectsByBaseClass(hkDataObject& obj, const hkArray& objClass);
 };
 
 // The base world does not implement this operation.
 // src: PC_PDB_2019 0x141938780
-void hkDataWorld::castObject(hkDataObject& baseClassName, const hkArray& objectsOut)
+void hkDataWorld::findObjectsByBaseClass(hkDataObject& baseClassName, const hkArray& objectsOut)
 {
 }
 }   // namespace ns_hkDataWorld_findObjectsByBaseClass

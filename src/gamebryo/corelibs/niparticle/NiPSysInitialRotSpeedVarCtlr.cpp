@@ -97,19 +97,19 @@ bool NiPSysInitialRotSpeedVarCtlr_IsEqual(void)
 
 // @f4 0x141c74c30  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedVarCtlr.cpp:25
 namespace ns_NiPSysInitialRotSpeedVarCtlr_ctor_char {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysInitialRotSpeedVarCtlr.  src: RTTI
 extern const void* const NiPSysInitialRotSpeedVarCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysInitialRotSpeedVarCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysInitialRotSpeedVarCtlr_ctor_char(const char* pcModifierName);
+    NiPSysInitialRotSpeedVarCtlr* NiPSysInitialRotSpeedVarCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
+void NiPSysModifierFloatCtlr_ctor_char(NiPSysInitialRotSpeedVarCtlr* self, const char*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysInitialRotSpeedVarCtlr_ctor_char(const char* pcModifierName)
+// src: RTTI - NiPSysInitialRotSpeedVarCtlr constructor.
+NiPSysInitialRotSpeedVarCtlr* NiPSysInitialRotSpeedVarCtlr::NiPSysInitialRotSpeedVarCtlr_ctor_char(const char* pcModifierName)
 {
     NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysInitialRotSpeedVarCtlr_vftable;

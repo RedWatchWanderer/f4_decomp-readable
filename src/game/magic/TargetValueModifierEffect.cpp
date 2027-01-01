@@ -1145,19 +1145,19 @@ uint32_t TargetValueModifierEffect_lambda_c7fe4241_operator_call(Functor* self, 
 
 // @f4 0x140c88a80  game/magic/TargetValueModifierEffect.h:122
 namespace ns_BanishEffect_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BanishEffect.  src: RTTI
 extern const void* const BanishEffect_vftable[];
 
-struct CombatInventoryItem {
+struct BanishEffect {
     const void* const* vftable;
 
-    CombatInventoryItem* BanishEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+    BanishEffect* BanishEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ValueModifierEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
+void ValueModifierEffect_ctor(BanishEffect* self, Actor*, MagicItem*, EffectItem*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BanishEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+// src: RTTI - BanishEffect constructor.
+BanishEffect* BanishEffect::BanishEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ValueModifierEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = BanishEffect_vftable;

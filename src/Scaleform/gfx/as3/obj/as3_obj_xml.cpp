@@ -1302,7 +1302,7 @@ public:
         ASStringNode* Message;      // 0x08
     };
 
-    void ThrowUninitializedError(const Error& err) throw();
+    void ThrowTypeError(const Error& err) throw();
 };
 
 struct NamespaceObj
@@ -1335,7 +1335,7 @@ public:
 void Namespace::AS3valueOf(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result, unsigned int argc, const Value* argv)
 {
     if ((_this.Flags & 0x1f) != Value::kNamespace) {
-        vm.ThrowUninitializedError(VM::Error(VM::eConvertToNamespaceError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eConvertToNamespaceError, vm));
         return;
     }
     result.Assign(_this.pObject->Uri);

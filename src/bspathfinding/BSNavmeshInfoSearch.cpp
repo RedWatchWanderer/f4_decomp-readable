@@ -2581,19 +2581,19 @@ struct CopyConstructNodeHelper {
 // Helper in another unit of the movement module.
 extern "C" int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(void* owner, void* path, float radius, const CopyConstructNodeHelper& context, void* request);
 
-// src: reasoned name from the neighbouring MovementPathManagerArbiter::RemoveAgent (modding community)
+// src: PDB 1.10.155 (the name)
 class IMovementState;
-struct MovementPathManagerArbiter {
+struct AStarSearch {
     void* field0;
     void* field8;
-    IMovementState* pMovementState;
+    IMovementState* NodeHeap_Arena_pHead;
 
     int TrackAgent(void* path, float radius, void* agent, void* request);
 };
 
-int MovementPathManagerArbiter::TrackAgent(void* aiKey, float afCost, void* arNodeData, void* arpRetNode) {
+int AStarSearch::TrackAgent(void* aiKey, float afCost, void* arNodeData, void* arpRetNode) {
     CopyConstructNodeHelper constructNodeHelper;
-    constructNodeHelper.rHeap = &this->pMovementState;
+    constructNodeHelper.rHeap = &this->NodeHeap_Arena_pHead;
     constructNodeHelper.rNodeData = arNodeData;
     return AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(this, aiKey, afCost, constructNodeHelper, arpRetNode);
 }

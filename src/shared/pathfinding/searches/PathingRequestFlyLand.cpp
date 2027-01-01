@@ -186,7 +186,7 @@ public:
     virtual void v08();
     virtual void v09();
     virtual void WriteUInt8(uint8_t value);
-    virtual void WriteFormID(uint32_t formID);
+    virtual void DoWriteNumericID(uint32_t formID);
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, TESObjectREFR** result);
@@ -225,7 +225,7 @@ void PackageData::PathingRequestFlyLand_Write(BSPathingStreamWrite* stream) {
     if (held) {
         formID = held->iFormID;
     }
-    stream->WriteFormID(formID);
+    stream->DoWriteNumericID(formID);
     if (held) {
         held->DecRefCount();
     }

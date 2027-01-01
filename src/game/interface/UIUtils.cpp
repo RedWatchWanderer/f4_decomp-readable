@@ -2927,11 +2927,12 @@ int BSTArray_ForEach_UpdateHPGainFunctor(ElementList* list, void* functor)
 
 // @f4 0x1412c3640  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_UpdateHPGainFunctor {
-class TESObjectREFR;
+struct BSTArray;
+class ActiveEffectList;
 
-void BSTArray_ForEach_UpdateHPGainFunctor(TESObjectREFR* refr, UpdateHPGainFunctor&);
+void BSTArray_ForEach_UpdateHPGainFunctor(BSTArray* self, UpdateHPGainFunctor&);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_UpdateHPGainFunctor(UpdateHPGainFunctor& arFunctor);
 
@@ -2939,10 +2940,10 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_UpdateHPGainFunctor(UpdateHPGainFunctor& arFunctor)
+void ActiveEffectList::ActiveEffectList_ForEach_UpdateHPGainFunctor(UpdateHPGainFunctor& arFunctor)
 {
     unk18++;
-    BSTArray_ForEach_UpdateHPGainFunctor(this, arFunctor);
+    BSTArray_ForEach_UpdateHPGainFunctor(reinterpret_cast<BSTArray*>(this), arFunctor);
     unk18--;
 }
 }   // namespace ns_ActiveEffectList_ForEach_UpdateHPGainFunctor

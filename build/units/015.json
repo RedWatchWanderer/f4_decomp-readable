@@ -101,7 +101,7 @@
 "?Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_vftable@@3PAPEAXA":"0x142ee6020",
 "?Scaleform_GFx_AS3_Value_Pick_Object@@YAXPEAVValue@AS3@GFx@Scaleform@@PEAVObject@fl@Instances@234@@Z":"0x1420be0d0",
 "?Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_vftable@@3PAPEAXA":"0x142ee5620",
-"?ThrowSecurityError@VM@AS3@GFx@Scaleform@@QEAAXAEBVError@1234@@Z":"0x1420d87c0"
+"?ThrowRangeError@VM@AS3@GFx@Scaleform@@QEAAXAEBVError@1234@@Z":"0x1420d87c0"
 }
 },
 {

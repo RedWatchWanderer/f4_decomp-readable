@@ -4811,16 +4811,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_geom_Point_vftable[];
 
-struct CombatInventoryItem {
+struct Point {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    Point* Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(Point* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+Point* Point::Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_geom_Point_vftable;

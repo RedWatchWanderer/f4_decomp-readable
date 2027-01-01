@@ -3619,7 +3619,7 @@ struct HksFile
 };
 
 // Reports whether the file's stream has hit its end.
-int hksf_fgetc(HksFile* file)
+int hksf_feof(HksFile* file)
 {
     return feof(file->m_file);
 }

@@ -1880,7 +1880,7 @@ public:
     virtual void Unused00();
     virtual void Unused08();
     virtual void Unused10();
-    virtual int Query(void* key, unsigned int mode, long long* found, char flag, long long value);
+    virtual int DoCreateStream(void* key, unsigned int mode, long long* found, char flag, long long value);
 };
 }
 
@@ -1888,7 +1888,7 @@ int BSResource_Location_CreateStream(BSResource::Location* db, void* apPath, uns
 {
     long long found = 0;
     if (apPath)
-        return db->Query(apPath, arpResult, &found, abWritable, apTraverser);
+        return db->DoCreateStream(apPath, arpResult, &found, abWritable, apTraverser);
     return BSResource::EC_INVALID_PATH;
 }
 

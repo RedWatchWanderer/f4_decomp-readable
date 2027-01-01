@@ -755,7 +755,7 @@ namespace BSPreCulledObjects
     bool QEnabled();
     VisibilityIDs& QPreCulledIDs();
     VisibilityObjects* QPreCulledObjects();
-    VisibilityIDs& QPreCulledRainIDs();
+    VisibilityIDs& QPreCulledShadowIDs();
     VisibilityObjects* QPreCulledShadowObjects();
 }
 
@@ -803,7 +803,7 @@ namespace DrawWorld
         BSPrecomputedVisibility::MultiCellVisibilityData* visibility = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
         visibility->DoQuery(DrawWorld_pVisCamera, BSPreCulledObjects::QPreCulledIDs(),
                             BSPreCulledObjects::QPreCulledObjects(), DrawWorld_bShadows,
-                            pdirlight->worldDirection, farPlane, BSPreCulledObjects::QPreCulledRainIDs(),
+                            pdirlight->worldDirection, farPlane, BSPreCulledObjects::QPreCulledShadowIDs(),
                             BSPreCulledObjects::QPreCulledShadowObjects(), DrawWorld_bRainOcclusion,
                             DrawWorld_kRainDirection, DrawWorld_fRainDistance, BSPreCulledObjects_QPreCulledRainIDs(), BSPreCulledObjects_QPreCulledRainObjects());
     }

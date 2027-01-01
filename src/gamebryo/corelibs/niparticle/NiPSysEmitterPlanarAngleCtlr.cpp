@@ -96,19 +96,19 @@ bool NiPSysEmitterPlanarAngleCtlr_IsEqual(void)
 
 // @f4 0x141c71310  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:25
 namespace ns_NiPSysEmitterPlanarAngleCtlr_ctor_char {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysEmitterPlanarAngleCtlr.  src: RTTI
 extern const void* const NiPSysEmitterPlanarAngleCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysEmitterPlanarAngleCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysEmitterPlanarAngleCtlr_ctor_char(const char* pcModifierName);
+    NiPSysEmitterPlanarAngleCtlr* NiPSysEmitterPlanarAngleCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
+void NiPSysModifierFloatCtlr_ctor_char(NiPSysEmitterPlanarAngleCtlr* self, const char*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysEmitterPlanarAngleCtlr_ctor_char(const char* pcModifierName)
+// src: RTTI - NiPSysEmitterPlanarAngleCtlr constructor.
+NiPSysEmitterPlanarAngleCtlr* NiPSysEmitterPlanarAngleCtlr::NiPSysEmitterPlanarAngleCtlr_ctor_char(const char* pcModifierName)
 {
     NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysEmitterPlanarAngleCtlr_vftable;

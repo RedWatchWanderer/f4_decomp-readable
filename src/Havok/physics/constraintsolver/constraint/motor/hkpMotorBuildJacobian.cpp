@@ -23,7 +23,7 @@ struct hkpConstraintMotorInput
     float m_effMass;
     const hkpConstraintQueryParameters* m_stepInfo;
     unsigned int m_solverFlags;
-    float m_lastResults;
+    float m_lastResults_m_internalSolverData;
     float m_positionError;
     float m_deltaTarget;
 };
@@ -113,7 +113,7 @@ extern "C" void hkCalcMotorData(const hkpConstraintMotor* someMotor,
             recovery = deltaTarget;
         }
 
-        targetPosition = input->m_lastResults;
+        targetPosition = input->m_lastResults_m_internalSolverData;
         const float tp = targetPosition;
         const float distance = hkMath::fabs(deltaTarget);
         const float upper = distance - tp;
@@ -135,7 +135,7 @@ extern "C" void hkCalcMotorData(const hkpConstraintMotor* someMotor,
             targetVelocity = motor.m_velocityTarget;
 
         tau = motor.m_tau;
-        targetPosition = input->m_lastResults;
+        targetPosition = input->m_lastResults_m_internalSolverData;
         maxForce = motor.m_maxForce;
         damping = motor.m_tau;
         minForce = motor.m_minForce;
